@@ -1,0 +1,536 @@
+{
+  "valid": [
+    {
+      "itm": "itm_bodkin_arrows_New",
+      "disp": "Bodkin Arrows New",
+      "iflags": 65541,
+      "itype": 5,
+      "meshes": [
+        "wei_ji_ya_su_se_jian",
+        "flying_missile",
+        "wei_ji_ya_su_she_jian_dai"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_flintlock_pistol_New3_New",
+      "disp": "Flintlock Pistol New3 New",
+      "iflags": 17592192401425,
+      "itype": 17,
+      "meshes": [
+        "chang_tong_chong"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_flintlock_pistol_New3_New25",
+      "disp": "Flintlock Pistol New3 New25",
+      "iflags": 17592192401425,
+      "itype": 17,
+      "meshes": [
+        "chang_tong_chong"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_flintlock_pistol_New3_New_New_Newg",
+      "disp": "Flintlock Pistol New3 New New Newg",
+      "iflags": 17592192401425,
+      "itype": 17,
+      "meshes": [
+        "dan_yan_huo_chong"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_hafted_blade_b2",
+      "disp": "Hafted Blade2",
+      "iflags": 6356996,
+      "itype": 4,
+      "meshes": [
+        "zhong_tie_y_y_dao"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_bodkin_arrows_New_New_New_New",
+      "disp": "Bodkin Arrows New New New New",
+      "iflags": 137438953477,
+      "itype": 5,
+      "meshes": [
+        "nuo_de_ran_you_jian",
+        "huo_qiang_dan_dao_3",
+        "ran_you_jian_dai"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_ran_shao_nu_jian",
+      "disp": "ran shao nu jian",
+      "iflags": 137455763462,
+      "itype": 6,
+      "meshes": [
+        "cartridge_a",
+        "huo_qiang_dan_dao_3"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_tutorial_throwing_daggers_New_Newd_New",
+      "disp": "Throwing Daggers New Newd New",
+      "iflags": 4194314,
+      "itype": 10,
+      "meshes": [
+        "ran_you_huo_biao",
+        "ran_you_huo_biao_1"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_flintlock_pistol_New3_New2",
+      "disp": "Flintlock Pistol New3 New2",
+      "iflags": 17592192401425,
+      "itype": 17,
+      "meshes": [
+        "ju_xiang_chang_chong"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_jing_kong_yan_men_fu",
+      "disp": "itm jing kong yan men fu",
+      "iflags": 553648141,
+      "itype": 13,
+      "meshes": [
+        "jing_kong_yan_men_fu"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_jing_kong_xue_tu_fu",
+      "disp": "itm jing kong xue tu fu",
+      "iflags": 553648141,
+      "itype": 13,
+      "meshes": [
+        "jing_kong_yan_men_xue_tu_fu"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_shen_ji_zhuang_bei_1",
+      "disp": "shen ji zhuang bei 1",
+      "iflags": 4198402,
+      "itype": 2,
+      "meshes": [
+        "shen_ji_zhuang_bei_1",
+        "shen_ji_zhuang_bei_1_zhuang"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_shen_ji_zhuang_bei_2",
+      "disp": "shen ji zhuang bei 2",
+      "iflags": 4198402,
+      "itype": 2,
+      "meshes": [
+        "shen_ji_zhuang_bei_2"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_shen_ji_zhuang_bei_3",
+      "disp": "shen ji zhuang bei 3",
+      "iflags": 4198403,
+      "itype": 3,
+      "meshes": [
+        "shen_ji_zhuang_bei_3"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_shen_ji_zhuang_bei_4",
+      "disp": "shen ji zhuang bei 4",
+      "iflags": 2151682052,
+      "itype": 4,
+      "meshes": [
+        "shen_ji_zhuang_bei_4"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_shen_ji_zhuang_bei_5",
+      "disp": "shen ji zhuang bei 5",
+      "iflags": 6295555,
+      "itype": 3,
+      "meshes": [
+        "shen_ji_zhuang_bei_5"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_shen_ji_zhuang_bei_6",
+      "disp": "shen ji zhuang bei 6",
+      "iflags": 6295556,
+      "itype": 4,
+      "meshes": [
+        "shen_ji_zhuang_bei_6"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_shen_ji_zhuang_bei_7",
+      "disp": "shen ji zhuang bei 7",
+      "iflags": 4198402,
+      "itype": 2,
+      "meshes": [
+        "shen_ji_zhuang_bei_7"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_shen_ji_zhuang_bei_8",
+      "disp": "shen ji zhuang bei 8",
+      "iflags": 4103,
+      "itype": 7,
+      "meshes": [
+        "shen_ji_zhuang_bei_8",
+        "shen_ji_zhuang_bei_8_zhuang",
+        "shen_ji_zhuang_bei_8_zhuang"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_fei_qi_2",
+      "disp": "Fei qi 2",
+      "iflags": 553648141,
+      "itype": 13,
+      "meshes": [
+        "jing_kong_yan_men_fu"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_fei_qi_3",
+      "disp": "Fei qi 3",
+      "iflags": 553648141,
+      "itype": 13,
+      "meshes": [
+        "jing_kong_yan_men_xue_tu_fu"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_ying_bao_dan",
+      "disp": "ying bao dan",
+      "iflags": 422349908217866,
+      "itype": 10,
+      "meshes": [
+        "meng_yan_pao",
+        "ying_bao"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_xue_tang_1",
+      "disp": "xue tang 1",
+      "iflags": 11,
+      "itype": 11,
+      "meshes": [
+        "xue_tang_ping_1"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_xue_tang_2",
+      "disp": "xue tang 2",
+      "iflags": 11,
+      "itype": 11,
+      "meshes": [
+        "xue_tang_ping_2"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_xue_tang_3",
+      "disp": "xue tang 3",
+      "iflags": 11,
+      "itype": 11,
+      "meshes": [
+        "xue_tang_ping_3"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_xue_tang_4",
+      "disp": "xue tang 4",
+      "iflags": 11,
+      "itype": 11,
+      "meshes": [
+        "xue_tang_ping_4"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_flintlock_pistol_New_New_New",
+      "disp": "Flintlock Pistol New New New",
+      "iflags": 17592729272337,
+      "itype": 17,
+      "meshes": [
+        "zhong_tie_chong"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_flintlock_pistol_New_New_New_New",
+      "disp": "Flintlock Pistol New New New New",
+      "iflags": 18004778696707,
+      "itype": 3,
+      "meshes": [
+        "zhong_tie_chong"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_zhong_ci_dao_17",
+      "disp": "zhong ci dao 17",
+      "iflags": 17592461819913,
+      "itype": 9,
+      "meshes": [
+        "jing_kong_dan_ren_nu_pao"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_zhong_ci_dao_18",
+      "disp": "zhong ci dao 18",
+      "iflags": 137443151882,
+      "itype": 10,
+      "meshes": [
+        "luo_mu_nu_jian",
+        "fei_luo_mu_nu_jian"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_zhong_dao_19",
+      "disp": "zhong dao 19",
+      "iflags": 137455730694,
+      "itype": 6,
+      "meshes": [
+        "jing_kong_nu_pao_jian"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_chang_dao_11",
+      "disp": "chang dao 11",
+      "iflags": 137455734790,
+      "itype": 6,
+      "meshes": [
+        "jing_kong_nu_pao_jian"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_duan_dao_28",
+      "disp": "duan dao 28",
+      "iflags": 16781325,
+      "itype": 13,
+      "meshes": [
+        "re_qi_qiu_bing"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_chang_dao_32",
+      "disp": "chang dao 32",
+      "iflags": 17592461819921,
+      "itype": 17,
+      "meshes": [
+        "chu_mo_chong_pao"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_chang_dao_33",
+      "disp": "chang dao 33",
+      "iflags": 137455767570,
+      "itype": 18,
+      "meshes": [
+        "chu_mo_pao_dan",
+        "chu_mo_pao_dan_duei",
+        "huo_qiang_dan_dao_2"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_zhong_ci_dao_49",
+      "disp": "zhong ci dao 49",
+      "iflags": 15,
+      "itype": 15,
+      "meshes": [
+        "jing_kong_pen_huo_shou_L"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_jing_hua_huo_jian",
+      "disp": "Bodkin jing hua huo jian",
+      "iflags": 137438953477,
+      "itype": 5,
+      "meshes": [
+        "da_nuo_de_ran_you_jian",
+        "huo_qiang_dan_dao_3",
+        "da_ran_you_huo_jian"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_wei_xing_nu_jian",
+      "disp": "wei xing nu jian",
+      "iflags": 422349908217866,
+      "itype": 10,
+      "meshes": [
+        "wei_xing_nu_jian",
+        "wei_xing_nu_jian_fei"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_wei_xing_tou_shi",
+      "disp": "wei xing tou shi",
+      "iflags": 422349908217866,
+      "itype": 10,
+      "meshes": [
+        "wei_xing_tou_shi",
+        "wei_xing_tou_shi_fei"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_wei_xing_jian_yu",
+      "disp": "wei xing jian yu",
+      "iflags": 422349908217866,
+      "itype": 10,
+      "meshes": [
+        "wei_xing_jian_yu",
+        "wei_xing_jian_yu_fei"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_wei_xing_chuan_pao",
+      "disp": "wei xing chuan pao",
+      "iflags": 422349908217866,
+      "itype": 10,
+      "meshes": [
+        "wei_xing_huo_pao_dan",
+        "wei_xing_huo_pao_dan_fei"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_duan_dang_fu_20",
+      "disp": "duan dang fu 20",
+      "iflags": 1,
+      "itype": 1,
+      "meshes": [
+        "da_pao_shi_li"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_flintlock_pistol_New_New_New22",
+      "disp": "Flintlock Pistol New New New22",
+      "iflags": 17592729272337,
+      "itype": 17,
+      "meshes": [
+        "tie_long_chong"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_flintlock_pistol_New_N52",
+      "disp": "Flintlock Pistol24New",
+      "iflags": 18004778696707,
+      "itype": 3,
+      "meshes": [
+        "tie_long_chong"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_flintlock_pistol_New_N24",
+      "disp": "Flintlock Pistol New New24",
+      "iflags": 17592729206801,
+      "itype": 17,
+      "meshes": [
+        "jing_long_chong"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_flintlock_pistol_New_N5224",
+      "disp": "Flintlock Pistol24New24",
+      "iflags": 18004778696707,
+      "itype": 3,
+      "meshes": [
+        "jing_long_chong"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_steel_bolts_New_New_New",
+      "disp": "Steel Bolts New New New",
+      "iflags": 17371142,
+      "itype": 6,
+      "meshes": [
+        "ai_er_nu_jian",
+        "ai_er_nu_jian",
+        "dart_a_bag"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_jing_kong_peng_huo_fu",
+      "disp": "Jing kong peng huo fu",
+      "iflags": 16777229,
+      "itype": 13,
+      "meshes": [
+        "jing_kong_peng_huo_fu"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_flintlock_pistol_New3_New_New_Newg_New",
+      "disp": "Flintlock Pistol New3 New New Newg New",
+      "iflags": 6291459,
+      "itype": 3,
+      "meshes": [
+        "dan_yan_huo_chong"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_flintlock_pistol_New3_New_New_Newg_New_New",
+      "disp": "Flintlock Pistol New3 New New Newg New New",
+      "iflags": 6291459,
+      "itype": 3,
+      "meshes": [
+        "zhong_tie_chong"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_tutorial_throwing_daggers_New_Newd_New_New",
+      "disp": "Throwing Daggers New Newd New New",
+      "iflags": 4194314,
+      "itype": 10,
+      "meshes": [
+        "ran_you_guan"
+      ],
+      "all_meshes_present": true
+    }
+  ],
+  "missing": []
+}

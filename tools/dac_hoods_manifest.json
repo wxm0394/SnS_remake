@@ -1,0 +1,203 @@
+{
+  "counts": {
+    "items_total": 18,
+    "items_dac": 18,
+    "textures": 22,
+    "materials": 12,
+    "meshes": 30
+  },
+  "shader_rewrites": {
+    "corprus_skin_envmap_equipment_mtl -> specular_shader_skin_bump_high": 1,
+    "specular_shader_bump_Instanced -> specular_shader": 1,
+    "standart_shader_skin_bump_nospec_high -> specular_shader_skin": 1,
+    "corprus_arcane_knot -> standart_shader_nobump_nospec": 1,
+    "specular_shader_skin_bump_high -> specular_shader_skin": 1,
+    "corprus_arcane_flare_dither -> standart_shader_nobump_nospec": 1,
+    "agent_shader -> standart_shader_skin_nobump_nospec": 1
+  },
+  "items": [
+    {
+      "source_mod": "[DAC/LAD]",
+      "orig_itm": "itm_pilgrim_disguise",
+      "new_itm": "itm_dac_pilgrim_disguise",
+      "display_name": "[DAC/LAD] Pilgrim Disguise",
+      "type": 13,
+      "meshes": [
+        "pilgrim_outfit"
+      ]
+    },
+    {
+      "source_mod": "[DAC/LAD]",
+      "orig_itm": "itm_pilgrim_hood",
+      "new_itm": "itm_dac_pilgrim_hood",
+      "display_name": "[DAC/LAD] Pilgrim Hood",
+      "type": 12,
+      "meshes": [
+        "pilgrim_hood"
+      ]
+    },
+    {
+      "source_mod": "[DAC/LAD]",
+      "orig_itm": "itm_black_hood",
+      "new_itm": "itm_dac_black_hood",
+      "display_name": "[DAC/LAD] Black Hood",
+      "type": 12,
+      "meshes": [
+        "hood_black"
+      ]
+    },
+    {
+      "source_mod": "[DAC/LAD]",
+      "orig_itm": "itm_plate_falcon_hood",
+      "new_itm": "itm_dac_plate_falcon_hood",
+      "display_name": "[DAC/LAD] plate falcon mask",
+      "type": 12,
+      "meshes": [
+        "dac_plate_falcon_mask",
+        "dac_plate_falcon_hood_invt"
+      ]
+    },
+    {
+      "source_mod": "[DAC/LAD]",
+      "orig_itm": "itm_common_hood",
+      "new_itm": "itm_dac_common_hood",
+      "display_name": "[DAC/LAD] Hood",
+      "type": 12,
+      "meshes": [
+        "hood_new"
+      ]
+    },
+    {
+      "source_mod": "[DAC/LAD]",
+      "orig_itm": "itm_hood_b",
+      "new_itm": "itm_dac_hood_b",
+      "display_name": "[DAC/LAD] Hood",
+      "type": 12,
+      "meshes": [
+        "hood_b"
+      ]
+    },
+    {
+      "source_mod": "[DAC/LAD]",
+      "orig_itm": "itm_hood_c",
+      "new_itm": "itm_dac_hood_c",
+      "display_name": "[DAC/LAD] Hood",
+      "type": 12,
+      "meshes": [
+        "hood_c"
+      ]
+    },
+    {
+      "source_mod": "[DAC/LAD]",
+      "orig_itm": "itm_hood_d",
+      "new_itm": "itm_dac_hood_d",
+      "display_name": "[DAC/LAD] Hood",
+      "type": 12,
+      "meshes": [
+        "hood_d"
+      ]
+    },
+    {
+      "source_mod": "[DAC/LAD]",
+      "orig_itm": "itm_woolen_hood",
+      "new_itm": "itm_dac_woolen_hood",
+      "display_name": "[DAC/LAD] Woolen Hood",
+      "type": 12,
+      "meshes": [
+        "woolen_hood"
+      ]
+    },
+    {
+      "source_mod": "[DAC/LAD]",
+      "orig_itm": "itm_female_hood",
+      "new_itm": "itm_dac_female_hood",
+      "display_name": "[DAC/LAD] Lady's Hood",
+      "type": 12,
+      "meshes": [
+        "ladys_hood_new"
+      ]
+    },
+    {
+      "source_mod": "[DAC/LAD]",
+      "orig_itm": "itm_helm10",
+      "new_itm": "itm_dac_helm10",
+      "display_name": "[DAC/LAD] Assassin hood",
+      "type": 12,
+      "meshes": [
+        "dac_helm10"
+      ]
+    },
+    {
+      "source_mod": "[DAC/LAD]",
+      "orig_itm": "itm_black_hood_ex",
+      "new_itm": "itm_dac_black_hood_ex",
+      "display_name": "[DAC/LAD] hood black",
+      "type": 12,
+      "meshes": [
+        "hood_black"
+      ]
+    },
+    {
+      "source_mod": "[DAC/LAD]",
+      "orig_itm": "itm_dark_robe_d",
+      "new_itm": "itm_dac_dark_robe_d",
+      "display_name": "[DAC/LAD] Dark Robe",
+      "type": 13,
+      "meshes": [
+        "dac_dark_robe_d"
+      ]
+    },
+    {
+      "source_mod": "[DAC/LAD]",
+      "orig_itm": "itm_njhelm",
+      "new_itm": "itm_dac_njhelm",
+      "display_name": "[DAC/LAD] hood ghost",
+      "type": 12,
+      "meshes": [
+        "dac_hood_ghost",
+        "dac_fight_ghelm_invt"
+      ]
+    },
+    {
+      "source_mod": "[DAC/LAD]",
+      "orig_itm": "itm_njrobe",
+      "new_itm": "itm_dac_njrobe",
+      "display_name": "[DAC/LAD] Body",
+      "type": 13,
+      "meshes": [
+        "dac_njrobe"
+      ]
+    },
+    {
+      "source_mod": "[DAC/LAD]",
+      "orig_itm": "itm_skull_demon_hood",
+      "new_itm": "itm_dac_skull_demon_hood",
+      "display_name": "[DAC/LAD] demon hood",
+      "type": 12,
+      "meshes": [
+        "dac_demon_hood"
+      ]
+    },
+    {
+      "source_mod": "[DAC/LAD]",
+      "orig_itm": "itm_gaolu_hood_gray",
+      "new_itm": "itm_dac_gaolu_hood_gray",
+      "display_name": "[DAC/LAD] gaolu hood gray",
+      "type": 12,
+      "meshes": [
+        "dac_gaolu_hood_gray",
+        "dac_hood_eyes_invt"
+      ]
+    },
+    {
+      "source_mod": "[DAC/LAD]",
+      "orig_itm": "itm_demonrobe",
+      "new_itm": "itm_dac_demonrobe",
+      "display_name": "[DAC/LAD] Demonrobe",
+      "type": 13,
+      "meshes": [
+        "dac_demonrobe"
+      ]
+    }
+  ]
+}

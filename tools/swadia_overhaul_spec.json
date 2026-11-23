@@ -1,0 +1,427 @@
+{
+  "portable_rebuilt": true,
+  "troops": {
+    "swadian_recruit": {
+      "name": "Puritan Nitre-Mine Ascetic",
+      "plural": "Puritan Nitre-Mine Ascetics",
+      "mode": "replace_all",
+      "mounted": false,
+      "min_level": 4,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "gloves",
+        "ranged",
+        "shield"
+      ],
+      "wp_expr": "wp_one_handed(65) | wp_two_handed(65) | wp_polearm(75) | wp_crossbow(60)",
+      "items": [
+        "itm_k5_inq_ascetic_black_garb",
+        "itm_k5_inq_puritan_masked_hat_a",
+        "itm_gothic_hv_witchhunt",
+        "itm_dac_black_hood",
+        "itm_light_leather_boots",
+        "itm_hunter_boots",
+        "itm_k1_inq_burning_torch"
+      ]
+    },
+    "swadian_militia": {
+      "name": "Salem Pike Watchman",
+      "plural": "Salem Pike Watchmen",
+      "mode": "replace_all",
+      "mounted": false,
+      "min_level": 9,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "shield"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "gloves",
+        "ranged"
+      ],
+      "wp_expr": "wp_one_handed(85) | wp_two_handed(85) | wp_polearm(100) | wp_crossbow(65)",
+      "items": [
+        "itm_bw_sp_throd_robe_theocracy",
+        "itm_k5_inq_puritan_masked_hat_a",
+        "itm_gothic_hv_witchhunt",
+        "itm_gothic_hv_witchhunt2",
+        "itm_hunter_boots",
+        "itm_gothic_hv_witchhuntboots",
+        "itm_k5_inq_chapel_board_shield",
+        "itm_k5_inq_blackwood_pavise",
+        "itm_k1_inq_burning_torch",
+        "itm_k5_inq_puritan_billhook",
+        "itm_k5_inq_salem_halberd_a"
+      ]
+    },
+    "swadian_footman": {
+      "name": "Blackwood Abbey Discipline Halberdier",
+      "plural": "Blackwood Abbey Discipline Halberdiers",
+      "mode": "replace_all",
+      "mounted": false,
+      "min_level": 14,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "gloves",
+        "shield"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "ranged"
+      ],
+      "wp_expr": "wp_one_handed(105) | wp_two_handed(110) | wp_polearm(130) | wp_crossbow(70)",
+      "items": [
+        "itm_bw_sp_nomen_robe_3",
+        "itm_k5_inq_puritan_masked_hat_b",
+        "itm_gothic_hv_master_witchhunt",
+        "itm_bw_sp_vitzland_salet_heavy_2",
+        "itm_mail_mittens",
+        "itm_scale_gauntlets",
+        "itm_hunter_boots",
+        "itm_gothic_hv_witchhuntboots",
+        "itm_k5_inq_blackwood_pavise",
+        "itm_k5_inq_cross_board_shield",
+        "itm_k1_inq_scripture_tome_shield",
+        "itm_k5_inq_salem_halberd_a",
+        "itm_k5_inq_salem_halberd_b",
+        "itm_gothic_hv_vampire_mace2"
+      ]
+    },
+    "swadian_infantry": {
+      "name": "Nitre-Mine Chainsaw Heavy Protector",
+      "plural": "Nitre-Mine Chainsaw Heavy Protectors",
+      "mode": "replace_all",
+      "mounted": false,
+      "min_level": 20,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "gloves",
+        "shield"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "ranged"
+      ],
+      "wp_expr": "wp_one_handed(130) | wp_two_handed(145) | wp_polearm(165) | wp_crossbow(75)",
+      "items": [
+        "itm_ext_mundus_acb1_body",
+        "itm_k5_inq_winged_iron_sallet",
+        "itm_bw_sp_vitzland_salet_guard",
+        "itm_bw_sp_vitzland_salet_guard_2",
+        "itm_scale_gauntlets",
+        "itm_inns_pc_zona_engineer_gauntlet",
+        "itm_gothic_hv_witchhuntboots",
+        "itm_black_greaves",
+        "itm_k5_inq_st_raban_tower_shield",
+        "itm_k5_inq_silver_engraved_pavise",
+        "itm_k1_inq_scripture_tome_shield",
+        "itm_k1_inq_steam_chainsaw_halberd",
+        "itm_k5_inq_silver_wing_partisan",
+        "itm_bw_sp_sledgehammer_small"
+      ]
+    },
+    "swadian_sergeant": {
+      "name": "Solomon Holy-Fire Purifier Inquisitor",
+      "plural": "Solomon Holy-Fire Purifier Inquisitors",
+      "mode": "replace_all",
+      "mounted": false,
+      "min_level": 25,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "horse"
+      ],
+      "wp_expr": "wp_one_handed(155) | wp_two_handed(170) | wp_polearm(190) | wp_firearm(165)",
+      "items": [
+        "itm_k1_inq_holy_phosphorus_ammo",
+        "itm_k1_inq_holy_phosphorus_ammo",
+        "itm_k1_inq_holy_phosphorus_flamer",
+        "itm_gothic_hv_vampire_mace",
+        "itm_bw_sp_throd_church_guard_1",
+        "itm_k5_inq_winged_iron_sallet",
+        "itm_bw_sp_vitzland_salet_guard_2",
+        "itm_k5_inq_puritan_masked_hat_b",
+        "itm_scale_gauntlets",
+        "itm_inns_pc_zona_engineer_h_gauntlet",
+        "itm_black_greaves",
+        "itm_gothic_hv_witchhuntboots"
+      ]
+    },
+    "swadian_skirmisher": {
+      "name": "Inquisition Salt-Bolt Crossbowman",
+      "plural": "Inquisition Salt-Bolt Crossbowmen",
+      "mode": "replace_all",
+      "mounted": false,
+      "min_level": 14,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "horse"
+      ],
+      "wp_expr": "wp_one_handed(95) | wp_two_handed(80) | wp_polearm(80) | wp_crossbow(130)",
+      "items": [
+        "itm_bw_sp_nomen_robe_4",
+        "itm_k5_inq_puritan_masked_hat_a",
+        "itm_k5_inq_puritan_masked_hat_b",
+        "itm_mail_mittens",
+        "itm_hunter_boots",
+        "itm_gothic_hv_witchhuntboots",
+        "itm_k5_inq_blackwood_pavise",
+        "itm_k5_inq_cross_board_shield",
+        "itm_k5_inq_death_warden_xbow",
+        "itm_k5_inq_vh_arbalest",
+        "itm_k5_inq_heavy_salt_bolts",
+        "itm_k1_inq_sulfur_censer_bomb",
+        "itm_gothic_hv_witch_rapier"
+      ]
+    },
+    "swadian_crossbowman": {
+      "name": "Salem Saint-Silver Witch-Hunter Rifleman",
+      "plural": "Salem Saint-Silver Witch-Hunter Riflemen",
+      "mode": "replace_all",
+      "mounted": false,
+      "min_level": 19,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "horse"
+      ],
+      "wp_expr": "wp_one_handed(115) | wp_two_handed(95) | wp_polearm(95) | wp_crossbow(140) | wp_firearm(160)",
+      "items": [
+        "itm_k5_inq_executioner_coat",
+        "itm_k5_inq_puritan_masked_hat_b",
+        "itm_gothic_hv_master_witchhunt",
+        "itm_mail_mittens",
+        "itm_scale_gauntlets",
+        "itm_gothic_hv_witchhuntboots",
+        "itm_black_greaves",
+        "itm_k5_inq_st_raban_tower_shield",
+        "itm_k1_inq_scripture_tome_shield",
+        "itm_k5_inq_silver_moon_rifle",
+        "itm_k5_inq_theocracy_sniper",
+        "itm_k5_inq_silver_bullets",
+        "itm_gothic_hv_witch_rapier",
+        "itm_whn_lotd_arming_sword"
+      ]
+    },
+    "swadian_sharpshooter": {
+      "name": "Solomon Starlight Grand Inquisitor Arbalest",
+      "plural": "Solomon Starlight Grand Inquisitor Arbalests",
+      "mode": "replace_all",
+      "mounted": false,
+      "min_level": 25,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "horse"
+      ],
+      "wp_expr": "wp_one_handed(125) | wp_two_handed(105) | wp_polearm(105) | wp_crossbow(190) | wp_firearm(185)",
+      "items": [
+        "itm_bw_sp_nomen_robe_2",
+        "itm_k5_inq_puritan_masked_hat_b",
+        "itm_gothic_hv_master_witchhunt",
+        "itm_k5_inq_winged_iron_sallet",
+        "itm_scale_gauntlets",
+        "itm_inns_pc_zona_engineer_h_gauntlet",
+        "itm_black_greaves",
+        "itm_gothic_hv_witchhuntboots",
+        "itm_k5_inq_silver_engraved_pavise",
+        "itm_k5_inq_solomon_cross_shield",
+        "itm_k1_inq_scripture_tome_shield",
+        "itm_k5_inq_van_helsing_xbow",
+        "itm_k5_inq_mettenheim_arbalest",
+        "itm_k5_inq_master_silver_bolts",
+        "itm_k5_inq_silver_bolts",
+        "itm_whn_lotd_sword"
+      ]
+    },
+    "swadian_man_at_arms": {
+      "name": "Saint-Silver Cross Steam-Cavalryman",
+      "plural": "Saint-Silver Cross Steam-Cavalrymen",
+      "mode": "replace_all",
+      "mounted": true,
+      "min_level": 19,
+      "min_riding": 4,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "gloves",
+        "horse",
+        "shield",
+        "ranged"
+      ],
+      "wp_expr": "wp_one_handed(115) | wp_two_handed(105) | wp_polearm(115) | wp_firearm(115)",
+      "items": [
+        "itm_k5_inq_nitre_halfplate",
+        "itm_k1_inq_steam_courser_t4",
+        "itm_k5_inq_winged_iron_sallet",
+        "itm_bw_sp_vitzland_salet_guard",
+        "itm_scale_gauntlets",
+        "itm_black_greaves",
+        "itm_k5_inq_solomon_cross_shield",
+        "itm_k1_inq_scripture_tome_shield",
+        "itm_k1_inq_brass_censer_flail",
+        "itm_whn_lotd_arming_sword",
+        "itm_k5_inq_six_barrel_carbine",
+        "itm_k5_inq_silver_bullets"
+      ]
+    },
+    "swadian_knight": {
+      "name": "Solomon Purifier Steam-Boiler Templar Knight",
+      "plural": "Solomon Purifier Steam-Boiler Templar Knights",
+      "mode": "replace_all",
+      "mounted": true,
+      "min_level": 25,
+      "min_riding": 5,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "gloves",
+        "horse",
+        "shield",
+        "ranged"
+      ],
+      "wp_expr": "wp_one_handed(145) | wp_two_handed(140) | wp_polearm(150) | wp_firearm(130)",
+      "items": [
+        "itm_k5_inq_solomon_inquisitor_plate",
+        "itm_k1_inq_solomon_steam_destrier_t5",
+        "itm_k5_inq_winged_iron_sallet",
+        "itm_bw_sp_vitzland_salet_guard_2",
+        "itm_inns_pc_zona_engineer_h_gauntlet",
+        "itm_black_greaves",
+        "itm_k5_inq_solomon_cross_shield",
+        "itm_k1_inq_scripture_tome_shield",
+        "itm_bw_sp_lance_throd",
+        "itm_whn_lotd_sword_b",
+        "itm_k5_inq_six_barrel_carbine",
+        "itm_k5_inq_silver_bullets"
+      ]
+    },
+    "swadian_deserter": {
+      "name": "Apostate Inquisition Deserter",
+      "plural": "Apostate Inquisition Deserters",
+      "mode": "replace_all",
+      "mounted": false,
+      "min_level": 14,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "shield",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "gloves"
+      ],
+      "wp_expr": "wp_one_handed(95) | wp_polearm(100) | wp_crossbow(120)",
+      "items": [
+        "itm_k5_inq_ascetic_black_garb",
+        "itm_gothic_hv_huntercoat2",
+        "itm_k5_inq_puritan_masked_hat_a",
+        "itm_gothic_hv_witchhunt",
+        "itm_hunter_boots",
+        "itm_k5_inq_chapel_board_shield",
+        "itm_k5_inq_crusader_xbow",
+        "itm_k5_inq_salt_bolts",
+        "itm_whn_lotd_sword_old"
+      ]
+    },
+    "swadian_prison_guard": {
+      "name": "Salem Pit & Pendulum Jailer",
+      "plural": "Salem Pit & Pendulum Jailers",
+      "mode": "replace_all",
+      "mounted": false,
+      "min_level": 24,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "gloves",
+        "shield"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "ranged"
+      ],
+      "wp_expr": "wp_one_handed(140) | wp_two_handed(150) | wp_polearm(160)",
+      "items": [
+        "itm_bw_sp_throd_church_guard_2",
+        "itm_k5_inq_winged_iron_sallet",
+        "itm_k5_inq_puritan_masked_hat_b",
+        "itm_scale_gauntlets",
+        "itm_black_greaves",
+        "itm_k5_inq_st_raban_tower_shield",
+        "itm_k5_inq_nitre_lucerne_hammer",
+        "itm_bw_sp_hammer_big"
+      ]
+    },
+    "swadian_castle_guard": {
+      "name": "High Citadel Inquisitor Guard",
+      "plural": "High Citadel Inquisitor Guards",
+      "mode": "replace_all",
+      "mounted": false,
+      "min_level": 25,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "gloves",
+        "shield"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "ranged"
+      ],
+      "wp_expr": "wp_one_handed(150) | wp_two_handed(165) | wp_polearm(180)",
+      "items": [
+        "itm_bw_sp_throd_church_guard_3",
+        "itm_k5_inq_winged_iron_sallet",
+        "itm_bw_sp_vitzland_salet_guard_2",
+        "itm_inns_pc_zona_engineer_h_gauntlet",
+        "itm_black_greaves",
+        "itm_k5_inq_solomon_cross_shield",
+        "itm_k1_inq_scripture_tome_shield",
+        "itm_k1_inq_toledo_crescent_axe",
+        "itm_gothic_hv_vampire_mace3"
+      ]
+    }
+  }
+}

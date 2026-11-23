@@ -1,0 +1,1974 @@
+{
+  "portable_rebuilt": true,
+  "troops": {
+    "kingdom_4_lord": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "horse"
+      ],
+      "wp_expr": "wp_one_handed(290) | wp_two_handed(310) | wp_polearm(260) | wp_throwing(250) | wp_crossbow(220)",
+      "items": [
+        "itm_inns_pc_mlk_div_armor_hv_vangard",
+        "itm_k4_npc_civ_black_admiral_coat",
+        "itm_k4_wh_hazard_helmet",
+        "itm_k4_npc_civ_depth_captain_hat",
+        "itm_k4_npc_ironclad_waders",
+        "itm_k4_wh_mariner_boots_indigo",
+        "itm_k4_wh_diving_gloves",
+        "itm_k4_wh_anchor_greataxe",
+        "itm_k4_wh_cthulhu_shield",
+        "itm_k4_wh_abyssal_axe",
+        "itm_lab_harpoon_throwing"
+      ]
+    },
+    "knight_4_1": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "gloves",
+        "shield"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "ranged"
+      ],
+      "wp_expr": "wp_one_handed(250) | wp_two_handed(270) | wp_polearm(220) | wp_throwing(190)",
+      "items": [
+        "itm_k4_wh_skaab_diver_suit",
+        "itm_k4_npc_civ_slate_captain_coat",
+        "itm_k4_wh_hazard_helmet",
+        "itm_k4_npc_civ_tricorne_a",
+        "itm_k4_npc_ironclad_waders",
+        "itm_k4_wh_mariner_boots_indigo",
+        "itm_k4_wh_diving_gloves",
+        "itm_k4_wh_anchor_greataxe",
+        "itm_k4_wh_black_boiler_shield",
+        "itm_k4_wh_abyssal_axe"
+      ]
+    },
+    "knight_4_2": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "gloves",
+        "shield"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "ranged"
+      ],
+      "wp_expr": "wp_one_handed(245) | wp_two_handed(265) | wp_polearm(220) | wp_throwing(180)",
+      "items": [
+        "itm_k4_wh_abyssal_guardian_mail",
+        "itm_k4_npc_civ_navy_captain_coat",
+        "itm_inns_pc_mlk_div_helm_div",
+        "itm_k4_npc_civ_tricorne_b",
+        "itm_k4_npc_ironclad_waders",
+        "itm_k4_wh_wader_boots_russet",
+        "itm_k4_wh_diving_gloves",
+        "itm_k4_wh_icebreaker_pick_2h",
+        "itm_k4_wh_cthulhu_shield",
+        "itm_k4_wh_whaler_butcher_cleaver"
+      ]
+    },
+    "knight_4_3": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "gloves",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield"
+      ],
+      "wp_expr": "wp_one_handed(255) | wp_two_handed(275) | wp_polearm(230) | wp_throwing(220)",
+      "items": [
+        "itm_k4_npc_navy_captain_coat",
+        "itm_k4_npc_civ_baron_frock_coat",
+        "itm_k4_wh_diving_helmet",
+        "itm_k4_npc_civ_depth_captain_hat",
+        "itm_k4_npc_ironclad_waders",
+        "itm_k4_wh_mariner_boots_indigo",
+        "itm_k4_wh_diving_gloves",
+        "itm_k4_wh_anchor_greataxe",
+        "itm_lab_harpoon_throwing",
+        "itm_k4_wh_abyssal_axe"
+      ]
+    },
+    "knight_4_4": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "gloves",
+        "shield"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "ranged"
+      ],
+      "wp_expr": "wp_one_handed(240) | wp_two_handed(255) | wp_polearm(235)",
+      "items": [
+        "itm_k4_npc_slate_captain_coat",
+        "itm_k4_npc_civ_mahogany_captain_coat",
+        "itm_k4_wh_hazard_helmet",
+        "itm_k4_npc_civ_tricorne_a",
+        "itm_k4_npc_heavy_deck_boots",
+        "itm_k4_wh_wader_boots_dark",
+        "itm_k4_wh_diving_gloves",
+        "itm_k4_wh_black_boiler_shield",
+        "itm_k4_wh_boarding_pick_1h",
+        "itm_gothic_hv_vampire_bardiche_dg"
+      ]
+    },
+    "knight_4_5": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "horse"
+      ],
+      "wp_expr": "wp_one_handed(245) | wp_two_handed(245) | wp_throwing(210)",
+      "items": [
+        "itm_k4_npc_mahogany_captain_coat",
+        "itm_k4_npc_civ_black_admiral_coat",
+        "itm_inns_pc_mlk_div_helm_div",
+        "itm_k4_npc_civ_tricorne_b",
+        "itm_k4_npc_heavy_deck_boots",
+        "itm_k4_wh_wader_boots_russet",
+        "itm_k4_wh_diving_gloves",
+        "itm_k4_wh_iron_bulwark_shield",
+        "itm_k4_wh_abyssal_axe",
+        "itm_lab_harpoon_throwing"
+      ]
+    },
+    "knight_4_6": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "gloves",
+        "shield"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "ranged"
+      ],
+      "wp_expr": "wp_one_handed(250) | wp_two_handed(265) | wp_polearm(220)",
+      "items": [
+        "itm_k4_npc_baron_frock_coat",
+        "itm_k4_npc_civ_slate_captain_coat",
+        "itm_inns_pc_mlk_div_helm_div",
+        "itm_k4_npc_civ_depth_captain_hat",
+        "itm_k4_npc_ironclad_waders",
+        "itm_k4_wh_mariner_boots_indigo",
+        "itm_k4_wh_diving_gloves",
+        "itm_k4_wh_cthulhu_shield",
+        "itm_k4_wh_whaler_butcher_cleaver",
+        "itm_k4_wh_icebreaker_pick_2h"
+      ]
+    },
+    "knight_4_7": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "gloves",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield"
+      ],
+      "wp_expr": "wp_one_handed(240) | wp_two_handed(230) | wp_crossbow(265)",
+      "items": [
+        "itm_bw_sp_union_uniform_guard",
+        "itm_k4_npc_civ_baron_frock_coat",
+        "itm_k4_wh_hazard_helmet",
+        "itm_k4_npc_civ_tricorne_a",
+        "itm_k4_npc_ironclad_waders",
+        "itm_k4_wh_wader_boots_dark",
+        "itm_k4_wh_diving_gloves",
+        "itm_k4_wh_harpoon_cannon",
+        "itm_k4_wh_harpoon_bolts",
+        "itm_k4_wh_abyssal_axe"
+      ]
+    },
+    "kingdom_4_pretender": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "horse"
+      ],
+      "wp_expr": "wp_one_handed(275) | wp_two_handed(255) | wp_polearm(230) | wp_crossbow(290)",
+      "items": [
+        "itm_k4_npc_black_admiral_coat",
+        "itm_k4_npc_civ_black_admiral_coat",
+        "itm_k4_npc_depth_captain_hat",
+        "itm_k4_npc_civ_depth_captain_hat",
+        "itm_k4_npc_ironclad_waders",
+        "itm_k4_wh_mariner_boots_indigo",
+        "itm_inns_pc_corsair_gloves",
+        "itm_k4_wh_harpoon_cannon",
+        "itm_k4_wh_harpoon_bolts",
+        "itm_k4_wh_abyssal_axe",
+        "itm_inns_pc_cb_paladin_shield"
+      ]
+    },
+    "knight_4_8": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "gloves",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield"
+      ],
+      "wp_expr": "wp_one_handed(235) | wp_two_handed(220) | wp_crossbow(265)",
+      "items": [
+        "itm_bw_sp_union_uniform_raider",
+        "itm_k4_npc_civ_navy_captain_coat",
+        "itm_k4_npc_depth_captain_hat",
+        "itm_k4_npc_civ_depth_captain_hat",
+        "itm_k4_npc_heavy_deck_boots",
+        "itm_k4_wh_mariner_boots_indigo",
+        "itm_inns_pc_corsair_gloves",
+        "itm_k4_wh_harpoon_cannon",
+        "itm_k4_wh_harpoon_bolts",
+        "itm_k4_wh_whaler_butcher_cleaver"
+      ]
+    },
+    "knight_4_9": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "gloves",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield"
+      ],
+      "wp_expr": "wp_one_handed(230) | wp_two_handed(215) | wp_crossbow(260)",
+      "items": [
+        "itm_bw_sp_union_uniform_rifleman",
+        "itm_k4_npc_civ_slate_captain_coat",
+        "itm_k4_npc_tricorne_a",
+        "itm_k4_npc_civ_tricorne_a",
+        "itm_k4_npc_heavy_deck_boots",
+        "itm_k4_wh_wader_boots_russet",
+        "itm_inns_pc_corsair_gloves",
+        "itm_k4_wh_harpoon_cannon",
+        "itm_k4_wh_harpoon_bolts",
+        "itm_k4_wh_boarding_pick_1h"
+      ]
+    },
+    "knight_4_10": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "horse"
+      ],
+      "wp_expr": "wp_one_handed(240) | wp_two_handed(220) | wp_crossbow(255)",
+      "items": [
+        "itm_k4_wh_dagon_cultist_robe",
+        "itm_k4_npc_civ_mahogany_captain_coat",
+        "itm_k4_npc_tricorne_b",
+        "itm_k4_npc_civ_tricorne_b",
+        "itm_k4_npc_heavy_deck_boots",
+        "itm_k4_wh_wader_boots_dark",
+        "itm_inns_pc_corsair_gloves",
+        "itm_k4_wh_deck_arbalest",
+        "itm_k4_wh_light_harpoon_bolts",
+        "itm_k4_wh_hull_plank_shield",
+        "itm_k4_wh_abyssal_axe"
+      ]
+    },
+    "knight_4_11": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "gloves",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield"
+      ],
+      "wp_expr": "wp_one_handed(235) | wp_two_handed(220) | wp_crossbow(260)",
+      "items": [
+        "itm_inns_be_pru_torso_infantry9",
+        "itm_k4_npc_civ_baron_frock_coat",
+        "itm_k4_npc_depth_captain_hat",
+        "itm_k4_npc_civ_depth_captain_hat",
+        "itm_k4_npc_ironclad_waders",
+        "itm_k4_wh_mariner_boots_indigo",
+        "itm_inns_pc_corsair_gloves",
+        "itm_k4_wh_harpoon_cannon",
+        "itm_k4_wh_harpoon_bolts",
+        "itm_k4_wh_whaler_butcher_cleaver"
+      ]
+    },
+    "knight_4_12": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "horse"
+      ],
+      "wp_expr": "wp_one_handed(245) | wp_two_handed(225) | wp_crossbow(255)",
+      "items": [
+        "itm_inns_pc_mlk_leather_uniform_br",
+        "itm_k4_npc_civ_black_admiral_coat",
+        "itm_k4_npc_tricorne_a",
+        "itm_k4_npc_civ_tricorne_a",
+        "itm_k4_npc_ironclad_waders",
+        "itm_k4_wh_wader_boots_dark",
+        "itm_inns_pc_corsair_gloves",
+        "itm_k4_wh_light_speargun",
+        "itm_k4_wh_light_harpoon_bolts",
+        "itm_k4_wh_black_boiler_shield",
+        "itm_k4_wh_boarding_pick_1h"
+      ]
+    },
+    "knight_4_13": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "gloves",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield"
+      ],
+      "wp_expr": "wp_one_handed(240) | wp_two_handed(220) | wp_crossbow(265)",
+      "items": [
+        "itm_gothic_hv_vampire_armour33",
+        "itm_k4_npc_civ_navy_captain_coat",
+        "itm_k4_npc_tricorne_b",
+        "itm_k4_npc_civ_tricorne_b",
+        "itm_k4_npc_heavy_deck_boots",
+        "itm_k4_wh_mariner_boots_indigo",
+        "itm_inns_pc_corsair_gloves",
+        "itm_k4_wh_harpoon_cannon",
+        "itm_k4_wh_harpoon_bolts",
+        "itm_k4_wh_abyssal_axe"
+      ]
+    },
+    "knight_4_14": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "horse"
+      ],
+      "wp_expr": "wp_one_handed(235) | wp_two_handed(215) | wp_crossbow(250)",
+      "items": [
+        "itm_empire_armour_pistolier3",
+        "itm_k4_npc_civ_mahogany_captain_coat",
+        "itm_inns_pc_mlk_gasmask_adv",
+        "itm_k4_npc_civ_tricorne_a",
+        "itm_k4_npc_heavy_deck_boots",
+        "itm_k4_wh_wader_boots_russet",
+        "itm_inns_pc_corsair_gloves",
+        "itm_k4_wh_deck_arbalest",
+        "itm_k4_wh_light_harpoon_bolts",
+        "itm_k4_wh_iron_bulwark_shield",
+        "itm_k4_wh_whaler_butcher_cleaver"
+      ]
+    },
+    "knight_4_15": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "horse"
+      ],
+      "wp_expr": "wp_one_handed(235) | wp_two_handed(215) | wp_crossbow(250)",
+      "items": [
+        "itm_gothic_hv_vampire_armour39",
+        "itm_k4_npc_civ_slate_captain_coat",
+        "itm_k4_npc_tricorne_b",
+        "itm_k4_npc_civ_tricorne_b",
+        "itm_k4_npc_heavy_deck_boots",
+        "itm_k4_wh_wader_boots_dark",
+        "itm_inns_pc_corsair_gloves",
+        "itm_k4_wh_light_speargun",
+        "itm_k4_wh_light_harpoon_bolts",
+        "itm_inns_pc_cb_knight_shield",
+        "itm_k4_wh_boarding_pick_1h"
+      ]
+    },
+    "knight_4_16": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "gloves",
+        "shield"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "ranged"
+      ],
+      "wp_expr": "wp_one_handed(260) | wp_two_handed(255) | wp_polearm(275)",
+      "items": [
+        "itm_gothic_hv_vampire_plate_armour_black",
+        "itm_k4_wh_dagon_cultist_robe",
+        "itm_k4_npc_dagon_crown_helm",
+        "itm_k4_npc_civ_tricorne_b",
+        "itm_k4_npc_ironclad_waders",
+        "itm_k4_wh_mariner_boots_indigo",
+        "itm_k4_wh_diving_gloves",
+        "itm_k4_wh_cthulhu_shield",
+        "itm_inns_pc_cb_knight_trident_melee",
+        "itm_k4_wh_abyssal_axe"
+      ]
+    },
+    "knight_4_17": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "horse"
+      ],
+      "wp_expr": "wp_one_handed(255) | wp_two_handed(245) | wp_throwing(235)",
+      "items": [
+        "itm_gothic_hv_vampire_armour31",
+        "itm_k4_wh_dagon_cultist_robe_b",
+        "itm_k4_npc_dagon_crown_helm",
+        "itm_k4_npc_civ_tricorne_a",
+        "itm_k4_npc_ironclad_waders",
+        "itm_k4_wh_wader_boots_dark",
+        "itm_k4_wh_diving_gloves",
+        "itm_k4_wh_cthulhu_shield",
+        "itm_k4_wh_abyssal_axe",
+        "itm_lab_harpoon_throwing"
+      ]
+    },
+    "knight_4_18": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "gloves",
+        "shield"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "ranged"
+      ],
+      "wp_expr": "wp_one_handed(255) | wp_two_handed(270) | wp_polearm(235)",
+      "items": [
+        "itm_gothic_hv_vampire_armour32",
+        "itm_k4_wh_dagon_cultist_robe",
+        "itm_k4_wh_abyssal_helm_b",
+        "itm_k4_npc_civ_depth_captain_hat",
+        "itm_k4_npc_ironclad_waders",
+        "itm_k4_wh_mariner_boots_indigo",
+        "itm_k4_wh_diving_gloves",
+        "itm_k4_wh_anchor_greataxe",
+        "itm_inns_pc_cb_paladin_shield",
+        "itm_k4_wh_abyssal_axe"
+      ]
+    },
+    "knight_4_19": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "horse"
+      ],
+      "wp_expr": "wp_one_handed(245) | wp_polearm(265) | wp_throwing(225)",
+      "items": [
+        "itm_gothic_hv_vampire_armour37",
+        "itm_k4_wh_dagon_cultist_robe_b",
+        "itm_k4_wh_abyssal_helm_a",
+        "itm_k4_npc_civ_tricorne_b",
+        "itm_k4_npc_heavy_deck_boots",
+        "itm_k4_wh_wader_boots_russet",
+        "itm_k4_wh_diving_gloves",
+        "itm_k4_wh_cthulhu_shield",
+        "itm_inns_pc_cb_knight_trident_melee",
+        "itm_lab_harpoon_throwing"
+      ]
+    },
+    "knight_4_20": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "horse"
+      ],
+      "wp_expr": "wp_one_handed(245) | wp_two_handed(235) | wp_crossbow(255)",
+      "items": [
+        "itm_gothic_hv_vampire_armour38",
+        "itm_k4_npc_civ_baron_frock_coat",
+        "itm_k4_wh_nautilus_helm",
+        "itm_k4_npc_civ_tricorne_a",
+        "itm_k4_npc_heavy_deck_boots",
+        "itm_k4_wh_wader_boots_dark",
+        "itm_k4_wh_diving_gloves",
+        "itm_k4_wh_harpoon_cannon",
+        "itm_k4_wh_harpoon_bolts",
+        "itm_k4_wh_black_boiler_shield",
+        "itm_k4_wh_abyssal_axe"
+      ]
+    },
+    "kingdom_4_lady_1": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "helmet",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_k4_lady_gown_obsidian",
+        "itm_k4_wh_wader_boots_dark"
+      ]
+    },
+    "kingdom_4_lady_2": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "helmet",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_k4_lady_gown_oxblood",
+        "itm_k4_wh_wader_boots_russet"
+      ]
+    },
+    "kingdom_4_lady_3": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "helmet",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_k4_lady_gown_dagon_black",
+        "itm_k4_wh_wader_boots_dark"
+      ]
+    },
+    "kingdom_4_lady_4": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "helmet",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_k4_lady_gown_dagon_crimson",
+        "itm_k4_wh_wader_boots_russet"
+      ]
+    },
+    "kingdom_4_lady_5": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "helmet",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_k4_lady_gown_harbor_b",
+        "itm_k4_wh_wader_boots_dark"
+      ]
+    },
+    "kingdom_4_lady_6": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "helmet",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_k4_lady_gown_harbor_c",
+        "itm_k4_wh_wader_boots_russet"
+      ]
+    },
+    "kingdom_4_lady_7": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "helmet",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_k4_lady_gown_harbor_d",
+        "itm_k4_wh_wader_boots_dark"
+      ]
+    },
+    "knight_4_2b_daughter_1": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "helmet",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_k4_lady_gown_storm_grey",
+        "itm_k4_wh_wader_boots_russet"
+      ]
+    },
+    "kingdom_4_lady_9": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "helmet",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_k4_lady_gown_kelp_green",
+        "itm_k4_wh_wader_boots_dark"
+      ]
+    },
+    "knight_4_2c_wife_1": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "helmet",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_k4_lady_gown_obsidian",
+        "itm_k4_wh_wader_boots_russet"
+      ]
+    },
+    "kingdom_4_lady_11": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "helmet",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_k4_lady_gown_oxblood",
+        "itm_k4_wh_wader_boots_dark"
+      ]
+    },
+    "knight_4_2c_daughter": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "helmet",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_k4_lady_gown_dagon_black",
+        "itm_k4_wh_wader_boots_russet"
+      ]
+    },
+    "knight_4_1b_wife": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "helmet",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_k4_lady_gown_dagon_crimson",
+        "itm_k4_wh_wader_boots_dark"
+      ]
+    },
+    "kingdom_4_lady_14": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "helmet",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_k4_lady_gown_harbor_b",
+        "itm_k4_wh_wader_boots_russet"
+      ]
+    },
+    "knight_4_1b_daughter": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "helmet",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_k4_lady_gown_harbor_c",
+        "itm_k4_wh_wader_boots_dark"
+      ]
+    },
+    "knight_4_2b_daughter_2": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "helmet",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_k4_lady_gown_harbor_d",
+        "itm_k4_wh_wader_boots_russet"
+      ]
+    },
+    "kingdom_4_lady_17": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "helmet",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_k4_lady_gown_storm_grey",
+        "itm_k4_wh_wader_boots_dark"
+      ]
+    },
+    "knight_4_2c_wife_2": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "helmet",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_k4_lady_gown_kelp_green",
+        "itm_k4_wh_wader_boots_russet"
+      ]
+    },
+    "knight_4_1c_daughter": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "helmet",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_k4_lady_gown_obsidian",
+        "itm_k4_wh_wader_boots_dark"
+      ]
+    },
+    "kingdom_4_lady_20": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "helmet",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_k4_lady_gown_oxblood",
+        "itm_k4_wh_wader_boots_russet"
+      ]
+    },
+    "town_1_seneschal": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_k4_npc_civ_navy_captain_coat",
+        "itm_k4_npc_civ_tricorne_a",
+        "itm_k4_wh_mariner_boots_indigo"
+      ]
+    },
+    "town_1_arena_master": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_ext_be_clothes_urban_male5",
+        "itm_k4_wh_mariner_hat_a",
+        "itm_k4_wh_wader_boots_russet"
+      ]
+    },
+    "town_1_armorer": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_ext_be_clothes_urban_male6",
+        "itm_k4_wh_dockworker_cap",
+        "itm_k4_wh_wader_boots_dark"
+      ]
+    },
+    "town_1_weaponsmith": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "helmet",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_k4_lady_gown_storm_grey",
+        "itm_k4_wh_wader_boots_dark"
+      ]
+    },
+    "town_1_tavernkeeper": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_ext_be_clothes_urban_male7",
+        "itm_k4_wh_dockworker_cap",
+        "itm_k4_wh_wader_boots_dark"
+      ]
+    },
+    "town_1_merchant": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_k4_npc_harbor_overcoat",
+        "itm_k4_npc_mariner_cap",
+        "itm_k4_wh_wader_boots_russet"
+      ]
+    },
+    "town_1_horse_merchant": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "helmet",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_k4_lady_gown_kelp_green",
+        "itm_k4_wh_wader_boots_dark"
+      ]
+    },
+    "town_1_mayor": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_k4_npc_civ_baron_frock_coat",
+        "itm_k4_npc_civ_tricorne_b",
+        "itm_k4_wh_wader_boots_dark"
+      ]
+    },
+    "town_1_master_craftsman": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_ext_be_clothes_urban_male5",
+        "itm_k4_npc_black_sailor_cap",
+        "itm_k4_wh_wader_boots_dark"
+      ]
+    },
+    "town_2_seneschal": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_k4_npc_civ_slate_captain_coat",
+        "itm_k4_npc_civ_tricorne_a",
+        "itm_k4_wh_mariner_boots_indigo"
+      ]
+    },
+    "town_2_arena_master": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_ext_be_clothes_urban_male8",
+        "itm_k4_wh_mariner_hat_a",
+        "itm_k4_wh_wader_boots_russet"
+      ]
+    },
+    "town_2_armorer": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "helmet",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_k4_lady_dress_fisher_a",
+        "itm_k4_wh_wader_boots_dark"
+      ]
+    },
+    "town_2_weaponsmith": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_ext_be_clothes_urban_male5",
+        "itm_k4_npc_black_sailor_cap",
+        "itm_k4_wh_wader_boots_dark"
+      ]
+    },
+    "town_2_tavernkeeper": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_ext_be_clothes_urban_male6",
+        "itm_k4_wh_dockworker_cap",
+        "itm_k4_wh_wader_boots_dark"
+      ]
+    },
+    "town_2_merchant": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_k4_npc_harbor_overcoat",
+        "itm_k4_npc_mariner_cap",
+        "itm_k4_wh_wader_boots_russet"
+      ]
+    },
+    "town_2_horse_merchant": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_ext_be_clothes_urban_male7",
+        "itm_k4_wh_mariner_hat_b",
+        "itm_k4_wh_wader_boots_russet"
+      ]
+    },
+    "town_2_mayor": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_k4_npc_civ_baron_frock_coat",
+        "itm_k4_npc_civ_tricorne_b",
+        "itm_k4_wh_wader_boots_dark"
+      ]
+    },
+    "town_2_master_craftsman": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_ext_be_clothes_urban_male6",
+        "itm_k4_npc_black_sailor_cap",
+        "itm_k4_wh_wader_boots_dark"
+      ]
+    },
+    "town_12_seneschal": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_k4_npc_civ_mahogany_captain_coat",
+        "itm_k4_npc_civ_tricorne_a",
+        "itm_k4_wh_mariner_boots_indigo"
+      ]
+    },
+    "town_12_arena_master": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_ext_be_clothes_urban_male8",
+        "itm_k4_wh_mariner_hat_a",
+        "itm_k4_wh_wader_boots_russet"
+      ]
+    },
+    "town_12_armorer": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_ext_be_clothes_urban_male5",
+        "itm_k4_wh_dockworker_cap",
+        "itm_k4_wh_wader_boots_dark"
+      ]
+    },
+    "town_12_weaponsmith": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_ext_be_clothes_urban_male6",
+        "itm_k4_npc_black_sailor_cap",
+        "itm_k4_wh_wader_boots_dark"
+      ]
+    },
+    "town_12_tavernkeeper": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_ext_be_clothes_urban_male7",
+        "itm_k4_wh_dockworker_cap",
+        "itm_k4_wh_wader_boots_dark"
+      ]
+    },
+    "town_12_merchant": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "helmet",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_k4_lady_dress_fisher_b",
+        "itm_k4_wh_wader_boots_dark"
+      ]
+    },
+    "town_12_horse_merchant": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_ext_be_clothes_urban_male8",
+        "itm_k4_wh_mariner_hat_b",
+        "itm_k4_wh_wader_boots_russet"
+      ]
+    },
+    "town_12_mayor": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_k4_npc_civ_baron_frock_coat",
+        "itm_k4_npc_civ_tricorne_b",
+        "itm_k4_wh_wader_boots_dark"
+      ]
+    },
+    "town_12_master_craftsman": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_ext_be_clothes_urban_male7",
+        "itm_k4_npc_black_sailor_cap",
+        "itm_k4_wh_wader_boots_dark"
+      ]
+    },
+    "village_5_elder": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_k4_npc_harbor_overcoat",
+        "itm_k4_wh_mariner_hat_a",
+        "itm_k4_wh_wader_boots_dark"
+      ]
+    },
+    "village_8_elder": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_ext_be_clothes_rural_male1",
+        "itm_k4_wh_mariner_hat_b",
+        "itm_k4_wh_wader_boots_russet"
+      ]
+    },
+    "village_10_elder": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_ext_be_clothes_rural_male2",
+        "itm_k4_wh_dockworker_cap",
+        "itm_k4_wh_wader_boots_dark"
+      ]
+    },
+    "village_29_elder": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_ext_be_clothes_rural_male1",
+        "itm_k4_npc_black_sailor_cap",
+        "itm_k4_wh_wader_boots_russet"
+      ]
+    },
+    "village_30_elder": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_ext_be_clothes_rural_male1",
+        "itm_k4_npc_mariner_cap",
+        "itm_k4_wh_wader_boots_dark"
+      ]
+    },
+    "village_31_elder": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_k4_wh_dagon_cultist_robe",
+        "itm_k4_wh_mariner_hat_a",
+        "itm_k4_wh_wader_boots_russet"
+      ]
+    },
+    "village_36_elder": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_k4_npc_harbor_overcoat",
+        "itm_k4_wh_mariner_hat_b",
+        "itm_k4_wh_wader_boots_dark"
+      ]
+    },
+    "village_51_elder": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_ext_be_clothes_rural_male2",
+        "itm_k4_wh_dockworker_cap",
+        "itm_k4_wh_wader_boots_russet"
+      ]
+    },
+    "village_56_elder": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_ext_be_clothes_rural_male1",
+        "itm_k4_npc_black_sailor_cap",
+        "itm_k4_wh_wader_boots_dark"
+      ]
+    },
+    "village_61_elder": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_ext_be_clothes_rural_male2",
+        "itm_k4_npc_mariner_cap",
+        "itm_k4_wh_wader_boots_russet"
+      ]
+    },
+    "village_69_elder": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_ext_be_clothes_rural_male2",
+        "itm_k4_wh_mariner_hat_a",
+        "itm_k4_wh_wader_boots_dark"
+      ]
+    },
+    "village_77_elder": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_k4_wh_dagon_cultist_robe",
+        "itm_k4_wh_mariner_hat_b",
+        "itm_k4_wh_wader_boots_russet"
+      ]
+    },
+    "village_80_elder": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_k4_npc_harbor_overcoat",
+        "itm_k4_wh_dockworker_cap",
+        "itm_k4_wh_wader_boots_dark"
+      ]
+    },
+    "village_81_elder": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_ext_be_clothes_rural_male1",
+        "itm_k4_npc_black_sailor_cap",
+        "itm_k4_wh_wader_boots_russet"
+      ]
+    },
+    "village_83_elder": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_ext_be_clothes_rural_male2",
+        "itm_k4_npc_mariner_cap",
+        "itm_k4_wh_wader_boots_dark"
+      ]
+    },
+    "nord_messenger": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "gloves"
+      ],
+      "wp_expr": "wp_one_handed(110) | wp_throwing(130)",
+      "items": [
+        "itm_inns_bw_fisher",
+        "itm_k4_npc_black_sailor_cap",
+        "itm_k4_wh_mariner_boots_indigo",
+        "itm_lab_harpoon_throwing",
+        "itm_k4_wh_whaler_butcher_cleaver"
+      ]
+    },
+    "nord_merchant": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_k4_npc_civ_mahogany_captain_coat",
+        "itm_k4_npc_civ_tricorne_a",
+        "itm_k4_wh_wader_boots_russet",
+        "itm_k4_wh_whaler_butcher_cleaver"
+      ]
+    }
+  }
+}

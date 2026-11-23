@@ -1,0 +1,2172 @@
+{
+  "counts": {
+    "items_total": 212,
+    "textures": 337,
+    "materials": 192,
+    "meshes": 741
+  },
+  "shader_rewrites": {
+    "simple_shader -> specular_shader_skin": 4,
+    "tocan_fresnel2_noskin_nobump_spec_env -> specular_shader_skin": 1,
+    "tocan_metal_wall -> specular_shader_noskin_bump_high": 1,
+    "specular_shader_skin_bump_high -> standart_shader_nobump_nospec": 1,
+    "specular_shader_bump -> specular_shader": 8,
+    "tocan_fresnel_bump_nospec -> standart_shader_skin_nobump_nospec": 3,
+    "tocan_fresnel2_bump_spec_env -> specular_shader_noskin_bump_high": 1,
+    "fresnel_shader_bump_spec -> specular_shader": 2,
+    "specular_shader_skin_bump_high -> specular_shader_noskin_bump_high": 6,
+    "dot3_alpha -> standart_shader_skin_nobump_nospec": 1,
+    "specular_shader_Instanced -> specular_shader_skin_bump_high": 1,
+    "simple_shader -> standart_shader_skin_nobump_nospec": 29,
+    "specular_shader_noskin_bump_high_Instanced -> specular_shader": 8,
+    "simple_shader -> standart_shader_skin_bump_nospec_high": 2,
+    "simple_shader -> specular_shader_skin_bump_high": 10,
+    "standart_shader_skin_bump_nospec_high -> standart_shader_skin_nobump_nospec": 2,
+    "specular_shader_Instanced -> specular_shader_skin": 1,
+    "specular_shader_noskin_bump_high -> specular_shader": 8,
+    "specular_shader_noskin_bump_high_Instanced -> specular_shader_skin": 1,
+    "tex_mul_color_static -> standart_shader_skin_nobump_nospec": 1,
+    "map_shader_bump -> standart_shader_skin_bump_nospec_high": 1,
+    "specular_shader_bump -> specular_shader_skin_bump_high": 1,
+    "specular_shader_bump_Instanced -> specular_shader_skin": 1,
+    "specular_shader_skin_bump_high -> specular_shader_skin": 7,
+    "standart_shader_bump_nospec_high -> standart_shader_nobump_nospec": 2,
+    "specular_shader_noskin_bump_high -> specular_shader_skin": 1,
+    "tocan_fresnel_noskin_bump_spec -> specular_shader_noskin_bump_high": 1,
+    "standart_shader_skin_bump_nospec_high -> standart_shader_bump_nospec_high": 1,
+    "tocan_fresnel_noskin_bump_spec -> specular_shader_skin_bump_high": 1,
+    "tocan_fresnel_noskin_nobump_spec -> specular_shader": 1,
+    "specular_shader_skin_bump_high -> specular_shader": 1
+  },
+  "items": [
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_entenaii_automaton_body",
+      "new_itm": "itm_bw_sp_entenaii_automaton_body",
+      "display_name": "[BW/SP] Soldier Automaton",
+      "type": 13,
+      "meshes": [
+        "bw_sp_s_automaton"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_entenaii_automaton_heavy_body",
+      "new_itm": "itm_bw_sp_entenaii_automaton_heavy_body",
+      "display_name": "[BW/SP] Heavy Soldier Automaton",
+      "type": 13,
+      "meshes": [
+        "bw_sp_h_automaton"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_powerfist",
+      "new_itm": "itm_bw_sp_powerfist",
+      "display_name": "[BW/SP] Mechanical Club Gauntlet",
+      "type": 15,
+      "meshes": [
+        "bw_sp_powerfist_R"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_mechanic_red",
+      "new_itm": "itm_bw_sp_mechanic_red",
+      "display_name": "[BW/SP] Mechanic suit",
+      "type": 13,
+      "meshes": [
+        "bw_sp_mechanic_red"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_hazard_gloves",
+      "new_itm": "itm_bw_sp_hazard_gloves",
+      "display_name": "[BW/SP] Hazard Unit Gloves",
+      "type": 15,
+      "meshes": [
+        "bw_sp_hazard_unit_gloves_L"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_doctor",
+      "new_itm": "itm_bw_sp_doctor",
+      "display_name": "[BW/SP] Surgeon's Outfit",
+      "type": 13,
+      "meshes": [
+        "bw_sp_doctor"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_entenaii_gasmask",
+      "new_itm": "itm_bw_sp_entenaii_gasmask",
+      "display_name": "[BW/SP] Entenaii Gasmask",
+      "type": 12,
+      "meshes": [
+        "bw_sp_entenaii_gasmask"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_entenaii_helmet",
+      "new_itm": "itm_bw_sp_entenaii_helmet",
+      "display_name": "[BW/SP] Entenaii Infantry Helmet",
+      "type": 12,
+      "meshes": [
+        "bw_sp_entenaii_helmet"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_entenaii_helmet_2",
+      "new_itm": "itm_bw_sp_entenaii_helmet_2",
+      "display_name": "[BW/SP] Entenaii Infantry Helmet",
+      "type": 12,
+      "meshes": [
+        "bw_sp_entenaii_helmet_2"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_entenaii_helmet_3",
+      "new_itm": "itm_bw_sp_entenaii_helmet_3",
+      "display_name": "[BW/SP] Entenaii Infantry Helmet",
+      "type": 12,
+      "meshes": [
+        "bw_sp_entenaii_helmet_3"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_entenaii_helmet_3_full",
+      "new_itm": "itm_bw_sp_entenaii_helmet_3_full",
+      "display_name": "[BW/SP] Entenaii Infantry Helmet",
+      "type": 12,
+      "meshes": [
+        "bw_sp_entenaii_helmet_3_full"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_entenaii_helmet_4",
+      "new_itm": "itm_bw_sp_entenaii_helmet_4",
+      "display_name": "[BW/SP] Entenaii Cavalry Helmet",
+      "type": 12,
+      "meshes": [
+        "bw_sp_entenaii_helmet_4"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_entenaii_helmet_5",
+      "new_itm": "itm_bw_sp_entenaii_helmet_5",
+      "display_name": "[BW/SP] Entenaii Guard Helmet",
+      "type": 12,
+      "meshes": [
+        "bw_sp_entenaii_helmet_5"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_entenaii_helmet_5_open",
+      "new_itm": "itm_bw_sp_entenaii_helmet_5_open",
+      "display_name": "[BW/SP] Entenaii Guard Helmet",
+      "type": 12,
+      "meshes": [
+        "bw_sp_entenaii_helmet_5_open"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_entenaii_helmet_lord",
+      "new_itm": "itm_bw_sp_entenaii_helmet_lord",
+      "display_name": "[BW/SP] Entenaii Lord Helmet",
+      "type": 12,
+      "meshes": [
+        "bw_sp_entenaii_helmet_lord"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_entenaii_helmet_lord_full",
+      "new_itm": "itm_bw_sp_entenaii_helmet_lord_full",
+      "display_name": "[BW/SP] Entenaii Lord Helmet",
+      "type": 12,
+      "meshes": [
+        "bw_sp_entenaii_helmet_lord_full"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_entenaii_helmet_gas",
+      "new_itm": "itm_bw_sp_entenaii_helmet_gas",
+      "display_name": "[BW/SP] Entenaii Infantry Helmet With Gasmask",
+      "type": 12,
+      "meshes": [
+        "bw_sp_entenaii_helmet_gas"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_entenaii_helmet_2_gas",
+      "new_itm": "itm_bw_sp_entenaii_helmet_2_gas",
+      "display_name": "[BW/SP] Entenaii Infantry Helmet With Gasmask",
+      "type": 12,
+      "meshes": [
+        "bw_sp_entenaii_helmet_2_gas"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_entenaii_helmet_3_gas",
+      "new_itm": "itm_bw_sp_entenaii_helmet_3_gas",
+      "display_name": "[BW/SP] Entenaii Infantry Helmet With Gasmask",
+      "type": 12,
+      "meshes": [
+        "bw_sp_entenaii_helmet_3_gas"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_entenaii_helmet_lord_gas",
+      "new_itm": "itm_bw_sp_entenaii_helmet_lord_gas",
+      "display_name": "[BW/SP] Entenaii Lord Helmet With Gasmask",
+      "type": 12,
+      "meshes": [
+        "bw_sp_entenaii_helmet_lord_gas"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_entenaii_helmet_emperor",
+      "new_itm": "itm_bw_sp_entenaii_helmet_emperor",
+      "display_name": "[BW/SP] Emperor Helmet",
+      "type": 12,
+      "meshes": [
+        "bw_sp_entenaii_helmet_emperor"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_entenaii_uniform_officer",
+      "new_itm": "itm_bw_sp_entenaii_uniform_officer",
+      "display_name": "[BW/SP] Entenaii Empire Officer Uniform",
+      "type": 13,
+      "meshes": [
+        "bw_sp_entenaii_coat"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_entenaii_uniform_officer_2",
+      "new_itm": "itm_bw_sp_entenaii_uniform_officer_2",
+      "display_name": "[BW/SP] Entenaii Empire Officer Uniform",
+      "type": 13,
+      "meshes": [
+        "bw_sp_entenaii_coat_2"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_entenaii_uniform_noble",
+      "new_itm": "itm_bw_sp_entenaii_uniform_noble",
+      "display_name": "[BW/SP] Entenaii Empire Noble Uniform",
+      "type": 13,
+      "meshes": [
+        "bw_sp_entenaii_coat_3"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_entenaii_armour",
+      "new_itm": "itm_bw_sp_entenaii_armour",
+      "display_name": "[BW/SP] Entenaii Empire Armour",
+      "type": 13,
+      "meshes": [
+        "bw_sp_entenaii_full_plate"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_entenaii_armour_officer",
+      "new_itm": "itm_bw_sp_entenaii_armour_officer",
+      "display_name": "[BW/SP] Entenaii Empire Officer Armour",
+      "type": 13,
+      "meshes": [
+        "bw_sp_entenaii_full_plate_2"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_entenaii_sun_armour",
+      "new_itm": "itm_bw_sp_entenaii_sun_armour",
+      "display_name": "[BW/SP] Entenaii Empire Sun Armour",
+      "type": 13,
+      "meshes": [
+        "bw_sp_sun_armour"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_entenaii_armour_emperor",
+      "new_itm": "itm_bw_sp_entenaii_armour_emperor",
+      "display_name": "[BW/SP] Emperor Armour",
+      "type": 13,
+      "meshes": [
+        "bw_sp_entenaii_armour_emperor"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_entenaii_gauntlets",
+      "new_itm": "itm_bw_sp_entenaii_gauntlets",
+      "display_name": "[BW/SP] Entenaii Empire Gauntlets",
+      "type": 15,
+      "meshes": [
+        "bw_sp_entenaii_gauntlets_L"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_extra_armour_entenaii",
+      "new_itm": "itm_bw_sp_extra_armour_entenaii",
+      "display_name": "[BW/SP] Entenaii Extra Armour Plate",
+      "type": 14,
+      "meshes": [
+        "bw_sp_extra_armour_entenaii"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_extra_armour_entenaii_special",
+      "new_itm": "itm_bw_sp_extra_armour_entenaii_special",
+      "display_name": "[BW/SP] Entenaii Specialist Extra Armour Plate",
+      "type": 14,
+      "meshes": [
+        "bw_sp_extra_armour_entenaii_special"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_dominion_gasmask",
+      "new_itm": "itm_bw_sp_dominion_gasmask",
+      "display_name": "[BW/SP] Dominion Gasmask",
+      "type": 12,
+      "meshes": [
+        "bw_sp_dominion_gasmask"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_dominion_recruit_helmet",
+      "new_itm": "itm_bw_sp_dominion_recruit_helmet",
+      "display_name": "[BW/SP] Dominion Recruit Helmet",
+      "type": 12,
+      "meshes": [
+        "bw_sp_dominion_helmet_a"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_dominion_infantry_helmet",
+      "new_itm": "itm_bw_sp_dominion_infantry_helmet",
+      "display_name": "[BW/SP] Dominion Infantry Helmet",
+      "type": 12,
+      "meshes": [
+        "bw_sp_dominion_helmet_b"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_dominion_sergeant_helmet",
+      "new_itm": "itm_bw_sp_dominion_sergeant_helmet",
+      "display_name": "[BW/SP] Dominion Veteran Helmet",
+      "type": 12,
+      "meshes": [
+        "bw_sp_dominion_helmet_c"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_dominion_raider_helmet",
+      "new_itm": "itm_bw_sp_dominion_raider_helmet",
+      "display_name": "[BW/SP] Dominion Raider Helmet",
+      "type": 12,
+      "meshes": [
+        "bw_sp_dominion_helmet_d"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_dominion_raider_helmet_gasmask",
+      "new_itm": "itm_bw_sp_dominion_raider_helmet_gasmask",
+      "display_name": "[BW/SP] Dominion Raider Helmet With Gasmask",
+      "type": 12,
+      "meshes": [
+        "bw_sp_dominion_helmet_d_gas"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_dominion_trench_helmet",
+      "new_itm": "itm_bw_sp_dominion_trench_helmet",
+      "display_name": "[BW/SP] Dominion Trench Helmet",
+      "type": 12,
+      "meshes": [
+        "bw_sp_dominion_trench_helmet_1"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_dominion_trench_helmet_veiled",
+      "new_itm": "itm_bw_sp_dominion_trench_helmet_veiled",
+      "display_name": "[BW/SP] Dominion Trench Helmet With Veil",
+      "type": 12,
+      "meshes": [
+        "bw_sp_dominion_trench_helmet_1_veil"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_dominion_cavalry_helmet",
+      "new_itm": "itm_bw_sp_dominion_cavalry_helmet",
+      "display_name": "[BW/SP] Dominion Rough-rider Helmet",
+      "type": 12,
+      "meshes": [
+        "bw_sp_dominion_helmet_e"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_dominion_officer_helmet",
+      "new_itm": "itm_bw_sp_dominion_officer_helmet",
+      "display_name": "[BW/SP] Dominion Officer Helmet",
+      "type": 12,
+      "meshes": [
+        "bw_sp_dominion_helmet_f"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_dominion_officer_helmet_gasmask",
+      "new_itm": "itm_bw_sp_dominion_officer_helmet_gasmask",
+      "display_name": "[BW/SP] Dominion Officer Helmet With Gasmask",
+      "type": 12,
+      "meshes": [
+        "bw_sp_dominion_helmet_f_gas"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_dominion_castle_guard_helmet",
+      "new_itm": "itm_bw_sp_dominion_castle_guard_helmet",
+      "display_name": "[BW/SP] Dominion Castle Guard Helmet",
+      "type": 12,
+      "meshes": [
+        "bw_sp_dominion_helmet_g"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_dominion_armour",
+      "new_itm": "itm_bw_sp_dominion_armour",
+      "display_name": "[BW/SP] Dominion Militia Armour",
+      "type": 13,
+      "meshes": [
+        "bw_sp_dominion_armour"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_dominion_armour_officer",
+      "new_itm": "itm_bw_sp_dominion_armour_officer",
+      "display_name": "[BW/SP] Dominion Officer Armour",
+      "type": 13,
+      "meshes": [
+        "bw_sp_dominion_armour_officer"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_dominion_armour_governer_general",
+      "new_itm": "itm_bw_sp_dominion_armour_governer_general",
+      "display_name": "[BW/SP] Governer General Armour",
+      "type": 13,
+      "meshes": [
+        "bw_sp_dominion_armour_governer_general"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_dominion_gauntlets",
+      "new_itm": "itm_bw_sp_dominion_gauntlets",
+      "display_name": "[BW/SP] Entenaii Dominion Gauntlets",
+      "type": 15,
+      "meshes": [
+        "bw_sp_dominion_gauntlets_L"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_extra_armour_dominion",
+      "new_itm": "itm_bw_sp_extra_armour_dominion",
+      "display_name": "[BW/SP] Dominion Extra Armour Plate",
+      "type": 14,
+      "meshes": [
+        "bw_sp_extra_armour_dominion"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_vitzland_pickelhaube",
+      "new_itm": "itm_bw_sp_vitzland_pickelhaube",
+      "display_name": "[BW/SP] Vitzland Pickelhaube",
+      "type": 12,
+      "meshes": [
+        "bw_sp_vitzland_pickelhaube"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_vitzland_pickelhaube_1",
+      "new_itm": "itm_bw_sp_vitzland_pickelhaube_1",
+      "display_name": "[BW/SP] Vitzland Pickelhaube",
+      "type": 12,
+      "meshes": [
+        "bw_sp_vitzland_pickelhaube_1"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_vitzland_pickelhaube_2",
+      "new_itm": "itm_bw_sp_vitzland_pickelhaube_2",
+      "display_name": "[BW/SP] Vitzland Pickelhaube",
+      "type": 12,
+      "meshes": [
+        "bw_sp_vitzland_pickelhaube_2"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_vitzland_pickelhaube_3",
+      "new_itm": "itm_bw_sp_vitzland_pickelhaube_3",
+      "display_name": "[BW/SP] Vitzland Pickelhaube",
+      "type": 12,
+      "meshes": [
+        "bw_sp_vitzland_pickelhaube_3"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_vitzland_pickelhaube_4",
+      "new_itm": "itm_bw_sp_vitzland_pickelhaube_4",
+      "display_name": "[BW/SP] Vitzland Pickelhaube",
+      "type": 12,
+      "meshes": [
+        "bw_sp_vitzland_pickelhaube_4"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_vitzland_pickelhaube_snake",
+      "new_itm": "itm_bw_sp_vitzland_pickelhaube_snake",
+      "display_name": "[BW/SP] The Snakes Pickelhaube",
+      "type": 12,
+      "meshes": [
+        "bw_sp_pickelhaube_snake"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_vitzland_helmet",
+      "new_itm": "itm_bw_sp_vitzland_helmet",
+      "display_name": "[BW/SP] Vitzland Infantry Helmet",
+      "type": 12,
+      "meshes": [
+        "bw_sp_vitzland_helmet"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_vitzland_helmet_2",
+      "new_itm": "itm_bw_sp_vitzland_helmet_2",
+      "display_name": "[BW/SP] Vitzland Infantry Helmet",
+      "type": 12,
+      "meshes": [
+        "bw_sp_vitzland_helmet_2"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_vitzland_salet_1",
+      "new_itm": "itm_bw_sp_vitzland_salet_1",
+      "display_name": "[BW/SP] Vitzland Salet",
+      "type": 12,
+      "meshes": [
+        "bw_sp_vitzland_salet_1"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_vitzland_salet_2",
+      "new_itm": "itm_bw_sp_vitzland_salet_2",
+      "display_name": "[BW/SP] Vitzland Raider Helmet",
+      "type": 12,
+      "meshes": [
+        "bw_sp_vitzland_salet_2"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_vitzland_salet_3",
+      "new_itm": "itm_bw_sp_vitzland_salet_3",
+      "display_name": "[BW/SP] Vitzland Cavalry Helmet",
+      "type": 12,
+      "meshes": [
+        "bw_sp_vitzland_salet_3"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_vitzland_salet_heavy",
+      "new_itm": "itm_bw_sp_vitzland_salet_heavy",
+      "display_name": "[BW/SP] Vitzland Heavy Helmet",
+      "type": 12,
+      "meshes": [
+        "bw_sp_vitzland_salet_noble_open"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_vitzland_salet_heavy_2",
+      "new_itm": "itm_bw_sp_vitzland_salet_heavy_2",
+      "display_name": "[BW/SP] Vitzland Heavy Helmet",
+      "type": 12,
+      "meshes": [
+        "bw_sp_vitzland_salet_noble_closed"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_vitzland_salet_guard",
+      "new_itm": "itm_bw_sp_vitzland_salet_guard",
+      "display_name": "[BW/SP] Vitzland Guard Helmet",
+      "type": 12,
+      "meshes": [
+        "bw_sp_vitzland_salet_guard"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_vitzland_salet_guard_2",
+      "new_itm": "itm_bw_sp_vitzland_salet_guard_2",
+      "display_name": "[BW/SP] Vitzland Guard Helmet",
+      "type": 12,
+      "meshes": [
+        "bw_sp_vitzland_salet_guard_2"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_vitzland_salet_ubersto",
+      "new_itm": "itm_bw_sp_vitzland_salet_ubersto",
+      "display_name": "[BW/SP] Vitzland Ubersto Helmet",
+      "type": 12,
+      "meshes": [
+        "bw_sp_vitzland_salet_noble_open_plumed"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_vitzland_salet_ubersto_2",
+      "new_itm": "itm_bw_sp_vitzland_salet_ubersto_2",
+      "display_name": "[BW/SP] Vitzland Ubersto Helmet",
+      "type": 12,
+      "meshes": [
+        "bw_sp_vitzland_salet_noble_closed_plumed"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_vitzland_salet_nolte",
+      "new_itm": "itm_bw_sp_vitzland_salet_nolte",
+      "display_name": "[BW/SP] Vitzland Nolte Helmet",
+      "type": 12,
+      "meshes": [
+        "bw_sp_vitzland_salet_nolte"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_vitzland_kaiser_salet",
+      "new_itm": "itm_bw_sp_vitzland_kaiser_salet",
+      "display_name": "[BW/SP] Kaiser Salet",
+      "type": 12,
+      "meshes": [
+        "bw_sp_vitzland_salet_kaiser"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_vitzland_helmet_landansquet_1",
+      "new_itm": "itm_bw_sp_vitzland_helmet_landansquet_1",
+      "display_name": "[BW/SP] Vitzland Landansquet Light Helmet",
+      "type": 12,
+      "meshes": [
+        "bw_sp_vitzland_helmet_landansquet_1"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_vitzland_helmet_landansquet_2",
+      "new_itm": "itm_bw_sp_vitzland_helmet_landansquet_2",
+      "display_name": "[BW/SP] Vitzland Landansquet Helmet",
+      "type": 12,
+      "meshes": [
+        "bw_sp_vitzland_helmet_landansquet_2"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_vitzland_helmet_landansquet_3",
+      "new_itm": "itm_bw_sp_vitzland_helmet_landansquet_3",
+      "display_name": "[BW/SP] Vitzland Landansquet Heavy Helmet",
+      "type": 12,
+      "meshes": [
+        "bw_sp_vitzland_helmet_landansquet_3"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_vitzland_armour",
+      "new_itm": "itm_bw_sp_vitzland_armour",
+      "display_name": "[BW/SP] Vitzland Armour",
+      "type": 13,
+      "meshes": [
+        "bw_sp_vitzland_armour"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_vitzland_armour_officer",
+      "new_itm": "itm_bw_sp_vitzland_armour_officer",
+      "display_name": "[BW/SP] Vitzland Officer Armour",
+      "type": 13,
+      "meshes": [
+        "bw_sp_vitzland_armour_noble"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_vitzland_armour_cavalry",
+      "new_itm": "itm_bw_sp_vitzland_armour_cavalry",
+      "display_name": "[BW/SP] Vitzland Cavalry Armour",
+      "type": 13,
+      "meshes": [
+        "bw_sp_vitzland_armour_cav"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_vitzland_armour_kaiser",
+      "new_itm": "itm_bw_sp_vitzland_armour_kaiser",
+      "display_name": "[BW/SP] Kaiser Armour",
+      "type": 13,
+      "meshes": [
+        "bw_sp_vitzland_armour_kaiser"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_vitzland_gauntlets",
+      "new_itm": "itm_bw_sp_vitzland_gauntlets",
+      "display_name": "[BW/SP] Vitzland Gauntlets",
+      "type": 15,
+      "meshes": [
+        "bw_sp_vitzland_gauntlets_L"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_extra_armour_vitzland_1",
+      "new_itm": "itm_bw_sp_extra_armour_vitzland_1",
+      "display_name": "[BW/SP] Vitzland Extra Armour Plate",
+      "type": 14,
+      "meshes": [
+        "bw_sp_extra_armour_vitzland_1"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_extra_armour_vitzland_2",
+      "new_itm": "itm_bw_sp_extra_armour_vitzland_2",
+      "display_name": "[BW/SP] Vitzland Trench Raider Extra Armour Plate",
+      "type": 14,
+      "meshes": [
+        "bw_sp_extra_armour_vitzland_2"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_union_shanna_w_gasmask_1",
+      "new_itm": "itm_bw_sp_union_shanna_w_gasmask_1",
+      "display_name": "[BW/SP] Union Shanna With Gasmask",
+      "type": 12,
+      "meshes": [
+        "bw_sp_union_shanna_w_gasmask_1"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_union_shanna_w_gasmask_2",
+      "new_itm": "itm_bw_sp_union_shanna_w_gasmask_2",
+      "display_name": "[BW/SP] Union Shanna With Gasmask",
+      "type": 12,
+      "meshes": [
+        "bw_sp_union_shanna_w_gasmask_2"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_union_young_culsar_helmet_1",
+      "new_itm": "itm_bw_sp_union_young_culsar_helmet_1",
+      "display_name": "[BW/SP] Union Young Culsar Helmet",
+      "type": 12,
+      "meshes": [
+        "bw_sp_sturmhaube_1"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_union_young_culsar_helmet_2",
+      "new_itm": "itm_bw_sp_union_young_culsar_helmet_2",
+      "display_name": "[BW/SP] Union Young Culsar Helmet",
+      "type": 12,
+      "meshes": [
+        "bw_sp_sturmhaube_6"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_union_culsar_helmet_1",
+      "new_itm": "itm_bw_sp_union_culsar_helmet_1",
+      "display_name": "[BW/SP] Union Culsar Helmet",
+      "type": 12,
+      "meshes": [
+        "bw_sp_sturmhaube_2"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_union_culsar_helmet_2",
+      "new_itm": "itm_bw_sp_union_culsar_helmet_2",
+      "display_name": "[BW/SP] Union Culsar Helmet",
+      "type": 12,
+      "meshes": [
+        "bw_sp_sturmhaube_3"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_union_culsar_helmet_3",
+      "new_itm": "itm_bw_sp_union_culsar_helmet_3",
+      "display_name": "[BW/SP] Union Culsar Helmet",
+      "type": 12,
+      "meshes": [
+        "bw_sp_sturmhaube_4"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_union_culsar_helmet_4",
+      "new_itm": "itm_bw_sp_union_culsar_helmet_4",
+      "display_name": "[BW/SP] Union Culsar Helmet",
+      "type": 12,
+      "meshes": [
+        "bw_sp_sturmhaube_7"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_union_veteran_culsar_helmet_1",
+      "new_itm": "itm_bw_sp_union_veteran_culsar_helmet_1",
+      "display_name": "[BW/SP] Union Veteran Culsar Helmet",
+      "type": 12,
+      "meshes": [
+        "bw_sp_sturmhaube_5"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_union_helmet_brotherhood",
+      "new_itm": "itm_bw_sp_union_helmet_brotherhood",
+      "display_name": "[BW/SP] Union Brotherhood Helmet",
+      "type": 12,
+      "meshes": [
+        "bw_sp_union_brotherhood_helmet"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_union_tzar_helmet",
+      "new_itm": "itm_bw_sp_union_tzar_helmet",
+      "display_name": "[BW/SP] Tzar Helmet",
+      "type": 12,
+      "meshes": [
+        "bw_sp_tzar_helmet"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_union_uniform_levy",
+      "new_itm": "itm_bw_sp_union_uniform_levy",
+      "display_name": "[BW/SP] Union Levy Uniform",
+      "type": 13,
+      "meshes": [
+        "bw_sp_union_uniform_levy"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_union_uniform_regular",
+      "new_itm": "itm_bw_sp_union_uniform_regular",
+      "display_name": "[BW/SP] Union Recruit Uniform",
+      "type": 13,
+      "meshes": [
+        "bw_sp_union_uniform"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_union_uniform_yeoman",
+      "new_itm": "itm_bw_sp_union_uniform_yeoman",
+      "display_name": "[BW/SP] Union Yeoman Uniform",
+      "type": 13,
+      "meshes": [
+        "bw_sp_union_uniform_yeoman"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_union_uniform_light_infantry",
+      "new_itm": "itm_bw_sp_union_uniform_light_infantry",
+      "display_name": "[BW/SP] Union Light Infantry Uniform",
+      "type": 13,
+      "meshes": [
+        "bw_sp_union_uniform_infantry"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_union_uniform_rifleman",
+      "new_itm": "itm_bw_sp_union_uniform_rifleman",
+      "display_name": "[BW/SP] Union Rifleman Uniform",
+      "type": 13,
+      "meshes": [
+        "bw_sp_union_uniform_rifleman"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_union_uniform_sergeant",
+      "new_itm": "itm_bw_sp_union_uniform_sergeant",
+      "display_name": "[BW/SP] Union Sergeant Uniform",
+      "type": 13,
+      "meshes": [
+        "bw_sp_union_uniform_sergeant"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_union_uniform_cavalry",
+      "new_itm": "itm_bw_sp_union_uniform_cavalry",
+      "display_name": "[BW/SP] Union Culsar Uniform",
+      "type": 13,
+      "meshes": [
+        "bw_sp_union_uniform_hussar"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_union_uniform_raider",
+      "new_itm": "itm_bw_sp_union_uniform_raider",
+      "display_name": "[BW/SP] Union Raider Uniform",
+      "type": 13,
+      "meshes": [
+        "bw_sp_union_uniform_stormtrooper"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_union_uniform_sniper",
+      "new_itm": "itm_bw_sp_union_uniform_sniper",
+      "display_name": "[BW/SP] Union Snowstalker Uniform",
+      "type": 13,
+      "meshes": [
+        "bw_sp_union_snowstalker"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_union_uniform_officer",
+      "new_itm": "itm_bw_sp_union_uniform_officer",
+      "display_name": "[BW/SP] Union Hetman Uniform",
+      "type": 13,
+      "meshes": [
+        "bw_sp_union_uniform_officer"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_union_uniform_guard",
+      "new_itm": "itm_bw_sp_union_uniform_guard",
+      "display_name": "[BW/SP] Union Guard Cuirass",
+      "type": 13,
+      "meshes": [
+        "bw_sp_union_uniform_cuirass"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_union_uniform_cavalry_cuirass",
+      "new_itm": "itm_bw_sp_union_uniform_cavalry_cuirass",
+      "display_name": "[BW/SP] Union Culsar Cuirass",
+      "type": 13,
+      "meshes": [
+        "bw_sp_union_cuirass_hussar"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_union_uniform_cavalry_vet_cuirass",
+      "new_itm": "itm_bw_sp_union_uniform_cavalry_vet_cuirass",
+      "display_name": "[BW/SP] Union Veteran Culsar Cuirass",
+      "type": 13,
+      "meshes": [
+        "bw_sp_union_cuirass_vet_hussar"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_union_armour",
+      "new_itm": "itm_bw_sp_union_armour",
+      "display_name": "[BW/SP] Union Armour",
+      "type": 13,
+      "meshes": [
+        "bw_sp_union_armour"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_union_armour_brotherhood",
+      "new_itm": "itm_bw_sp_union_armour_brotherhood",
+      "display_name": "[BW/SP] Union Brotherhood Armour",
+      "type": 13,
+      "meshes": [
+        "bw_sp_union_armour_brotherhood"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_union_armour_officer",
+      "new_itm": "itm_bw_sp_union_armour_officer",
+      "display_name": "[BW/SP] Union Hetman Armour",
+      "type": 13,
+      "meshes": [
+        "bw_sp_union_armour_officer"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_union_uniform_marine",
+      "new_itm": "itm_bw_sp_union_uniform_marine",
+      "display_name": "[BW/SP] Union Marine Uniform",
+      "type": 13,
+      "meshes": [
+        "bw_sp_marine_uniform"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_union_uniform_marine_cuirass",
+      "new_itm": "itm_bw_sp_union_uniform_marine_cuirass",
+      "display_name": "[BW/SP] Union Marine Cuirass",
+      "type": 13,
+      "meshes": [
+        "bw_sp_marine_uniform_cuirass"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_union_armour_tzar",
+      "new_itm": "itm_bw_sp_union_armour_tzar",
+      "display_name": "[BW/SP] Tzar Armour",
+      "type": 13,
+      "meshes": [
+        "bw_sp_union_armour_tzar"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_union_demi_gauntlets",
+      "new_itm": "itm_bw_sp_union_demi_gauntlets",
+      "display_name": "[BW/SP] Union Demi Gauntlets",
+      "type": 15,
+      "meshes": [
+        "bw_sp_union_demi_gauntlets_L"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_union_gauntlets",
+      "new_itm": "itm_bw_sp_union_gauntlets",
+      "display_name": "[BW/SP] Union Gauntlets",
+      "type": 15,
+      "meshes": [
+        "bw_sp_union_gauntlets_L"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_extra_armour_union",
+      "new_itm": "itm_bw_sp_extra_armour_union",
+      "display_name": "[BW/SP] Union Extra Armour Plate",
+      "type": 14,
+      "meshes": [
+        "bw_sp_extra_armour_union"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_republican_recruit_helmet",
+      "new_itm": "itm_bw_sp_republican_recruit_helmet",
+      "display_name": "[BW/SP] Republican Recruit Helmet",
+      "type": 12,
+      "meshes": [
+        "bw_sp_republican_helmet_1"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_republican_infantry_helmet",
+      "new_itm": "itm_bw_sp_republican_infantry_helmet",
+      "display_name": "[BW/SP] Republican Syldati Helmet",
+      "type": 12,
+      "meshes": [
+        "bw_sp_republican_helmet_2"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_republican_sergeant_helmet",
+      "new_itm": "itm_bw_sp_republican_sergeant_helmet",
+      "display_name": "[BW/SP] Republican Canorale Helmet",
+      "type": 12,
+      "meshes": [
+        "bw_sp_republican_helmet_3"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_republican_raider_helmet",
+      "new_itm": "itm_bw_sp_republican_raider_helmet",
+      "display_name": "[BW/SP] Republican Servente Helmet",
+      "type": 12,
+      "meshes": [
+        "bw_sp_republican_helmet_4"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_republican_syldati_helmet",
+      "new_itm": "itm_bw_sp_republican_syldati_helmet",
+      "display_name": "[BW/SP] Republican Syldati Helmet",
+      "type": 12,
+      "meshes": [
+        "bw_sp_republican_helmet_5"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_republican_servente_helmet",
+      "new_itm": "itm_bw_sp_republican_servente_helmet",
+      "display_name": "[BW/SP] Republican Servente Helmet",
+      "type": 12,
+      "meshes": [
+        "bw_sp_republican_helmet_6"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_republican_mastri_helmet",
+      "new_itm": "itm_bw_sp_republican_mastri_helmet",
+      "display_name": "[BW/SP] Republican Mastri Helmet",
+      "type": 12,
+      "meshes": [
+        "bw_sp_republican_helmet_6_eyeslot"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_republican_guard_helmet",
+      "new_itm": "itm_bw_sp_republican_guard_helmet",
+      "display_name": "[BW/SP] Republican Vardina Guarde Helmet",
+      "type": 12,
+      "meshes": [
+        "bw_sp_republican_helmet_7"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_republican_guard_helmet_2",
+      "new_itm": "itm_bw_sp_republican_guard_helmet_2",
+      "display_name": "[BW/SP] Republican Vardina Guarde Helmet",
+      "type": 12,
+      "meshes": [
+        "bw_sp_republican_helmet_8"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_republican_castle_guard_helmet",
+      "new_itm": "itm_bw_sp_republican_castle_guard_helmet",
+      "display_name": "[BW/SP] Republican Caratri Guarde Helmet",
+      "type": 12,
+      "meshes": [
+        "bw_sp_republican_helmet_9"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_republican_hall_guard_helmet",
+      "new_itm": "itm_bw_sp_republican_hall_guard_helmet",
+      "display_name": "[BW/SP] Republican Bellemeria Guarde Helmet",
+      "type": 12,
+      "meshes": [
+        "bw_sp_republican_helmet_10"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_republican_notte_helmet",
+      "new_itm": "itm_bw_sp_republican_notte_helmet",
+      "display_name": "[BW/SP] Republican Notte Helmet",
+      "type": 12,
+      "meshes": [
+        "bw_sp_republican_helmet_10_eyeslot"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_republican_cavalry_helmet",
+      "new_itm": "itm_bw_sp_republican_cavalry_helmet",
+      "display_name": "[BW/SP] Republican Cavalry Helmet",
+      "type": 12,
+      "meshes": [
+        "bw_sp_republican_senur_helmet_1"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_republican_officer_helmet",
+      "new_itm": "itm_bw_sp_republican_officer_helmet",
+      "display_name": "[BW/SP] Republican Senur Helmet",
+      "type": 12,
+      "meshes": [
+        "bw_sp_republican_senur_helmet_2"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_republican_aux_helmet_1",
+      "new_itm": "itm_bw_sp_republican_aux_helmet_1",
+      "display_name": "[BW/SP] Republican Vencudi Helmet",
+      "type": 12,
+      "meshes": [
+        "bw_sp_republican_vencudi_helmet_3"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_republican_aux_helmet_2",
+      "new_itm": "itm_bw_sp_republican_aux_helmet_2",
+      "display_name": "[BW/SP] Republican Vencudi Helmet",
+      "type": 12,
+      "meshes": [
+        "bw_sp_republican_vencudi_helmet_2"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_republican_aux_helmet_3",
+      "new_itm": "itm_bw_sp_republican_aux_helmet_3",
+      "display_name": "[BW/SP] Republican Vencudi Helmet",
+      "type": 12,
+      "meshes": [
+        "bw_sp_republican_vencudi_helmet_1"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_republican_noble_helmet",
+      "new_itm": "itm_bw_sp_republican_noble_helmet",
+      "display_name": "[BW/SP] Republican Noble Helmet",
+      "type": 12,
+      "meshes": [
+        "bw_sp_republican_noble_helmet_2"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_republican_noble_helmet_2",
+      "new_itm": "itm_bw_sp_republican_noble_helmet_2",
+      "display_name": "[BW/SP] Republican Noble Helmet",
+      "type": 12,
+      "meshes": [
+        "bw_sp_republican_noble_helmet_1"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_republican_doge_helmet",
+      "new_itm": "itm_bw_sp_republican_doge_helmet",
+      "display_name": "[BW/SP] Doge Helmet",
+      "type": 12,
+      "meshes": [
+        "bw_sp_republican_doge_helmet"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_republican_armour",
+      "new_itm": "itm_bw_sp_republican_armour",
+      "display_name": "[BW/SP] Republican Armour",
+      "type": 13,
+      "meshes": [
+        "bw_sp_republican_armour"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_republican_armour_officer",
+      "new_itm": "itm_bw_sp_republican_armour_officer",
+      "display_name": "[BW/SP] Republican Officer Armour",
+      "type": 13,
+      "meshes": [
+        "bw_sp_republican_armour_officer"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_republican_armour_doge",
+      "new_itm": "itm_bw_sp_republican_armour_doge",
+      "display_name": "[BW/SP] Doge Armour",
+      "type": 13,
+      "meshes": [
+        "bw_sp_republican_armour_doge"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_republican_servo_spider_uniform",
+      "new_itm": "itm_bw_sp_republican_servo_spider_uniform",
+      "display_name": "[BW/SP] Republican Spider Cavalry Uniform",
+      "type": 13,
+      "meshes": [
+        "bw_sp_republican_spider_uniform"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_republican_gloves",
+      "new_itm": "itm_bw_sp_republican_gloves",
+      "display_name": "[BW/SP] Republican Gloves",
+      "type": 15,
+      "meshes": [
+        "bw_sp_republican_white_gloves_L"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_republican_gloves_2",
+      "new_itm": "itm_bw_sp_republican_gloves_2",
+      "display_name": "[BW/SP] Republican Gloves",
+      "type": 15,
+      "meshes": [
+        "bw_sp_republican_buff_gloves_L"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_servo_cav_gauntlets",
+      "new_itm": "itm_bw_sp_servo_cav_gauntlets",
+      "display_name": "[BW/SP] Republican Spider Gloves",
+      "type": 15,
+      "meshes": [
+        "bw_sp_republican_gloves_noble_L"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_extra_armour_republican",
+      "new_itm": "itm_bw_sp_extra_armour_republican",
+      "display_name": "[BW/SP] Republican Extra Armour Plate",
+      "type": 14,
+      "meshes": [
+        "bw_sp_extra_armour_republican"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_throd_helmet",
+      "new_itm": "itm_bw_sp_throd_helmet",
+      "display_name": "[BW/SP] Throd Helmet",
+      "type": 12,
+      "meshes": [
+        "bw_sp_throd_church_helmet"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_throd_helmet_black",
+      "new_itm": "itm_bw_sp_throd_helmet_black",
+      "display_name": "[BW/SP] Black Throd Helmet",
+      "type": 12,
+      "meshes": [
+        "bw_sp_throd_church_helmet_black"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_throd_pickelhaube",
+      "new_itm": "itm_bw_sp_throd_pickelhaube",
+      "display_name": "[BW/SP] Throd Pickelhaube",
+      "type": 12,
+      "meshes": [
+        "bw_sp_pickelhaube_throd"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_empty_one_pickelhaube",
+      "new_itm": "itm_bw_sp_empty_one_pickelhaube",
+      "display_name": "[BW/SP] Empty Ones Helmet",
+      "type": 12,
+      "meshes": [
+        "bw_sp_pickelhaube_cult"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_throd_hood",
+      "new_itm": "itm_bw_sp_throd_hood",
+      "display_name": "[BW/SP] Cultist Light Hood",
+      "type": 12,
+      "meshes": [
+        "bw_sp_throd_hood"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_throd_hood_2",
+      "new_itm": "itm_bw_sp_throd_hood_2",
+      "display_name": "[BW/SP] Cultist Horned Hood",
+      "type": 12,
+      "meshes": [
+        "bw_sp_throd_hood_2"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_throd_hood_3",
+      "new_itm": "itm_bw_sp_throd_hood_3",
+      "display_name": "[BW/SP] Cultist Heavy Horned Hood",
+      "type": 12,
+      "meshes": [
+        "bw_sp_throd_hood_3"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_throd_hood_theocracy",
+      "new_itm": "itm_bw_sp_throd_hood_theocracy",
+      "display_name": "[BW/SP] Theocracy Hood",
+      "type": 12,
+      "meshes": [
+        "bw_sp_throd_hood_theocracy"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_throd_hood_god",
+      "new_itm": "itm_bw_sp_throd_hood_god",
+      "display_name": "[BW/SP] Throd Hood",
+      "type": 12,
+      "meshes": [
+        "bw_sp_throd_hood_god"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_throd_church_guard_1",
+      "new_itm": "itm_bw_sp_throd_church_guard_1",
+      "display_name": "[BW/SP] Throd Church Armour",
+      "type": 13,
+      "meshes": [
+        "bw_sp_throd_church_guard_1"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_throd_church_guard_2",
+      "new_itm": "itm_bw_sp_throd_church_guard_2",
+      "display_name": "[BW/SP] Throd Church Armour",
+      "type": 13,
+      "meshes": [
+        "bw_sp_throd_church_guard_2"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_throd_church_guard_3",
+      "new_itm": "itm_bw_sp_throd_church_guard_3",
+      "display_name": "[BW/SP] Throd Church Armour",
+      "type": 13,
+      "meshes": [
+        "bw_sp_throd_church_guard_3"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_throd_robe_black",
+      "new_itm": "itm_bw_sp_throd_robe_black",
+      "display_name": "[BW/SP] Robe",
+      "type": 13,
+      "meshes": [
+        "bw_sp_throd_robe_black"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_throd_robe_grey",
+      "new_itm": "itm_bw_sp_throd_robe_grey",
+      "display_name": "[BW/SP] Robe",
+      "type": 13,
+      "meshes": [
+        "bw_sp_throd_robe_grey"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_throd_robe_purple",
+      "new_itm": "itm_bw_sp_throd_robe_purple",
+      "display_name": "[BW/SP] Robe",
+      "type": 13,
+      "meshes": [
+        "bw_sp_throd_robe_purple"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_throd_robe_armoured",
+      "new_itm": "itm_bw_sp_throd_robe_armoured",
+      "display_name": "[BW/SP] Armoured Robe",
+      "type": 13,
+      "meshes": [
+        "bw_sp_throd_robe_armoured"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_throd_robe_armoured_2",
+      "new_itm": "itm_bw_sp_throd_robe_armoured_2",
+      "display_name": "[BW/SP] Armoured Robe",
+      "type": 13,
+      "meshes": [
+        "bw_sp_throd_robe_armoured_2"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_throd_robe_armoured_heavy_1",
+      "new_itm": "itm_bw_sp_throd_robe_armoured_heavy_1",
+      "display_name": "[BW/SP] Heavy Armoured Robe",
+      "type": 13,
+      "meshes": [
+        "bw_sp_throd_robe_armoured_heavy_1"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_throd_robe_armoured_heavy_2",
+      "new_itm": "itm_bw_sp_throd_robe_armoured_heavy_2",
+      "display_name": "[BW/SP] Heavy Armoured Robe",
+      "type": 13,
+      "meshes": [
+        "bw_sp_throd_robe_armoured_heavy_2"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_throd_robe_theocracy",
+      "new_itm": "itm_bw_sp_throd_robe_theocracy",
+      "display_name": "[BW/SP] Theocracy Robe",
+      "type": 13,
+      "meshes": [
+        "bw_sp_throd_robe_theocracy"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_throd_robe_skull",
+      "new_itm": "itm_bw_sp_throd_robe_skull",
+      "display_name": "[BW/SP] Skull Robe",
+      "type": 13,
+      "meshes": [
+        "bw_sp_throd_robe_skull"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_throd_robe_cornucopia",
+      "new_itm": "itm_bw_sp_throd_robe_cornucopia",
+      "display_name": "[BW/SP] Throd Robe",
+      "type": 13,
+      "meshes": [
+        "bw_sp_throd_robe_cornucopia"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_throd_robe_god",
+      "new_itm": "itm_bw_sp_throd_robe_god",
+      "display_name": "[BW/SP] Throd Robe",
+      "type": 13,
+      "meshes": [
+        "bw_sp_throd_robe_god"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_throd_gauntlets",
+      "new_itm": "itm_bw_sp_throd_gauntlets",
+      "display_name": "[BW/SP] Throd Gauntlets",
+      "type": 15,
+      "meshes": [
+        "bw_sp_throd_gauntlets_L"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_rucksack_throd",
+      "new_itm": "itm_bw_sp_rucksack_throd",
+      "display_name": "[BW/SP] Rucksack",
+      "type": 14,
+      "meshes": [
+        "bw_sp_rucksack_throd"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_extra_armour_throd",
+      "new_itm": "itm_bw_sp_extra_armour_throd",
+      "display_name": "[BW/SP] Throd Extra Armour Plate",
+      "type": 14,
+      "meshes": [
+        "bw_sp_extra_armour"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_extra_armour_cult",
+      "new_itm": "itm_bw_sp_extra_armour_cult",
+      "display_name": "[BW/SP] Cultist Extra Armour Plate",
+      "type": 14,
+      "meshes": [
+        "bw_sp_extra_armour_cult"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_nomen_robe_1",
+      "new_itm": "itm_bw_sp_nomen_robe_1",
+      "display_name": "[BW/SP] Noman Robe",
+      "type": 13,
+      "meshes": [
+        "bw_sp_cultist_robes_1"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_nomen_robe_2",
+      "new_itm": "itm_bw_sp_nomen_robe_2",
+      "display_name": "[BW/SP] Noman Disciple Robe",
+      "type": 13,
+      "meshes": [
+        "bw_sp_cultist_robes_2"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_nomen_robe_3",
+      "new_itm": "itm_bw_sp_nomen_robe_3",
+      "display_name": "[BW/SP] Noman Gore Robe",
+      "type": 13,
+      "meshes": [
+        "bw_sp_cult_robe_special"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_nomen_robe_4",
+      "new_itm": "itm_bw_sp_nomen_robe_4",
+      "display_name": "[BW/SP] Noman Rich Robe",
+      "type": 13,
+      "meshes": [
+        "bw_sp_elite_cult_robe1"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_nomen_robe_5",
+      "new_itm": "itm_bw_sp_nomen_robe_5",
+      "display_name": "[BW/SP] Noman Archbishop Robe",
+      "type": 13,
+      "meshes": [
+        "bw_sp_elite_cult_robe2"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_nomen_robe_6",
+      "new_itm": "itm_bw_sp_nomen_robe_6",
+      "display_name": "[BW/SP] Noman Miasma Robe",
+      "type": 13,
+      "meshes": [
+        "bw_sp_necro_robe2"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_ashmaker_gas_mask",
+      "new_itm": "itm_bw_sp_ashmaker_gas_mask",
+      "display_name": "[BW/SP] Ashmaker Gas Mask",
+      "type": 12,
+      "meshes": [
+        "bw_sp_ashmaker_gas_mask"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_ashmaker_robe",
+      "new_itm": "itm_bw_sp_ashmaker_robe",
+      "display_name": "[BW/SP] Ashmaker Robe",
+      "type": 13,
+      "meshes": [
+        "bw_sp_ashmaker_robe"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_flamethrower_backpack_ashmaker",
+      "new_itm": "itm_bw_sp_flamethrower_backpack_ashmaker",
+      "display_name": "[BW/SP] Flamethrower Backpack",
+      "type": 14,
+      "meshes": [
+        "bw_sp_ashmaker_backpack",
+        "bw_sp_ashmaker_backpack"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_candle_bandana_red",
+      "new_itm": "itm_bw_sp_candle_bandana_red",
+      "display_name": "[BW/SP] Red Candle Mask",
+      "type": 12,
+      "meshes": [
+        "bw_sp_red_candle_mask"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_candle_bandana_blue",
+      "new_itm": "itm_bw_sp_candle_bandana_blue",
+      "display_name": "[BW/SP] Blue Candle Mask",
+      "type": 12,
+      "meshes": [
+        "bw_sp_blue_candle_mask"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_candle_bandana_black",
+      "new_itm": "itm_bw_sp_candle_bandana_black",
+      "display_name": "[BW/SP] Black Candle Mask",
+      "type": 12,
+      "meshes": [
+        "bw_sp_black_candle_mask"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_candle_outfit_red",
+      "new_itm": "itm_bw_sp_candle_outfit_red",
+      "display_name": "[BW/SP] Red Candle Outfit",
+      "type": 13,
+      "meshes": [
+        "bw_sp_red_candle_uniform"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_candle_outfit_blue",
+      "new_itm": "itm_bw_sp_candle_outfit_blue",
+      "display_name": "[BW/SP] Blue Candle Outfit",
+      "type": 13,
+      "meshes": [
+        "bw_sp_blue_candle_uniform"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_candle_outfit_black",
+      "new_itm": "itm_bw_sp_candle_outfit_black",
+      "display_name": "[BW/SP] Black Candle Outfit",
+      "type": 13,
+      "meshes": [
+        "bw_sp_black_candle_uniform"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_candle_outfit_black_2",
+      "new_itm": "itm_bw_sp_candle_outfit_black_2",
+      "display_name": "[BW/SP] Black Candle Rider Outfit",
+      "type": 13,
+      "meshes": [
+        "bw_sp_black_candle_uniform_2"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_candle_armour_black",
+      "new_itm": "itm_bw_sp_candle_armour_black",
+      "display_name": "[BW/SP] Black Candle Armour",
+      "type": 13,
+      "meshes": [
+        "bw_sp_black_candle_armour"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_blackgod_knight_helmet",
+      "new_itm": "itm_bw_sp_blackgod_knight_helmet",
+      "display_name": "[BW/SP] Blackgod Helmet",
+      "type": 12,
+      "meshes": [
+        "bw_sp_blackgod_knight_helmet"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_blackgod_knight",
+      "new_itm": "itm_bw_sp_blackgod_knight",
+      "display_name": "[BW/SP] Blackgod Knight",
+      "type": 13,
+      "meshes": [
+        "bw_sp_blackgod_knight"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_blackgod_knight_gauntlets",
+      "new_itm": "itm_bw_sp_blackgod_knight_gauntlets",
+      "display_name": "[BW/SP] Night Raider Gauntlets",
+      "type": 15,
+      "meshes": [
+        "bw_sp_blackgod_knight_gauntlets_L"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_gas_mask",
+      "new_itm": "itm_bw_sp_gas_mask",
+      "display_name": "[BW/SP] Gas Mask",
+      "type": 12,
+      "meshes": [
+        "bw_sp_gas_mask"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_goggles_1",
+      "new_itm": "itm_bw_sp_goggles_1",
+      "display_name": "[BW/SP] Goggles",
+      "type": 12,
+      "meshes": [
+        "bw_sp_goggles_1"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_goggles_2",
+      "new_itm": "itm_bw_sp_goggles_2",
+      "display_name": "[BW/SP] Goggles (No Lenses)",
+      "type": 12,
+      "meshes": [
+        "bw_sp_goggles_2"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_upgrade_sand_goggle",
+      "new_itm": "itm_bw_sp_upgrade_sand_goggle",
+      "display_name": "[BW/SP] Googles",
+      "type": 12,
+      "meshes": [
+        "bw_sp_upgrade_sand_goggles"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_jackal_helm_1b",
+      "new_itm": "itm_bw_sp_jackal_helm_1b",
+      "display_name": "[BW/SP] Jackal Hood with Goggles",
+      "type": 12,
+      "meshes": [
+        "bw_sp_jackal_helm_1b"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_vintage_helm",
+      "new_itm": "itm_bw_sp_vintage_helm",
+      "display_name": "[BW/SP] Goggle Helmet",
+      "type": 12,
+      "meshes": [
+        "bw_sp_vintage_helm"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_galvae_revolver",
+      "new_itm": "itm_bw_sp_galvae_revolver",
+      "display_name": "[BW/SP] Galvae Gass Revolver",
+      "type": 16,
+      "meshes": [
+        "bw_sp_rastgasser",
+        "bw_sp_pistol_holster1"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_common_revolver_4",
+      "new_itm": "itm_bw_sp_common_revolver_4",
+      "display_name": "[BW/SP] Ser Revolver",
+      "type": 16,
+      "meshes": [
+        "bw_sp_gasser",
+        "bw_sp_pistol_holster1"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_common_revolver_18",
+      "new_itm": "itm_bw_sp_common_revolver_18",
+      "display_name": "[BW/SP] Corv Crawler Revolver",
+      "type": 16,
+      "meshes": [
+        "bw_sp_colt_walker",
+        "bw_sp_pistol_holster1"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_special_revolver_2",
+      "new_itm": "itm_bw_sp_special_revolver_2",
+      "display_name": "[BW/SP] Brass Heirloom Corv Revolver",
+      "type": 16,
+      "meshes": [
+        "bw_sp_colt1892_heirloom",
+        "bw_sp_pistol_holster1"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_throd_sniper",
+      "new_itm": "itm_bw_sp_throd_sniper",
+      "display_name": "[BW/SP] Theocracy Sniper Rifle",
+      "type": 17,
+      "meshes": [
+        "bw_sp_metford_sniper_throd"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_throd_sniper_blessed",
+      "new_itm": "itm_bw_sp_throd_sniper_blessed",
+      "display_name": "[BW/SP] Theocracy Blessed Sniper Rifle",
+      "type": 17,
+      "meshes": [
+        "bw_sp_metford_sniper_fancy"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_mg_gatling_cannon",
+      "new_itm": "itm_bw_sp_mg_gatling_cannon",
+      "display_name": "[BW/SP] HMG",
+      "type": 17,
+      "meshes": [
+        "bw_sp_maxim"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_mg_auto_cannon",
+      "new_itm": "itm_bw_sp_mg_auto_cannon",
+      "display_name": "[BW/SP] HMG",
+      "type": 17,
+      "meshes": [
+        "bw_sp_type_3"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_flamethrower_ashmaker",
+      "new_itm": "itm_bw_sp_flamethrower_ashmaker",
+      "display_name": "[BW/SP] Ashmaker Flamethrower",
+      "type": 17,
+      "meshes": [
+        "bw_sp_ash_flamethrower"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_grenade_dyna",
+      "new_itm": "itm_bw_sp_grenade_dyna",
+      "display_name": "[BW/SP] Dynamite Stick",
+      "type": 10,
+      "meshes": [
+        "bw_sp_dyna",
+        "bw_sp_dyna",
+        "bw_sp_dyna"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_grenade_molotov_ashmaker",
+      "new_itm": "itm_bw_sp_grenade_molotov_ashmaker",
+      "display_name": "[BW/SP] Ashmaker Firebomb",
+      "type": 10,
+      "meshes": [
+        "bw_sp_ashmaker_molotov",
+        "bw_sp_ashmaker_molotov",
+        "bw_sp_ashmaker_molotov"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_hammer_big",
+      "new_itm": "itm_bw_sp_hammer_big",
+      "display_name": "[BW/SP] Big Hammer",
+      "type": 2,
+      "meshes": [
+        "bw_sp_hammer_big"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_sledgehammer_small",
+      "new_itm": "itm_bw_sp_sledgehammer_small",
+      "display_name": "[BW/SP] Small Sledgehammer",
+      "type": 2,
+      "meshes": [
+        "bw_sp_sledgehammer_small"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_sledgehammer",
+      "new_itm": "itm_bw_sp_sledgehammer",
+      "display_name": "[BW/SP] Sledgehammer",
+      "type": 3,
+      "meshes": [
+        "bw_sp_sledgehammer"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_giant_hammer",
+      "new_itm": "itm_bw_sp_giant_hammer",
+      "display_name": "[BW/SP] Giant Hammer",
+      "type": 3,
+      "meshes": [
+        "bw_sp_giant_hammer"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_throd_dagger_1",
+      "new_itm": "itm_bw_sp_throd_dagger_1",
+      "display_name": "[BW/SP] Ritual Dagger",
+      "type": 2,
+      "meshes": [
+        "bw_sp_uniquedagger"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_miasma_pick",
+      "new_itm": "itm_bw_sp_miasma_pick",
+      "display_name": "[BW/SP] Miasma Pick",
+      "type": 3,
+      "meshes": [
+        "bw_sp_crowbill"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_ashmaker_war_club",
+      "new_itm": "itm_bw_sp_ashmaker_war_club",
+      "display_name": "[BW/SP] Ashmaker War Club",
+      "type": 2,
+      "meshes": [
+        "bw_sp_ashmaker_war_club"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_lance_throd",
+      "new_itm": "itm_bw_sp_lance_throd",
+      "display_name": "[BW/SP] Throd Lance",
+      "type": 4,
+      "meshes": [
+        "bw_sp_lance_throd"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_throd_flag",
+      "new_itm": "itm_bw_sp_throd_flag",
+      "display_name": "[BW/SP] Theocracy of Throd Flag",
+      "type": 4,
+      "meshes": [
+        "bw_sp_throd_flag"
+      ]
+    },
+    {
+      "source_mod": "[BW/SP]",
+      "orig_itm": "itm_throd_shield",
+      "new_itm": "itm_bw_sp_throd_shield",
+      "display_name": "[BW/SP] Throd Shield",
+      "type": 7,
+      "meshes": [
+        "bw_sp_throd_shield"
+      ]
+    }
+  ]
+}

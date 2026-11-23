@@ -1,0 +1,309 @@
+{
+  "portable_rebuilt": true,
+  "troops": {
+    "khergit_tribesman": {
+      "name": "Redrock Prospector",
+      "plural": "Redrock Prospectors",
+      "mode": "replace_all",
+      "mounted": false,
+      "min_level": 4,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "gloves"
+      ],
+      "wp_expr": "wp_one_handed(60) | wp_two_handed(60) | wp_polearm(60) | wp_firearm(60) | wp_throwing(70)",
+      "items": [
+        "itm_kherg_t1_shirt_a",
+        "itm_kherg_t1_shirt_d",
+        "itm_kherg_t1_shirt_c",
+        "itm_kherg_t1_straw_hat",
+        "itm_kherg_t1_brown_hat",
+        "itm_kherg_t1_small_sombrero",
+        "itm_kherg_prospector_boots",
+        "itm_kherg_boot_pistol",
+        "itm_kherg_cartridges_ammo",
+        "itm_pickaxe",
+        "itm_inns_bw_shovel_short",
+        "itm_inns_bw_flashlight"
+      ]
+    },
+    "khergit_skirmisher": {
+      "name": "Badlands Outrider",
+      "plural": "Badlands Outriders",
+      "mode": "replace_all",
+      "mounted": false,
+      "min_level": 9,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "gloves"
+      ],
+      "wp_expr": "wp_one_handed(75) | wp_two_handed(75) | wp_polearm(70) | wp_firearm(90) | wp_throwing(80)",
+      "items": [
+        "itm_kherg_t2_shirt_b",
+        "itm_kherg_t2_poncho_b",
+        "itm_kherg_t2_shirt_e",
+        "itm_kherg_t2_straw_bandana",
+        "itm_kherg_t2_brown_bandana",
+        "itm_kherg_t2_banded_hat",
+        "itm_kherg_prospector_boots",
+        "itm_kherg_cowboy_boots",
+        "itm_kherg_winchester_shorty",
+        "itm_kherg_cartridges_ammo",
+        "itm_wf_iron_tomahawk"
+      ]
+    },
+    "khergit_horseman": {
+      "name": "Tomb-Claim Clockwork Skeleton Rider",
+      "plural": "Tomb-Claim Clockwork Skeleton Riders",
+      "mode": "replace_all",
+      "mounted": true,
+      "min_level": 15,
+      "min_riding": 3,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "gloves",
+        "horse",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "shield"
+      ],
+      "wp_expr": "wp_one_handed(95) | wp_two_handed(85) | wp_polearm(90) | wp_firearm(125) | wp_throwing(95)",
+      "items": [
+        "itm_k3_clockwork_skel_steed_t3",
+        "itm_kherg_t3_open_coat_br",
+        "itm_kherg_t3_open_coat_blk",
+        "itm_kherg_t3_closed_coat_br",
+        "itm_kherg_t3_mechanic_br",
+        "itm_kherg_tomb_slouch_hat",
+        "itm_kherg_tomb_sq_sombrero",
+        "itm_kherg_tomb_sombrero",
+        "itm_inns_bw_brassknuckles",
+        "itm_kherg_cowboy_boots",
+        "itm_kherg_winchester_carbine",
+        "itm_kherg_spencer_carbine",
+        "itm_kherg_cartridges_ammo",
+        "itm_k3_western_bolas",
+        "itm_wf_cavalry_sabre_b"
+      ]
+    },
+    "khergit_horse_archer": {
+      "name": "Sharps Buffalo Heavy Marksman",
+      "plural": "Sharps Buffalo Heavy Marksmen",
+      "mode": "replace_all",
+      "mounted": false,
+      "min_level": 19,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "gloves",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield"
+      ],
+      "wp_expr": "wp_one_handed(100) | wp_two_handed(90) | wp_polearm(85) | wp_firearm(160)",
+      "items": [
+        "itm_kherg_t3_open_coat_blk",
+        "itm_kherg_t3_closed_coat_br",
+        "itm_kherg_marshal_duster_blk",
+        "itm_kherg_tomb_slouch_hat",
+        "itm_kherg_marshal_black_hat",
+        "itm_kherg_marshal_iron_bandana",
+        "itm_kherg_cavalry_gloves",
+        "itm_kherg_cowboy_boots",
+        "itm_kherg_outlaw_boots",
+        "itm_k3_sharps_buffalo_sniper",
+        "itm_kherg_sharps_rifle",
+        "itm_kherg_cartridges_ammo",
+        "itm_wf_bowie",
+        "itm_wf_machete3"
+      ]
+    },
+    "khergit_veteran_horse_archer": {
+      "name": "Ghost-Town Marshal",
+      "plural": "Ghost-Town Marshals",
+      "mode": "replace_all",
+      "mounted": false,
+      "min_level": 25,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "gloves",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield"
+      ],
+      "wp_expr": "wp_one_handed(135) | wp_two_handed(115) | wp_polearm(110) | wp_firearm(190)",
+      "items": [
+        "itm_kherg_marshal_black_coat",
+        "itm_kherg_marshal_armored_coat",
+        "itm_kherg_marshal_iron_poncho",
+        "itm_kherg_outlaw_sheriff_coat",
+        "itm_kherg_marshal_black_hat",
+        "itm_kherg_marshal_cowboy_mask",
+        "itm_kherg_marshal_iron_bandana",
+        "itm_kherg_marshal_gloves",
+        "itm_gothic_hv_vampire_gauntlets5",
+        "itm_kherg_outlaw_boots",
+        "itm_gothic_hv_hunter_boots",
+        "itm_k3_sharps_buffalo_sniper",
+        "itm_kherg_winchester_nickel",
+        "itm_kherg_golden_dual_revolvers",
+        "itm_kherg_cartridges_ammo",
+        "itm_kherg_eaglehead_sabre"
+      ]
+    },
+    "khergit_lancer": {
+      "name": "Tombstone Steam-Skeleton Ironclad Cavalry",
+      "plural": "Tombstone Steam-Skeleton Ironclad Cavalries",
+      "mode": "replace_all",
+      "mounted": true,
+      "min_level": 24,
+      "min_riding": 4,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "gloves",
+        "horse",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "shield"
+      ],
+      "wp_expr": "wp_one_handed(130) | wp_two_handed(120) | wp_polearm(125) | wp_firearm(135) | wp_throwing(105)",
+      "items": [
+        "itm_k3_chronomancer_mech_steed_t4",
+        "itm_kherg_marshal_black_coat",
+        "itm_kherg_marshal_armored_coat",
+        "itm_kherg_marshal_iron_poncho",
+        "itm_kherg_marshal_duster_blk",
+        "itm_kherg_marshal_black_hat",
+        "itm_kherg_marshal_iron_bandana",
+        "itm_kherg_marshal_cowboy_mask",
+        "itm_gothic_hv_vampire_gauntlets5",
+        "itm_gothic_hv_hunter_boots",
+        "itm_kherg_outlaw_boots",
+        "itm_kherg_m1897_shotgun",
+        "itm_kherg_shotgun8",
+        "itm_kherg_cartridges_ammo",
+        "itm_kherg_gunstock_club"
+      ]
+    },
+    "khergit_deserter": {
+      "name": "Weird-West Deserter",
+      "plural": "Weird-West Deserters",
+      "mode": "replace_all",
+      "mounted": false,
+      "min_level": 14,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield"
+      ],
+      "wp_expr": "wp_one_handed(85) | wp_two_handed(85) | wp_firearm(115)",
+      "items": [
+        "itm_kherg_t2_shirt_b",
+        "itm_kherg_t3_open_coat_br",
+        "itm_kherg_tomb_slouch_hat",
+        "itm_kherg_t2_brown_bandana",
+        "itm_kherg_cowboy_boots",
+        "itm_kherg_winchester_shorty",
+        "itm_kherg_colt_dragoon",
+        "itm_kherg_cartridges_ammo",
+        "itm_wf_iron_throwing_tomahawks",
+        "itm_wf_machete"
+      ]
+    },
+    "khergit_prison_guard": {
+      "name": "Marshal Jailer",
+      "plural": "Marshal Jailers",
+      "mode": "replace_all",
+      "mounted": false,
+      "min_level": 24,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "gloves",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield"
+      ],
+      "wp_expr": "wp_one_handed(120) | wp_two_handed(115) | wp_firearm(125)",
+      "items": [
+        "itm_kherg_marshal_black_coat",
+        "itm_kherg_marshal_armored_coat",
+        "itm_kherg_outlaw_sheriff_coat",
+        "itm_kherg_marshal_black_hat",
+        "itm_kherg_marshal_cowboy_mask",
+        "itm_gothic_hv_vampire_gauntlets5",
+        "itm_kherg_outlaw_boots",
+        "itm_kherg_m1897_shotgun",
+        "itm_kherg_cartridges_ammo",
+        "itm_wf_ball_warclub"
+      ]
+    },
+    "khergit_castle_guard": {
+      "name": "Tombstone Bastion Marshal",
+      "plural": "Tombstone Bastion Marshals",
+      "mode": "replace_all",
+      "mounted": false,
+      "min_level": 25,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "gloves",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield"
+      ],
+      "wp_expr": "wp_one_handed(125) | wp_two_handed(120) | wp_firearm(145)",
+      "items": [
+        "itm_kherg_marshal_black_coat",
+        "itm_kherg_marshal_armored_coat",
+        "itm_kherg_marshal_iron_poncho",
+        "itm_kherg_marshal_black_hat",
+        "itm_kherg_marshal_iron_bandana",
+        "itm_gothic_hv_vampire_gauntlets5",
+        "itm_gothic_hv_hunter_boots",
+        "itm_kherg_golden_dual_revolvers",
+        "itm_kherg_lemat_revolver",
+        "itm_kherg_cartridges_ammo",
+        "itm_wf_m1862_sabre"
+      ]
+    }
+  }
+}

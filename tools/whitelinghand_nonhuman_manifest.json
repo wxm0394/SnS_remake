@@ -1,0 +1,945 @@
+{
+  "counts": {
+    "items_total": 91,
+    "items_pc": 0,
+    "items_bw": 0,
+    "items_be": 0,
+    "textures": 94,
+    "materials": 64,
+    "meshes": 99
+  },
+  "shader_rewrites": {
+    "skeleton_shader -> standart_shader_skin_nobump_nospec": 21,
+    "specular_shader_skin_bump_high -> specular_shader_skin": 8,
+    "standart_shader_skin_bump_nospec_high -> standart_shader_skin_nobump_nospec": 1,
+    "skeleton_shader -> specular_shader_skin": 1,
+    "standart_shader_bump_nospec_high -> standart_shader_skin_nobump_nospec": 2,
+    "specular_shader_noskin_bump_high -> specular_shader": 1,
+    "specular_shader_noskin_bump_high_Instanced -> specular_shader": 1
+  },
+  "items": [
+    {
+      "source_mod": "WHN",
+      "orig_itm": "itm_lotd_arming_sword",
+      "new_itm": "itm_whn_lotd_arming_sword",
+      "display_name": "[WHN] Aejdarian Arming Sword",
+      "type": 2,
+      "meshes": [
+        "whn_b_long_sword",
+        "whn_scab_longsw_b"
+      ]
+    },
+    {
+      "source_mod": "WHN",
+      "orig_itm": "itm_lotd_broadsword",
+      "new_itm": "itm_whn_lotd_broadsword",
+      "display_name": "[WHN] Aejdarian Broadsword",
+      "type": 3,
+      "meshes": [
+        "whn_broadsword",
+        "whn_scab_broadsword"
+      ]
+    },
+    {
+      "source_mod": "WHN",
+      "orig_itm": "itm_lotd_dagger",
+      "new_itm": "itm_whn_lotd_dagger",
+      "display_name": "[WHN] Aejdarian Dagger",
+      "type": 2,
+      "meshes": [
+        "whn_dagger",
+        "whn_dagger_b_scabbard",
+        "whn_dagger_b",
+        "whn_dagger_b_scabbard"
+      ]
+    },
+    {
+      "source_mod": "WHN",
+      "orig_itm": "itm_lotd_sword_b",
+      "new_itm": "itm_whn_lotd_sword_b",
+      "display_name": "[WHN] Aejdarian Longsword",
+      "type": 2,
+      "meshes": [
+        "whn_long_sword",
+        "whn_scab_longsw_a"
+      ]
+    },
+    {
+      "source_mod": "WHN",
+      "orig_itm": "itm_lotd_nordic_sword",
+      "new_itm": "itm_whn_lotd_nordic_sword",
+      "display_name": "[WHN] Aejdarian Nordeg Sword",
+      "type": 2,
+      "meshes": [
+        "whn_viking_sword",
+        "whn_scab_vikingsw"
+      ]
+    },
+    {
+      "source_mod": "WHN",
+      "orig_itm": "itm_lotd_sword",
+      "new_itm": "itm_whn_lotd_sword",
+      "display_name": "[WHN] Aejdarian Sword",
+      "type": 2,
+      "meshes": [
+        "whn_sword_norman",
+        "whn_sword_norman_scabbard"
+      ]
+    },
+    {
+      "source_mod": "WHN",
+      "orig_itm": "itm_dragonlance",
+      "new_itm": "itm_whn_dragonlance",
+      "display_name": "[WHN] Dragonbane",
+      "type": 4,
+      "meshes": [
+        "whn_dragonlance"
+      ]
+    },
+    {
+      "source_mod": "WHN",
+      "orig_itm": "itm_lotd_greatsword",
+      "new_itm": "itm_whn_lotd_greatsword",
+      "display_name": "[WHN] Dragonfang",
+      "type": 3,
+      "meshes": [
+        "whn_lotd_greatsword"
+      ]
+    },
+    {
+      "source_mod": "WHN",
+      "orig_itm": "itm_lotd_greatsword_enchanted",
+      "new_itm": "itm_whn_lotd_greatsword_enchanted",
+      "display_name": "[WHN] Enchanted Dragonfang",
+      "type": 3,
+      "meshes": [
+        "whn_lotd_greatsword"
+      ]
+    },
+    {
+      "source_mod": "WHN",
+      "orig_itm": "itm_lotd_hammer_enchanted",
+      "new_itm": "itm_whn_lotd_hammer_enchanted",
+      "display_name": "[WHN] Enchanted Hammer of Dhugor",
+      "type": 2,
+      "meshes": [
+        "whn_lotd_hammer"
+      ]
+    },
+    {
+      "source_mod": "WHN",
+      "orig_itm": "itm_lotd_strong_bow_enchanted",
+      "new_itm": "itm_whn_lotd_strong_bow_enchanted",
+      "display_name": "[WHN] Enchanted Lartagiel",
+      "type": 8,
+      "meshes": [
+        "whn_lotd_strong_bow",
+        "whn_lotd_strong_bow_case"
+      ]
+    },
+    {
+      "source_mod": "WHN",
+      "orig_itm": "itm_lotd_staff_b_enchanted",
+      "new_itm": "itm_whn_lotd_staff_b_enchanted",
+      "display_name": "[WHN] Enchanted Staff of Flames",
+      "type": 4,
+      "meshes": [
+        "whn_lotd_staff_b"
+      ]
+    },
+    {
+      "source_mod": "WHN",
+      "orig_itm": "itm_lotd_staff_enchanted",
+      "new_itm": "itm_whn_lotd_staff_enchanted",
+      "display_name": "[WHN] Enchanted Staff of Sabbath ",
+      "type": 4,
+      "meshes": [
+        "whn_lotd_staff"
+      ]
+    },
+    {
+      "source_mod": "WHN",
+      "orig_itm": "itm_lotd_hammer",
+      "new_itm": "itm_whn_lotd_hammer",
+      "display_name": "[WHN] Gargoyle Hammer",
+      "type": 2,
+      "meshes": [
+        "whn_lotd_hammer"
+      ]
+    },
+    {
+      "source_mod": "WHN",
+      "orig_itm": "itm_lotd_sledgehammer_b",
+      "new_itm": "itm_whn_lotd_sledgehammer_b",
+      "display_name": "[WHN] Goblin Sledgehammer",
+      "type": 3,
+      "meshes": [
+        "whn_sledgehammer"
+      ]
+    },
+    {
+      "source_mod": "WHN",
+      "orig_itm": "itm_dragon_shield_blue",
+      "new_itm": "itm_whn_dragon_shield_blue",
+      "display_name": "[WHN] Gordolon Spike",
+      "type": 13,
+      "meshes": [
+        "whn_mer_spn"
+      ]
+    },
+    {
+      "source_mod": "WHN",
+      "orig_itm": "itm_lotd_great_axe",
+      "new_itm": "itm_whn_lotd_great_axe",
+      "display_name": "[WHN] Great Axe",
+      "type": 3,
+      "meshes": [
+        "whn_great_ax"
+      ]
+    },
+    {
+      "source_mod": "WHN",
+      "orig_itm": "itm_demon_cleaver",
+      "new_itm": "itm_whn_demon_cleaver",
+      "display_name": "[WHN] Hellblade",
+      "type": 3,
+      "meshes": [
+        "whn_demon_cleaver"
+      ]
+    },
+    {
+      "source_mod": "WHN",
+      "orig_itm": "itm_holy_hammer",
+      "new_itm": "itm_whn_holy_hammer",
+      "display_name": "[WHN] Judgement",
+      "type": 3,
+      "meshes": [
+        "whn_lotd_maul"
+      ]
+    },
+    {
+      "source_mod": "WHN",
+      "orig_itm": "itm_lotd_strong_bow",
+      "new_itm": "itm_whn_lotd_strong_bow",
+      "display_name": "[WHN] Lartagiel",
+      "type": 8,
+      "meshes": [
+        "whn_lotd_strong_bow",
+        "whn_lotd_strong_bow_case"
+      ]
+    },
+    {
+      "source_mod": "WHN",
+      "orig_itm": "itm_lotd_sword_old",
+      "new_itm": "itm_whn_lotd_sword_old",
+      "display_name": "[WHN] Old Aejdarian Sword",
+      "type": 2,
+      "meshes": [
+        "whn_sword_norman_rusty",
+        "whn_sword_norman_rusty_scabbard"
+      ]
+    },
+    {
+      "source_mod": "WHN",
+      "orig_itm": "itm_lotd_mace",
+      "new_itm": "itm_whn_lotd_mace",
+      "display_name": "[WHN] Pear Mace",
+      "type": 3,
+      "meshes": [
+        "whn_mace_pear"
+      ]
+    },
+    {
+      "source_mod": "WHN",
+      "orig_itm": "itm_lotd_sledgehammer",
+      "new_itm": "itm_whn_lotd_sledgehammer",
+      "display_name": "[WHN] Primitive Sledgehammer",
+      "type": 3,
+      "meshes": [
+        "whn_sledgehammer"
+      ]
+    },
+    {
+      "source_mod": "WHN",
+      "orig_itm": "itm_demon_cleaver_b",
+      "new_itm": "itm_whn_demon_cleaver_b",
+      "display_name": "[WHN] Short Hellblade",
+      "type": 2,
+      "meshes": [
+        "whn_demon_cleaver_b"
+      ]
+    },
+    {
+      "source_mod": "WHN",
+      "orig_itm": "itm_minotaur_armor",
+      "new_itm": "itm_whn_minotaur_armor",
+      "display_name": "[WHN] Archon Robe",
+      "type": 13,
+      "meshes": [
+        "whn_archonrobe"
+      ]
+    },
+    {
+      "source_mod": "WHN",
+      "orig_itm": "itm_lotd_surcoat_over_mail",
+      "new_itm": "itm_whn_lotd_surcoat_over_mail",
+      "display_name": "[WHN] Armor with Surcoat",
+      "type": 13,
+      "meshes": [
+        "whn_surcoat_over_mail_short"
+      ]
+    },
+    {
+      "source_mod": "WHN",
+      "orig_itm": "itm_orc_king_boots",
+      "new_itm": "itm_whn_orc_king_boots",
+      "display_name": "[WHN] Black Orc Boots",
+      "type": 14,
+      "meshes": [
+        "whn_orc_king_boots"
+      ]
+    },
+    {
+      "source_mod": "WHN",
+      "orig_itm": "itm_orc_king_gauntlets",
+      "new_itm": "itm_whn_orc_king_gauntlets",
+      "display_name": "[WHN] Black Orc Gauntlets",
+      "type": 15,
+      "meshes": [
+        "whn_orc_king_gauntlets_L",
+        "whn_orc_king_gauntlets_L"
+      ]
+    },
+    {
+      "source_mod": "WHN",
+      "orig_itm": "itm_black_dress",
+      "new_itm": "itm_whn_black_dress",
+      "display_name": "[WHN] Black Vampire Dress",
+      "type": 13,
+      "meshes": [
+        "whn_black_dress"
+      ]
+    },
+    {
+      "source_mod": "WHN",
+      "orig_itm": "itm_dragon_shield_black",
+      "new_itm": "itm_whn_dragon_shield_black",
+      "display_name": "[WHN] Bloody Shirt",
+      "type": 13,
+      "meshes": [
+        "whn_vampire_velorpoor"
+      ]
+    },
+    {
+      "source_mod": "WHN",
+      "orig_itm": "itm_dragon_shield_red",
+      "new_itm": "itm_whn_dragon_shield_red",
+      "display_name": "[WHN] Cleric Robe",
+      "type": 13,
+      "meshes": [
+        "whn_dmjhlzsxsxh"
+      ]
+    },
+    {
+      "source_mod": "WHN",
+      "orig_itm": "itm_w_vampirearmor1",
+      "new_itm": "itm_whn_w_vampirearmor1",
+      "display_name": "[WHN] Dark Vampire Armor",
+      "type": 13,
+      "meshes": [
+        "whn_dark_mech_armor_two"
+      ]
+    },
+    {
+      "source_mod": "WHN",
+      "orig_itm": "itm_w_vampiredarkboots",
+      "new_itm": "itm_whn_w_vampiredarkboots",
+      "display_name": "[WHN] Dark Vampire Boots",
+      "type": 14,
+      "meshes": [
+        "whn_dark_mech_chain_shoe"
+      ]
+    },
+    {
+      "source_mod": "WHN",
+      "orig_itm": "itm_w_vampirearmor2",
+      "new_itm": "itm_whn_w_vampirearmor2",
+      "display_name": "[WHN] Dark Vampire Female Armor",
+      "type": 13,
+      "meshes": [
+        "whn_dark_mech_female_armour"
+      ]
+    },
+    {
+      "source_mod": "WHN",
+      "orig_itm": "itm_w_vampirearmorgreaves",
+      "new_itm": "itm_whn_w_vampirearmorgreaves",
+      "display_name": "[WHN] Dark Vampire Greaves",
+      "type": 14,
+      "meshes": [
+        "whn_dark_mech_greaves"
+      ]
+    },
+    {
+      "source_mod": "WHN",
+      "orig_itm": "itm_troll_armor",
+      "new_itm": "itm_whn_troll_armor",
+      "display_name": "[WHN] Darkenhoff Undead Boots",
+      "type": 14,
+      "meshes": [
+        "whn_undead_boots"
+      ]
+    },
+    {
+      "source_mod": "WHN",
+      "orig_itm": "itm_vampire_dress_armor",
+      "new_itm": "itm_whn_vampire_dress_armor",
+      "display_name": "[WHN] Darkenhoff Vampire Dress",
+      "type": 13,
+      "meshes": [
+        "whn_queen_dress_two"
+      ]
+    },
+    {
+      "source_mod": "WHN",
+      "orig_itm": "itm_demon_knight_armor",
+      "new_itm": "itm_whn_demon_knight_armor",
+      "display_name": "[WHN] Demon Knight Armor",
+      "type": 13,
+      "meshes": [
+        "whn_demon_knight_armor"
+      ]
+    },
+    {
+      "source_mod": "WHN",
+      "orig_itm": "itm_elf_crown",
+      "new_itm": "itm_whn_elf_crown",
+      "display_name": "[WHN] Dracula Helmet",
+      "type": 12,
+      "meshes": [
+        "whn_flash_levarhelmet"
+      ]
+    },
+    {
+      "source_mod": "WHN",
+      "orig_itm": "itm_tabard_armor_paladin_dragonborn",
+      "new_itm": "itm_whn_tabard_armor_paladin_dragonborn",
+      "display_name": "[WHN] Dragonborn Paladin Armor with Tabard",
+      "type": 13,
+      "meshes": [
+        "whn_tabard_armor_paladin_dragonborn"
+      ]
+    },
+    {
+      "source_mod": "WHN",
+      "orig_itm": "itm_dwarf_coat",
+      "new_itm": "itm_whn_dwarf_coat",
+      "display_name": "[WHN] Dwarven Coat of Plates",
+      "type": 13,
+      "meshes": [
+        "whn_coat_dwarf"
+      ]
+    },
+    {
+      "source_mod": "WHN",
+      "orig_itm": "itm_dwarf_gambeson",
+      "new_itm": "itm_whn_dwarf_gambeson",
+      "display_name": "[WHN] Dwarven Gambeson",
+      "type": 13,
+      "meshes": [
+        "whn_gambeson_dwarf"
+      ]
+    },
+    {
+      "source_mod": "WHN",
+      "orig_itm": "itm_dwarf_apron",
+      "new_itm": "itm_whn_dwarf_apron",
+      "display_name": "[WHN] Dwarven Leather Apron",
+      "type": 13,
+      "meshes": [
+        "whn_leather_apron_dwarf"
+      ]
+    },
+    {
+      "source_mod": "WHN",
+      "orig_itm": "itm_dwarf_coat_red",
+      "new_itm": "itm_whn_dwarf_coat_red",
+      "display_name": "[WHN] Dwarven Red Coat of Plates",
+      "type": 13,
+      "meshes": [
+        "whn_coat_dwarf_red"
+      ]
+    },
+    {
+      "source_mod": "WHN",
+      "orig_itm": "itm_dwarf_shirt",
+      "new_itm": "itm_whn_dwarf_shirt",
+      "display_name": "[WHN] Dwarven Shirt",
+      "type": 13,
+      "meshes": [
+        "whn_shirt_dwarf"
+      ]
+    },
+    {
+      "source_mod": "WHN",
+      "orig_itm": "itm_lotd_leather_jerkin_b",
+      "new_itm": "itm_whn_lotd_leather_jerkin_b",
+      "display_name": "[WHN] Elven Leather Armor",
+      "type": 13,
+      "meshes": [
+        "whn_lotd_leather_jerkin"
+      ]
+    },
+    {
+      "source_mod": "WHN",
+      "orig_itm": "itm_lotd_leather_boots",
+      "new_itm": "itm_whn_lotd_leather_boots",
+      "display_name": "[WHN] Elven Leather Boots",
+      "type": 14,
+      "meshes": [
+        "whn_lotd_leather_boots"
+      ]
+    },
+    {
+      "source_mod": "WHN",
+      "orig_itm": "itm_bugbear_armor",
+      "new_itm": "itm_whn_bugbear_armor",
+      "display_name": "[WHN] Goat Gloves",
+      "type": 15,
+      "meshes": [
+        "whn_goath_f_handR"
+      ]
+    },
+    {
+      "source_mod": "WHN",
+      "orig_itm": "itm_goblin_coat",
+      "new_itm": "itm_whn_goblin_coat",
+      "display_name": "[WHN] Goblin Pelt Coat",
+      "type": 13,
+      "meshes": [
+        "whn_thick_coat_a"
+      ]
+    },
+    {
+      "source_mod": "WHN",
+      "orig_itm": "itm_lotd_heraldic_surcoat_over_mail",
+      "new_itm": "itm_whn_lotd_heraldic_surcoat_over_mail",
+      "display_name": "[WHN] Heraldic Armor with Surcoat",
+      "type": 13,
+      "meshes": [
+        "whn_heraldic_surcoat_over_mail_short"
+      ]
+    },
+    {
+      "source_mod": "WHN",
+      "orig_itm": "itm_lotd_great_helmet",
+      "new_itm": "itm_whn_lotd_great_helmet",
+      "display_name": "[WHN] Holy Great Helmet",
+      "type": 12,
+      "meshes": [
+        "whn_great_helm_a"
+      ]
+    },
+    {
+      "source_mod": "WHN",
+      "orig_itm": "itm_w_vampirehunt_coat",
+      "new_itm": "itm_whn_w_vampirehunt_coat",
+      "display_name": "[WHN] Hunter Coat",
+      "type": 13,
+      "meshes": [
+        "whn_vamph"
+      ]
+    },
+    {
+      "source_mod": "WHN",
+      "orig_itm": "itm_lotd_leather_armor",
+      "new_itm": "itm_whn_lotd_leather_armor",
+      "display_name": "[WHN] Leather Armor",
+      "type": 13,
+      "meshes": [
+        "whn_lthr_armor_a"
+      ]
+    },
+    {
+      "source_mod": "WHN",
+      "orig_itm": "itm_lotd_leather_jerkin",
+      "new_itm": "itm_whn_lotd_leather_jerkin",
+      "display_name": "[WHN] Leather Jerkin",
+      "type": 13,
+      "meshes": [
+        "whn_leather_jerkin"
+      ]
+    },
+    {
+      "source_mod": "WHN",
+      "orig_itm": "itm_lotd_mail_with_tunic_blue",
+      "new_itm": "itm_whn_lotd_mail_with_tunic_blue",
+      "display_name": "[WHN] Mail with Blue Tunic",
+      "type": 13,
+      "meshes": [
+        "whn_arena_armorB_new"
+      ]
+    },
+    {
+      "source_mod": "WHN",
+      "orig_itm": "itm_lotd_mail_with_tunic_yellow",
+      "new_itm": "itm_whn_lotd_mail_with_tunic_yellow",
+      "display_name": "[WHN] Mail with Yellow Tunic",
+      "type": 13,
+      "meshes": [
+        "whn_arena_armorY_new"
+      ]
+    },
+    {
+      "source_mod": "WHN",
+      "orig_itm": "itm_sorcerer_robe_b",
+      "new_itm": "itm_whn_sorcerer_robe_b",
+      "display_name": "[WHN] Master Sorcerer Robe",
+      "type": 13,
+      "meshes": [
+        "whn_sorcerer_robe_b"
+      ]
+    },
+    {
+      "source_mod": "WHN",
+      "orig_itm": "itm_w_mummy_dress",
+      "new_itm": "itm_whn_w_mummy_dress",
+      "display_name": "[WHN] Mummy Dress",
+      "type": 13,
+      "meshes": [
+        "whn_steam_linen_tunic_five"
+      ]
+    },
+    {
+      "source_mod": "WHN",
+      "orig_itm": "itm_w_nematosdress",
+      "new_itm": "itm_whn_w_nematosdress",
+      "display_name": "[WHN] Nematos Dress",
+      "type": 13,
+      "meshes": [
+        "whn_vampire_coat"
+      ]
+    },
+    {
+      "source_mod": "WHN",
+      "orig_itm": "itm_dragonborn_armor_black",
+      "new_itm": "itm_whn_dragonborn_armor_black",
+      "display_name": "[WHN] Nosferatu Armor",
+      "type": 13,
+      "meshes": [
+        "whn_nosferatu_armor"
+      ]
+    },
+    {
+      "source_mod": "WHN",
+      "orig_itm": "itm_orc_boots",
+      "new_itm": "itm_whn_orc_boots",
+      "display_name": "[WHN] Orc Boots",
+      "type": 14,
+      "meshes": [
+        "whn_bear_boots"
+      ]
+    },
+    {
+      "source_mod": "WHN",
+      "orig_itm": "itm_orc_gauntlets",
+      "new_itm": "itm_whn_orc_gauntlets",
+      "display_name": "[WHN] Orc Gauntlets",
+      "type": 15,
+      "meshes": [
+        "whn_beargauntlets_L",
+        "whn_beargauntlets_L"
+      ]
+    },
+    {
+      "source_mod": "WHN",
+      "orig_itm": "itm_orc_champion_armor",
+      "new_itm": "itm_whn_orc_champion_armor",
+      "display_name": "[WHN] Orcish Champion Armor",
+      "type": 13,
+      "meshes": [
+        "whn_bear_warrior"
+      ]
+    },
+    {
+      "source_mod": "WHN",
+      "orig_itm": "itm_orc_champion_helmet",
+      "new_itm": "itm_whn_orc_champion_helmet",
+      "display_name": "[WHN] Orcish Champion Helmet",
+      "type": 12,
+      "meshes": [
+        "whn_orc_helmet"
+      ]
+    },
+    {
+      "source_mod": "WHN",
+      "orig_itm": "itm_orc_king_armor",
+      "new_itm": "itm_whn_orc_king_armor",
+      "display_name": "[WHN] Orcish King Armor",
+      "type": 13,
+      "meshes": [
+        "whn_orc_king"
+      ]
+    },
+    {
+      "source_mod": "WHN",
+      "orig_itm": "itm_orc_king_robe",
+      "new_itm": "itm_whn_orc_king_robe",
+      "display_name": "[WHN] Orcish King Robe",
+      "type": 13,
+      "meshes": [
+        "whn_orc_king_robe"
+      ]
+    },
+    {
+      "source_mod": "WHN",
+      "orig_itm": "itm_orc_warlord_armor",
+      "new_itm": "itm_whn_orc_warlord_armor",
+      "display_name": "[WHN] Orcish Warlord Armor",
+      "type": 13,
+      "meshes": [
+        "whn_orc_warlord"
+      ]
+    },
+    {
+      "source_mod": "WHN",
+      "orig_itm": "itm_orc_warlord_helmet",
+      "new_itm": "itm_whn_orc_warlord_helmet",
+      "display_name": "[WHN] Orcish Warlord Helmet",
+      "type": 12,
+      "meshes": [
+        "whn_spiked_orc_helmet"
+      ]
+    },
+    {
+      "source_mod": "WHN",
+      "orig_itm": "itm_lotd_mace",
+      "new_itm": "itm_whn_lotd_mace",
+      "display_name": "[WHN] Pear Mace",
+      "type": 3,
+      "meshes": [
+        "whn_mace_pear"
+      ]
+    },
+    {
+      "source_mod": "WHN",
+      "orig_itm": "itm_lotd_sledgehammer",
+      "new_itm": "itm_whn_lotd_sledgehammer",
+      "display_name": "[WHN] Primitive Sledgehammer",
+      "type": 3,
+      "meshes": [
+        "whn_sledgehammer"
+      ]
+    },
+    {
+      "source_mod": "WHN",
+      "orig_itm": "itm_dragonborn_armor_red",
+      "new_itm": "itm_whn_dragonborn_armor_red",
+      "display_name": "[WHN] Servant Cloak",
+      "type": 13,
+      "meshes": [
+        "whn_mortis_misid"
+      ]
+    },
+    {
+      "source_mod": "WHN",
+      "orig_itm": "itm_dragonborn_armor_blue",
+      "new_itm": "itm_whn_dragonborn_armor_blue",
+      "display_name": "[WHN] Servant Cloak With Plate",
+      "type": 13,
+      "meshes": [
+        "whn_mortis_cloak"
+      ]
+    },
+    {
+      "source_mod": "WHN",
+      "orig_itm": "itm_plate_armor_paladin_dragonborn",
+      "new_itm": "itm_whn_plate_armor_paladin_dragonborn",
+      "display_name": "[WHN] Servant Fidan",
+      "type": 13,
+      "meshes": [
+        "whn_mortis_fidan"
+      ]
+    },
+    {
+      "source_mod": "WHN",
+      "orig_itm": "itm_skeleton_armor",
+      "new_itm": "itm_whn_skeleton_armor",
+      "display_name": "[WHN] Skeleton Armor",
+      "type": 13,
+      "meshes": [
+        "whn_barf_skeleton_armor"
+      ]
+    },
+    {
+      "source_mod": "WHN",
+      "orig_itm": "itm_skeleton_armor_b",
+      "new_itm": "itm_whn_skeleton_armor_b",
+      "display_name": "[WHN] Skeleton Armor",
+      "type": 13,
+      "meshes": [
+        "whn_barf_skeleton_greaves"
+      ]
+    },
+    {
+      "source_mod": "WHN",
+      "orig_itm": "itm_skeleton_armor_full",
+      "new_itm": "itm_whn_skeleton_armor_full",
+      "display_name": "[WHN] Skeleton Full Armor",
+      "type": 13,
+      "meshes": [
+        "whn_barf_skeleton_armor_full"
+      ]
+    },
+    {
+      "source_mod": "WHN",
+      "orig_itm": "itm_skeleton_mask",
+      "new_itm": "itm_whn_skeleton_mask",
+      "display_name": "[WHN] Skeleton Mask",
+      "type": 12,
+      "meshes": [
+        "whn_barf_skull"
+      ]
+    },
+    {
+      "source_mod": "WHN",
+      "orig_itm": "itm_sorcerer_robe",
+      "new_itm": "itm_whn_sorcerer_robe",
+      "display_name": "[WHN] Sorcerer Robe",
+      "type": 13,
+      "meshes": [
+        "whn_sorcerer_robe"
+      ]
+    },
+    {
+      "source_mod": "WHN",
+      "orig_itm": "itm_lotd_staff_b",
+      "new_itm": "itm_whn_lotd_staff_b",
+      "display_name": "[WHN] Staff of Flames",
+      "type": 4,
+      "meshes": [
+        "whn_lotd_staff_b"
+      ]
+    },
+    {
+      "source_mod": "WHN",
+      "orig_itm": "itm_lotd_staff",
+      "new_itm": "itm_whn_lotd_staff",
+      "display_name": "[WHN] Staff of Sabbath",
+      "type": 4,
+      "meshes": [
+        "whn_lotd_staff"
+      ]
+    },
+    {
+      "source_mod": "WHN",
+      "orig_itm": "itm_undead_crown_helmet",
+      "new_itm": "itm_whn_undead_crown_helmet",
+      "display_name": "[WHN] Undead Crown Helmet",
+      "type": 12,
+      "meshes": [
+        "whn_undead_sultan_helmet"
+      ]
+    },
+    {
+      "source_mod": "WHN",
+      "orig_itm": "itm_undead_helmet_keffiyeh",
+      "new_itm": "itm_whn_undead_helmet_keffiyeh",
+      "display_name": "[WHN] Undead Keffiyeh Helmet",
+      "type": 12,
+      "meshes": [
+        "whn_zakhran_undead_helmet2"
+      ]
+    },
+    {
+      "source_mod": "WHN",
+      "orig_itm": "itm_lotd_black_armor",
+      "new_itm": "itm_whn_lotd_black_armor",
+      "display_name": "[WHN] Undead Knight Armor",
+      "type": 13,
+      "meshes": [
+        "whn_lotd_black_armor"
+      ]
+    },
+    {
+      "source_mod": "WHN",
+      "orig_itm": "itm_undead_mamluke_mail",
+      "new_itm": "itm_whn_undead_mamluke_mail",
+      "display_name": "[WHN] Undead Mamluke Armor",
+      "type": 13,
+      "meshes": [
+        "whn_undead_mamluke"
+      ]
+    },
+    {
+      "source_mod": "WHN",
+      "orig_itm": "itm_w_undead_pirate_boots",
+      "new_itm": "itm_whn_w_undead_pirate_boots",
+      "display_name": "[WHN] Undead Pirate Boots",
+      "type": 14,
+      "meshes": [
+        "whn_undead_pirate_boot"
+      ]
+    },
+    {
+      "source_mod": "WHN",
+      "orig_itm": "itm_w_undead_servant_coat",
+      "new_itm": "itm_whn_w_undead_servant_coat",
+      "display_name": "[WHN] Undead Servant Coat",
+      "type": 13,
+      "meshes": [
+        "whn_zomb_servant_suit"
+      ]
+    },
+    {
+      "source_mod": "WHN",
+      "orig_itm": "itm_undead_skirmisher_armor",
+      "new_itm": "itm_whn_undead_skirmisher_armor",
+      "display_name": "[WHN] Undead Skirmisher Armor",
+      "type": 13,
+      "meshes": [
+        "whn_zakhran_undead_armor"
+      ]
+    },
+    {
+      "source_mod": "WHN",
+      "orig_itm": "itm_undead_veiled_helmet",
+      "new_itm": "itm_whn_undead_veiled_helmet",
+      "display_name": "[WHN] Undead Veiled Helmet",
+      "type": 12,
+      "meshes": [
+        "whn_zakhran_undead_helmet"
+      ]
+    },
+    {
+      "source_mod": "WHN",
+      "orig_itm": "itm_w_vampire_coat",
+      "new_itm": "itm_whn_w_vampire_coat",
+      "display_name": "[WHN] Vampire Coat",
+      "type": 13,
+      "meshes": [
+        "whn_vampire_noble_1"
+      ]
+    },
+    {
+      "source_mod": "WHN",
+      "orig_itm": "itm_dark_court_dress",
+      "new_itm": "itm_whn_dark_court_dress",
+      "display_name": "[WHN] Vampire Court Dress",
+      "type": 13,
+      "meshes": [
+        "whn_dark_court_dress"
+      ]
+    },
+    {
+      "source_mod": "WHN",
+      "orig_itm": "itm_w_nosferatu_lord",
+      "new_itm": "itm_whn_w_nosferatu_lord",
+      "display_name": "[WHN] Vampire Lord Coat",
+      "type": 13,
+      "meshes": [
+        "whn_copy_steam_leather_trench_five"
+      ]
+    }
+  ]
+}

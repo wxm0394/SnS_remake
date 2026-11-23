@@ -1,0 +1,1126 @@
+{
+  "missing_props": [
+    {
+      "name": "spr_apple_basket",
+      "flags": 0,
+      "mesh": "apple_basket",
+      "body": "bo_apple_basket",
+      "trigs": []
+    },
+    {
+      "name": "spr_auction_house",
+      "flags": 0,
+      "mesh": "auction_house",
+      "body": "bo_auction_house",
+      "trigs": []
+    },
+    {
+      "name": "spr_barkley_house",
+      "flags": 0,
+      "mesh": "barkley_house",
+      "body": "bo_barkley_house",
+      "trigs": []
+    },
+    {
+      "name": "spr_barn_a",
+      "flags": 0,
+      "mesh": "barn_a",
+      "body": "bo_barn_a",
+      "trigs": []
+    },
+    {
+      "name": "spr_bell_in_hand",
+      "flags": 0,
+      "mesh": "bell_in_hand",
+      "body": "bo_bell_in_hand",
+      "trigs": []
+    },
+    {
+      "name": "spr_book_charisma",
+      "flags": 0,
+      "mesh": "book_charisma",
+      "body": "0",
+      "trigs": []
+    },
+    {
+      "name": "spr_boxcar",
+      "flags": 0,
+      "mesh": "boxcar",
+      "body": "bo_boxcar",
+      "trigs": []
+    },
+    {
+      "name": "spr_cav_spikes",
+      "flags": 536971264,
+      "mesh": "cavspikes",
+      "body": "bo_cavspikes",
+      "trigs": [
+        "-40.000000  2 2071 1 1224979098644774912 1814 2 1224979098644774912 150",
+        "-43.000000  5 2071 1 1224979098644774912 600 1 1152921504606847140 1850 2 2 1224979098644774912 731 2 2 -1200 1860 3 1224979098644774912 2 1",
+        "-42.000000  3 600 1 1152921504606847139 1969 3 1008806316530991151 1 3 1969 3 1008806316530991152 1 10"
+      ]
+    },
+    {
+      "name": "spr_church_classic",
+      "flags": 0,
+      "mesh": "church_classic",
+      "body": "bo_church_classic",
+      "trigs": []
+    },
+    {
+      "name": "spr_church_small",
+      "flags": 0,
+      "mesh": "church_small",
+      "body": "bo_church_small",
+      "trigs": []
+    },
+    {
+      "name": "spr_clipper_steamer",
+      "flags": 0,
+      "mesh": "clipper_steamer",
+      "body": "bo_clipper_steamer",
+      "trigs": []
+    },
+    {
+      "name": "spr_coal_hopper",
+      "flags": 0,
+      "mesh": "coal_hopper",
+      "body": "bo_coal_hopper",
+      "trigs": []
+    },
+    {
+      "name": "spr_codori_shed",
+      "flags": 0,
+      "mesh": "codori_shed",
+      "body": "bo_codori_shed",
+      "trigs": []
+    },
+    {
+      "name": "spr_coffee",
+      "flags": 0,
+      "mesh": "coffee",
+      "body": "0",
+      "trigs": []
+    },
+    {
+      "name": "spr_conscription_confed",
+      "flags": 0,
+      "mesh": "conscription_confed",
+      "body": "0",
+      "trigs": []
+    },
+    {
+      "name": "spr_cottage",
+      "flags": 0,
+      "mesh": "cottage",
+      "body": "bo_cottage",
+      "trigs": []
+    },
+    {
+      "name": "spr_cottage_b",
+      "flags": 0,
+      "mesh": "cottage_b",
+      "body": "bo_cottage_b",
+      "trigs": []
+    },
+    {
+      "name": "spr_cotton_field_big",
+      "flags": 0,
+      "mesh": "cotton_field_big",
+      "body": "0",
+      "trigs": []
+    },
+    {
+      "name": "spr_country_house",
+      "flags": 0,
+      "mesh": "country_house",
+      "body": "bo_country_house",
+      "trigs": []
+    },
+    {
+      "name": "spr_csa_recruit_poster2",
+      "flags": 0,
+      "mesh": "csa_recruit_poster2",
+      "body": "0",
+      "trigs": []
+    },
+    {
+      "name": "spr_csa_recruit_poster3",
+      "flags": 0,
+      "mesh": "csa_recruit_poster3",
+      "body": "0",
+      "trigs": []
+    },
+    {
+      "name": "spr_cup_handle",
+      "flags": 0,
+      "mesh": "cup_handle",
+      "body": "0",
+      "trigs": []
+    },
+    {
+      "name": "spr_faneuil_hall",
+      "flags": 0,
+      "mesh": "faneuil_hall",
+      "body": "bo_faneuil_hall",
+      "trigs": []
+    },
+    {
+      "name": "spr_farm_cottage",
+      "flags": 0,
+      "mesh": "farm_cottage",
+      "body": "bo_farm_cottage",
+      "trigs": []
+    },
+    {
+      "name": "spr_farm_furnace",
+      "flags": 0,
+      "mesh": "farm_furnace",
+      "body": "bo_farm_furnace",
+      "trigs": []
+    },
+    {
+      "name": "spr_farm_house",
+      "flags": 0,
+      "mesh": "farm_house",
+      "body": "bo_farm_house",
+      "trigs": []
+    },
+    {
+      "name": "spr_farm_house_d",
+      "flags": 0,
+      "mesh": "farm_house_d",
+      "body": "bo_farm_house_d",
+      "trigs": []
+    },
+    {
+      "name": "spr_farm_house_e",
+      "flags": 0,
+      "mesh": "farm_house_e",
+      "body": "bo_farm_house_e",
+      "trigs": []
+    },
+    {
+      "name": "spr_fence_fallen",
+      "flags": 0,
+      "mesh": "fence_fallen",
+      "body": "bo_fence_fallen",
+      "trigs": []
+    },
+    {
+      "name": "spr_fence_picket",
+      "flags": 0,
+      "mesh": "fence_picket",
+      "body": "bo_fence_picket",
+      "trigs": []
+    },
+    {
+      "name": "spr_fence_picket_long",
+      "flags": 0,
+      "mesh": "fence_picket_long",
+      "body": "bo_fence_picket_long",
+      "trigs": []
+    },
+    {
+      "name": "spr_fence_picket_wood_b",
+      "flags": 0,
+      "mesh": "fence_picket_wood_b",
+      "body": "bo_fence_picket_wood_b",
+      "trigs": []
+    },
+    {
+      "name": "spr_fence_picket_wood_c",
+      "flags": 0,
+      "mesh": "fence_picket_wood_c",
+      "body": "bo_fence_picket_wood_c",
+      "trigs": []
+    },
+    {
+      "name": "spr_fence_picket_wood_long",
+      "flags": 0,
+      "mesh": "fence_picket_wood_long",
+      "body": "bo_fence_picket_wood_long",
+      "trigs": []
+    },
+    {
+      "name": "spr_fence_stone_wall_long",
+      "flags": 0,
+      "mesh": "fence_stone_wall_long",
+      "body": "bo_fence_stone_wall_long",
+      "trigs": []
+    },
+    {
+      "name": "spr_fence_stone_wall_longer",
+      "flags": 0,
+      "mesh": "fence_stone_wall_longer",
+      "body": "bo_fence_stone_wall_longer",
+      "trigs": []
+    },
+    {
+      "name": "spr_fence_straight_fallen",
+      "flags": 0,
+      "mesh": "fence_straight_fallen",
+      "body": "bo_fence_straight_fallen",
+      "trigs": []
+    },
+    {
+      "name": "spr_fence_straight_line",
+      "flags": 0,
+      "mesh": "fence_straight_line",
+      "body": "bo_fence_straight_line",
+      "trigs": []
+    },
+    {
+      "name": "spr_fence_straight_long",
+      "flags": 0,
+      "mesh": "fence_straight_long",
+      "body": "bo_fence_straight_long",
+      "trigs": []
+    },
+    {
+      "name": "spr_fence_virginian_long",
+      "flags": 0,
+      "mesh": "fence_virginian_long",
+      "body": "bo_fence_virginian_long",
+      "trigs": []
+    },
+    {
+      "name": "spr_fence_wall_end",
+      "flags": 0,
+      "mesh": "fence_wall_end",
+      "body": "bo_fence_wall_end",
+      "trigs": []
+    },
+    {
+      "name": "spr_freight_wagons",
+      "flags": 0,
+      "mesh": "freight_wagons",
+      "body": "bo_freight_wagons",
+      "trigs": []
+    },
+    {
+      "name": "spr_general_store",
+      "flags": 0,
+      "mesh": "general_store",
+      "body": "bo_general_store",
+      "trigs": []
+    },
+    {
+      "name": "spr_gothic_colonial",
+      "flags": 0,
+      "mesh": "gothic_colonial",
+      "body": "bo_gothic_colonial",
+      "trigs": []
+    },
+    {
+      "name": "spr_gothic_colonial_b",
+      "flags": 0,
+      "mesh": "gothic_colonial_b",
+      "body": "bo_gothic_colonial_b",
+      "trigs": []
+    },
+    {
+      "name": "spr_grain_hopper",
+      "flags": 0,
+      "mesh": "grain_hopper",
+      "body": "bo_grain_hopper",
+      "trigs": []
+    },
+    {
+      "name": "spr_gun_display",
+      "flags": 0,
+      "mesh": "gun_display",
+      "body": "bo_gun_display",
+      "trigs": []
+    },
+    {
+      "name": "spr_gunrack_a",
+      "flags": 0,
+      "mesh": "gunrack_a",
+      "body": "bo_gunrack_a",
+      "trigs": []
+    },
+    {
+      "name": "spr_gunrack_b",
+      "flags": 0,
+      "mesh": "gunrack_b",
+      "body": "bo_gunrack_b",
+      "trigs": []
+    },
+    {
+      "name": "spr_gunrack_enfield",
+      "flags": 0,
+      "mesh": "gunrack_enfield",
+      "body": "bo_gunrack_enfield",
+      "trigs": []
+    },
+    {
+      "name": "spr_gunrack_springfield_b",
+      "flags": 0,
+      "mesh": "gunrack_springfield_b",
+      "body": "bo_gunrack_springfield_b",
+      "trigs": []
+    },
+    {
+      "name": "spr_hacksaw",
+      "flags": 0,
+      "mesh": "hacksaw",
+      "body": "0",
+      "trigs": []
+    },
+    {
+      "name": "spr_harbor_crane",
+      "flags": 0,
+      "mesh": "harbor_crane",
+      "body": "bo_harbor_crane",
+      "trigs": []
+    },
+    {
+      "name": "spr_hardtack_crate",
+      "flags": 0,
+      "mesh": "hardtack_crate",
+      "body": "bo_hardtack_crate",
+      "trigs": []
+    },
+    {
+      "name": "spr_henry_house",
+      "flags": 0,
+      "mesh": "henry_house",
+      "body": "bo_henry_house",
+      "trigs": []
+    },
+    {
+      "name": "spr_hospital_tent",
+      "flags": 0,
+      "mesh": "hospital_tent",
+      "body": "bo_hospital_tent",
+      "trigs": []
+    },
+    {
+      "name": "spr_house_colonial",
+      "flags": 0,
+      "mesh": "house_colonial",
+      "body": "bo_house_colonial",
+      "trigs": []
+    },
+    {
+      "name": "spr_house_shed_resized",
+      "flags": 0,
+      "mesh": "house_shed_resized",
+      "body": "bo_house_shed_resized",
+      "trigs": []
+    },
+    {
+      "name": "spr_industry_building",
+      "flags": 0,
+      "mesh": "industry_building",
+      "body": "bo_industry_building",
+      "trigs": []
+    },
+    {
+      "name": "spr_industry_depot",
+      "flags": 0,
+      "mesh": "industry_depot",
+      "body": "bo_industry_depot",
+      "trigs": []
+    },
+    {
+      "name": "spr_industry_foundry",
+      "flags": 0,
+      "mesh": "industry_foundry",
+      "body": "bo_industry_foundry",
+      "trigs": []
+    },
+    {
+      "name": "spr_industry_sawmill",
+      "flags": 0,
+      "mesh": "industry_sawmill",
+      "body": "bo_industry_sawmill",
+      "trigs": []
+    },
+    {
+      "name": "spr_iron_works",
+      "flags": 0,
+      "mesh": "iron_works",
+      "body": "bo_iron_works",
+      "trigs": []
+    },
+    {
+      "name": "spr_lavalle_house",
+      "flags": 0,
+      "mesh": "lavalle_house",
+      "body": "bo_lavalle_house",
+      "trigs": []
+    },
+    {
+      "name": "spr_limb_left",
+      "flags": 0,
+      "mesh": "limb_left",
+      "body": "0",
+      "trigs": []
+    },
+    {
+      "name": "spr_limb_right",
+      "flags": 0,
+      "mesh": "limb_right",
+      "body": "0",
+      "trigs": []
+    },
+    {
+      "name": "spr_locomotive",
+      "flags": 0,
+      "mesh": "locomotive",
+      "body": "bo_locomotive",
+      "trigs": []
+    },
+    {
+      "name": "spr_log_house",
+      "flags": 0,
+      "mesh": "log_house",
+      "body": "bo_log_house",
+      "trigs": []
+    },
+    {
+      "name": "spr_lumber_pile",
+      "flags": 0,
+      "mesh": "lumber_pile",
+      "body": "bo_lumber_pile",
+      "trigs": []
+    },
+    {
+      "name": "spr_mansion_new",
+      "flags": 0,
+      "mesh": "mansion_new",
+      "body": "bo_mansion_new",
+      "trigs": []
+    },
+    {
+      "name": "spr_masonic_college",
+      "flags": 0,
+      "mesh": "masonic_college",
+      "body": "bo_masonic_college",
+      "trigs": []
+    },
+    {
+      "name": "spr_master_house",
+      "flags": 0,
+      "mesh": "master_house",
+      "body": "bo_master_house",
+      "trigs": []
+    },
+    {
+      "name": "spr_matthews_house",
+      "flags": 0,
+      "mesh": "matthews_house",
+      "body": "bo_matthews_house",
+      "trigs": []
+    },
+    {
+      "name": "spr_matthews_stone_house",
+      "flags": 0,
+      "mesh": "matthews_stone_house",
+      "body": "bo_matthews_stone_house",
+      "trigs": []
+    },
+    {
+      "name": "spr_new_cold_harbor_tavern",
+      "flags": 0,
+      "mesh": "new_cold_harbor_tavern",
+      "body": "bo_new_cold_harbor_tavern",
+      "trigs": []
+    },
+    {
+      "name": "spr_old_governors_house",
+      "flags": 0,
+      "mesh": "old_governors_house",
+      "body": "bo_old_governors_house",
+      "trigs": []
+    },
+    {
+      "name": "spr_old_pensacola_barracks",
+      "flags": 0,
+      "mesh": "old_pensacola_barracks",
+      "body": "bo_old_pensacola_barracks",
+      "trigs": []
+    },
+    {
+      "name": "spr_old_south_church",
+      "flags": 0,
+      "mesh": "old_south_church",
+      "body": "bo_old_south_church",
+      "trigs": []
+    },
+    {
+      "name": "spr_outhouse",
+      "flags": 0,
+      "mesh": "outhouse",
+      "body": "bo_outhouse",
+      "trigs": []
+    },
+    {
+      "name": "spr_paddle_steam_ship",
+      "flags": 0,
+      "mesh": "paddle_steam_ship",
+      "body": "bo_paddle_steam_ship",
+      "trigs": []
+    },
+    {
+      "name": "spr_paddle_steamer",
+      "flags": 0,
+      "mesh": "paddle_steamer",
+      "body": "bo_paddle_steamer",
+      "trigs": []
+    },
+    {
+      "name": "spr_pensacola_christ_church",
+      "flags": 0,
+      "mesh": "pensacola_christ_church",
+      "body": "bo_pensacola_christ_church",
+      "trigs": []
+    },
+    {
+      "name": "spr_post_office",
+      "flags": 0,
+      "mesh": "post_office",
+      "body": "bo_post_office",
+      "trigs": []
+    },
+    {
+      "name": "spr_prisoner_wagon",
+      "flags": 0,
+      "mesh": "prisoner_wagon",
+      "body": "bo_prisoner_wagon",
+      "trigs": []
+    },
+    {
+      "name": "spr_quina_house",
+      "flags": 0,
+      "mesh": "quina_house",
+      "body": "bo_quina_house",
+      "trigs": []
+    },
+    {
+      "name": "spr_railroad_track_longer",
+      "flags": 0,
+      "mesh": "railroad_track_longer",
+      "body": "bo_railroad_track_longer",
+      "trigs": []
+    },
+    {
+      "name": "spr_red_barn",
+      "flags": 0,
+      "mesh": "red_barn",
+      "body": "bo_red_barn",
+      "trigs": []
+    },
+    {
+      "name": "spr_robinson_house",
+      "flags": 0,
+      "mesh": "robinson_house",
+      "body": "bo_robinson_house",
+      "trigs": []
+    },
+    {
+      "name": "spr_row_townhouses",
+      "flags": 0,
+      "mesh": "row_townhouses",
+      "body": "bo_row_townhouses",
+      "trigs": []
+    },
+    {
+      "name": "spr_row_townhouses_b",
+      "flags": 0,
+      "mesh": "row_townhouses_b",
+      "body": "bo_row_townhouses_b",
+      "trigs": []
+    },
+    {
+      "name": "spr_row_townhouses_rise",
+      "flags": 0,
+      "mesh": "row_townhouses_rise",
+      "body": "bo_row_townhouses_rise",
+      "trigs": []
+    },
+    {
+      "name": "spr_row_townhouses_rise_b",
+      "flags": 0,
+      "mesh": "row_townhouses_rise_b",
+      "body": "bo_row_townhouses_rise_b",
+      "trigs": []
+    },
+    {
+      "name": "spr_salt_pork",
+      "flags": 0,
+      "mesh": "salt_pork",
+      "body": "bo_salt_pork",
+      "trigs": []
+    },
+    {
+      "name": "spr_sheriffs_office",
+      "flags": 0,
+      "mesh": "sheriffs_office",
+      "body": "bo_sheriffs_office",
+      "trigs": []
+    },
+    {
+      "name": "spr_shovel",
+      "flags": 0,
+      "mesh": "shovel",
+      "body": "0",
+      "trigs": []
+    },
+    {
+      "name": "spr_slave_quarters_b",
+      "flags": 0,
+      "mesh": "slave_quarters_b",
+      "body": "bo_slave_quarters_b",
+      "trigs": []
+    },
+    {
+      "name": "spr_spanish_shack",
+      "flags": 0,
+      "mesh": "spanish_shack",
+      "body": "bo_spanish_shack",
+      "trigs": []
+    },
+    {
+      "name": "spr_spanish_tenement",
+      "flags": 0,
+      "mesh": "spanish_tenement",
+      "body": "bo_spanish_tenement",
+      "trigs": []
+    },
+    {
+      "name": "spr_spanish_tenement_2",
+      "flags": 0,
+      "mesh": "spanish_tenement_2",
+      "body": "bo_spanish_tenement_2",
+      "trigs": []
+    },
+    {
+      "name": "spr_split_rail_fence_long",
+      "flags": 0,
+      "mesh": "split_rail_fence_long",
+      "body": "bo_split_rail_fence_long",
+      "trigs": []
+    },
+    {
+      "name": "spr_split_rail_fence_longer",
+      "flags": 0,
+      "mesh": "split_rail_fence_longer",
+      "body": "bo_split_rail_fence_longer",
+      "trigs": []
+    },
+    {
+      "name": "spr_stable",
+      "flags": 0,
+      "mesh": "stable",
+      "body": "bo_stable",
+      "trigs": []
+    },
+    {
+      "name": "spr_stagecoach",
+      "flags": 0,
+      "mesh": "stagecoach",
+      "body": "bo_stagecoach",
+      "trigs": []
+    },
+    {
+      "name": "spr_stephens_house",
+      "flags": 0,
+      "mesh": "stephens_house",
+      "body": "bo_stephens_house",
+      "trigs": []
+    },
+    {
+      "name": "spr_stone_grave_1",
+      "flags": 0,
+      "mesh": "stone_grave_1",
+      "body": "bo_stone_grave_1",
+      "trigs": []
+    },
+    {
+      "name": "spr_stone_grave_3",
+      "flags": 0,
+      "mesh": "stone_grave_3",
+      "body": "bo_stone_grave_3",
+      "trigs": []
+    },
+    {
+      "name": "spr_stone_grave_4",
+      "flags": 0,
+      "mesh": "stone_grave_4",
+      "body": "bo_stone_grave_4",
+      "trigs": []
+    },
+    {
+      "name": "spr_stone_house",
+      "flags": 0,
+      "mesh": "stone_house",
+      "body": "bo_stone_house",
+      "trigs": []
+    },
+    {
+      "name": "spr_stone_townhouse",
+      "flags": 0,
+      "mesh": "stone_townhouse",
+      "body": "bo_stone_townhouse",
+      "trigs": []
+    },
+    {
+      "name": "spr_suffolk_court_house",
+      "flags": 0,
+      "mesh": "suffolk_court_house",
+      "body": "bo_suffolk_court_house",
+      "trigs": []
+    },
+    {
+      "name": "spr_tailor_shop",
+      "flags": 0,
+      "mesh": "tailor_shop",
+      "body": "bo_tailor_shop",
+      "trigs": []
+    },
+    {
+      "name": "spr_tavern_poster",
+      "flags": 0,
+      "mesh": "tavern_poster",
+      "body": "0",
+      "trigs": []
+    },
+    {
+      "name": "spr_tenement_b",
+      "flags": 0,
+      "mesh": "tenement_b",
+      "body": "bo_tenement_b",
+      "trigs": []
+    },
+    {
+      "name": "spr_tenement_store2",
+      "flags": 0,
+      "mesh": "tenement_store2",
+      "body": "bo_tenement_store2",
+      "trigs": []
+    },
+    {
+      "name": "spr_tenement_store_b",
+      "flags": 0,
+      "mesh": "tenement_store_b",
+      "body": "bo_tenement_store_b",
+      "trigs": []
+    },
+    {
+      "name": "spr_tent_soldier",
+      "flags": 0,
+      "mesh": "tent_soldier",
+      "body": "bo_tent_soldier",
+      "trigs": []
+    },
+    {
+      "name": "spr_the_herald",
+      "flags": 0,
+      "mesh": "the_herald",
+      "body": "bo_the_herald",
+      "trigs": []
+    },
+    {
+      "name": "spr_tobacco",
+      "flags": 0,
+      "mesh": "tobacco",
+      "body": "0",
+      "trigs": []
+    },
+    {
+      "name": "spr_town_block",
+      "flags": 0,
+      "mesh": "town_block",
+      "body": "bo_town_block",
+      "trigs": []
+    },
+    {
+      "name": "spr_town_hall_tower",
+      "flags": 0,
+      "mesh": "town_hall_tower",
+      "body": "bo_town_hall_tower",
+      "trigs": []
+    },
+    {
+      "name": "spr_town_shop_2",
+      "flags": 0,
+      "mesh": "town_shop_2",
+      "body": "0",
+      "trigs": []
+    },
+    {
+      "name": "spr_townhouse",
+      "flags": 0,
+      "mesh": "townhouse",
+      "body": "bo_townhouse",
+      "trigs": []
+    },
+    {
+      "name": "spr_townhouse_g",
+      "flags": 0,
+      "mesh": "townhouse_g",
+      "body": "bo_townhouse_g",
+      "trigs": []
+    },
+    {
+      "name": "spr_train_station",
+      "flags": 0,
+      "mesh": "train_station",
+      "body": "bo_train_station",
+      "trigs": []
+    },
+    {
+      "name": "spr_tworoom_building",
+      "flags": 0,
+      "mesh": "tworoom_building",
+      "body": "bo_tworoom_building",
+      "trigs": []
+    },
+    {
+      "name": "spr_usa_ammo_box",
+      "flags": 0,
+      "mesh": "usa_ammo_box",
+      "body": "bo_usa_ammo_box",
+      "trigs": []
+    },
+    {
+      "name": "spr_usa_ammo_stack",
+      "flags": 0,
+      "mesh": "usa_ammo_stack",
+      "body": "bo_usa_ammo_stack",
+      "trigs": []
+    },
+    {
+      "name": "spr_usa_recruit_poster3",
+      "flags": 0,
+      "mesh": "usa_recruit_poster3",
+      "body": "0",
+      "trigs": []
+    },
+    {
+      "name": "spr_usa_recruit_poster4",
+      "flags": 0,
+      "mesh": "usa_recruit_poster4",
+      "body": "0",
+      "trigs": []
+    },
+    {
+      "name": "spr_vict_street_lantern",
+      "flags": 0,
+      "mesh": "vict_street_lantern",
+      "body": "bo_vict_street_lantern",
+      "trigs": []
+    },
+    {
+      "name": "spr_village_house",
+      "flags": 0,
+      "mesh": "village_house",
+      "body": "bo_village_house",
+      "trigs": []
+    },
+    {
+      "name": "spr_wagon_cart",
+      "flags": 0,
+      "mesh": "wagon_cart",
+      "body": "bo_wagon_cart",
+      "trigs": []
+    },
+    {
+      "name": "spr_wall_light",
+      "flags": 0,
+      "mesh": "wall_light",
+      "body": "bo_wall_light",
+      "trigs": []
+    },
+    {
+      "name": "spr_water_pump",
+      "flags": 0,
+      "mesh": "water_pump",
+      "body": "bo_water_pump",
+      "trigs": []
+    },
+    {
+      "name": "spr_weapon_store",
+      "flags": 0,
+      "mesh": "weapon_store",
+      "body": "bo_weapon_store",
+      "trigs": []
+    },
+    {
+      "name": "spr_west_wagon",
+      "flags": 0,
+      "mesh": "west_wagon",
+      "body": "bo_west_wagon",
+      "trigs": []
+    },
+    {
+      "name": "spr_western_bar",
+      "flags": 0,
+      "mesh": "western_bar",
+      "body": "bo_western_bar",
+      "trigs": []
+    },
+    {
+      "name": "spr_western_chapel",
+      "flags": 0,
+      "mesh": "western_chapel",
+      "body": "bo_western_chapel",
+      "trigs": []
+    },
+    {
+      "name": "spr_wheat_large_tall",
+      "flags": 0,
+      "mesh": "wheat_large_tall",
+      "body": "0",
+      "trigs": []
+    },
+    {
+      "name": "spr_white_barn",
+      "flags": 0,
+      "mesh": "white_barn",
+      "body": "bo_white_barn",
+      "trigs": []
+    },
+    {
+      "name": "spr_wood_chair",
+      "flags": 0,
+      "mesh": "wood_chair",
+      "body": "bo_wood_chair",
+      "trigs": []
+    },
+    {
+      "name": "spr_worker_house",
+      "flags": 0,
+      "mesh": "worker_house",
+      "body": "bo_worker_house",
+      "trigs": []
+    },
+    {
+      "name": "spr_worker_house_b",
+      "flags": 0,
+      "mesh": "worker_house_b",
+      "body": "bo_worker_house_b",
+      "trigs": []
+    }
+  ],
+  "alias_props": {
+    "spr_cup": {
+      "alias": "spr_acw_cup",
+      "flags": 0,
+      "mesh": "cup_new",
+      "body": "0",
+      "trigs": []
+    },
+    "spr_fake_house_a": {
+      "alias": "spr_acw_fake_house_a",
+      "flags": 0,
+      "mesh": "fake_house_a_new",
+      "body": "bo_fake_house_a_new",
+      "trigs": []
+    },
+    "spr_fake_house_b": {
+      "alias": "spr_acw_fake_house_b",
+      "flags": 0,
+      "mesh": "fake_house_b_new",
+      "body": "bo_fake_house_b_new",
+      "trigs": []
+    },
+    "spr_fake_house_c": {
+      "alias": "spr_acw_fake_house_c",
+      "flags": 0,
+      "mesh": "fake_house_c_new",
+      "body": "bo_fake_house_c_new",
+      "trigs": []
+    },
+    "spr_fake_house_d": {
+      "alias": "spr_acw_fake_house_d",
+      "flags": 0,
+      "mesh": "fake_house_d_new",
+      "body": "bo_fake_house_d_new",
+      "trigs": []
+    },
+    "spr_fake_house_e": {
+      "alias": "spr_acw_fake_house_e",
+      "flags": 0,
+      "mesh": "fake_house_e_new",
+      "body": "bo_fake_house_e_new",
+      "trigs": []
+    },
+    "spr_fake_house_f": {
+      "alias": "spr_acw_fake_house_f",
+      "flags": 0,
+      "mesh": "fake_house_f_new",
+      "body": "bo_fake_house_f_new",
+      "trigs": []
+    },
+    "spr_fake_house_far_a": {
+      "alias": "spr_acw_fake_house_far_a",
+      "flags": 0,
+      "mesh": "fake_house_far_a_new",
+      "body": "0",
+      "trigs": []
+    },
+    "spr_fake_house_far_b": {
+      "alias": "spr_acw_fake_house_far_b",
+      "flags": 0,
+      "mesh": "fake_house_far_b_new",
+      "body": "0",
+      "trigs": []
+    },
+    "spr_fake_house_far_c": {
+      "alias": "spr_acw_fake_house_far_c",
+      "flags": 0,
+      "mesh": "fake_house_far_c_new",
+      "body": "0",
+      "trigs": []
+    },
+    "spr_fake_house_far_d": {
+      "alias": "spr_acw_fake_house_far_d",
+      "flags": 0,
+      "mesh": "fake_house_far_d_new",
+      "body": "0",
+      "trigs": []
+    },
+    "spr_jug": {
+      "alias": "spr_acw_jug",
+      "flags": 0,
+      "mesh": "jug_new",
+      "body": "0",
+      "trigs": []
+    },
+    "spr_town_house_s": {
+      "alias": "spr_acw_town_house_s",
+      "flags": 0,
+      "mesh": "town_house_s_new",
+      "body": "bo_town_house_s_new",
+      "trigs": []
+    },
+    "spr_village_house_g": {
+      "alias": "spr_acw_village_house_g",
+      "flags": 0,
+      "mesh": "village_house_g_new",
+      "body": "bo_village_house_g_new",
+      "trigs": []
+    }
+  },
+  "counts": {
+    "textures": 278,
+    "materials": 159,
+    "meshes": 682,
+    "bodies": 133,
+    "copied_dds": 278
+  },
+  "shader_changes": {
+    "agent_shader -> specular_shader": 16,
+    "agent_shader -> standart_shader_nobump_nospec": 23,
+    "bump_static -> specular_shader": 6,
+    "skeleton_shader -> specular_shader": 78,
+    "skeleton_shader -> specular_shader_noskin_bump_high": 1,
+    "skeleton_shader -> standart_shader_bump_nospec": 3,
+    "skeleton_shader -> standart_shader_nobump_nospec": 4,
+    "specular_shader_skin_bump_high -> specular_shader": 2
+  }
+}

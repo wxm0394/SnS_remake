@@ -1,0 +1,166 @@
+{
+  "counts": {
+    "items_total": 15,
+    "items_dz": 15,
+    "textures": 24,
+    "materials": 18,
+    "meshes": 40
+  },
+  "shader_rewrites": {
+    "standart_shader_bump_nospec_high -> standart_shader_skin_nobump_nospec": 1,
+    "standart_shader_skin_bump_nospec -> standart_shader_skin_nobump_nospec": 2,
+    "nospecular_shader_skin_bump_high_aniso -> standart_shader_skin_nobump_nospec": 1
+  },
+  "items": [
+    {
+      "source_mod": "[DAZAIBIANMG]",
+      "orig_itm": "itm_hotpants_zombie",
+      "new_itm": "itm_dz_hotpants_zombie",
+      "display_name": "[DAZAIBIANMG] Denim Hotpants",
+      "type": 14,
+      "meshes": [
+        "dz_hotpants_zombie"
+      ]
+    },
+    {
+      "source_mod": "[DAZAIBIANMG]",
+      "orig_itm": "itm_woman_vest_zombie_a",
+      "new_itm": "itm_dz_woman_vest_zombie_a",
+      "display_name": "[DAZAIBIANMG] Crop Top (Black)",
+      "type": 13,
+      "meshes": [
+        "dz_woman_vest_zombie_a"
+      ]
+    },
+    {
+      "source_mod": "[DAZAIBIANMG]",
+      "orig_itm": "itm_zombie_head_1",
+      "new_itm": "itm_dz_zombie_head_1",
+      "display_name": "[DAZAIBIANMG] Zombie Head",
+      "type": 12,
+      "meshes": [
+        "dz_zombie_head_1"
+      ]
+    },
+    {
+      "source_mod": "[DAZAIBIANMG]",
+      "orig_itm": "itm_zombie_head_2",
+      "new_itm": "itm_dz_zombie_head_2",
+      "display_name": "[DAZAIBIANMG] Zombie Head",
+      "type": 12,
+      "meshes": [
+        "dz_zombie_head_2"
+      ]
+    },
+    {
+      "source_mod": "[DAZAIBIANMG]",
+      "orig_itm": "itm_zombie_head_3",
+      "new_itm": "itm_dz_zombie_head_3",
+      "display_name": "[DAZAIBIANMG] Zombie Head",
+      "type": 12,
+      "meshes": [
+        "dz_zombie_head_3"
+      ]
+    },
+    {
+      "source_mod": "[DAZAIBIANMG]",
+      "orig_itm": "itm_zombie_head_4",
+      "new_itm": "itm_dz_zombie_head_4",
+      "display_name": "[DAZAIBIANMG] Zombie Head",
+      "type": 12,
+      "meshes": [
+        "dz_zombie_head_4"
+      ]
+    },
+    {
+      "source_mod": "[DAZAIBIANMG]",
+      "orig_itm": "itm_partial_infection_head1",
+      "new_itm": "itm_dz_partial_infection_head1",
+      "display_name": "[DAZAIBIANMG] Partial Infection Head",
+      "type": 12,
+      "meshes": [
+        "dz_face_partial_infected_a"
+      ]
+    },
+    {
+      "source_mod": "[DAZAIBIANMG]",
+      "orig_itm": "itm_partial_infection_head2",
+      "new_itm": "itm_dz_partial_infection_head2",
+      "display_name": "[DAZAIBIANMG] Partial Infection Head",
+      "type": 12,
+      "meshes": [
+        "dz_face_partial_infected_b"
+      ]
+    },
+    {
+      "source_mod": "[DAZAIBIANMG]",
+      "orig_itm": "itm_partial_infection_head3",
+      "new_itm": "itm_dz_partial_infection_head3",
+      "display_name": "[DAZAIBIANMG] Partial Infection Head",
+      "type": 12,
+      "meshes": [
+        "dz_face_partial_infected_c"
+      ]
+    },
+    {
+      "source_mod": "[DAZAIBIANMG]",
+      "orig_itm": "itm_dobermanb",
+      "new_itm": "itm_dz_dobermanb",
+      "display_name": "[DAZAIBIANMG] Infected Doberman",
+      "type": 1,
+      "meshes": [
+        "dz_dobermanb"
+      ]
+    },
+    {
+      "source_mod": "[DAZAIBIANMG]",
+      "orig_itm": "itm_dobermanc",
+      "new_itm": "itm_dz_dobermanc",
+      "display_name": "[DAZAIBIANMG] Infected Doberman",
+      "type": 1,
+      "meshes": [
+        "dz_dobermanc"
+      ]
+    },
+    {
+      "source_mod": "[DAZAIBIANMG]",
+      "orig_itm": "itm_dog_2b",
+      "new_itm": "itm_dz_dog_2b",
+      "display_name": "[DAZAIBIANMG] Infected Mongrel",
+      "type": 1,
+      "meshes": [
+        "dz_dog_2b"
+      ]
+    },
+    {
+      "source_mod": "[DAZAIBIANMG]",
+      "orig_itm": "itm_dog_2c",
+      "new_itm": "itm_dz_dog_2c",
+      "display_name": "[DAZAIBIANMG] Infected Mongrel",
+      "type": 1,
+      "meshes": [
+        "dz_dog_2c"
+      ]
+    },
+    {
+      "source_mod": "[DAZAIBIANMG]",
+      "orig_itm": "itm_elephantb",
+      "new_itm": "itm_dz_elephantb",
+      "display_name": "[DAZAIBIANMG] Infected Elephant",
+      "type": 1,
+      "meshes": [
+        "dz_elephant_z"
+      ]
+    },
+    {
+      "source_mod": "[DAZAIBIANMG]",
+      "orig_itm": "itm_elephantc",
+      "new_itm": "itm_dz_elephantc",
+      "display_name": "[DAZAIBIANMG] Infected Elephant",
+      "type": 1,
+      "meshes": [
+        "dz_elephant_z2"
+      ]
+    }
+  ]
+}

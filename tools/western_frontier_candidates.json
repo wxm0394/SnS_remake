@@ -1,0 +1,4694 @@
+{
+  "valid": [
+    {
+      "itm": "itm_arena_lance",
+      "disp": "Lance",
+      "iflags": 138674180,
+      "itype": 4,
+      "meshes": [
+        "pike"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_practice_lance",
+      "disp": "Practice Lance",
+      "iflags": 138805252,
+      "itype": 4,
+      "meshes": [
+        "joust_of_peace"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_practice_horse",
+      "disp": "Practice Horse",
+      "iflags": 1,
+      "itype": 1,
+      "meshes": [
+        "saddle_horse"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_green_tourney_armor",
+      "disp": "Green Tourney Armor",
+      "iflags": 16777229,
+      "itype": 13,
+      "meshes": [
+        "leather_vest"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_tutorial_saddle_horse",
+      "disp": "Saddle Horse",
+      "iflags": 1,
+      "itype": 1,
+      "meshes": [
+        "saddle_horse"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_feral_horse",
+      "disp": "Feral Horse",
+      "iflags": 65537,
+      "itype": 1,
+      "meshes": [
+        "saddle_less_horse"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_indian_perlino_a",
+      "disp": "Perlino American Indian",
+      "iflags": 65537,
+      "itype": 1,
+      "meshes": [
+        "native_horse_a"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_indian_perlino_b",
+      "disp": "Perlino American Indian",
+      "iflags": 65537,
+      "itype": 1,
+      "meshes": [
+        "native_horse_b"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_indian_light_bay_a",
+      "disp": "Light Bay American Indian",
+      "iflags": 65537,
+      "itype": 1,
+      "meshes": [
+        "native_horse_c"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_indian_light_bay_b",
+      "disp": "Light Bay American Indian",
+      "iflags": 65537,
+      "itype": 1,
+      "meshes": [
+        "native_horse_d"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_appaloosa_blue_roan",
+      "disp": "Blue Roan Appaloosa",
+      "iflags": 65537,
+      "itype": 1,
+      "meshes": [
+        "sumpter_horse"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_appaloosa_brown",
+      "disp": "Brown Appaloosa",
+      "iflags": 65537,
+      "itype": 1,
+      "meshes": [
+        "steppepony_appy"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_paint_tobiano",
+      "disp": "Tobiano Paint",
+      "iflags": 65537,
+      "itype": 1,
+      "meshes": [
+        "steppepony_paint"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_paint_sabino",
+      "disp": "Sabino Paint",
+      "iflags": 65537,
+      "itype": 1,
+      "meshes": [
+        "warhorse_russet"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_quarter_brown",
+      "disp": "Brown Quarter",
+      "iflags": 65537,
+      "itype": 1,
+      "meshes": [
+        "packhorse_brown"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_quarter_red_roan",
+      "disp": "Red Roan Quarter",
+      "iflags": 65537,
+      "itype": 1,
+      "meshes": [
+        "packhorse_redroan"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_quarter_bay",
+      "disp": "Bay Quarter",
+      "iflags": 65537,
+      "itype": 1,
+      "meshes": [
+        "ridinghorse_bay"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_quarter_black",
+      "disp": "Black Quarter",
+      "iflags": 65537,
+      "itype": 1,
+      "meshes": [
+        "ridinghorse_black"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_quarter_white",
+      "disp": "White Quarter",
+      "iflags": 65537,
+      "itype": 1,
+      "meshes": [
+        "steppehorse_white"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_quarter_strawberry_roan",
+      "disp": "Strawberry Roan Quarter",
+      "iflags": 65537,
+      "itype": 1,
+      "meshes": [
+        "steppepony_strawberry"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_quarter_grulla",
+      "disp": "Grulla Quarter",
+      "iflags": 65537,
+      "itype": 1,
+      "meshes": [
+        "warhorse_grulla"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_mustang_steel_grey",
+      "disp": "Steel Grey Mustang",
+      "iflags": 65537,
+      "itype": 1,
+      "meshes": [
+        "saddle_horse"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_mustang_light_bay",
+      "disp": "Light Bay Mustang",
+      "iflags": 65537,
+      "itype": 1,
+      "meshes": [
+        "hunting_horse"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_mustang_brown",
+      "disp": "Brown Mustang",
+      "iflags": 65537,
+      "itype": 1,
+      "meshes": [
+        "packhorse_brown"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_mustang_dapple_grey",
+      "disp": "Dapple Grey Mustang",
+      "iflags": 65537,
+      "itype": 1,
+      "meshes": [
+        "packhorse_dapplegrey"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_mustang_bay",
+      "disp": "Bay Mustang",
+      "iflags": 65537,
+      "itype": 1,
+      "meshes": [
+        "ridinghorse_bay"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_mustang_black",
+      "disp": "Black Mustang",
+      "iflags": 65537,
+      "itype": 1,
+      "meshes": [
+        "ridinghorse_black"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_mustang_chestnut",
+      "disp": "Chestnut Mustang",
+      "iflags": 65537,
+      "itype": 1,
+      "meshes": [
+        "ridinghorse_chestnut"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_mustang_buckskin",
+      "disp": "Buckskin Mustang",
+      "iflags": 65537,
+      "itype": 1,
+      "meshes": [
+        "steppehorse_buckskin"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_mustang_silver_dapple",
+      "disp": "Silver Dapple Mustang",
+      "iflags": 65537,
+      "itype": 1,
+      "meshes": [
+        "steppehorse_silverdapple"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_mustang_white",
+      "disp": "White Mustang",
+      "iflags": 65537,
+      "itype": 1,
+      "meshes": [
+        "steppehorse_white"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_mustang_red_roan",
+      "disp": "Red Roan Mustang",
+      "iflags": 65537,
+      "itype": 1,
+      "meshes": [
+        "packhorse_redroan"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_mustang_strawberry_roan",
+      "disp": "Strawberry Roan Mustang",
+      "iflags": 65537,
+      "itype": 1,
+      "meshes": [
+        "steppepony_strawberry"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_mustang_dark_bay",
+      "disp": "Dark Bay Mustang",
+      "iflags": 65537,
+      "itype": 1,
+      "meshes": [
+        "warhorse_drkbay"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_mustang_grulla",
+      "disp": "Grulla Mustang",
+      "iflags": 65537,
+      "itype": 1,
+      "meshes": [
+        "warhorse_grulla"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_morgan_bay",
+      "disp": "Bay Morgan",
+      "iflags": 65537,
+      "itype": 1,
+      "meshes": [
+        "ridinghorse_bay"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_morgan_black",
+      "disp": "Black Morgan",
+      "iflags": 65537,
+      "itype": 1,
+      "meshes": [
+        "ridinghorse_black"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_morgan_chestnut",
+      "disp": "Chestnut Morgan",
+      "iflags": 65537,
+      "itype": 1,
+      "meshes": [
+        "ridinghorse_chestnut"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_morgan_red_roan",
+      "disp": "Red Roan Morgan",
+      "iflags": 65537,
+      "itype": 1,
+      "meshes": [
+        "packhorse_redroan"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_morgan_buckskin",
+      "disp": "Buckskin Morgan",
+      "iflags": 65537,
+      "itype": 1,
+      "meshes": [
+        "steppehorse_buckskin"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_morgan_silver_dapple",
+      "disp": "Silver Dapple Morgan",
+      "iflags": 65537,
+      "itype": 1,
+      "meshes": [
+        "steppehorse_silverdapple"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_standardbred_chestnut",
+      "disp": "Chestnut Standardbred",
+      "iflags": 65537,
+      "itype": 1,
+      "meshes": [
+        "ridinghorse_chestnut"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_standardbred_black",
+      "disp": "Black Standardbred",
+      "iflags": 65537,
+      "itype": 1,
+      "meshes": [
+        "ridinghorse_black"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_standardbred_red_roan",
+      "disp": "Red Roan Standardbred",
+      "iflags": 65537,
+      "itype": 1,
+      "meshes": [
+        "packhorse_redroan"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_standardbred_dapple_grey",
+      "disp": "Dapple Grey Standardbred",
+      "iflags": 65537,
+      "itype": 1,
+      "meshes": [
+        "packhorse_dapplegrey"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_standardbred_dark_bay",
+      "disp": "Dark Bay Standardbred",
+      "iflags": 65537,
+      "itype": 1,
+      "meshes": [
+        "warhorse_drkbay"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_thouroughbred_brown",
+      "disp": "Brown Thouroughbred",
+      "iflags": 65537,
+      "itype": 1,
+      "meshes": [
+        "packhorse_brown"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_thouroughbred_chestnut",
+      "disp": "Chestnut Thouroughbred",
+      "iflags": 65537,
+      "itype": 1,
+      "meshes": [
+        "ridinghorse_chestnut"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_thouroughbred_bay",
+      "disp": "Bay Thouroughbred",
+      "iflags": 65537,
+      "itype": 1,
+      "meshes": [
+        "ridinghorse_bay"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_thouroughbred_black",
+      "disp": "Black Thouroughbred",
+      "iflags": 65537,
+      "itype": 1,
+      "meshes": [
+        "ridinghorse_black"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_thouroughbred_white",
+      "disp": "White Thouroughbred",
+      "iflags": 65537,
+      "itype": 1,
+      "meshes": [
+        "steppehorse_white"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_blue_hose",
+      "disp": "Blue Hose",
+      "iflags": 536940302,
+      "itype": 14,
+      "meshes": [
+        "blue_leggings"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_hide_boots",
+      "disp": "Stitched Hide Boots",
+      "iflags": 536940302,
+      "itype": 14,
+      "meshes": [
+        "boots_c"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_leather_boots",
+      "disp": "Leather Boots",
+      "iflags": 536936462,
+      "itype": 14,
+      "meshes": [
+        "leather_boots_cowboy"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_black_boots",
+      "disp": "Black Leather Boots",
+      "iflags": 536936462,
+      "itype": 14,
+      "meshes": [
+        "black_boots_cowboy"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_rawhide_coat",
+      "disp": "Rawhide Coat",
+      "iflags": 553713677,
+      "itype": 13,
+      "meshes": [
+        "tunic_fur"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_leather_vest",
+      "disp": "Leather Vest",
+      "iflags": 553713677,
+      "itype": 13,
+      "meshes": [
+        "leather_vest"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_nomad_vest",
+      "disp": "Buffalo Hide Coat",
+      "iflags": 553713677,
+      "itype": 13,
+      "meshes": [
+        "trapper_vest"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_sheriff_jacket_a",
+      "disp": "Sheriff Jacket",
+      "iflags": 553713677,
+      "itype": 13,
+      "meshes": [
+        "sheriff_jacket_a"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_cowboy_shirt",
+      "disp": "Cowboy Shirt",
+      "iflags": 553713677,
+      "itype": 13,
+      "meshes": [
+        "cowboy_shirt"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_cowboy_shirt_b",
+      "disp": "Cowboy Shirt",
+      "iflags": 553713677,
+      "itype": 13,
+      "meshes": [
+        "cowboy_shirt_b"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_cowboy_shirt_c",
+      "disp": "Cowboy Shirt",
+      "iflags": 553713677,
+      "itype": 13,
+      "meshes": [
+        "cowboy_shirt_c"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_cowboy_shirt_d",
+      "disp": "Cowboy Shirt",
+      "iflags": 553713677,
+      "itype": 13,
+      "meshes": [
+        "cowboy_shirt_d"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_cowboy_shirt_e",
+      "disp": "Cowboy Shirt",
+      "iflags": 553713677,
+      "itype": 13,
+      "meshes": [
+        "cowboy_shirt_e"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_waistcoat_a",
+      "disp": "Brown Longcoat",
+      "iflags": 553713677,
+      "itype": 13,
+      "meshes": [
+        "waistcoat_a"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_waistcoat_ab",
+      "disp": "Black Longcoat",
+      "iflags": 553713677,
+      "itype": 13,
+      "meshes": [
+        "waistcoat_ab"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_waistcoat_b",
+      "disp": "Closed Black Coat",
+      "iflags": 553713677,
+      "itype": 13,
+      "meshes": [
+        "waistcoat_b"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_waistcoat_bb",
+      "disp": "Closed Brown Coat",
+      "iflags": 553713677,
+      "itype": 13,
+      "meshes": [
+        "waistcoat_bb"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_waistcoat_c",
+      "disp": "Open Brown Coat",
+      "iflags": 553713677,
+      "itype": 13,
+      "meshes": [
+        "waistcoat_c"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_waistcoat_cb",
+      "disp": "Open Black Coat",
+      "iflags": 553713677,
+      "itype": 13,
+      "meshes": [
+        "waistcoat_cb"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_cavalry_uniform_a",
+      "disp": "U.S. 1st Lieutenant Uniform",
+      "iflags": 553713677,
+      "itype": 13,
+      "meshes": [
+        "1866_us_1lt_unif"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_cavalry_uniform_b",
+      "disp": "U.S. 2nd Lieutenant Uniform",
+      "iflags": 553713677,
+      "itype": 13,
+      "meshes": [
+        "1866_us_2lt_unif"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_cavalry_uniform_c",
+      "disp": "U.S. Brigadier General Uniform",
+      "iflags": 553713677,
+      "itype": 13,
+      "meshes": [
+        "1866_us_bg_unif"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_cavalry_uniform_d",
+      "disp": "U.S. Colonel Uniform",
+      "iflags": 553713677,
+      "itype": 13,
+      "meshes": [
+        "1866_us_col_unif"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_cavalry_uniform_e",
+      "disp": "U.S. Captain Uniform",
+      "iflags": 553713677,
+      "itype": 13,
+      "meshes": [
+        "1866_us_cpt_unif"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_cavalry_uniform_f",
+      "disp": "U.S. Lieutenant Colonel Uniform",
+      "iflags": 553713677,
+      "itype": 13,
+      "meshes": [
+        "1866_us_ltc_unif"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_cavalry_uniform_g",
+      "disp": "U.S. Lieutnant General Uniform",
+      "iflags": 553713677,
+      "itype": 13,
+      "meshes": [
+        "1866_us_ltg_unif"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_cavalry_uniform_h",
+      "disp": "U.S. Major Uniform",
+      "iflags": 553713677,
+      "itype": 13,
+      "meshes": [
+        "1866_us_maj_unif"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_cavalry_uniform_i",
+      "disp": "U.S. Major General Uniform",
+      "iflags": 553713677,
+      "itype": 13,
+      "meshes": [
+        "1866_us_mg_unif"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_cavalry_uniform_j",
+      "disp": "U.S. Cavalry NCO 1st Sergeant Uniform",
+      "iflags": 553713677,
+      "itype": 13,
+      "meshes": [
+        "1866_us_nco_1sgt_cav_unif"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_cavalry_uniform_k",
+      "disp": "U.S. NCO 1st Sergeant Uniform",
+      "iflags": 553713677,
+      "itype": 13,
+      "meshes": [
+        "1866_us_nco_1sgt_unif"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_cavalry_uniform_l",
+      "disp": "U.S. NCO Corporal Uniform",
+      "iflags": 553713677,
+      "itype": 13,
+      "meshes": [
+        "1866_us_nco_cpl_cav_unif"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_cavalry_uniform_m",
+      "disp": "U.S. NCO Corporal Uniform",
+      "iflags": 553713677,
+      "itype": 13,
+      "meshes": [
+        "1866_us_nco_cpl_unif"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_cavalry_uniform_n",
+      "disp": "U.S. Cavalry NCO RCT Uniform",
+      "iflags": 553713677,
+      "itype": 13,
+      "meshes": [
+        "1866_us_nco_rct_cav_unif"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_cavalry_uniform_o",
+      "disp": "U.S. NCO RCT Uniform",
+      "iflags": 553713677,
+      "itype": 13,
+      "meshes": [
+        "1866_us_nco_rct_unif"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_csa_uniform_d",
+      "disp": "Confederate Cavalry NCO 1st Sergeant Uniform",
+      "iflags": 553713677,
+      "itype": 13,
+      "meshes": [
+        "1866_cs_nco_1sgt_cav_unif"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_csa_uniform_f",
+      "disp": "Confederate Cavalry NCO Corporal Uniform",
+      "iflags": 553713677,
+      "itype": 13,
+      "meshes": [
+        "1866_cs_nco_cpl_cav_unif"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_csa_uniform_h",
+      "disp": "Confederate Cavalry NCO RCT Uniform",
+      "iflags": 553713677,
+      "itype": 13,
+      "meshes": [
+        "1866_cs_nco_rct_cav_unif"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_poncho_a",
+      "disp": "Poncho",
+      "iflags": 536936461,
+      "itype": 13,
+      "meshes": [
+        "poncho_a"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_poncho_b",
+      "disp": "Poncho",
+      "iflags": 553713677,
+      "itype": 13,
+      "meshes": [
+        "poncho_b"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_native_body_warpaint",
+      "disp": "A bucket of paint",
+      "iflags": 16842765,
+      "itype": 13,
+      "meshes": [
+        "indian_body"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_apache_vest_a",
+      "disp": "Shirt and Vest",
+      "iflags": 553713677,
+      "itype": 13,
+      "meshes": [
+        "apache_vest_a"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_apache_vest_b",
+      "disp": "Shirt and Vest",
+      "iflags": 553713677,
+      "itype": 13,
+      "meshes": [
+        "apache_vest_b"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_leather_armor",
+      "disp": "Native Leather Armor",
+      "iflags": 16842765,
+      "itype": 13,
+      "meshes": [
+        "leather_armor"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_sombrero_a_1_1",
+      "disp": "Small Sombrero",
+      "iflags": 536936460,
+      "itype": 12,
+      "meshes": [
+        "ym_sombrero_small_1_1"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_sombrero_a_1_2",
+      "disp": "Small Sombrero",
+      "iflags": 536936460,
+      "itype": 12,
+      "meshes": [
+        "ym_sombrero_small_1_2"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_sombrero_a_1_3",
+      "disp": "Small Sombrero",
+      "iflags": 536936460,
+      "itype": 12,
+      "meshes": [
+        "ym_sombrero_small_1_3"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_sombrero_a_2_1",
+      "disp": "Small Sombrero",
+      "iflags": 536936460,
+      "itype": 12,
+      "meshes": [
+        "ym_sombrero_small_2_1"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_sombrero_a_2_2",
+      "disp": "Small Sombrero",
+      "iflags": 536936460,
+      "itype": 12,
+      "meshes": [
+        "ym_sombrero_small_2_2"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_sombrero_a_2_3",
+      "disp": "Small Sombrero",
+      "iflags": 536936460,
+      "itype": 12,
+      "meshes": [
+        "ym_sombrero_small_2_3"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_sombrero_a_2_4",
+      "disp": "Small Sombrero",
+      "iflags": 536936460,
+      "itype": 12,
+      "meshes": [
+        "ym_sombrero_small_2_4"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_sombrero_b_1_1",
+      "disp": "Large Sombrero",
+      "iflags": 536936460,
+      "itype": 12,
+      "meshes": [
+        "ym_sombrero_large_1_1"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_sombrero_b_1_2",
+      "disp": "Large Sombrero",
+      "iflags": 536936460,
+      "itype": 12,
+      "meshes": [
+        "ym_sombrero_large_1_2"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_sombrero_b_1_3",
+      "disp": "Large Sombrero",
+      "iflags": 536936460,
+      "itype": 12,
+      "meshes": [
+        "ym_sombrero_large_1_3"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_sombrero_b_1_4",
+      "disp": "Large Sombrero",
+      "iflags": 536936460,
+      "itype": 12,
+      "meshes": [
+        "ym_sombrero_large_1_4"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_sombrero_b_2_1",
+      "disp": "Large Sombrero",
+      "iflags": 536936460,
+      "itype": 12,
+      "meshes": [
+        "ym_sombrero_large_2_1"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_sombrero_b_2_2",
+      "disp": "Large Sombrero",
+      "iflags": 536936460,
+      "itype": 12,
+      "meshes": [
+        "ym_sombrero_large_2_2"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_sombrero_b_2_3",
+      "disp": "Large Sombrero",
+      "iflags": 536936460,
+      "itype": 12,
+      "meshes": [
+        "ym_sombrero_large_2_3"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_sombrero_b_2_4",
+      "disp": "Large Sombrero",
+      "iflags": 536936460,
+      "itype": 12,
+      "meshes": [
+        "ym_sombrero_large_2_4"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_sombrero_c",
+      "disp": "Black Decorated Sombrero",
+      "iflags": 536936460,
+      "itype": 12,
+      "meshes": [
+        "ym_sombrero_large_dec_black"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_sombrero_d",
+      "disp": "White Decorated Sombrero",
+      "iflags": 536936460,
+      "itype": 12,
+      "meshes": [
+        "ym_sombrero_large_dec_felt"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_sombrero_e_1_1",
+      "disp": "Squared Sombrero",
+      "iflags": 536936460,
+      "itype": 12,
+      "meshes": [
+        "ym_sombrero_small_sq_1_1"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_sombrero_e_1_2",
+      "disp": "Squared Sombrero",
+      "iflags": 536936460,
+      "itype": 12,
+      "meshes": [
+        "ym_sombrero_small_sq_1_2"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_sombrero_e_1_3",
+      "disp": "Squared Sombrero",
+      "iflags": 536936460,
+      "itype": 12,
+      "meshes": [
+        "ym_sombrero_small_sq_1_3"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_sombrero_e_1_4",
+      "disp": "Squared Sombrero",
+      "iflags": 536936460,
+      "itype": 12,
+      "meshes": [
+        "ym_sombrero_small_sq_1_4"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_sombrero_e_2_1",
+      "disp": "Squared Sombrero",
+      "iflags": 536936460,
+      "itype": 12,
+      "meshes": [
+        "ym_sombrero_small_sq_2_1"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_sombrero_e_2_2",
+      "disp": "Squared Sombrero",
+      "iflags": 536936460,
+      "itype": 12,
+      "meshes": [
+        "ym_sombrero_small_sq_2_2"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_sombrero_e_2_3",
+      "disp": "Squared Sombrero",
+      "iflags": 536936460,
+      "itype": 12,
+      "meshes": [
+        "ym_sombrero_small_sq_2_3"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_sombrero_e_2_4",
+      "disp": "Squared Sombrero",
+      "iflags": 536936460,
+      "itype": 12,
+      "meshes": [
+        "ym_sombrero_small_sq_2_4"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_sombrero_c_bandana",
+      "disp": "Black Sombrero with Bandana",
+      "iflags": 536936460,
+      "itype": 12,
+      "meshes": [
+        "ym_sombrero_large_dec_black_bandana"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_sombrero_d_bandana",
+      "disp": "White Sombrero with Bandana",
+      "iflags": 536936460,
+      "itype": 12,
+      "meshes": [
+        "ym_sombrero_large_dec_felt_bandana"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_cavalry_hat_a",
+      "disp": "U.S. Cavalry Hardee Hat",
+      "iflags": 536936460,
+      "itype": 12,
+      "meshes": [
+        "1866_us_cav_hardee"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_cavalry_hat_b",
+      "disp": "U.S. Cavalry Slouch Hat",
+      "iflags": 536936460,
+      "itype": 12,
+      "meshes": [
+        "1866_us_cav_slouch"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_cavalry_hat_c",
+      "disp": "U.S. Cavalry Flat Slouch Hat",
+      "iflags": 536936460,
+      "itype": 12,
+      "meshes": [
+        "1866_us_cav_slouch_lc"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_cavalry_hat_d",
+      "disp": "U.S. Hardee Hat",
+      "iflags": 536936460,
+      "itype": 12,
+      "meshes": [
+        "1866_us_inf_hardee"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_cavalry_hat_e",
+      "disp": "U.S. Slouch Hat",
+      "iflags": 536936460,
+      "itype": 12,
+      "meshes": [
+        "1866_us_inf_slouch"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_cavalry_hat_f",
+      "disp": "U.S. Flat Slouch Hat",
+      "iflags": 536936460,
+      "itype": 12,
+      "meshes": [
+        "1866_us_inf_slouch_lc"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_cavalry_hat_g",
+      "disp": "U.S. Cavalry Hat with Cloth",
+      "iflags": 536936460,
+      "itype": 12,
+      "meshes": [
+        "cavalry_hat_b"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_csa_hat_a",
+      "disp": "Confederate Slouch Hat",
+      "iflags": 536936460,
+      "itype": 12,
+      "meshes": [
+        "1866_slouch"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_csa_hat_b",
+      "disp": "Confederate Flat Slouch Hat",
+      "iflags": 536936460,
+      "itype": 12,
+      "meshes": [
+        "1866_slouch_lc"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_hat_a",
+      "disp": "Straw Cowboy Hat",
+      "iflags": 536936460,
+      "itype": 12,
+      "meshes": [
+        "hat_colada"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_hat_d",
+      "disp": "Brown Cowboy Hat",
+      "iflags": 536936460,
+      "itype": 12,
+      "meshes": [
+        "hat_brown_colada"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_hat_a_bandana",
+      "disp": "Straw Cowboy Hat with Bandana",
+      "iflags": 65548,
+      "itype": 12,
+      "meshes": [
+        "hat_colada_bandana"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_hat_d_bandana",
+      "disp": "Brown Cowboy Hat with Bandana",
+      "iflags": 65548,
+      "itype": 12,
+      "meshes": [
+        "hat_brown_colada_bandana"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_hat_ac",
+      "disp": "Straw Cowboy Hat",
+      "iflags": 536936460,
+      "itype": 12,
+      "meshes": [
+        "hat_colada_straw"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_hat_winter",
+      "disp": "Cowboy Hat",
+      "iflags": 536936460,
+      "itype": 12,
+      "meshes": [
+        "hat_winter"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_chieftain_hat",
+      "disp": "Chieftain Hat",
+      "iflags": 69388,
+      "itype": 12,
+      "meshes": [
+        "feathers"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_feather_a",
+      "disp": "Feather",
+      "iflags": 16842764,
+      "itype": 12,
+      "meshes": [
+        "feather_a"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_feather_b",
+      "disp": "Feathers",
+      "iflags": 16842764,
+      "itype": 12,
+      "meshes": [
+        "feather_b"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_feather_c",
+      "disp": "Feathers",
+      "iflags": 65548,
+      "itype": 12,
+      "meshes": [
+        "indian_hat_a"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_cavalry_hat_a_apache",
+      "disp": "Cavalry Hat",
+      "iflags": 65548,
+      "itype": 12,
+      "meshes": [
+        "cavalry_hat_a_apache"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_hat_banded",
+      "disp": "Banded Cowboy Hat",
+      "iflags": 536936460,
+      "itype": 12,
+      "meshes": [
+        "hat_colada_b"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_native_shield_a",
+      "disp": "Round Shield",
+      "iflags": 69639,
+      "itype": 7,
+      "meshes": [
+        "native_shield_a"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_native_shield_b",
+      "disp": "Round Shield",
+      "iflags": 69639,
+      "itype": 7,
+      "meshes": [
+        "native_shield_b"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_lance",
+      "disp": "Lance",
+      "iflags": 138739716,
+      "itype": 4,
+      "meshes": [
+        "spear_f_2-9m"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_cavalry_sabre_b",
+      "disp": "Eaglehead Sword",
+      "iflags": 4259842,
+      "itype": 2,
+      "meshes": [
+        "eaglehead_sword",
+        "scab_eaglehead_sword"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_m1862_sabre",
+      "disp": "Cavalry Sabre",
+      "iflags": 4259842,
+      "itype": 2,
+      "meshes": [
+        "m1862_sabre",
+        "scab_m1862_sabre"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_machete",
+      "disp": "Crooked Machete",
+      "iflags": 4259842,
+      "itype": 2,
+      "meshes": [
+        "machete_a"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_machete_b",
+      "disp": "Mexican Machete",
+      "iflags": 4259842,
+      "itype": 2,
+      "meshes": [
+        "machete_b"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_rifleman_knife",
+      "disp": "Rifleman's Knife",
+      "iflags": 4259842,
+      "itype": 2,
+      "meshes": [
+        "rifleman"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_bowie",
+      "disp": "Bowie Knife",
+      "iflags": 12664834,
+      "itype": 2,
+      "meshes": [
+        "bowie",
+        "bowie_s"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_machete3",
+      "disp": "Large Machete",
+      "iflags": 4259842,
+      "itype": 2,
+      "meshes": [
+        "machete3"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_ball_warclub",
+      "disp": "Ball Headed War Club",
+      "iflags": 4653058,
+      "itype": 2,
+      "meshes": [
+        "ballclub"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_iron_tomahawk",
+      "disp": "Iron Tomahawk",
+      "iflags": 79757314,
+      "itype": 2,
+      "meshes": [
+        "tomahawks_pipe"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_stone_tomahawk",
+      "disp": "Stone Tomahawk",
+      "iflags": 79757314,
+      "itype": 2,
+      "meshes": [
+        "hawk"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_spear_a",
+      "disp": "Buffalo Lance",
+      "iflags": 138477572,
+      "itype": 4,
+      "meshes": [
+        "buffalo_lance"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_spear_b",
+      "disp": "Ceremonial Lance",
+      "iflags": 138477572,
+      "itype": 4,
+      "meshes": [
+        "ceremonial_lance"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_cartridges_bolts",
+      "disp": "Rifle Ammunition",
+      "iflags": 6,
+      "itype": 6,
+      "meshes": [
+        "nothing",
+        "nothing",
+        "bullet"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_cartridges",
+      "disp": "Pistol Ammunition",
+      "iflags": 18,
+      "itype": 18,
+      "meshes": [
+        "nothing",
+        "nothing",
+        "bullet"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_cartridges_bolts_100",
+      "disp": "Training Rifle Ammunition",
+      "iflags": 6,
+      "itype": 6,
+      "meshes": [
+        "nothing",
+        "nothing",
+        "bullet"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_cartridges_100",
+      "disp": "Training Pistol Ammunition",
+      "iflags": 18,
+      "itype": 18,
+      "meshes": [
+        "nothing",
+        "nothing",
+        "bullet"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_cartridges_bolts_0",
+      "disp": "Rifle Ammunition",
+      "iflags": 65542,
+      "itype": 6,
+      "meshes": [
+        "nothing",
+        "nothing",
+        "bullet"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_cartridges_bolts_1",
+      "disp": "Rifle Ammunition",
+      "iflags": 65542,
+      "itype": 6,
+      "meshes": [
+        "nothing",
+        "nothing",
+        "bullet"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_cartridges_bolts_2",
+      "disp": "Rifle Ammunition",
+      "iflags": 65542,
+      "itype": 6,
+      "meshes": [
+        "nothing",
+        "nothing",
+        "bullet_2"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_cartridges_bolts_3",
+      "disp": "Rifle Ammunition",
+      "iflags": 65542,
+      "itype": 6,
+      "meshes": [
+        "nothing",
+        "nothing",
+        "bullet_2"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_cartridges_bolts_4",
+      "disp": "Rifle Ammunition",
+      "iflags": 65542,
+      "itype": 6,
+      "meshes": [
+        "nothing",
+        "nothing",
+        "bullet_3"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_cartridges_bolts_5",
+      "disp": "Rifle Ammunition",
+      "iflags": 65542,
+      "itype": 6,
+      "meshes": [
+        "nothing",
+        "nothing",
+        "bullet_3"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_cartridges_bolts_6",
+      "disp": "Rifle Ammunition",
+      "iflags": 65542,
+      "itype": 6,
+      "meshes": [
+        "nothing",
+        "nothing",
+        "bullet_4"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_cartridges_bolts_7",
+      "disp": "Rifle Ammunition",
+      "iflags": 65542,
+      "itype": 6,
+      "meshes": [
+        "nothing",
+        "nothing",
+        "bullet_4"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_cartridges_bolts_8",
+      "disp": "Rifle Ammunition",
+      "iflags": 65542,
+      "itype": 6,
+      "meshes": [
+        "nothing",
+        "nothing",
+        "bullet_5"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_cartridges_bolts_9",
+      "disp": "Rifle Ammunition",
+      "iflags": 65542,
+      "itype": 6,
+      "meshes": [
+        "nothing",
+        "nothing",
+        "bullet_5"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_cartridges_bolts_10",
+      "disp": "Rifle Ammunition",
+      "iflags": 65542,
+      "itype": 6,
+      "meshes": [
+        "nothing",
+        "nothing",
+        "bullet_5"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_cartridges_0",
+      "disp": "Pistol Ammunition",
+      "iflags": 65554,
+      "itype": 18,
+      "meshes": [
+        "nothing",
+        "nothing",
+        "bullet_pistol"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_cartridges_1",
+      "disp": "Pistol Ammunition",
+      "iflags": 65554,
+      "itype": 18,
+      "meshes": [
+        "nothing",
+        "nothing",
+        "bullet_pistol"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_cartridges_2",
+      "disp": "Pistol Ammunition",
+      "iflags": 65554,
+      "itype": 18,
+      "meshes": [
+        "nothing",
+        "nothing",
+        "bullet_pistol_2"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_cartridges_3",
+      "disp": "Pistol Ammunition",
+      "iflags": 65554,
+      "itype": 18,
+      "meshes": [
+        "nothing",
+        "nothing",
+        "bullet_pistol_2"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_cartridges_4",
+      "disp": "Pistol Ammunition",
+      "iflags": 65554,
+      "itype": 18,
+      "meshes": [
+        "nothing",
+        "nothing",
+        "bullet_pistol_3"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_cartridges_5",
+      "disp": "Pistol Ammunition",
+      "iflags": 65554,
+      "itype": 18,
+      "meshes": [
+        "nothing",
+        "nothing",
+        "bullet_pistol_3"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_cartridges_6",
+      "disp": "Pistol Ammunition",
+      "iflags": 65554,
+      "itype": 18,
+      "meshes": [
+        "nothing",
+        "nothing",
+        "bullet_pistol_4"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_cartridges_7",
+      "disp": "Pistol Ammunition",
+      "iflags": 65554,
+      "itype": 18,
+      "meshes": [
+        "nothing",
+        "nothing",
+        "bullet_pistol_4"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_cartridges_8",
+      "disp": "Pistol Ammunition",
+      "iflags": 65554,
+      "itype": 18,
+      "meshes": [
+        "nothing",
+        "nothing",
+        "bullet_pistol_5"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_cartridges_9",
+      "disp": "Pistol Ammunition",
+      "iflags": 65554,
+      "itype": 18,
+      "meshes": [
+        "nothing",
+        "nothing",
+        "bullet_pistol_5"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_cartridges_10",
+      "disp": "Pistol Ammunition",
+      "iflags": 65554,
+      "itype": 18,
+      "meshes": [
+        "nothing",
+        "nothing",
+        "bullet_pistol_5"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_cartridges_end",
+      "disp": "Pistol Ammunition",
+      "iflags": 18,
+      "itype": 18,
+      "meshes": [
+        "nothing",
+        "nothing",
+        "bullet"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_un_cartridges_bolts_0",
+      "disp": "Rifle Ammunition",
+      "iflags": 33554443,
+      "itype": 11,
+      "meshes": [
+        "nothing",
+        "nothing",
+        "bullet"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_un_cartridges_bolts_1",
+      "disp": "Rifle Ammunition",
+      "iflags": 33554443,
+      "itype": 11,
+      "meshes": [
+        "nothing",
+        "nothing",
+        "bullet"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_un_cartridges_bolts_2",
+      "disp": "Rifle Ammunition",
+      "iflags": 33554443,
+      "itype": 11,
+      "meshes": [
+        "nothing",
+        "nothing",
+        "bullet_2"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_un_cartridges_bolts_3",
+      "disp": "Rifle Ammunition",
+      "iflags": 33554443,
+      "itype": 11,
+      "meshes": [
+        "nothing",
+        "nothing",
+        "bullet_2"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_un_cartridges_bolts_4",
+      "disp": "Rifle Ammunition",
+      "iflags": 33554443,
+      "itype": 11,
+      "meshes": [
+        "nothing",
+        "nothing",
+        "bullet_3"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_un_cartridges_bolts_5",
+      "disp": "Rifle Ammunition",
+      "iflags": 33554443,
+      "itype": 11,
+      "meshes": [
+        "nothing",
+        "nothing",
+        "bullet_3"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_un_cartridges_bolts_6",
+      "disp": "Rifle Ammunition",
+      "iflags": 33554443,
+      "itype": 11,
+      "meshes": [
+        "nothing",
+        "nothing",
+        "bullet_4"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_un_cartridges_bolts_7",
+      "disp": "Rifle Ammunition",
+      "iflags": 33554443,
+      "itype": 11,
+      "meshes": [
+        "nothing",
+        "nothing",
+        "bullet_4"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_un_cartridges_bolts_8",
+      "disp": "Rifle Ammunition",
+      "iflags": 33554443,
+      "itype": 11,
+      "meshes": [
+        "nothing",
+        "nothing",
+        "bullet_5"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_un_cartridges_bolts_9",
+      "disp": "Rifle Ammunition",
+      "iflags": 33554443,
+      "itype": 11,
+      "meshes": [
+        "nothing",
+        "nothing",
+        "bullet_5"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_un_cartridges_bolts_10",
+      "disp": "Rifle Ammunition",
+      "iflags": 33554443,
+      "itype": 11,
+      "meshes": [
+        "nothing",
+        "nothing",
+        "bullet_5"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_un_cartridges_0",
+      "disp": "Pistol Ammunition",
+      "iflags": 33554443,
+      "itype": 11,
+      "meshes": [
+        "nothing",
+        "nothing",
+        "bullet"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_un_cartridges_1",
+      "disp": "Pistol Ammunition",
+      "iflags": 33554443,
+      "itype": 11,
+      "meshes": [
+        "nothing",
+        "nothing",
+        "bullet"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_un_cartridges_2",
+      "disp": "Pistol Ammunition",
+      "iflags": 33554443,
+      "itype": 11,
+      "meshes": [
+        "nothing",
+        "nothing",
+        "bullet_pistol_2"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_un_cartridges_3",
+      "disp": "Pistol Ammunition",
+      "iflags": 33554443,
+      "itype": 11,
+      "meshes": [
+        "nothing",
+        "nothing",
+        "bullet_pistol_2"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_un_cartridges_4",
+      "disp": "Pistol Ammunition",
+      "iflags": 33554443,
+      "itype": 11,
+      "meshes": [
+        "nothing",
+        "nothing",
+        "bullet_pistol_3"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_un_cartridges_5",
+      "disp": "Pistol Ammunition",
+      "iflags": 33554443,
+      "itype": 11,
+      "meshes": [
+        "nothing",
+        "nothing",
+        "bullet_pistol_3"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_un_cartridges_6",
+      "disp": "Pistol Ammunition",
+      "iflags": 33554443,
+      "itype": 11,
+      "meshes": [
+        "nothing",
+        "nothing",
+        "bullet_pistol_4"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_un_cartridges_7",
+      "disp": "Pistol Ammunition",
+      "iflags": 33554443,
+      "itype": 11,
+      "meshes": [
+        "nothing",
+        "nothing",
+        "bullet_pistol_4"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_un_cartridges_8",
+      "disp": "Pistol Ammunition",
+      "iflags": 33554443,
+      "itype": 11,
+      "meshes": [
+        "nothing",
+        "nothing",
+        "bullet_pistol_5"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_un_cartridges_9",
+      "disp": "Pistol Ammunition",
+      "iflags": 33554443,
+      "itype": 11,
+      "meshes": [
+        "nothing",
+        "nothing",
+        "bullet_pistol_5"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_un_cartridges_10",
+      "disp": "Pistol Ammunition",
+      "iflags": 33554443,
+      "itype": 11,
+      "meshes": [
+        "nothing",
+        "nothing",
+        "bullet_pistol_5"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_un_cartridges_end",
+      "disp": "Pistol Ammunition",
+      "iflags": 18,
+      "itype": 18,
+      "meshes": [
+        "nothing",
+        "nothing",
+        "bullet"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_iron_throwing_tomahawks",
+      "disp": "Iron Throwing Tomahawks",
+      "iflags": 71368714,
+      "itype": 10,
+      "meshes": [
+        "tomahawk"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_stone_throwing_tomahawks",
+      "disp": "Stone Throwing Tomahawks",
+      "iflags": 71368714,
+      "itype": 10,
+      "meshes": [
+        "hawk"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_dynamite",
+      "disp": "Black Powder Charge",
+      "iflags": 5308426,
+      "itype": 10,
+      "meshes": [
+        "dynamite",
+        "nothing"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_dynamite_big",
+      "disp": "Black Powder Bundle",
+      "iflags": 5308426,
+      "itype": 10,
+      "meshes": [
+        "dynamite_big",
+        "nothing"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_springfield_shotgun",
+      "disp": "Springfield Shotgun",
+      "iflags": 73465865,
+      "itype": 9,
+      "meshes": [
+        "springfield_shotgun",
+        "springfield_shotgun_inv"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_shotgun8",
+      "disp": "Double Eight Gauge",
+      "iflags": 74514441,
+      "itype": 9,
+      "meshes": [
+        "shotgun8",
+        "shotgun8_inv"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_un_shotgun8",
+      "disp": "Double Eight Gauge",
+      "iflags": 74448905,
+      "itype": 9,
+      "meshes": [
+        "shotgun8",
+        "shotgun8_inv"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_henry_a",
+      "disp": "Henry Repeating Rifle",
+      "iflags": 610336777,
+      "itype": 9,
+      "meshes": [
+        "henry_a",
+        "henry_a_inv"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_henry_a_melee",
+      "disp": "Henry Rifle (Gunstock)",
+      "iflags": 3377974873423876,
+      "itype": 4,
+      "meshes": [
+        "henry_a"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_henry_b",
+      "disp": "Henry Repeating Rifle",
+      "iflags": 73465865,
+      "itype": 9,
+      "meshes": [
+        "henry_b",
+        "henry_b_inv"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_winchester_musket",
+      "disp": "Winchester Musket",
+      "iflags": 73465865,
+      "itype": 9,
+      "meshes": [
+        "winchester_musket",
+        "winchester_musket_inv"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_winchester_rifle",
+      "disp": "Winchester Rifle",
+      "iflags": 73465865,
+      "itype": 9,
+      "meshes": [
+        "winchester_rifle",
+        "winchester_rifle_inv"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_winchester_carbine",
+      "disp": "Winchester Carbine",
+      "iflags": 610336777,
+      "itype": 9,
+      "meshes": [
+        "winchester_carbine",
+        "winchester_carbine_inv"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_winchester_carbine_melee",
+      "disp": "Winchester Carbine (Gunstock)",
+      "iflags": 3377974873423876,
+      "itype": 4,
+      "meshes": [
+        "winchester_carbine"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_winchester_shorty",
+      "disp": "Sawn-Off Winchester",
+      "iflags": 73465865,
+      "itype": 9,
+      "meshes": [
+        "winchester_shorty",
+        "winchester_shorty_inv"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_winchester_rifle_nickel",
+      "disp": "Nickel-Plated Winchester Rifle",
+      "iflags": 73465865,
+      "itype": 9,
+      "meshes": [
+        "winchester_nickel",
+        "winchester_nickel_inv"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_winchester_carbine_nickel",
+      "disp": "Nickel-Plated Winchester Carbine",
+      "iflags": 73465865,
+      "itype": 9,
+      "meshes": [
+        "winchester_carbine_nickel",
+        "winchester_carbine_nickel_inv"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_starrcarbine",
+      "disp": "Starr Carbine",
+      "iflags": 73465865,
+      "itype": 9,
+      "meshes": [
+        "starrcarbine",
+        "starrcarbine_inv"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_sharps_carbine",
+      "disp": "Sharps 1863 Carbine",
+      "iflags": 73465865,
+      "itype": 9,
+      "meshes": [
+        "sharps_carbine",
+        "sharps_carbine_inv"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_sharps_rifle",
+      "disp": "Sharps 1859 Rifle",
+      "iflags": 73465865,
+      "itype": 9,
+      "meshes": [
+        "sharps_rifle",
+        "sharps_rifle_inv"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_sharps_scoped",
+      "disp": "Scoped Sharps",
+      "iflags": 341901321,
+      "itype": 9,
+      "meshes": [
+        "sharps_scoped",
+        "sharps_scoped_inv"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_burnside",
+      "disp": "Burnside Carbine",
+      "iflags": 73465865,
+      "itype": 9,
+      "meshes": [
+        "burnside",
+        "burnside_inv"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_morse",
+      "disp": "Morse Carbine",
+      "iflags": 73465865,
+      "itype": 9,
+      "meshes": [
+        "morse",
+        "morse_inv"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_smithcarbine",
+      "disp": "Smith Carbine",
+      "iflags": 73465865,
+      "itype": 9,
+      "meshes": [
+        "smithcarbine",
+        "smithcarbine_inv"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_maynard",
+      "disp": "Maynard Carbine",
+      "iflags": 73465865,
+      "itype": 9,
+      "meshes": [
+        "maynard",
+        "maynard_inv"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_tarpley",
+      "disp": "Tarpley Carbine",
+      "iflags": 73465865,
+      "itype": 9,
+      "meshes": [
+        "tarpley",
+        "tarpley_inv"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_hallcarbine",
+      "disp": "Hall-North Carbine",
+      "iflags": 73465865,
+      "itype": 9,
+      "meshes": [
+        "hallcarbine",
+        "hallcarbine_inv"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_joslyn",
+      "disp": "Joslyn M1864 Carbine",
+      "iflags": 73465865,
+      "itype": 9,
+      "meshes": [
+        "joslyn",
+        "joslyn_inv"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_volcanic_rifle",
+      "disp": "Smith & Wesson Volcanic Rifle",
+      "iflags": 73465865,
+      "itype": 9,
+      "meshes": [
+        "volcanic_rifle",
+        "volcanic_rifle_inv"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_spencer_a",
+      "disp": "Spencer Repeating Rifle",
+      "iflags": 73465865,
+      "itype": 9,
+      "meshes": [
+        "spencer_a",
+        "spencer_a_inv"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_spencer_b",
+      "disp": "Spencer Repeating Carbine",
+      "iflags": 73465865,
+      "itype": 9,
+      "meshes": [
+        "spencer_b",
+        "spencer_b_inv"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_triplett_a",
+      "disp": "Triplett & Scott Rifle",
+      "iflags": 73465865,
+      "itype": 9,
+      "meshes": [
+        "triplett_a",
+        "triplett_a_inv"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_triplett_b",
+      "disp": "Triplett & Scott Carbine",
+      "iflags": 73465865,
+      "itype": 9,
+      "meshes": [
+        "triplett_b",
+        "triplett_b_inv"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_ballcarbine",
+      "disp": "Ball Carbine",
+      "iflags": 73465865,
+      "itype": 9,
+      "meshes": [
+        "ballcarbine",
+        "ballcarbine_inv"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_chassepot_rifle",
+      "disp": "Chassepot Rifle",
+      "iflags": 73400329,
+      "itype": 9,
+      "meshes": [
+        "chassepot_rifle",
+        "chassepot_rifle_inv"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_enfield_carbine",
+      "disp": "Pattern 1861 Enfield Musketoon",
+      "iflags": 73465865,
+      "itype": 9,
+      "meshes": [
+        "enfield_carbine",
+        "enfield_carbine_inv"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_enfield_2band",
+      "disp": "Pattern 1860 Enfield Rifle",
+      "iflags": 74514441,
+      "itype": 9,
+      "meshes": [
+        "enfield_2band",
+        "enfield_2band_inv"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_enfield_3band",
+      "disp": "Pattern 1853 Enfield Rifle",
+      "iflags": 74514441,
+      "itype": 9,
+      "meshes": [
+        "enfield_3band",
+        "enfield_3band_inv"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_enfield_carbine_csa",
+      "disp": "Confederate Enfield Carbine",
+      "iflags": 73465865,
+      "itype": 9,
+      "meshes": [
+        "enfield_carbine_csa",
+        "enfield_carbine_csa_inv"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_enfield_2band_csa",
+      "disp": "Confederate 1860 Enfield Rifle",
+      "iflags": 74514441,
+      "itype": 9,
+      "meshes": [
+        "enfield_2band_csa",
+        "enfield_2band_csa_inv"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_enfield_3band_csa",
+      "disp": "Confederate 1853 Enfield Rifle",
+      "iflags": 74514441,
+      "itype": 9,
+      "meshes": [
+        "enfield_3band_csa",
+        "enfield_3band_csa_inv"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_whitworth",
+      "disp": "Whitworth Rifle",
+      "iflags": 74514441,
+      "itype": 9,
+      "meshes": [
+        "whitworth",
+        "whitworth_inv"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_springfield_42carbine",
+      "disp": "Springfield M1847 Musketoon",
+      "iflags": 73465865,
+      "itype": 9,
+      "meshes": [
+        "springfield_42carbine",
+        "springfield_42carbine_inv"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_coltriflealt",
+      "disp": "Colt M1855 Revolving Rifle .56",
+      "iflags": 73465865,
+      "itype": 9,
+      "meshes": [
+        "colt1855alt",
+        "colt1855alt_inv"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_coltrifle",
+      "disp": "Colt M1855 Revolving Rifle .44",
+      "iflags": 73465865,
+      "itype": 9,
+      "meshes": [
+        "colt1855",
+        "colt1855_inv"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_coltcarbinealt",
+      "disp": "Colt M1855 Revolving Carbine .56",
+      "iflags": 73465865,
+      "itype": 9,
+      "meshes": [
+        "colt1855carbinealt",
+        "colt1855carbinealt_inv"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_coltcarbine",
+      "disp": "Colt M1855 Revolving Carbine .44",
+      "iflags": 73465865,
+      "itype": 9,
+      "meshes": [
+        "colt1855carbine",
+        "colt1855carbine_inv"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_hawken",
+      "disp": "Hawken Rifle",
+      "iflags": 74514441,
+      "itype": 9,
+      "meshes": [
+        "hawken",
+        "hawken_inv"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_colt_navy_36",
+      "disp": "Colt M1851 Navy",
+      "iflags": 14745616,
+      "itype": 16,
+      "meshes": [
+        "coltnavy",
+        "holster"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_colt_navy_36_rusty",
+      "disp": "Rusty Colt M1851 Navy",
+      "iflags": 14745616,
+      "itype": 16,
+      "meshes": [
+        "coltnavyrusty",
+        "holster"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_colt_navy_61",
+      "disp": "Colt M1861 Navy",
+      "iflags": 14745616,
+      "itype": 16,
+      "meshes": [
+        "coltnavy61",
+        "holster"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_colt_navy_61_rusty",
+      "disp": "Rusty Colt M1861 Navy",
+      "iflags": 14745616,
+      "itype": 16,
+      "meshes": [
+        "coltnavy61rusty",
+        "holster"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_colt_navy_36_double",
+      "disp": "Two Colt Navies",
+      "iflags": 10489616,
+      "itype": 16,
+      "meshes": [
+        "coltnavy_double",
+        "holster",
+        "coltnavy"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_colt_army_44",
+      "disp": "Colt M1860 Army",
+      "iflags": 14745616,
+      "itype": 16,
+      "meshes": [
+        "coltarmy",
+        "holster",
+        "coltarmyrusty",
+        "holster"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_colt_army_44_chrome",
+      "disp": "Chromed Colt M1860 Army",
+      "iflags": 14745616,
+      "itype": 16,
+      "meshes": [
+        "coltarmyalt",
+        "holster"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_colt_army_44_rusty",
+      "disp": "Rusty Colt M1860 Army",
+      "iflags": 14745616,
+      "itype": 16,
+      "meshes": [
+        "coltarmyrusty",
+        "holster"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_colt_walker_44",
+      "disp": "Colt M1847 Walker",
+      "iflags": 12648464,
+      "itype": 16,
+      "meshes": [
+        "coltwalker",
+        "holster"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_remington_a",
+      "disp": "Remington New Model Navy",
+      "iflags": 14745616,
+      "itype": 16,
+      "meshes": [
+        "remington_black",
+        "holster"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_remington_b",
+      "disp": "Remington New Model Army",
+      "iflags": 14745616,
+      "itype": 16,
+      "meshes": [
+        "remington",
+        "holster"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_remington_c",
+      "disp": "Remington New Model Custom",
+      "iflags": 14680080,
+      "itype": 16,
+      "meshes": [
+        "remington",
+        "holster"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_starr_sa",
+      "disp": "Starr Single Action Army",
+      "iflags": 14745616,
+      "itype": 16,
+      "meshes": [
+        "starr_sa",
+        "holster"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_starr_da",
+      "disp": "Starr Double Action Army",
+      "iflags": 14745616,
+      "itype": 16,
+      "meshes": [
+        "starr_da",
+        "holster"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_starr_triggerless",
+      "disp": "Starr Army SA Conversion",
+      "iflags": 14745616,
+      "itype": 16,
+      "meshes": [
+        "starr_triggerless",
+        "holster"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_starr_navy_da",
+      "disp": "Starr Double Action Navy",
+      "iflags": 14745616,
+      "itype": 16,
+      "meshes": [
+        "starr_navy_da",
+        "holster"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_starr_navy_triggerless",
+      "disp": "Starr Navy SA Conversion",
+      "iflags": 14745616,
+      "itype": 16,
+      "meshes": [
+        "starr_navy_triggerless",
+        "holster"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_spiller_burr",
+      "disp": "Spiller & Burr Revolver",
+      "iflags": 14745616,
+      "itype": 16,
+      "meshes": [
+        "spiller_burr",
+        "holster"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_whitney",
+      "disp": "Whitney Navy Revolver",
+      "iflags": 14745616,
+      "itype": 16,
+      "meshes": [
+        "whitney",
+        "holster"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_sharps_pepperbox",
+      "disp": "Sharps Pepperbox",
+      "iflags": 14745616,
+      "itype": 16,
+      "meshes": [
+        "sharps_pepperbox"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_sharps_pepperbox_rusty",
+      "disp": "Rusty Sharps Pepperbox",
+      "iflags": 14745616,
+      "itype": 16,
+      "meshes": [
+        "sharps_pepperbox_rusty"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_allen_t_pepperbox",
+      "disp": "Allen & Thurber Pepperbox",
+      "iflags": 14745616,
+      "itype": 16,
+      "meshes": [
+        "AT_pepperbox"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_smithwesson2",
+      "disp": "Smith & Wesson Model 2",
+      "iflags": 14745616,
+      "itype": 16,
+      "meshes": [
+        "smithwesson2",
+        "holster"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_ger_pinfire",
+      "disp": "Kirschbaum Pinfire Revolver",
+      "iflags": 14745616,
+      "itype": 16,
+      "meshes": [
+        "kirschbaum",
+        "holster"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_fr_pinfire",
+      "disp": "Lefaucheux M1854",
+      "iflags": 14745616,
+      "itype": 16,
+      "meshes": [
+        "lefaucheaux",
+        "holster"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_beaumont_adams",
+      "disp": "Beaumont-Adams",
+      "iflags": 14745616,
+      "itype": 16,
+      "meshes": [
+        "beaumont_adams",
+        "holster"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_rollingblock",
+      "disp": "Remington M1865 Rolling Block",
+      "iflags": 14745616,
+      "itype": 16,
+      "meshes": [
+        "rollingblock",
+        "holster"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_volcanic_pistol",
+      "disp": "Smith & Wesson Volcanic Pistol",
+      "iflags": 14745616,
+      "itype": 16,
+      "meshes": [
+        "volcanic_pistol",
+        "holster"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_lemat",
+      "disp": "LeMat .42",
+      "iflags": 12648464,
+      "itype": 16,
+      "meshes": [
+        "lemat",
+        "holster"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_savage",
+      "disp": "Savage-North Navy",
+      "iflags": 14745616,
+      "itype": 16,
+      "meshes": [
+        "savage",
+        "holster"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_m1842",
+      "disp": "Aston M1842 Percussion Pistol",
+      "iflags": 14745616,
+      "itype": 16,
+      "meshes": [
+        "m1842",
+        "holster"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_lefau20",
+      "disp": "Twenty Shot Lefaucheux",
+      "iflags": 14745616,
+      "itype": 16,
+      "meshes": [
+        "lefau20",
+        "holster"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_mortimer",
+      "disp": "Mortimer Revolver",
+      "iflags": 14745616,
+      "itype": 16,
+      "meshes": [
+        "mortimer",
+        "holster"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_coltpocket",
+      "disp": "Colt M1849 Pocket",
+      "iflags": 14745616,
+      "itype": 16,
+      "meshes": [
+        "coltpocket"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_coltfargo",
+      "disp": "Colt M1849 Wells Fargo",
+      "iflags": 14745616,
+      "itype": 16,
+      "meshes": [
+        "coltfargo"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_coltdragoon",
+      "disp": "Colt M1848 Dragoon",
+      "iflags": 14745616,
+      "itype": 16,
+      "meshes": [
+        "coltdragoon",
+        "holster"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_coltpolice",
+      "disp": "Colt Pocket Police",
+      "iflags": 14745616,
+      "itype": 16,
+      "meshes": [
+        "coltpolice",
+        "holster"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_moore",
+      "disp": "Moore Revolver",
+      "iflags": 14745616,
+      "itype": 16,
+      "meshes": [
+        "moore",
+        "holster"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_bootpistol",
+      "disp": "Boot Pistol",
+      "iflags": 14745616,
+      "itype": 16,
+      "meshes": [
+        "bootpistol"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_singleshot",
+      "disp": "Boot Pistol",
+      "iflags": 14745616,
+      "itype": 16,
+      "meshes": [
+        "singleshot"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_sawnoffshotgun",
+      "disp": "Sawn-Off Shotgun",
+      "iflags": 81854480,
+      "itype": 16,
+      "meshes": [
+        "sawnoff"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_banjo_rifle",
+      "disp": "Banjo Rifle",
+      "iflags": 73404425,
+      "itype": 9,
+      "meshes": [
+        "banjo_rifle"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_umbrella_rifle",
+      "disp": "Umbrella Rifle",
+      "iflags": 74453001,
+      "itype": 9,
+      "meshes": [
+        "umbrella_rifle"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_colt1911",
+      "disp": "Strange Colt",
+      "iflags": 14680080,
+      "itype": 16,
+      "meshes": [
+        "colt1911",
+        "holster"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_saloon_table",
+      "disp": "Saloon Table",
+      "iflags": 138674180,
+      "itype": 4,
+      "meshes": [
+        "saloon_table_weapon"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_cartridges_bolts_useless",
+      "disp": "Rifle Ammunition",
+      "iflags": 6,
+      "itype": 6,
+      "meshes": [
+        "nothing",
+        "nothing",
+        "bullet"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_mustang_black_1",
+      "disp": "Black Mustang",
+      "iflags": 65537,
+      "itype": 1,
+      "meshes": [
+        "ridinghorse_black"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_female_hat_1a",
+      "disp": "White Slouch Hat",
+      "iflags": 553713676,
+      "itype": 12,
+      "meshes": [
+        "1866_slouch"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_female_hat_1b",
+      "disp": "White Slouch Hat",
+      "iflags": 553713676,
+      "itype": 12,
+      "meshes": [
+        "1866_slouch"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_female_hat_1c",
+      "disp": "White Slouch Hat",
+      "iflags": 553713676,
+      "itype": 12,
+      "meshes": [
+        "1866_slouch"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_female_hat_1d",
+      "disp": "White Slouch Hat",
+      "iflags": 553713676,
+      "itype": 12,
+      "meshes": [
+        "1866_slouch"
+      ],
+      "all_meshes_present": true
+    },
+    {
+      "itm": "itm_beaumont_adams_2",
+      "disp": "Beaumont-Adams Percussion Revolver",
+      "iflags": 14745616,
+      "itype": 16,
+      "meshes": [
+        "beaumont_adams",
+        "holster"
+      ],
+      "all_meshes_present": true
+    }
+  ],
+  "missing": [
+    {
+      "itm": "itm_enfield_trade_gun",
+      "disp": "Pattern 1861 Enfield Trade Gun",
+      "iflags": 73465865,
+      "itype": 9,
+      "meshes": [
+        "enfield_carbine_indian",
+        "indian_gun_case_b",
+        "enfield_carbine_indian_inv"
+      ],
+      "all_meshes_present": false,
+      "missing_meshes": [
+        "indian_gun_case_b"
+      ]
+    },
+    {
+      "itm": "itm_enfield_trade_gun_b",
+      "disp": "Pattern 1860 Enfield Trade Gun",
+      "iflags": 74514441,
+      "itype": 9,
+      "meshes": [
+        "enfield_2band_indian",
+        "indian_gun_case",
+        "enfield_2band_indian_inv"
+      ],
+      "all_meshes_present": false,
+      "missing_meshes": [
+        "indian_gun_case"
+      ]
+    },
+    {
+      "itm": "itm_enfield_trade_gun_c",
+      "disp": "Pattern 1853 Enfield Trade Gun",
+      "iflags": 74514441,
+      "itype": 9,
+      "meshes": [
+        "enfield_3band_indian",
+        "indian_gun_case_b",
+        "enfield_3band_indian_inv"
+      ],
+      "all_meshes_present": false,
+      "missing_meshes": [
+        "indian_gun_case_b"
+      ]
+    },
+    {
+      "itm": "itm_d_guard_bowie",
+      "disp": "Bowie Knife",
+      "iflags": 4259842,
+      "itype": 2,
+      "meshes": [
+        "d_guard_bowie"
+      ],
+      "all_meshes_present": false,
+      "missing_meshes": [
+        "d_guard_bowie"
+      ]
+    },
+    {
+      "itm": "itm_us_cav_cap",
+      "disp": "U.S. Cavalry Cap",
+      "iflags": 65548,
+      "itype": 12,
+      "meshes": [
+        "us_cav_cap"
+      ],
+      "all_meshes_present": false,
+      "missing_meshes": [
+        "us_cav_cap"
+      ]
+    },
+    {
+      "itm": "itm_us_cav_cap_a",
+      "disp": "U.S. Cavalry Cap",
+      "iflags": 65548,
+      "itype": 12,
+      "meshes": [
+        "us_cav_cap_a"
+      ],
+      "all_meshes_present": false,
+      "missing_meshes": [
+        "us_cav_cap_a"
+      ]
+    },
+    {
+      "itm": "itm_bliss_goodyear",
+      "disp": "Bliss & Goodyear SA Pocket Revolver",
+      "iflags": 14745616,
+      "itype": 16,
+      "meshes": [
+        "bliss_goodyear",
+        "holster"
+      ],
+      "all_meshes_present": false,
+      "missing_meshes": [
+        "bliss_goodyear"
+      ]
+    },
+    {
+      "itm": "itm_cooper_pocket_revolver",
+      "disp": "Cooper DA Pocket Revolver",
+      "iflags": 14745616,
+      "itype": 16,
+      "meshes": [
+        "cooper_pocket",
+        "holster"
+      ],
+      "all_meshes_present": false,
+      "missing_meshes": [
+        "cooper_pocket"
+      ]
+    },
+    {
+      "itm": "itm_sisterdale",
+      "disp": "Sisterdale Revolver",
+      "iflags": 14745616,
+      "itype": 16,
+      "meshes": [
+        "sisterdale",
+        "holster"
+      ],
+      "all_meshes_present": false,
+      "missing_meshes": [
+        "sisterdale"
+      ]
+    },
+    {
+      "itm": "itm_barnes_pepperbox",
+      "disp": "Barnes & Co. Pepperbox",
+      "iflags": 14745616,
+      "itype": 16,
+      "meshes": [
+        "vaquero",
+        "holster"
+      ],
+      "all_meshes_present": false,
+      "missing_meshes": [
+        "vaquero"
+      ]
+    },
+    {
+      "itm": "itm_continental_pepperbox",
+      "disp": "Continental Arms Pepperbox",
+      "iflags": 14745616,
+      "itype": 16,
+      "meshes": [
+        "vaquero2",
+        "holster"
+      ],
+      "all_meshes_present": false,
+      "missing_meshes": [
+        "vaquero2"
+      ]
+    },
+    {
+      "itm": "itm_grisworld",
+      "disp": "Grisword & Gunnison Revolver",
+      "iflags": 14745616,
+      "itype": 16,
+      "meshes": [
+        "grisworld",
+        "holster"
+      ],
+      "all_meshes_present": false,
+      "missing_meshes": [
+        "grisworld"
+      ]
+    },
+    {
+      "itm": "itm_slocum_revolver",
+      "disp": "Slocum Revolver",
+      "iflags": 14745616,
+      "itype": 16,
+      "meshes": [
+        "slocum",
+        "holster"
+      ],
+      "all_meshes_present": false,
+      "missing_meshes": [
+        "slocum"
+      ]
+    },
+    {
+      "itm": "itm_colt_paterson",
+      "disp": "Colt Paterson Model 5 Revolver",
+      "iflags": 14745616,
+      "itype": 16,
+      "meshes": [
+        "colt_paterson",
+        "holster"
+      ],
+      "all_meshes_present": false,
+      "missing_meshes": [
+        "colt_paterson"
+      ]
+    },
+    {
+      "itm": "itm_shaman_bush_hair",
+      "disp": "Headdress",
+      "iflags": 16842764,
+      "itype": 12,
+      "meshes": [
+        "shaman_bush_hair"
+      ],
+      "all_meshes_present": false,
+      "missing_meshes": [
+        "shaman_bush_hair"
+      ]
+    },
+    {
+      "itm": "itm_vest_fancy_d",
+      "disp": "Blue Vest",
+      "iflags": 553713677,
+      "itype": 13,
+      "meshes": [
+        "vest_fancy_d"
+      ],
+      "all_meshes_present": false,
+      "missing_meshes": [
+        "vest_fancy_d"
+      ]
+    },
+    {
+      "itm": "itm_vest_b",
+      "disp": "Vest",
+      "iflags": 553713677,
+      "itype": 13,
+      "meshes": [
+        "vest_b"
+      ],
+      "all_meshes_present": false,
+      "missing_meshes": [
+        "vest_b"
+      ]
+    },
+    {
+      "itm": "itm_sheriff_outfit_a",
+      "disp": "Sheriff's Duster",
+      "iflags": 553713677,
+      "itype": 13,
+      "meshes": [
+        "sheriff_outfit_a"
+      ],
+      "all_meshes_present": false,
+      "missing_meshes": [
+        "sheriff_outfit_a"
+      ]
+    },
+    {
+      "itm": "itm_sheriff_outfit_b",
+      "disp": "Sheriff's Duster",
+      "iflags": 553713677,
+      "itype": 13,
+      "meshes": [
+        "sheriff_outfit_b"
+      ],
+      "all_meshes_present": false,
+      "missing_meshes": [
+        "sheriff_outfit_b"
+      ]
+    },
+    {
+      "itm": "itm_sheriff_outfit_c",
+      "disp": "Sheriff's Duster",
+      "iflags": 553713677,
+      "itype": 13,
+      "meshes": [
+        "sheriff_outfit_c"
+      ],
+      "all_meshes_present": false,
+      "missing_meshes": [
+        "sheriff_outfit_c"
+      ]
+    },
+    {
+      "itm": "itm_cowboy_uniform_a",
+      "disp": "Shirt with Suspenders",
+      "iflags": 553713677,
+      "itype": 13,
+      "meshes": [
+        "cowboy_uniform_a"
+      ],
+      "all_meshes_present": false,
+      "missing_meshes": [
+        "cowboy_uniform_a"
+      ]
+    },
+    {
+      "itm": "itm_cowboy_uniform_c",
+      "disp": "Coat with Vest",
+      "iflags": 553713677,
+      "itype": 13,
+      "meshes": [
+        "cowboy_uniform_c"
+      ],
+      "all_meshes_present": false,
+      "missing_meshes": [
+        "cowboy_uniform_c"
+      ]
+    },
+    {
+      "itm": "itm_cowboy_uniform_b",
+      "disp": "Black Coat",
+      "iflags": 553713677,
+      "itype": 13,
+      "meshes": [
+        "cowboy_uniform_b"
+      ],
+      "all_meshes_present": false,
+      "missing_meshes": [
+        "cowboy_uniform_b"
+      ]
+    },
+    {
+      "itm": "itm_old_white_headress",
+      "disp": "Headdress with White Feathers",
+      "iflags": 536936460,
+      "itype": 12,
+      "meshes": [
+        "old_white_headress"
+      ],
+      "all_meshes_present": false,
+      "missing_meshes": [
+        "old_white_headress"
+      ]
+    },
+    {
+      "itm": "itm_old_white_headress2",
+      "disp": "Headdress with Feathers",
+      "iflags": 536936460,
+      "itype": 12,
+      "meshes": [
+        "old_white_headress2"
+      ],
+      "all_meshes_present": false,
+      "missing_meshes": [
+        "old_white_headress2"
+      ]
+    },
+    {
+      "itm": "itm_bgtomahawk",
+      "disp": "Tomahawk",
+      "iflags": 79757314,
+      "itype": 2,
+      "meshes": [
+        "bgtomahawk"
+      ],
+      "all_meshes_present": false,
+      "missing_meshes": [
+        "bgtomahawk"
+      ]
+    },
+    {
+      "itm": "itm_apache_bandanna",
+      "disp": "Bandana",
+      "iflags": 16842764,
+      "itype": 12,
+      "meshes": [
+        "apache_headband_3"
+      ],
+      "all_meshes_present": false,
+      "missing_meshes": [
+        "apache_headband_3"
+      ]
+    },
+    {
+      "itm": "itm_mackie_tomahawk",
+      "disp": "Tomahawk",
+      "iflags": 79757314,
+      "itype": 2,
+      "meshes": [
+        "mackie_tomahawk"
+      ],
+      "all_meshes_present": false,
+      "missing_meshes": [
+        "mackie_tomahawk"
+      ]
+    },
+    {
+      "itm": "itm_vertelli",
+      "disp": "Vetterli Repeating Rifle",
+      "iflags": 73465865,
+      "itype": 9,
+      "meshes": [
+        "vertelli",
+        "vertelli_inv"
+      ],
+      "all_meshes_present": false,
+      "missing_meshes": [
+        "vertelli",
+        "vertelli_inv"
+      ]
+    },
+    {
+      "itm": "itm_berdan_rifle",
+      "disp": "Berdan Bolt Action Rifle",
+      "iflags": 73400329,
+      "itype": 9,
+      "meshes": [
+        "berdan_rifle",
+        "berdan_rifle_inv"
+      ],
+      "all_meshes_present": false,
+      "missing_meshes": [
+        "berdan_rifle",
+        "berdan_rifle_inv"
+      ]
+    },
+    {
+      "itm": "itm_chassepot_cavalry_carbine",
+      "disp": "Chassepot Cavalry Carbine",
+      "iflags": 73465865,
+      "itype": 9,
+      "meshes": [
+        "chassepot_cavalry_carbine",
+        "chassepot_cavalry_carbine_inv"
+      ],
+      "all_meshes_present": false,
+      "missing_meshes": [
+        "chassepot_cavalry_carbine",
+        "chassepot_cavalry_carbine_inv"
+      ]
+    },
+    {
+      "itm": "itm_remington_rolling_block_carbine",
+      "disp": "Remington Rolling Block Carbine",
+      "iflags": 73465865,
+      "itype": 9,
+      "meshes": [
+        "remington_rolling_block_carbine",
+        "remington_rolling_block_carbine_inv"
+      ],
+      "all_meshes_present": false,
+      "missing_meshes": [
+        "remington_rolling_block_carbine",
+        "remington_rolling_block_carbine_inv"
+      ]
+    },
+    {
+      "itm": "itm_dreyse_needle_rifle",
+      "disp": "Dreyse Needlefire Rifle",
+      "iflags": 73400329,
+      "itype": 9,
+      "meshes": [
+        "dreyse_needle_rifle",
+        "dreyse_needle_rifle_inv"
+      ],
+      "all_meshes_present": false,
+      "missing_meshes": [
+        "dreyse_needle_rifle",
+        "dreyse_needle_rifle_inv"
+      ]
+    },
+    {
+      "itm": "itm_remington_rolling_block",
+      "disp": "Remington Rolling Block Rifle",
+      "iflags": 73465865,
+      "itype": 9,
+      "meshes": [
+        "remington_rolling_block",
+        "remington_rolling_block_inv"
+      ],
+      "all_meshes_present": false,
+      "missing_meshes": [
+        "remington_rolling_block",
+        "remington_rolling_block_inv"
+      ]
+    },
+    {
+      "itm": "itm_dreyse_revolver",
+      "disp": "Dreyse Needlefire Single-Action Revolver",
+      "iflags": 14745616,
+      "itype": 16,
+      "meshes": [
+        "dreyse_revolver",
+        "holster"
+      ],
+      "all_meshes_present": false,
+      "missing_meshes": [
+        "dreyse_revolver"
+      ]
+    },
+    {
+      "itm": "itm_tomahawk_shield",
+      "disp": "Offhand Tomahawk",
+      "iflags": 279172940039,
+      "itype": 7,
+      "meshes": [
+        "tomahawk_shield"
+      ],
+      "all_meshes_present": false,
+      "missing_meshes": [
+        "tomahawk_shield"
+      ]
+    },
+    {
+      "itm": "itm_kentucky",
+      "disp": "Kentucky Rifle",
+      "iflags": 74514441,
+      "itype": 9,
+      "meshes": [
+        "kentucky",
+        "kentucky_inv"
+      ],
+      "all_meshes_present": false,
+      "missing_meshes": [
+        "kentucky",
+        "kentucky_inv"
+      ]
+    },
+    {
+      "itm": "itm_chassepot_artillery_musketoon",
+      "disp": "Chassepot Artillery Musketoon",
+      "iflags": 73465865,
+      "itype": 9,
+      "meshes": [
+        "chassepot_artillery_musketoon",
+        "chassepot_artillery_musketoon_inv"
+      ],
+      "all_meshes_present": false,
+      "missing_meshes": [
+        "chassepot_artillery_musketoon",
+        "chassepot_artillery_musketoon_inv"
+      ]
+    },
+    {
+      "itm": "itm_cowboy_shirt_f",
+      "disp": "Cowboy Shirt",
+      "iflags": 553713677,
+      "itype": 13,
+      "meshes": [
+        "cowboy_shirt_f"
+      ],
+      "all_meshes_present": false,
+      "missing_meshes": [
+        "cowboy_shirt_f"
+      ]
+    },
+    {
+      "itm": "itm_cowboy_shirt_g",
+      "disp": "Cowboy Shirt",
+      "iflags": 553713677,
+      "itype": 13,
+      "meshes": [
+        "cowboy_shirt_g"
+      ],
+      "all_meshes_present": false,
+      "missing_meshes": [
+        "cowboy_shirt_g"
+      ]
+    },
+    {
+      "itm": "itm_cowboy_shirt_h",
+      "disp": "Cowboy Shirt",
+      "iflags": 553713677,
+      "itype": 13,
+      "meshes": [
+        "cowboy_shirt_h"
+      ],
+      "all_meshes_present": false,
+      "missing_meshes": [
+        "cowboy_shirt_h"
+      ]
+    },
+    {
+      "itm": "itm_waistcoat_1",
+      "disp": "Shirt with Closed Vest",
+      "iflags": 553713677,
+      "itype": 13,
+      "meshes": [
+        "waistcoat_1"
+      ],
+      "all_meshes_present": false,
+      "missing_meshes": [
+        "waistcoat_1"
+      ]
+    },
+    {
+      "itm": "itm_waistcoat_2",
+      "disp": "Shirt with Closed Vest",
+      "iflags": 553713677,
+      "itype": 13,
+      "meshes": [
+        "waistcoat_2"
+      ],
+      "all_meshes_present": false,
+      "missing_meshes": [
+        "waistcoat_2"
+      ]
+    },
+    {
+      "itm": "itm_waistcoat_3",
+      "disp": "Shirt with Closed Vest",
+      "iflags": 553713677,
+      "itype": 13,
+      "meshes": [
+        "waistcoat_3"
+      ],
+      "all_meshes_present": false,
+      "missing_meshes": [
+        "waistcoat_3"
+      ]
+    },
+    {
+      "itm": "itm_mexican_cavalry_uniform_basic",
+      "disp": "Cavalry Uniform",
+      "iflags": 553713677,
+      "itype": 13,
+      "meshes": [
+        "mexican_cavalry"
+      ],
+      "all_meshes_present": false,
+      "missing_meshes": [
+        "mexican_cavalry"
+      ]
+    },
+    {
+      "itm": "itm_mexican_cavalry_uniform_dragoon",
+      "disp": "Dragoon Uniform",
+      "iflags": 553713677,
+      "itype": 13,
+      "meshes": [
+        "mexican_dragoon"
+      ],
+      "all_meshes_present": false,
+      "missing_meshes": [
+        "mexican_dragoon"
+      ]
+    },
+    {
+      "itm": "itm_mexican_cavalry_armor_cuirassier",
+      "disp": "Cuirass",
+      "iflags": 553713677,
+      "itype": 13,
+      "meshes": [
+        "mexican_cuirassier"
+      ],
+      "all_meshes_present": false,
+      "missing_meshes": [
+        "mexican_cuirassier"
+      ]
+    },
+    {
+      "itm": "itm_sabre_1813_starr",
+      "disp": "Starr 1813 Pattern Sabre",
+      "iflags": 4259842,
+      "itype": 2,
+      "meshes": [
+        "sabre_1813_starr",
+        "sabre_1813_starr"
+      ],
+      "all_meshes_present": false,
+      "missing_meshes": [
+        "sabre_1813_starr",
+        "sabre_1813_starr"
+      ]
+    },
+    {
+      "itm": "itm_berdans_uniform_dragoon",
+      "disp": "Berdan's Sharpshooter Uniform",
+      "iflags": 553713677,
+      "itype": 13,
+      "meshes": [
+        "berdans_uniform"
+      ],
+      "all_meshes_present": false,
+      "missing_meshes": [
+        "berdans_uniform"
+      ]
+    },
+    {
+      "itm": "itm_berdans_cap",
+      "disp": "Berdan's Sharpshooter Cap",
+      "iflags": 65548,
+      "itype": 12,
+      "meshes": [
+        "berdans_cap"
+      ],
+      "all_meshes_present": false,
+      "missing_meshes": [
+        "berdans_cap"
+      ]
+    },
+    {
+      "itm": "itm_indian_jacket_1",
+      "disp": "Shirt with Vest",
+      "iflags": 553713677,
+      "itype": 13,
+      "meshes": [
+        "new_apache_shirt_a"
+      ],
+      "all_meshes_present": false,
+      "missing_meshes": [
+        "new_apache_shirt_a"
+      ]
+    },
+    {
+      "itm": "itm_indian_jacket_2",
+      "disp": "Shirt with Vest",
+      "iflags": 553713677,
+      "itype": 13,
+      "meshes": [
+        "new_apache_shirt_b"
+      ],
+      "all_meshes_present": false,
+      "missing_meshes": [
+        "new_apache_shirt_b"
+      ]
+    },
+    {
+      "itm": "itm_mississippi_rifle",
+      "disp": "M1841 Mississippi Rifle",
+      "iflags": 74514441,
+      "itype": 9,
+      "meshes": [
+        "mississippi_rifle",
+        "mississippi_rifle_inv"
+      ],
+      "all_meshes_present": false,
+      "missing_meshes": [
+        "mississippi_rifle",
+        "mississippi_rifle_inv"
+      ]
+    },
+    {
+      "itm": "itm_springfield_1855",
+      "disp": "Springfield M1855 Rifled Musket",
+      "iflags": 74514441,
+      "itype": 9,
+      "meshes": [
+        "springfield_1855",
+        "springfield_1855_inv"
+      ],
+      "all_meshes_present": false,
+      "missing_meshes": [
+        "springfield_1855",
+        "springfield_1855_inv"
+      ]
+    },
+    {
+      "itm": "itm_cralsop_pocket",
+      "disp": "C.R. Alsop Pocket Model Percussion Revolver",
+      "iflags": 14745616,
+      "itype": 16,
+      "meshes": [
+        "cralsop_pocket",
+        "holster"
+      ],
+      "all_meshes_present": false,
+      "missing_meshes": [
+        "cralsop_pocket"
+      ]
+    },
+    {
+      "itm": "itm_apache_bandanna_2",
+      "disp": "Bandana",
+      "iflags": 16842764,
+      "itype": 12,
+      "meshes": [
+        "apache_bandanna_2"
+      ],
+      "all_meshes_present": false,
+      "missing_meshes": [
+        "apache_bandanna_2"
+      ]
+    },
+    {
+      "itm": "itm_apache_bandanna_3",
+      "disp": "Bandana",
+      "iflags": 16842764,
+      "itype": 12,
+      "meshes": [
+        "apache_bandanna_3"
+      ],
+      "all_meshes_present": false,
+      "missing_meshes": [
+        "apache_bandanna_3"
+      ]
+    },
+    {
+      "itm": "itm_indian_body_2",
+      "disp": "Trousers",
+      "iflags": 553713677,
+      "itype": 13,
+      "meshes": [
+        "indian_body_1"
+      ],
+      "all_meshes_present": false,
+      "missing_meshes": [
+        "indian_body_1"
+      ]
+    },
+    {
+      "itm": "itm_indian_clohtes_1",
+      "disp": "Hide Clothes",
+      "iflags": 553713677,
+      "itype": 13,
+      "meshes": [
+        "ancest_chief_outfit"
+      ],
+      "all_meshes_present": false,
+      "missing_meshes": [
+        "ancest_chief_outfit"
+      ]
+    },
+    {
+      "itm": "itm_csa_alabama_dragoon_uniform",
+      "disp": "Alabama Cavalry Uniform",
+      "iflags": 553713677,
+      "itype": 13,
+      "meshes": [
+        "csa_alabama_dragoon_uniform"
+      ],
+      "all_meshes_present": false,
+      "missing_meshes": [
+        "csa_alabama_dragoon_uniform"
+      ]
+    },
+    {
+      "itm": "itm_csa_virginia_cavalry_uniform",
+      "disp": "Virginia Cavalry Uniform",
+      "iflags": 553713677,
+      "itype": 13,
+      "meshes": [
+        "csa_virginia_cavalry_uniform"
+      ],
+      "all_meshes_present": false,
+      "missing_meshes": [
+        "csa_virginia_cavalry_uniform"
+      ]
+    },
+    {
+      "itm": "itm_csa_lynchburg_rifles_uniform",
+      "disp": "Lynchburg Rifles Uniform",
+      "iflags": 553713677,
+      "itype": 13,
+      "meshes": [
+        "csa_lynchburg_rifles_uniform"
+      ],
+      "all_meshes_present": false,
+      "missing_meshes": [
+        "csa_lynchburg_rifles_uniform"
+      ]
+    },
+    {
+      "itm": "itm_french_legion_cav_uniform",
+      "disp": "Legion Etranger Uniform",
+      "iflags": 553713677,
+      "itype": 13,
+      "meshes": [
+        "french_foreign_legion_cavalry"
+      ],
+      "all_meshes_present": false,
+      "missing_meshes": [
+        "french_foreign_legion_cavalry"
+      ]
+    },
+    {
+      "itm": "itm_indiana_zouaves",
+      "disp": "Indiana Zouaves Uniform",
+      "iflags": 553713677,
+      "itype": 13,
+      "meshes": [
+        "indiana_zouaves"
+      ],
+      "all_meshes_present": false,
+      "missing_meshes": [
+        "indiana_zouaves"
+      ]
+    },
+    {
+      "itm": "itm_clynch_rifles",
+      "disp": "Clynch Rifles Uniform",
+      "iflags": 553713677,
+      "itype": 13,
+      "meshes": [
+        "clynch_rifles"
+      ],
+      "all_meshes_present": false,
+      "missing_meshes": [
+        "clynch_rifles"
+      ]
+    },
+    {
+      "itm": "itm_cowboy_uniform_b1",
+      "disp": "Shirt with Vest",
+      "iflags": 553713677,
+      "itype": 13,
+      "meshes": [
+        "cowboy_uniform_b1"
+      ],
+      "all_meshes_present": false,
+      "missing_meshes": [
+        "cowboy_uniform_b1"
+      ]
+    },
+    {
+      "itm": "itm_cowboy_uniform_b2",
+      "disp": "Shirt with Vest",
+      "iflags": 553713677,
+      "itype": 13,
+      "meshes": [
+        "cowboy_uniform_b2"
+      ],
+      "all_meshes_present": false,
+      "missing_meshes": [
+        "cowboy_uniform_b2"
+      ]
+    },
+    {
+      "itm": "itm_cowboy_uniform_b3",
+      "disp": "Shirt with Vest",
+      "iflags": 553713677,
+      "itype": 13,
+      "meshes": [
+        "cowboy_uniform_b3"
+      ],
+      "all_meshes_present": false,
+      "missing_meshes": [
+        "cowboy_uniform_b3"
+      ]
+    },
+    {
+      "itm": "itm_cowboy_jacket_1",
+      "disp": "Shirt with Jacket",
+      "iflags": 553713677,
+      "itype": 13,
+      "meshes": [
+        "cowboy_jacket_1"
+      ],
+      "all_meshes_present": false,
+      "missing_meshes": [
+        "cowboy_jacket_1"
+      ]
+    },
+    {
+      "itm": "itm_cowboy_jacket_2",
+      "disp": "Shirt with Jacket",
+      "iflags": 553713677,
+      "itype": 13,
+      "meshes": [
+        "cowboy_jacket_2"
+      ],
+      "all_meshes_present": false,
+      "missing_meshes": [
+        "cowboy_jacket_2"
+      ]
+    },
+    {
+      "itm": "itm_chinese_vest_1",
+      "disp": "Shirt and Vest",
+      "iflags": 553713677,
+      "itype": 13,
+      "meshes": [
+        "chinese_costume_1"
+      ],
+      "all_meshes_present": false,
+      "missing_meshes": [
+        "chinese_costume_1"
+      ]
+    },
+    {
+      "itm": "itm_chinese_vest_2",
+      "disp": "Shirt and Vest",
+      "iflags": 553713677,
+      "itype": 13,
+      "meshes": [
+        "chinese_costume_2"
+      ],
+      "all_meshes_present": false,
+      "missing_meshes": [
+        "chinese_costume_2"
+      ]
+    },
+    {
+      "itm": "itm_remington_deringer",
+      "disp": "Remington Model 95 Deringer",
+      "iflags": 14745616,
+      "itype": 16,
+      "meshes": [
+        "remington_derringer"
+      ],
+      "all_meshes_present": false,
+      "missing_meshes": [
+        "remington_derringer"
+      ]
+    },
+    {
+      "itm": "itm_cowboy_jacket_3",
+      "disp": "Shirt with Vest",
+      "iflags": 553713677,
+      "itype": 13,
+      "meshes": [
+        "cowboy_jacket_3"
+      ],
+      "all_meshes_present": false,
+      "missing_meshes": [
+        "cowboy_jacket_3"
+      ]
+    },
+    {
+      "itm": "itm_mustang_black_2",
+      "disp": "Black Mustang",
+      "iflags": 65537,
+      "itype": 1,
+      "meshes": [
+        "warhorse_black"
+      ],
+      "all_meshes_present": false,
+      "missing_meshes": [
+        "warhorse_black"
+      ]
+    },
+    {
+      "itm": "itm_mustang_lightgrey",
+      "disp": "Light Grey Mustang",
+      "iflags": 65537,
+      "itype": 1,
+      "meshes": [
+        "warhorse_lightgrey"
+      ],
+      "all_meshes_present": false,
+      "missing_meshes": [
+        "warhorse_lightgrey"
+      ]
+    },
+    {
+      "itm": "itm_mustang_palomino",
+      "disp": "Palomino Mustang",
+      "iflags": 65537,
+      "itype": 1,
+      "meshes": [
+        "warhorse_palomino"
+      ],
+      "all_meshes_present": false,
+      "missing_meshes": [
+        "warhorse_palomino"
+      ]
+    },
+    {
+      "itm": "itm_apache_vest_c",
+      "disp": "Shirt and Vest",
+      "iflags": 536936461,
+      "itype": 13,
+      "meshes": [
+        "apache_vest_3"
+      ],
+      "all_meshes_present": false,
+      "missing_meshes": [
+        "apache_vest_3"
+      ]
+    },
+    {
+      "itm": "itm_apache_headband_1",
+      "disp": "Headband",
+      "iflags": 16842764,
+      "itype": 12,
+      "meshes": [
+        "apache_headband_1"
+      ],
+      "all_meshes_present": false,
+      "missing_meshes": [
+        "apache_headband_1"
+      ]
+    },
+    {
+      "itm": "itm_apache_headband_2",
+      "disp": "Headband",
+      "iflags": 16842764,
+      "itype": 12,
+      "meshes": [
+        "apache_headband_2"
+      ],
+      "all_meshes_present": false,
+      "missing_meshes": [
+        "apache_headband_2"
+      ]
+    },
+    {
+      "itm": "itm_us_mounted_artillery_sword",
+      "disp": "M1840 Light Artillery Saber",
+      "iflags": 4259842,
+      "itype": 2,
+      "meshes": [
+        "us_mounted_artillery_sword",
+        "us_mounted_artillery_sword_scab"
+      ],
+      "all_meshes_present": false,
+      "missing_meshes": [
+        "us_mounted_artillery_sword",
+        "us_mounted_artillery_sword_scab"
+      ]
+    },
+    {
+      "itm": "itm_cowboy_vest_2",
+      "disp": "Shirt and Vest",
+      "iflags": 553713677,
+      "itype": 13,
+      "meshes": [
+        "cowboy_vest_2"
+      ],
+      "all_meshes_present": false,
+      "missing_meshes": [
+        "cowboy_vest_2"
+      ]
+    },
+    {
+      "itm": "itm_cowboy_vest_3",
+      "disp": "Shirt and Vest",
+      "iflags": 553713677,
+      "itype": 13,
+      "meshes": [
+        "cowboy_vest_3"
+      ],
+      "all_meshes_present": false,
+      "missing_meshes": [
+        "cowboy_vest_3"
+      ]
+    },
+    {
+      "itm": "itm_duster_1",
+      "disp": "Duster Coat",
+      "iflags": 553713677,
+      "itype": 13,
+      "meshes": [
+        "duster_1"
+      ],
+      "all_meshes_present": false,
+      "missing_meshes": [
+        "duster_1"
+      ]
+    },
+    {
+      "itm": "itm_mapuche_chief_poncho_1",
+      "disp": "Chieftain Totem War Poncho (Crimson)",
+      "iflags": 16842765,
+      "itype": 13,
+      "meshes": [
+        "armor1mapu"
+      ],
+      "all_meshes_present": false,
+      "missing_meshes": [
+        "armor1mapu"
+      ]
+    },
+    {
+      "itm": "itm_mapuche_chief_poncho_2",
+      "disp": "Chieftain Totem War Poncho (Ochre)",
+      "iflags": 16842765,
+      "itype": 13,
+      "meshes": [
+        "armor2mapu"
+      ],
+      "all_meshes_present": false,
+      "missing_meshes": [
+        "armor2mapu"
+      ]
+    },
+    {
+      "itm": "itm_mapuche_chief_poncho_3",
+      "disp": "Chieftain Totem War Poncho (Indigo)",
+      "iflags": 16842765,
+      "itype": 13,
+      "meshes": [
+        "armor3mapu"
+      ],
+      "all_meshes_present": false,
+      "missing_meshes": [
+        "armor3mapu"
+      ]
+    },
+    {
+      "itm": "itm_mapuche_chief_poncho_4",
+      "disp": "Chieftain Totem War Poncho (Obsidian)",
+      "iflags": 16842765,
+      "itype": 13,
+      "meshes": [
+        "armor4mapu"
+      ],
+      "all_meshes_present": false,
+      "missing_meshes": [
+        "armor4mapu"
+      ]
+    },
+    {
+      "itm": "itm_mapuche_chief_poncho_5",
+      "disp": "Chieftain Totem War Poncho (Earth)",
+      "iflags": 16842765,
+      "itype": 13,
+      "meshes": [
+        "armor5mapu"
+      ],
+      "all_meshes_present": false,
+      "missing_meshes": [
+        "armor5mapu"
+      ]
+    },
+    {
+      "itm": "itm_mapuche_short_poncho_1",
+      "disp": "Tribal Short Woven Poncho",
+      "iflags": 553713677,
+      "itype": 13,
+      "meshes": [
+        "manta_corta"
+      ],
+      "all_meshes_present": false,
+      "missing_meshes": [
+        "manta_corta"
+      ]
+    },
+    {
+      "itm": "itm_mapuche_short_poncho_2",
+      "disp": "Striped Frontier Short Poncho",
+      "iflags": 553713677,
+      "itype": 13,
+      "meshes": [
+        "manta_corta2"
+      ],
+      "all_meshes_present": false,
+      "missing_meshes": [
+        "manta_corta2"
+      ]
+    },
+    {
+      "itm": "itm_mapuche_ruca_poncho_1",
+      "disp": "Tribal Elder Woven Poncho (Dark)",
+      "iflags": 553713677,
+      "itype": 13,
+      "meshes": [
+        "trajeruca1"
+      ],
+      "all_meshes_present": false,
+      "missing_meshes": [
+        "trajeruca1"
+      ]
+    },
+    {
+      "itm": "itm_mapuche_ruca_poncho_2",
+      "disp": "Tribal Elder Woven Poncho (Red-Stripe)",
+      "iflags": 553713677,
+      "itype": 13,
+      "meshes": [
+        "trajeruca2"
+      ],
+      "all_meshes_present": false,
+      "missing_meshes": [
+        "trajeruca2"
+      ]
+    },
+    {
+      "itm": "itm_mapuche_ruca_poncho_3",
+      "disp": "Tribal Elder Woven Poncho (Sand)",
+      "iflags": 553713677,
+      "itype": 13,
+      "meshes": [
+        "trajeruca3"
+      ],
+      "all_meshes_present": false,
+      "missing_meshes": [
+        "trajeruca3"
+      ]
+    },
+    {
+      "itm": "itm_mapuche_warrior_manta_1",
+      "disp": "Braves Woven War Manta",
+      "iflags": 16842765,
+      "itype": 13,
+      "meshes": [
+        "tropamapu1"
+      ],
+      "all_meshes_present": false,
+      "missing_meshes": [
+        "tropamapu1"
+      ]
+    },
+    {
+      "itm": "itm_mapuche_warrior_manta_2",
+      "disp": "Bandolier War Poncho (Charcoal)",
+      "iflags": 16842765,
+      "itype": 13,
+      "meshes": [
+        "tropamapu2b"
+      ],
+      "all_meshes_present": false,
+      "missing_meshes": [
+        "tropamapu2b"
+      ]
+    },
+    {
+      "itm": "itm_mapuche_warrior_manta_3",
+      "disp": "Bandolier War Poncho (Canyon)",
+      "iflags": 16842765,
+      "itype": 13,
+      "meshes": [
+        "tropamapu7"
+      ],
+      "all_meshes_present": false,
+      "missing_meshes": [
+        "tropamapu7"
+      ]
+    },
+    {
+      "itm": "itm_mapuche_warrior_manta_4",
+      "disp": "Bandolier War Poncho (Night)",
+      "iflags": 16842765,
+      "itype": 13,
+      "meshes": [
+        "tropamapu8"
+      ],
+      "all_meshes_present": false,
+      "missing_meshes": [
+        "tropamapu8"
+      ]
+    },
+    {
+      "itm": "itm_mapuche_scout_gear_1",
+      "disp": "Tribal Outrider Half-Poncho & Pouch",
+      "iflags": 16842765,
+      "itype": 13,
+      "meshes": [
+        "morral1"
+      ],
+      "all_meshes_present": false,
+      "missing_meshes": [
+        "morral1"
+      ]
+    },
+    {
+      "itm": "itm_mapuche_scout_gear_2",
+      "disp": "Tribal Totem Scout Strap & Breeches",
+      "iflags": 16842765,
+      "itype": 13,
+      "meshes": [
+        "morral3"
+      ],
+      "all_meshes_present": false,
+      "missing_meshes": [
+        "morral3"
+      ]
+    },
+    {
+      "itm": "itm_mapuche_shaman_robe",
+      "disp": "Medicine Woman Silver-Pinned Robe",
+      "iflags": 553713677,
+      "itype": 13,
+      "meshes": [
+        "machi"
+      ],
+      "all_meshes_present": false,
+      "missing_meshes": [
+        "machi"
+      ]
+    },
+    {
+      "itm": "itm_mapuche_woven_dress",
+      "disp": "Indigenous Ceremonial Woven Dress",
+      "iflags": 553713677,
+      "itype": 13,
+      "meshes": [
+        "vestido_mapucha3"
+      ],
+      "all_meshes_present": false,
+      "missing_meshes": [
+        "vestido_mapucha3"
+      ]
+    },
+    {
+      "itm": "itm_mapuche_headband_1",
+      "disp": "Trarilonko Woven War Headband (Red)",
+      "iflags": 1073807372,
+      "itype": 12,
+      "meshes": [
+        "trarilonko1"
+      ],
+      "all_meshes_present": false,
+      "missing_meshes": [
+        "trarilonko1"
+      ]
+    },
+    {
+      "itm": "itm_mapuche_headband_2",
+      "disp": "Trarilonko Woven War Headband (Black)",
+      "iflags": 1073807372,
+      "itype": 12,
+      "meshes": [
+        "trarilonko2"
+      ],
+      "all_meshes_present": false,
+      "missing_meshes": [
+        "trarilonko2"
+      ]
+    },
+    {
+      "itm": "itm_mapuche_headband_3",
+      "disp": "Trarilonko Woven War Headband (Blue)",
+      "iflags": 1073807372,
+      "itype": 12,
+      "meshes": [
+        "trarilonko3"
+      ],
+      "all_meshes_present": false,
+      "missing_meshes": [
+        "trarilonko3"
+      ]
+    },
+    {
+      "itm": "itm_mapuche_headband_4",
+      "disp": "Trarilonko Woven War Headband (Ochre)",
+      "iflags": 1073807372,
+      "itype": 12,
+      "meshes": [
+        "trarilonko4"
+      ],
+      "all_meshes_present": false,
+      "missing_meshes": [
+        "trarilonko4"
+      ]
+    },
+    {
+      "itm": "itm_mapuche_headband_5",
+      "disp": "Trarilonko Woven War Headband (Patterned)",
+      "iflags": 1073807372,
+      "itype": 12,
+      "meshes": [
+        "trarilonko5"
+      ],
+      "all_meshes_present": false,
+      "missing_meshes": [
+        "trarilonko5"
+      ]
+    }
+  ]
+}

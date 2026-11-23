@@ -1,0 +1,372 @@
+{
+  "portable_rebuilt": true,
+  "troops": {
+    "nord_recruit": {
+      "name": "Blackport Dock-Hauler",
+      "plural": "Blackport Dock-Haulers",
+      "mode": "replace_all",
+      "mounted": false,
+      "min_level": 4,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "gloves",
+        "ranged"
+      ],
+      "wp_expr": "wp_one_handed(70) | wp_two_handed(70) | wp_polearm(70) | wp_throwing(70)",
+      "items": [
+        "itm_inns_bw_tavern_apron",
+        "itm_k4_wh_dockworker_cap",
+        "itm_k4_wh_mariner_hat_a",
+        "itm_k4_wh_wader_boots_dark",
+        "itm_k4_wh_plank_buckler",
+        "itm_inns_bw_butchering_knife",
+        "itm_inns_bw_hand_saw",
+        "itm_inns_bw_shovel"
+      ]
+    },
+    "nord_footman": {
+      "name": "Rubber-Apron Flenser",
+      "plural": "Rubber-Apron Flensers",
+      "mode": "replace_all",
+      "mounted": false,
+      "min_level": 9,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "shield"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "gloves",
+        "ranged"
+      ],
+      "wp_expr": "wp_one_handed(90) | wp_two_handed(90) | wp_polearm(90) | wp_throwing(85)",
+      "items": [
+        "itm_k4_wh_oilskin_apron_dark",
+        "itm_k4_wh_mariner_hat_a",
+        "itm_k4_wh_dockworker_cap",
+        "itm_inns_bw_gas_mask_brown_01",
+        "itm_k4_wh_wader_boots_dark",
+        "itm_k4_wh_wader_boots_russet",
+        "itm_k4_wh_plank_buckler",
+        "itm_inns_pc_cb_knight_shield",
+        "itm_k4_wh_whaler_butcher_cleaver",
+        "itm_inns_bw_cleaver",
+        "itm_inns_bw_hand_saw"
+      ]
+    },
+    "nord_trained_footman": {
+      "name": "Innsmouth Oilskin Seaman",
+      "plural": "Innsmouth Oilskin Seamen",
+      "mode": "replace_all",
+      "mounted": false,
+      "min_level": 14,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "gloves",
+        "shield"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "ranged"
+      ],
+      "wp_expr": "wp_one_handed(115) | wp_two_handed(115) | wp_polearm(115) | wp_throwing(105)",
+      "items": [
+        "itm_inns_bw_fisher_2",
+        "itm_k4_wh_mariner_hat_b",
+        "itm_inns_pc_mlk_gasmask",
+        "itm_inns_bw_gas_mask_ww_e",
+        "itm_inns_pc_mlk_helmet_skull",
+        "itm_inns_pc_corsair_gloves",
+        "itm_k4_wh_wader_boots_russet",
+        "itm_k4_wh_mariner_boots_indigo",
+        "itm_inns_pc_cb_knight_shield",
+        "itm_k4_wh_hull_plank_shield",
+        "itm_k4_wh_whaler_butcher_cleaver",
+        "itm_k4_wh_boarding_pick_1h",
+        "itm_inns_bw_monkeywrench",
+        "itm_test_harpoon"
+      ]
+    },
+    "nord_warrior": {
+      "name": "Grampus Icebreaker Boarder",
+      "plural": "Grampus Icebreaker Boarders",
+      "mode": "replace_all",
+      "mounted": false,
+      "min_level": 19,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "gloves",
+        "shield"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "ranged"
+      ],
+      "wp_expr": "wp_one_handed(140) | wp_two_handed(140) | wp_polearm(135) | wp_throwing(125)",
+      "items": [
+        "itm_inns_pc_mlk_coat_br",
+        "itm_inns_pc_mlk_gasmask_adv",
+        "itm_inns_pc_mlk_gasmask",
+        "itm_k4_wh_nautilus_helm",
+        "itm_inns_pc_mlk_helmet_skull",
+        "itm_inns_pc_corsair_gloves",
+        "itm_k4_wh_mariner_boots_indigo",
+        "itm_k4_wh_wader_boots_russet",
+        "itm_k4_wh_hull_plank_shield",
+        "itm_k4_wh_iron_bulwark_shield",
+        "itm_k4_wh_abyssal_axe",
+        "itm_k4_wh_boarding_pick_1h",
+        "itm_k4_wh_flensing_pick_long"
+      ]
+    },
+    "nord_veteran": {
+      "name": "Dunwall Hydro-Pressure Guard",
+      "plural": "Dunwall Hydro-Pressure Guards",
+      "mode": "replace_all",
+      "mounted": false,
+      "min_level": 24,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "gloves",
+        "shield"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "ranged"
+      ],
+      "wp_expr": "wp_one_handed(165) | wp_two_handed(165) | wp_polearm(160) | wp_throwing(135)",
+      "items": [
+        "itm_inns_pc_mlk_div_armor_vangard",
+        "itm_inns_pc_mlk_div_helm_div",
+        "itm_inns_pc_mlk_div_helm_horned",
+        "itm_k4_wh_diving_gloves",
+        "itm_k4_dunwall_o2_tank_diving_boots",
+        "itm_k4_wh_black_boiler_shield",
+        "itm_inns_pc_cb_paladin_shield",
+        "itm_k4_wh_abyssal_axe",
+        "itm_k4_wh_boarding_pick_1h"
+      ]
+    },
+    "nord_champion": {
+      "name": "Abyssal Brass Diving Titan",
+      "plural": "Abyssal Brass Diving Titans",
+      "mode": "replace_all",
+      "mounted": false,
+      "min_level": 28,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "gloves",
+        "shield"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "ranged"
+      ],
+      "wp_expr": "wp_one_handed(195) | wp_two_handed(200) | wp_polearm(190) | wp_throwing(145)",
+      "items": [
+        "itm_k4_wh_diving_suit",
+        "itm_k4_wh_diving_helmet",
+        "itm_k4_wh_diving_gloves",
+        "itm_k4_wh_mariner_boots_indigo",
+        "itm_k4_wh_cthulhu_shield",
+        "itm_k4_wh_black_boiler_shield",
+        "itm_k4_wh_abyssal_axe",
+        "itm_k4_wh_whaler_butcher_cleaver"
+      ]
+    },
+    "nord_huntsman": {
+      "name": "Blackreef Deck Harpooner",
+      "plural": "Blackreef Deck Harpooners",
+      "mode": "replace_all",
+      "mounted": false,
+      "min_level": 10,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "gloves"
+      ],
+      "wp_expr": "wp_one_handed(80) | wp_two_handed(80) | wp_polearm(90) | wp_throwing(125)",
+      "items": [
+        "itm_k4_wh_oilskin_apron_yellow",
+        "itm_k4_wh_mariner_hat_a",
+        "itm_k4_wh_dockworker_cap",
+        "itm_inns_bw_gas_mask_brown_01",
+        "itm_k4_wh_wader_boots_dark",
+        "itm_k4_wh_wader_boots_russet",
+        "itm_lab_harpoon_throwing",
+        "itm_test_harpoon",
+        "itm_inns_bw_hand_saw"
+      ]
+    },
+    "nord_archer": {
+      "name": "Fog-Deck Harpoon-Arbalest",
+      "plural": "Fog-Deck Harpoon-Arbalests",
+      "mode": "replace_all",
+      "mounted": false,
+      "min_level": 15,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "gloves",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield"
+      ],
+      "wp_expr": "wp_one_handed(95) | wp_two_handed(95) | wp_polearm(90) | wp_crossbow(135)",
+      "items": [
+        "itm_inns_bw_fisher_3",
+        "itm_k4_wh_mariner_hat_b",
+        "itm_inns_pc_mlk_gasmask",
+        "itm_inns_bw_gas_mask_ww_e",
+        "itm_inns_pc_corsair_gloves",
+        "itm_k4_wh_wader_boots_russet",
+        "itm_k4_wh_mariner_boots_indigo",
+        "itm_k4_wh_light_speargun",
+        "itm_k4_wh_deck_arbalest",
+        "itm_k4_wh_light_harpoon_bolts",
+        "itm_k4_wh_whaler_butcher_cleaver",
+        "itm_inns_bw_spanner_alt"
+      ]
+    },
+    "nord_veteran_archer": {
+      "name": "Heavy Whaling Harpoon-Gunner",
+      "plural": "Heavy Whaling Harpoon-Gunners",
+      "mode": "replace_all",
+      "mounted": false,
+      "min_level": 22,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "gloves",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield"
+      ],
+      "wp_expr": "wp_one_handed(115) | wp_two_handed(115) | wp_polearm(115) | wp_crossbow(165)",
+      "items": [
+        "itm_inns_pc_corsair_armor_ensign",
+        "itm_k4_wh_mariner_hat_b",
+        "itm_inns_pc_mlk_gasmask_adv",
+        "itm_k4_wh_nautilus_helm",
+        "itm_inns_pc_corsair_gloves",
+        "itm_k4_wh_mariner_boots_indigo",
+        "itm_k4_wh_harpoon_cannon",
+        "itm_k4_wh_harpoon_bolts",
+        "itm_k4_wh_abyssal_axe",
+        "itm_k4_wh_boarding_pick_1h"
+      ]
+    },
+    "nord_deserter": {
+      "name": "Blackport Mutineer",
+      "plural": "Blackport Mutineers",
+      "mode": "replace_all",
+      "mounted": false,
+      "min_level": 14,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "gloves"
+      ],
+      "wp_expr": "wp_one_handed(100) | wp_two_handed(100) | wp_crossbow(115)",
+      "items": [
+        "itm_inns_bw_fisher",
+        "itm_inns_bw_fisher_2",
+        "itm_k4_wh_mariner_hat_a",
+        "itm_k4_wh_dockworker_cap",
+        "itm_k4_wh_wader_boots_dark",
+        "itm_k4_wh_light_speargun",
+        "itm_k4_wh_light_harpoon_bolts",
+        "itm_inns_bw_cleaver"
+      ]
+    },
+    "nord_prison_guard": {
+      "name": "Blackport Bilge Jailer",
+      "plural": "Blackport Bilge Jailers",
+      "mode": "replace_all",
+      "mounted": false,
+      "min_level": 24,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "gloves",
+        "shield"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "ranged"
+      ],
+      "wp_expr": "wp_one_handed(145) | wp_two_handed(145) | wp_polearm(145)",
+      "items": [
+        "itm_k4_wh_dagon_cultist_knight",
+        "itm_k4_wh_nautilus_helm",
+        "itm_k4_wh_diving_gloves",
+        "itm_k4_dunwall_o2_tank_diving_boots",
+        "itm_k4_wh_hull_plank_shield",
+        "itm_k4_wh_abyssal_axe",
+        "itm_gothic_hv_vampire_bardiche_dg"
+      ]
+    },
+    "nord_castle_guard": {
+      "name": "Abyssal Bastion Titan",
+      "plural": "Abyssal Bastion Titans",
+      "mode": "replace_all",
+      "mounted": false,
+      "min_level": 25,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "gloves",
+        "shield"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "ranged"
+      ],
+      "wp_expr": "wp_one_handed(165) | wp_two_handed(175) | wp_polearm(170)",
+      "items": [
+        "itm_k4_wh_abyssal_knight_plate",
+        "itm_k4_wh_abyssal_helm_b",
+        "itm_k4_wh_diving_gloves",
+        "itm_k4_dunwall_o2_tank_diving_boots",
+        "itm_k4_wh_cthulhu_shield",
+        "itm_k4_wh_abyssal_axe",
+        "itm_k4_wh_anchor_greataxe"
+      ]
+    }
+  }
+}

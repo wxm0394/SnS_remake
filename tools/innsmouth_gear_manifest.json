@@ -1,0 +1,1850 @@
+{
+  "counts": {
+    "items_total": 178,
+    "items_pc": 86,
+    "items_bw": 70,
+    "items_be": 22,
+    "textures": 273,
+    "materials": 149,
+    "meshes": 552
+  },
+  "shader_rewrites": {
+    "specular_shader_skin_bump_high -> specular_shader_skin": 4,
+    "specular_shader_noskin_bump_high_Instanced -> specular_shader": 1,
+    "specular_shader_bump -> specular_shader": 5,
+    "specular_shader_skin_bump_high -> standart_shader_skin_nobump_nospec": 1,
+    "specular_shader_noskin_bump_high -> specular_shader": 18,
+    "specular_shader_bump_Instanced -> specular_shader": 1,
+    "tocan_metal_wall -> specular_shader_noskin_bump_high": 1,
+    "tocan_pbr_no_skin -> specular_shader_skin": 2,
+    "tocan_standart_shader_nobump_nospec_emission -> standart_shader_nobump_nospec": 1,
+    "flashlight_shader -> standart_shader_nobump_nospec": 1,
+    "nospecular_shader_bump -> standart_shader_nobump_nospec": 1,
+    "tocan_fresnel_noskin_bump_spec -> specular_shader_noskin_bump_high": 1,
+    "tocan_fresnel_noskin_bump_spec_emission -> specular_shader_noskin_bump_high": 1,
+    "tocan_fresnel_nobump_nospec -> standart_shader_skin_nobump_nospec": 1,
+    "tocan_fresnel2_noskin_bump_spec_env -> specular_shader": 1,
+    "tocan_fresnel2_bump_spec_env -> specular_shader_noskin_bump_high": 1,
+    "tocan_fresnel_bump_nospec -> standart_shader_skin_nobump_nospec": 9,
+    "standart_shader_bump_nospec_high -> standart_shader_nobump_nospec": 2
+  },
+  "items": [
+    {
+      "source_mod": "[INNS/PC]",
+      "orig_itm": "itm_cb_knight_trident_melee",
+      "new_itm": "itm_inns_pc_cb_knight_trident_melee",
+      "display_name": "[INNS/PC] Crimson Shark Melee War Trident",
+      "type": 4,
+      "meshes": [
+        "inns_pc_corsair_trident"
+      ]
+    },
+    {
+      "source_mod": "[INNS/PC]",
+      "orig_itm": "itm_cb_knight_trident_throwing",
+      "new_itm": "itm_inns_pc_cb_knight_trident_throwing",
+      "display_name": "[INNS/PC] Crimson Shark Throwing War Trident",
+      "type": 10,
+      "meshes": [
+        "inns_pc_corsair_trident",
+        "jarid_new_b_bag"
+      ]
+    },
+    {
+      "source_mod": "[INNS/PC]",
+      "orig_itm": "itm_tdo_paladin_trident",
+      "new_itm": "itm_inns_pc_tdo_paladin_trident",
+      "display_name": "[INNS/PC] Dimension Tao Master Trident",
+      "type": 4,
+      "meshes": [
+        "inns_pc_Khand_Weapon_Trident"
+      ]
+    },
+    {
+      "source_mod": "[INNS/PC]",
+      "orig_itm": "itm_cb_diplomat_cutlass",
+      "new_itm": "itm_inns_pc_cb_diplomat_cutlass",
+      "display_name": "[INNS/PC] Crimson Sea Viper Cutlass",
+      "type": 2,
+      "meshes": [
+        "inns_pc_corsair_sword",
+        "inns_pc_scab_corsair_sword"
+      ]
+    },
+    {
+      "source_mod": "[INNS/PC]",
+      "orig_itm": "itm_cb_paladin_cutlass",
+      "new_itm": "itm_inns_pc_cb_paladin_cutlass",
+      "display_name": "[INNS/PC] Crimson Kraken Cutlass",
+      "type": 2,
+      "meshes": [
+        "inns_pc_umbar_weapon_kraken_cutlass",
+        "inns_pc_scab_kraken_cutlass"
+      ]
+    },
+    {
+      "source_mod": "[INNS/PC]",
+      "orig_itm": "itm_cb_knight_cutlass",
+      "new_itm": "itm_inns_pc_cb_knight_cutlass",
+      "display_name": "[INNS/PC] Crimson Shark Cutlass",
+      "type": 2,
+      "meshes": [
+        "inns_pc_corsair_sword_a",
+        "inns_pc_scab_corsair_sword_a"
+      ]
+    },
+    {
+      "source_mod": "[INNS/PC]",
+      "orig_itm": "itm_cb_sergeant_cutlass",
+      "new_itm": "itm_inns_pc_cb_sergeant_cutlass",
+      "display_name": "[INNS/PC] Crimson Piranha Cutlass",
+      "type": 2,
+      "meshes": [
+        "inns_pc_corsair_cutlass",
+        "inns_pc_scab_corsair_cutlass"
+      ]
+    },
+    {
+      "source_mod": "[INNS/PC]",
+      "orig_itm": "itm_corsair_horandor",
+      "new_itm": "itm_inns_pc_corsair_horandor",
+      "display_name": "[INNS/PC] Corsair Horandor Sabre",
+      "type": 2,
+      "meshes": [
+        "inns_pc_horandor_a"
+      ]
+    },
+    {
+      "source_mod": "[INNS/PC]",
+      "orig_itm": "itm_corsair_pike",
+      "new_itm": "itm_inns_pc_corsair_pike",
+      "display_name": "[INNS/PC] Corsair Pike",
+      "type": 4,
+      "meshes": [
+        "inns_pc_corsair_pike"
+      ]
+    },
+    {
+      "source_mod": "[INNS/PC]",
+      "orig_itm": "itm_corsair_dagger",
+      "new_itm": "itm_inns_pc_corsair_dagger",
+      "display_name": "[INNS/PC] Corsair Dagger",
+      "type": 2,
+      "meshes": [
+        "inns_pc_harad_dagger"
+      ]
+    },
+    {
+      "source_mod": "[INNS/PC]",
+      "orig_itm": "itm_corsair_throwing_daggers",
+      "new_itm": "itm_inns_pc_corsair_throwing_daggers",
+      "display_name": "[INNS/PC] Corsair Throwing Daggers",
+      "type": 10,
+      "meshes": [
+        "inns_pc_corsair_throwing_dagger"
+      ]
+    },
+    {
+      "source_mod": "[INNS/PC]",
+      "orig_itm": "itm_cb_paladin_shield",
+      "new_itm": "itm_inns_pc_cb_paladin_shield",
+      "display_name": "[INNS/PC] Crimson Kraken Shield",
+      "type": 7,
+      "meshes": [
+        "inns_pc_corsair_buckler_long_b",
+        "inns_pc_corsair_buckler_long_b_carry"
+      ]
+    },
+    {
+      "source_mod": "[INNS/PC]",
+      "orig_itm": "itm_cb_sergeant_shield",
+      "new_itm": "itm_inns_pc_cb_sergeant_shield",
+      "display_name": "[INNS/PC] Crimson Piranha Shield",
+      "type": 7,
+      "meshes": [
+        "inns_pc_corsair_buckler_round_b",
+        "inns_pc_corsair_buckler_round_b_carry"
+      ]
+    },
+    {
+      "source_mod": "[INNS/PC]",
+      "orig_itm": "itm_cb_knight_shield",
+      "new_itm": "itm_inns_pc_cb_knight_shield",
+      "display_name": "[INNS/PC] Crimson Shark Shield",
+      "type": 7,
+      "meshes": [
+        "inns_pc_corsair_buckler_long_a",
+        "inns_pc_corsair_buckler_long_a_carry"
+      ]
+    },
+    {
+      "source_mod": "[INNS/PC]",
+      "orig_itm": "itm_double_shotgun",
+      "new_itm": "itm_inns_pc_double_shotgun",
+      "display_name": "[INNS/PC] Sawed-Off Shotgun",
+      "type": 17,
+      "meshes": [
+        "inns_pc_shotgun_sawnoff"
+      ]
+    },
+    {
+      "source_mod": "[INNS/PC]",
+      "orig_itm": "itm_blunderbus",
+      "new_itm": "itm_inns_pc_blunderbus",
+      "display_name": "[INNS/PC] Blunderbus",
+      "type": 17,
+      "meshes": [
+        "inns_pc_blunderbus"
+      ]
+    },
+    {
+      "source_mod": "[INNS/PC]",
+      "orig_itm": "itm_legendary_blunderbus",
+      "new_itm": "itm_inns_pc_legendary_blunderbus",
+      "display_name": "[INNS/PC] Masterpierce Pentashot Blunderbus",
+      "type": 17,
+      "meshes": [
+        "inns_pc_blunderbus_penta"
+      ]
+    },
+    {
+      "source_mod": "[INNS/PC]",
+      "orig_itm": "itm_lb_golem_cannon",
+      "new_itm": "itm_inns_pc_lb_golem_cannon",
+      "display_name": "[INNS/PC] Golem Engineers Cannon",
+      "type": 17,
+      "meshes": [
+        "inns_pc_golem_cannon",
+        "inns_pc_golem_cannon_inv"
+      ]
+    },
+    {
+      "source_mod": "[INNS/PC]",
+      "orig_itm": "itm_lb_golem_cannon_ball",
+      "new_itm": "itm_inns_pc_lb_golem_cannon_ball",
+      "display_name": "[INNS/PC] Golem Engineers Cannonball",
+      "type": 18,
+      "meshes": [
+        "inns_pc_cannon_ball",
+        "inns_pc_cannon_ball"
+      ]
+    },
+    {
+      "source_mod": "[INNS/PC]",
+      "orig_itm": "itm_kanone_napalm_boltbomb",
+      "new_itm": "itm_inns_pc_kanone_napalm_boltbomb",
+      "display_name": "[INNS/PC] Kanone Mini Napalm Ammo",
+      "type": 18,
+      "meshes": [
+        "inns_pc_napalm_boltbomb",
+        "inns_pc_napalm_boltbomb",
+        "inns_pc_napalm_boltbomb"
+      ]
+    },
+    {
+      "source_mod": "[INNS/PC]",
+      "orig_itm": "itm_flamethrower",
+      "new_itm": "itm_inns_pc_flamethrower",
+      "display_name": "[INNS/PC] Particle Canister C-12v",
+      "type": 18,
+      "meshes": [
+        "inns_pc_flamethrower",
+        "inns_pc_meat_particle1",
+        "inns_pc_flamethrower_carry"
+      ]
+    },
+    {
+      "source_mod": "[INNS/PC]",
+      "orig_itm": "itm_flamethrower_experimental",
+      "new_itm": "itm_inns_pc_flamethrower_experimental",
+      "display_name": "[INNS/PC] Short Range Particle Thrower",
+      "type": 17,
+      "meshes": [
+        "inns_pc_flamethrower_exp_combined",
+        "inns_pc_flamethrower_exp_combined"
+      ]
+    },
+    {
+      "source_mod": "[INNS/PC]",
+      "orig_itm": "itm_corsair_eyepatch",
+      "new_itm": "itm_inns_pc_corsair_eyepatch",
+      "display_name": "[INNS/PC] Corsair Eyepatch",
+      "type": 12,
+      "meshes": [
+        "inns_pc_eyepatch_1"
+      ]
+    },
+    {
+      "source_mod": "[INNS/PC]",
+      "orig_itm": "itm_corsair_eyepatch_skull",
+      "new_itm": "itm_inns_pc_corsair_eyepatch_skull",
+      "display_name": "[INNS/PC] Corsair Skull Eyepatch",
+      "type": 12,
+      "meshes": [
+        "inns_pc_eyepatch_2"
+      ]
+    },
+    {
+      "source_mod": "[INNS/PC]",
+      "orig_itm": "itm_corsair_bosun",
+      "new_itm": "itm_inns_pc_corsair_bosun",
+      "display_name": "[INNS/PC] Corsair Lieutenant Hat",
+      "type": 12,
+      "meshes": [
+        "inns_pc_officerhatblue"
+      ]
+    },
+    {
+      "source_mod": "[INNS/PC]",
+      "orig_itm": "itm_corsair_hat",
+      "new_itm": "itm_inns_pc_corsair_hat",
+      "display_name": "[INNS/PC] Corsair Ensign Hat",
+      "type": 12,
+      "meshes": [
+        "inns_pc_bluehat1"
+      ]
+    },
+    {
+      "source_mod": "[INNS/PC]",
+      "orig_itm": "itm_corsair_officer_hat",
+      "new_itm": "itm_inns_pc_corsair_officer_hat",
+      "display_name": "[INNS/PC] Corsair Commander Hat",
+      "type": 12,
+      "meshes": [
+        "inns_pc_verybluehat1"
+      ]
+    },
+    {
+      "source_mod": "[INNS/PC]",
+      "orig_itm": "itm_corsair_captain_hat",
+      "new_itm": "itm_inns_pc_corsair_captain_hat",
+      "display_name": "[INNS/PC] Corsair Captain Mask",
+      "type": 12,
+      "meshes": [
+        "inns_pc_corsair_captain_helm"
+      ]
+    },
+    {
+      "source_mod": "[INNS/PC]",
+      "orig_itm": "itm_corsair_armor_midshipman",
+      "new_itm": "itm_inns_pc_corsair_armor_midshipman",
+      "display_name": "[INNS/PC] Corsair Midshipman Armor",
+      "type": 13,
+      "meshes": [
+        "inns_pc_corsair_hauberk"
+      ]
+    },
+    {
+      "source_mod": "[INNS/PC]",
+      "orig_itm": "itm_corsair_armor_ensign",
+      "new_itm": "itm_inns_pc_corsair_armor_ensign",
+      "display_name": "[INNS/PC] Corsair Ensign Armor",
+      "type": 13,
+      "meshes": [
+        "inns_pc_corsair_scale"
+      ]
+    },
+    {
+      "source_mod": "[INNS/PC]",
+      "orig_itm": "itm_corsair_armor_lieutenant",
+      "new_itm": "itm_inns_pc_corsair_armor_lieutenant",
+      "display_name": "[INNS/PC] Corsair Lieutenant Armor",
+      "type": 13,
+      "meshes": [
+        "inns_pc_corsair_lamellar"
+      ]
+    },
+    {
+      "source_mod": "[INNS/PC]",
+      "orig_itm": "itm_corsair_armor_commander",
+      "new_itm": "itm_inns_pc_corsair_armor_commander",
+      "display_name": "[INNS/PC] Corsair Commander Armor",
+      "type": 13,
+      "meshes": [
+        "inns_pc_corsair_heavy"
+      ]
+    },
+    {
+      "source_mod": "[INNS/PC]",
+      "orig_itm": "itm_corsair_scale_greaves",
+      "new_itm": "itm_inns_pc_corsair_scale_greaves",
+      "display_name": "[INNS/PC] Corsair Scale Greaves",
+      "type": 14,
+      "meshes": [
+        "inns_pc_corsair_leather_greaves"
+      ]
+    },
+    {
+      "source_mod": "[INNS/PC]",
+      "orig_itm": "itm_corsair_lamellar_greaves",
+      "new_itm": "itm_inns_pc_corsair_lamellar_greaves",
+      "display_name": "[INNS/PC] Corsair Lamellar Boots",
+      "type": 14,
+      "meshes": [
+        "inns_pc_corsair_lamellar_greaves"
+      ]
+    },
+    {
+      "source_mod": "[INNS/PC]",
+      "orig_itm": "itm_corsair_gloves",
+      "new_itm": "itm_inns_pc_corsair_gloves",
+      "display_name": "[INNS/PC] Corsair Gloves",
+      "type": 15,
+      "meshes": [
+        "inns_pc_crimson_handL"
+      ]
+    },
+    {
+      "source_mod": "[INNS/PC]",
+      "orig_itm": "itm_mlk_div_armor_vangard",
+      "new_itm": "itm_inns_pc_mlk_div_armor_vangard",
+      "display_name": "[INNS/PC] Morlok Vanguard Suit",
+      "type": 13,
+      "meshes": [
+        "inns_pc_steam_diving_armor"
+      ]
+    },
+    {
+      "source_mod": "[INNS/PC]",
+      "orig_itm": "itm_mlk_div_armor_hv_vangard",
+      "new_itm": "itm_inns_pc_mlk_div_armor_hv_vangard",
+      "display_name": "[INNS/PC] Morlok Heavy Vanguard Suit",
+      "type": 13,
+      "meshes": [
+        "inns_pc_steam_diving_armor_hv"
+      ]
+    },
+    {
+      "source_mod": "[INNS/PC]",
+      "orig_itm": "itm_mlk_div_helm_div",
+      "new_itm": "itm_inns_pc_mlk_div_helm_div",
+      "display_name": "[INNS/PC] Armored Morlok Helm",
+      "type": 12,
+      "meshes": [
+        "inns_pc_steam_diving_helm_two"
+      ]
+    },
+    {
+      "source_mod": "[INNS/PC]",
+      "orig_itm": "itm_mlk_div_helm_horned",
+      "new_itm": "itm_inns_pc_mlk_div_helm_horned",
+      "display_name": "[INNS/PC] Morlok Vanguard Helm",
+      "type": 12,
+      "meshes": [
+        "inns_pc_steam_diving_helm"
+      ]
+    },
+    {
+      "source_mod": "[INNS/PC]",
+      "orig_itm": "itm_mlk_diving_boots",
+      "new_itm": "itm_inns_pc_mlk_diving_boots",
+      "display_name": "[INNS/PC] Morlok Diving Boots",
+      "type": 14,
+      "meshes": [
+        "inns_pc_steam_diving_boots"
+      ]
+    },
+    {
+      "source_mod": "[INNS/PC]",
+      "orig_itm": "itm_mlk_pyro_suit_male",
+      "new_itm": "itm_inns_pc_mlk_pyro_suit_male",
+      "display_name": "[INNS/PC] Morlok Advanced Pyro Suit",
+      "type": 13,
+      "meshes": [
+        "inns_pc_steam_male_trooper_suit"
+      ]
+    },
+    {
+      "source_mod": "[INNS/PC]",
+      "orig_itm": "itm_mlk_pyro_suit_female",
+      "new_itm": "itm_inns_pc_mlk_pyro_suit_female",
+      "display_name": "[INNS/PC] Morlok Light Leather Female",
+      "type": 13,
+      "meshes": [
+        "inns_pc_steam_female_strap_outfit"
+      ]
+    },
+    {
+      "source_mod": "[INNS/PC]",
+      "orig_itm": "itm_mlk_gasmask",
+      "new_itm": "itm_inns_pc_mlk_gasmask",
+      "display_name": "[INNS/PC] Dirty Morlok Gasmask",
+      "type": 12,
+      "meshes": [
+        "inns_pc_gasmaskguard_brown"
+      ]
+    },
+    {
+      "source_mod": "[INNS/PC]",
+      "orig_itm": "itm_mlk_gasmask_black",
+      "new_itm": "itm_inns_pc_mlk_gasmask_black",
+      "display_name": "[INNS/PC] Black Morlok Gasmask",
+      "type": 12,
+      "meshes": [
+        "inns_pc_gasmaskguard_black"
+      ]
+    },
+    {
+      "source_mod": "[INNS/PC]",
+      "orig_itm": "itm_mlk_gasmask_adv",
+      "new_itm": "itm_inns_pc_mlk_gasmask_adv",
+      "display_name": "[INNS/PC] Advanced Morlok Gasmask",
+      "type": 12,
+      "meshes": [
+        "inns_pc_gasmask"
+      ]
+    },
+    {
+      "source_mod": "[INNS/PC]",
+      "orig_itm": "itm_mlk_mdrn_gasmask",
+      "new_itm": "itm_inns_pc_mlk_mdrn_gasmask",
+      "display_name": "[INNS/PC] Morlok Goggles and Gasmask",
+      "type": 12,
+      "meshes": [
+        "inns_pc_gas_mask_2"
+      ]
+    },
+    {
+      "source_mod": "[INNS/PC]",
+      "orig_itm": "itm_mlk_mdrn_gasmask_b",
+      "new_itm": "itm_inns_pc_mlk_mdrn_gasmask_b",
+      "display_name": "[INNS/PC] Morlok Military Gasmask",
+      "type": 12,
+      "meshes": [
+        "inns_pc_gas_mask_a"
+      ]
+    },
+    {
+      "source_mod": "[INNS/PC]",
+      "orig_itm": "itm_hexer_mask",
+      "new_itm": "itm_inns_pc_hexer_mask",
+      "display_name": "[INNS/PC] Hexer VOID Mask",
+      "type": 12,
+      "meshes": [
+        "inns_pc_hexer_gasmask"
+      ]
+    },
+    {
+      "source_mod": "[INNS/PC]",
+      "orig_itm": "itm_mlk_pyro_off",
+      "new_itm": "itm_inns_pc_mlk_pyro_off",
+      "display_name": "[INNS/PC] Morlok Ancient Danskard",
+      "type": 12,
+      "meshes": [
+        "inns_pc_steam_eyeguard_two"
+      ]
+    },
+    {
+      "source_mod": "[INNS/PC]",
+      "orig_itm": "itm_mlk_pyro_off1",
+      "new_itm": "itm_inns_pc_mlk_pyro_off1",
+      "display_name": "[INNS/PC] Morlok Worker Head Mask",
+      "type": 12,
+      "meshes": [
+        "inns_pc_moleman_worker_full"
+      ]
+    },
+    {
+      "source_mod": "[INNS/PC]",
+      "orig_itm": "itm_mlk_pyro_off2",
+      "new_itm": "itm_inns_pc_mlk_pyro_off2",
+      "display_name": "[INNS/PC] Morlok Head Mask",
+      "type": 12,
+      "meshes": [
+        "inns_pc_moleman_worker_full_two"
+      ]
+    },
+    {
+      "source_mod": "[INNS/PC]",
+      "orig_itm": "itm_mlk_pyro_off3",
+      "new_itm": "itm_inns_pc_mlk_pyro_off3",
+      "display_name": "[INNS/PC] Morlok Scav Head Hat",
+      "type": 12,
+      "meshes": [
+        "inns_pc_moleman_with_hat_four"
+      ]
+    },
+    {
+      "source_mod": "[INNS/PC]",
+      "orig_itm": "itm_mlk_pyro_off4",
+      "new_itm": "itm_inns_pc_mlk_pyro_off4",
+      "display_name": "[INNS/PC] Morlok Scav Head Scarf",
+      "type": 12,
+      "meshes": [
+        "inns_pc_moleman_with_scarf"
+      ]
+    },
+    {
+      "source_mod": "[INNS/PC]",
+      "orig_itm": "itm_mlk_helmet_skull",
+      "new_itm": "itm_inns_pc_mlk_helmet_skull",
+      "display_name": "[INNS/PC] Morlok Rust Helm",
+      "type": 12,
+      "meshes": [
+        "inns_pc_steam_skull_cap"
+      ]
+    },
+    {
+      "source_mod": "[INNS/PC]",
+      "orig_itm": "itm_mlk_hat_scarf",
+      "new_itm": "itm_inns_pc_mlk_hat_scarf",
+      "display_name": "[INNS/PC] Morlok Gentleman Bandit",
+      "type": 12,
+      "meshes": [
+        "inns_pc_facescarf_with_tophat"
+      ]
+    },
+    {
+      "source_mod": "[INNS/PC]",
+      "orig_itm": "itm_mlk_hat_scarf_bck",
+      "new_itm": "itm_inns_pc_mlk_hat_scarf_bck",
+      "display_name": "[INNS/PC] Morlok Gentleman Bandit Black",
+      "type": 12,
+      "meshes": [
+        "inns_pc_facescarf_with_tophat_black"
+      ]
+    },
+    {
+      "source_mod": "[INNS/PC]",
+      "orig_itm": "itm_mlk_hat_scarf_gry",
+      "new_itm": "itm_inns_pc_mlk_hat_scarf_gry",
+      "display_name": "[INNS/PC] Morlok Gentleman Bandit Grey",
+      "type": 12,
+      "meshes": [
+        "inns_pc_facescarf_with_tophat_grey"
+      ]
+    },
+    {
+      "source_mod": "[INNS/PC]",
+      "orig_itm": "itm_mlk_coat",
+      "new_itm": "itm_inns_pc_mlk_coat",
+      "display_name": "[INNS/PC] Morlok Coat",
+      "type": 13,
+      "meshes": [
+        "inns_pc_steam_leather_trench"
+      ]
+    },
+    {
+      "source_mod": "[INNS/PC]",
+      "orig_itm": "itm_mlk_coat_gr",
+      "new_itm": "itm_inns_pc_mlk_coat_gr",
+      "display_name": "[INNS/PC] Morlok Coat Gray",
+      "type": 13,
+      "meshes": [
+        "inns_pc_steam_leather_trench_five"
+      ]
+    },
+    {
+      "source_mod": "[INNS/PC]",
+      "orig_itm": "itm_mlk_trench",
+      "new_itm": "itm_inns_pc_mlk_trench",
+      "display_name": "[INNS/PC] Morlok Trench",
+      "type": 13,
+      "meshes": [
+        "inns_pc_steam_trench_three"
+      ]
+    },
+    {
+      "source_mod": "[INNS/PC]",
+      "orig_itm": "itm_mlk_trench_br",
+      "new_itm": "itm_inns_pc_mlk_trench_br",
+      "display_name": "[INNS/PC] Morlok Plains Camo Coat",
+      "type": 13,
+      "meshes": [
+        "inns_pc_steam_trench_four"
+      ]
+    },
+    {
+      "source_mod": "[INNS/PC]",
+      "orig_itm": "itm_mlk_coat_br",
+      "new_itm": "itm_inns_pc_mlk_coat_br",
+      "display_name": "[INNS/PC] VIP Heavypolycamo i-Coat",
+      "type": 13,
+      "meshes": [
+        "inns_pc_steam_leather_trench_two"
+      ]
+    },
+    {
+      "source_mod": "[INNS/PC]",
+      "orig_itm": "itm_mlk_leather_uniform",
+      "new_itm": "itm_inns_pc_mlk_leather_uniform",
+      "display_name": "[INNS/PC] Soldier Uniform",
+      "type": 13,
+      "meshes": [
+        "inns_pc_steam_lthr_armor_a_two"
+      ]
+    },
+    {
+      "source_mod": "[INNS/PC]",
+      "orig_itm": "itm_mlk_leather_uniform_br",
+      "new_itm": "itm_inns_pc_mlk_leather_uniform_br",
+      "display_name": "[INNS/PC] Soldier Uniform Brown",
+      "type": 13,
+      "meshes": [
+        "inns_pc_steam_lthr_armor_a_four"
+      ]
+    },
+    {
+      "source_mod": "[INNS/PC]",
+      "orig_itm": "itm_mlk_leather_uniform_re",
+      "new_itm": "itm_inns_pc_mlk_leather_uniform_re",
+      "display_name": "[INNS/PC] Sergeant Uniform",
+      "type": 13,
+      "meshes": [
+        "inns_pc_steam_lthr_armor_a_three"
+      ]
+    },
+    {
+      "source_mod": "[INNS/PC]",
+      "orig_itm": "itm_mlk_pyro_assassin",
+      "new_itm": "itm_inns_pc_mlk_pyro_assassin",
+      "display_name": "[INNS/PC] Morlok Pyro Robe",
+      "type": 13,
+      "meshes": [
+        "inns_pc_steam_lthr_merchant_outf_two"
+      ]
+    },
+    {
+      "source_mod": "[INNS/PC]",
+      "orig_itm": "itm_mlk_pyro_aristocracy",
+      "new_itm": "itm_inns_pc_mlk_pyro_aristocracy",
+      "display_name": "[INNS/PC] Morlok Aristocracy Robe",
+      "type": 13,
+      "meshes": [
+        "inns_pc_steam_royal_guardsman"
+      ]
+    },
+    {
+      "source_mod": "[INNS/PC]",
+      "orig_itm": "itm_zona_engineer_field_armor",
+      "new_itm": "itm_inns_pc_zona_engineer_field_armor",
+      "display_name": "[INNS/PC] Zona Engineer Field Armor",
+      "type": 13,
+      "meshes": [
+        "inns_pc_zona_engineer_field_armor"
+      ]
+    },
+    {
+      "source_mod": "[INNS/PC]",
+      "orig_itm": "itm_zona_engineer_overalls",
+      "new_itm": "itm_inns_pc_zona_engineer_overalls",
+      "display_name": "[INNS/PC] Zona Engineer Overalls",
+      "type": 13,
+      "meshes": [
+        "inns_pc_zona_engineer_overalls"
+      ]
+    },
+    {
+      "source_mod": "[INNS/PC]",
+      "orig_itm": "itm_zona_engineer_combat_helmet",
+      "new_itm": "itm_inns_pc_zona_engineer_combat_helmet",
+      "display_name": "[INNS/PC] Zona Engineer Combat Helmet",
+      "type": 12,
+      "meshes": [
+        "inns_pc_zona_engineer_combat_helmet"
+      ]
+    },
+    {
+      "source_mod": "[INNS/PC]",
+      "orig_itm": "itm_zona_engineer_chief_helmet",
+      "new_itm": "itm_inns_pc_zona_engineer_chief_helmet",
+      "display_name": "[INNS/PC] Zona Engineer Chief Helmet",
+      "type": 12,
+      "meshes": [
+        "inns_pc_zona_engineer_chief_helmet"
+      ]
+    },
+    {
+      "source_mod": "[INNS/PC]",
+      "orig_itm": "itm_zona_engineer_boots",
+      "new_itm": "itm_inns_pc_zona_engineer_boots",
+      "display_name": "[INNS/PC] Zona Engineer Boots",
+      "type": 14,
+      "meshes": [
+        "inns_pc_zona_engineer_boots"
+      ]
+    },
+    {
+      "source_mod": "[INNS/PC]",
+      "orig_itm": "itm_zona_engineer_h_boots",
+      "new_itm": "itm_inns_pc_zona_engineer_h_boots",
+      "display_name": "[INNS/PC] Zona Engineer Heavy Duty Boots",
+      "type": 14,
+      "meshes": [
+        "inns_pc_zona_engineer_h_boots"
+      ]
+    },
+    {
+      "source_mod": "[INNS/PC]",
+      "orig_itm": "itm_zona_engineer_gauntlet",
+      "new_itm": "itm_inns_pc_zona_engineer_gauntlet",
+      "display_name": "[INNS/PC] Zona Engineer Gauntlets",
+      "type": 15,
+      "meshes": [
+        "inns_pc_zona_engineer_gauntletL"
+      ]
+    },
+    {
+      "source_mod": "[INNS/PC]",
+      "orig_itm": "itm_zona_engineer_h_gauntlet",
+      "new_itm": "itm_inns_pc_zona_engineer_h_gauntlet",
+      "display_name": "[INNS/PC] Zona Engineer Heavy Duty Gauntlets",
+      "type": 15,
+      "meshes": [
+        "inns_pc_zona_engineer_h_gauntletL"
+      ]
+    },
+    {
+      "source_mod": "[INNS/PC]",
+      "orig_itm": "itm_lb_engineers_gauntlets",
+      "new_itm": "itm_inns_pc_lb_engineers_gauntlets",
+      "display_name": "[INNS/PC] Longbeard Engineers Gauntlets",
+      "type": 15,
+      "meshes": [
+        "inns_pc_lbe_gauntlets_L"
+      ]
+    },
+    {
+      "source_mod": "[INNS/PC]",
+      "orig_itm": "itm_lb_engineers_gauntlets_heavy",
+      "new_itm": "itm_inns_pc_lb_engineers_gauntlets_heavy",
+      "display_name": "[INNS/PC] Longbeard Engineers Bio-Engineering Gauntlets",
+      "type": 15,
+      "meshes": [
+        "inns_pc_lbe_gauntlets_bioeng_L"
+      ]
+    },
+    {
+      "source_mod": "[INNS/PC]",
+      "orig_itm": "itm_gibson_spanner",
+      "new_itm": "itm_inns_pc_gibson_spanner",
+      "display_name": "[INNS/PC] Max Gibson's Monkeywrench",
+      "type": 3,
+      "meshes": [
+        "inns_pc_gibson_monkeywrench"
+      ]
+    },
+    {
+      "source_mod": "[INNS/PC]",
+      "orig_itm": "itm_necro_chain_saw1",
+      "new_itm": "itm_inns_pc_necro_chain_saw1",
+      "display_name": "[INNS/PC] Necro Long Saw Blade",
+      "type": 2,
+      "meshes": [
+        "inns_pc_necro_chain_saw1"
+      ]
+    },
+    {
+      "source_mod": "[INNS/PC]",
+      "orig_itm": "itm_necro_chain_saw2",
+      "new_itm": "itm_inns_pc_necro_chain_saw2",
+      "display_name": "[INNS/PC] Necro Wide Chainsaw",
+      "type": 2,
+      "meshes": [
+        "inns_pc_necro_chain_saw2"
+      ]
+    },
+    {
+      "source_mod": "[INNS/PC]",
+      "orig_itm": "itm_grappling_hook",
+      "new_itm": "itm_inns_pc_grappling_hook",
+      "display_name": "[INNS/PC] Grappling Hook",
+      "type": 11,
+      "meshes": [
+        "iron_hammer"
+      ]
+    },
+    {
+      "source_mod": "[INNS/PC]",
+      "orig_itm": "itm_e_tools",
+      "new_itm": "itm_inns_pc_e_tools",
+      "display_name": "[INNS/PC] Engineer Tools",
+      "type": 11,
+      "meshes": [
+        "inns_pc_spanner"
+      ]
+    },
+    {
+      "source_mod": "[INNS/PC]",
+      "orig_itm": "itm_industrial_blueprints",
+      "new_itm": "itm_inns_pc_industrial_blueprints",
+      "display_name": "[INNS/PC] Industrial Blueprints",
+      "type": 11,
+      "meshes": [
+        "inns_pc_industrial_blueprints"
+      ]
+    },
+    {
+      "source_mod": "[INNS/PC]",
+      "orig_itm": "itm_fluid_pyre_industrial",
+      "new_itm": "itm_inns_pc_fluid_pyre_industrial",
+      "display_name": "[INNS/PC] Industrial Liquid Pyre",
+      "type": 11,
+      "meshes": [
+        "inns_pc_fluid_liquid_pyre"
+      ]
+    },
+    {
+      "source_mod": "[INNS/PC]",
+      "orig_itm": "itm_pyro_powder",
+      "new_itm": "itm_inns_pc_pyro_powder",
+      "display_name": "[INNS/PC] Pyro Powder",
+      "type": 11,
+      "meshes": [
+        "inns_pc_pyro_powder"
+      ]
+    },
+    {
+      "source_mod": "[INNS/PC]",
+      "orig_itm": "itm_pyre_nitrate",
+      "new_itm": "itm_inns_pc_pyre_nitrate",
+      "display_name": "[INNS/PC] Pyro Nitrate",
+      "type": 11,
+      "meshes": [
+        "inns_pc_pyre_nitrate"
+      ]
+    },
+    {
+      "source_mod": "[INNS/BW]",
+      "orig_itm": "itm_spanner_alt",
+      "new_itm": "itm_inns_bw_spanner_alt",
+      "display_name": "[INNS/BW] Combination Wrench",
+      "type": 2,
+      "meshes": [
+        "inns_bw_spanner_melee"
+      ]
+    },
+    {
+      "source_mod": "[INNS/BW]",
+      "orig_itm": "itm_wrench",
+      "new_itm": "itm_inns_bw_wrench",
+      "display_name": "[INNS/BW] Wrench",
+      "type": 2,
+      "meshes": [
+        "inns_bw_wrench"
+      ]
+    },
+    {
+      "source_mod": "[INNS/BW]",
+      "orig_itm": "itm_monkeywrench",
+      "new_itm": "itm_inns_bw_monkeywrench",
+      "display_name": "[INNS/BW] Steel Pipe Wrench",
+      "type": 2,
+      "meshes": [
+        "inns_bw_monkeywrench"
+      ]
+    },
+    {
+      "source_mod": "[INNS/BW]",
+      "orig_itm": "itm_crowbar",
+      "new_itm": "itm_inns_bw_crowbar",
+      "display_name": "[INNS/BW] Crowbar",
+      "type": 3,
+      "meshes": [
+        "inns_bw_crowbar"
+      ]
+    },
+    {
+      "source_mod": "[INNS/BW]",
+      "orig_itm": "itm_hand_saw",
+      "new_itm": "itm_inns_bw_hand_saw",
+      "display_name": "[INNS/BW] Hand Saw",
+      "type": 2,
+      "meshes": [
+        "inns_bw_hand_saw"
+      ]
+    },
+    {
+      "source_mod": "[INNS/BW]",
+      "orig_itm": "itm_butchering_knife",
+      "new_itm": "itm_inns_bw_butchering_knife",
+      "display_name": "[INNS/BW] Butchering Knife",
+      "type": 2,
+      "meshes": [
+        "inns_bw_butchering_knife_new"
+      ]
+    },
+    {
+      "source_mod": "[INNS/BW]",
+      "orig_itm": "itm_trench_knife",
+      "new_itm": "itm_inns_bw_trench_knife",
+      "display_name": "[INNS/BW] Trench Knife",
+      "type": 2,
+      "meshes": [
+        "inns_bw_trench_knife"
+      ]
+    },
+    {
+      "source_mod": "[INNS/BW]",
+      "orig_itm": "itm_trench_knife_1",
+      "new_itm": "itm_inns_bw_trench_knife_1",
+      "display_name": "[INNS/BW] Trench Knife",
+      "type": 2,
+      "meshes": [
+        "inns_bw_trench_knife_1"
+      ]
+    },
+    {
+      "source_mod": "[INNS/BW]",
+      "orig_itm": "itm_cleaver",
+      "new_itm": "itm_inns_bw_cleaver",
+      "display_name": "[INNS/BW] Cleaver",
+      "type": 2,
+      "meshes": [
+        "inns_bw_tc_cleaver"
+      ]
+    },
+    {
+      "source_mod": "[INNS/BW]",
+      "orig_itm": "itm_iron_pipe",
+      "new_itm": "itm_inns_bw_iron_pipe",
+      "display_name": "[INNS/BW] Pipe",
+      "type": 2,
+      "meshes": [
+        "inns_bw_iron_pipe"
+      ]
+    },
+    {
+      "source_mod": "[INNS/BW]",
+      "orig_itm": "itm_lead_pipe",
+      "new_itm": "itm_inns_bw_lead_pipe",
+      "display_name": "[INNS/BW] Lead Pipe",
+      "type": 3,
+      "meshes": [
+        "inns_bw_lead_pipe"
+      ]
+    },
+    {
+      "source_mod": "[INNS/BW]",
+      "orig_itm": "itm_makeshift_pipe",
+      "new_itm": "itm_inns_bw_makeshift_pipe",
+      "display_name": "[INNS/BW] Makeshift Pipe",
+      "type": 3,
+      "meshes": [
+        "inns_bw_makeshift_pipe"
+      ]
+    },
+    {
+      "source_mod": "[INNS/BW]",
+      "orig_itm": "itm_pickaxe",
+      "new_itm": "itm_inns_bw_pickaxe",
+      "display_name": "[INNS/BW] Pickaxe",
+      "type": 3,
+      "meshes": [
+        "inns_bw_pickaxe"
+      ]
+    },
+    {
+      "source_mod": "[INNS/BW]",
+      "orig_itm": "itm_shovel_short",
+      "new_itm": "itm_inns_bw_shovel_short",
+      "display_name": "[INNS/BW] Short Shovel",
+      "type": 3,
+      "meshes": [
+        "inns_bw_shovel"
+      ]
+    },
+    {
+      "source_mod": "[INNS/BW]",
+      "orig_itm": "itm_shovel",
+      "new_itm": "itm_inns_bw_shovel",
+      "display_name": "[INNS/BW] Shovel",
+      "type": 3,
+      "meshes": [
+        "inns_bw_rustyshovel"
+      ]
+    },
+    {
+      "source_mod": "[INNS/BW]",
+      "orig_itm": "itm_flashlight",
+      "new_itm": "itm_inns_bw_flashlight",
+      "display_name": "[INNS/BW] Lantern",
+      "type": 2,
+      "meshes": [
+        "inns_bw_flashlight"
+      ]
+    },
+    {
+      "source_mod": "[INNS/BW]",
+      "orig_itm": "itm_brassknuckles",
+      "new_itm": "itm_inns_bw_brassknuckles",
+      "display_name": "[INNS/BW] Brass Knuckles",
+      "type": 15,
+      "meshes": [
+        "inns_bw_brassknuckles_R"
+      ]
+    },
+    {
+      "source_mod": "[INNS/BW]",
+      "orig_itm": "itm_vitzland_sawnoff",
+      "new_itm": "itm_inns_bw_vitzland_sawnoff",
+      "display_name": "[INNS/BW] Vitzland Sawnoff Triplebarrel Shotgun",
+      "type": 16,
+      "meshes": [
+        "inns_bw_sawed_pirateout"
+      ]
+    },
+    {
+      "source_mod": "[INNS/BW]",
+      "orig_itm": "itm_shotgun_sawnoff",
+      "new_itm": "itm_inns_bw_shotgun_sawnoff",
+      "display_name": "[INNS/BW] Sawnoff Doublebarrel Shotgun",
+      "type": 16,
+      "meshes": [
+        "inns_bw_shotgun_sawnoff"
+      ]
+    },
+    {
+      "source_mod": "[INNS/BW]",
+      "orig_itm": "itm_shotgun_handcannon",
+      "new_itm": "itm_inns_bw_shotgun_handcannon",
+      "display_name": "[INNS/BW] Makeshift Trench Gun",
+      "type": 16,
+      "meshes": [
+        "inns_bw_shotgun_handcannon"
+      ]
+    },
+    {
+      "source_mod": "[INNS/BW]",
+      "orig_itm": "itm_shotgun_old",
+      "new_itm": "itm_inns_bw_shotgun_old",
+      "display_name": "[INNS/BW] Trench Gun",
+      "type": 17,
+      "meshes": [
+        "inns_bw_shotgun_old"
+      ]
+    },
+    {
+      "source_mod": "[INNS/BW]",
+      "orig_itm": "itm_shotgun_short_old",
+      "new_itm": "itm_inns_bw_shotgun_short_old",
+      "display_name": "[INNS/BW] Short Trench Gun",
+      "type": 17,
+      "meshes": [
+        "inns_bw_shotgun_short_old"
+      ]
+    },
+    {
+      "source_mod": "[INNS/BW]",
+      "orig_itm": "itm_double_barrel_shotgun",
+      "new_itm": "itm_inns_bw_double_barrel_shotgun",
+      "display_name": "[INNS/BW] Double Barrel Shotgun",
+      "type": 17,
+      "meshes": [
+        "inns_bw_shotgun_doublebarrel"
+      ]
+    },
+    {
+      "source_mod": "[INNS/BW]",
+      "orig_itm": "itm_double_barrel_shotgun_short",
+      "new_itm": "itm_inns_bw_double_barrel_shotgun_short",
+      "display_name": "[INNS/BW] Short Double Barrel Shotgun",
+      "type": 17,
+      "meshes": [
+        "inns_bw_shotgun_doublebarrel_short"
+      ]
+    },
+    {
+      "source_mod": "[INNS/BW]",
+      "orig_itm": "itm_entenaii_shotgun",
+      "new_itm": "itm_inns_bw_entenaii_shotgun",
+      "display_name": "[INNS/BW] Entenaii Empire Trench Gun",
+      "type": 17,
+      "meshes": [
+        "inns_bw_winchester_m1897"
+      ]
+    },
+    {
+      "source_mod": "[INNS/BW]",
+      "orig_itm": "itm_dominion_shotgun",
+      "new_itm": "itm_inns_bw_dominion_shotgun",
+      "display_name": "[INNS/BW] Entenaii Dominion Trench Gun",
+      "type": 17,
+      "meshes": [
+        "inns_bw_spencer_m1882"
+      ]
+    },
+    {
+      "source_mod": "[INNS/BW]",
+      "orig_itm": "itm_buckshot_ammo",
+      "new_itm": "itm_inns_bw_buckshot_ammo",
+      "display_name": "[INNS/BW] Recycled Shotgun Buckshot Rounds",
+      "type": 18,
+      "meshes": [
+        "inns_bw_buckshot_missile",
+        "inns_bw_ammo_5_buckshot_recycled",
+        "inns_bw_ammo_5_buckshot_recycled"
+      ]
+    },
+    {
+      "source_mod": "[INNS/BW]",
+      "orig_itm": "itm_slug_ammo",
+      "new_itm": "itm_inns_bw_slug_ammo",
+      "display_name": "[INNS/BW] Recycled Shotgun Slug Rounds",
+      "type": 18,
+      "meshes": [
+        "inns_bw_buckshot_missile",
+        "inns_bw_ammo_5_recycled",
+        "inns_bw_ammo_5_recycled"
+      ]
+    },
+    {
+      "source_mod": "[INNS/BW]",
+      "orig_itm": "itm_flameshot_ammo",
+      "new_itm": "itm_inns_bw_flameshot_ammo",
+      "display_name": "[INNS/BW] Recycled Shotgun Incendiary Buckshot Rounds",
+      "type": 18,
+      "meshes": [
+        "inns_bw_buckshot_missile",
+        "inns_bw_ammo_5_buckshot_recycled",
+        "inns_bw_ammo_5_buckshot_recycled"
+      ]
+    },
+    {
+      "source_mod": "[INNS/BW]",
+      "orig_itm": "itm_flamethrower",
+      "new_itm": "itm_inns_bw_flamethrower",
+      "display_name": "[INNS/BW] Flamethrower",
+      "type": 17,
+      "meshes": [
+        "inns_bw_m2projector"
+      ]
+    },
+    {
+      "source_mod": "[INNS/BW]",
+      "orig_itm": "itm_flamethrower_vitzland",
+      "new_itm": "itm_inns_bw_flamethrower_vitzland",
+      "display_name": "[INNS/BW] Flamelauncher",
+      "type": 17,
+      "meshes": [
+        "inns_bw_handflammpatrone"
+      ]
+    },
+    {
+      "source_mod": "[INNS/BW]",
+      "orig_itm": "itm_flamethrower_vitzland_pistol",
+      "new_itm": "itm_inns_bw_flamethrower_vitzland_pistol",
+      "display_name": "[INNS/BW] Pistol Flamelauncher",
+      "type": 16,
+      "meshes": [
+        "inns_bw_double_flaregun"
+      ]
+    },
+    {
+      "source_mod": "[INNS/BW]",
+      "orig_itm": "itm_flamethrower_union",
+      "new_itm": "itm_inns_bw_flamethrower_union",
+      "display_name": "[INNS/BW] Flamethrower",
+      "type": 17,
+      "meshes": [
+        "inns_bw_roks_projector"
+      ]
+    },
+    {
+      "source_mod": "[INNS/BW]",
+      "orig_itm": "itm_flamethrower_backpack",
+      "new_itm": "itm_inns_bw_flamethrower_backpack",
+      "display_name": "[INNS/BW] Flamethrower Backpack",
+      "type": 14,
+      "meshes": [
+        "inns_bw_m2backpack",
+        "inns_bw_m2backpack"
+      ]
+    },
+    {
+      "source_mod": "[INNS/BW]",
+      "orig_itm": "itm_flamethrower_backpack_union",
+      "new_itm": "itm_inns_bw_flamethrower_backpack_union",
+      "display_name": "[INNS/BW] Union Flamethrower Backpack",
+      "type": 14,
+      "meshes": [
+        "inns_bw_roks_backpack",
+        "inns_bw_roks_backpack"
+      ]
+    },
+    {
+      "source_mod": "[INNS/BW]",
+      "orig_itm": "itm_flameammo",
+      "new_itm": "itm_inns_bw_flameammo",
+      "display_name": "[INNS/BW] Flamethrower Fuel",
+      "type": 18,
+      "meshes": [
+        "inns_bw_ammobelt",
+        "inns_bw_ammobelt_2"
+      ]
+    },
+    {
+      "source_mod": "[INNS/BW]",
+      "orig_itm": "itm_flameammo_burst",
+      "new_itm": "itm_inns_bw_flameammo_burst",
+      "display_name": "[INNS/BW] Flameburst Cartridges",
+      "type": 18,
+      "meshes": [
+        "inns_bw_ammobelt",
+        "inns_bw_ammobelt_2"
+      ]
+    },
+    {
+      "source_mod": "[INNS/BW]",
+      "orig_itm": "itm_grenade_molotov",
+      "new_itm": "itm_inns_bw_grenade_molotov",
+      "display_name": "[INNS/BW] Firebomb",
+      "type": 10,
+      "meshes": [
+        "inns_bw_grenade_molotov"
+      ]
+    },
+    {
+      "source_mod": "[INNS/BW]",
+      "orig_itm": "itm_grenade_miasma",
+      "new_itm": "itm_inns_bw_grenade_miasma",
+      "display_name": "[INNS/BW] Miasma Grenades",
+      "type": 10,
+      "meshes": [
+        "inns_bw_biogrenade"
+      ]
+    },
+    {
+      "source_mod": "[INNS/BW]",
+      "orig_itm": "itm_grenade_smoke",
+      "new_itm": "itm_inns_bw_grenade_smoke",
+      "display_name": "[INNS/BW] Smoke Grenades",
+      "type": 10,
+      "meshes": [
+        "inns_bw_grenade_smoke"
+      ]
+    },
+    {
+      "source_mod": "[INNS/BW]",
+      "orig_itm": "itm_gas_mask_ww",
+      "new_itm": "itm_inns_bw_gas_mask_ww",
+      "display_name": "[INNS/BW] Gas Mask",
+      "type": 12,
+      "meshes": [
+        "inns_bw_gas_mask_ww"
+      ]
+    },
+    {
+      "source_mod": "[INNS/BW]",
+      "orig_itm": "itm_gas_mask_ww_e",
+      "new_itm": "itm_inns_bw_gas_mask_ww_e",
+      "display_name": "[INNS/BW] Gas Mask with Vision Upgrade",
+      "type": 12,
+      "meshes": [
+        "inns_bw_gas_mask_ww_e"
+      ]
+    },
+    {
+      "source_mod": "[INNS/BW]",
+      "orig_itm": "itm_gas_mask_ca_90",
+      "new_itm": "itm_inns_bw_gas_mask_ca_90",
+      "display_name": "[INNS/BW] Vitzland Gas Mask",
+      "type": 12,
+      "meshes": [
+        "inns_bw_gas_mask_ca_90"
+      ]
+    },
+    {
+      "source_mod": "[INNS/BW]",
+      "orig_itm": "itm_gas_mask_brown_01",
+      "new_itm": "itm_inns_bw_gas_mask_brown_01",
+      "display_name": "[INNS/BW] Union Gas Mask",
+      "type": 12,
+      "meshes": [
+        "inns_bw_gas_mask_brown_01"
+      ]
+    },
+    {
+      "source_mod": "[INNS/BW]",
+      "orig_itm": "itm_hood_brown_gasmask",
+      "new_itm": "itm_inns_bw_hood_brown_gasmask",
+      "display_name": "[INNS/BW] Hood with Brown Gasmask",
+      "type": 12,
+      "meshes": [
+        "inns_bw_hood_brown_gasmask"
+      ]
+    },
+    {
+      "source_mod": "[INNS/BW]",
+      "orig_itm": "itm_hood_with_xm17",
+      "new_itm": "itm_inns_bw_hood_with_xm17",
+      "display_name": "[INNS/BW] Hood with M17 Gasmask",
+      "type": 12,
+      "meshes": [
+        "inns_bw_hood_with_XM17"
+      ]
+    },
+    {
+      "source_mod": "[INNS/BW]",
+      "orig_itm": "itm_welder_mask",
+      "new_itm": "itm_inns_bw_welder_mask",
+      "display_name": "[INNS/BW] Welder Mask",
+      "type": 12,
+      "meshes": [
+        "inns_bw_wielder_mask"
+      ]
+    },
+    {
+      "source_mod": "[INNS/BW]",
+      "orig_itm": "itm_welder_mask_ms",
+      "new_itm": "itm_inns_bw_welder_mask_ms",
+      "display_name": "[INNS/BW] Makeshift Welder Mask",
+      "type": 12,
+      "meshes": [
+        "inns_bw_wielder_mask_ms"
+      ]
+    },
+    {
+      "source_mod": "[INNS/BW]",
+      "orig_itm": "itm_vitzland_helmet_gasmask",
+      "new_itm": "itm_inns_bw_vitzland_helmet_gasmask",
+      "display_name": "[INNS/BW] Vitzland Infantry Helmet With Gasmask",
+      "type": 12,
+      "meshes": [
+        "inns_bw_vitzland_helmet_gasmask"
+      ]
+    },
+    {
+      "source_mod": "[INNS/BW]",
+      "orig_itm": "itm_vitzland_salet_1_gasmask",
+      "new_itm": "itm_inns_bw_vitzland_salet_1_gasmask",
+      "display_name": "[INNS/BW] Vitzland Salet With Gasmask",
+      "type": 12,
+      "meshes": [
+        "inns_bw_vitzland_salet_1_gasmask"
+      ]
+    },
+    {
+      "source_mod": "[INNS/BW]",
+      "orig_itm": "itm_vitzland_salet_3_gasmask",
+      "new_itm": "itm_inns_bw_vitzland_salet_3_gasmask",
+      "display_name": "[INNS/BW] Vitzland Salet With Gasmask",
+      "type": 12,
+      "meshes": [
+        "inns_bw_vitzland_salet_3_gasmask"
+      ]
+    },
+    {
+      "source_mod": "[INNS/BW]",
+      "orig_itm": "itm_upgrade_goggle",
+      "new_itm": "itm_inns_bw_upgrade_goggle",
+      "display_name": "[INNS/BW] Googles",
+      "type": 12,
+      "meshes": [
+        "inns_bw_upgrade_goggle"
+      ]
+    },
+    {
+      "source_mod": "[INNS/BW]",
+      "orig_itm": "itm_upgrade_iron_mask_1",
+      "new_itm": "itm_inns_bw_upgrade_iron_mask_1",
+      "display_name": "[INNS/BW] Iron Mask",
+      "type": 12,
+      "meshes": [
+        "inns_bw_upgrade_iron_mask_1"
+      ]
+    },
+    {
+      "source_mod": "[INNS/BW]",
+      "orig_itm": "itm_upgrade_iron_mask_2",
+      "new_itm": "itm_inns_bw_upgrade_iron_mask_2",
+      "display_name": "[INNS/BW] Iron Mask",
+      "type": 12,
+      "meshes": [
+        "inns_bw_upgrade_iron_mask_2"
+      ]
+    },
+    {
+      "source_mod": "[INNS/BW]",
+      "orig_itm": "itm_upgrade_iron_mask_3",
+      "new_itm": "itm_inns_bw_upgrade_iron_mask_3",
+      "display_name": "[INNS/BW] Iron Mask",
+      "type": 12,
+      "meshes": [
+        "inns_bw_upgrade_iron_mask_3"
+      ]
+    },
+    {
+      "source_mod": "[INNS/BW]",
+      "orig_itm": "itm_fisher",
+      "new_itm": "itm_inns_bw_fisher",
+      "display_name": "[INNS/BW] Crafter Suit",
+      "type": 13,
+      "meshes": [
+        "inns_bw_fisher"
+      ]
+    },
+    {
+      "source_mod": "[INNS/BW]",
+      "orig_itm": "itm_fisher_2",
+      "new_itm": "itm_inns_bw_fisher_2",
+      "display_name": "[INNS/BW] Crafter Suit",
+      "type": 13,
+      "meshes": [
+        "inns_bw_fisher_2"
+      ]
+    },
+    {
+      "source_mod": "[INNS/BW]",
+      "orig_itm": "itm_fisher_3",
+      "new_itm": "itm_inns_bw_fisher_3",
+      "display_name": "[INNS/BW] Crafter Suit",
+      "type": 13,
+      "meshes": [
+        "inns_bw_fisher_3"
+      ]
+    },
+    {
+      "source_mod": "[INNS/BW]",
+      "orig_itm": "itm_mechanic",
+      "new_itm": "itm_inns_bw_mechanic",
+      "display_name": "[INNS/BW] Mechanic suit",
+      "type": 13,
+      "meshes": [
+        "inns_bw_mechanic"
+      ]
+    },
+    {
+      "source_mod": "[INNS/BW]",
+      "orig_itm": "itm_mechanic_blue",
+      "new_itm": "itm_inns_bw_mechanic_blue",
+      "display_name": "[INNS/BW] Mechanic suit",
+      "type": 13,
+      "meshes": [
+        "inns_bw_mechanic_blue"
+      ]
+    },
+    {
+      "source_mod": "[INNS/BW]",
+      "orig_itm": "itm_mechanic_brown",
+      "new_itm": "itm_inns_bw_mechanic_brown",
+      "display_name": "[INNS/BW] Mechanic suit",
+      "type": 13,
+      "meshes": [
+        "inns_bw_mechanic_brown"
+      ]
+    },
+    {
+      "source_mod": "[INNS/BW]",
+      "orig_itm": "itm_mechanic_green",
+      "new_itm": "itm_inns_bw_mechanic_green",
+      "display_name": "[INNS/BW] Mechanic suit",
+      "type": 13,
+      "meshes": [
+        "inns_bw_mechanic_green"
+      ]
+    },
+    {
+      "source_mod": "[INNS/BW]",
+      "orig_itm": "itm_sloppy_trench_coat",
+      "new_itm": "itm_inns_bw_sloppy_trench_coat",
+      "display_name": "[INNS/BW] Trench Coat",
+      "type": 13,
+      "meshes": [
+        "inns_bw_sloppy_trench_coat"
+      ]
+    },
+    {
+      "source_mod": "[INNS/BW]",
+      "orig_itm": "itm_tavern_apron",
+      "new_itm": "itm_inns_bw_tavern_apron",
+      "display_name": "[INNS/BW] Shirt with Apron",
+      "type": 13,
+      "meshes": [
+        "inns_bw_tavern_apron"
+      ]
+    },
+    {
+      "source_mod": "[INNS/BW]",
+      "orig_itm": "itm_gasoline",
+      "new_itm": "itm_inns_bw_gasoline",
+      "display_name": "[INNS/BW] Fuel Cans",
+      "type": 11,
+      "meshes": [
+        "inns_bw_jerrycan_green"
+      ]
+    },
+    {
+      "source_mod": "[INNS/BW]",
+      "orig_itm": "itm_empty_oil_barrels",
+      "new_itm": "itm_inns_bw_empty_oil_barrels",
+      "display_name": "[INNS/BW] Empty Barrel",
+      "type": 11,
+      "meshes": [
+        "inns_bw_oil"
+      ]
+    },
+    {
+      "source_mod": "[INNS/BW]",
+      "orig_itm": "itm_miasma_essence",
+      "new_itm": "itm_inns_bw_miasma_essence",
+      "display_name": "[INNS/BW] Misama Essence",
+      "type": 11,
+      "meshes": [
+        "inns_bw_miasma_essence"
+      ]
+    },
+    {
+      "source_mod": "[INNS/BW]",
+      "orig_itm": "itm_car_parts",
+      "new_itm": "itm_inns_bw_car_parts",
+      "display_name": "[INNS/BW] Mechanical parts",
+      "type": 11,
+      "meshes": [
+        "inns_bw_car_parts"
+      ]
+    },
+    {
+      "source_mod": "[INNS/BW]",
+      "orig_itm": "itm_fishing",
+      "new_itm": "itm_inns_bw_fishing",
+      "display_name": "[INNS/BW] Fishing Equipment",
+      "type": 11,
+      "meshes": [
+        "inns_bw_fishing_a"
+      ]
+    },
+    {
+      "source_mod": "[INNS/BW]",
+      "orig_itm": "itm_canned_fish",
+      "new_itm": "itm_inns_bw_canned_fish",
+      "display_name": "[INNS/BW] Canned Fish",
+      "type": 11,
+      "meshes": [
+        "inns_bw_food_can"
+      ]
+    },
+    {
+      "source_mod": "[INNS/BE]",
+      "orig_itm": "itm_sidearm_colt_m1851_navy",
+      "new_itm": "itm_inns_be_sidearm_colt_m1851_navy",
+      "display_name": "[INNS/BE] Colt M1851 Navy",
+      "type": 16,
+      "meshes": [
+        "inns_be_colt_m1851_navy",
+        "inns_be_pistol_holster1"
+      ]
+    },
+    {
+      "source_mod": "[INNS/BE]",
+      "orig_itm": "itm_sidearm_savage_revolver",
+      "new_itm": "itm_inns_be_sidearm_savage_revolver",
+      "display_name": "[INNS/BE] Savage M1861 Navy",
+      "type": 16,
+      "meshes": [
+        "inns_be_savage_revolver",
+        "inns_be_pistol_holster1"
+      ]
+    },
+    {
+      "source_mod": "[INNS/BE]",
+      "orig_itm": "itm_sidearm_pepperbox1",
+      "new_itm": "itm_inns_be_sidearm_pepperbox1",
+      "display_name": "[INNS/BE] Pepper-box Revolver",
+      "type": 16,
+      "meshes": [
+        "inns_be_pepperbox1",
+        "inns_be_pepperbox1"
+      ]
+    },
+    {
+      "source_mod": "[INNS/BE]",
+      "orig_itm": "itm_sidearm_pepperbox2",
+      "new_itm": "itm_inns_be_sidearm_pepperbox2",
+      "display_name": "[INNS/BE] Pepper-box Pistol",
+      "type": 16,
+      "meshes": [
+        "inns_be_pepperbox2",
+        "inns_be_pepperbox2"
+      ]
+    },
+    {
+      "source_mod": "[INNS/BE]",
+      "orig_itm": "itm_sidearm_gasser",
+      "new_itm": "itm_inns_be_sidearm_gasser",
+      "display_name": "[INNS/BE] Gasser M1870",
+      "type": 16,
+      "meshes": [
+        "inns_be_gasser",
+        "inns_be_pistol_holster1b"
+      ]
+    },
+    {
+      "source_mod": "[INNS/BE]",
+      "orig_itm": "itm_sidearm_rastgasser",
+      "new_itm": "itm_inns_be_sidearm_rastgasser",
+      "display_name": "[INNS/BE] Rast & Gasser M1898",
+      "type": 16,
+      "meshes": [
+        "inns_be_rastgasser",
+        "inns_be_pistol_holster1b"
+      ]
+    },
+    {
+      "source_mod": "[INNS/BE]",
+      "orig_itm": "itm_sidearm_colt_dragoon",
+      "new_itm": "itm_inns_be_sidearm_colt_dragoon",
+      "display_name": "[INNS/BE] Colt Dragoon",
+      "type": 16,
+      "meshes": [
+        "inns_be_colt_dragoon",
+        "inns_be_pistol_holster1"
+      ]
+    },
+    {
+      "source_mod": "[INNS/BE]",
+      "orig_itm": "itm_sidearm_remington1",
+      "new_itm": "itm_inns_be_sidearm_remington1",
+      "display_name": "[INNS/BE] Remington Model 1858",
+      "type": 16,
+      "meshes": [
+        "inns_be_remington1",
+        "inns_be_pistol_holster1"
+      ]
+    },
+    {
+      "source_mod": "[INNS/BE]",
+      "orig_itm": "itm_rifle_winchester_lee",
+      "new_itm": "itm_inns_be_rifle_winchester_lee",
+      "display_name": "[INNS/BE] M1895 Lee Navy Rifle",
+      "type": 17,
+      "meshes": [
+        "inns_be_winchester_lee",
+        "inns_be_winchester_lee_inv"
+      ]
+    },
+    {
+      "source_mod": "[INNS/BE]",
+      "orig_itm": "itm_shotgun_winchester_m1897",
+      "new_itm": "itm_inns_be_shotgun_winchester_m1897",
+      "display_name": "[INNS/BE] Winchester M1897",
+      "type": 17,
+      "meshes": [
+        "inns_be_winchester_m1897",
+        "inns_be_winchester_m1897_inv"
+      ]
+    },
+    {
+      "source_mod": "[INNS/BE]",
+      "orig_itm": "itm_ammo_pistol",
+      "new_itm": "itm_inns_be_ammo_pistol",
+      "display_name": "[INNS/BE] Ammunition of Pistol Caliber",
+      "type": 18,
+      "meshes": [
+        "inns_be_belt_ammo",
+        "inns_be_bullet_projectile",
+        "inns_be_belt_ammo"
+      ]
+    },
+    {
+      "source_mod": "[INNS/BE]",
+      "orig_itm": "itm_pru_torso_infantry9",
+      "new_itm": "itm_inns_be_pru_torso_infantry9",
+      "display_name": "[INNS/BE] German Greatcoat",
+      "type": 13,
+      "meshes": [
+        "inns_be_pru_torso_infantry9"
+      ]
+    },
+    {
+      "source_mod": "[INNS/BE]",
+      "orig_itm": "itm_civilian_hat1",
+      "new_itm": "itm_inns_be_civilian_hat1",
+      "display_name": "[INNS/BE] Wide-brimmed Hat",
+      "type": 12,
+      "meshes": [
+        "inns_be_civilian_hat1"
+      ]
+    },
+    {
+      "source_mod": "[INNS/BE]",
+      "orig_itm": "itm_civilian_hat2",
+      "new_itm": "itm_inns_be_civilian_hat2",
+      "display_name": "[INNS/BE] Wide-brimmed Hat",
+      "type": 12,
+      "meshes": [
+        "inns_be_civilian_hat2"
+      ]
+    },
+    {
+      "source_mod": "[INNS/BE]",
+      "orig_itm": "itm_civilian_hat3",
+      "new_itm": "itm_inns_be_civilian_hat3",
+      "display_name": "[INNS/BE] Top Hat",
+      "type": 12,
+      "meshes": [
+        "inns_be_civilian_hat3"
+      ]
+    },
+    {
+      "source_mod": "[INNS/BE]",
+      "orig_itm": "itm_civilian_hat4",
+      "new_itm": "itm_inns_be_civilian_hat4",
+      "display_name": "[INNS/BE] Bowler Hat",
+      "type": 12,
+      "meshes": [
+        "inns_be_civilian_hat4"
+      ]
+    },
+    {
+      "source_mod": "[INNS/BE]",
+      "orig_itm": "itm_gasmask_russian",
+      "new_itm": "itm_inns_be_gasmask_russian",
+      "display_name": "[INNS/BE] Zelinsky-Kummant Gas Mask",
+      "type": 15,
+      "meshes": [
+        "inns_be_gasmask_russian_L"
+      ]
+    },
+    {
+      "source_mod": "[INNS/BE]",
+      "orig_itm": "itm_gasmask_german",
+      "new_itm": "itm_inns_be_gasmask_german",
+      "display_name": "[INNS/BE] Leather Gas Mask",
+      "type": 15,
+      "meshes": [
+        "inns_be_gasmask_german_L"
+      ]
+    },
+    {
+      "source_mod": "[INNS/BE]",
+      "orig_itm": "itm_gasmask_british",
+      "new_itm": "itm_inns_be_gasmask_british",
+      "display_name": "[INNS/BE] Small Box Respirator",
+      "type": 15,
+      "meshes": [
+        "inns_be_gasmask_british_L"
+      ]
+    },
+    {
+      "source_mod": "[INNS/BE]",
+      "orig_itm": "itm_gasmask_french",
+      "new_itm": "itm_inns_be_gasmask_french",
+      "display_name": "[INNS/BE] M2 Gas Mask",
+      "type": 15,
+      "meshes": [
+        "inns_be_gasmask_british_L"
+      ]
+    },
+    {
+      "source_mod": "[INNS/BE]",
+      "orig_itm": "itm_gasmask_imrovised1",
+      "new_itm": "itm_inns_be_gasmask_imrovised1",
+      "display_name": "[INNS/BE] Improvised Face Bandage",
+      "type": 15,
+      "meshes": [
+        "inns_be_gasmask_improvised1_L"
+      ]
+    },
+    {
+      "source_mod": "[INNS/BE]",
+      "orig_itm": "itm_gasmask_imrovised2",
+      "new_itm": "itm_inns_be_gasmask_imrovised2",
+      "display_name": "[INNS/BE] Improvised Face Bandage",
+      "type": 15,
+      "meshes": [
+        "inns_be_gasmask_improvised2_L"
+      ]
+    }
+  ]
+}

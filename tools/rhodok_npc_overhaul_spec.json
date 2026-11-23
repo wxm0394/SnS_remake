@@ -1,0 +1,2382 @@
+{
+  "portable_rebuilt": true,
+  "troops": {
+    "kingdom_5_lord": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "gloves",
+        "helmet",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "horse"
+      ],
+      "items": [
+        "itm_bw_sp_entenaii_armour_emperor",
+        "itm_bw_sp_entenaii_uniform_noble",
+        "itm_bw_sp_entenaii_helmet_emperor",
+        "itm_ve_baf_hat1",
+        "itm_mail_boots",
+        "itm_gothic_hv_vampire_shoes",
+        "itm_bw_sp_entenaii_gauntlets",
+        "itm_swad_pistol_plasma_heavy",
+        "itm_swad_plasma_ammo",
+        "itm_swad_electro_blade",
+        "itm_k5_arkham_cane_sword_sheathed",
+        "itm_k5_arkham_galvanic_scholar_coat",
+        "itm_k5_arkham_silver_halide_goggles",
+        "itm_k5_arkham_blue_tesla_rifle"
+      ],
+      "mounted": false
+    },
+    "kingdom_5_pretender": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "gloves",
+        "helmet",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "horse"
+      ],
+      "items": [
+        "itm_swad_fusilier_greatcoat",
+        "itm_ve_court_dress1",
+        "itm_gothic_hv_general_witchhunt",
+        "itm_ve_urban_dress_hat1",
+        "itm_gothic_hv_witchhuntboots",
+        "itm_gothic_hv_vampire_shoes",
+        "itm_gothic_hv_vampire_gloves",
+        "itm_swad_pistol_plasma_heavy",
+        "itm_swad_plasma_ammo",
+        "itm_swad_electro_blade",
+        "itm_k5_arkham_cane_sword_sheathed",
+        "itm_k5_arkham_galvanic_scholar_coat",
+        "itm_k5_arkham_silver_halide_goggles",
+        "itm_k5_arkham_acoustic_grenade"
+      ],
+      "mounted": false
+    },
+    "knight_5_1": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "gloves",
+        "helmet",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "horse"
+      ],
+      "items": [
+        "itm_bw_sp_entenaii_sun_armour",
+        "itm_inns_pc_mlk_pyro_aristocracy",
+        "itm_bw_sp_republican_doge_helmet",
+        "itm_ve_baf_hat6",
+        "itm_mail_boots",
+        "itm_gothic_hv_vampire_shoes",
+        "itm_bw_sp_entenaii_gauntlets",
+        "itm_swad_pistol_plasma_heavy",
+        "itm_swad_plasma_ammo",
+        "itm_swad_electro_blade",
+        "itm_k5_arkham_cane_sword_sheathed",
+        "itm_k5_arkham_galvanic_scholar_coat",
+        "itm_k5_arkham_silver_halide_goggles",
+        "itm_k5_arkham_blue_tesla_rifle"
+      ],
+      "mounted": false
+    },
+    "knight_5_2": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "gloves",
+        "helmet",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "horse"
+      ],
+      "items": [
+        "itm_bw_sp_republican_armour_doge",
+        "itm_inns_pc_mlk_trench_br",
+        "itm_bw_sp_vitzland_kaiser_salet",
+        "itm_ve_ria_hat5",
+        "itm_mail_boots",
+        "itm_leather_boots",
+        "itm_bw_sp_republican_gloves",
+        "itm_swad_pistol_plasma_heavy",
+        "itm_swad_plasma_ammo",
+        "itm_swad_electro_blade",
+        "itm_swad_baton_shock",
+        "itm_k5_arkham_cane_sword_sheathed",
+        "itm_k5_arkham_galvanic_scholar_coat",
+        "itm_k5_arkham_silver_halide_goggles",
+        "itm_k5_arkham_acoustic_grenade"
+      ],
+      "mounted": false
+    },
+    "knight_5_3": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "gloves",
+        "helmet",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "horse"
+      ],
+      "items": [
+        "itm_bw_sp_vitzland_armour_kaiser",
+        "itm_inns_pc_mlk_leather_uniform_re",
+        "itm_bw_sp_union_tzar_helmet",
+        "itm_ve_civilian_hat1",
+        "itm_mail_boots",
+        "itm_gothic_hv_vampire_shoes",
+        "itm_bw_sp_vitzland_gauntlets",
+        "itm_swad_pistol_plasma",
+        "itm_swad_plasma_ammo",
+        "itm_swad_electro_blade",
+        "itm_k5_arkham_cane_sword_sheathed",
+        "itm_k5_arkham_galvanic_scholar_coat",
+        "itm_k5_arkham_silver_halide_goggles",
+        "itm_k5_arkham_blue_tesla_rifle"
+      ],
+      "mounted": false
+    },
+    "knight_5_4": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "gloves",
+        "helmet",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "horse"
+      ],
+      "items": [
+        "itm_bw_sp_union_armour_tzar",
+        "itm_inns_pc_mlk_trench",
+        "itm_bw_sp_republican_mastri_helmet",
+        "itm_ve_civilian_hat2",
+        "itm_mail_boots",
+        "itm_leather_boots",
+        "itm_bw_sp_union_gauntlets",
+        "itm_swad_rifle_plasma",
+        "itm_swad_plasma_ammo",
+        "itm_swad_electro_blade",
+        "itm_k5_arkham_cane_sword_sheathed",
+        "itm_k5_arkham_galvanic_scholar_coat",
+        "itm_k5_arkham_silver_halide_goggles"
+      ],
+      "mounted": false
+    },
+    "knight_5_5": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "gloves",
+        "helmet",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "horse"
+      ],
+      "items": [
+        "itm_bw_sp_dominion_armour_governer_general",
+        "itm_bw_sp_union_uniform_marine",
+        "itm_bw_sp_republican_notte_helmet",
+        "itm_ve_civilian_hat3",
+        "itm_mail_boots",
+        "itm_gothic_hv_vampire_shoes",
+        "itm_bw_sp_dominion_gauntlets",
+        "itm_swad_pistol_plasma_heavy",
+        "itm_swad_plasma_ammo",
+        "itm_swad_electro_blade",
+        "itm_k5_arkham_cane_sword_sheathed",
+        "itm_k5_arkham_galvanic_scholar_coat",
+        "itm_k5_arkham_silver_halide_goggles",
+        "itm_k5_arkham_blue_tesla_rifle"
+      ],
+      "mounted": false
+    },
+    "knight_5_6": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "gloves",
+        "helmet",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "horse"
+      ],
+      "items": [
+        "itm_bw_sp_republican_armour_officer",
+        "itm_bw_sp_union_uniform_sniper",
+        "itm_bw_sp_republican_noble_helmet_2",
+        "itm_ve_civilian_hat3b",
+        "itm_mail_boots",
+        "itm_leather_boots",
+        "itm_bw_sp_republican_gloves_2",
+        "itm_swad_pistol_plasma_heavy",
+        "itm_swad_plasma_ammo",
+        "itm_swad_electro_blade",
+        "itm_swad_baton_shock",
+        "itm_k5_arkham_cane_sword_sheathed",
+        "itm_k5_arkham_galvanic_scholar_coat",
+        "itm_k5_arkham_silver_halide_goggles"
+      ],
+      "mounted": false
+    },
+    "knight_5_7": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "gloves",
+        "helmet",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "horse"
+      ],
+      "items": [
+        "itm_bw_sp_vitzland_armour_officer",
+        "itm_bw_sp_union_uniform_cavalry",
+        "itm_bw_sp_republican_noble_helmet",
+        "itm_ve_civilian_hat4",
+        "itm_mail_boots",
+        "itm_gothic_hv_vampire_shoes",
+        "itm_bw_sp_servo_cav_gauntlets",
+        "itm_swad_pistol_plasma",
+        "itm_swad_plasma_ammo",
+        "itm_swad_electro_blade",
+        "itm_k5_arkham_cane_sword_sheathed",
+        "itm_k5_arkham_galvanic_scholar_coat",
+        "itm_k5_arkham_silver_halide_goggles",
+        "itm_k5_arkham_blue_tesla_rifle"
+      ],
+      "mounted": false
+    },
+    "knight_5_8": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "gloves",
+        "helmet",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "horse"
+      ],
+      "items": [
+        "itm_bw_sp_union_armour_officer",
+        "itm_inns_pc_mlk_pyro_suit_male",
+        "itm_bw_sp_entenaii_helmet_lord_full",
+        "itm_ve_civilian_hat4b",
+        "itm_mail_boots",
+        "itm_leather_boots",
+        "itm_bw_sp_union_demi_gauntlets",
+        "itm_swad_rifle_plasma",
+        "itm_swad_plasma_ammo",
+        "itm_swad_electro_blade",
+        "itm_k5_arkham_cane_sword_sheathed",
+        "itm_k5_arkham_galvanic_scholar_coat",
+        "itm_k5_arkham_silver_halide_goggles"
+      ],
+      "mounted": false
+    },
+    "knight_5_9": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "gloves",
+        "helmet",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "horse"
+      ],
+      "items": [
+        "itm_bw_sp_vitzland_armour_cavalry",
+        "itm_inns_pc_mlk_coat",
+        "itm_bw_sp_entenaii_helmet_lord",
+        "itm_ve_civilian_hat4c",
+        "itm_mail_boots",
+        "itm_gothic_hv_vampire_shoes",
+        "itm_gothic_hv_vampire_gauntlets",
+        "itm_swad_pistol_plasma_heavy",
+        "itm_swad_plasma_ammo",
+        "itm_swad_electro_blade",
+        "itm_k5_arkham_cane_sword_sheathed",
+        "itm_k5_arkham_galvanic_scholar_coat",
+        "itm_k5_arkham_silver_halide_goggles",
+        "itm_k5_arkham_blue_tesla_rifle"
+      ],
+      "mounted": false
+    },
+    "knight_5_10": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "gloves",
+        "helmet",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "horse"
+      ],
+      "items": [
+        "itm_bw_sp_republican_armour",
+        "itm_gothic_hv_vampire_suit",
+        "itm_bw_sp_entenaii_helmet_lord_gas",
+        "itm_ve_civilian_hat4d",
+        "itm_mail_boots",
+        "itm_leather_boots",
+        "itm_gothic_hv_vampire_gauntlets2",
+        "itm_swad_pistol_plasma_heavy",
+        "itm_swad_plasma_ammo",
+        "itm_swad_electro_blade",
+        "itm_swad_baton_shock",
+        "itm_k5_arkham_cane_sword_sheathed",
+        "itm_k5_arkham_galvanic_scholar_coat",
+        "itm_k5_arkham_silver_halide_goggles"
+      ],
+      "mounted": false
+    },
+    "knight_5_11": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "gloves",
+        "helmet",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "horse"
+      ],
+      "items": [
+        "itm_bw_sp_union_armour_brotherhood",
+        "itm_inns_pc_mlk_leather_uniform",
+        "itm_bw_sp_entenaii_helmet_4",
+        "itm_inns_be_civilian_hat1",
+        "itm_mail_boots",
+        "itm_gothic_hv_vampire_shoes",
+        "itm_bw_sp_entenaii_gauntlets",
+        "itm_swad_pistol_plasma",
+        "itm_swad_plasma_ammo",
+        "itm_swad_electro_blade",
+        "itm_k5_arkham_cane_sword_sheathed",
+        "itm_k5_arkham_galvanic_scholar_coat",
+        "itm_k5_arkham_silver_halide_goggles",
+        "itm_k5_arkham_blue_tesla_rifle"
+      ],
+      "mounted": false
+    },
+    "knight_5_12": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "gloves",
+        "helmet",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "horse"
+      ],
+      "items": [
+        "itm_bw_sp_entenaii_armour",
+        "itm_bw_sp_entenaii_uniform_officer",
+        "itm_bw_sp_entenaii_helmet_5",
+        "itm_inns_be_civilian_hat2",
+        "itm_mail_boots",
+        "itm_leather_boots",
+        "itm_bw_sp_republican_gloves",
+        "itm_swad_rifle_plasma",
+        "itm_swad_plasma_ammo",
+        "itm_swad_electro_blade",
+        "itm_k5_arkham_cane_sword_sheathed",
+        "itm_k5_arkham_galvanic_scholar_coat",
+        "itm_k5_arkham_silver_halide_goggles"
+      ],
+      "mounted": false
+    },
+    "knight_5_13": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "gloves",
+        "helmet",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "horse"
+      ],
+      "items": [
+        "itm_bw_sp_vitzland_armour",
+        "itm_bw_sp_entenaii_uniform_officer_2",
+        "itm_bw_sp_union_helmet_brotherhood",
+        "itm_inns_be_civilian_hat3",
+        "itm_mail_boots",
+        "itm_gothic_hv_vampire_shoes",
+        "itm_bw_sp_vitzland_gauntlets",
+        "itm_swad_pistol_plasma_heavy",
+        "itm_swad_plasma_ammo",
+        "itm_swad_electro_blade",
+        "itm_k5_arkham_cane_sword_sheathed",
+        "itm_k5_arkham_galvanic_scholar_coat",
+        "itm_k5_arkham_silver_halide_goggles",
+        "itm_k5_arkham_blue_tesla_rifle"
+      ],
+      "mounted": false
+    },
+    "knight_5_14": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "gloves",
+        "helmet",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "horse"
+      ],
+      "items": [
+        "itm_bw_sp_union_armour",
+        "itm_bw_sp_union_uniform_officer",
+        "itm_bw_sp_union_veteran_culsar_helmet_1",
+        "itm_inns_be_civilian_hat4",
+        "itm_mail_boots",
+        "itm_leather_boots",
+        "itm_bw_sp_union_gauntlets",
+        "itm_swad_pistol_plasma_heavy",
+        "itm_swad_plasma_ammo",
+        "itm_swad_electro_blade",
+        "itm_swad_baton_shock",
+        "itm_k5_arkham_cane_sword_sheathed",
+        "itm_k5_arkham_galvanic_scholar_coat",
+        "itm_k5_arkham_silver_halide_goggles"
+      ],
+      "mounted": false
+    },
+    "knight_5_15": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "gloves",
+        "helmet",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "horse"
+      ],
+      "items": [
+        "itm_bw_sp_dominion_armour",
+        "itm_bw_sp_union_uniform_sergeant",
+        "itm_bw_sp_vitzland_helmet_landansquet_3",
+        "itm_court_hat",
+        "itm_mail_boots",
+        "itm_gothic_hv_vampire_shoes",
+        "itm_bw_sp_dominion_gauntlets",
+        "itm_swad_pistol_plasma",
+        "itm_swad_plasma_ammo",
+        "itm_swad_electro_blade",
+        "itm_k5_arkham_cane_sword_sheathed",
+        "itm_k5_arkham_galvanic_scholar_coat",
+        "itm_k5_arkham_silver_halide_goggles",
+        "itm_k5_arkham_blue_tesla_rifle"
+      ],
+      "mounted": false
+    },
+    "knight_5_16": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "gloves",
+        "helmet",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "horse"
+      ],
+      "items": [
+        "itm_bw_sp_union_uniform_cavalry_vet_cuirass",
+        "itm_bw_sp_union_uniform_yeoman",
+        "itm_bw_sp_vitzland_salet_ubersto",
+        "itm_ve_baf_hat1",
+        "itm_mail_boots",
+        "itm_leather_boots",
+        "itm_bw_sp_republican_gloves_2",
+        "itm_swad_rifle_plasma",
+        "itm_swad_plasma_ammo",
+        "itm_swad_electro_blade",
+        "itm_k5_arkham_cane_sword_sheathed",
+        "itm_k5_arkham_galvanic_scholar_coat",
+        "itm_k5_arkham_silver_halide_goggles"
+      ],
+      "mounted": false
+    },
+    "knight_5_17": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "gloves",
+        "helmet",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "horse"
+      ],
+      "items": [
+        "itm_bw_sp_union_uniform_cavalry_cuirass",
+        "itm_bw_sp_union_uniform_light_infantry",
+        "itm_bw_sp_dominion_castle_guard_helmet",
+        "itm_felt_hat",
+        "itm_mail_boots",
+        "itm_gothic_hv_vampire_shoes",
+        "itm_bw_sp_servo_cav_gauntlets",
+        "itm_swad_pistol_plasma_heavy",
+        "itm_swad_plasma_ammo",
+        "itm_swad_electro_blade",
+        "itm_k5_arkham_cane_sword_sheathed",
+        "itm_k5_arkham_galvanic_scholar_coat",
+        "itm_k5_arkham_silver_halide_goggles",
+        "itm_k5_arkham_blue_tesla_rifle"
+      ],
+      "mounted": false
+    },
+    "knight_5_18": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "gloves",
+        "helmet",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "horse"
+      ],
+      "items": [
+        "itm_swad_armature_cuirass",
+        "itm_inns_pc_mlk_coat_gr",
+        "itm_bw_sp_dominion_officer_helmet_gasmask",
+        "itm_bw_sp_upgrade_sand_goggle",
+        "itm_mail_boots",
+        "itm_leather_boots",
+        "itm_bw_sp_union_demi_gauntlets",
+        "itm_swad_pistol_plasma_heavy",
+        "itm_swad_plasma_ammo",
+        "itm_swad_electro_blade",
+        "itm_swad_baton_shock",
+        "itm_k5_arkham_cane_sword_sheathed",
+        "itm_k5_arkham_galvanic_scholar_coat",
+        "itm_k5_arkham_silver_halide_goggles"
+      ],
+      "mounted": false
+    },
+    "knight_5_19": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "gloves",
+        "helmet",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "horse"
+      ],
+      "items": [
+        "itm_swad_fusilier_greatcoat",
+        "itm_bw_sp_union_uniform_regular",
+        "itm_gothic_hv_vampire_lord_helm_black",
+        "itm_inns_bw_upgrade_goggle",
+        "itm_mail_boots",
+        "itm_gothic_hv_vampire_shoes",
+        "itm_gothic_hv_vampire_gauntlets",
+        "itm_swad_pistol_plasma",
+        "itm_swad_plasma_ammo",
+        "itm_swad_electro_blade",
+        "itm_k5_arkham_cane_sword_sheathed",
+        "itm_k5_arkham_galvanic_scholar_coat",
+        "itm_k5_arkham_silver_halide_goggles",
+        "itm_k5_arkham_blue_tesla_rifle"
+      ],
+      "mounted": false
+    },
+    "knight_5_20": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "gloves",
+        "helmet",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "horse"
+      ],
+      "items": [
+        "itm_swad_collegium_greatcoat",
+        "itm_ve_srb_infantry3",
+        "itm_bw_sp_entenaii_helmet_3_gas",
+        "itm_ve_civilian_hat2",
+        "itm_mail_boots",
+        "itm_leather_boots",
+        "itm_gothic_hv_vampire_gauntlets2",
+        "itm_swad_rifle_plasma",
+        "itm_swad_plasma_ammo",
+        "itm_swad_electro_blade",
+        "itm_k5_arkham_cane_sword_sheathed",
+        "itm_k5_arkham_galvanic_scholar_coat",
+        "itm_k5_arkham_silver_halide_goggles"
+      ],
+      "mounted": false
+    },
+    "kingdom_5_lady_1": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_ve_court_dress1",
+        "itm_ve_urban_dress_hat1",
+        "itm_gothic_hv_vampire_shoes"
+      ]
+    },
+    "kingdom_5_lady_2": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_ext_be_urban_dress3",
+        "itm_ve_urban_dress_hat2",
+        "itm_leather_boots"
+      ]
+    },
+    "kingdom_5_lady_3": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_ext_be_urban_dress4",
+        "itm_ve_civilian_hat1",
+        "itm_ankle_boots"
+      ]
+    },
+    "kingdom_5_lady_4": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_inns_pc_mlk_pyro_suit_female",
+        "itm_ve_civilian_hat2",
+        "itm_woolen_hose"
+      ]
+    },
+    "kingdom_5_5_wife": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_court_dress",
+        "itm_ve_civilian_hat3",
+        "itm_blue_hose"
+      ]
+    },
+    "kingdom_5_2b_wife_1": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_bride_dress",
+        "itm_ve_civilian_hat3b",
+        "itm_gothic_hv_vampire_shoes"
+      ]
+    },
+    "kingdom_5_1c_daughter_1": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_lady_dress_blue",
+        "itm_ve_civilian_hat4",
+        "itm_leather_boots"
+      ]
+    },
+    "kingdom_5_2c_daughter_1": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_lady_dress_ruby",
+        "itm_ve_civilian_hat4b",
+        "itm_ankle_boots"
+      ]
+    },
+    "kingdom_5_1c_wife_1": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_lady_dress_green",
+        "itm_ve_civilian_hat4c",
+        "itm_woolen_hose"
+      ]
+    },
+    "kingdom_5_2c_wife_1": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_blue_dress",
+        "itm_ve_civilian_hat4d",
+        "itm_blue_hose"
+      ]
+    },
+    "kingdom_5_1c_daughter_2": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_dress",
+        "itm_inns_be_civilian_hat1",
+        "itm_gothic_hv_vampire_shoes"
+      ]
+    },
+    "kingdom_5_2c_daughter_2": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_woolen_dress",
+        "itm_inns_be_civilian_hat2",
+        "itm_leather_boots"
+      ]
+    },
+    "kingdom_5_1b_wife": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_ve_court_dress1",
+        "itm_inns_be_civilian_hat3",
+        "itm_ankle_boots"
+      ]
+    },
+    "kingdom_5_2b_wife_2": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_ext_be_urban_dress3",
+        "itm_inns_be_civilian_hat4",
+        "itm_woolen_hose"
+      ]
+    },
+    "kingdom_5_1c_daughter_3": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_ext_be_urban_dress4",
+        "itm_court_hat",
+        "itm_blue_hose"
+      ]
+    },
+    "kingdom_5_lady_16": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_inns_pc_mlk_pyro_suit_female",
+        "itm_turret_hat_blue",
+        "itm_gothic_hv_vampire_shoes"
+      ]
+    },
+    "kingdom_5_1c_wife_2": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_court_dress",
+        "itm_turret_hat_ruby",
+        "itm_leather_boots"
+      ]
+    },
+    "kingdom_5_2c_wife_2": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_lady_dress_blue",
+        "itm_turret_hat_green",
+        "itm_ankle_boots"
+      ]
+    },
+    "kingdom_5_1c_daughter_4": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_lady_dress_ruby",
+        "itm_dac_female_hood",
+        "itm_woolen_hose"
+      ]
+    },
+    "kingdom_5_lady_20": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_lady_dress_green",
+        "itm_wimple_with_veil",
+        "itm_blue_hose"
+      ]
+    },
+    "rhodok_castle_guard": {
+      "name": "Miskatonic Special-Branch Guard",
+      "plural": "Miskatonic Special-Branch Guards",
+      "mode": "replace_all",
+      "mounted": false,
+      "min_level": 25,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "horse"
+      ],
+      "wp_expr": "wp_one_handed(150) | wp_two_handed(140) | wp_firearm(160)",
+      "items": [
+        "itm_k5_arkham_galvanic_scholar_coat",
+        "itm_bw_sp_entenaii_armour_officer",
+        "itm_bw_sp_entenaii_helmet_lord_gas",
+        "itm_k5_arkham_silver_halide_goggles",
+        "itm_bw_sp_entenaii_gauntlets",
+        "itm_inns_pc_mlk_diving_boots",
+        "itm_swad_riot_shield",
+        "itm_k5_arkham_cane_sword_sheathed",
+        "itm_swad_electro_blade",
+        "itm_k5_arkham_blue_tesla_rifle",
+        "itm_swad_plasma_ammo"
+      ]
+    },
+    "rhodok_prison_guard": {
+      "name": "Tarr Asylum High-Security Warden",
+      "plural": "Tarr Asylum High-Security Wardens",
+      "mode": "replace_all",
+      "mounted": false,
+      "min_level": 24,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "horse"
+      ],
+      "wp_expr": "wp_one_handed(140) | wp_two_handed(130) | wp_firearm(135)",
+      "items": [
+        "itm_bw_sp_dominion_armour_officer",
+        "itm_k5_arkham_galvanic_scholar_coat",
+        "itm_bw_sp_dominion_officer_helmet_gasmask",
+        "itm_k5_arkham_silver_halide_goggles",
+        "itm_bw_sp_hazard_gloves",
+        "itm_inns_pc_mlk_diving_boots",
+        "itm_swad_riot_shield",
+        "itm_k5_arkham_cane_sword_sheathed",
+        "itm_swad_baton_shock",
+        "itm_k5_arkham_clockwork_music_box",
+        "itm_k5_arkham_sonic_wave_ammo"
+      ]
+    },
+    "rhodok_deserter": {
+      "name": "Rogue Pinkerton Investigator",
+      "plural": "Rogue Pinkerton Investigators",
+      "mode": "replace_all",
+      "mounted": false,
+      "min_level": 14,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "gloves"
+      ],
+      "wp_expr": "wp_one_handed(95) | wp_firearm(125)",
+      "items": [
+        "itm_swad_sleuth_coat",
+        "itm_inns_bw_sloppy_trench_coat",
+        "itm_ve_civilian_hat3",
+        "itm_k5_arkham_silver_halide_goggles",
+        "itm_wf_black_boots",
+        "itm_inns_be_sidearm_rastgasser",
+        "itm_inns_be_ammo_pistol",
+        "itm_k5_arkham_cane_sword_sheathed"
+      ]
+    },
+    "rhodok_merchant": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "min_wp_firearm": 90,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_inns_pc_mlk_coat",
+        "itm_ve_civilian_hat2",
+        "itm_leather_boots",
+        "itm_inns_be_sidearm_colt_m1851_navy",
+        "itm_inns_be_ammo_pistol",
+        "itm_swad_baton_short"
+      ]
+    },
+    "rhodok_messenger": {
+      "mode": "replace_all",
+      "min_level": 25,
+      "min_wp_firearm": 120,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "shield",
+        "gloves",
+        "horse",
+        "polearm"
+      ],
+      "items": [
+        "itm_swad_collegium_greatcoat",
+        "itm_bw_sp_goggles_1",
+        "itm_ve_civilian_hat3",
+        "itm_gothic_hv_witchhuntboots",
+        "itm_swad_pistol_plasma",
+        "itm_swad_plasma_ammo",
+        "itm_swad_baton_short"
+      ],
+      "mounted": false
+    },
+    "town_3_mayor": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_bw_sp_entenaii_uniform_noble",
+        "itm_ve_civilian_hat1",
+        "itm_gothic_hv_vampire_shoes"
+      ]
+    },
+    "town_3_seneschal": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_bw_sp_entenaii_uniform_officer_2",
+        "itm_ve_civilian_hat1",
+        "itm_leather_boots"
+      ]
+    },
+    "town_3_weaponsmith": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_inns_bw_mechanic",
+        "itm_inns_bw_upgrade_goggle",
+        "itm_ankle_boots"
+      ]
+    },
+    "town_3_armorer": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_bw_sp_mechanic_red",
+        "itm_inns_bw_upgrade_goggle",
+        "itm_ankle_boots"
+      ]
+    },
+    "town_3_merchant": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_inns_pc_mlk_coat_gr",
+        "itm_ve_civilian_hat3b",
+        "itm_leather_boots"
+      ]
+    },
+    "town_3_horse_merchant": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_bw_sp_union_uniform_cavalry",
+        "itm_ve_civilian_hat4c",
+        "itm_leather_boots"
+      ]
+    },
+    "town_3_tavernkeeper": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_ve_clothes_urban_male2",
+        "itm_inns_be_civilian_hat3",
+        "itm_ankle_boots"
+      ]
+    },
+    "town_3_arena_master": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_inns_pc_mlk_leather_uniform",
+        "itm_inns_be_civilian_hat1",
+        "itm_leather_boots"
+      ]
+    },
+    "town_3_master_craftsman": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_inns_pc_mlk_pyro_suit_male",
+        "itm_bw_sp_upgrade_sand_goggle",
+        "itm_leather_boots"
+      ]
+    },
+    "town_5_mayor": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_bw_sp_entenaii_uniform_officer",
+        "itm_ve_civilian_hat2",
+        "itm_leather_boots"
+      ]
+    },
+    "town_5_seneschal": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_ve_srb_infantry3",
+        "itm_ve_civilian_hat2",
+        "itm_leather_boots"
+      ]
+    },
+    "town_5_weaponsmith": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_inns_bw_mechanic_green",
+        "itm_bw_sp_upgrade_sand_goggle",
+        "itm_leather_boots"
+      ]
+    },
+    "town_5_armorer": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_inns_bw_mechanic_blue",
+        "itm_bw_sp_upgrade_sand_goggle",
+        "itm_ankle_boots"
+      ]
+    },
+    "town_5_merchant": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_ext_be_clothes_urban_male7",
+        "itm_ve_civilian_hat1",
+        "itm_gothic_hv_vampire_shoes"
+      ]
+    },
+    "town_5_horse_merchant": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_inns_pc_mlk_leather_uniform",
+        "itm_ve_civilian_hat4d",
+        "itm_leather_boots"
+      ]
+    },
+    "town_5_tavernkeeper": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_ext_be_clothes_urban_male6",
+        "itm_ve_civilian_hat1",
+        "itm_gothic_hv_vampire_shoes"
+      ]
+    },
+    "town_5_arena_master": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_bw_sp_union_uniform_sergeant",
+        "itm_inns_be_civilian_hat2",
+        "itm_leather_boots"
+      ]
+    },
+    "town_5_master_craftsman": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_inns_bw_mechanic_blue",
+        "itm_inns_bw_upgrade_goggle",
+        "itm_ankle_boots"
+      ]
+    },
+    "town_15_mayor": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_gothic_hv_vampire_suit",
+        "itm_court_hat",
+        "itm_gothic_hv_vampire_shoes"
+      ]
+    },
+    "town_15_seneschal": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_bw_sp_entenaii_uniform_officer",
+        "itm_ve_baf_hat1",
+        "itm_gothic_hv_vampire_shoes"
+      ]
+    },
+    "town_15_weaponsmith": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_bw_sp_mechanic_red",
+        "itm_inns_bw_upgrade_goggle",
+        "itm_ankle_boots"
+      ]
+    },
+    "town_15_armorer": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_inns_bw_mechanic_brown",
+        "itm_inns_bw_upgrade_goggle",
+        "itm_leather_boots"
+      ]
+    },
+    "town_15_merchant": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_bw_sp_union_uniform_officer",
+        "itm_ve_civilian_hat2",
+        "itm_leather_boots"
+      ]
+    },
+    "town_15_horse_merchant": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_inns_pc_mlk_trench",
+        "itm_inns_be_civilian_hat2",
+        "itm_ankle_boots"
+      ]
+    },
+    "town_15_tavernkeeper": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_ext_be_urban_dress4",
+        "itm_dac_female_hood",
+        "itm_ankle_boots"
+      ]
+    },
+    "town_15_arena_master": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_bw_sp_union_uniform_yeoman",
+        "itm_ve_civilian_hat4",
+        "itm_ankle_boots"
+      ]
+    },
+    "town_15_master_craftsman": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_bw_sp_union_uniform_light_infantry",
+        "itm_ve_civilian_hat4b",
+        "itm_leather_boots"
+      ]
+    },
+    "castle_1_seneschal": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_bw_sp_entenaii_uniform_officer_2",
+        "itm_ve_civilian_hat1",
+        "itm_leather_boots"
+      ]
+    },
+    "castle_9_seneschal": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_bw_sp_entenaii_uniform_officer_2",
+        "itm_ve_civilian_hat1",
+        "itm_leather_boots"
+      ]
+    },
+    "castle_14_seneschal": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_bw_sp_entenaii_uniform_officer_2",
+        "itm_ve_civilian_hat1",
+        "itm_leather_boots"
+      ]
+    },
+    "castle_15_seneschal": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_bw_sp_entenaii_uniform_officer_2",
+        "itm_ve_civilian_hat1",
+        "itm_leather_boots"
+      ]
+    },
+    "castle_16_seneschal": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_bw_sp_entenaii_uniform_officer_2",
+        "itm_ve_civilian_hat1",
+        "itm_leather_boots"
+      ]
+    },
+    "castle_21_seneschal": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_bw_sp_entenaii_uniform_officer_2",
+        "itm_ve_civilian_hat1",
+        "itm_leather_boots"
+      ]
+    },
+    "castle_28_seneschal": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_bw_sp_entenaii_uniform_officer_2",
+        "itm_ve_civilian_hat1",
+        "itm_leather_boots"
+      ]
+    },
+    "castle_33_seneschal": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_bw_sp_entenaii_uniform_officer_2",
+        "itm_ve_civilian_hat1",
+        "itm_leather_boots"
+      ]
+    },
+    "village_9_elder": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_ext_be_clothes_rural_male1",
+        "itm_ve_civilian_hat1",
+        "itm_ankle_boots"
+      ]
+    },
+    "village_12_elder": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_ve_clothes_urban_male1",
+        "itm_ve_civilian_hat2",
+        "itm_leather_boots"
+      ]
+    },
+    "village_23_elder": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_ve_clothes_urban_male2",
+        "itm_ve_civilian_hat3",
+        "itm_ankle_boots"
+      ]
+    },
+    "village_24_elder": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_inns_bw_mechanic_blue",
+        "itm_ve_civilian_hat4",
+        "itm_leather_boots"
+      ]
+    },
+    "village_26_elder": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_inns_bw_mechanic",
+        "itm_inns_be_civilian_hat1",
+        "itm_ankle_boots"
+      ]
+    },
+    "village_27_elder": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_bw_sp_union_uniform_levy",
+        "itm_inns_be_civilian_hat2",
+        "itm_leather_boots"
+      ]
+    },
+    "village_39_elder": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_bw_sp_union_uniform_regular",
+        "itm_inns_be_civilian_hat3",
+        "itm_ankle_boots"
+      ]
+    },
+    "village_40_elder": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_bw_sp_throd_robe_grey",
+        "itm_inns_be_civilian_hat4",
+        "itm_leather_boots"
+      ]
+    },
+    "village_46_elder": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_ext_be_clothes_rural_male2",
+        "itm_felt_hat",
+        "itm_ankle_boots"
+      ]
+    },
+    "village_47_elder": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_ve_clothes_urban_male1",
+        "itm_ve_civilian_hat1",
+        "itm_leather_boots"
+      ]
+    },
+    "village_59_elder": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_ve_clothes_urban_male2",
+        "itm_ve_civilian_hat2",
+        "itm_ankle_boots"
+      ]
+    },
+    "village_64_elder": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_inns_bw_mechanic_blue",
+        "itm_ve_civilian_hat3",
+        "itm_leather_boots"
+      ]
+    },
+    "village_68_elder": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_inns_bw_mechanic",
+        "itm_ve_civilian_hat4",
+        "itm_ankle_boots"
+      ]
+    },
+    "village_70_elder": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_bw_sp_union_uniform_levy",
+        "itm_inns_be_civilian_hat1",
+        "itm_leather_boots"
+      ]
+    },
+    "village_73_elder": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_bw_sp_union_uniform_regular",
+        "itm_inns_be_civilian_hat2",
+        "itm_ankle_boots"
+      ]
+    },
+    "village_78_elder": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_bw_sp_throd_robe_grey",
+        "itm_inns_be_civilian_hat3",
+        "itm_leather_boots"
+      ]
+    },
+    "village_79_elder": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_ext_be_clothes_rural_male1",
+        "itm_inns_be_civilian_hat4",
+        "itm_ankle_boots"
+      ]
+    },
+    "village_84_elder": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_ve_clothes_urban_male1",
+        "itm_felt_hat",
+        "itm_leather_boots"
+      ]
+    },
+    "village_90_elder": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_ve_clothes_urban_male2",
+        "itm_ve_civilian_hat1",
+        "itm_ankle_boots"
+      ]
+    }
+  }
+}

@@ -1,0 +1,867 @@
+{
+  "portable_rebuilt": true,
+  "troops": {
+    "looter": {
+      "name": "Grave Robber",
+      "plural": "Grave Robbers",
+      "mode": "replace_all",
+      "mounted": false,
+      "min_level": 4,
+      "guarantee": [
+        "boots",
+        "armor"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "helmet",
+        "gloves",
+        "ranged"
+      ],
+      "wp_expr": "wp_one_handed(55) | wp_two_handed(55) | wp_throwing(55)",
+      "items": [
+        "itm_vaeg_peasant_a",
+        "itm_inns_bw_shovel",
+        "itm_inns_bw_pickaxe",
+        "itm_inns_bw_crowbar",
+        "itm_dac_pilgrim_hood",
+        "itm_dac_woolen_hood",
+        "itm_vaeg_serf_puttees",
+        "itm_vaeg_vodka_bottle"
+      ]
+    },
+    "bandit": {
+      "name": "Footpad",
+      "plural": "Footpads",
+      "mode": "replace_all",
+      "mounted": false,
+      "min_level": 10,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "gloves"
+      ],
+      "wp_expr": "wp_one_handed(80) | wp_two_handed(75) | wp_firearm(80)",
+      "items": [
+        "itm_inns_bw_sloppy_trench_coat",
+        "itm_pirate_pistol",
+        "itm_wf_cartridges_5",
+        "itm_wf_machete",
+        "itm_inns_pc_corsair_dagger",
+        "itm_ve_civilian_hat2",
+        "itm_ve_civilian_hat3",
+        "itm_wf_black_boots"
+      ]
+    },
+    "brigand": {
+      "name": "Highwayman",
+      "plural": "Highwaymen",
+      "mode": "replace_all",
+      "mounted": true,
+      "min_level": 16,
+      "min_riding": 3,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "horse",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "shield"
+      ],
+      "wp_expr": "wp_one_handed(100) | wp_two_handed(95) | wp_firearm(110)",
+      "items": [
+        "itm_vaeg_wg_trench_black",
+        "itm_pirate_pistol",
+        "itm_gothic_hv_flintlock_witch",
+        "itm_wf_cartridges_5",
+        "itm_pirate_cutlass",
+        "itm_empire_bastard_sword_a",
+        "itm_ve_civilian_hat4",
+        "itm_ve_baf_hat1",
+        "itm_empire_shoes2",
+        "itm_wf_morgan_bay",
+        "itm_wf_thouroughbred_black"
+      ]
+    },
+    "mountain_bandit": {
+      "name": "Catacomb Cutthroat",
+      "plural": "Catacomb Cutthroats",
+      "mode": "replace_all",
+      "mounted": false,
+      "min_level": 11,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield"
+      ],
+      "wp_expr": "wp_one_handed(95) | wp_two_handed(95) | wp_firearm(95)",
+      "items": [
+        "itm_gothic_hv_vampire_medium_armour",
+        "itm_inns_bw_trench_knife",
+        "itm_inns_bw_lead_pipe",
+        "itm_inns_bw_iron_pipe",
+        "itm_wf_sawnoffshotgun",
+        "itm_inns_bw_slug_ammo",
+        "itm_inns_pc_mlk_hat_scarf_bck",
+        "itm_inns_bw_welder_mask",
+        "itm_inns_pc_mlk_diving_boots"
+      ]
+    },
+    "forest_bandit": {
+      "name": "Pit-Mine Brigand",
+      "plural": "Pit-Mine Brigands",
+      "mode": "replace_all",
+      "mounted": false,
+      "min_level": 11,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield"
+      ],
+      "wp_expr": "wp_one_handed(90) | wp_polearm(95) | wp_crossbow(115)",
+      "items": [
+        "itm_ext_be_lou_infantry10",
+        "itm_inns_bw_pickaxe",
+        "itm_k5_inq_puritan_billhook",
+        "itm_k5_inq_crusader_xbow",
+        "itm_k5_inq_salt_bolts",
+        "itm_dac_black_hood",
+        "itm_k5_inq_puritan_masked_hat_a",
+        "itm_empire_shoes"
+      ]
+    },
+    "steppe_bandit": {
+      "name": "Claim Jumper",
+      "plural": "Claim Jumpers",
+      "mode": "replace_all",
+      "mounted": true,
+      "min_level": 12,
+      "min_riding": 3,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "horse",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "shield"
+      ],
+      "wp_expr": "wp_one_handed(95) | wp_two_handed(85) | wp_firearm(115)",
+      "items": [
+        "itm_wf_colt_navy_36_rusty",
+        "itm_kherg_winchester_carbine",
+        "itm_wf_cartridges",
+        "itm_wf_bowie",
+        "itm_wf_machete",
+        "itm_wf_hat_a_bandana",
+        "itm_wf_hat_d_bandana",
+        "itm_wf_poncho_a",
+        "itm_wf_poncho_b",
+        "itm_wf_hide_boots",
+        "itm_wf_mustang_dapple_grey",
+        "itm_wf_mustang_red_roan"
+      ]
+    },
+    "sea_raider": {
+      "name": "Wrecker",
+      "plural": "Wreckers",
+      "mode": "replace_all",
+      "mounted": false,
+      "min_level": 12,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "shield",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "horse"
+      ],
+      "wp_expr": "wp_one_handed(110) | wp_two_handed(105) | wp_firearm(105)",
+      "items": [
+        "itm_pirate_cutlass",
+        "itm_pirate_pistol",
+        "itm_wf_cartridges_5",
+        "itm_inns_pc_grappling_hook",
+        "itm_inns_pc_corsair_dagger",
+        "itm_inns_pc_corsair_eyepatch",
+        "itm_inns_pc_corsair_hat",
+        "itm_pirate_seaman",
+        "itm_pirate_rogue",
+        "itm_k4_wh_plank_buckler",
+        "itm_k4_wh_wader_boots_russet"
+      ]
+    },
+    "taiga_bandit": {
+      "name": "Siberian Deserter",
+      "plural": "Siberian Deserters",
+      "mode": "replace_all",
+      "mounted": false,
+      "min_level": 15,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "gloves",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield"
+      ],
+      "wp_expr": "wp_one_handed(100) | wp_two_handed(105) | wp_firearm(110)",
+      "items": [
+        "itm_ext_be_ria_infantry2",
+        "itm_inns_bw_hood_brown_gasmask",
+        "itm_vaeg_papakha_black_fur",
+        "itm_vaeg_cossack_gloves",
+        "itm_vaeg_infantry_boots",
+        "itm_vaeg_mosin_carbine",
+        "itm_vaeg_nagant_revolver",
+        "itm_vaeg_rifle_ammo",
+        "itm_bw_sp_ashmaker_war_club"
+      ]
+    },
+    "desert_bandit": {
+      "name": "Crypt-Robber Outrider",
+      "plural": "Crypt-Robber Outriders",
+      "mode": "replace_all",
+      "mounted": true,
+      "min_level": 14,
+      "min_riding": 3,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "horse",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "shield"
+      ],
+      "wp_expr": "wp_one_handed(105) | wp_two_handed(105) | wp_firearm(105)",
+      "items": [
+        "itm_k3_clockwork_skel_steed_t3",
+        "itm_bw_sp_throd_robe_black",
+        "itm_k5_inq_ascetic_black_garb",
+        "itm_dac_black_hood",
+        "itm_empire_shoes",
+        "itm_k5_inq_silver_moon_rifle",
+        "itm_k5_inq_silver_bullets",
+        "itm_k4_wh_whaler_butcher_cleaver"
+      ]
+    },
+    "black_khergit_horseman": {
+      "name": "Red Mask Raider",
+      "plural": "Red Mask Raiders",
+      "mode": "replace_all",
+      "mounted": true,
+      "min_level": 21,
+      "min_riding": 4,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "gloves",
+        "horse",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "shield"
+      ],
+      "wp_expr": "wp_one_handed(125) | wp_two_handed(120) | wp_firearm(140)",
+      "items": [
+        "itm_kherg_outlaw_black_duster",
+        "itm_k3_bw_war_mech_spider",
+        "itm_k3_chronomancer_mech_steed_t4",
+        "itm_kherg_marshal_cowboy_mask",
+        "itm_kherg_marshal_iron_bandana",
+        "itm_gothic_hv_vampire_gauntlets5",
+        "itm_kherg_outlaw_boots",
+        "itm_kherg_m1897_shotgun",
+        "itm_kherg_shotgun8",
+        "itm_kherg_cartridges_ammo",
+        "itm_kherg_eaglehead_sabre"
+      ]
+    },
+    "manhunter": {
+      "name": "Sack-'em-Up Man",
+      "plural": "Sack-'em-Up Men",
+      "mode": "replace_all",
+      "mounted": true,
+      "min_level": 10,
+      "min_riding": 2,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "horse"
+      ],
+      "clear_guarantee": [
+        "shield",
+        "ranged"
+      ],
+      "wp_expr": "wp_one_handed(85) | wp_two_handed(80)",
+      "items": [
+        "itm_ext_be_clothes_urban_male4",
+        "itm_inns_bw_makeshift_pipe",
+        "itm_swad_baton_short",
+        "itm_dac_woolen_hood",
+        "itm_vaeg_serf_puttees",
+        "itm_wf_feral_horse",
+        "itm_wf_black_boots"
+      ]
+    },
+    "slave_driver": {
+      "name": "Body Snatcher",
+      "plural": "Body Snatchers",
+      "mode": "replace_all",
+      "mounted": true,
+      "min_level": 14,
+      "min_riding": 3,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "horse"
+      ],
+      "clear_guarantee": [
+        "shield",
+        "ranged"
+      ],
+      "wp_expr": "wp_one_handed(100) | wp_two_handed(95)",
+      "items": [
+        "itm_bw_sp_nomen_robe_1",
+        "itm_inns_bw_makeshift_pipe",
+        "itm_bw_sp_sledgehammer",
+        "itm_dac_black_hood",
+        "itm_empire_shoes",
+        "itm_wf_quarter_brown"
+      ]
+    },
+    "slave_hunter": {
+      "name": "Resurrection Man",
+      "plural": "Resurrection Men",
+      "mode": "replace_all",
+      "mounted": true,
+      "min_level": 18,
+      "min_riding": 3,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "horse",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "shield"
+      ],
+      "wp_expr": "wp_one_handed(115) | wp_two_handed(110) | wp_firearm(110)",
+      "items": [
+        "itm_wf_coltpocket",
+        "itm_wf_cartridges_100",
+        "itm_swad_baton_heavy",
+        "itm_ve_civilian_hat3",
+        "itm_ve_clothes_adventurer_male1",
+        "itm_ve_clothes_adventurer_male_trousers1",
+        "itm_wf_quarter_black"
+      ]
+    },
+    "slave_crusher": {
+      "name": "Burker",
+      "plural": "Burkers",
+      "mode": "replace_all",
+      "mounted": true,
+      "min_level": 22,
+      "min_riding": 4,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "gloves",
+        "horse"
+      ],
+      "clear_guarantee": [
+        "shield",
+        "ranged"
+      ],
+      "wp_expr": "wp_one_handed(130) | wp_two_handed(135) | wp_polearm(125)",
+      "items": [
+        "itm_ext_mundus_breastplate_empire",
+        "itm_bw_sp_giant_hammer",
+        "itm_bw_sp_ashmaker_war_club",
+        "itm_vaeg_papakha_black",
+        "itm_vaeg_cossack_gloves",
+        "itm_empire_shoes2",
+        "itm_wf_standardbred_black"
+      ]
+    },
+    "slaver_chief": {
+      "name": "Anatomy Broker",
+      "plural": "Anatomy Brokers",
+      "mode": "replace_all",
+      "mounted": true,
+      "min_level": 26,
+      "min_riding": 5,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "horse",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "shield"
+      ],
+      "wp_expr": "wp_one_handed(145) | wp_two_handed(140) | wp_firearm(145)",
+      "items": [
+        "itm_wf_beaumont_adams",
+        "itm_wf_cartridges_100",
+        "itm_k5_arkham_cane_sword_sheathed",
+        "itm_ve_clothes_gala_male1",
+        "itm_ve_clothes_gala_male1_trousers",
+        "itm_ve_baf_hat1",
+        "itm_wf_thouroughbred_white"
+      ]
+    },
+    "farmer": {
+      "name": "Tenant Farmer",
+      "plural": "Tenant Farmers",
+      "mode": "replace_all",
+      "mounted": false,
+      "min_level": 4,
+      "guarantee": [
+        "boots",
+        "armor"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "helmet",
+        "ranged"
+      ],
+      "wp_expr": "wp_one_handed(55) | wp_polearm(60)",
+      "items": [
+        "itm_inns_bw_shovel_short",
+        "itm_inns_bw_pickaxe",
+        "itm_kherg_t1_straw_hat",
+        "itm_vaeg_peasant_b",
+        "itm_vaeg_serf_puttees"
+      ]
+    },
+    "townsman": {
+      "name": "Gaslight Labourer",
+      "plural": "Gaslight Labourers",
+      "mode": "replace_all",
+      "mounted": false,
+      "min_level": 6,
+      "guarantee": [
+        "boots",
+        "armor"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "helmet",
+        "ranged"
+      ],
+      "wp_expr": "wp_one_handed(65) | wp_two_handed(65)",
+      "items": [
+        "itm_bw_sp_candle_outfit_blue",
+        "itm_inns_pc_gibson_spanner",
+        "itm_inns_bw_wrench",
+        "itm_ve_civilian_hat2",
+        "itm_wf_black_boots"
+      ]
+    },
+    "watchman": {
+      "name": "Night Watchman",
+      "plural": "Night Watchmen",
+      "mode": "replace_all",
+      "mounted": false,
+      "min_level": 9,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield"
+      ],
+      "wp_expr": "wp_one_handed(80) | wp_polearm(85) | wp_crossbow(95)",
+      "items": [
+        "itm_ext_be_lou_infantry3",
+        "itm_k5_inq_puritan_billhook",
+        "itm_k5_inq_crusader_xbow",
+        "itm_k5_inq_salt_bolts",
+        "itm_ve_civilian_hat4",
+        "itm_empire_shoes"
+      ]
+    },
+    "caravan_guard": {
+      "name": "Stagecoach Guard",
+      "plural": "Stagecoach Guards",
+      "mode": "replace_all",
+      "mounted": true,
+      "min_level": 14,
+      "min_riding": 3,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "horse",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "shield"
+      ],
+      "wp_expr": "wp_one_handed(95) | wp_firearm(115)",
+      "items": [
+        "itm_kherg_ranger_duster_br",
+        "itm_inns_bw_double_barrel_shotgun",
+        "itm_inns_bw_buckshot_ammo",
+        "itm_wf_m1862_sabre",
+        "itm_wf_cavalry_hat_a",
+        "itm_wf_leather_boots",
+        "itm_wf_standardbred_chestnut"
+      ]
+    },
+    "mercenary_crossbowman": {
+      "name": "Guild Crossbowman",
+      "plural": "Guild Crossbowmen",
+      "mode": "replace_all",
+      "mounted": false,
+      "min_level": 19,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "shield",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "horse"
+      ],
+      "wp_expr": "wp_one_handed(100) | wp_crossbow(145)",
+      "items": [
+        "itm_empire_ferlangen_armour",
+        "itm_k5_inq_death_warden_xbow",
+        "itm_k5_inq_heavy_salt_bolts",
+        "itm_empire_med_shield2",
+        "itm_empire_med_shield3",
+        "itm_pirate_cutlass",
+        "itm_bw_sp_vitzland_helmet_landansquet_1",
+        "itm_empire_shoes"
+      ]
+    },
+    "mercenary_swordsman": {
+      "name": "Landsknecht",
+      "plural": "Landsknechts",
+      "mode": "replace_all",
+      "mounted": false,
+      "min_level": 20,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged"
+      ],
+      "wp_expr": "wp_one_handed(125) | wp_two_handed(145) | wp_polearm(140)",
+      "items": [
+        "itm_empire_greatsword",
+        "itm_empire_sword_two_handed_a",
+        "itm_empire_halberd1",
+        "itm_bw_sp_vitzland_helmet_landansquet_1",
+        "itm_bw_sp_vitzland_helmet_landansquet_2",
+        "itm_empire_shoes2"
+      ]
+    },
+    "hired_blade": {
+      "name": "Doppelsoldner",
+      "plural": "Doppelsoldners",
+      "mode": "replace_all",
+      "mounted": false,
+      "min_level": 25,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "gloves"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged"
+      ],
+      "wp_expr": "wp_one_handed(150) | wp_two_handed(170) | wp_polearm(165)",
+      "items": [
+        "itm_ext_mundus_bnw_armour_hr",
+        "itm_empire_sword_two_handed_a",
+        "itm_empire_poleaxe1",
+        "itm_empire_warhammer",
+        "itm_bw_sp_vitzland_helmet_landansquet_3",
+        "itm_bw_sp_vitzland_gauntlets",
+        "itm_empire_shoes3"
+      ]
+    },
+    "mercenary_horseman": {
+      "name": "Reiter",
+      "plural": "Reiters",
+      "mode": "replace_all",
+      "mounted": true,
+      "min_level": 20,
+      "min_riding": 4,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "horse",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "shield"
+      ],
+      "wp_expr": "wp_one_handed(120) | wp_two_handed(115) | wp_firearm(125)",
+      "items": [
+        "itm_ext_mundus_breastplate_black",
+        "itm_gothic_hv_flintlock_witch",
+        "itm_wf_cartridges_5",
+        "itm_empire_bastard_sword_a",
+        "itm_empire_helm2",
+        "itm_gothic_hv_witchhuntboots",
+        "itm_bandit_horse_b"
+      ]
+    },
+    "mercenary_cavalry": {
+      "name": "Black Reiter",
+      "plural": "Black Reiters",
+      "mode": "replace_all",
+      "mounted": true,
+      "min_level": 25,
+      "min_riding": 5,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "gloves",
+        "horse",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "shield"
+      ],
+      "wp_expr": "wp_one_handed(145) | wp_two_handed(140) | wp_firearm(150)",
+      "items": [
+        "itm_ext_mundus_gothic_black_plate",
+        "itm_gothic_hv_dual_witch",
+        "itm_wf_cartridges_5",
+        "itm_empire_warhammer",
+        "itm_empire_bastard_sword_a",
+        "itm_empire_helm2",
+        "itm_bw_sp_vitzland_gauntlets",
+        "itm_black_greaves",
+        "itm_bandit_horse_b"
+      ]
+    },
+    "refugee": {
+      "name": "Plague Refugee",
+      "plural": "Plague Refugees",
+      "mode": "replace_all",
+      "mounted": false,
+      "min_level": 1,
+      "guarantee": [
+        "boots",
+        "armor"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "helmet",
+        "ranged"
+      ],
+      "wp_expr": "wp_one_handed(45) | wp_polearm(50)",
+      "items": [
+        "itm_inns_bw_shovel_short",
+        "itm_dac_female_hood",
+        "itm_k5_lady_puritan_dress_b",
+        "itm_vaeg_fem_shoes"
+      ]
+    },
+    "peasant_woman": {
+      "name": "Mill Girl",
+      "plural": "Mill Girls",
+      "mode": "replace_all",
+      "mounted": false,
+      "min_level": 3,
+      "guarantee": [
+        "boots",
+        "armor"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "helmet",
+        "ranged"
+      ],
+      "wp_expr": "wp_one_handed(55)",
+      "items": [
+        "itm_inns_bw_cleaver",
+        "itm_ve_urban_dress1",
+        "itm_ve_urban_dress_hat1",
+        "itm_gothic_hv_vampire_shoes"
+      ]
+    },
+    "slave_girl": {
+      "name": "Indentured Girl",
+      "plural": "Indentured Girls",
+      "mode": "replace_all",
+      "mounted": false,
+      "min_level": 4,
+      "guarantee": [
+        "boots",
+        "armor"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "helmet",
+        "ranged"
+      ],
+      "wp_expr": "wp_one_handed(60) | wp_throwing(70)",
+      "items": [
+        "itm_inns_bw_butchering_knife",
+        "itm_vaeg_fem_dress_brown",
+        "itm_vaeg_fem_shoes"
+      ]
+    },
+    "follower_woman": {
+      "name": "Camp Laundress",
+      "plural": "Camp Laundresses",
+      "mode": "replace_all",
+      "mounted": false,
+      "min_level": 7,
+      "guarantee": [
+        "boots",
+        "armor"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "helmet",
+        "ranged"
+      ],
+      "wp_expr": "wp_one_handed(75) | wp_throwing(80)",
+      "items": [
+        "itm_inns_bw_cleaver",
+        "itm_vaeg_fem_dress_blue",
+        "itm_vaeg_fem_kerchief",
+        "itm_vaeg_fem_shoes"
+      ]
+    },
+    "hunter_woman": {
+      "name": "Huntress",
+      "plural": "Huntresses",
+      "mode": "replace_all",
+      "mounted": false,
+      "min_level": 12,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield"
+      ],
+      "wp_expr": "wp_one_handed(90) | wp_crossbow(115)",
+      "items": [
+        "itm_k5_inq_crusader_xbow",
+        "itm_k5_inq_salt_bolts",
+        "itm_wf_bowie",
+        "itm_wf_female_hat_1a",
+        "itm_wf_rawhide_coat",
+        "itm_kherg_prospector_boots"
+      ]
+    },
+    "fighter_woman": {
+      "name": "Sutler's Guard",
+      "plural": "Sutler's Guards",
+      "mode": "replace_all",
+      "mounted": false,
+      "min_level": 17,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield"
+      ],
+      "wp_expr": "wp_one_handed(110) | wp_firearm(125)",
+      "items": [
+        "itm_wf_smithwesson2",
+        "itm_wf_cartridges_5",
+        "itm_wf_rifleman_knife",
+        "itm_wf_female_hat_1c",
+        "itm_ve_urban_dress2",
+        "itm_gothic_hv_vampire_shoes"
+      ]
+    },
+    "sword_sister": {
+      "name": "Sister of the Lantern",
+      "plural": "Sisters of the Lantern",
+      "mode": "replace_all",
+      "mounted": true,
+      "min_level": 22,
+      "min_riding": 4,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "shield",
+        "horse"
+      ],
+      "clear_guarantee": [
+        "ranged"
+      ],
+      "wp_expr": "wp_one_handed(145) | wp_two_handed(130)",
+      "items": [
+        "itm_gothic_hv_witch_sword",
+        "itm_empire_med_shield2",
+        "itm_gothic_hv_master_huntercoat",
+        "itm_dac_plate_falcon_hood",
+        "itm_gothic_hv_witchhuntboots",
+        "itm_empire_warhorse"
+      ]
+    }
+  }
+}

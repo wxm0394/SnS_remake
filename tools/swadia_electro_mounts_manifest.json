@@ -1,0 +1,300 @@
+{
+  "counts": {
+    "items_total": 28,
+    "textures": 36,
+    "materials": 23,
+    "meshes": 85,
+    "copied_wavs": 9
+  },
+  "era_constraint": "<= 1910 Victorian / Edwardian / Steampunk Green-Arc",
+  "shader_and_mipmap_status": {
+    "load_order_missing_tex": 0,
+    "non_face_skin_shader": 0,
+    "bad_zero_coef_spec": 0,
+    "extreme_spec_gt_2_3": 0
+  },
+  "items": [
+    {
+      "source_mod": "[SWAD/EL] (BW 1892 Brass Heirloom)",
+      "orig_itm": "itm_special_revolver_2",
+      "new_itm": "itm_swad_pistol_plasma",
+      "display_name": "[SWAD/EL] Brass Arc-Cylinder Revolver",
+      "meshes": [
+        "bw_sp_colt1892_heirloom",
+        "bw_sp_pistol_holster1"
+      ]
+    },
+    {
+      "source_mod": "[SWAD/EL] (BW 1847 Colt Walker)",
+      "orig_itm": "itm_common_revolver_18",
+      "new_itm": "itm_swad_pistol_plasma_heavy",
+      "display_name": "[SWAD/EL] Heavy Brass Arc-Walker",
+      "meshes": [
+        "bw_sp_colt_walker",
+        "bw_sp_pistol_holster1"
+      ]
+    },
+    {
+      "source_mod": "[SWAD/EL] (SRML Winged Brass Coil Gun)",
+      "orig_itm": "itm_flintlock_pistol_New_N24",
+      "new_itm": "itm_swad_rifle_plasma",
+      "display_name": "[SWAD/EL] Winged Brass Arc-Coil Rifle",
+      "meshes": [
+        "steam_jing_long_chong"
+      ]
+    },
+    {
+      "source_mod": "[SWAD/EL] (BW 1888 Lee-Metford Walnut/Steel)",
+      "orig_itm": "itm_dominion_sniper",
+      "new_itm": "itm_swad_arc_metford",
+      "display_name": "[SWAD/EL] M1888 Arc-Condenser Marksman Rifle",
+      "meshes": [
+        "swad_metford_sniper"
+      ]
+    },
+    {
+      "source_mod": "[SWAD/EL] (PC 5-Shot Brass Blunderbuss)",
+      "orig_itm": "itm_legendary_blunderbus",
+      "new_itm": "itm_swad_plasma_shotgun",
+      "display_name": "[SWAD/EL] Pentashot Arc Blunderbuss",
+      "meshes": [
+        "inns_pc_blunderbus_penta"
+      ]
+    },
+    {
+      "source_mod": "[SWAD/EL] (SRML Helical Coil Hand-Cannon)",
+      "orig_itm": "itm_chang_dao_32",
+      "new_itm": "itm_swad_plasma_cannon",
+      "display_name": "[SWAD/EL] Heavy Voltaic Coil Cannon",
+      "meshes": [
+        "steam_chu_mo_chong_pao"
+      ]
+    },
+    {
+      "source_mod": "[SWAD/EL] (BE Bandolier + Green Arc Bolt)",
+      "orig_itm": "itm_ammo_pistol",
+      "new_itm": "itm_swad_plasma_ammo",
+      "display_name": "[SWAD/EL] Brass Leyden Arc Cartridges",
+      "meshes": [
+        "inns_be_belt_ammo",
+        "swad_swy_blasterbolt_green_alpha"
+      ]
+    },
+    {
+      "source_mod": "[SWAD/EL] (BW Straight Police Truncheon)",
+      "orig_itm": "itm_baton_2",
+      "new_itm": "itm_swad_baton_short",
+      "display_name": "[SWAD/EL] Constable Short Baton",
+      "meshes": [
+        "swad_baton_2"
+      ]
+    },
+    {
+      "source_mod": "[SWAD/EL] (BW Heavy Constable Baton)",
+      "orig_itm": "itm_baton_1",
+      "new_itm": "itm_swad_baton_heavy",
+      "display_name": "[SWAD/EL] Ironbound Riot Baton",
+      "meshes": [
+        "swad_baton_1"
+      ]
+    },
+    {
+      "source_mod": "[SWAD/EL] (BW Arc-Modified Baton)",
+      "orig_itm": "itm_baton_3",
+      "new_itm": "itm_swad_baton_shock",
+      "display_name": "[SWAD/EL] Insulated Shock Baton",
+      "meshes": [
+        "swad_baton_3"
+      ]
+    },
+    {
+      "source_mod": "[SWAD/EL] (BW Riveted Steel Pavise)",
+      "orig_itm": "itm_bal_shield_1",
+      "new_itm": "itm_swad_riot_shield",
+      "display_name": "[SWAD/EL] Trench Steel Riot Shield",
+      "meshes": [
+        "swad_trench_tower_shield"
+      ]
+    },
+    {
+      "source_mod": "[SWAD/EL] (WF M1862 US Cavalry Sabre)",
+      "orig_itm": "itm_m1862_sabre",
+      "new_itm": "itm_swad_electro_blade",
+      "display_name": "[SWAD/EL] M1862 Voltaic Cavalry Sabre",
+      "meshes": [
+        "wf_m1862_sabre",
+        "wf_scab_m1862_sabre"
+      ]
+    },
+    {
+      "source_mod": "[SWAD/EL] (PC Green Arc Capacitor Lance)",
+      "orig_itm": "itm_necro_energy_lance_2_green_alt",
+      "new_itm": "itm_swad_energy_lance_green",
+      "display_name": "[SWAD/EL] Green Arc Capacitor Lance",
+      "meshes": [
+        "swad_energy_lance_2_green"
+      ]
+    },
+    {
+      "source_mod": "[SWAD/EL] (VE Victorian Suit + Trousers)",
+      "orig_itm": "itm_ve_clothes_urban_male3",
+      "new_itm": "itm_swad_sleuth_coat",
+      "display_name": "[SWAD/EL] Private Sleuth Charcoal Coat",
+      "meshes": [
+        "ve_clothes_urban_male3"
+      ]
+    },
+    {
+      "source_mod": "[SWAD/EL] (VE Gala Suit + Trousers)",
+      "orig_itm": "itm_ve_clothes_gala_male1",
+      "new_itm": "itm_swad_sleuth_gala_coat",
+      "display_name": "[SWAD/EL] Private Sleuth Frock Suit",
+      "meshes": [
+        "ve_clothes_gala_male1"
+      ]
+    },
+    {
+      "source_mod": "[SWAD/EL] (VE SRB Steel-Blue Coat + Trousers)",
+      "orig_itm": "itm_ve_srb_infantry3",
+      "new_itm": "itm_swad_collegium_greatcoat",
+      "display_name": "[SWAD/EL] Collegium Steel-Blue Greatcoat",
+      "meshes": [
+        "ve_srb_infantry3"
+      ]
+    },
+    {
+      "source_mod": "[SWAD/EL] (BW/SP Entenaii Coat 2)",
+      "orig_itm": "itm_bw_sp_entenaii_uniform_officer_2",
+      "new_itm": "itm_swad_fusilier_greatcoat",
+      "display_name": "[SWAD/EL] High-Arc Fusilier Dark Greatcoat",
+      "meshes": [
+        "bw_sp_entenaii_coat_2"
+      ]
+    },
+    {
+      "source_mod": "[SWAD/EL] (BW/SP Dominion Cuirassier)",
+      "orig_itm": "itm_bw_sp_dominion_armour",
+      "new_itm": "itm_swad_armature_cuirass",
+      "display_name": "[SWAD/EL] Valdemar Auxiliary Cuirass",
+      "meshes": [
+        "bw_sp_dominion_armour"
+      ]
+    },
+    {
+      "source_mod": "[SWAD/EL] (BW)",
+      "orig_itm": "itm_entenaii_horse_3_gas",
+      "new_itm": "itm_swad_gas_horse_3",
+      "display_name": "[SWAD/EL] Gasmask Bay Courser",
+      "meshes": [
+        "swad_entenaii_horse_3_gas"
+      ]
+    },
+    {
+      "source_mod": "[SWAD/EL] (BW)",
+      "orig_itm": "itm_entenaii_horse_4_gas",
+      "new_itm": "itm_swad_gas_horse_4",
+      "display_name": "[SWAD/EL] Gasmask Sorrel Charger",
+      "meshes": [
+        "swad_entenaii_horse_4_gas"
+      ]
+    },
+    {
+      "source_mod": "[SWAD/EL] (BW)",
+      "orig_itm": "itm_entenaii_horse_5_gas",
+      "new_itm": "itm_swad_gas_horse_5",
+      "display_name": "[SWAD/EL] Gasmask Imperial Courser",
+      "meshes": [
+        "swad_entenaii_horse_5_gas"
+      ]
+    },
+    {
+      "source_mod": "[SWAD/EL] (BW)",
+      "orig_itm": "itm_trench_steed_1",
+      "new_itm": "itm_swad_trench_steed_1",
+      "display_name": "[SWAD/EL] Trench Armored Hunter",
+      "meshes": [
+        "swad_trench_steed_1"
+      ]
+    },
+    {
+      "source_mod": "[SWAD/EL] (BW)",
+      "orig_itm": "itm_trench_steed_2",
+      "new_itm": "itm_swad_trench_steed_2",
+      "display_name": "[SWAD/EL] Heavy Ironclad Trench Steed",
+      "meshes": [
+        "swad_trench_steed_2"
+      ]
+    },
+    {
+      "source_mod": "[SWAD/EL] (BW)",
+      "orig_itm": "itm_tank_steed_1",
+      "new_itm": "itm_swad_tank_steed_1",
+      "display_name": "[SWAD/EL] Steam-Clockwork Tank Steed",
+      "meshes": [
+        "swad_tank_steed_1"
+      ]
+    },
+    {
+      "source_mod": "[SWAD/EL] (PC)",
+      "orig_itm": "itm_steel_weimear_plated_charger",
+      "new_itm": "itm_swad_plated_charger_steel",
+      "display_name": "[SWAD/EL] Steel Plated Grid Charger",
+      "meshes": [
+        "swad_WPlatedCharger6"
+      ]
+    },
+    {
+      "source_mod": "[SWAD/EL] (PC)",
+      "orig_itm": "itm_black_weimear_armored_horse",
+      "new_itm": "itm_swad_plated_charger_black",
+      "display_name": "[SWAD/EL] Black Iron Dynamo Charger",
+      "meshes": [
+        "swad_WPlatedCharger9"
+      ]
+    },
+    {
+      "source_mod": "[SWAD/EL] (PC)",
+      "orig_itm": "itm_panzer_charger_weimear",
+      "new_itm": "itm_swad_plated_charger_panzer",
+      "display_name": "[SWAD/EL] Valdemar Heavy Panzer Charger",
+      "meshes": [
+        "swad_WPlatedCharger1"
+      ]
+    },
+    {
+      "source_mod": "[SWAD/EL] (PC)",
+      "orig_itm": "itm_weimear_deithwen_nashornhorse",
+      "new_itm": "itm_swad_plated_charger_gold",
+      "display_name": "[SWAD/EL] Guildmaster Brass-Plated Charger",
+      "meshes": [
+        "swad_WPlatedCharger10"
+      ]
+    }
+  ],
+  "wave2_rebalance": {
+    "auxiliary_cavalry_no_shield": true,
+    "mount_hp_range": "105-175",
+    "mount_body_armor_range": "14-44",
+    "mount_charge_range": "12-28",
+    "victorian_clothing_trousers_submeshes": 14,
+    "zero_wf_brown_coats_in_swadia": true
+  },
+  "arc_vfx_upgrade": {
+    "source": "Skilled Magic Calradia (lightning_ball, thunder2, thunder5, green_strike_massive, 3D lightning)",
+    "textures": [
+      "swad_arc_web.dds",
+      "swad_arc_bolt_a.dds",
+      "swad_arc_bolt_b.dds",
+      "swad_arc_core.dds",
+      "swad_arc_beam.dds"
+    ],
+    "particle_systems": [
+      "green_plasma_flare",
+      "green_arc_sparks",
+      "green_lightning",
+      "green_arc_bolt",
+      "green_arc_bolt_branch"
+    ],
+    "flying_bolt_mesh": "swad_arc_bolt_proj"
+  }
+}

@@ -1,0 +1,606 @@
+{
+  "counts": {
+    "items_total": 71,
+    "textures": 158,
+    "materials": 80,
+    "meshes": 159
+  },
+  "shader_rewrites": {
+    "tocan_fresnel2_bump_spec_env -> specular_shader_skin_bump_high": 1,
+    "specular_shader_noskin_bump_high -> specular_shader_skin": 5,
+    "specular_shader_skin_bump_high -> specular_shader_skin": 18,
+    "tocan_fresnel2_bump_spec_env -> specular_shader_noskin_bump_high": 1,
+    "standart_shader_skin_bump_nospec_high -> standart_shader_nobump_nospec": 4,
+    "standart_shader_skin_bump_nospec_high -> standart_shader_skin_nobump_nospec": 1,
+    "tex_mul_color_alpha -> standart_shader_skin_nobump_nospec": 2,
+    "iron_shader -> specular_shader_skin": 1,
+    "specular_shader_skin_bump_high -> standart_shader_skin_nobump_nospec": 2,
+    "faceshader_high_specular -> specular_shader_skin": 1,
+    "specular_shader_noskin_bump_high_Instanced -> specular_shader_skin": 1,
+    "specular_shader_noskin_bump_high -> specular_shader": 1,
+    "specular_shader_skin_bump_high -> standart_shader_nobump_nospec": 1,
+    "simple_shader -> standart_shader_skin_nobump_nospec": 1,
+    "faceshader -> standart_shader_skin_nobump_nospec": 1,
+    "specular_shader_skin_bump -> specular_shader_skin": 2,
+    "standart_shader_bump_nospec_high_noterraincolor -> standart_shader_skin_nobump_nospec": 1,
+    "specular_shader_noskin_bump_high -> specular_shader_skin_bump_high": 1,
+    "agent_shader -> standart_shader_skin_nobump_nospec": 1,
+    "specular_shader -> specular_shader_skin": 2,
+    "standart_shader_skin_bump_nospec_high -> specular_shader_skin": 2,
+    "standart_shader_bump_nospec_high -> standart_shader_skin_nobump_nospec": 6,
+    "standart_shader_nobump_nospec -> standart_shader_skin_nobump_nospec": 1
+  },
+  "items": [
+    {
+      "source_mod": "BW",
+      "new_itm": "itm_k4_wh_diving_suit",
+      "display_name": "[K4/WHALE] Siebe-Gorman Heavy Brass Diving Suit",
+      "meshes": [
+        "k4_diving_suit"
+      ]
+    },
+    {
+      "source_mod": "BW",
+      "new_itm": "itm_k4_wh_diving_helmet",
+      "display_name": "[K4/WHALE] 12-Bolt Caged Brass Diving Helmet",
+      "meshes": [
+        "k4_diving_helmet"
+      ]
+    },
+    {
+      "source_mod": "BW",
+      "new_itm": "itm_k4_wh_hazard_helmet",
+      "display_name": "[K4/WHALE] Sealed Copper-Iron Diving Hood",
+      "meshes": [
+        "k4_hazard_unit_helmet"
+      ]
+    },
+    {
+      "source_mod": "BW",
+      "new_itm": "itm_k4_wh_diving_gloves",
+      "display_name": "[K4/WHALE] Lead-Riveted Diving Gauntlets",
+      "meshes": [
+        "k4_hazard_unit_gloves_L"
+      ]
+    },
+    {
+      "source_mod": "BW",
+      "new_itm": "itm_k4_wh_wader_boots_dark",
+      "display_name": "[K4/WHALE] Tarred Rubber Sea Waders",
+      "meshes": [
+        "k4_boot8"
+      ]
+    },
+    {
+      "source_mod": "BW",
+      "new_itm": "itm_k4_wh_wader_boots_russet",
+      "display_name": "[K4/WHALE] Oiled Russet Deck Boots",
+      "meshes": [
+        "k4_boot13"
+      ]
+    },
+    {
+      "source_mod": "BW",
+      "new_itm": "itm_k4_wh_mariner_boots_indigo",
+      "display_name": "[K4/WHALE] Indigo Strapped Whaler Waders",
+      "meshes": [
+        "k4_boot15"
+      ]
+    },
+    {
+      "source_mod": "BNW",
+      "new_itm": "itm_k4_wh_mariner_hat_a",
+      "display_name": "[K4/WHALE] Lacquered Oilskin Mariner Hat",
+      "meshes": [
+        "k4_gr_mariner_hat_01"
+      ]
+    },
+    {
+      "source_mod": "BNW",
+      "new_itm": "itm_k4_wh_mariner_hat_b",
+      "display_name": "[K4/WHALE] Flared Brim Sou'wester Mariner Hat",
+      "meshes": [
+        "k4_gr_mariner_hat_02"
+      ]
+    },
+    {
+      "source_mod": "BNW",
+      "new_itm": "itm_k4_wh_dockworker_cap",
+      "display_name": "[K4/WHALE] Blackport Dockworker Peaked Cap",
+      "meshes": [
+        "k4_cap_recruit"
+      ]
+    },
+    {
+      "source_mod": "WOV",
+      "new_itm": "itm_k4_wh_oilskin_apron_dark",
+      "display_name": "[K4/WHALE] Rothwild Dark Oilskin & Flensing Apron",
+      "meshes": [
+        "k4_alchemist_robe_apron"
+      ]
+    },
+    {
+      "source_mod": "WOV",
+      "new_itm": "itm_k4_wh_oilskin_apron_yellow",
+      "display_name": "[K4/WHALE] Rothwild Yellow Waxcoat & Apron",
+      "meshes": [
+        "k4_alchemist_robe_apron_yellow"
+      ]
+    },
+    {
+      "source_mod": "WOV",
+      "new_itm": "itm_k4_wh_skaab_diver_suit",
+      "display_name": "[K4/WHALE] Stitched Abyssal-Pact Diver Suit",
+      "meshes": [
+        "k4_diver_skaab"
+      ]
+    },
+    {
+      "source_mod": "WOV",
+      "new_itm": "itm_k4_wh_dagon_cultist_robe",
+      "display_name": "[K4/WHALE] Esoteric Order of Dagon Robe",
+      "meshes": [
+        "k4_deep_cultist_robe"
+      ]
+    },
+    {
+      "source_mod": "WOV",
+      "new_itm": "itm_k4_wh_dagon_cultist_robe_b",
+      "display_name": "[K4/WHALE] Deep-Tide Covenant Robe",
+      "meshes": [
+        "k4_deep_cultist_robe_2"
+      ]
+    },
+    {
+      "source_mod": "WOV",
+      "new_itm": "itm_k4_wh_dagon_fanatic",
+      "display_name": "[K4/WHALE] Blood-Covenant Saltwater Fanatic Vestments",
+      "meshes": [
+        "k4_deep_fanatic"
+      ]
+    },
+    {
+      "source_mod": "WOV",
+      "new_itm": "itm_k4_wh_abyssal_guardian_mail",
+      "display_name": "[K4/WHALE] Innsmouth Barnacle-Mail Tunic",
+      "meshes": [
+        "k4_deep_guardian"
+      ]
+    },
+    {
+      "source_mod": "WOV",
+      "new_itm": "itm_k4_wh_dagon_cultist_knight",
+      "display_name": "[K4/WHALE] Dagon Ritual Scale-Armor",
+      "meshes": [
+        "k4_deep_cultist_knight"
+      ]
+    },
+    {
+      "source_mod": "WOV",
+      "new_itm": "itm_k4_wh_abyssal_knight_plate",
+      "display_name": "[K4/WHALE] Deep-Reef Nautilus Plate Armor",
+      "meshes": [
+        "k4_deep_knight"
+      ]
+    },
+    {
+      "source_mod": "WOV",
+      "new_itm": "itm_k4_wh_nautilus_helm",
+      "display_name": "[K4/WHALE] Forged Nautilus-Shell Barbute",
+      "meshes": [
+        "k4_deep_cultist_helmet"
+      ]
+    },
+    {
+      "source_mod": "WOV",
+      "new_itm": "itm_k4_wh_abyssal_helm_a",
+      "display_name": "[K4/WHALE] Abyssal Nautilus Visored Helm",
+      "meshes": [
+        "k4_deep_guardian_helmet"
+      ]
+    },
+    {
+      "source_mod": "WOV",
+      "new_itm": "itm_k4_wh_abyssal_helm_b",
+      "display_name": "[K4/WHALE] Horned Reef-Lord Nautilus Helm",
+      "meshes": [
+        "k4_deep_guardian_helmet_2"
+      ]
+    },
+    {
+      "source_mod": "GO",
+      "new_itm": "itm_k4_wh_anchor_greataxe",
+      "display_name": "[K4/WHALE] Heavy Iron Ship-Anchor Greataxe",
+      "meshes": [
+        "k4_argaan_orc_anchor"
+      ]
+    },
+    {
+      "source_mod": "BW",
+      "new_itm": "itm_k4_wh_whaler_butcher_cleaver",
+      "display_name": "[K4/WHALE] Ripple-Steel Whale Flensing Cleaver",
+      "meshes": [
+        "k4_butcher",
+        "k4_butcher_scab"
+      ]
+    },
+    {
+      "source_mod": "WOV",
+      "new_itm": "itm_k4_wh_abyssal_axe",
+      "display_name": "[K4/WHALE] Serrated Deep-Reef Boarding Axe",
+      "meshes": [
+        "k4_deep_guardian_axe"
+      ]
+    },
+    {
+      "source_mod": "GO",
+      "new_itm": "itm_k4_wh_icebreaker_pick_2h",
+      "display_name": "[K4/WHALE] Iron-Banded Two-Handed Icebreaker Pick",
+      "meshes": [
+        "k4_gothicpickaxe_2h"
+      ]
+    },
+    {
+      "source_mod": "WOV",
+      "new_itm": "itm_k4_wh_flensing_pick_long",
+      "display_name": "[K4/WHALE] Long-Hafted Whaler Ice-Pick",
+      "meshes": [
+        "k4_civilian_pickaxe"
+      ]
+    },
+    {
+      "source_mod": "WOV",
+      "new_itm": "itm_k4_wh_boarding_pick_1h",
+      "display_name": "[K4/WHALE] Forged Whale-Bone Boarding Pick",
+      "meshes": [
+        "k4_war_pick_1"
+      ]
+    },
+    {
+      "source_mod": "WOV",
+      "new_itm": "itm_k4_npc_black_admiral_coat",
+      "display_name": "[K4/WHALE] Blackport Grand Admiral Armored Coat",
+      "meshes": [
+        "k4_pirate_captain_coat"
+      ]
+    },
+    {
+      "source_mod": "WOV",
+      "new_itm": "itm_k4_npc_civ_black_admiral_coat",
+      "display_name": "[K4/WHALE] Blackport Grand Admiral Greatcoat",
+      "meshes": [
+        "k4_pirate_captain_coat"
+      ]
+    },
+    {
+      "source_mod": "WOV",
+      "new_itm": "itm_k4_npc_slate_captain_coat",
+      "display_name": "[K4/WHALE] Storm-Slate Whaling Captain Mail-Coat",
+      "meshes": [
+        "k4_captain_coat_2"
+      ]
+    },
+    {
+      "source_mod": "WOV",
+      "new_itm": "itm_k4_npc_civ_slate_captain_coat",
+      "display_name": "[K4/WHALE] Storm-Slate Admiralty Dress Coat",
+      "meshes": [
+        "k4_captain_coat_2"
+      ]
+    },
+    {
+      "source_mod": "WOV",
+      "new_itm": "itm_k4_npc_navy_captain_coat",
+      "display_name": "[K4/WHALE] Deep-Navy Fleet Captain Brigandine Coat",
+      "meshes": [
+        "k4_captain_coat_3"
+      ]
+    },
+    {
+      "source_mod": "WOV",
+      "new_itm": "itm_k4_npc_civ_navy_captain_coat",
+      "display_name": "[K4/WHALE] Deep-Navy Fleet Officer Coat",
+      "meshes": [
+        "k4_captain_coat_3"
+      ]
+    },
+    {
+      "source_mod": "WOV",
+      "new_itm": "itm_k4_npc_mahogany_captain_coat",
+      "display_name": "[K4/WHALE] Oiled Mahogany Sea-Captain Trenchcoat",
+      "meshes": [
+        "k4_parish_captain"
+      ]
+    },
+    {
+      "source_mod": "WOV",
+      "new_itm": "itm_k4_npc_civ_mahogany_captain_coat",
+      "display_name": "[K4/WHALE] Oiled Mahogany Harbor-Captain Coat",
+      "meshes": [
+        "k4_parish_captain"
+      ]
+    },
+    {
+      "source_mod": "BNW",
+      "new_itm": "itm_k4_npc_baron_frock_coat",
+      "display_name": "[K4/WHALE] Whale-Oil Syndicate Armored Frock Coat",
+      "meshes": [
+        "k4_boer_capt"
+      ]
+    },
+    {
+      "source_mod": "BNW",
+      "new_itm": "itm_k4_npc_civ_baron_frock_coat",
+      "display_name": "[K4/WHALE] Whale-Oil Syndicate Charcoal Frock Coat",
+      "meshes": [
+        "k4_boer_capt"
+      ]
+    },
+    {
+      "source_mod": "BNW",
+      "new_itm": "itm_k4_npc_harbor_overcoat",
+      "display_name": "[K4/WHALE] Weathered Harbor-Master Wool Overcoat",
+      "meshes": [
+        "k4_civ_03"
+      ]
+    },
+    {
+      "source_mod": "WOV",
+      "new_itm": "itm_k4_npc_dagon_crown_helm",
+      "display_name": "[K4/WHALE] Abyssal Sea-Urchin Dagon Crown Helm",
+      "meshes": [
+        "k4_deep_cultist_knight_helmet"
+      ]
+    },
+    {
+      "source_mod": "WOV",
+      "new_itm": "itm_k4_npc_depth_captain_hat",
+      "display_name": "[K4/WHALE] Steel-Lined Depth-Born Captain Tricorne",
+      "meshes": [
+        "k4_depth_born_captain_hat"
+      ]
+    },
+    {
+      "source_mod": "WOV",
+      "new_itm": "itm_k4_npc_civ_depth_captain_hat",
+      "display_name": "[K4/WHALE] Salt-Tattered Whaling Captain Tricorne",
+      "meshes": [
+        "k4_depth_born_captain_hat"
+      ]
+    },
+    {
+      "source_mod": "WOV",
+      "new_itm": "itm_k4_npc_tricorne_a",
+      "display_name": "[K4/WHALE] Reinforced Obsidian Admiral Tricorne",
+      "meshes": [
+        "k4_cultist_tricorne_1"
+      ]
+    },
+    {
+      "source_mod": "WOV",
+      "new_itm": "itm_k4_npc_civ_tricorne_a",
+      "display_name": "[K4/WHALE] Obsidian Admiralty Felt Tricorne",
+      "meshes": [
+        "k4_cultist_tricorne_1"
+      ]
+    },
+    {
+      "source_mod": "WOV",
+      "new_itm": "itm_k4_npc_tricorne_b",
+      "display_name": "[K4/WHALE] Iron-Crowned Innsmouth Sea-Captain Hat",
+      "meshes": [
+        "k4_cultist_tricorne_2"
+      ]
+    },
+    {
+      "source_mod": "WOV",
+      "new_itm": "itm_k4_npc_civ_tricorne_b",
+      "display_name": "[K4/WHALE] Innsmouth High-Crown Sea-Captain Hat",
+      "meshes": [
+        "k4_cultist_tricorne_2"
+      ]
+    },
+    {
+      "source_mod": "BNW",
+      "new_itm": "itm_k4_npc_black_sailor_cap",
+      "display_name": "[K4/WHALE] Blackport Tarred Ribbon Sailor Cap",
+      "meshes": [
+        "k4_bolsh_sailor_hat"
+      ]
+    },
+    {
+      "source_mod": "BNW",
+      "new_itm": "itm_k4_npc_mariner_cap",
+      "display_name": "[K4/WHALE] Northern Fleet Merchant-Mariner Cap",
+      "meshes": [
+        "k4_tzar_sailor"
+      ]
+    },
+    {
+      "source_mod": "BW",
+      "new_itm": "itm_k4_npc_ironclad_waders",
+      "display_name": "[K4/WHALE] Iron-Shod Deep-Sea Captain Waders",
+      "meshes": [
+        "k4_boot15"
+      ]
+    },
+    {
+      "source_mod": "BW",
+      "new_itm": "itm_k4_npc_heavy_deck_boots",
+      "display_name": "[K4/WHALE] Lead-Soled Boarding Deck Boots",
+      "meshes": [
+        "k4_boot8"
+      ]
+    },
+    {
+      "source_mod": "WOV",
+      "new_itm": "itm_k4_lady_gown_obsidian",
+      "display_name": "[K4/WHALE] Innsmouth Sea-Widow Obsidian Gown",
+      "meshes": [
+        "k4_vampire_dress_1"
+      ]
+    },
+    {
+      "source_mod": "WOV",
+      "new_itm": "itm_k4_lady_gown_oxblood",
+      "display_name": "[K4/WHALE] Blackport Velvet Oxblood Gown",
+      "meshes": [
+        "k4_vampire_dress_2"
+      ]
+    },
+    {
+      "source_mod": "WOV",
+      "new_itm": "itm_k4_lady_gown_dagon_black",
+      "display_name": "[K4/WHALE] Esoteric Order Silver-Black Ceremonial Gown",
+      "meshes": [
+        "k4_vampire_dress_3"
+      ]
+    },
+    {
+      "source_mod": "WOV",
+      "new_itm": "itm_k4_lady_gown_dagon_crimson",
+      "display_name": "[K4/WHALE] Deep-Tide Priestess Crimson Gown",
+      "meshes": [
+        "k4_vampire_dress_4"
+      ]
+    },
+    {
+      "source_mod": "VE",
+      "new_itm": "itm_k4_lady_gown_harbor_b",
+      "display_name": "[K4/WHALE] Tihr Admiralty Salon Silk Gown",
+      "meshes": [
+        "k4_court_dress2"
+      ]
+    },
+    {
+      "source_mod": "VE",
+      "new_itm": "itm_k4_lady_gown_harbor_c",
+      "display_name": "[K4/WHALE] Sargoth Whale-Oil Baroness Gown",
+      "meshes": [
+        "k4_court_dress3"
+      ]
+    },
+    {
+      "source_mod": "VE",
+      "new_itm": "itm_k4_lady_gown_harbor_d",
+      "display_name": "[K4/WHALE] Wercheg Fog-Coast Noble Gown",
+      "meshes": [
+        "k4_court_dress4"
+      ]
+    },
+    {
+      "source_mod": "VE",
+      "new_itm": "itm_k4_lady_gown_storm_grey",
+      "display_name": "[K4/WHALE] Storm-Grey Harbor Merchant Lady Dress",
+      "meshes": [
+        "k4_urban_dress3"
+      ]
+    },
+    {
+      "source_mod": "VE",
+      "new_itm": "itm_k4_lady_gown_kelp_green",
+      "display_name": "[K4/WHALE] Kelp-Green Coastal Promenade Dress",
+      "meshes": [
+        "k4_urban_dress4"
+      ]
+    },
+    {
+      "source_mod": "VE",
+      "new_itm": "itm_k4_lady_dress_fisher_a",
+      "display_name": "[K4/WHALE] Sea-Sage Port Fisherwoman Dress",
+      "meshes": [
+        "k4_rural_dress1"
+      ]
+    },
+    {
+      "source_mod": "VE",
+      "new_itm": "itm_k4_lady_dress_fisher_b",
+      "display_name": "[K4/WHALE] Salt-Mist Dockside Wool Dress",
+      "meshes": [
+        "k4_rural_dress2"
+      ]
+    },
+    {
+      "source_mod": "K4_UPGRADE",
+      "new_itm": "itm_k4_wh_light_speargun",
+      "display_name": "[K4/WHALE] Light Pneumatic Deck Speargun",
+      "meshes": [
+        "mini_harpoon_launcher_orig"
+      ]
+    },
+    {
+      "source_mod": "K4_UPGRADE",
+      "new_itm": "itm_k4_wh_deck_arbalest",
+      "display_name": "[K4/WHALE] Brass-Plated Whaler Deck Arbalest",
+      "meshes": [
+        "k4_deck_arbalest"
+      ]
+    },
+    {
+      "source_mod": "K4_UPGRADE",
+      "new_itm": "itm_k4_wh_light_harpoon_bolts",
+      "display_name": "[K4/WHALE] Barbed Deck-Harpoon Bolts",
+      "meshes": [
+        "k4_t3_harpoon_bolt",
+        "k4_umbar_light_quiver"
+      ]
+    },
+    {
+      "source_mod": "K4_UPGRADE",
+      "new_itm": "itm_k4_wh_harpoon_cannon",
+      "display_name": "[K4/WHALE] Pneumatic Winch Whaling Harpoon Cannon",
+      "meshes": [
+        "k4_harpoon_cannon"
+      ]
+    },
+    {
+      "source_mod": "K4_UPGRADE",
+      "new_itm": "itm_k4_wh_harpoon_bolts",
+      "display_name": "[K4/WHALE] Heavy Barbed Whaling Harpoon Bolts",
+      "meshes": [
+        "k4_t4_harpoon_bolt",
+        "k4_umbar_harpoon_quiver"
+      ]
+    },
+    {
+      "source_mod": "K4_UPGRADE",
+      "new_itm": "itm_k4_wh_plank_buckler",
+      "display_name": "[K4/WHALE] Tarred Hull-Plank Dock Buckler",
+      "meshes": [
+        "k4_plank_buckler"
+      ]
+    },
+    {
+      "source_mod": "K4_UPGRADE",
+      "new_itm": "itm_k4_wh_hull_plank_shield",
+      "display_name": "[K4/WHALE] Iron-Strapped Ship-Hull Board Shield",
+      "meshes": [
+        "k4_hull_plank_shield"
+      ]
+    },
+    {
+      "source_mod": "K4_UPGRADE",
+      "new_itm": "itm_k4_wh_iron_bulwark_shield",
+      "display_name": "[K4/WHALE] Notched Ironclad Whaler Bulwark",
+      "meshes": [
+        "k4_iron_bulwark_shield"
+      ]
+    },
+    {
+      "source_mod": "K4_UPGRADE",
+      "new_itm": "itm_k4_wh_black_boiler_shield",
+      "display_name": "[K4/WHALE] Blackened Riveted Boilerplate Shield",
+      "meshes": [
+        "k4_black_boiler_shield"
+      ]
+    },
+    {
+      "source_mod": "K4_UPGRADE",
+      "new_itm": "itm_k4_wh_cthulhu_shield",
+      "display_name": "[K4/WHALE] Abyssal Kraken-Iron Relief Shield",
+      "meshes": [
+        "k4_cthulhu_shield"
+      ]
+    }
+  ]
+}

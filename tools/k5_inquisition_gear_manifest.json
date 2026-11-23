@@ -1,0 +1,741 @@
+{
+  "counts": {
+    "items_total": 62,
+    "textures": 149,
+    "materials": 59,
+    "meshes": 163
+  },
+  "recolored_textures": [
+    [
+      "Shields_Empire_Infantry_B_01.dds",
+      "k5_recol_s4_darken_white_shields_empire_infantry_b_01.dds",
+      "s4_darken_white"
+    ],
+    [
+      "gaap_heavy_shield2.dds",
+      "k5_recol_s2_cross_gaap_heavy_shield2.dds",
+      "s2_cross"
+    ],
+    [
+      "Crusader_Atlas.dds",
+      "k5_recol_armor_charcoal_mithril_crusader_atlas.dds",
+      "armor_charcoal_mithril"
+    ],
+    [
+      "fr_pants_2.dds",
+      "k5_recol_armor_charcoal_mithril_fr_pants_2.dds",
+      "armor_charcoal_mithril"
+    ],
+    [
+      "armor9_executioner.dds",
+      "k5_recol_armor_charcoal_mithril_armor9_executioner.dds",
+      "armor_charcoal_mithril"
+    ],
+    [
+      "armor31_1.dds",
+      "k5_recol_armor_charcoal_mithril_armor31_1.dds",
+      "armor_charcoal_mithril"
+    ],
+    [
+      "armor29.dds",
+      "k5_recol_armor_charcoal_mithril_armor29.dds",
+      "armor_charcoal_mithril"
+    ],
+    [
+      "cloaks_b.dds",
+      "k5_recol_armor_charcoal_mithril_cloaks_b.dds",
+      "armor_charcoal_mithril"
+    ],
+    [
+      "armor_pol_b.dds",
+      "k5_recol_armor_charcoal_mithril_armor_pol_b.dds",
+      "armor_charcoal_mithril"
+    ],
+    [
+      "armor24_white.dds",
+      "k5_recol_armor_charcoal_mithril_armor24_white.dds",
+      "armor_charcoal_mithril"
+    ],
+    [
+      "heraldic_lyrian_plate_surcoat_bg.dds",
+      "k5_recol_armor_charcoal_mithril_heraldic_lyrian_plate_surcoat_bg.dds",
+      "armor_charcoal_mithril"
+    ],
+    [
+      "cape_white_gold.dds",
+      "k5_recol_armor_charcoal_mithril_cape_white_gold.dds",
+      "armor_charcoal_mithril"
+    ],
+    [
+      "Crusader_Atlas_3.dds",
+      "k5_recol_armor_charcoal_mithril_crusader_atlas_3.dds",
+      "armor_charcoal_mithril"
+    ],
+    [
+      "Crusader_Atlas_4.dds",
+      "k5_recol_armor_charcoal_mithril_crusader_atlas_4.dds",
+      "armor_charcoal_mithril"
+    ],
+    [
+      "orden_king_Jerusalem.dds",
+      "k5_recol_armor_charcoal_mithril_orden_king_jerusalem.dds",
+      "armor_charcoal_mithril"
+    ],
+    [
+      "bishop.dds",
+      "k5_recol_armor_charcoal_mithril_bishop.dds",
+      "armor_charcoal_mithril"
+    ],
+    [
+      "new_armour.dds",
+      "k5_recol_armor_charcoal_mithril_new_armour.dds",
+      "armor_charcoal_mithril"
+    ],
+    [
+      "white_milanese.dds",
+      "k5_recol_armor_charcoal_mithril_white_milanese.dds",
+      "armor_charcoal_mithril"
+    ],
+    [
+      "female_clothing_6.dds",
+      "k5_recol_armor_charcoal_mithril_female_clothing_6.dds",
+      "armor_charcoal_mithril"
+    ],
+    [
+      "archer_tripoli_armor_b.dds",
+      "k5_recol_armor_charcoal_mithril_archer_tripoli_armor_b.dds",
+      "armor_charcoal_mithril"
+    ],
+    [
+      "gondor_extra_leather_white.dds",
+      "k5_recol_armor_charcoal_mithril_gondor_extra_leather_white.dds",
+      "armor_charcoal_mithril"
+    ],
+    [
+      "female_clothing_5.dds",
+      "k5_recol_armor_charcoal_mithril_female_clothing_5.dds",
+      "armor_charcoal_mithril"
+    ],
+    [
+      "archer_tripoli_armor_a.dds",
+      "k5_recol_armor_charcoal_mithril_archer_tripoli_armor_a.dds",
+      "armor_charcoal_mithril"
+    ],
+    [
+      "female_clothing_1.dds",
+      "k5_recol_armor_charcoal_mithril_female_clothing_1.dds",
+      "armor_charcoal_mithril"
+    ],
+    [
+      "female_clothing_2.dds",
+      "k5_recol_armor_charcoal_mithril_female_clothing_2.dds",
+      "armor_charcoal_mithril"
+    ],
+    [
+      "hoods.dds",
+      "k5_recol_armor_charcoal_mithril_hoods.dds",
+      "armor_charcoal_mithril"
+    ],
+    [
+      "rivendellarcherhelmet.dds",
+      "k5_recol_armor_charcoal_mithril_rivendellarcherhelmet.dds",
+      "armor_charcoal_mithril"
+    ],
+    [
+      "hat_7.dds",
+      "k5_recol_armor_charcoal_mithril_hat_7.dds",
+      "armor_charcoal_mithril"
+    ]
+  ],
+  "shader_rewrites": {
+    "specular_shader_noskin_bump_high_Instanced -> specular_shader": 5,
+    "specular_shader_skin_bump_high -> specular_shader": 3,
+    "specular_shader_bump -> standart_shader_nobump_nospec": 1,
+    "specular_shader_bump -> specular_shader": 1,
+    "specular_shader_noskin_bump_high -> specular_shader": 1,
+    "specular_shader_skin_bump_high -> specular_shader_skin": 19,
+    "specular_shader_noskin_bump_high -> specular_shader_skin": 3,
+    "specular_shader_noskin_bump_high_Instanced -> specular_shader_skin": 2,
+    "specular_shader_bump_Instanced -> specular_shader_skin": 1,
+    "specular_shader_skin_bump -> specular_shader_skin": 1,
+    "specular_shader -> specular_shader_skin": 2,
+    "specular_shader_skin_bump_high -> standart_shader_skin_nobump_nospec": 1,
+    "standart_shader_bump_nospec_high -> standart_shader_nobump_nospec": 1
+  },
+  "items": [
+    {
+      "source_mod": "WOV",
+      "new_itm": "itm_k5_inq_crusader_xbow",
+      "display_name": "[K5/SALEM] Salem Salt-Quenched Light Crossbow",
+      "recolor": "none",
+      "meshes": [
+        "k5_crusaders_crossbows_b"
+      ]
+    },
+    {
+      "source_mod": "POP",
+      "new_itm": "itm_k5_inq_iron_crossbow",
+      "display_name": "[K5/SALEM] Blackwood Steel-Prod Crossbow",
+      "recolor": "none",
+      "meshes": [
+        "k5_snouz_crossbow_a"
+      ]
+    },
+    {
+      "source_mod": "WOV",
+      "new_itm": "itm_k5_inq_death_warden_xbow",
+      "display_name": "[K5/SALEM] Death-Warden Heavy Steel Crossbow",
+      "recolor": "none",
+      "meshes": [
+        "k5_death_warden_crossbow"
+      ]
+    },
+    {
+      "source_mod": "WOV",
+      "new_itm": "itm_k5_inq_vh_arbalest",
+      "display_name": "[K5/SALEM] Silver-Limb Witch-Hunter Arbalest",
+      "recolor": "none",
+      "meshes": [
+        "k5_vampire_hunter_arbalest"
+      ]
+    },
+    {
+      "source_mod": "POP",
+      "new_itm": "itm_k5_inq_mettenheim_arbalest",
+      "display_name": "[K5/SALEM] Inquisition Cranequin Siege Arbalest",
+      "recolor": "none",
+      "meshes": [
+        "k5_xenoargh_arbalest"
+      ]
+    },
+    {
+      "source_mod": "PER",
+      "new_itm": "itm_k5_inq_van_helsing_xbow",
+      "display_name": "[K5/SALEM] Solomon Rotary-Drum Hunter Crossbow",
+      "recolor": "none",
+      "meshes": [
+        "k5_van_helsing_crossbow_01"
+      ]
+    },
+    {
+      "source_mod": "WOV",
+      "new_itm": "itm_k5_inq_silver_moon_rifle",
+      "display_name": "[K5/SALEM] Salem Saint-Silver Long Hunter Rifle",
+      "recolor": "none",
+      "meshes": [
+        "k5_wight_rifle"
+      ]
+    },
+    {
+      "source_mod": "WOV",
+      "new_itm": "itm_k5_inq_salt_bolts",
+      "display_name": "[K5/SALEM] Salt-Quenched Inquisition Bolts",
+      "recolor": "none",
+      "meshes": [
+        "k5_crusade_bolt",
+        "k5_crusade_bolt",
+        "k5_crusade_bolt_bag",
+        "k5_crusade_bolt_bag"
+      ]
+    },
+    {
+      "source_mod": "WOV",
+      "new_itm": "itm_k5_inq_heavy_salt_bolts",
+      "display_name": "[K5/SALEM] Blackwood Nitre-Piercing Heavy Bolts",
+      "recolor": "none",
+      "meshes": [
+        "k5_crusade_bolt_heavy",
+        "k5_crusade_bolt_heavy",
+        "k5_crusade_bolt_bag_heavy",
+        "k5_crusade_bolt_bag_heavy"
+      ]
+    },
+    {
+      "source_mod": "WOV",
+      "new_itm": "itm_k5_inq_silver_bolts",
+      "display_name": "[K5/SALEM] Consecrated Pure-Silver Hunter Bolts",
+      "recolor": "none",
+      "meshes": [
+        "k5_silver_bolt",
+        "k5_silver_bolt",
+        "k5_silver_bolts_bag",
+        "k5_silver_bolts_bag"
+      ]
+    },
+    {
+      "source_mod": "WOV",
+      "new_itm": "itm_k5_inq_master_silver_bolts",
+      "display_name": "[K5/SALEM] Solomon Master Mithril-Tipped Bolts",
+      "recolor": "none",
+      "meshes": [
+        "k5_crusade_bolt_heavy_pierce",
+        "k5_crusade_bolt_heavy_pierce",
+        "k5_crusade_bolt_bag_heavy_pierce",
+        "k5_crusade_bolt_bag_heavy_pierce"
+      ]
+    },
+    {
+      "source_mod": "WOV",
+      "new_itm": "itm_k5_inq_silver_bullets",
+      "display_name": "[K5/SALEM] Consecrated Pure-Silver Rifle Shot",
+      "recolor": "none",
+      "meshes": [
+        "k5_bullet_bag_silver"
+      ]
+    },
+    {
+      "source_mod": "WOV",
+      "new_itm": "itm_k5_inq_chapel_board_shield",
+      "display_name": "[K5/SALEM] Blackwood Chapel Board Shield",
+      "recolor": "s4_darken_white",
+      "meshes": [
+        "k5_church_shield"
+      ]
+    },
+    {
+      "source_mod": "WOV",
+      "new_itm": "itm_k5_inq_blackwood_pavise",
+      "display_name": "[K5/SALEM] Iron-Rimmed Blackwood Pavise",
+      "recolor": "none",
+      "meshes": [
+        "k5_drakenheir_haunt_shield"
+      ]
+    },
+    {
+      "source_mod": "WOV",
+      "new_itm": "itm_k5_inq_cross_board_shield",
+      "display_name": "[K5/SALEM] Silver-Cross Inquisition Board Shield",
+      "recolor": "s2_cross",
+      "meshes": [
+        "k5_cultist_shield_hvy"
+      ]
+    },
+    {
+      "source_mod": "WOV",
+      "new_itm": "itm_k5_inq_black_iron_shield",
+      "display_name": "[K5/SALEM] Nitre-Forged Black Steel Shield",
+      "recolor": "none",
+      "meshes": [
+        "k5_ralia_steel_shield_black"
+      ]
+    },
+    {
+      "source_mod": "WOV",
+      "new_itm": "itm_k5_inq_st_raban_tower_shield",
+      "display_name": "[K5/SALEM] Saint-Raban Obsidian Tower Pavise",
+      "recolor": "none",
+      "meshes": [
+        "k5_gondor_tower_shield"
+      ]
+    },
+    {
+      "source_mod": "PER",
+      "new_itm": "itm_k5_inq_relief_steel_pavise",
+      "display_name": "[K5/SALEM] Silver-Relief Cathedral Steel Pavise",
+      "recolor": "none",
+      "meshes": [
+        "k5_spak_pavise_1"
+      ]
+    },
+    {
+      "source_mod": "SRML",
+      "new_itm": "itm_k5_inq_silver_engraved_pavise",
+      "display_name": "[K5/SALEM] Engraved Iron-Frame Fortress Pavise",
+      "recolor": "none",
+      "meshes": [
+        "k5_ai_ding_gang_qiang_dun"
+      ]
+    },
+    {
+      "source_mod": "PER",
+      "new_itm": "itm_k5_inq_solomon_cross_shield",
+      "display_name": "[K5/SALEM] Solomon Black-Mithril Cross Shield",
+      "recolor": "none",
+      "meshes": [
+        "k5_spak_knightsh"
+      ]
+    },
+    {
+      "source_mod": "WOV",
+      "new_itm": "itm_k5_inq_pendulum_greataxe",
+      "display_name": "[K5/SALEM] The Pendulum Executioner Greataxe",
+      "recolor": "none",
+      "meshes": [
+        "k5_mackie_pendulum_axe"
+      ]
+    },
+    {
+      "source_mod": "WOV",
+      "new_itm": "itm_k5_inq_salem_halberd_a",
+      "display_name": "[K5/SALEM] Salem Crimson-Haft Discipline Halberd",
+      "recolor": "none",
+      "meshes": [
+        "k5_rrr_halberd1"
+      ]
+    },
+    {
+      "source_mod": "WOV",
+      "new_itm": "itm_k5_inq_salem_halberd_b",
+      "display_name": "[K5/SALEM] Inquisition Spiked Long Halberd",
+      "recolor": "none",
+      "meshes": [
+        "k5_rrr_halberd3"
+      ]
+    },
+    {
+      "source_mod": "WOV",
+      "new_itm": "itm_k5_inq_salem_glaive_halberd",
+      "display_name": "[K5/SALEM] Pyre-Iron Heavy Execution Glaive",
+      "recolor": "none",
+      "meshes": [
+        "k5_rrr_halberd5"
+      ]
+    },
+    {
+      "source_mod": "WOV",
+      "new_itm": "itm_k5_inq_nitre_lucerne_hammer",
+      "display_name": "[K5/SALEM] Nitre-Mine Armor-Piercing Polehammer",
+      "recolor": "none",
+      "meshes": [
+        "k5_rrr_polehammer1"
+      ]
+    },
+    {
+      "source_mod": "WOV",
+      "new_itm": "itm_k5_inq_blackwood_heavy_halberd",
+      "display_name": "[K5/SALEM] Blackwood Abbey Swiss Halberd",
+      "recolor": "none",
+      "meshes": [
+        "k5_luc_swiss_halberd"
+      ]
+    },
+    {
+      "source_mod": "WOV",
+      "new_itm": "itm_k5_inq_inquisitor_execution_axe",
+      "display_name": "[K5/SALEM] Twin-Edge Silver Executioner Poleaxe",
+      "recolor": "none",
+      "meshes": [
+        "k5_executioner_axe"
+      ]
+    },
+    {
+      "source_mod": "PER",
+      "new_itm": "itm_k5_inq_silver_wing_partisan",
+      "display_name": "[K5/SALEM] Consecrated Silver-Wing Partisan",
+      "recolor": "none",
+      "meshes": [
+        "k5_partisan_no1"
+      ]
+    },
+    {
+      "source_mod": "PER",
+      "new_itm": "itm_k5_inq_anti_cavalry_pike",
+      "display_name": "[K5/SALEM] Salem Anti-Cavalry Obsidian Pike",
+      "recolor": "none",
+      "meshes": [
+        "k5_swiss_pike_1"
+      ]
+    },
+    {
+      "source_mod": "TLD",
+      "new_itm": "itm_k5_inq_puritan_billhook",
+      "display_name": "[K5/SALEM] Watchman's Hooked Discipline Bill",
+      "recolor": "none",
+      "meshes": [
+        "k5_dale_billhook"
+      ]
+    },
+    {
+      "source_mod": "WOV",
+      "new_itm": "itm_k5_inq_puritan_masked_hat_a",
+      "display_name": "[K5/SALEM] Salem Masked Puritan Buckle Hat",
+      "recolor": "none",
+      "meshes": [
+        "k5_blackhat1_mask",
+        "k5_blackhat1_mask_inv"
+      ]
+    },
+    {
+      "source_mod": "WOV",
+      "new_itm": "itm_k5_inq_puritan_masked_hat_b",
+      "display_name": "[K5/SALEM] Tall-Crown Masked Witch-Hunter Hat",
+      "recolor": "none",
+      "meshes": [
+        "k5_witch_hunter_hat",
+        "k5_witch_hunter_hat_inv"
+      ]
+    },
+    {
+      "source_mod": "WOV",
+      "new_itm": "itm_k5_inq_winged_iron_sallet",
+      "display_name": "[K5/SALEM] Silver-Winged Inquisition Sallet",
+      "recolor": "none",
+      "meshes": [
+        "k5_inquisition_guard_sallet"
+      ]
+    },
+    {
+      "source_mod": "WOV",
+      "new_itm": "itm_k5_inq_ascetic_black_garb",
+      "display_name": "[K5/SALEM] Charcoal Ascetic Salt-Miner Habit",
+      "recolor": "armor_charcoal_mithril",
+      "meshes": [
+        "k5_church_novice_2"
+      ]
+    },
+    {
+      "source_mod": "WOV",
+      "new_itm": "itm_k5_inq_executioner_coat",
+      "display_name": "[K5/SALEM] Smoky-Ash Church Executioner Coat",
+      "recolor": "armor_charcoal_mithril",
+      "meshes": [
+        "k5_church_executioner"
+      ]
+    },
+    {
+      "source_mod": "WOV",
+      "new_itm": "itm_k5_inq_nitre_halfplate",
+      "display_name": "[K5/SALEM] Charcoal-Steel Inquisition Half-Plate",
+      "recolor": "armor_charcoal_mithril",
+      "meshes": [
+        "k5_inquisition_guard"
+      ]
+    },
+    {
+      "source_mod": "WOV",
+      "new_itm": "itm_k5_inq_solomon_inquisitor_plate",
+      "display_name": "[K5/SALEM] Solomon Dark-Mithril Templar Plate",
+      "recolor": "armor_charcoal_mithril",
+      "meshes": [
+        "k5_church_paladin"
+      ]
+    },
+    {
+      "source_mod": "WOV",
+      "new_itm": "itm_k5_lady_battle_sister_habit",
+      "display_name": "[K5/SALEM] Salem Convent Discipline Sister Habit",
+      "recolor": "armor_charcoal_mithril",
+      "meshes": [
+        "k5_battle_sister"
+      ]
+    },
+    {
+      "source_mod": "WOV",
+      "new_itm": "itm_k5_lady_abbess_black_gown",
+      "display_name": "[K5/SALEM] Blackwood Abbey Abbess Black Habit",
+      "recolor": "armor_charcoal_mithril",
+      "meshes": [
+        "k5_church_hunter_black_female"
+      ]
+    },
+    {
+      "source_mod": "WOV",
+      "new_itm": "itm_k5_lady_convent_scholar_gown",
+      "display_name": "[K5/SALEM] Smoky-Ash Cloister Scholar Gown",
+      "recolor": "armor_charcoal_mithril",
+      "meshes": [
+        "k5_church_hunter_white_female"
+      ]
+    },
+    {
+      "source_mod": "WOV",
+      "new_itm": "itm_k5_lady_puritan_dress_a",
+      "display_name": "[K5/SALEM] Salem Austere Charcoal Noble Gown",
+      "recolor": "armor_charcoal_mithril",
+      "meshes": [
+        "k5_rich_dress_3"
+      ]
+    },
+    {
+      "source_mod": "WOV",
+      "new_itm": "itm_k5_lady_puritan_dress_b",
+      "display_name": "[K5/SALEM] Veluca Puritan Matron Dark Dress",
+      "recolor": "armor_charcoal_mithril",
+      "meshes": [
+        "k5_dress_1"
+      ]
+    },
+    {
+      "source_mod": "WOV",
+      "new_itm": "itm_k5_lady_puritan_dress_c",
+      "display_name": "[K5/SALEM] Jelkala Convent Devout Wool Dress",
+      "recolor": "armor_charcoal_mithril",
+      "meshes": [
+        "k5_dress_2"
+      ]
+    },
+    {
+      "source_mod": "WOV",
+      "new_itm": "itm_k5_lady_sister_veil_a",
+      "display_name": "[K5/SALEM] Salem Convent Black Nun Wimple",
+      "recolor": "armor_charcoal_mithril",
+      "meshes": [
+        "k5_battle_sister_hairdress"
+      ]
+    },
+    {
+      "source_mod": "WOV",
+      "new_itm": "itm_k5_lady_convent_hood_black",
+      "display_name": "[K5/SALEM] Blackwood Abbey Mourning Hood",
+      "recolor": "none",
+      "meshes": [
+        "k5_church_hunter_hood_black"
+      ]
+    },
+    {
+      "source_mod": "WOV",
+      "new_itm": "itm_k5_lady_monastic_veil",
+      "display_name": "[K5/SALEM] Cloister Scholar Dark Monastic Veil",
+      "recolor": "armor_charcoal_mithril",
+      "meshes": [
+        "k5_spearsage_hood"
+      ]
+    },
+    {
+      "source_mod": "LAB_FREE",
+      "new_itm": "itm_k5_inq_theocracy_sniper",
+      "display_name": "[K5/SALEM] Salem Theocracy Sanctified Rifle",
+      "recolor": "none",
+      "meshes": [
+        "bw_sp_metford_sniper_throd"
+      ]
+    },
+    {
+      "source_mod": "LAB_FREE",
+      "new_itm": "itm_k5_inq_six_barrel_carbine",
+      "display_name": "[K5/SALEM] Solomon Six-Barrel Silver Carbine",
+      "recolor": "none",
+      "meshes": [
+        "gothic_hv_EM_Repeater_Handgun"
+      ]
+    },
+    {
+      "source_mod": "K5_NPC_CLONE",
+      "new_itm": "itm_k5_npc_battle_church_guard_1",
+      "display_name": "[K5/SALEM] High Inquisitor Cathedral Plate I",
+      "recolor": "reused",
+      "meshes": [
+        "bw_sp_throd_church_guard_1"
+      ]
+    },
+    {
+      "source_mod": "K5_NPC_CLONE",
+      "new_itm": "itm_k5_npc_battle_church_guard_2",
+      "display_name": "[K5/SALEM] High Inquisitor Cathedral Plate II",
+      "recolor": "reused",
+      "meshes": [
+        "bw_sp_throd_church_guard_2"
+      ]
+    },
+    {
+      "source_mod": "K5_NPC_CLONE",
+      "new_itm": "itm_k5_npc_battle_church_guard_3",
+      "display_name": "[K5/SALEM] Grand Inquisitor Relic Plate",
+      "recolor": "reused",
+      "meshes": [
+        "bw_sp_throd_church_guard_3"
+      ]
+    },
+    {
+      "source_mod": "K5_NPC_CLONE",
+      "new_itm": "itm_k5_npc_battle_armored_robe_1",
+      "display_name": "[K5/SALEM] Witch-Hunter Armored Cassock I",
+      "recolor": "reused",
+      "meshes": [
+        "bw_sp_throd_robe_armoured_heavy_1"
+      ]
+    },
+    {
+      "source_mod": "K5_NPC_CLONE",
+      "new_itm": "itm_k5_npc_battle_armored_robe_2",
+      "display_name": "[K5/SALEM] Witch-Hunter Armored Cassock II",
+      "recolor": "reused",
+      "meshes": [
+        "bw_sp_throd_robe_armoured_heavy_2"
+      ]
+    },
+    {
+      "source_mod": "K5_NPC_CLONE",
+      "new_itm": "itm_k5_npc_battle_masked_hat_a",
+      "display_name": "[K5/SALEM] Steel-Lined Masked Puritan Hat",
+      "recolor": "reused",
+      "meshes": [
+        "k5_blackhat1_mask",
+        "k5_blackhat1_mask_inv"
+      ]
+    },
+    {
+      "source_mod": "K5_NPC_CLONE",
+      "new_itm": "itm_k5_npc_battle_masked_hat_b",
+      "display_name": "[K5/SALEM] Steel-Lined Tall Masked Witch-Hunter Hat",
+      "recolor": "reused",
+      "meshes": [
+        "k5_witch_hunter_hat",
+        "k5_witch_hunter_hat_inv"
+      ]
+    },
+    {
+      "source_mod": "K5_NPC_CLONE",
+      "new_itm": "itm_k5_npc_battle_master_hat",
+      "display_name": "[K5/SALEM] Iron-Brimmed Grand Witch-Hunter Hat",
+      "recolor": "reused",
+      "meshes": [
+        "gothic_hv_EM_witchhunterhat"
+      ]
+    },
+    {
+      "source_mod": "K5_NPC_CLONE",
+      "new_itm": "itm_k5_npc_battle_iron_greaves",
+      "display_name": "[K5/SALEM] Iron-Shod Inquisitor Heavy Greaves",
+      "recolor": "reused",
+      "meshes": [
+        "inns_pc_zona_engineer_h_boots"
+      ]
+    },
+    {
+      "source_mod": "K5_NPC_CLONE",
+      "new_itm": "itm_k5_npc_civ_executioner_coat",
+      "display_name": "[K5/SALEM] Salem Hall Executioner Cassock",
+      "recolor": "reused",
+      "meshes": [
+        "k5_church_executioner"
+      ]
+    },
+    {
+      "source_mod": "K5_NPC_CLONE",
+      "new_itm": "itm_k5_npc_civ_hunter_frock",
+      "display_name": "[K5/SALEM] Puritan Magistrate Long Frock",
+      "recolor": "reused",
+      "meshes": [
+        "gothic_hv_Marshal_cazabruja"
+      ]
+    },
+    {
+      "source_mod": "K5_NPC_CLONE",
+      "new_itm": "itm_k5_npc_civ_master_hat",
+      "display_name": "[K5/SALEM] Grand Magistrate High-Crown Hat",
+      "recolor": "reused",
+      "meshes": [
+        "gothic_hv_EM_witchhunterhat"
+      ]
+    },
+    {
+      "source_mod": "K5_NPC_CLONE",
+      "new_itm": "itm_k5_npc_civ_buckle_hat",
+      "display_name": "[K5/SALEM] Salem Council Puritan Buckle Hat",
+      "recolor": "reused",
+      "meshes": [
+        "gothic_hv_witchhunt"
+      ]
+    },
+    {
+      "source_mod": "K5_NPC_CLONE",
+      "new_itm": "itm_k5_npc_civ_inquisitor_hat",
+      "display_name": "[K5/SALEM] Blackwood Elder Wide-Brim Hat",
+      "recolor": "reused",
+      "meshes": [
+        "gothic_hv_Marshal_cazagorro"
+      ]
+    }
+  ]
+}

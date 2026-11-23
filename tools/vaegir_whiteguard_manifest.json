@@ -1,0 +1,723 @@
+{
+  "counts": {
+    "items_total": 86,
+    "textures": 136,
+    "materials": 98,
+    "meshes": 195
+  },
+  "shader_rewrites": {
+    "nospecular_shader_noskin_bump_high -> specular_shader_skin": 13,
+    "nospecular_shader_skin_bump_high -> standart_shader_skin_nobump_nospec": 2,
+    "nospecular_shader_noskin_bump_high -> standart_shader_skin_nobump_nospec": 8,
+    "nospecular_shader_skin_bump_high -> specular_shader_skin": 1,
+    "tex_mul_color_alpha -> standart_shader_skin_nobump_nospec": 18,
+    "nospecular_shader_noskin_bump_high -> specular_shader": 5,
+    "tex_mul_color_alpha -> standart_shader_nobump_nospec": 27,
+    "standart_shader_skin_bump_nospec_high -> specular_shader": 3,
+    "specular_shader_noskin_bump_high -> specular_shader": 4,
+    "specular_shader_skin_bump_high -> specular_shader_skin": 1,
+    "specular_shader_noskin_bump_high_Instanced -> specular_shader_skin_bump_high": 1,
+    "specular_shader_noskin_bump_high_Instanced -> specular_shader_skin": 1,
+    "specular_shader_noskin_bump_high_Instanced -> specular_shader": 2,
+    "standart_shader_skin_bump_nospec_high -> standart_shader_nobump_nospec": 1,
+    "nospecular_shader_noskin_bump_high -> standart_shader_nobump_nospec": 1
+  },
+  "items": [
+    {
+      "source_mod": "CWR",
+      "new_itm": "itm_vaeg_wg_volunteer",
+      "display_name": "[VAEG/WG] White Volunteer Tunic",
+      "meshes": [
+        "vaeg_wa_volunteer"
+      ]
+    },
+    {
+      "source_mod": "CWR",
+      "new_itm": "itm_vaeg_wg_pvt_coat",
+      "display_name": "[VAEG/WG] White-Guard Soldier Coat",
+      "meshes": [
+        "vaeg_wa_inf_pvt"
+      ]
+    },
+    {
+      "source_mod": "CWR",
+      "new_itm": "itm_vaeg_wg_veteran_coat",
+      "display_name": "[VAEG/WG] White-Guard Veteran Coat",
+      "meshes": [
+        "vaeg_wa_veteran"
+      ]
+    },
+    {
+      "source_mod": "CWR",
+      "new_itm": "itm_vaeg_wg_kornilov_sgt",
+      "display_name": "[VAEG/WG] Kornilov Shock-Regiment Coat",
+      "meshes": [
+        "vaeg_wa_inf_fw_kornil"
+      ]
+    },
+    {
+      "source_mod": "CWR",
+      "new_itm": "itm_vaeg_wg_kornilov_coat",
+      "display_name": "[VAEG/WG] Kornilov Officer Greatcoat",
+      "meshes": [
+        "vaeg_gen_kornilov"
+      ]
+    },
+    {
+      "source_mod": "CWR",
+      "new_itm": "itm_vaeg_wg_markov_coat",
+      "display_name": "[VAEG/WG] Markov Black-Coat Uniform",
+      "meshes": [
+        "vaeg_gen_markov"
+      ]
+    },
+    {
+      "source_mod": "CWR",
+      "new_itm": "itm_vaeg_wg_drozd_coat",
+      "display_name": "[VAEG/WG] Drozdovsky Crimson-Trim Uniform",
+      "meshes": [
+        "vaeg_gen_drozd"
+      ]
+    },
+    {
+      "source_mod": "CWR",
+      "new_itm": "itm_vaeg_wg_wrangel_coat",
+      "display_name": "[VAEG/WG] Black Baron Cossack Greatcoat",
+      "meshes": [
+        "vaeg_gen_wrangel"
+      ]
+    },
+    {
+      "source_mod": "CWR",
+      "new_itm": "itm_vaeg_wg_kolchak_coat",
+      "display_name": "[VAEG/WG] Supreme Ruler Winter Overcoat",
+      "meshes": [
+        "vaeg_wa_kolchak"
+      ]
+    },
+    {
+      "source_mod": "CWR",
+      "new_itm": "itm_vaeg_wg_dragoon_coat",
+      "display_name": "[VAEG/WG] Cossack Dragoon Tunic",
+      "meshes": [
+        "vaeg_wa_cav_dragoon"
+      ]
+    },
+    {
+      "source_mod": "CWR",
+      "new_itm": "itm_vaeg_wg_rotm_coat",
+      "display_name": "[VAEG/WG] Rittmeister Cavalry Uniform",
+      "meshes": [
+        "vaeg_wa_cav_s_rotm"
+      ]
+    },
+    {
+      "source_mod": "CWR",
+      "new_itm": "itm_vaeg_wg_colonel_coat",
+      "display_name": "[VAEG/WG] Carpathian Cherkeska Coat",
+      "meshes": [
+        "vaeg_wa_cav_colonel"
+      ]
+    },
+    {
+      "source_mod": "CWR",
+      "new_itm": "itm_vaeg_wg_general_coat",
+      "display_name": "[VAEG/WG] White-Guard General Uniform",
+      "meshes": [
+        "vaeg_wa_general"
+      ]
+    },
+    {
+      "source_mod": "CWR",
+      "new_itm": "itm_vaeg_papakha_black",
+      "display_name": "[VAEG/WG] Black Cossack Papakha",
+      "meshes": [
+        "vaeg_wa_papakha"
+      ]
+    },
+    {
+      "source_mod": "CWR",
+      "new_itm": "itm_vaeg_papakha_colonel",
+      "display_name": "[VAEG/WG] Officer White-Crown Papakha",
+      "meshes": [
+        "vaeg_wa_papakha_white"
+      ]
+    },
+    {
+      "source_mod": "CWR",
+      "new_itm": "itm_vaeg_kubanka_white",
+      "display_name": "[VAEG/WG] White-Guard Kubanka",
+      "meshes": [
+        "vaeg_kubanka_white"
+      ]
+    },
+    {
+      "source_mod": "CWR",
+      "new_itm": "itm_vaeg_kubanka_black",
+      "display_name": "[VAEG/WG] Black-Astrakhan Kubanka",
+      "meshes": [
+        "vaeg_kubanka_01"
+      ]
+    },
+    {
+      "source_mod": "CWR",
+      "new_itm": "itm_vaeg_kubanka_gray",
+      "display_name": "[VAEG/WG] Tundra Grey Kubanka",
+      "meshes": [
+        "vaeg_kubanka"
+      ]
+    },
+    {
+      "source_mod": "CWR",
+      "new_itm": "itm_vaeg_hetman_papakha",
+      "display_name": "[VAEG/WG] Boyar Hetman Fur Papakha",
+      "meshes": [
+        "vaeg_hetman_papakha"
+      ]
+    },
+    {
+      "source_mod": "CWR",
+      "new_itm": "itm_vaeg_markov_cap",
+      "display_name": "[VAEG/WG] Markov Black-Crown Peaked Cap",
+      "meshes": [
+        "vaeg_wa_fura_markov"
+      ]
+    },
+    {
+      "source_mod": "CWR",
+      "new_itm": "itm_vaeg_rotm_cap",
+      "display_name": "[VAEG/WG] White-Guard Cavalry Peaked Cap",
+      "meshes": [
+        "vaeg_wa_fura_rotm"
+      ]
+    },
+    {
+      "source_mod": "CWR",
+      "new_itm": "itm_vaeg_cossack_cap",
+      "display_name": "[VAEG/WG] Cossack Field Visor Cap",
+      "meshes": [
+        "vaeg_merc_kazak_fura"
+      ]
+    },
+    {
+      "source_mod": "CWR",
+      "new_itm": "itm_vaeg_mosin_rifle",
+      "display_name": "[VAEG/WG] Mosin-Nagant M1891/1910 Rifle",
+      "meshes": [
+        "vaeg_mosin_a",
+        "vaeg_mosin_a_inv"
+      ]
+    },
+    {
+      "source_mod": "CWR",
+      "new_itm": "itm_vaeg_mosin_bayonet",
+      "display_name": "[VAEG/WG] Mosin M1891/1910 Bayoneted Rifle",
+      "meshes": [
+        "vaeg_mos_bay_1910"
+      ]
+    },
+    {
+      "source_mod": "CWR",
+      "new_itm": "itm_vaeg_mosin_carbine",
+      "display_name": "[VAEG/WG] Mosin M1907 Dragoon Carbine",
+      "meshes": [
+        "vaeg_mosin_cav",
+        "vaeg_mosin_cav_inv"
+      ]
+    },
+    {
+      "source_mod": "CWR",
+      "new_itm": "itm_vaeg_nagant_revolver",
+      "display_name": "[VAEG/WG] Nagant M1895 7-Shot Revolver",
+      "meshes": [
+        "vaeg_nagant"
+      ]
+    },
+    {
+      "source_mod": "CWR",
+      "new_itm": "itm_vaeg_shashka_1881",
+      "display_name": "[VAEG/WG] Cossack M1881 Shashka Sabre",
+      "meshes": [
+        "vaeg_shashka_1881"
+      ]
+    },
+    {
+      "source_mod": "BE",
+      "new_itm": "itm_vaeg_rifle_ammo",
+      "display_name": "[VAEG/WG] 7.62x54mmR Brass Cartridges",
+      "meshes": [
+        "vaeg_belt_ammo",
+        "vaeg_bullet_projectile",
+        "vaeg_belt_ammo",
+        "vaeg_belt_ammo"
+      ]
+    },
+    {
+      "source_mod": "BW",
+      "new_itm": "itm_vaeg_cossack_horse_1",
+      "display_name": "[VAEG/WG] Tundra Don Bay Charger",
+      "meshes": [
+        "vaeg_entenaii_horse_1"
+      ]
+    },
+    {
+      "source_mod": "BW",
+      "new_itm": "itm_vaeg_cossack_horse_2",
+      "display_name": "[VAEG/WG] Steppe Black-Mane Courser",
+      "meshes": [
+        "vaeg_trezzo_horse_2"
+      ]
+    },
+    {
+      "source_mod": "PC",
+      "new_itm": "itm_vaeg_metz_charger_1",
+      "display_name": "[VAEG/MZ] Metzengerstein Coal-Iron Steed",
+      "meshes": [
+        "vaeg_mordor_warhorse01"
+      ]
+    },
+    {
+      "source_mod": "PC",
+      "new_itm": "itm_vaeg_metz_charger_2",
+      "display_name": "[VAEG/MZ] Metzengerstein Hellfire Demon Steed",
+      "meshes": [
+        "vaeg_mordor_warhorse02"
+      ]
+    },
+    {
+      "source_mod": "PC",
+      "new_itm": "itm_vaeg_metz_charger_3",
+      "display_name": "[VAEG/MZ] Metzengerstein Crimson-Iron Panzer",
+      "meshes": [
+        "vaeg_metz_panzer_charger"
+      ]
+    },
+    {
+      "source_mod": "CWR",
+      "new_itm": "itm_vaeg_cossack_tunic",
+      "display_name": "[VAEG/WG] Don Cossack Field Gymnasterka",
+      "meshes": [
+        "vaeg_merc_kazak"
+      ]
+    },
+    {
+      "source_mod": "CWR",
+      "new_itm": "itm_vaeg_cossack_uryadnik",
+      "display_name": "[VAEG/WG] Cossack Uryadnik Coat",
+      "meshes": [
+        "vaeg_wa_cav_j_uryad"
+      ]
+    },
+    {
+      "source_mod": "CWR",
+      "new_itm": "itm_vaeg_black_cossack",
+      "display_name": "[VAEG/WG] Black-Cherkeska Cossack Coat",
+      "meshes": [
+        "vaeg_unr_black_kozak"
+      ]
+    },
+    {
+      "source_mod": "CWR",
+      "new_itm": "itm_vaeg_hetman_cherkeska",
+      "display_name": "[VAEG/WG] Black-Guard Hetman Cherkeska",
+      "meshes": [
+        "vaeg_hetman_uniform"
+      ]
+    },
+    {
+      "source_mod": "CWR",
+      "new_itm": "itm_vaeg_wg_trench_black",
+      "display_name": "[VAEG/WG] White-Guard Storm Trench Coat",
+      "meshes": [
+        "vaeg_trench_coat_black"
+      ]
+    },
+    {
+      "source_mod": "IT",
+      "new_itm": "itm_vaeg_boyar_lamellar",
+      "display_name": "[VAEG/MZ] Carpathian Boyar Lamellar Coat",
+      "meshes": [
+        "vaeg_rus_lamellar_a"
+      ]
+    },
+    {
+      "source_mod": "IT",
+      "new_itm": "itm_vaeg_boyar_heavy_mail",
+      "display_name": "[VAEG/MZ] Boyar Heavy Hauberk Coat",
+      "meshes": [
+        "vaeg_rus_heavy_mail"
+      ]
+    },
+    {
+      "source_mod": "IT",
+      "new_itm": "itm_vaeg_litchina_helm",
+      "display_name": "[VAEG/MZ] Carpathian Litchina Iron-Mask Shishak",
+      "meshes": [
+        "vaeg_litchina_helm"
+      ]
+    },
+    {
+      "source_mod": "IT",
+      "new_itm": "itm_vaeg_boyar_mask_helm",
+      "display_name": "[VAEG/MZ] Boyar Visored Iron-Mask Helm",
+      "meshes": [
+        "vaeg_byz_helmet_mask"
+      ]
+    },
+    {
+      "source_mod": "CWR",
+      "new_itm": "itm_vaeg_adrian_helm",
+      "display_name": "[VAEG/WG] White-Guard M1916 Steel Adrian",
+      "meshes": [
+        "vaeg_adrian_helm"
+      ]
+    },
+    {
+      "source_mod": "CWR",
+      "new_itm": "itm_vaeg_kuchma_fur",
+      "display_name": "[VAEG/WG] Cossack Tall Astrakhan Kuchma",
+      "meshes": [
+        "vaeg_unr_kuchma"
+      ]
+    },
+    {
+      "source_mod": "CWR",
+      "new_itm": "itm_vaeg_papakha_black_fur",
+      "display_name": "[VAEG/WG] Steppe Cossack Rough Papakha",
+      "meshes": [
+        "vaeg_papakha_bas"
+      ]
+    },
+    {
+      "source_mod": "CWR",
+      "new_itm": "itm_vaeg_serf_puttees",
+      "display_name": "[VAEG/WG] Tundra Felt Puttees",
+      "meshes": [
+        "vaeg_wrap_boot_L"
+      ]
+    },
+    {
+      "source_mod": "CWR",
+      "new_itm": "itm_vaeg_infantry_boots",
+      "display_name": "[VAEG/WG] White-Guard Marching Boots",
+      "meshes": [
+        "vaeg_inf_boot_L"
+      ]
+    },
+    {
+      "source_mod": "CWR",
+      "new_itm": "itm_vaeg_cossack_boots",
+      "display_name": "[VAEG/WG] Cossack Leather Riding Boots",
+      "meshes": [
+        "vaeg_cav_boot_a_L"
+      ]
+    },
+    {
+      "source_mod": "CWR",
+      "new_itm": "itm_vaeg_black_cav_boots",
+      "display_name": "[VAEG/WG] Black-Guard Officer Jackboots",
+      "meshes": [
+        "vaeg_bc_boot_L"
+      ]
+    },
+    {
+      "source_mod": "LAB_REF",
+      "new_itm": "itm_vaeg_cossack_gloves",
+      "display_name": "[VAEG/WG] Cossack Leather Riding Gloves",
+      "meshes": [
+        "leather_gloves_L"
+      ]
+    },
+    {
+      "source_mod": "CWR",
+      "new_itm": "itm_vaeg_mosin_bayonet_melee",
+      "display_name": "[VAEG/WG] Bayoneted Mosin (Bayonet Charge)",
+      "meshes": [
+        "vaeg_mos_bay_1910"
+      ]
+    },
+    {
+      "source_mod": "CWR",
+      "new_itm": "itm_vaeg_cossack_pike",
+      "display_name": "[VAEG/WG] Cossack 2.7m Cavalry Pike",
+      "meshes": [
+        "vaeg_pike_cav"
+      ]
+    },
+    {
+      "source_mod": "LAB_REF",
+      "new_itm": "itm_vaeg_trench_shotgun",
+      "display_name": "[VAEG/WG] Carpathian M1882 Trench Shotgun",
+      "meshes": [
+        "inns_bw_spencer_m1882"
+      ]
+    },
+    {
+      "source_mod": "LAB_REF",
+      "new_itm": "itm_vaeg_metford_heavy",
+      "display_name": "[VAEG/MZ] Boyar Engraved Metford Heavy Rifle",
+      "meshes": [
+        "bw_sp_metford_sniper_fancy"
+      ]
+    },
+    {
+      "source_mod": "LAB_REF",
+      "new_itm": "itm_vaeg_red_death_flamer",
+      "display_name": "[VAEG/MZ] Red-Death Brass Napalm Projector",
+      "meshes": [
+        "bw_sp_ash_flamethrower"
+      ]
+    },
+    {
+      "source_mod": "LAB_REF",
+      "new_itm": "itm_vaeg_flame_ammo",
+      "display_name": "[VAEG/MZ] Alchemical Napalm Canisters",
+      "meshes": [
+        "inns_bw_ammobelt",
+        "inns_bw_buckshot_missile",
+        "inns_bw_ammobelt",
+        "inns_bw_ammobelt"
+      ]
+    },
+    {
+      "source_mod": "LAB_REF",
+      "new_itm": "itm_vaeg_vodka_bottle",
+      "display_name": "[VAEG/WG] Empty Vodka Bottle",
+      "meshes": [
+        "ale_bottle"
+      ]
+    },
+    {
+      "source_mod": "CWR",
+      "new_itm": "itm_vaeg_fem_dress_blue",
+      "display_name": "[VAEG/WG] Blue Russian Winter Dress",
+      "meshes": [
+        "vaeg_cwr_blue_dress_young"
+      ]
+    },
+    {
+      "source_mod": "CWR",
+      "new_itm": "itm_vaeg_fem_dress_brown",
+      "display_name": "[VAEG/WG] Brown Wool Townswoman Dress",
+      "meshes": [
+        "vaeg_cwr_brown_dress"
+      ]
+    },
+    {
+      "source_mod": "CWR",
+      "new_itm": "itm_vaeg_fem_dress_red",
+      "display_name": "[VAEG/WG] Crimson Velvet Parlor Dress",
+      "meshes": [
+        "vaeg_cwr_red_dress"
+      ]
+    },
+    {
+      "source_mod": "CWR",
+      "new_itm": "itm_vaeg_fem_dress_black",
+      "display_name": "[VAEG/WG] Black Mourning Winter Gown",
+      "meshes": [
+        "vaeg_female_dress_black"
+      ]
+    },
+    {
+      "source_mod": "CWR",
+      "new_itm": "itm_vaeg_fem_dress_green",
+      "display_name": "[VAEG/WG] Forest-Green City Skirt",
+      "meshes": [
+        "vaeg_female_dress_green"
+      ]
+    },
+    {
+      "source_mod": "CWR",
+      "new_itm": "itm_vaeg_fem_komissar_dress",
+      "display_name": "[VAEG/WG] Black Leather Overcoat Dress",
+      "meshes": [
+        "vaeg_cwr_komissar_dress"
+      ]
+    },
+    {
+      "source_mod": "CWR",
+      "new_itm": "itm_vaeg_fem_komissar_grey",
+      "display_name": "[VAEG/WG] Grey Wool Commissar Coat-Dress",
+      "meshes": [
+        "vaeg_cwr_komissar_dress_grey"
+      ]
+    },
+    {
+      "source_mod": "CWR",
+      "new_itm": "itm_vaeg_fem_nurse_dress",
+      "display_name": "[VAEG/WG] Sisters-of-Mercy Winter Habit",
+      "meshes": [
+        "vaeg_sister_cross_dress"
+      ]
+    },
+    {
+      "source_mod": "CWR",
+      "new_itm": "itm_vaeg_fem_noble_blue",
+      "display_name": "[VAEG/WG] Boyar Lady Sapphire Salon Coat",
+      "meshes": [
+        "vaeg_female_cloth_noble"
+      ]
+    },
+    {
+      "source_mod": "CWR",
+      "new_itm": "itm_vaeg_fem_noble_brown",
+      "display_name": "[VAEG/WG] Boyar Lady Fur-Trim Salon Coat",
+      "meshes": [
+        "vaeg_female_cloth_noble_brown"
+      ]
+    },
+    {
+      "source_mod": "CWR",
+      "new_itm": "itm_vaeg_fem_kerchief",
+      "display_name": "[VAEG/WG] Russian Peasant Babushka Kerchief",
+      "meshes": [
+        "vaeg_female_kerchief"
+      ]
+    },
+    {
+      "source_mod": "CWR",
+      "new_itm": "itm_vaeg_fem_hat_black",
+      "display_name": "[VAEG/WG] Black Velvet Ladies Hat",
+      "meshes": [
+        "vaeg_female_hat_black"
+      ]
+    },
+    {
+      "source_mod": "CWR",
+      "new_itm": "itm_vaeg_fem_hat_brown",
+      "display_name": "[VAEG/WG] Brown Felt Ladies Cloche",
+      "meshes": [
+        "vaeg_female_hat_brown"
+      ]
+    },
+    {
+      "source_mod": "CWR",
+      "new_itm": "itm_vaeg_fem_hat_green",
+      "display_name": "[VAEG/WG] Emerald Feather Ladies Hat",
+      "meshes": [
+        "vaeg_female_hat_green"
+      ]
+    },
+    {
+      "source_mod": "CWR",
+      "new_itm": "itm_vaeg_fem_hat_blue",
+      "display_name": "[VAEG/WG] Navy Feather Ladies Hat",
+      "meshes": [
+        "vaeg_female_hat_blue"
+      ]
+    },
+    {
+      "source_mod": "CWR",
+      "new_itm": "itm_vaeg_fem_hat_a",
+      "display_name": "[VAEG/WG] Silver-Brooch Noblewoman Hat",
+      "meshes": [
+        "vaeg_cwr_female_hat_a"
+      ]
+    },
+    {
+      "source_mod": "CWR",
+      "new_itm": "itm_vaeg_fem_shoes",
+      "display_name": "[VAEG/WG] Ladies Buttoned Ankle Shoes",
+      "meshes": [
+        "vaeg_female_shoes"
+      ]
+    },
+    {
+      "source_mod": "CWR",
+      "new_itm": "itm_vaeg_civ_coat_a",
+      "display_name": "[VAEG/WG] Russian Burgher Heavy Overcoat",
+      "meshes": [
+        "vaeg_civilian_a"
+      ]
+    },
+    {
+      "source_mod": "CWR",
+      "new_itm": "itm_vaeg_civ_coat_b",
+      "display_name": "[VAEG/WG] Petrograd Waistcoat & Jacket",
+      "meshes": [
+        "vaeg_civilian_b"
+      ]
+    },
+    {
+      "source_mod": "CWR",
+      "new_itm": "itm_vaeg_civ_coat_c",
+      "display_name": "[VAEG/WG] Boyar City Bourgeois Frock",
+      "meshes": [
+        "vaeg_civilian_c"
+      ]
+    },
+    {
+      "source_mod": "CWR",
+      "new_itm": "itm_vaeg_civ_blouse_a",
+      "display_name": "[VAEG/WG] Grey Kosovorotka Worker Shirt",
+      "meshes": [
+        "vaeg_civilian_blouse_a"
+      ]
+    },
+    {
+      "source_mod": "CWR",
+      "new_itm": "itm_vaeg_civ_blouse_b",
+      "display_name": "[VAEG/WG] Dark Kosovorotka Artisan Shirt",
+      "meshes": [
+        "vaeg_civilian_blouse_b"
+      ]
+    },
+    {
+      "source_mod": "CWR",
+      "new_itm": "itm_vaeg_peasant_a",
+      "display_name": "[VAEG/WG] Siberian Peasant Tulup Coat",
+      "meshes": [
+        "vaeg_peasant_costume_a"
+      ]
+    },
+    {
+      "source_mod": "CWR",
+      "new_itm": "itm_vaeg_peasant_b",
+      "display_name": "[VAEG/WG] White-Linen Villager Rubakha",
+      "meshes": [
+        "vaeg_peasant_costume_b"
+      ]
+    },
+    {
+      "source_mod": "CWR",
+      "new_itm": "itm_vaeg_peasant_c",
+      "display_name": "[VAEG/WG] Brown Muzhik Winter Kaftan",
+      "meshes": [
+        "vaeg_peasant_costume_c"
+      ]
+    },
+    {
+      "source_mod": "CWR",
+      "new_itm": "itm_vaeg_civ_fura",
+      "display_name": "[VAEG/WG] Petrograd Fedora Brim Hat",
+      "meshes": [
+        "vaeg_civilian_fura"
+      ]
+    },
+    {
+      "source_mod": "CWR",
+      "new_itm": "itm_vaeg_civ_fura_b",
+      "display_name": "[VAEG/WG] Russian Worker Flat Cap",
+      "meshes": [
+        "vaeg_civilian_fura_b"
+      ]
+    },
+    {
+      "source_mod": "CWR",
+      "new_itm": "itm_vaeg_civ_bowler",
+      "display_name": "[VAEG/WG] Merchant Derby Bowler Hat",
+      "meshes": [
+        "vaeg_cwr_bowl_hat"
+      ]
+    },
+    {
+      "source_mod": "CWR",
+      "new_itm": "itm_vaeg_civ_boots",
+      "display_name": "[VAEG/WG] Russian Burgher Leather Shoes",
+      "meshes": [
+        "vaeg_civ_boots_L"
+      ]
+    }
+  ]
+}

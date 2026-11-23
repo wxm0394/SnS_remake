@@ -1,0 +1,318 @@
+{
+  "portable_rebuilt": true,
+  "troops": {
+    "looter": {
+      "name": "Gaslight Slum Scavenger",
+      "plural": "Gaslight Slum Scavengers",
+      "mode": "replace_all",
+      "mounted": false,
+      "min_level": 4,
+      "guarantee": [
+        "boots",
+        "armor"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "helmet",
+        "gloves",
+        "ranged"
+      ],
+      "wp_expr": "wp_one_handed(55) | wp_two_handed(55) | wp_throwing(50)",
+      "items": [
+        "itm_ve_clothes_urban_male1",
+        "itm_ve_clothes_urban_male3",
+        "itm_vaeg_peasant_a",
+        "itm_ve_civilian_hat2",
+        "itm_inns_bw_gas_mask_ca_90",
+        "itm_ankle_boots",
+        "itm_vaeg_serf_puttees",
+        "itm_inns_bw_wrench",
+        "itm_inns_bw_crowbar",
+        "itm_inns_bw_lead_pipe",
+        "itm_vaeg_vodka_bottle"
+      ]
+    },
+    "bandit": {
+      "name": "Gaslight Sewer Footpad",
+      "plural": "Gaslight Sewer Footpads",
+      "mode": "replace_all",
+      "mounted": false,
+      "min_level": 10,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "gloves"
+      ],
+      "wp_expr": "wp_one_handed(80) | wp_two_handed(75) | wp_firearm(75)",
+      "items": [
+        "itm_inns_bw_sloppy_trench_coat",
+        "itm_inns_bw_mechanic_blue",
+        "itm_ve_civilian_hat3",
+        "itm_inns_pc_mlk_gasmask_black",
+        "itm_wf_black_boots",
+        "itm_kherg_boot_pistol",
+        "itm_kherg_cartridges_ammo",
+        "itm_wf_machete",
+        "itm_swad_baton_short"
+      ]
+    },
+    "brigand": {
+      "name": "Railway Coach Brigand",
+      "plural": "Railway Coach Brigands",
+      "mode": "replace_all",
+      "mounted": true,
+      "min_level": 16,
+      "min_riding": 3,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "horse",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "shield"
+      ],
+      "wp_expr": "wp_one_handed(100) | wp_two_handed(90) | wp_firearm(105)",
+      "items": [
+        "itm_kherg_t3_open_coat_blk",
+        "itm_kherg_t3_open_coat_br",
+        "itm_kherg_tomb_slouch_hat",
+        "itm_kherg_t2_brown_bandana",
+        "itm_kherg_cowboy_boots",
+        "itm_vaeg_cossack_horse_1",
+        "itm_k3_clockwork_skel_steed_t3",
+        "itm_kherg_winchester_shorty",
+        "itm_kherg_cartridges_ammo",
+        "itm_wf_m1862_sabre",
+        "itm_wf_bowie"
+      ]
+    },
+    "forest_bandit": {
+      "name": "Blackwood Heretic Poacher",
+      "plural": "Blackwood Heretic Poachers",
+      "mode": "replace_all",
+      "mounted": false,
+      "min_level": 11,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield"
+      ],
+      "wp_expr": "wp_one_handed(90) | wp_polearm(95) | wp_crossbow(110) | wp_firearm(105)",
+      "items": [
+        "itm_k5_inq_ascetic_black_garb",
+        "itm_gothic_hv_huntercoat2",
+        "itm_k5_inq_puritan_masked_hat_a",
+        "itm_dac_black_hood",
+        "itm_hunter_boots",
+        "itm_k5_inq_crusader_xbow",
+        "itm_k5_inq_salt_bolts",
+        "itm_k5_inq_puritan_billhook",
+        "itm_spiked_mace"
+      ]
+    },
+    "mountain_bandit": {
+      "name": "Tarr Asylum Escaped Lunatic",
+      "plural": "Tarr Asylum Escaped Lunatics",
+      "mode": "replace_all",
+      "mounted": false,
+      "min_level": 11,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield"
+      ],
+      "wp_expr": "wp_one_handed(95) | wp_two_handed(95) | wp_firearm(90)",
+      "items": [
+        "itm_bw_sp_doctor",
+        "itm_inns_bw_sloppy_trench_coat",
+        "itm_inns_bw_welder_mask",
+        "itm_inns_bw_upgrade_iron_mask_1",
+        "itm_inns_bw_upgrade_iron_mask_2",
+        "itm_inns_pc_mlk_diving_boots",
+        "itm_inns_bw_shotgun_sawnoff",
+        "itm_inns_bw_buckshot_ammo",
+        "itm_inns_bw_lead_pipe",
+        "itm_swad_baton_heavy"
+      ]
+    },
+    "sea_raider": {
+      "name": "Innsmouth Sea Raider",
+      "plural": "Innsmouth Sea Raiders",
+      "mode": "replace_all",
+      "mounted": false,
+      "min_level": 12,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "shield",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "horse"
+      ],
+      "wp_expr": "wp_one_handed(110) | wp_two_handed(105) | wp_polearm(105) | wp_throwing(115)",
+      "items": [
+        "itm_inns_bw_fisher_3",
+        "itm_k4_wh_oilskin_apron_dark",
+        "itm_k4_wh_dagon_fanatic",
+        "itm_k4_wh_mariner_hat_a",
+        "itm_k4_wh_mariner_hat_b",
+        "itm_inns_bw_gas_mask_brown_01",
+        "itm_k4_wh_wader_boots_russet",
+        "itm_k4_wh_plank_buckler",
+        "itm_inns_pc_cb_knight_shield",
+        "itm_lab_harpoon_throwing",
+        "itm_k4_wh_whaler_butcher_cleaver",
+        "itm_test_harpoon"
+      ]
+    },
+    "steppe_bandit": {
+      "name": "Badlands Train Outlaw",
+      "plural": "Badlands Train Outlaws",
+      "mode": "replace_all",
+      "mounted": true,
+      "min_level": 12,
+      "min_riding": 3,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "horse",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "shield"
+      ],
+      "wp_expr": "wp_one_handed(95) | wp_two_handed(85) | wp_firearm(115) | wp_throwing(95)",
+      "items": [
+        "itm_k3_clockwork_skel_steed_t3",
+        "itm_kherg_t2_poncho_b",
+        "itm_kherg_t3_open_coat_br",
+        "itm_kherg_t2_straw_bandana",
+        "itm_kherg_t2_brown_bandana",
+        "itm_kherg_cowboy_boots",
+        "itm_kherg_winchester_carbine",
+        "itm_kherg_colt_dragoon",
+        "itm_kherg_cartridges_ammo",
+        "itm_wf_bowie",
+        "itm_wf_machete"
+      ]
+    },
+    "taiga_bandit": {
+      "name": "Siberian White-Guard Deserter",
+      "plural": "Siberian White-Guard Deserters",
+      "mode": "replace_all",
+      "mounted": false,
+      "min_level": 15,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "gloves",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield"
+      ],
+      "wp_expr": "wp_one_handed(100) | wp_two_handed(105) | wp_polearm(105) | wp_firearm(110)",
+      "items": [
+        "itm_vaeg_wg_pvt_coat",
+        "itm_vaeg_wg_veteran_coat",
+        "itm_inns_bw_hood_brown_gasmask",
+        "itm_vaeg_papakha_black_fur",
+        "itm_vaeg_cossack_gloves",
+        "itm_vaeg_infantry_boots",
+        "itm_vaeg_mosin_carbine",
+        "itm_vaeg_nagant_revolver",
+        "itm_vaeg_rifle_ammo",
+        "itm_bw_sp_ashmaker_war_club",
+        "itm_inns_bw_pickaxe"
+      ]
+    },
+    "desert_bandit": {
+      "name": "Crypt-Robber Ghoul Outrider",
+      "plural": "Crypt-Robber Ghoul Outriders",
+      "mode": "replace_all",
+      "mounted": true,
+      "min_level": 14,
+      "min_riding": 3,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "horse",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "shield"
+      ],
+      "wp_expr": "wp_one_handed(105) | wp_two_handed(105) | wp_polearm(105) | wp_firearm(105)",
+      "items": [
+        "itm_k3_clockwork_skel_steed_t3",
+        "itm_bw_sp_throd_robe_black",
+        "itm_k5_inq_ascetic_black_garb",
+        "itm_inns_bw_upgrade_iron_mask_3",
+        "itm_dac_black_hood",
+        "itm_hunter_boots",
+        "itm_k5_inq_silver_moon_rifle",
+        "itm_k5_inq_silver_bullets",
+        "itm_k4_wh_whaler_butcher_cleaver"
+      ]
+    },
+    "black_khergit_horseman": {
+      "name": "Clockwork Spider Outlaw Raider",
+      "plural": "Clockwork Spider Outlaw Raiders",
+      "mode": "replace_all",
+      "mounted": true,
+      "min_level": 21,
+      "min_riding": 4,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "gloves",
+        "horse",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "shield"
+      ],
+      "wp_expr": "wp_one_handed(125) | wp_two_handed(120) | wp_polearm(120) | wp_firearm(140)",
+      "items": [
+        "itm_k3_bw_war_mech_spider",
+        "itm_k3_chronomancer_mech_steed_t4",
+        "itm_kherg_marshal_black_coat",
+        "itm_kherg_marshal_iron_poncho",
+        "itm_kherg_marshal_cowboy_mask",
+        "itm_kherg_marshal_iron_bandana",
+        "itm_gothic_hv_vampire_gauntlets5",
+        "itm_kherg_outlaw_boots",
+        "itm_kherg_m1897_shotgun",
+        "itm_kherg_shotgun8",
+        "itm_kherg_cartridges_ammo",
+        "itm_kherg_eaglehead_sabre"
+      ]
+    }
+  }
+}

@@ -1,0 +1,3285 @@
+{
+  "counts": {
+    "items_total": 307,
+    "by_type": {
+      "4": 8,
+      "1": 49,
+      "13": 40,
+      "14": 4,
+      "12": 52,
+      "7": 2,
+      "2": 10,
+      "6": 14,
+      "18": 15,
+      "11": 22,
+      "10": 4,
+      "9": 44,
+      "16": 43
+    },
+    "textures": 166,
+    "materials": 145,
+    "meshes": 493
+  },
+  "shader_rewrites": {
+    "agent_shader -> standart_shader_skin_nobump_nospec": 2
+  },
+  "items": [
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_arena_lance",
+      "new_itm": "itm_wf_arena_lance",
+      "display_name": "[WF] Lance",
+      "type": 4,
+      "meshes": [
+        "pike"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_practice_lance",
+      "new_itm": "itm_wf_practice_lance",
+      "display_name": "[WF] Practice Lance",
+      "type": 4,
+      "meshes": [
+        "joust_of_peace"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_practice_horse",
+      "new_itm": "itm_wf_practice_horse",
+      "display_name": "[WF] Practice Horse",
+      "type": 1,
+      "meshes": [
+        "saddle_horse"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_green_tourney_armor",
+      "new_itm": "itm_wf_green_tourney_armor",
+      "display_name": "[WF] Green Tourney Armor",
+      "type": 13,
+      "meshes": [
+        "leather_vest"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_tutorial_saddle_horse",
+      "new_itm": "itm_wf_tutorial_saddle_horse",
+      "display_name": "[WF] Saddle Horse",
+      "type": 1,
+      "meshes": [
+        "saddle_horse"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_feral_horse",
+      "new_itm": "itm_wf_feral_horse",
+      "display_name": "[WF] Feral Horse",
+      "type": 1,
+      "meshes": [
+        "wf_saddle_less_horse"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_indian_perlino_a",
+      "new_itm": "itm_wf_indian_perlino_a",
+      "display_name": "[WF] Perlino American Indian",
+      "type": 1,
+      "meshes": [
+        "wf_native_horse_a"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_indian_perlino_b",
+      "new_itm": "itm_wf_indian_perlino_b",
+      "display_name": "[WF] Perlino American Indian",
+      "type": 1,
+      "meshes": [
+        "wf_native_horse_b"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_indian_light_bay_a",
+      "new_itm": "itm_wf_indian_light_bay_a",
+      "display_name": "[WF] Light Bay American Indian",
+      "type": 1,
+      "meshes": [
+        "wf_native_horse_c"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_indian_light_bay_b",
+      "new_itm": "itm_wf_indian_light_bay_b",
+      "display_name": "[WF] Light Bay American Indian",
+      "type": 1,
+      "meshes": [
+        "wf_native_horse_d"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_appaloosa_blue_roan",
+      "new_itm": "itm_wf_appaloosa_blue_roan",
+      "display_name": "[WF] Blue Roan Appaloosa",
+      "type": 1,
+      "meshes": [
+        "sumpter_horse"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_appaloosa_brown",
+      "new_itm": "itm_wf_appaloosa_brown",
+      "display_name": "[WF] Brown Appaloosa",
+      "type": 1,
+      "meshes": [
+        "wf_steppepony_appy"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_paint_tobiano",
+      "new_itm": "itm_wf_paint_tobiano",
+      "display_name": "[WF] Tobiano Paint",
+      "type": 1,
+      "meshes": [
+        "wf_steppepony_paint"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_paint_sabino",
+      "new_itm": "itm_wf_paint_sabino",
+      "display_name": "[WF] Sabino Paint",
+      "type": 1,
+      "meshes": [
+        "wf_warhorse_russet"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_quarter_brown",
+      "new_itm": "itm_wf_quarter_brown",
+      "display_name": "[WF] Brown Quarter",
+      "type": 1,
+      "meshes": [
+        "wf_packhorse_brown"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_quarter_red_roan",
+      "new_itm": "itm_wf_quarter_red_roan",
+      "display_name": "[WF] Red Roan Quarter",
+      "type": 1,
+      "meshes": [
+        "wf_packhorse_redroan"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_quarter_bay",
+      "new_itm": "itm_wf_quarter_bay",
+      "display_name": "[WF] Bay Quarter",
+      "type": 1,
+      "meshes": [
+        "wf_ridinghorse_bay"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_quarter_black",
+      "new_itm": "itm_wf_quarter_black",
+      "display_name": "[WF] Black Quarter",
+      "type": 1,
+      "meshes": [
+        "wf_ridinghorse_black"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_quarter_white",
+      "new_itm": "itm_wf_quarter_white",
+      "display_name": "[WF] White Quarter",
+      "type": 1,
+      "meshes": [
+        "wf_steppehorse_white"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_quarter_strawberry_roan",
+      "new_itm": "itm_wf_quarter_strawberry_roan",
+      "display_name": "[WF] Strawberry Roan Quarter",
+      "type": 1,
+      "meshes": [
+        "wf_steppepony_strawberry"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_quarter_grulla",
+      "new_itm": "itm_wf_quarter_grulla",
+      "display_name": "[WF] Grulla Quarter",
+      "type": 1,
+      "meshes": [
+        "wf_warhorse_grulla"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_mustang_steel_grey",
+      "new_itm": "itm_wf_mustang_steel_grey",
+      "display_name": "[WF] Steel Grey Mustang",
+      "type": 1,
+      "meshes": [
+        "saddle_horse"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_mustang_light_bay",
+      "new_itm": "itm_wf_mustang_light_bay",
+      "display_name": "[WF] Light Bay Mustang",
+      "type": 1,
+      "meshes": [
+        "hunting_horse"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_mustang_brown",
+      "new_itm": "itm_wf_mustang_brown",
+      "display_name": "[WF] Brown Mustang",
+      "type": 1,
+      "meshes": [
+        "wf_packhorse_brown"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_mustang_dapple_grey",
+      "new_itm": "itm_wf_mustang_dapple_grey",
+      "display_name": "[WF] Dapple Grey Mustang",
+      "type": 1,
+      "meshes": [
+        "wf_packhorse_dapplegrey"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_mustang_bay",
+      "new_itm": "itm_wf_mustang_bay",
+      "display_name": "[WF] Bay Mustang",
+      "type": 1,
+      "meshes": [
+        "wf_ridinghorse_bay"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_mustang_black",
+      "new_itm": "itm_wf_mustang_black",
+      "display_name": "[WF] Black Mustang",
+      "type": 1,
+      "meshes": [
+        "wf_ridinghorse_black"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_mustang_chestnut",
+      "new_itm": "itm_wf_mustang_chestnut",
+      "display_name": "[WF] Chestnut Mustang",
+      "type": 1,
+      "meshes": [
+        "wf_ridinghorse_chestnut"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_mustang_buckskin",
+      "new_itm": "itm_wf_mustang_buckskin",
+      "display_name": "[WF] Buckskin Mustang",
+      "type": 1,
+      "meshes": [
+        "wf_steppehorse_buckskin"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_mustang_silver_dapple",
+      "new_itm": "itm_wf_mustang_silver_dapple",
+      "display_name": "[WF] Silver Dapple Mustang",
+      "type": 1,
+      "meshes": [
+        "wf_steppehorse_silverdapple"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_mustang_white",
+      "new_itm": "itm_wf_mustang_white",
+      "display_name": "[WF] White Mustang",
+      "type": 1,
+      "meshes": [
+        "wf_steppehorse_white"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_mustang_red_roan",
+      "new_itm": "itm_wf_mustang_red_roan",
+      "display_name": "[WF] Red Roan Mustang",
+      "type": 1,
+      "meshes": [
+        "wf_packhorse_redroan"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_mustang_strawberry_roan",
+      "new_itm": "itm_wf_mustang_strawberry_roan",
+      "display_name": "[WF] Strawberry Roan Mustang",
+      "type": 1,
+      "meshes": [
+        "wf_steppepony_strawberry"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_mustang_dark_bay",
+      "new_itm": "itm_wf_mustang_dark_bay",
+      "display_name": "[WF] Dark Bay Mustang",
+      "type": 1,
+      "meshes": [
+        "wf_warhorse_drkbay"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_mustang_grulla",
+      "new_itm": "itm_wf_mustang_grulla",
+      "display_name": "[WF] Grulla Mustang",
+      "type": 1,
+      "meshes": [
+        "wf_warhorse_grulla"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_morgan_bay",
+      "new_itm": "itm_wf_morgan_bay",
+      "display_name": "[WF] Bay Morgan",
+      "type": 1,
+      "meshes": [
+        "wf_ridinghorse_bay"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_morgan_black",
+      "new_itm": "itm_wf_morgan_black",
+      "display_name": "[WF] Black Morgan",
+      "type": 1,
+      "meshes": [
+        "wf_ridinghorse_black"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_morgan_chestnut",
+      "new_itm": "itm_wf_morgan_chestnut",
+      "display_name": "[WF] Chestnut Morgan",
+      "type": 1,
+      "meshes": [
+        "wf_ridinghorse_chestnut"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_morgan_red_roan",
+      "new_itm": "itm_wf_morgan_red_roan",
+      "display_name": "[WF] Red Roan Morgan",
+      "type": 1,
+      "meshes": [
+        "wf_packhorse_redroan"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_morgan_buckskin",
+      "new_itm": "itm_wf_morgan_buckskin",
+      "display_name": "[WF] Buckskin Morgan",
+      "type": 1,
+      "meshes": [
+        "wf_steppehorse_buckskin"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_morgan_silver_dapple",
+      "new_itm": "itm_wf_morgan_silver_dapple",
+      "display_name": "[WF] Silver Dapple Morgan",
+      "type": 1,
+      "meshes": [
+        "wf_steppehorse_silverdapple"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_standardbred_chestnut",
+      "new_itm": "itm_wf_standardbred_chestnut",
+      "display_name": "[WF] Chestnut Standardbred",
+      "type": 1,
+      "meshes": [
+        "wf_ridinghorse_chestnut"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_standardbred_black",
+      "new_itm": "itm_wf_standardbred_black",
+      "display_name": "[WF] Black Standardbred",
+      "type": 1,
+      "meshes": [
+        "wf_ridinghorse_black"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_standardbred_red_roan",
+      "new_itm": "itm_wf_standardbred_red_roan",
+      "display_name": "[WF] Red Roan Standardbred",
+      "type": 1,
+      "meshes": [
+        "wf_packhorse_redroan"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_standardbred_dapple_grey",
+      "new_itm": "itm_wf_standardbred_dapple_grey",
+      "display_name": "[WF] Dapple Grey Standardbred",
+      "type": 1,
+      "meshes": [
+        "wf_packhorse_dapplegrey"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_standardbred_dark_bay",
+      "new_itm": "itm_wf_standardbred_dark_bay",
+      "display_name": "[WF] Dark Bay Standardbred",
+      "type": 1,
+      "meshes": [
+        "wf_warhorse_drkbay"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_thouroughbred_brown",
+      "new_itm": "itm_wf_thouroughbred_brown",
+      "display_name": "[WF] Brown Thouroughbred",
+      "type": 1,
+      "meshes": [
+        "wf_packhorse_brown"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_thouroughbred_chestnut",
+      "new_itm": "itm_wf_thouroughbred_chestnut",
+      "display_name": "[WF] Chestnut Thouroughbred",
+      "type": 1,
+      "meshes": [
+        "wf_ridinghorse_chestnut"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_thouroughbred_bay",
+      "new_itm": "itm_wf_thouroughbred_bay",
+      "display_name": "[WF] Bay Thouroughbred",
+      "type": 1,
+      "meshes": [
+        "wf_ridinghorse_bay"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_thouroughbred_black",
+      "new_itm": "itm_wf_thouroughbred_black",
+      "display_name": "[WF] Black Thouroughbred",
+      "type": 1,
+      "meshes": [
+        "wf_ridinghorse_black"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_thouroughbred_white",
+      "new_itm": "itm_wf_thouroughbred_white",
+      "display_name": "[WF] White Thouroughbred",
+      "type": 1,
+      "meshes": [
+        "wf_steppehorse_white"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_blue_hose",
+      "new_itm": "itm_wf_blue_hose",
+      "display_name": "[WF] Blue Hose",
+      "type": 14,
+      "meshes": [
+        "blue_leggings"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_hide_boots",
+      "new_itm": "itm_wf_hide_boots",
+      "display_name": "[WF] Stitched Hide Boots",
+      "type": 14,
+      "meshes": [
+        "wf_boots_c"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_leather_boots",
+      "new_itm": "itm_wf_leather_boots",
+      "display_name": "[WF] Leather Boots",
+      "type": 14,
+      "meshes": [
+        "wf_leather_boots_cowboy"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_black_boots",
+      "new_itm": "itm_wf_black_boots",
+      "display_name": "[WF] Black Leather Boots",
+      "type": 14,
+      "meshes": [
+        "wf_black_boots_cowboy"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_rawhide_coat",
+      "new_itm": "itm_wf_rawhide_coat",
+      "display_name": "[WF] Rawhide Coat",
+      "type": 13,
+      "meshes": [
+        "tunic_fur"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_leather_vest",
+      "new_itm": "itm_wf_leather_vest",
+      "display_name": "[WF] Leather Vest",
+      "type": 13,
+      "meshes": [
+        "leather_vest"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_nomad_vest",
+      "new_itm": "itm_wf_nomad_vest",
+      "display_name": "[WF] Buffalo Hide Coat",
+      "type": 13,
+      "meshes": [
+        "wf_trapper_vest"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_sheriff_jacket_a",
+      "new_itm": "itm_wf_sheriff_jacket_a",
+      "display_name": "[WF] Sheriff Jacket",
+      "type": 13,
+      "meshes": [
+        "wf_sheriff_jacket_a"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_cowboy_shirt",
+      "new_itm": "itm_wf_cowboy_shirt",
+      "display_name": "[WF] Cowboy Shirt",
+      "type": 13,
+      "meshes": [
+        "wf_cowboy_shirt"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_cowboy_shirt_b",
+      "new_itm": "itm_wf_cowboy_shirt_b",
+      "display_name": "[WF] Cowboy Shirt",
+      "type": 13,
+      "meshes": [
+        "wf_cowboy_shirt_b"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_cowboy_shirt_c",
+      "new_itm": "itm_wf_cowboy_shirt_c",
+      "display_name": "[WF] Cowboy Shirt",
+      "type": 13,
+      "meshes": [
+        "wf_cowboy_shirt_c"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_cowboy_shirt_d",
+      "new_itm": "itm_wf_cowboy_shirt_d",
+      "display_name": "[WF] Cowboy Shirt",
+      "type": 13,
+      "meshes": [
+        "wf_cowboy_shirt_d"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_cowboy_shirt_e",
+      "new_itm": "itm_wf_cowboy_shirt_e",
+      "display_name": "[WF] Cowboy Shirt",
+      "type": 13,
+      "meshes": [
+        "wf_cowboy_shirt_e"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_waistcoat_a",
+      "new_itm": "itm_wf_waistcoat_a",
+      "display_name": "[WF] Brown Longcoat",
+      "type": 13,
+      "meshes": [
+        "wf_waistcoat_a"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_waistcoat_ab",
+      "new_itm": "itm_wf_waistcoat_ab",
+      "display_name": "[WF] Black Longcoat",
+      "type": 13,
+      "meshes": [
+        "wf_waistcoat_ab"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_waistcoat_b",
+      "new_itm": "itm_wf_waistcoat_b",
+      "display_name": "[WF] Closed Black Coat",
+      "type": 13,
+      "meshes": [
+        "wf_waistcoat_b"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_waistcoat_bb",
+      "new_itm": "itm_wf_waistcoat_bb",
+      "display_name": "[WF] Closed Brown Coat",
+      "type": 13,
+      "meshes": [
+        "wf_waistcoat_bb"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_waistcoat_c",
+      "new_itm": "itm_wf_waistcoat_c",
+      "display_name": "[WF] Open Brown Coat",
+      "type": 13,
+      "meshes": [
+        "wf_waistcoat_c"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_waistcoat_cb",
+      "new_itm": "itm_wf_waistcoat_cb",
+      "display_name": "[WF] Open Black Coat",
+      "type": 13,
+      "meshes": [
+        "wf_waistcoat_cb"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_cavalry_uniform_a",
+      "new_itm": "itm_wf_cavalry_uniform_a",
+      "display_name": "[WF] U.S. 1st Lieutenant Uniform",
+      "type": 13,
+      "meshes": [
+        "wf_1866_us_1lt_unif"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_cavalry_uniform_b",
+      "new_itm": "itm_wf_cavalry_uniform_b",
+      "display_name": "[WF] U.S. 2nd Lieutenant Uniform",
+      "type": 13,
+      "meshes": [
+        "wf_1866_us_2lt_unif"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_cavalry_uniform_c",
+      "new_itm": "itm_wf_cavalry_uniform_c",
+      "display_name": "[WF] U.S. Brigadier General Uniform",
+      "type": 13,
+      "meshes": [
+        "wf_1866_us_bg_unif"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_cavalry_uniform_d",
+      "new_itm": "itm_wf_cavalry_uniform_d",
+      "display_name": "[WF] U.S. Colonel Uniform",
+      "type": 13,
+      "meshes": [
+        "wf_1866_us_col_unif"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_cavalry_uniform_e",
+      "new_itm": "itm_wf_cavalry_uniform_e",
+      "display_name": "[WF] U.S. Captain Uniform",
+      "type": 13,
+      "meshes": [
+        "wf_1866_us_cpt_unif"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_cavalry_uniform_f",
+      "new_itm": "itm_wf_cavalry_uniform_f",
+      "display_name": "[WF] U.S. Lieutenant Colonel Uniform",
+      "type": 13,
+      "meshes": [
+        "wf_1866_us_ltc_unif"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_cavalry_uniform_g",
+      "new_itm": "itm_wf_cavalry_uniform_g",
+      "display_name": "[WF] U.S. Lieutnant General Uniform",
+      "type": 13,
+      "meshes": [
+        "wf_1866_us_ltg_unif"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_cavalry_uniform_h",
+      "new_itm": "itm_wf_cavalry_uniform_h",
+      "display_name": "[WF] U.S. Major Uniform",
+      "type": 13,
+      "meshes": [
+        "wf_1866_us_maj_unif"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_cavalry_uniform_i",
+      "new_itm": "itm_wf_cavalry_uniform_i",
+      "display_name": "[WF] U.S. Major General Uniform",
+      "type": 13,
+      "meshes": [
+        "wf_1866_us_mg_unif"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_cavalry_uniform_j",
+      "new_itm": "itm_wf_cavalry_uniform_j",
+      "display_name": "[WF] U.S. Cavalry NCO 1st Sergeant Uniform",
+      "type": 13,
+      "meshes": [
+        "wf_1866_us_nco_1sgt_cav_unif"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_cavalry_uniform_k",
+      "new_itm": "itm_wf_cavalry_uniform_k",
+      "display_name": "[WF] U.S. NCO 1st Sergeant Uniform",
+      "type": 13,
+      "meshes": [
+        "wf_1866_us_nco_1sgt_unif"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_cavalry_uniform_l",
+      "new_itm": "itm_wf_cavalry_uniform_l",
+      "display_name": "[WF] U.S. NCO Corporal Uniform",
+      "type": 13,
+      "meshes": [
+        "wf_1866_us_nco_cpl_cav_unif"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_cavalry_uniform_m",
+      "new_itm": "itm_wf_cavalry_uniform_m",
+      "display_name": "[WF] U.S. NCO Corporal Uniform",
+      "type": 13,
+      "meshes": [
+        "wf_1866_us_nco_cpl_unif"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_cavalry_uniform_n",
+      "new_itm": "itm_wf_cavalry_uniform_n",
+      "display_name": "[WF] U.S. Cavalry NCO RCT Uniform",
+      "type": 13,
+      "meshes": [
+        "wf_1866_us_nco_rct_cav_unif"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_cavalry_uniform_o",
+      "new_itm": "itm_wf_cavalry_uniform_o",
+      "display_name": "[WF] U.S. NCO RCT Uniform",
+      "type": 13,
+      "meshes": [
+        "wf_1866_us_nco_rct_unif"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_csa_uniform_d",
+      "new_itm": "itm_wf_csa_uniform_d",
+      "display_name": "[WF] Confederate Cavalry NCO 1st Sergeant Uniform",
+      "type": 13,
+      "meshes": [
+        "wf_1866_cs_nco_1sgt_cav_unif"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_csa_uniform_f",
+      "new_itm": "itm_wf_csa_uniform_f",
+      "display_name": "[WF] Confederate Cavalry NCO Corporal Uniform",
+      "type": 13,
+      "meshes": [
+        "wf_1866_cs_nco_cpl_cav_unif"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_csa_uniform_h",
+      "new_itm": "itm_wf_csa_uniform_h",
+      "display_name": "[WF] Confederate Cavalry NCO RCT Uniform",
+      "type": 13,
+      "meshes": [
+        "wf_1866_cs_nco_rct_cav_unif"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_poncho_a",
+      "new_itm": "itm_wf_poncho_a",
+      "display_name": "[WF] Poncho",
+      "type": 13,
+      "meshes": [
+        "wf_poncho_a"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_poncho_b",
+      "new_itm": "itm_wf_poncho_b",
+      "display_name": "[WF] Poncho",
+      "type": 13,
+      "meshes": [
+        "wf_poncho_b"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_native_body_warpaint",
+      "new_itm": "itm_wf_native_body_warpaint",
+      "display_name": "[WF] A bucket of paint",
+      "type": 13,
+      "meshes": [
+        "wf_indian_body"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_apache_vest_a",
+      "new_itm": "itm_wf_apache_vest_a",
+      "display_name": "[WF] Shirt and Vest",
+      "type": 13,
+      "meshes": [
+        "wf_apache_vest_a"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_apache_vest_b",
+      "new_itm": "itm_wf_apache_vest_b",
+      "display_name": "[WF] Shirt and Vest",
+      "type": 13,
+      "meshes": [
+        "wf_apache_vest_b"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_leather_armor",
+      "new_itm": "itm_wf_leather_armor",
+      "display_name": "[WF] Native Leather Armor",
+      "type": 13,
+      "meshes": [
+        "wf_leather_armor"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_sombrero_a_1_1",
+      "new_itm": "itm_wf_sombrero_a_1_1",
+      "display_name": "[WF] Small Sombrero",
+      "type": 12,
+      "meshes": [
+        "wf_ym_sombrero_small_1_1"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_sombrero_a_1_2",
+      "new_itm": "itm_wf_sombrero_a_1_2",
+      "display_name": "[WF] Small Sombrero",
+      "type": 12,
+      "meshes": [
+        "wf_ym_sombrero_small_1_2"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_sombrero_a_1_3",
+      "new_itm": "itm_wf_sombrero_a_1_3",
+      "display_name": "[WF] Small Sombrero",
+      "type": 12,
+      "meshes": [
+        "wf_ym_sombrero_small_1_3"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_sombrero_a_2_1",
+      "new_itm": "itm_wf_sombrero_a_2_1",
+      "display_name": "[WF] Small Sombrero",
+      "type": 12,
+      "meshes": [
+        "wf_ym_sombrero_small_2_1"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_sombrero_a_2_2",
+      "new_itm": "itm_wf_sombrero_a_2_2",
+      "display_name": "[WF] Small Sombrero",
+      "type": 12,
+      "meshes": [
+        "wf_ym_sombrero_small_2_2"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_sombrero_a_2_3",
+      "new_itm": "itm_wf_sombrero_a_2_3",
+      "display_name": "[WF] Small Sombrero",
+      "type": 12,
+      "meshes": [
+        "wf_ym_sombrero_small_2_3"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_sombrero_a_2_4",
+      "new_itm": "itm_wf_sombrero_a_2_4",
+      "display_name": "[WF] Small Sombrero",
+      "type": 12,
+      "meshes": [
+        "wf_ym_sombrero_small_2_4"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_sombrero_b_1_1",
+      "new_itm": "itm_wf_sombrero_b_1_1",
+      "display_name": "[WF] Large Sombrero",
+      "type": 12,
+      "meshes": [
+        "wf_ym_sombrero_large_1_1"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_sombrero_b_1_2",
+      "new_itm": "itm_wf_sombrero_b_1_2",
+      "display_name": "[WF] Large Sombrero",
+      "type": 12,
+      "meshes": [
+        "wf_ym_sombrero_large_1_2"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_sombrero_b_1_3",
+      "new_itm": "itm_wf_sombrero_b_1_3",
+      "display_name": "[WF] Large Sombrero",
+      "type": 12,
+      "meshes": [
+        "wf_ym_sombrero_large_1_3"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_sombrero_b_1_4",
+      "new_itm": "itm_wf_sombrero_b_1_4",
+      "display_name": "[WF] Large Sombrero",
+      "type": 12,
+      "meshes": [
+        "wf_ym_sombrero_large_1_4"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_sombrero_b_2_1",
+      "new_itm": "itm_wf_sombrero_b_2_1",
+      "display_name": "[WF] Large Sombrero",
+      "type": 12,
+      "meshes": [
+        "wf_ym_sombrero_large_2_1"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_sombrero_b_2_2",
+      "new_itm": "itm_wf_sombrero_b_2_2",
+      "display_name": "[WF] Large Sombrero",
+      "type": 12,
+      "meshes": [
+        "wf_ym_sombrero_large_2_2"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_sombrero_b_2_3",
+      "new_itm": "itm_wf_sombrero_b_2_3",
+      "display_name": "[WF] Large Sombrero",
+      "type": 12,
+      "meshes": [
+        "wf_ym_sombrero_large_2_3"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_sombrero_b_2_4",
+      "new_itm": "itm_wf_sombrero_b_2_4",
+      "display_name": "[WF] Large Sombrero",
+      "type": 12,
+      "meshes": [
+        "wf_ym_sombrero_large_2_4"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_sombrero_c",
+      "new_itm": "itm_wf_sombrero_c",
+      "display_name": "[WF] Black Decorated Sombrero",
+      "type": 12,
+      "meshes": [
+        "wf_ym_sombrero_large_dec_black"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_sombrero_d",
+      "new_itm": "itm_wf_sombrero_d",
+      "display_name": "[WF] White Decorated Sombrero",
+      "type": 12,
+      "meshes": [
+        "wf_ym_sombrero_large_dec_felt"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_sombrero_e_1_1",
+      "new_itm": "itm_wf_sombrero_e_1_1",
+      "display_name": "[WF] Squared Sombrero",
+      "type": 12,
+      "meshes": [
+        "wf_ym_sombrero_small_sq_1_1"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_sombrero_e_1_2",
+      "new_itm": "itm_wf_sombrero_e_1_2",
+      "display_name": "[WF] Squared Sombrero",
+      "type": 12,
+      "meshes": [
+        "wf_ym_sombrero_small_sq_1_2"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_sombrero_e_1_3",
+      "new_itm": "itm_wf_sombrero_e_1_3",
+      "display_name": "[WF] Squared Sombrero",
+      "type": 12,
+      "meshes": [
+        "wf_ym_sombrero_small_sq_1_3"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_sombrero_e_1_4",
+      "new_itm": "itm_wf_sombrero_e_1_4",
+      "display_name": "[WF] Squared Sombrero",
+      "type": 12,
+      "meshes": [
+        "wf_ym_sombrero_small_sq_1_4"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_sombrero_e_2_1",
+      "new_itm": "itm_wf_sombrero_e_2_1",
+      "display_name": "[WF] Squared Sombrero",
+      "type": 12,
+      "meshes": [
+        "wf_ym_sombrero_small_sq_2_1"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_sombrero_e_2_2",
+      "new_itm": "itm_wf_sombrero_e_2_2",
+      "display_name": "[WF] Squared Sombrero",
+      "type": 12,
+      "meshes": [
+        "wf_ym_sombrero_small_sq_2_2"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_sombrero_e_2_3",
+      "new_itm": "itm_wf_sombrero_e_2_3",
+      "display_name": "[WF] Squared Sombrero",
+      "type": 12,
+      "meshes": [
+        "wf_ym_sombrero_small_sq_2_3"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_sombrero_e_2_4",
+      "new_itm": "itm_wf_sombrero_e_2_4",
+      "display_name": "[WF] Squared Sombrero",
+      "type": 12,
+      "meshes": [
+        "wf_ym_sombrero_small_sq_2_4"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_sombrero_c_bandana",
+      "new_itm": "itm_wf_sombrero_c_bandana",
+      "display_name": "[WF] Black Sombrero with Bandana",
+      "type": 12,
+      "meshes": [
+        "wf_ym_sombrero_large_dec_black_bandana"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_sombrero_d_bandana",
+      "new_itm": "itm_wf_sombrero_d_bandana",
+      "display_name": "[WF] White Sombrero with Bandana",
+      "type": 12,
+      "meshes": [
+        "wf_ym_sombrero_large_dec_felt_bandana"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_cavalry_hat_a",
+      "new_itm": "itm_wf_cavalry_hat_a",
+      "display_name": "[WF] U.S. Cavalry Hardee Hat",
+      "type": 12,
+      "meshes": [
+        "wf_1866_us_cav_hardee"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_cavalry_hat_b",
+      "new_itm": "itm_wf_cavalry_hat_b",
+      "display_name": "[WF] U.S. Cavalry Slouch Hat",
+      "type": 12,
+      "meshes": [
+        "wf_1866_us_cav_slouch"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_cavalry_hat_c",
+      "new_itm": "itm_wf_cavalry_hat_c",
+      "display_name": "[WF] U.S. Cavalry Flat Slouch Hat",
+      "type": 12,
+      "meshes": [
+        "wf_1866_us_cav_slouch_lc"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_cavalry_hat_d",
+      "new_itm": "itm_wf_cavalry_hat_d",
+      "display_name": "[WF] U.S. Hardee Hat",
+      "type": 12,
+      "meshes": [
+        "wf_1866_us_inf_hardee"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_cavalry_hat_e",
+      "new_itm": "itm_wf_cavalry_hat_e",
+      "display_name": "[WF] U.S. Slouch Hat",
+      "type": 12,
+      "meshes": [
+        "wf_1866_us_inf_slouch"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_cavalry_hat_f",
+      "new_itm": "itm_wf_cavalry_hat_f",
+      "display_name": "[WF] U.S. Flat Slouch Hat",
+      "type": 12,
+      "meshes": [
+        "wf_1866_us_inf_slouch_lc"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_cavalry_hat_g",
+      "new_itm": "itm_wf_cavalry_hat_g",
+      "display_name": "[WF] U.S. Cavalry Hat with Cloth",
+      "type": 12,
+      "meshes": [
+        "wf_cavalry_hat_b"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_csa_hat_a",
+      "new_itm": "itm_wf_csa_hat_a",
+      "display_name": "[WF] Confederate Slouch Hat",
+      "type": 12,
+      "meshes": [
+        "wf_1866_slouch"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_csa_hat_b",
+      "new_itm": "itm_wf_csa_hat_b",
+      "display_name": "[WF] Confederate Flat Slouch Hat",
+      "type": 12,
+      "meshes": [
+        "wf_1866_slouch_lc"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_hat_a",
+      "new_itm": "itm_wf_hat_a",
+      "display_name": "[WF] Straw Cowboy Hat",
+      "type": 12,
+      "meshes": [
+        "wf_hat_colada"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_hat_d",
+      "new_itm": "itm_wf_hat_d",
+      "display_name": "[WF] Brown Cowboy Hat",
+      "type": 12,
+      "meshes": [
+        "wf_hat_brown_colada"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_hat_a_bandana",
+      "new_itm": "itm_wf_hat_a_bandana",
+      "display_name": "[WF] Straw Cowboy Hat with Bandana",
+      "type": 12,
+      "meshes": [
+        "wf_hat_colada_bandana"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_hat_d_bandana",
+      "new_itm": "itm_wf_hat_d_bandana",
+      "display_name": "[WF] Brown Cowboy Hat with Bandana",
+      "type": 12,
+      "meshes": [
+        "wf_hat_brown_colada_bandana"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_hat_ac",
+      "new_itm": "itm_wf_hat_ac",
+      "display_name": "[WF] Straw Cowboy Hat",
+      "type": 12,
+      "meshes": [
+        "wf_hat_colada_straw"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_hat_winter",
+      "new_itm": "itm_wf_hat_winter",
+      "display_name": "[WF] Cowboy Hat",
+      "type": 12,
+      "meshes": [
+        "wf_hat_winter"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_chieftain_hat",
+      "new_itm": "itm_wf_chieftain_hat",
+      "display_name": "[WF] Chieftain Hat",
+      "type": 12,
+      "meshes": [
+        "wf_feathers"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_feather_a",
+      "new_itm": "itm_wf_feather_a",
+      "display_name": "[WF] Feather",
+      "type": 12,
+      "meshes": [
+        "wf_feather_a"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_feather_b",
+      "new_itm": "itm_wf_feather_b",
+      "display_name": "[WF] Feathers",
+      "type": 12,
+      "meshes": [
+        "wf_feather_b"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_feather_c",
+      "new_itm": "itm_wf_feather_c",
+      "display_name": "[WF] Feathers",
+      "type": 12,
+      "meshes": [
+        "wf_indian_hat_a"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_cavalry_hat_a_apache",
+      "new_itm": "itm_wf_cavalry_hat_a_apache",
+      "display_name": "[WF] Cavalry Hat",
+      "type": 12,
+      "meshes": [
+        "wf_cavalry_hat_a_apache"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_hat_banded",
+      "new_itm": "itm_wf_hat_banded",
+      "display_name": "[WF] Banded Cowboy Hat",
+      "type": 12,
+      "meshes": [
+        "wf_hat_colada_b"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_native_shield_a",
+      "new_itm": "itm_wf_native_shield_a",
+      "display_name": "[WF] Round Shield",
+      "type": 7,
+      "meshes": [
+        "wf_native_shield_a"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_native_shield_b",
+      "new_itm": "itm_wf_native_shield_b",
+      "display_name": "[WF] Round Shield",
+      "type": 7,
+      "meshes": [
+        "wf_native_shield_b"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_lance",
+      "new_itm": "itm_wf_lance",
+      "display_name": "[WF] Lance",
+      "type": 4,
+      "meshes": [
+        "spear_f_2-9m"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_cavalry_sabre_b",
+      "new_itm": "itm_wf_cavalry_sabre_b",
+      "display_name": "[WF] Eaglehead Sword",
+      "type": 2,
+      "meshes": [
+        "wf_eaglehead_sword",
+        "wf_scab_eaglehead_sword"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_m1862_sabre",
+      "new_itm": "itm_wf_m1862_sabre",
+      "display_name": "[WF] Cavalry Sabre",
+      "type": 2,
+      "meshes": [
+        "wf_m1862_sabre",
+        "wf_scab_m1862_sabre"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_machete",
+      "new_itm": "itm_wf_machete",
+      "display_name": "[WF] Crooked Machete",
+      "type": 2,
+      "meshes": [
+        "wf_machete_a"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_machete_b",
+      "new_itm": "itm_wf_machete_b",
+      "display_name": "[WF] Mexican Machete",
+      "type": 2,
+      "meshes": [
+        "wf_machete_b"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_rifleman_knife",
+      "new_itm": "itm_wf_rifleman_knife",
+      "display_name": "[WF] Rifleman's Knife",
+      "type": 2,
+      "meshes": [
+        "wf_rifleman"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_bowie",
+      "new_itm": "itm_wf_bowie",
+      "display_name": "[WF] Bowie Knife",
+      "type": 2,
+      "meshes": [
+        "wf_bowie",
+        "wf_bowie_s"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_machete3",
+      "new_itm": "itm_wf_machete3",
+      "display_name": "[WF] Large Machete",
+      "type": 2,
+      "meshes": [
+        "wf_machete3"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_ball_warclub",
+      "new_itm": "itm_wf_ball_warclub",
+      "display_name": "[WF] Ball Headed War Club",
+      "type": 2,
+      "meshes": [
+        "wf_ballclub"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_iron_tomahawk",
+      "new_itm": "itm_wf_iron_tomahawk",
+      "display_name": "[WF] Iron Tomahawk",
+      "type": 2,
+      "meshes": [
+        "wf_tomahawks_pipe"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_stone_tomahawk",
+      "new_itm": "itm_wf_stone_tomahawk",
+      "display_name": "[WF] Stone Tomahawk",
+      "type": 2,
+      "meshes": [
+        "wf_hawk"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_spear_a",
+      "new_itm": "itm_wf_spear_a",
+      "display_name": "[WF] Buffalo Lance",
+      "type": 4,
+      "meshes": [
+        "wf_buffalo_lance"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_spear_b",
+      "new_itm": "itm_wf_spear_b",
+      "display_name": "[WF] Ceremonial Lance",
+      "type": 4,
+      "meshes": [
+        "wf_ceremonial_lance"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_cartridges_bolts",
+      "new_itm": "itm_wf_cartridges_bolts",
+      "display_name": "[WF] Rifle Ammunition",
+      "type": 6,
+      "meshes": [
+        "wf_nothing",
+        "wf_nothing",
+        "wf_bullet"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_cartridges",
+      "new_itm": "itm_wf_cartridges",
+      "display_name": "[WF] Pistol Ammunition",
+      "type": 18,
+      "meshes": [
+        "wf_nothing",
+        "wf_nothing",
+        "wf_bullet"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_cartridges_bolts_100",
+      "new_itm": "itm_wf_cartridges_bolts_100",
+      "display_name": "[WF] Training Rifle Ammunition",
+      "type": 6,
+      "meshes": [
+        "wf_nothing",
+        "wf_nothing",
+        "wf_bullet"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_cartridges_100",
+      "new_itm": "itm_wf_cartridges_100",
+      "display_name": "[WF] Training Pistol Ammunition",
+      "type": 18,
+      "meshes": [
+        "wf_nothing",
+        "wf_nothing",
+        "wf_bullet"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_cartridges_bolts_0",
+      "new_itm": "itm_wf_cartridges_bolts_0",
+      "display_name": "[WF] Rifle Ammunition",
+      "type": 6,
+      "meshes": [
+        "wf_nothing",
+        "wf_nothing",
+        "wf_bullet"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_cartridges_bolts_1",
+      "new_itm": "itm_wf_cartridges_bolts_1",
+      "display_name": "[WF] Rifle Ammunition",
+      "type": 6,
+      "meshes": [
+        "wf_nothing",
+        "wf_nothing",
+        "wf_bullet"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_cartridges_bolts_2",
+      "new_itm": "itm_wf_cartridges_bolts_2",
+      "display_name": "[WF] Rifle Ammunition",
+      "type": 6,
+      "meshes": [
+        "wf_nothing",
+        "wf_nothing",
+        "wf_bullet_2"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_cartridges_bolts_3",
+      "new_itm": "itm_wf_cartridges_bolts_3",
+      "display_name": "[WF] Rifle Ammunition",
+      "type": 6,
+      "meshes": [
+        "wf_nothing",
+        "wf_nothing",
+        "wf_bullet_2"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_cartridges_bolts_4",
+      "new_itm": "itm_wf_cartridges_bolts_4",
+      "display_name": "[WF] Rifle Ammunition",
+      "type": 6,
+      "meshes": [
+        "wf_nothing",
+        "wf_nothing",
+        "wf_bullet_3"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_cartridges_bolts_5",
+      "new_itm": "itm_wf_cartridges_bolts_5",
+      "display_name": "[WF] Rifle Ammunition",
+      "type": 6,
+      "meshes": [
+        "wf_nothing",
+        "wf_nothing",
+        "wf_bullet_3"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_cartridges_bolts_6",
+      "new_itm": "itm_wf_cartridges_bolts_6",
+      "display_name": "[WF] Rifle Ammunition",
+      "type": 6,
+      "meshes": [
+        "wf_nothing",
+        "wf_nothing",
+        "wf_bullet_4"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_cartridges_bolts_7",
+      "new_itm": "itm_wf_cartridges_bolts_7",
+      "display_name": "[WF] Rifle Ammunition",
+      "type": 6,
+      "meshes": [
+        "wf_nothing",
+        "wf_nothing",
+        "wf_bullet_4"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_cartridges_bolts_8",
+      "new_itm": "itm_wf_cartridges_bolts_8",
+      "display_name": "[WF] Rifle Ammunition",
+      "type": 6,
+      "meshes": [
+        "wf_nothing",
+        "wf_nothing",
+        "wf_bullet_5"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_cartridges_bolts_9",
+      "new_itm": "itm_wf_cartridges_bolts_9",
+      "display_name": "[WF] Rifle Ammunition",
+      "type": 6,
+      "meshes": [
+        "wf_nothing",
+        "wf_nothing",
+        "wf_bullet_5"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_cartridges_bolts_10",
+      "new_itm": "itm_wf_cartridges_bolts_10",
+      "display_name": "[WF] Rifle Ammunition",
+      "type": 6,
+      "meshes": [
+        "wf_nothing",
+        "wf_nothing",
+        "wf_bullet_5"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_cartridges_0",
+      "new_itm": "itm_wf_cartridges_0",
+      "display_name": "[WF] Pistol Ammunition",
+      "type": 18,
+      "meshes": [
+        "wf_nothing",
+        "wf_nothing",
+        "wf_bullet_pistol"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_cartridges_1",
+      "new_itm": "itm_wf_cartridges_1",
+      "display_name": "[WF] Pistol Ammunition",
+      "type": 18,
+      "meshes": [
+        "wf_nothing",
+        "wf_nothing",
+        "wf_bullet_pistol"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_cartridges_2",
+      "new_itm": "itm_wf_cartridges_2",
+      "display_name": "[WF] Pistol Ammunition",
+      "type": 18,
+      "meshes": [
+        "wf_nothing",
+        "wf_nothing",
+        "wf_bullet_pistol_2"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_cartridges_3",
+      "new_itm": "itm_wf_cartridges_3",
+      "display_name": "[WF] Pistol Ammunition",
+      "type": 18,
+      "meshes": [
+        "wf_nothing",
+        "wf_nothing",
+        "wf_bullet_pistol_2"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_cartridges_4",
+      "new_itm": "itm_wf_cartridges_4",
+      "display_name": "[WF] Pistol Ammunition",
+      "type": 18,
+      "meshes": [
+        "wf_nothing",
+        "wf_nothing",
+        "wf_bullet_pistol_3"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_cartridges_5",
+      "new_itm": "itm_wf_cartridges_5",
+      "display_name": "[WF] Pistol Ammunition",
+      "type": 18,
+      "meshes": [
+        "wf_nothing",
+        "wf_nothing",
+        "wf_bullet_pistol_3"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_cartridges_6",
+      "new_itm": "itm_wf_cartridges_6",
+      "display_name": "[WF] Pistol Ammunition",
+      "type": 18,
+      "meshes": [
+        "wf_nothing",
+        "wf_nothing",
+        "wf_bullet_pistol_4"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_cartridges_7",
+      "new_itm": "itm_wf_cartridges_7",
+      "display_name": "[WF] Pistol Ammunition",
+      "type": 18,
+      "meshes": [
+        "wf_nothing",
+        "wf_nothing",
+        "wf_bullet_pistol_4"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_cartridges_8",
+      "new_itm": "itm_wf_cartridges_8",
+      "display_name": "[WF] Pistol Ammunition",
+      "type": 18,
+      "meshes": [
+        "wf_nothing",
+        "wf_nothing",
+        "wf_bullet_pistol_5"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_cartridges_9",
+      "new_itm": "itm_wf_cartridges_9",
+      "display_name": "[WF] Pistol Ammunition",
+      "type": 18,
+      "meshes": [
+        "wf_nothing",
+        "wf_nothing",
+        "wf_bullet_pistol_5"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_cartridges_10",
+      "new_itm": "itm_wf_cartridges_10",
+      "display_name": "[WF] Pistol Ammunition",
+      "type": 18,
+      "meshes": [
+        "wf_nothing",
+        "wf_nothing",
+        "wf_bullet_pistol_5"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_cartridges_end",
+      "new_itm": "itm_wf_cartridges_end",
+      "display_name": "[WF] Pistol Ammunition",
+      "type": 18,
+      "meshes": [
+        "wf_nothing",
+        "wf_nothing",
+        "wf_bullet"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_un_cartridges_bolts_0",
+      "new_itm": "itm_wf_un_cartridges_bolts_0",
+      "display_name": "[WF] Rifle Ammunition",
+      "type": 11,
+      "meshes": [
+        "wf_nothing",
+        "wf_nothing",
+        "wf_bullet"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_un_cartridges_bolts_1",
+      "new_itm": "itm_wf_un_cartridges_bolts_1",
+      "display_name": "[WF] Rifle Ammunition",
+      "type": 11,
+      "meshes": [
+        "wf_nothing",
+        "wf_nothing",
+        "wf_bullet"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_un_cartridges_bolts_2",
+      "new_itm": "itm_wf_un_cartridges_bolts_2",
+      "display_name": "[WF] Rifle Ammunition",
+      "type": 11,
+      "meshes": [
+        "wf_nothing",
+        "wf_nothing",
+        "wf_bullet_2"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_un_cartridges_bolts_3",
+      "new_itm": "itm_wf_un_cartridges_bolts_3",
+      "display_name": "[WF] Rifle Ammunition",
+      "type": 11,
+      "meshes": [
+        "wf_nothing",
+        "wf_nothing",
+        "wf_bullet_2"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_un_cartridges_bolts_4",
+      "new_itm": "itm_wf_un_cartridges_bolts_4",
+      "display_name": "[WF] Rifle Ammunition",
+      "type": 11,
+      "meshes": [
+        "wf_nothing",
+        "wf_nothing",
+        "wf_bullet_3"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_un_cartridges_bolts_5",
+      "new_itm": "itm_wf_un_cartridges_bolts_5",
+      "display_name": "[WF] Rifle Ammunition",
+      "type": 11,
+      "meshes": [
+        "wf_nothing",
+        "wf_nothing",
+        "wf_bullet_3"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_un_cartridges_bolts_6",
+      "new_itm": "itm_wf_un_cartridges_bolts_6",
+      "display_name": "[WF] Rifle Ammunition",
+      "type": 11,
+      "meshes": [
+        "wf_nothing",
+        "wf_nothing",
+        "wf_bullet_4"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_un_cartridges_bolts_7",
+      "new_itm": "itm_wf_un_cartridges_bolts_7",
+      "display_name": "[WF] Rifle Ammunition",
+      "type": 11,
+      "meshes": [
+        "wf_nothing",
+        "wf_nothing",
+        "wf_bullet_4"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_un_cartridges_bolts_8",
+      "new_itm": "itm_wf_un_cartridges_bolts_8",
+      "display_name": "[WF] Rifle Ammunition",
+      "type": 11,
+      "meshes": [
+        "wf_nothing",
+        "wf_nothing",
+        "wf_bullet_5"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_un_cartridges_bolts_9",
+      "new_itm": "itm_wf_un_cartridges_bolts_9",
+      "display_name": "[WF] Rifle Ammunition",
+      "type": 11,
+      "meshes": [
+        "wf_nothing",
+        "wf_nothing",
+        "wf_bullet_5"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_un_cartridges_bolts_10",
+      "new_itm": "itm_wf_un_cartridges_bolts_10",
+      "display_name": "[WF] Rifle Ammunition",
+      "type": 11,
+      "meshes": [
+        "wf_nothing",
+        "wf_nothing",
+        "wf_bullet_5"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_un_cartridges_0",
+      "new_itm": "itm_wf_un_cartridges_0",
+      "display_name": "[WF] Pistol Ammunition",
+      "type": 11,
+      "meshes": [
+        "wf_nothing",
+        "wf_nothing",
+        "wf_bullet"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_un_cartridges_1",
+      "new_itm": "itm_wf_un_cartridges_1",
+      "display_name": "[WF] Pistol Ammunition",
+      "type": 11,
+      "meshes": [
+        "wf_nothing",
+        "wf_nothing",
+        "wf_bullet"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_un_cartridges_2",
+      "new_itm": "itm_wf_un_cartridges_2",
+      "display_name": "[WF] Pistol Ammunition",
+      "type": 11,
+      "meshes": [
+        "wf_nothing",
+        "wf_nothing",
+        "wf_bullet_pistol_2"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_un_cartridges_3",
+      "new_itm": "itm_wf_un_cartridges_3",
+      "display_name": "[WF] Pistol Ammunition",
+      "type": 11,
+      "meshes": [
+        "wf_nothing",
+        "wf_nothing",
+        "wf_bullet_pistol_2"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_un_cartridges_4",
+      "new_itm": "itm_wf_un_cartridges_4",
+      "display_name": "[WF] Pistol Ammunition",
+      "type": 11,
+      "meshes": [
+        "wf_nothing",
+        "wf_nothing",
+        "wf_bullet_pistol_3"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_un_cartridges_5",
+      "new_itm": "itm_wf_un_cartridges_5",
+      "display_name": "[WF] Pistol Ammunition",
+      "type": 11,
+      "meshes": [
+        "wf_nothing",
+        "wf_nothing",
+        "wf_bullet_pistol_3"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_un_cartridges_6",
+      "new_itm": "itm_wf_un_cartridges_6",
+      "display_name": "[WF] Pistol Ammunition",
+      "type": 11,
+      "meshes": [
+        "wf_nothing",
+        "wf_nothing",
+        "wf_bullet_pistol_4"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_un_cartridges_7",
+      "new_itm": "itm_wf_un_cartridges_7",
+      "display_name": "[WF] Pistol Ammunition",
+      "type": 11,
+      "meshes": [
+        "wf_nothing",
+        "wf_nothing",
+        "wf_bullet_pistol_4"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_un_cartridges_8",
+      "new_itm": "itm_wf_un_cartridges_8",
+      "display_name": "[WF] Pistol Ammunition",
+      "type": 11,
+      "meshes": [
+        "wf_nothing",
+        "wf_nothing",
+        "wf_bullet_pistol_5"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_un_cartridges_9",
+      "new_itm": "itm_wf_un_cartridges_9",
+      "display_name": "[WF] Pistol Ammunition",
+      "type": 11,
+      "meshes": [
+        "wf_nothing",
+        "wf_nothing",
+        "wf_bullet_pistol_5"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_un_cartridges_10",
+      "new_itm": "itm_wf_un_cartridges_10",
+      "display_name": "[WF] Pistol Ammunition",
+      "type": 11,
+      "meshes": [
+        "wf_nothing",
+        "wf_nothing",
+        "wf_bullet_pistol_5"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_un_cartridges_end",
+      "new_itm": "itm_wf_un_cartridges_end",
+      "display_name": "[WF] Pistol Ammunition",
+      "type": 18,
+      "meshes": [
+        "wf_nothing",
+        "wf_nothing",
+        "wf_bullet"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_iron_throwing_tomahawks",
+      "new_itm": "itm_wf_iron_throwing_tomahawks",
+      "display_name": "[WF] Iron Throwing Tomahawks",
+      "type": 10,
+      "meshes": [
+        "wf_tomahawk"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_stone_throwing_tomahawks",
+      "new_itm": "itm_wf_stone_throwing_tomahawks",
+      "display_name": "[WF] Stone Throwing Tomahawks",
+      "type": 10,
+      "meshes": [
+        "wf_hawk"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_dynamite",
+      "new_itm": "itm_wf_dynamite",
+      "display_name": "[WF] Black Powder Charge",
+      "type": 10,
+      "meshes": [
+        "wf_dynamite",
+        "wf_nothing"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_dynamite_big",
+      "new_itm": "itm_wf_dynamite_big",
+      "display_name": "[WF] Black Powder Bundle",
+      "type": 10,
+      "meshes": [
+        "wf_dynamite_big",
+        "wf_nothing"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_springfield_shotgun",
+      "new_itm": "itm_wf_springfield_shotgun",
+      "display_name": "[WF] Springfield Shotgun",
+      "type": 9,
+      "meshes": [
+        "wf_springfield_shotgun",
+        "wf_springfield_shotgun_inv"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_shotgun8",
+      "new_itm": "itm_wf_shotgun8",
+      "display_name": "[WF] Double Eight Gauge",
+      "type": 9,
+      "meshes": [
+        "wf_shotgun8",
+        "wf_shotgun8_inv"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_un_shotgun8",
+      "new_itm": "itm_wf_un_shotgun8",
+      "display_name": "[WF] Double Eight Gauge",
+      "type": 9,
+      "meshes": [
+        "wf_shotgun8",
+        "wf_shotgun8_inv"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_henry_a",
+      "new_itm": "itm_wf_henry_a",
+      "display_name": "[WF] Henry Repeating Rifle",
+      "type": 9,
+      "meshes": [
+        "wf_henry_a",
+        "wf_henry_a_inv"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_henry_a_melee",
+      "new_itm": "itm_wf_henry_a_melee",
+      "display_name": "[WF] Henry Rifle (Gunstock)",
+      "type": 4,
+      "meshes": [
+        "wf_henry_a"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_henry_b",
+      "new_itm": "itm_wf_henry_b",
+      "display_name": "[WF] Henry Repeating Rifle",
+      "type": 9,
+      "meshes": [
+        "wf_henry_b",
+        "wf_henry_b_inv"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_winchester_musket",
+      "new_itm": "itm_wf_winchester_musket",
+      "display_name": "[WF] Winchester Musket",
+      "type": 9,
+      "meshes": [
+        "wf_winchester_musket",
+        "wf_winchester_musket_inv"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_winchester_rifle",
+      "new_itm": "itm_wf_winchester_rifle",
+      "display_name": "[WF] Winchester Rifle",
+      "type": 9,
+      "meshes": [
+        "wf_winchester_rifle",
+        "wf_winchester_rifle_inv"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_winchester_carbine",
+      "new_itm": "itm_wf_winchester_carbine",
+      "display_name": "[WF] Winchester Carbine",
+      "type": 9,
+      "meshes": [
+        "wf_winchester_carbine",
+        "wf_winchester_carbine_inv"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_winchester_carbine_melee",
+      "new_itm": "itm_wf_winchester_carbine_melee",
+      "display_name": "[WF] Winchester Carbine (Gunstock)",
+      "type": 4,
+      "meshes": [
+        "wf_winchester_carbine"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_winchester_shorty",
+      "new_itm": "itm_wf_winchester_shorty",
+      "display_name": "[WF] Sawn-Off Winchester",
+      "type": 9,
+      "meshes": [
+        "wf_winchester_shorty",
+        "wf_winchester_shorty_inv"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_winchester_rifle_nickel",
+      "new_itm": "itm_wf_winchester_rifle_nickel",
+      "display_name": "[WF] Nickel-Plated Winchester Rifle",
+      "type": 9,
+      "meshes": [
+        "wf_winchester_nickel",
+        "wf_winchester_nickel_inv"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_winchester_carbine_nickel",
+      "new_itm": "itm_wf_winchester_carbine_nickel",
+      "display_name": "[WF] Nickel-Plated Winchester Carbine",
+      "type": 9,
+      "meshes": [
+        "wf_winchester_carbine_nickel",
+        "wf_winchester_carbine_nickel_inv"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_starrcarbine",
+      "new_itm": "itm_wf_starrcarbine",
+      "display_name": "[WF] Starr Carbine",
+      "type": 9,
+      "meshes": [
+        "wf_starrcarbine",
+        "wf_starrcarbine_inv"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_sharps_carbine",
+      "new_itm": "itm_wf_sharps_carbine",
+      "display_name": "[WF] Sharps 1863 Carbine",
+      "type": 9,
+      "meshes": [
+        "wf_sharps_carbine",
+        "wf_sharps_carbine_inv"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_sharps_rifle",
+      "new_itm": "itm_wf_sharps_rifle",
+      "display_name": "[WF] Sharps 1859 Rifle",
+      "type": 9,
+      "meshes": [
+        "wf_sharps_rifle",
+        "wf_sharps_rifle_inv"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_sharps_scoped",
+      "new_itm": "itm_wf_sharps_scoped",
+      "display_name": "[WF] Scoped Sharps",
+      "type": 9,
+      "meshes": [
+        "wf_sharps_scoped",
+        "wf_sharps_scoped_inv"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_burnside",
+      "new_itm": "itm_wf_burnside",
+      "display_name": "[WF] Burnside Carbine",
+      "type": 9,
+      "meshes": [
+        "wf_burnside",
+        "wf_burnside_inv"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_morse",
+      "new_itm": "itm_wf_morse",
+      "display_name": "[WF] Morse Carbine",
+      "type": 9,
+      "meshes": [
+        "wf_morse",
+        "wf_morse_inv"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_smithcarbine",
+      "new_itm": "itm_wf_smithcarbine",
+      "display_name": "[WF] Smith Carbine",
+      "type": 9,
+      "meshes": [
+        "wf_smithcarbine",
+        "wf_smithcarbine_inv"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_maynard",
+      "new_itm": "itm_wf_maynard",
+      "display_name": "[WF] Maynard Carbine",
+      "type": 9,
+      "meshes": [
+        "wf_maynard",
+        "wf_maynard_inv"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_tarpley",
+      "new_itm": "itm_wf_tarpley",
+      "display_name": "[WF] Tarpley Carbine",
+      "type": 9,
+      "meshes": [
+        "wf_tarpley",
+        "wf_tarpley_inv"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_hallcarbine",
+      "new_itm": "itm_wf_hallcarbine",
+      "display_name": "[WF] Hall-North Carbine",
+      "type": 9,
+      "meshes": [
+        "wf_hallcarbine",
+        "wf_hallcarbine_inv"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_joslyn",
+      "new_itm": "itm_wf_joslyn",
+      "display_name": "[WF] Joslyn M1864 Carbine",
+      "type": 9,
+      "meshes": [
+        "wf_joslyn",
+        "wf_joslyn_inv"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_volcanic_rifle",
+      "new_itm": "itm_wf_volcanic_rifle",
+      "display_name": "[WF] Smith & Wesson Volcanic Rifle",
+      "type": 9,
+      "meshes": [
+        "wf_volcanic_rifle",
+        "wf_volcanic_rifle_inv"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_spencer_a",
+      "new_itm": "itm_wf_spencer_a",
+      "display_name": "[WF] Spencer Repeating Rifle",
+      "type": 9,
+      "meshes": [
+        "wf_spencer_a",
+        "wf_spencer_a_inv"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_spencer_b",
+      "new_itm": "itm_wf_spencer_b",
+      "display_name": "[WF] Spencer Repeating Carbine",
+      "type": 9,
+      "meshes": [
+        "wf_spencer_b",
+        "wf_spencer_b_inv"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_triplett_a",
+      "new_itm": "itm_wf_triplett_a",
+      "display_name": "[WF] Triplett & Scott Rifle",
+      "type": 9,
+      "meshes": [
+        "wf_triplett_a",
+        "wf_triplett_a_inv"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_triplett_b",
+      "new_itm": "itm_wf_triplett_b",
+      "display_name": "[WF] Triplett & Scott Carbine",
+      "type": 9,
+      "meshes": [
+        "wf_triplett_b",
+        "wf_triplett_b_inv"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_ballcarbine",
+      "new_itm": "itm_wf_ballcarbine",
+      "display_name": "[WF] Ball Carbine",
+      "type": 9,
+      "meshes": [
+        "wf_ballcarbine",
+        "wf_ballcarbine_inv"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_chassepot_rifle",
+      "new_itm": "itm_wf_chassepot_rifle",
+      "display_name": "[WF] Chassepot Rifle",
+      "type": 9,
+      "meshes": [
+        "wf_chassepot_rifle",
+        "wf_chassepot_rifle_inv"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_enfield_carbine",
+      "new_itm": "itm_wf_enfield_carbine",
+      "display_name": "[WF] Pattern 1861 Enfield Musketoon",
+      "type": 9,
+      "meshes": [
+        "wf_enfield_carbine",
+        "wf_enfield_carbine_inv"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_enfield_2band",
+      "new_itm": "itm_wf_enfield_2band",
+      "display_name": "[WF] Pattern 1860 Enfield Rifle",
+      "type": 9,
+      "meshes": [
+        "wf_enfield_2band",
+        "wf_enfield_2band_inv"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_enfield_3band",
+      "new_itm": "itm_wf_enfield_3band",
+      "display_name": "[WF] Pattern 1853 Enfield Rifle",
+      "type": 9,
+      "meshes": [
+        "wf_enfield_3band",
+        "wf_enfield_3band_inv"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_enfield_carbine_csa",
+      "new_itm": "itm_wf_enfield_carbine_csa",
+      "display_name": "[WF] Confederate Enfield Carbine",
+      "type": 9,
+      "meshes": [
+        "wf_enfield_carbine_csa",
+        "wf_enfield_carbine_csa_inv"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_enfield_2band_csa",
+      "new_itm": "itm_wf_enfield_2band_csa",
+      "display_name": "[WF] Confederate 1860 Enfield Rifle",
+      "type": 9,
+      "meshes": [
+        "wf_enfield_2band_csa",
+        "wf_enfield_2band_csa_inv"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_enfield_3band_csa",
+      "new_itm": "itm_wf_enfield_3band_csa",
+      "display_name": "[WF] Confederate 1853 Enfield Rifle",
+      "type": 9,
+      "meshes": [
+        "wf_enfield_3band_csa",
+        "wf_enfield_3band_csa_inv"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_whitworth",
+      "new_itm": "itm_wf_whitworth",
+      "display_name": "[WF] Whitworth Rifle",
+      "type": 9,
+      "meshes": [
+        "wf_whitworth",
+        "wf_whitworth_inv"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_springfield_42carbine",
+      "new_itm": "itm_wf_springfield_42carbine",
+      "display_name": "[WF] Springfield M1847 Musketoon",
+      "type": 9,
+      "meshes": [
+        "wf_springfield_42carbine",
+        "wf_springfield_42carbine_inv"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_coltriflealt",
+      "new_itm": "itm_wf_coltriflealt",
+      "display_name": "[WF] Colt M1855 Revolving Rifle .56",
+      "type": 9,
+      "meshes": [
+        "wf_colt1855alt",
+        "wf_colt1855alt_inv"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_coltrifle",
+      "new_itm": "itm_wf_coltrifle",
+      "display_name": "[WF] Colt M1855 Revolving Rifle .44",
+      "type": 9,
+      "meshes": [
+        "wf_colt1855",
+        "wf_colt1855_inv"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_coltcarbinealt",
+      "new_itm": "itm_wf_coltcarbinealt",
+      "display_name": "[WF] Colt M1855 Revolving Carbine .56",
+      "type": 9,
+      "meshes": [
+        "wf_colt1855carbinealt",
+        "wf_colt1855carbinealt_inv"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_coltcarbine",
+      "new_itm": "itm_wf_coltcarbine",
+      "display_name": "[WF] Colt M1855 Revolving Carbine .44",
+      "type": 9,
+      "meshes": [
+        "wf_colt1855carbine",
+        "wf_colt1855carbine_inv"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_hawken",
+      "new_itm": "itm_wf_hawken",
+      "display_name": "[WF] Hawken Rifle",
+      "type": 9,
+      "meshes": [
+        "wf_hawken",
+        "wf_hawken_inv"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_colt_navy_36",
+      "new_itm": "itm_wf_colt_navy_36",
+      "display_name": "[WF] Colt M1851 Navy",
+      "type": 16,
+      "meshes": [
+        "wf_coltnavy",
+        "wf_holster"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_colt_navy_36_rusty",
+      "new_itm": "itm_wf_colt_navy_36_rusty",
+      "display_name": "[WF] Rusty Colt M1851 Navy",
+      "type": 16,
+      "meshes": [
+        "wf_coltnavyrusty",
+        "wf_holster"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_colt_navy_61",
+      "new_itm": "itm_wf_colt_navy_61",
+      "display_name": "[WF] Colt M1861 Navy",
+      "type": 16,
+      "meshes": [
+        "wf_coltnavy61",
+        "wf_holster"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_colt_navy_61_rusty",
+      "new_itm": "itm_wf_colt_navy_61_rusty",
+      "display_name": "[WF] Rusty Colt M1861 Navy",
+      "type": 16,
+      "meshes": [
+        "wf_coltnavy61rusty",
+        "wf_holster"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_colt_navy_36_double",
+      "new_itm": "itm_wf_colt_navy_36_double",
+      "display_name": "[WF] Two Colt Navies",
+      "type": 16,
+      "meshes": [
+        "wf_coltnavy_double",
+        "wf_holster",
+        "wf_coltnavy"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_colt_army_44",
+      "new_itm": "itm_wf_colt_army_44",
+      "display_name": "[WF] Colt M1860 Army",
+      "type": 16,
+      "meshes": [
+        "wf_coltarmy",
+        "wf_holster",
+        "wf_coltarmyrusty",
+        "wf_holster"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_colt_army_44_chrome",
+      "new_itm": "itm_wf_colt_army_44_chrome",
+      "display_name": "[WF] Chromed Colt M1860 Army",
+      "type": 16,
+      "meshes": [
+        "wf_coltarmyalt",
+        "wf_holster"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_colt_army_44_rusty",
+      "new_itm": "itm_wf_colt_army_44_rusty",
+      "display_name": "[WF] Rusty Colt M1860 Army",
+      "type": 16,
+      "meshes": [
+        "wf_coltarmyrusty",
+        "wf_holster"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_colt_walker_44",
+      "new_itm": "itm_wf_colt_walker_44",
+      "display_name": "[WF] Colt M1847 Walker",
+      "type": 16,
+      "meshes": [
+        "wf_coltwalker",
+        "wf_holster"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_remington_a",
+      "new_itm": "itm_wf_remington_a",
+      "display_name": "[WF] Remington New Model Navy",
+      "type": 16,
+      "meshes": [
+        "wf_remington_black",
+        "wf_holster"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_remington_b",
+      "new_itm": "itm_wf_remington_b",
+      "display_name": "[WF] Remington New Model Army",
+      "type": 16,
+      "meshes": [
+        "wf_remington",
+        "wf_holster"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_remington_c",
+      "new_itm": "itm_wf_remington_c",
+      "display_name": "[WF] Remington New Model Custom",
+      "type": 16,
+      "meshes": [
+        "wf_remington",
+        "wf_holster"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_starr_sa",
+      "new_itm": "itm_wf_starr_sa",
+      "display_name": "[WF] Starr Single Action Army",
+      "type": 16,
+      "meshes": [
+        "wf_starr_sa",
+        "wf_holster"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_starr_da",
+      "new_itm": "itm_wf_starr_da",
+      "display_name": "[WF] Starr Double Action Army",
+      "type": 16,
+      "meshes": [
+        "wf_starr_da",
+        "wf_holster"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_starr_triggerless",
+      "new_itm": "itm_wf_starr_triggerless",
+      "display_name": "[WF] Starr Army SA Conversion",
+      "type": 16,
+      "meshes": [
+        "wf_starr_triggerless",
+        "wf_holster"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_starr_navy_da",
+      "new_itm": "itm_wf_starr_navy_da",
+      "display_name": "[WF] Starr Double Action Navy",
+      "type": 16,
+      "meshes": [
+        "wf_starr_navy_da",
+        "wf_holster"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_starr_navy_triggerless",
+      "new_itm": "itm_wf_starr_navy_triggerless",
+      "display_name": "[WF] Starr Navy SA Conversion",
+      "type": 16,
+      "meshes": [
+        "wf_starr_navy_triggerless",
+        "wf_holster"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_spiller_burr",
+      "new_itm": "itm_wf_spiller_burr",
+      "display_name": "[WF] Spiller & Burr Revolver",
+      "type": 16,
+      "meshes": [
+        "wf_spiller_burr",
+        "wf_holster"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_whitney",
+      "new_itm": "itm_wf_whitney",
+      "display_name": "[WF] Whitney Navy Revolver",
+      "type": 16,
+      "meshes": [
+        "wf_whitney",
+        "wf_holster"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_sharps_pepperbox",
+      "new_itm": "itm_wf_sharps_pepperbox",
+      "display_name": "[WF] Sharps Pepperbox",
+      "type": 16,
+      "meshes": [
+        "wf_sharps_pepperbox"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_sharps_pepperbox_rusty",
+      "new_itm": "itm_wf_sharps_pepperbox_rusty",
+      "display_name": "[WF] Rusty Sharps Pepperbox",
+      "type": 16,
+      "meshes": [
+        "wf_sharps_pepperbox_rusty"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_allen_t_pepperbox",
+      "new_itm": "itm_wf_allen_t_pepperbox",
+      "display_name": "[WF] Allen & Thurber Pepperbox",
+      "type": 16,
+      "meshes": [
+        "wf_AT_pepperbox"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_smithwesson2",
+      "new_itm": "itm_wf_smithwesson2",
+      "display_name": "[WF] Smith & Wesson Model 2",
+      "type": 16,
+      "meshes": [
+        "wf_smithwesson2",
+        "wf_holster"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_ger_pinfire",
+      "new_itm": "itm_wf_ger_pinfire",
+      "display_name": "[WF] Kirschbaum Pinfire Revolver",
+      "type": 16,
+      "meshes": [
+        "wf_kirschbaum",
+        "wf_holster"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_fr_pinfire",
+      "new_itm": "itm_wf_fr_pinfire",
+      "display_name": "[WF] Lefaucheux M1854",
+      "type": 16,
+      "meshes": [
+        "wf_lefaucheaux",
+        "wf_holster"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_beaumont_adams",
+      "new_itm": "itm_wf_beaumont_adams",
+      "display_name": "[WF] Beaumont-Adams",
+      "type": 16,
+      "meshes": [
+        "wf_beaumont_adams",
+        "wf_holster"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_rollingblock",
+      "new_itm": "itm_wf_rollingblock",
+      "display_name": "[WF] Remington M1865 Rolling Block",
+      "type": 16,
+      "meshes": [
+        "wf_rollingblock",
+        "wf_holster"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_volcanic_pistol",
+      "new_itm": "itm_wf_volcanic_pistol",
+      "display_name": "[WF] Smith & Wesson Volcanic Pistol",
+      "type": 16,
+      "meshes": [
+        "wf_volcanic_pistol",
+        "wf_holster"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_lemat",
+      "new_itm": "itm_wf_lemat",
+      "display_name": "[WF] LeMat .42",
+      "type": 16,
+      "meshes": [
+        "wf_lemat",
+        "wf_holster"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_savage",
+      "new_itm": "itm_wf_savage",
+      "display_name": "[WF] Savage-North Navy",
+      "type": 16,
+      "meshes": [
+        "wf_savage",
+        "wf_holster"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_m1842",
+      "new_itm": "itm_wf_m1842",
+      "display_name": "[WF] Aston M1842 Percussion Pistol",
+      "type": 16,
+      "meshes": [
+        "wf_m1842",
+        "wf_holster"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_lefau20",
+      "new_itm": "itm_wf_lefau20",
+      "display_name": "[WF] Twenty Shot Lefaucheux",
+      "type": 16,
+      "meshes": [
+        "wf_lefau20",
+        "wf_holster"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_mortimer",
+      "new_itm": "itm_wf_mortimer",
+      "display_name": "[WF] Mortimer Revolver",
+      "type": 16,
+      "meshes": [
+        "wf_mortimer",
+        "wf_holster"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_coltpocket",
+      "new_itm": "itm_wf_coltpocket",
+      "display_name": "[WF] Colt M1849 Pocket",
+      "type": 16,
+      "meshes": [
+        "wf_coltpocket"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_coltfargo",
+      "new_itm": "itm_wf_coltfargo",
+      "display_name": "[WF] Colt M1849 Wells Fargo",
+      "type": 16,
+      "meshes": [
+        "wf_coltfargo"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_coltdragoon",
+      "new_itm": "itm_wf_coltdragoon",
+      "display_name": "[WF] Colt M1848 Dragoon",
+      "type": 16,
+      "meshes": [
+        "wf_coltdragoon",
+        "wf_holster"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_coltpolice",
+      "new_itm": "itm_wf_coltpolice",
+      "display_name": "[WF] Colt Pocket Police",
+      "type": 16,
+      "meshes": [
+        "wf_coltpolice",
+        "wf_holster"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_moore",
+      "new_itm": "itm_wf_moore",
+      "display_name": "[WF] Moore Revolver",
+      "type": 16,
+      "meshes": [
+        "wf_moore",
+        "wf_holster"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_bootpistol",
+      "new_itm": "itm_wf_bootpistol",
+      "display_name": "[WF] Boot Pistol",
+      "type": 16,
+      "meshes": [
+        "wf_bootpistol"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_singleshot",
+      "new_itm": "itm_wf_singleshot",
+      "display_name": "[WF] Boot Pistol",
+      "type": 16,
+      "meshes": [
+        "wf_singleshot"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_sawnoffshotgun",
+      "new_itm": "itm_wf_sawnoffshotgun",
+      "display_name": "[WF] Sawn-Off Shotgun",
+      "type": 16,
+      "meshes": [
+        "wf_sawnoff"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_banjo_rifle",
+      "new_itm": "itm_wf_banjo_rifle",
+      "display_name": "[WF] Banjo Rifle",
+      "type": 9,
+      "meshes": [
+        "wf_banjo_rifle"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_umbrella_rifle",
+      "new_itm": "itm_wf_umbrella_rifle",
+      "display_name": "[WF] Umbrella Rifle",
+      "type": 9,
+      "meshes": [
+        "wf_umbrella_rifle"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_colt1911",
+      "new_itm": "itm_wf_colt1911",
+      "display_name": "[WF] Strange Colt",
+      "type": 16,
+      "meshes": [
+        "wf_colt1911",
+        "wf_holster"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_saloon_table",
+      "new_itm": "itm_wf_saloon_table",
+      "display_name": "[WF] Saloon Table",
+      "type": 4,
+      "meshes": [
+        "wf_saloon_table_weapon"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_cartridges_bolts_useless",
+      "new_itm": "itm_wf_cartridges_bolts_useless",
+      "display_name": "[WF] Rifle Ammunition",
+      "type": 6,
+      "meshes": [
+        "wf_nothing",
+        "wf_nothing",
+        "wf_bullet"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_mustang_black_1",
+      "new_itm": "itm_wf_mustang_black_1",
+      "display_name": "[WF] Black Mustang",
+      "type": 1,
+      "meshes": [
+        "wf_ridinghorse_black"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_female_hat_1a",
+      "new_itm": "itm_wf_female_hat_1a",
+      "display_name": "[WF] White Slouch Hat",
+      "type": 12,
+      "meshes": [
+        "wf_1866_slouch"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_female_hat_1b",
+      "new_itm": "itm_wf_female_hat_1b",
+      "display_name": "[WF] White Slouch Hat",
+      "type": 12,
+      "meshes": [
+        "wf_1866_slouch"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_female_hat_1c",
+      "new_itm": "itm_wf_female_hat_1c",
+      "display_name": "[WF] White Slouch Hat",
+      "type": 12,
+      "meshes": [
+        "wf_1866_slouch"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_female_hat_1d",
+      "new_itm": "itm_wf_female_hat_1d",
+      "display_name": "[WF] White Slouch Hat",
+      "type": 12,
+      "meshes": [
+        "wf_1866_slouch"
+      ]
+    },
+    {
+      "source_mod": "[WF]",
+      "orig_itm": "itm_beaumont_adams_2",
+      "new_itm": "itm_wf_beaumont_adams_2",
+      "display_name": "[WF] Beaumont-Adams Percussion Revolver",
+      "type": 16,
+      "meshes": [
+        "wf_beaumont_adams",
+        "wf_holster"
+      ]
+    }
+  ]
+}

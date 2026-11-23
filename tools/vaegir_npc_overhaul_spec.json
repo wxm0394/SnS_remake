@@ -1,0 +1,2337 @@
+{
+  "portable_rebuilt": true,
+  "troops": {
+    "kingdom_2_lord": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "gloves",
+        "horse",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "shield"
+      ],
+      "items": [
+        "itm_ext_be_ria_leader1",
+        "itm_bw_sp_blackgod_knight",
+        "itm_ve_ria_leader1",
+        "itm_bw_sp_throd_helmet_black",
+        "itm_vaeg_hetman_papakha",
+        "itm_black_greaves",
+        "itm_vaeg_black_cav_boots",
+        "itm_bw_sp_blackgod_knight_gauntlets",
+        "itm_vaeg_metford_heavy",
+        "itm_vaeg_nagant_revolver",
+        "itm_vaeg_rifle_ammo",
+        "itm_vaeg_shashka_1881",
+        "itm_vaeg_cossack_pike",
+        "itm_k2_vaeg_metz_diesel_bike_steed"
+      ]
+    },
+    "kingdom_2_pretender": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "gloves",
+        "horse",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "shield"
+      ],
+      "items": [
+        "itm_vaeg_wg_kolchak_coat",
+        "itm_plate_armor",
+        "itm_vaeg_litchina_helm",
+        "itm_vaeg_papakha_colonel",
+        "itm_iron_greaves",
+        "itm_vaeg_cossack_boots",
+        "itm_gothic_hv_vampire_gauntlets6",
+        "itm_vaeg_nagant_revolver",
+        "itm_vaeg_rifle_ammo",
+        "itm_vaeg_shashka_1881",
+        "itm_vaeg_cossack_pike",
+        "itm_k2_vaeg_metz_diesel_bike_steed"
+      ]
+    },
+    "knight_2_1": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "gloves",
+        "horse",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "shield"
+      ],
+      "items": [
+        "itm_ext_be_clothes_urban_male5",
+        "itm_dac_njrobe",
+        "itm_vaeg_wg_general_coat",
+        "itm_great_helmet",
+        "itm_leather_cap",
+        "itm_black_greaves",
+        "itm_vaeg_black_cav_boots",
+        "itm_bw_sp_blackgod_knight_gauntlets",
+        "itm_vaeg_nagant_revolver",
+        "itm_vaeg_rifle_ammo",
+        "itm_vaeg_shashka_1881",
+        "itm_vaeg_cossack_pike",
+        "itm_k2_vaeg_metz_diesel_bike_steed"
+      ]
+    },
+    "knight_2_2": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "gloves",
+        "horse",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "shield"
+      ],
+      "items": [
+        "itm_gothic_hv_vampire_plate_armour_gold",
+        "itm_black_armor",
+        "itm_vaeg_hetman_cherkeska",
+        "itm_bw_sp_blackgod_knight_helmet",
+        "itm_vaeg_kuchma_fur",
+        "itm_iron_greaves",
+        "itm_vaeg_cossack_boots",
+        "itm_bw_sp_throd_gauntlets",
+        "itm_vaeg_mosin_carbine",
+        "itm_vaeg_rifle_ammo",
+        "itm_gothic_hv_vampire_bardiche",
+        "itm_vaeg_shashka_1881",
+        "itm_k2_vaeg_metz_diesel_bike_steed"
+      ]
+    },
+    "knight_2_3": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "gloves",
+        "horse",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "shield"
+      ],
+      "items": [
+        "itm_gothic_hv_vampire_armour25",
+        "itm_vaeg_wg_kornilov_coat",
+        "itm_bw_sp_throd_helmet",
+        "itm_vaeg_papakha_black_fur",
+        "itm_splinted_greaves",
+        "itm_vaeg_infantry_boots",
+        "itm_gothic_hv_vampire_gauntlets6",
+        "itm_vaeg_trench_shotgun",
+        "itm_vaeg_rifle_ammo",
+        "itm_bw_sp_sledgehammer",
+        "itm_vaeg_cossack_pike",
+        "itm_k2_vaeg_metz_diesel_bike_steed"
+      ]
+    },
+    "knight_2_4": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "gloves",
+        "horse",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "shield"
+      ],
+      "items": [
+        "itm_ext_be_ria_cavalry1",
+        "itm_heraldic_mail_with_tabard",
+        "itm_vaeg_boyar_mask_helm",
+        "itm_vaeg_markov_cap",
+        "itm_mail_chausses",
+        "itm_nomad_boots",
+        "itm_gothic_hv_vampire_gauntlets4",
+        "itm_vaeg_nagant_revolver",
+        "itm_vaeg_rifle_ammo",
+        "itm_gothic_hv_witch_sword",
+        "itm_gothic_hv_vampire_bardiche3",
+        "itm_k2_vaeg_metz_diesel_bike_steed"
+      ]
+    },
+    "knight_2_5": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "gloves",
+        "horse",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "shield"
+      ],
+      "items": [
+        "itm_gothic_hv_vampire_armour26",
+        "itm_bw_sp_throd_robe_god",
+        "itm_vaeg_wg_colonel_coat",
+        "itm_black_helmet",
+        "itm_vaeg_rotm_cap",
+        "itm_splinted_leather_greaves",
+        "itm_vaeg_serf_puttees",
+        "itm_gothic_hv_vampire_gauntlets3",
+        "itm_vaeg_red_death_flamer",
+        "itm_vaeg_flame_ammo",
+        "itm_gothic_hv_vampire_bardiche2",
+        "itm_vaeg_shashka_1881",
+        "itm_k2_vaeg_metz_diesel_bike_steed"
+      ]
+    },
+    "knight_2_6": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "gloves",
+        "horse",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "shield"
+      ],
+      "items": [
+        "itm_gothic_hv_vampire_armour27",
+        "itm_coat_of_plates",
+        "itm_bw_sp_vitzland_salet_heavy",
+        "itm_vaeg_kubanka_white",
+        "itm_black_greaves",
+        "itm_vaeg_black_cav_boots",
+        "itm_gauntlets",
+        "itm_vaeg_nagant_revolver",
+        "itm_vaeg_rifle_ammo",
+        "itm_vaeg_shashka_1881",
+        "itm_vaeg_cossack_pike",
+        "itm_k2_vaeg_metz_diesel_bike_steed"
+      ]
+    },
+    "knight_2_7": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "gloves",
+        "horse",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "shield"
+      ],
+      "items": [
+        "itm_ext_be_ria_infantry8",
+        "itm_cuir_bouilli",
+        "itm_vaeg_wg_rotm_coat",
+        "itm_guard_helmet",
+        "itm_vaeg_kubanka_black",
+        "itm_iron_greaves",
+        "itm_vaeg_cossack_boots",
+        "itm_bw_sp_blackgod_knight_gauntlets",
+        "itm_vaeg_mosin_carbine",
+        "itm_vaeg_rifle_ammo",
+        "itm_gothic_hv_vampire_bardiche",
+        "itm_vaeg_shashka_1881",
+        "itm_k2_vaeg_metz_diesel_bike_steed"
+      ]
+    },
+    "knight_2_8": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "gloves",
+        "horse",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "shield"
+      ],
+      "items": [
+        "itm_vaeg_wg_general_coat",
+        "itm_khergit_guard_armor",
+        "itm_bascinet",
+        "itm_vaeg_kubanka_gray",
+        "itm_splinted_greaves",
+        "itm_vaeg_infantry_boots",
+        "itm_bw_sp_throd_gauntlets",
+        "itm_vaeg_trench_shotgun",
+        "itm_vaeg_rifle_ammo",
+        "itm_bw_sp_sledgehammer",
+        "itm_vaeg_cossack_pike",
+        "itm_k2_vaeg_metz_diesel_bike_steed"
+      ]
+    },
+    "knight_2_9": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "gloves",
+        "horse",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "shield"
+      ],
+      "items": [
+        "itm_ext_be_ria_cavalry4",
+        "itm_bw_sp_union_culsar_helmet_4",
+        "itm_vaeg_papakha_black",
+        "itm_mail_chausses",
+        "itm_nomad_boots",
+        "itm_gothic_hv_vampire_gauntlets6",
+        "itm_vaeg_nagant_revolver",
+        "itm_vaeg_rifle_ammo",
+        "itm_gothic_hv_witch_sword",
+        "itm_gothic_hv_vampire_bardiche3",
+        "itm_k2_vaeg_metz_diesel_bike_steed"
+      ]
+    },
+    "knight_2_10": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "gloves",
+        "horse",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "shield"
+      ],
+      "items": [
+        "itm_heraldic_mail_with_surcoat",
+        "itm_vaeg_wg_kornilov_sgt",
+        "itm_strange_helmet",
+        "itm_vaeg_cossack_cap",
+        "itm_splinted_leather_greaves",
+        "itm_vaeg_serf_puttees",
+        "itm_gothic_hv_vampire_gauntlets4",
+        "itm_vaeg_red_death_flamer",
+        "itm_vaeg_flame_ammo",
+        "itm_gothic_hv_vampire_bardiche2",
+        "itm_vaeg_shashka_1881",
+        "itm_k2_vaeg_metz_diesel_bike_steed"
+      ]
+    },
+    "knight_2_11": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "gloves",
+        "horse",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "shield"
+      ],
+      "items": [
+        "itm_vaeg_cossack_uryadnik",
+        "itm_bw_sp_union_culsar_helmet_3",
+        "itm_leather_warrior_cap",
+        "itm_black_greaves",
+        "itm_vaeg_black_cav_boots",
+        "itm_gothic_hv_vampire_gauntlets3",
+        "itm_vaeg_nagant_revolver",
+        "itm_vaeg_rifle_ammo",
+        "itm_vaeg_shashka_1881",
+        "itm_vaeg_cossack_pike",
+        "itm_k2_vaeg_metz_diesel_bike_steed"
+      ]
+    },
+    "knight_2_12": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "gloves",
+        "horse",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "shield"
+      ],
+      "items": [
+        "itm_banded_armor",
+        "itm_ext_be_ria_infantry17",
+        "itm_bw_sp_union_culsar_helmet_2",
+        "itm_arming_cap",
+        "itm_iron_greaves",
+        "itm_vaeg_cossack_boots",
+        "itm_gauntlets",
+        "itm_vaeg_mosin_carbine",
+        "itm_vaeg_rifle_ammo",
+        "itm_gothic_hv_vampire_bardiche",
+        "itm_vaeg_shashka_1881",
+        "itm_k2_vaeg_metz_diesel_bike_steed"
+      ]
+    },
+    "knight_2_13": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "gloves",
+        "horse",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "shield"
+      ],
+      "items": [
+        "itm_lamellar_armor",
+        "itm_vaeg_wg_dragoon_coat",
+        "itm_nordic_helmet",
+        "itm_steppe_cap",
+        "itm_splinted_greaves",
+        "itm_vaeg_infantry_boots",
+        "itm_bw_sp_blackgod_knight_gauntlets",
+        "itm_vaeg_trench_shotgun",
+        "itm_vaeg_rifle_ammo",
+        "itm_bw_sp_sledgehammer",
+        "itm_vaeg_cossack_pike",
+        "itm_k2_vaeg_metz_diesel_bike_steed"
+      ]
+    },
+    "knight_2_14": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "gloves",
+        "horse",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "shield"
+      ],
+      "items": [
+        "itm_gothic_hv_general_huntercoat",
+        "itm_gothic_hv_vampire_suit1",
+        "itm_khergit_guard_helmet",
+        "itm_pilgrim_hood",
+        "itm_mail_chausses",
+        "itm_nomad_boots",
+        "itm_bw_sp_throd_gauntlets",
+        "itm_vaeg_nagant_revolver",
+        "itm_vaeg_rifle_ammo",
+        "itm_gothic_hv_witch_sword",
+        "itm_gothic_hv_vampire_bardiche3",
+        "itm_k2_vaeg_metz_diesel_bike_steed"
+      ]
+    },
+    "knight_2_15": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "gloves",
+        "horse",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "shield"
+      ],
+      "items": [
+        "itm_surcoat_over_mail",
+        "itm_vaeg_cossack_tunic",
+        "itm_spiked_helmet",
+        "itm_nomad_cap",
+        "itm_splinted_leather_greaves",
+        "itm_vaeg_serf_puttees",
+        "itm_gothic_hv_vampire_gauntlets6",
+        "itm_vaeg_red_death_flamer",
+        "itm_vaeg_flame_ammo",
+        "itm_gothic_hv_vampire_bardiche2",
+        "itm_vaeg_shashka_1881",
+        "itm_k2_vaeg_metz_diesel_bike_steed"
+      ]
+    },
+    "knight_2_16": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "gloves",
+        "horse",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "shield"
+      ],
+      "items": [
+        "itm_mail_with_surcoat",
+        "itm_vaeg_wg_veteran_coat",
+        "itm_bw_sp_union_young_culsar_helmet_2",
+        "itm_inns_pc_mlk_pyro_off4",
+        "itm_black_greaves",
+        "itm_vaeg_black_cav_boots",
+        "itm_gothic_hv_vampire_gauntlets4",
+        "itm_vaeg_nagant_revolver",
+        "itm_vaeg_rifle_ammo",
+        "itm_vaeg_shashka_1881",
+        "itm_vaeg_cossack_pike",
+        "itm_k2_vaeg_metz_diesel_bike_steed"
+      ]
+    },
+    "knight_2_17": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "gloves",
+        "horse",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "shield"
+      ],
+      "items": [
+        "itm_haubergeon",
+        "itm_nobleman_outfit",
+        "itm_khergit_cavalry_helmet",
+        "itm_inns_pc_mlk_pyro_off2",
+        "itm_iron_greaves",
+        "itm_vaeg_cossack_boots",
+        "itm_gothic_hv_vampire_gauntlets3",
+        "itm_vaeg_mosin_carbine",
+        "itm_vaeg_rifle_ammo",
+        "itm_gothic_hv_vampire_bardiche",
+        "itm_vaeg_shashka_1881",
+        "itm_k2_vaeg_metz_diesel_bike_steed"
+      ]
+    },
+    "knight_2_18": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "gloves",
+        "horse",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "shield"
+      ],
+      "items": [
+        "itm_mail_hauberk",
+        "itm_courtly_outfit",
+        "itm_bw_sp_union_young_culsar_helmet_1",
+        "itm_inns_pc_mlk_hat_scarf_gry",
+        "itm_splinted_greaves",
+        "itm_vaeg_infantry_boots",
+        "itm_gauntlets",
+        "itm_vaeg_trench_shotgun",
+        "itm_vaeg_rifle_ammo",
+        "itm_bw_sp_sledgehammer",
+        "itm_vaeg_cossack_pike",
+        "itm_k2_vaeg_metz_diesel_bike_steed"
+      ]
+    },
+    "knight_2_19": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "gloves",
+        "horse",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "shield"
+      ],
+      "items": [
+        "itm_gothic_hv_huntercoat",
+        "itm_ve_lou_general",
+        "itm_flat_topped_helmet",
+        "itm_inns_pc_mlk_hat_scarf",
+        "itm_mail_chausses",
+        "itm_nomad_boots",
+        "itm_bw_sp_blackgod_knight_gauntlets",
+        "itm_vaeg_nagant_revolver",
+        "itm_vaeg_rifle_ammo",
+        "itm_gothic_hv_witch_sword",
+        "itm_gothic_hv_vampire_bardiche3",
+        "itm_k2_vaeg_metz_diesel_bike_steed"
+      ]
+    },
+    "knight_2_20": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "gloves",
+        "horse",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "shield"
+      ],
+      "items": [
+        "itm_bw_sp_ashmaker_robe",
+        "itm_bw_sp_ashmaker_gas_mask",
+        "itm_fur_hat",
+        "itm_splinted_leather_greaves",
+        "itm_vaeg_serf_puttees",
+        "itm_bw_sp_throd_gauntlets",
+        "itm_vaeg_red_death_flamer",
+        "itm_vaeg_flame_ammo",
+        "itm_gothic_hv_vampire_bardiche2",
+        "itm_vaeg_shashka_1881",
+        "itm_k2_vaeg_metz_diesel_bike_steed"
+      ]
+    },
+    "kingdom_2_lady_1": {
+      "mode": "replace_all",
+      "auto_fix_stats": true,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_gothic_hv_vampire_evening_armour4",
+        "itm_vaeg_fem_hat_a",
+        "itm_vaeg_fem_shoes"
+      ]
+    },
+    "kingdom_2_lady_2": {
+      "mode": "replace_all",
+      "auto_fix_stats": true,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_gothic_hv_vampire_evening_armour5",
+        "itm_vaeg_fem_hat_black",
+        "itm_vaeg_cossack_boots"
+      ]
+    },
+    "kingdom_2_lady_3": {
+      "mode": "replace_all",
+      "auto_fix_stats": true,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_gothic_hv_vampire_evening_armour6",
+        "itm_vaeg_fem_hat_blue",
+        "itm_vaeg_black_cav_boots"
+      ]
+    },
+    "kingdom_2_lady_4": {
+      "mode": "replace_all",
+      "auto_fix_stats": true,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_gothic_hv_vampire_armour4",
+        "itm_vaeg_fem_hat_brown",
+        "itm_vaeg_civ_boots"
+      ]
+    },
+    "kingdom_2_lady_5": {
+      "mode": "replace_all",
+      "auto_fix_stats": true,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_gothic_hv_vampire_armour5",
+        "itm_vaeg_fem_hat_green",
+        "itm_vaeg_infantry_boots"
+      ]
+    },
+    "kingdom_2_lady_6": {
+      "mode": "replace_all",
+      "auto_fix_stats": true,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_gothic_hv_vampire_armour6",
+        "itm_vaeg_fem_kerchief",
+        "itm_vaeg_fem_shoes"
+      ]
+    },
+    "kingdom_2_lady_7": {
+      "mode": "replace_all",
+      "auto_fix_stats": true,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_gothic_hv_vampire_armour10",
+        "itm_dac_pilgrim_hood",
+        "itm_vaeg_cossack_boots"
+      ]
+    },
+    "kingdom_2_lady_8": {
+      "mode": "replace_all",
+      "auto_fix_stats": true,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_gothic_hv_vampire_armour11",
+        "itm_dac_common_hood",
+        "itm_vaeg_black_cav_boots"
+      ]
+    },
+    "kingdom_2_lady_9": {
+      "mode": "replace_all",
+      "auto_fix_stats": true,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_gothic_hv_vampire_armour12",
+        "itm_dac_hood_b",
+        "itm_vaeg_civ_boots"
+      ]
+    },
+    "kingdom_2_lady_10": {
+      "mode": "replace_all",
+      "auto_fix_stats": true,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_gothic_hv_vampire_armour22",
+        "itm_dac_hood_c",
+        "itm_vaeg_infantry_boots"
+      ]
+    },
+    "kingdom_2_lady_11": {
+      "mode": "replace_all",
+      "auto_fix_stats": true,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_gothic_hv_vampire_armour23",
+        "itm_dac_hood_d",
+        "itm_vaeg_fem_shoes"
+      ]
+    },
+    "kingdom_2_lady_12": {
+      "mode": "replace_all",
+      "auto_fix_stats": true,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_gothic_hv_vampire_armour24",
+        "itm_dac_woolen_hood",
+        "itm_vaeg_cossack_boots"
+      ]
+    },
+    "kingdom_2_lady_13": {
+      "mode": "replace_all",
+      "auto_fix_stats": true,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_gothic_hv_vampire_armour34",
+        "itm_vaeg_kubanka_white",
+        "itm_vaeg_black_cav_boots"
+      ]
+    },
+    "kingdom_2_lady_14": {
+      "mode": "replace_all",
+      "auto_fix_stats": true,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_gothic_hv_vampire_armour35",
+        "itm_vaeg_kubanka_black",
+        "itm_vaeg_civ_boots"
+      ]
+    },
+    "kingdom_2_lady_15": {
+      "mode": "replace_all",
+      "auto_fix_stats": true,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_gothic_hv_vampire_armour36",
+        "itm_vaeg_kubanka_gray",
+        "itm_vaeg_infantry_boots"
+      ]
+    },
+    "kingdom_2_lady_16": {
+      "mode": "replace_all",
+      "auto_fix_stats": true,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_vaeg_fem_noble_blue",
+        "itm_vaeg_papakha_black",
+        "itm_vaeg_fem_shoes"
+      ]
+    },
+    "kingdom_2_lady_17": {
+      "mode": "replace_all",
+      "auto_fix_stats": true,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_vaeg_fem_noble_brown",
+        "itm_vaeg_papakha_colonel",
+        "itm_vaeg_cossack_boots"
+      ]
+    },
+    "kingdom_2_lady_18": {
+      "mode": "replace_all",
+      "auto_fix_stats": true,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_vaeg_fem_dress_red",
+        "itm_vaeg_kuchma_fur",
+        "itm_vaeg_black_cav_boots"
+      ]
+    },
+    "kingdom_2_lady_19": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_vaeg_fem_dress_black",
+        "itm_vaeg_hetman_papakha",
+        "itm_vaeg_civ_boots"
+      ]
+    },
+    "kingdom_2_lady_20": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_vaeg_fem_komissar_dress",
+        "itm_vaeg_papakha_black_fur",
+        "itm_vaeg_infantry_boots"
+      ]
+    },
+    "vaegir_castle_guard": {
+      "mode": "replace_all",
+      "min_level": 24,
+      "min_wp_firearm": 120,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "gloves",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield"
+      ],
+      "items": [
+        "itm_vaeg_boyar_lamellar",
+        "itm_vaeg_litchina_helm",
+        "itm_vaeg_boyar_mask_helm",
+        "itm_iron_greaves",
+        "itm_vaeg_black_cav_boots",
+        "itm_gothic_hv_vampire_gauntlets4",
+        "itm_vaeg_trench_shotgun",
+        "itm_vaeg_mosin_bayonet",
+        "itm_vaeg_rifle_ammo",
+        "itm_gothic_hv_vampire_bardiche"
+      ]
+    },
+    "vaegir_prison_guard": {
+      "mode": "replace_all",
+      "min_level": 22,
+      "min_wp_firearm": 105,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "gloves",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield"
+      ],
+      "items": [
+        "itm_ext_be_ria_infantry14",
+        "itm_vaeg_adrian_helm",
+        "itm_bw_sp_ashmaker_gas_mask",
+        "itm_vaeg_infantry_boots",
+        "itm_vaeg_cossack_gloves",
+        "itm_vaeg_mosin_carbine",
+        "itm_vaeg_nagant_revolver",
+        "itm_vaeg_rifle_ammo",
+        "itm_bw_sp_sledgehammer_small",
+        "itm_bw_sp_ashmaker_war_club"
+      ]
+    },
+    "vaegir_messenger": {
+      "mode": "replace_all",
+      "min_level": 22,
+      "min_riding": 4,
+      "min_wp_firearm": 110,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "horse",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "shield",
+        "polearm",
+        "gloves"
+      ],
+      "items": [
+        "itm_vaeg_black_cossack",
+        "itm_vaeg_cossack_cap",
+        "itm_vaeg_papakha_black",
+        "itm_vaeg_cossack_boots",
+        "itm_vaeg_cossack_horse_2",
+        "itm_vaeg_mosin_carbine",
+        "itm_vaeg_rifle_ammo",
+        "itm_vaeg_shashka_1881"
+      ]
+    },
+    "vaegir_deserter": {
+      "mode": "replace_all",
+      "min_level": 12,
+      "min_wp_firearm": 80,
+      "guarantee": [
+        "boots",
+        "armor",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "helmet",
+        "polearm",
+        "gloves"
+      ],
+      "items": [
+        "itm_ext_be_clothes_urban_male6",
+        "itm_ext_be_clothes_urban_male7",
+        "itm_vaeg_kubanka_gray",
+        "itm_vaeg_papakha_black_fur",
+        "itm_vaeg_serf_puttees",
+        "itm_vaeg_mosin_rifle",
+        "itm_vaeg_rifle_ammo",
+        "itm_vaeg_mosin_bayonet_melee",
+        "itm_inns_bw_pickaxe"
+      ]
+    },
+    "town_8_seneschal": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_vaeg_wg_colonel_coat",
+        "itm_vaeg_papakha_colonel",
+        "itm_vaeg_black_cav_boots"
+      ]
+    },
+    "town_8_arena_master": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_vaeg_cossack_uryadnik",
+        "itm_vaeg_papakha_black",
+        "itm_vaeg_cossack_boots"
+      ]
+    },
+    "town_8_armorer": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_vaeg_wg_veteran_coat",
+        "itm_vaeg_kubanka_black",
+        "itm_vaeg_infantry_boots"
+      ]
+    },
+    "town_8_weaponsmith": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_vaeg_fem_komissar_grey",
+        "itm_vaeg_fem_hat_brown",
+        "itm_vaeg_fem_shoes"
+      ]
+    },
+    "town_8_tavernkeeper": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_vaeg_civ_coat_a",
+        "itm_vaeg_civ_fura_b",
+        "itm_vaeg_civ_boots"
+      ]
+    },
+    "town_8_merchant": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_vaeg_civ_coat_c",
+        "itm_vaeg_civ_bowler",
+        "itm_vaeg_cossack_boots"
+      ]
+    },
+    "town_8_horse_merchant": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_vaeg_wg_dragoon_coat",
+        "itm_vaeg_papakha_black_fur",
+        "itm_vaeg_cossack_boots"
+      ]
+    },
+    "town_8_mayor": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_ve_ria_leader1",
+        "itm_vaeg_hetman_papakha",
+        "itm_vaeg_black_cav_boots"
+      ]
+    },
+    "town_8_master_craftsman": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_ext_be_clothes_urban_male6",
+        "itm_inns_pc_mlk_pyro_off3",
+        "itm_vaeg_cossack_boots"
+      ]
+    },
+    "town_9_seneschal": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_vaeg_hetman_cherkeska",
+        "itm_vaeg_hetman_papakha",
+        "itm_vaeg_cossack_boots"
+      ]
+    },
+    "town_9_arena_master": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_vaeg_wg_dragoon_coat",
+        "itm_vaeg_cossack_cap",
+        "itm_vaeg_cossack_boots"
+      ]
+    },
+    "town_9_armorer": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_vaeg_civ_blouse_b",
+        "itm_vaeg_kubanka_gray",
+        "itm_vaeg_civ_boots"
+      ]
+    },
+    "town_9_weaponsmith": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_vaeg_wg_veteran_coat",
+        "itm_vaeg_papakha_black_fur",
+        "itm_vaeg_infantry_boots"
+      ]
+    },
+    "town_9_tavernkeeper": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_ext_be_urban_dress3",
+        "itm_vaeg_fem_kerchief",
+        "itm_vaeg_fem_shoes"
+      ]
+    },
+    "town_9_merchant": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_ext_be_clothes_urban_male7",
+        "itm_vaeg_civ_fura",
+        "itm_vaeg_black_cav_boots"
+      ]
+    },
+    "town_9_horse_merchant": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_vaeg_cossack_tunic",
+        "itm_vaeg_kuchma_fur",
+        "itm_vaeg_cossack_boots"
+      ]
+    },
+    "town_9_mayor": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_ext_be_clothes_urban_male8",
+        "itm_vaeg_papakha_colonel",
+        "itm_vaeg_cossack_boots"
+      ]
+    },
+    "town_9_master_craftsman": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_inns_pc_mlk_leather_uniform_br",
+        "itm_inns_pc_mlk_hat_scarf_gry",
+        "itm_vaeg_infantry_boots"
+      ]
+    },
+    "town_11_seneschal": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_ve_lou_general",
+        "itm_vaeg_rotm_cap",
+        "itm_vaeg_black_cav_boots"
+      ]
+    },
+    "town_11_arena_master": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_ext_be_clothes_urban_male5",
+        "itm_vaeg_kuchma_fur",
+        "itm_vaeg_black_cav_boots"
+      ]
+    },
+    "town_11_armorer": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_ext_be_clothes_urban_male6",
+        "itm_vaeg_papakha_black_fur",
+        "itm_vaeg_infantry_boots"
+      ]
+    },
+    "town_11_weaponsmith": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_vaeg_civ_coat_b",
+        "itm_vaeg_cossack_cap",
+        "itm_vaeg_cossack_boots"
+      ]
+    },
+    "town_11_tavernkeeper": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_vaeg_fem_dress_green",
+        "itm_vaeg_fem_hat_green",
+        "itm_vaeg_fem_shoes"
+      ]
+    },
+    "town_11_merchant": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_vaeg_civ_coat_b",
+        "itm_vaeg_kuchma_fur",
+        "itm_vaeg_cossack_boots"
+      ]
+    },
+    "town_11_horse_merchant": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_ext_be_clothes_urban_male7",
+        "itm_vaeg_rotm_cap",
+        "itm_vaeg_black_cav_boots"
+      ]
+    },
+    "town_11_mayor": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_gothic_hv_vampire_suit1",
+        "itm_vaeg_kuchma_fur",
+        "itm_vaeg_black_cav_boots"
+      ]
+    },
+    "town_11_master_craftsman": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_vaeg_civ_blouse_b",
+        "itm_vaeg_civ_fura_b",
+        "itm_vaeg_civ_boots"
+      ]
+    },
+    "town_13_seneschal": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_gothic_hv_vampire_suit1",
+        "itm_leather_cap",
+        "itm_vaeg_cossack_boots"
+      ]
+    },
+    "town_13_arena_master": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_vaeg_wg_rotm_coat",
+        "itm_vaeg_rotm_cap",
+        "itm_vaeg_cossack_boots"
+      ]
+    },
+    "town_13_armorer": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_vaeg_cossack_tunic",
+        "itm_inns_pc_mlk_pyro_off1",
+        "itm_vaeg_cossack_boots"
+      ]
+    },
+    "town_13_weaponsmith": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_vaeg_cossack_tunic",
+        "itm_inns_pc_mlk_pyro_off2",
+        "itm_vaeg_infantry_boots"
+      ]
+    },
+    "town_13_tavernkeeper": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_ext_be_urban_dress4",
+        "itm_vaeg_fem_kerchief",
+        "itm_vaeg_fem_shoes"
+      ]
+    },
+    "town_13_merchant": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_vaeg_fem_noble_brown",
+        "itm_vaeg_fem_hat_a",
+        "itm_vaeg_fem_shoes"
+      ]
+    },
+    "town_13_horse_merchant": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_vaeg_cossack_uryadnik",
+        "itm_vaeg_civ_fura_b",
+        "itm_vaeg_civ_boots"
+      ]
+    },
+    "town_13_mayor": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_vaeg_wg_colonel_coat",
+        "itm_vaeg_markov_cap",
+        "itm_vaeg_cossack_boots"
+      ]
+    },
+    "town_13_master_craftsman": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_vaeg_wg_kornilov_sgt",
+        "itm_vaeg_markov_cap",
+        "itm_vaeg_infantry_boots"
+      ]
+    },
+    "vaegir_merchant": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "min_wp_firearm": 90,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_vaeg_wg_colonel_coat",
+        "itm_vaeg_papakha_colonel",
+        "itm_vaeg_cossack_boots",
+        "itm_vaeg_nagant_revolver",
+        "itm_vaeg_rifle_ammo",
+        "itm_vaeg_shashka_1881"
+      ]
+    },
+    "village_14_elder": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_ext_be_clothes_rural_male1",
+        "itm_vaeg_kubanka_gray",
+        "itm_vaeg_serf_puttees"
+      ]
+    },
+    "village_16_elder": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_ext_be_clothes_rural_male2",
+        "itm_vaeg_kubanka_black",
+        "itm_vaeg_civ_boots"
+      ]
+    },
+    "village_17_elder": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_vaeg_peasant_c",
+        "itm_vaeg_kubanka_white",
+        "itm_vaeg_serf_puttees"
+      ]
+    },
+    "village_18_elder": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_vaeg_civ_blouse_a",
+        "itm_vaeg_papakha_black",
+        "itm_vaeg_civ_boots"
+      ]
+    },
+    "village_19_elder": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_vaeg_civ_blouse_b",
+        "itm_vaeg_papakha_black_fur",
+        "itm_vaeg_serf_puttees"
+      ]
+    },
+    "village_20_elder": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_vaeg_civ_coat_a",
+        "itm_vaeg_civ_fura_b",
+        "itm_vaeg_civ_boots"
+      ]
+    },
+    "village_21_elder": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_ext_be_clothes_rural_male1",
+        "itm_vaeg_civ_fura",
+        "itm_vaeg_serf_puttees"
+      ]
+    },
+    "village_22_elder": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_vaeg_cossack_tunic",
+        "itm_vaeg_civ_bowler",
+        "itm_vaeg_civ_boots"
+      ]
+    },
+    "village_49_elder": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_ext_be_clothes_rural_male1",
+        "itm_vaeg_kubanka_gray",
+        "itm_vaeg_serf_puttees"
+      ]
+    },
+    "village_50_elder": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_ext_be_clothes_rural_male2",
+        "itm_vaeg_kubanka_black",
+        "itm_vaeg_civ_boots"
+      ]
+    },
+    "village_58_elder": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_vaeg_peasant_c",
+        "itm_vaeg_kubanka_white",
+        "itm_vaeg_serf_puttees"
+      ]
+    },
+    "village_62_elder": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_vaeg_civ_blouse_a",
+        "itm_vaeg_papakha_black",
+        "itm_vaeg_civ_boots"
+      ]
+    },
+    "village_66_elder": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_vaeg_civ_blouse_b",
+        "itm_vaeg_papakha_black_fur",
+        "itm_vaeg_serf_puttees"
+      ]
+    },
+    "village_67_elder": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_vaeg_civ_coat_a",
+        "itm_vaeg_civ_fura_b",
+        "itm_vaeg_civ_boots"
+      ]
+    },
+    "village_74_elder": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_ext_be_clothes_rural_male2",
+        "itm_vaeg_civ_fura",
+        "itm_vaeg_serf_puttees"
+      ]
+    },
+    "village_85_elder": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_vaeg_cossack_tunic",
+        "itm_vaeg_civ_bowler",
+        "itm_vaeg_civ_boots"
+      ]
+    },
+    "village_86_elder": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_ext_be_clothes_rural_male1",
+        "itm_vaeg_kubanka_gray",
+        "itm_vaeg_serf_puttees"
+      ]
+    },
+    "village_87_elder": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "guarantee": [
+        "armor",
+        "boots",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "ranged",
+        "gloves",
+        "polearm"
+      ],
+      "items": [
+        "itm_ext_be_clothes_rural_male2",
+        "itm_vaeg_kubanka_black",
+        "itm_vaeg_civ_boots"
+      ]
+    }
+  }
+}

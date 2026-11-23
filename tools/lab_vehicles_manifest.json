@@ -1,0 +1,177 @@
+{
+  "counts": {
+    "items_total": 22,
+    "textures": 29,
+    "materials": 21,
+    "meshes": 25
+  },
+  "shader_rewrites": {
+    "specular_shader_skin_bump_high -> specular_shader_skin": 1,
+    "specular_shader_skin_bump_colorspec_high -> specular_shader_skin": 1,
+    "standart_shader_bump_nospec_high_noterraincolor -> specular_shader_skin": 2,
+    "simple_shader -> specular_shader_skin": 2,
+    "tocan_fresnel2_bump_spec_env -> specular_shader_skin_bump_high": 1,
+    "tocan_standart_shader_nobump_nospec_emission -> standart_shader_skin_nobump_nospec": 1,
+    "specular_shader -> specular_shader_skin": 2,
+    "simple_shader -> standart_shader_skin_nobump_nospec": 3,
+    "skeleton_shader -> standart_shader_skin_nobump_nospec": 1,
+    "standart_shader_skin_bump_nospec_high -> standart_shader_skin_nobump_nospec": 1,
+    "nospecular_shader_skin_bump -> standart_shader_skin_nobump_nospec": 1
+  },
+  "items": [
+    {
+      "source_mod": "TP12",
+      "new_itm": "itm_lab_veh_powerplus_bike",
+      "display_name": "[MOTO/K1] Powerplus M1916 Big Twin Motorcycle",
+      "mesh": "lab_veh_tp12_bike1",
+      "repainted_da": null
+    },
+    {
+      "source_mod": "WW2",
+      "new_itm": "itm_lab_veh_moto97",
+      "display_name": "[MOTO/K1] Grid-Patrol Charcoal Motorcycle",
+      "mesh": "lab_veh_ww2_motto_97_police",
+      "repainted_da": "lab_veh_97_police.dds"
+    },
+    {
+      "source_mod": "WW2",
+      "new_itm": "itm_lab_veh_moto97_sidecar",
+      "display_name": "[MOTO/K1] Grid-Patrol Charcoal Sidecar",
+      "mesh": "lab_veh_ww2_motto_97_2_police",
+      "repainted_da": "lab_veh_97_police.dds"
+    },
+    {
+      "source_mod": "WW2",
+      "new_itm": "itm_lab_veh_moto97_rust",
+      "display_name": "[MOTO/K3] Badlands Oxide-Rust Motorcycle",
+      "mesh": "lab_veh_ww2_motto_97_rust",
+      "repainted_da": "lab_veh_97_rust.dds"
+    },
+    {
+      "source_mod": "WW2",
+      "new_itm": "itm_lab_veh_moto97_sidecar_rust",
+      "display_name": "[MOTO/K3] Badlands Rust-Brass Sidecar",
+      "mesh": "lab_veh_ww2_motto_97_2_rust",
+      "repainted_da": "lab_veh_97_rust.dds"
+    },
+    {
+      "source_mod": "BW",
+      "new_itm": "itm_swad_tank_steed_black",
+      "display_name": "[SWAD/EL] Black-Iron Automaton Tank Steed",
+      "mesh": "swad_tank_steed_black",
+      "repainted_da": "swad_automaton4_black.dds"
+    },
+    {
+      "source_mod": "BW",
+      "new_itm": "itm_swad_tank_steed_blue",
+      "display_name": "[SWAD/EL] Collegium Steel-Blue Tank Steed",
+      "mesh": "swad_tank_steed_blue",
+      "repainted_da": "swad_automaton4_blue.dds"
+    },
+    {
+      "source_mod": "BW",
+      "new_itm": "itm_lab_veh_servo_spider",
+      "display_name": "[MECH/K1] Brass-Iron Clockwork Servo-Spider",
+      "mesh": "lab_veh_bw_mech_spider",
+      "repainted_da": null
+    },
+    {
+      "source_mod": "PC",
+      "new_itm": "itm_lab_veh_pc_snowmobile_white",
+      "display_name": "[MECH/K2] Kégresse 1919 Winter-White Half-Track",
+      "mesh": "lab_veh_pc_snow_white",
+      "repainted_da": "lab_veh_snow_white.dds"
+    },
+    {
+      "source_mod": "PC",
+      "new_itm": "itm_lab_veh_pc_snowmobile_black",
+      "display_name": "[MECH/K2] Kégresse Coal-Iron Steam Sled",
+      "mesh": "lab_veh_pc_snow_black",
+      "repainted_da": "lab_veh_snow_black.dds"
+    },
+    {
+      "source_mod": "PC",
+      "new_itm": "itm_lab_veh_pc_snowmobile_armored",
+      "display_name": "[MECH/K2] Kégresse Crimson-Iron Armored Sled",
+      "mesh": "lab_veh_pc_snow_armored",
+      "repainted_da": "lab_veh_snow_armored.dds"
+    },
+    {
+      "source_mod": "PC",
+      "new_itm": "itm_lab_veh_pc_snowmobile_majesty",
+      "display_name": "[MECH/K2] Kégresse Frost-Slate Scout Sled",
+      "mesh": "lab_veh_pc_snow_majesty",
+      "repainted_da": "lab_veh_snow_majesty.dds"
+    },
+    {
+      "source_mod": "PC",
+      "new_itm": "itm_lab_veh_pc_mech_wolf",
+      "display_name": "[MECH/K2] Black-Iron Clockwork Wolf",
+      "mesh": "lab_veh_pc_brass_wolf",
+      "repainted_da": "lab_veh_brass_wolf.dds"
+    },
+    {
+      "source_mod": "PC",
+      "new_itm": "itm_lab_veh_pc_mech_bear",
+      "display_name": "[MECH/K2] Tsar Heavy Iron-Brass Steam Bear",
+      "mesh": "lab_veh_pc_brass_bear",
+      "repainted_da": "lab_veh_brass_bear.dds"
+    },
+    {
+      "source_mod": "PC",
+      "new_itm": "itm_lab_veh_pc_mechwarg_std",
+      "display_name": "[MECH/K2] Black-Iron Automaton Hound",
+      "mesh": "lab_veh_pc_mechwarg_ll",
+      "repainted_da": null
+    },
+    {
+      "source_mod": "PC",
+      "new_itm": "itm_lab_veh_pc_mechwarg_off",
+      "display_name": "[MECH/K2] Red-Ember Core Black-Iron Hound",
+      "mesh": "lab_veh_pc_mechwarg_off",
+      "repainted_da": "lab_veh_mechwarg_off.dds"
+    },
+    {
+      "source_mod": "PC",
+      "new_itm": "itm_lab_veh_pc_mechwarg_cmd",
+      "display_name": "[MECH/K2] Metzengerstein Furnace-Core Hound",
+      "mesh": "lab_veh_pc_mechwarg_cmd",
+      "repainted_da": "lab_veh_mechwarg_cmd.dds"
+    },
+    {
+      "source_mod": "PC",
+      "new_itm": "itm_lab_veh_pc_mech_goat",
+      "display_name": "[MECH/RES] Clockwork Engineer Goat (Brass-Iron)",
+      "mesh": "lab_veh_pc_brass_goat",
+      "repainted_da": "lab_veh_brass_goat.dds"
+    },
+    {
+      "source_mod": "PC",
+      "new_itm": "itm_lab_veh_pc_mech_megadoton",
+      "display_name": "[MECH/RES] Clockwork Brass-Iron Ram",
+      "mesh": "lab_veh_pc_brass_ram",
+      "repainted_da": "lab_veh_brass_goat.dds"
+    },
+    {
+      "source_mod": "PC",
+      "new_itm": "itm_lab_veh_pc_techno_spider",
+      "display_name": "[MECH/RES] Cast-Iron & Brass Clockwork Arachnid",
+      "mesh": "lab_veh_pc_brass_spider",
+      "repainted_da": "lab_veh_brass_spider.dds"
+    },
+    {
+      "source_mod": "PC",
+      "new_itm": "itm_lab_veh_pc_mech_camel_blue",
+      "display_name": "[MECH/RES] Brass-Iron Mechanical Camel",
+      "mesh": "lab_veh_pc_brass_camel",
+      "repainted_da": "lab_veh_brass_camel.dds"
+    },
+    {
+      "source_mod": "PC",
+      "new_itm": "itm_lab_veh_pc_mech_camel_green",
+      "display_name": "[MECH/RES] Rust-Iron Mechanical Camel",
+      "mesh": "lab_veh_pc_rust_camel",
+      "repainted_da": "lab_veh_rust_camel.dds"
+    }
+  ]
+}

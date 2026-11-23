@@ -1,0 +1,382 @@
+{
+  "portable_rebuilt": true,
+  "troops": {
+    "rhodok_tribesman": {
+      "name": "Gaslight Slum Auxiliary",
+      "plural": "Gaslight Slum Auxiliaries",
+      "mode": "replace_all",
+      "mounted": false,
+      "min_level": 4,
+      "guarantee": [
+        "boots",
+        "armor"
+      ],
+      "clear_guarantee": [
+        "helmet",
+        "shield",
+        "ranged",
+        "horse",
+        "gloves"
+      ],
+      "wp_expr": "wp_one_handed(65) | wp_two_handed(65) | wp_polearm(60) | wp_firearm(45)",
+      "items": [
+        "itm_ve_clothes_urban_male1",
+        "itm_ve_clothes_urban_male2",
+        "itm_ve_clothes_urban_male3",
+        "itm_ve_civilian_hat2",
+        "itm_ve_civilian_hat4",
+        "itm_ve_civilian_hat4b",
+        "itm_wf_black_boots",
+        "itm_ankle_boots",
+        "itm_swad_baton_short",
+        "itm_inns_bw_wrench"
+      ]
+    },
+    "rhodok_spearman": {
+      "name": "Arkham Gaslight Patrol Constable",
+      "plural": "Arkham Gaslight Patrol Constables",
+      "mode": "replace_all",
+      "mounted": false,
+      "min_level": 9,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "gloves",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "shield",
+        "horse"
+      ],
+      "wp_expr": "wp_one_handed(85) | wp_two_handed(75) | wp_polearm(70) | wp_firearm(80)",
+      "items": [
+        "itm_inns_bw_mechanic_blue",
+        "itm_swad_sleuth_gala_coat",
+        "itm_ve_civilian_hat4",
+        "itm_ve_baf_hat1",
+        "itm_inns_pc_mlk_gasmask_black",
+        "itm_bw_sp_republican_gloves_2",
+        "itm_wf_black_boots",
+        "itm_inns_pc_mlk_diving_boots",
+        "itm_inns_be_sidearm_colt_m1851_navy",
+        "itm_inns_be_ammo_pistol",
+        "itm_k5_arkham_cane_sword_sheathed"
+      ]
+    },
+    "rhodok_trained_spearman": {
+      "name": "Tarr Asylum Containment Warden",
+      "plural": "Tarr Asylum Containment Wardens",
+      "mode": "replace_all",
+      "mounted": false,
+      "min_level": 14,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "horse"
+      ],
+      "wp_expr": "wp_one_handed(100) | wp_two_handed(90) | wp_polearm(90) | wp_firearm(95)",
+      "items": [
+        "itm_bw_sp_doctor",
+        "itm_inns_bw_mechanic_blue",
+        "itm_ve_baf_hat1",
+        "itm_inns_bw_welder_mask",
+        "itm_inns_bw_upgrade_iron_mask_1",
+        "itm_bw_sp_republican_gloves_2",
+        "itm_wf_black_boots",
+        "itm_swad_baton_shock",
+        "itm_swad_riot_shield",
+        "itm_inns_bw_shotgun_sawnoff",
+        "itm_inns_bw_buckshot_ammo"
+      ]
+    },
+    "rhodok_veteran_spearman": {
+      "name": "Miskatonic Acoustic Field Scholar",
+      "plural": "Miskatonic Acoustic Field Scholars",
+      "mode": "replace_all",
+      "mounted": false,
+      "min_level": 19,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "horse"
+      ],
+      "wp_expr": "wp_one_handed(120) | wp_two_handed(110) | wp_polearm(105) | wp_firearm(125)",
+      "items": [
+        "itm_bw_sp_dominion_armour",
+        "itm_bw_sp_entenaii_armour",
+        "itm_bw_sp_dominion_raider_helmet_gasmask",
+        "itm_bw_sp_entenaii_helmet_gas",
+        "itm_bw_sp_hazard_gloves",
+        "itm_inns_pc_mlk_diving_boots",
+        "itm_k5_arkham_cane_sword_sheathed",
+        "itm_swad_riot_shield",
+        "itm_k5_arkham_acoustic_grenade"
+      ]
+    },
+    "rhodok_sergeant": {
+      "name": "Special-Branch Galvanic Chief Inspector",
+      "plural": "Special-Branch Galvanic Chief Inspectors",
+      "mode": "replace_all",
+      "mounted": false,
+      "min_level": 25,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "horse"
+      ],
+      "wp_expr": "wp_one_handed(150) | wp_two_handed(140) | wp_polearm(135) | wp_firearm(150)",
+      "items": [
+        "itm_bw_sp_entenaii_armour_officer",
+        "itm_bw_sp_dominion_armour_officer",
+        "itm_bw_sp_entenaii_helmet_lord_gas",
+        "itm_bw_sp_dominion_officer_helmet_gasmask",
+        "itm_bw_sp_entenaii_gauntlets",
+        "itm_bw_sp_vitzland_gauntlets",
+        "itm_gothic_hv_witchhuntboots",
+        "itm_swad_electro_blade",
+        "itm_k5_arkham_cane_sword_sheathed",
+        "itm_swad_riot_shield",
+        "itm_k5_arkham_clockwork_music_box",
+        "itm_k5_arkham_sonic_wave_ammo"
+      ]
+    },
+    "rhodok_crossbowman": {
+      "name": "Baltimore Pinkerton Anomaly Sleuth",
+      "plural": "Baltimore Pinkerton Anomaly Sleuths",
+      "mode": "replace_all",
+      "mounted": false,
+      "min_level": 10,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "gloves",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "shield",
+        "horse"
+      ],
+      "wp_expr": "wp_one_handed(85) | wp_two_handed(70) | wp_polearm(70) | wp_firearm(115)",
+      "items": [
+        "itm_swad_sleuth_coat",
+        "itm_swad_sleuth_gala_coat",
+        "itm_bw_sp_entenaii_uniform_noble",
+        "itm_ve_civilian_hat1",
+        "itm_ve_civilian_hat3",
+        "itm_k5_arkham_silver_halide_goggles",
+        "itm_bw_sp_republican_gloves_2",
+        "itm_wf_black_boots",
+        "itm_gothic_hv_witchhuntboots",
+        "itm_inns_be_sidearm_rastgasser",
+        "itm_inns_be_sidearm_gasser",
+        "itm_inns_be_ammo_pistol",
+        "itm_k5_arkham_cane_sword_sheathed"
+      ]
+    },
+    "rhodok_trained_crossbowman": {
+      "name": "Gaslight Collegium Silver-Shot Investigator",
+      "plural": "Gaslight Collegium Silver-Shot Investigators",
+      "mode": "replace_all",
+      "mounted": false,
+      "min_level": 15,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "gloves",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "shield",
+        "horse"
+      ],
+      "wp_expr": "wp_one_handed(95) | wp_two_handed(75) | wp_polearm(75) | wp_firearm(135)",
+      "items": [
+        "itm_swad_collegium_greatcoat",
+        "itm_bw_sp_entenaii_uniform_noble",
+        "itm_ve_civilian_hat3",
+        "itm_ve_civilian_hat1",
+        "itm_bw_sp_republican_gloves_2",
+        "itm_wf_black_boots",
+        "itm_inns_be_rifle_winchester_lee",
+        "itm_inns_bw_entenaii_shotgun",
+        "itm_inns_be_ammo_pistol",
+        "itm_k5_arkham_cane_sword_sheathed"
+      ]
+    },
+    "rhodok_veteran_crossbowman": {
+      "name": "Miskatonic Galvanic Arc Marksman",
+      "plural": "Miskatonic Galvanic Arc Marksmen",
+      "mode": "replace_all",
+      "mounted": false,
+      "min_level": 20,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "gloves",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "shield",
+        "horse"
+      ],
+      "wp_expr": "wp_one_handed(105) | wp_two_handed(80) | wp_polearm(80) | wp_firearm(160)",
+      "items": [
+        "itm_k5_arkham_galvanic_scholar_coat",
+        "itm_k5_arkham_silver_halide_goggles",
+        "itm_bw_sp_goggles_1",
+        "itm_bw_sp_hazard_gloves",
+        "itm_inns_pc_mlk_diving_boots",
+        "itm_k5_arkham_blue_tesla_rifle",
+        "itm_swad_arc_metford",
+        "itm_swad_plasma_ammo",
+        "itm_k5_arkham_cane_sword_sheathed"
+      ]
+    },
+    "rhodok_sharpshooter": {
+      "name": "Cobalt-Arc Tesla Experimental Fusilier",
+      "plural": "Cobalt-Arc Tesla Experimental Fusiliers",
+      "mode": "replace_all",
+      "mounted": false,
+      "min_level": 25,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "gloves",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "shield",
+        "horse"
+      ],
+      "wp_expr": "wp_one_handed(115) | wp_two_handed(85) | wp_polearm(85) | wp_firearm(185)",
+      "items": [
+        "itm_swad_fusilier_greatcoat",
+        "itm_bw_sp_entenaii_uniform_officer_2",
+        "itm_bw_sp_vintage_helm",
+        "itm_bw_sp_entenaii_helmet_3_gas",
+        "itm_bw_sp_hazard_gloves",
+        "itm_gothic_hv_witchhuntboots",
+        "itm_swad_rifle_plasma",
+        "itm_swad_plasma_shotgun",
+        "itm_k5_arkham_blue_tesla_rifle",
+        "itm_swad_plasma_ammo",
+        "itm_k5_arkham_cane_sword_sheathed"
+      ]
+    },
+    "rhodok_deserter": {
+      "name": "Rogue Pinkerton Investigator",
+      "plural": "Rogue Pinkerton Investigators",
+      "mode": "replace_all",
+      "mounted": false,
+      "min_level": 14,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "gloves"
+      ],
+      "wp_expr": "wp_one_handed(95) | wp_firearm(125)",
+      "items": [
+        "itm_swad_sleuth_coat",
+        "itm_inns_bw_sloppy_trench_coat",
+        "itm_ve_civilian_hat3",
+        "itm_k5_arkham_silver_halide_goggles",
+        "itm_wf_black_boots",
+        "itm_inns_be_sidearm_rastgasser",
+        "itm_inns_be_ammo_pistol",
+        "itm_k5_arkham_cane_sword_sheathed"
+      ]
+    },
+    "rhodok_prison_guard": {
+      "name": "Tarr Asylum High-Security Warden",
+      "plural": "Tarr Asylum High-Security Wardens",
+      "mode": "replace_all",
+      "mounted": false,
+      "min_level": 24,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "horse"
+      ],
+      "wp_expr": "wp_one_handed(140) | wp_two_handed(130) | wp_firearm(135)",
+      "items": [
+        "itm_bw_sp_dominion_armour_officer",
+        "itm_k5_arkham_galvanic_scholar_coat",
+        "itm_bw_sp_dominion_officer_helmet_gasmask",
+        "itm_k5_arkham_silver_halide_goggles",
+        "itm_bw_sp_hazard_gloves",
+        "itm_inns_pc_mlk_diving_boots",
+        "itm_swad_riot_shield",
+        "itm_k5_arkham_cane_sword_sheathed",
+        "itm_swad_baton_shock",
+        "itm_k5_arkham_clockwork_music_box",
+        "itm_k5_arkham_sonic_wave_ammo"
+      ]
+    },
+    "rhodok_castle_guard": {
+      "name": "Miskatonic Special-Branch Guard",
+      "plural": "Miskatonic Special-Branch Guards",
+      "mode": "replace_all",
+      "mounted": false,
+      "min_level": 25,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "horse"
+      ],
+      "wp_expr": "wp_one_handed(150) | wp_two_handed(140) | wp_firearm(160)",
+      "items": [
+        "itm_bw_sp_entenaii_armour_officer",
+        "itm_bw_sp_entenaii_helmet_lord_gas",
+        "itm_k5_arkham_silver_halide_goggles",
+        "itm_bw_sp_entenaii_gauntlets",
+        "itm_inns_pc_mlk_diving_boots",
+        "itm_swad_riot_shield",
+        "itm_k5_arkham_cane_sword_sheathed",
+        "itm_swad_electro_blade",
+        "itm_k5_arkham_blue_tesla_rifle",
+        "itm_swad_plasma_ammo"
+      ]
+    }
+  }
+}

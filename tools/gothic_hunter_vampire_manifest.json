@@ -1,0 +1,1687 @@
+{
+  "counts": {
+    "items_total": 167,
+    "items_wsc": 167,
+    "textures": 100,
+    "materials": 52,
+    "meshes": 376
+  },
+  "shader_rewrites": {
+    "specular_shader_skin_bump_high -> specular_shader_skin": 3,
+    "specular_shader_noskin_bump_high -> specular_shader": 1,
+    "standart_shader_bump_nospec_high_noterraincolor -> standart_shader_nobump_nospec": 1
+  },
+  "items": [
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_armor",
+      "new_itm": "itm_gothic_hv_vampire_armor",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Vampire Plate Armour",
+      "type": 13,
+      "meshes": [
+        "gothic_hv_darkknight_armor"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_armour",
+      "new_itm": "itm_gothic_hv_vampire_armour",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Vampire Armour",
+      "type": 13,
+      "meshes": [
+        "gothic_hv_dicey_VMP_armor_chest_t2_1"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_suit",
+      "new_itm": "itm_gothic_hv_vampire_suit",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Vampire Evening Suit",
+      "type": 13,
+      "meshes": [
+        "gothic_hv_mortis_lord_cloak"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_suit1",
+      "new_itm": "itm_gothic_hv_vampire_suit1",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Vampire Evening Suit1",
+      "type": 13,
+      "meshes": [
+        "gothic_hv_Isabella"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_medium_armour",
+      "new_itm": "itm_gothic_hv_vampire_medium_armour",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Vampire Battle Armour",
+      "type": 13,
+      "meshes": [
+        "gothic_hv_vampire_armour_poor_k"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_plate_armour",
+      "new_itm": "itm_gothic_hv_vampire_plate_armour",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Vampire Full Plate Armour",
+      "type": 13,
+      "meshes": [
+        "gothic_hv_vampire_armour_k"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_plate_armour_red",
+      "new_itm": "itm_gothic_hv_vampire_plate_armour_red",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Armour of Blood",
+      "type": 13,
+      "meshes": [
+        "gothic_hv_vampire_armour_red_k"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_plate_armour_gold",
+      "new_itm": "itm_gothic_hv_vampire_plate_armour_gold",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Vampire Full Plate Armour",
+      "type": 13,
+      "meshes": [
+        "gothic_hv_vampire_armour_gold_k"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_plate_armour_black",
+      "new_itm": "itm_gothic_hv_vampire_plate_armour_black",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Vampire Full Plate Armour",
+      "type": 13,
+      "meshes": [
+        "gothic_hv_vampire_armour_black_k"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_plate_armour_carstein",
+      "new_itm": "itm_gothic_hv_vampire_plate_armour_carstein",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Von Carstein Plate Armour",
+      "type": 13,
+      "meshes": [
+        "gothic_hv_vampire_armour_carstein_k"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_evening_armour",
+      "new_itm": "itm_gothic_hv_vampire_evening_armour",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Vampire Evening Armour",
+      "type": 13,
+      "meshes": [
+        "gothic_hv_dicey_VMP_armor_chest_t1_1"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_evening_armour2",
+      "new_itm": "itm_gothic_hv_vampire_evening_armour2",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Vampire Evening Armour",
+      "type": 13,
+      "meshes": [
+        "gothic_hv_dicey_VMP_armor_chest_t1_2"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_evening_armour3",
+      "new_itm": "itm_gothic_hv_vampire_evening_armour3",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Vampire Evening Armour",
+      "type": 13,
+      "meshes": [
+        "gothic_hv_dicey_VMP_armor_chest_t1_3"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_evening_armour4",
+      "new_itm": "itm_gothic_hv_vampire_evening_armour4",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Female Vampire Evening Armour",
+      "type": 13,
+      "meshes": [
+        "gothic_hv_Lahmian1"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_evening_armour5",
+      "new_itm": "itm_gothic_hv_vampire_evening_armour5",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Female Vampire Evening Armour",
+      "type": 13,
+      "meshes": [
+        "gothic_hv_dicey_VMP_armor_chest_t1_2f"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_evening_armour6",
+      "new_itm": "itm_gothic_hv_vampire_evening_armour6",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Female Vampire Evening Armour",
+      "type": 13,
+      "meshes": [
+        "gothic_hv_dicey_VMP_armor_chest_t1_3f"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_lord_hat",
+      "new_itm": "itm_gothic_hv_vampire_lord_hat",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Vampire Evening Hat",
+      "type": 12,
+      "meshes": [
+        "gothic_hv_mortis_rich_hats"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_lord_hat1",
+      "new_itm": "itm_gothic_hv_vampire_lord_hat1",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Vampire Evening Hat1",
+      "type": 12,
+      "meshes": [
+        "gothic_hv_Maiden3"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_lord_helm",
+      "new_itm": "itm_gothic_hv_vampire_lord_helm",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Vampire Helm",
+      "type": 12,
+      "meshes": [
+        "gothic_hv_vampire_lord_helm"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_lord_helm_gold",
+      "new_itm": "itm_gothic_hv_vampire_lord_helm_gold",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Vampire Helm",
+      "type": 12,
+      "meshes": [
+        "gothic_hv_vampire_lord_helm_gold"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_lord_helm_red",
+      "new_itm": "itm_gothic_hv_vampire_lord_helm_red",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Vampire Helm",
+      "type": 12,
+      "meshes": [
+        "gothic_hv_vampire_lord_helm_red"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_lord_helm_black",
+      "new_itm": "itm_gothic_hv_vampire_lord_helm_black",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Vampire Helm",
+      "type": 12,
+      "meshes": [
+        "gothic_hv_vampire_lord_helm_black"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_shoes",
+      "new_itm": "itm_gothic_hv_vampire_shoes",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Vampire Shoes",
+      "type": 14,
+      "meshes": [
+        "gothic_hv_vamp_hose"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_gauntlets",
+      "new_itm": "itm_gothic_hv_vampire_gauntlets",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Vampire Gauntlets",
+      "type": 15,
+      "meshes": [
+        "gothic_hv_dicey_VMP_armor_gloves_t3_1_L"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_gloves",
+      "new_itm": "itm_gothic_hv_vampire_gloves",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Vampire Gloves",
+      "type": 15,
+      "meshes": [
+        "gothic_hv_dicey_VMP_armor_gloves_t2_1_L"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_greaves",
+      "new_itm": "itm_gothic_hv_vampire_greaves",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Vampire Greaves",
+      "type": 14,
+      "meshes": [
+        "gothic_hv_dicey_VMP_armor_boots_t3_1"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_red_greaves",
+      "new_itm": "itm_gothic_hv_vampire_red_greaves",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Vampire Greaves",
+      "type": 14,
+      "meshes": [
+        "gothic_hv_vampire_greaves_red"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_gold_greaves",
+      "new_itm": "itm_gothic_hv_vampire_gold_greaves",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Vampire Greaves",
+      "type": 14,
+      "meshes": [
+        "gothic_hv_vampire_greaves_gold"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_black_greaves",
+      "new_itm": "itm_gothic_hv_vampire_black_greaves",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Vampire Greaves",
+      "type": 14,
+      "meshes": [
+        "gothic_hv_vampire_greaves_black"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_armour2",
+      "new_itm": "itm_gothic_hv_vampire_armour2",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Vampire Armour",
+      "type": 13,
+      "meshes": [
+        "gothic_hv_dicey_VMP_armor_chest_t2_2"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_armour3",
+      "new_itm": "itm_gothic_hv_vampire_armour3",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Vampire Armour",
+      "type": 13,
+      "meshes": [
+        "gothic_hv_dicey_VMP_armor_chest_t2_3"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_armour4",
+      "new_itm": "itm_gothic_hv_vampire_armour4",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Female Vampire Armour",
+      "type": 13,
+      "meshes": [
+        "gothic_hv_Lahmian2"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_armour5",
+      "new_itm": "itm_gothic_hv_vampire_armour5",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Female Vampire Armour",
+      "type": 13,
+      "meshes": [
+        "gothic_hv_dicey_VMP_armor_chest_t2_2f"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_armour6",
+      "new_itm": "itm_gothic_hv_vampire_armour6",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Female Vampire Armour",
+      "type": 13,
+      "meshes": [
+        "gothic_hv_dicey_VMP_armor_chest_t2_3f"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_armour7",
+      "new_itm": "itm_gothic_hv_vampire_armour7",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Vampire Armour",
+      "type": 13,
+      "meshes": [
+        "gothic_hv_dicey_VMP_armor_chest_t3_1"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_armour8",
+      "new_itm": "itm_gothic_hv_vampire_armour8",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Vampire Armour",
+      "type": 13,
+      "meshes": [
+        "gothic_hv_dicey_VMP_armor_chest_t3_2"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_armour9",
+      "new_itm": "itm_gothic_hv_vampire_armour9",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Vampire Armour",
+      "type": 13,
+      "meshes": [
+        "gothic_hv_dicey_VMP_armor_chest_t3_3"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_armour10",
+      "new_itm": "itm_gothic_hv_vampire_armour10",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Female Vampire Armour",
+      "type": 13,
+      "meshes": [
+        "gothic_hv_dicey_VMP_armor_chest_t3_1f"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_armour11",
+      "new_itm": "itm_gothic_hv_vampire_armour11",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Female Vampire Armour",
+      "type": 13,
+      "meshes": [
+        "gothic_hv_dicey_VMP_armor_chest_t3_2f"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_armour12",
+      "new_itm": "itm_gothic_hv_vampire_armour12",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Female Vampire Armour",
+      "type": 13,
+      "meshes": [
+        "gothic_hv_Lahmian4"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_armour13",
+      "new_itm": "itm_gothic_hv_vampire_armour13",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Vampire Armour",
+      "type": 13,
+      "meshes": [
+        "gothic_hv_dicey_VMP_armor_chest_t4_1"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_armour14",
+      "new_itm": "itm_gothic_hv_vampire_armour14",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Vampire Armour",
+      "type": 13,
+      "meshes": [
+        "gothic_hv_dicey_VMP_armor_chest_t4_2"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_armour15",
+      "new_itm": "itm_gothic_hv_vampire_armour15",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Vampire Armour",
+      "type": 13,
+      "meshes": [
+        "gothic_hv_dicey_VMP_armor_chest_t4_3"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_armour16",
+      "new_itm": "itm_gothic_hv_vampire_armour16",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Female Vampire Armour",
+      "type": 13,
+      "meshes": [
+        "gothic_hv_dicey_VMP_armor_chest_t4_1f"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_armour17",
+      "new_itm": "itm_gothic_hv_vampire_armour17",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Female Vampire Armour",
+      "type": 13,
+      "meshes": [
+        "gothic_hv_dicey_VMP_armor_chest_t4_2f"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_armour18",
+      "new_itm": "itm_gothic_hv_vampire_armour18",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Female Vampire Armour",
+      "type": 13,
+      "meshes": [
+        "gothic_hv_dicey_VMP_armor_chest_t4_3f"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_armour19",
+      "new_itm": "itm_gothic_hv_vampire_armour19",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Vampire Armour",
+      "type": 13,
+      "meshes": [
+        "gothic_hv_BloodDragonLord"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_armour20",
+      "new_itm": "itm_gothic_hv_vampire_armour20",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Vampire Armour",
+      "type": 13,
+      "meshes": [
+        "gothic_hv_dicey_VMP_armor_red_chest_t3_2"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_armour21",
+      "new_itm": "itm_gothic_hv_vampire_armour21",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Vampire Armour",
+      "type": 13,
+      "meshes": [
+        "gothic_hv_dicey_VMP_armor_red_chest_t3_3"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_armour22",
+      "new_itm": "itm_gothic_hv_vampire_armour22",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Female Vampire Armour",
+      "type": 13,
+      "meshes": [
+        "gothic_hv_dicey_VMP_armor_red_chest_t3_1f"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_armour23",
+      "new_itm": "itm_gothic_hv_vampire_armour23",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Female Vampire Armour",
+      "type": 13,
+      "meshes": [
+        "gothic_hv_dicey_VMP_armor_red_chest_t3_2f"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_armour24",
+      "new_itm": "itm_gothic_hv_vampire_armour24",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Female Vampire Armour",
+      "type": 13,
+      "meshes": [
+        "gothic_hv_Isabella"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_armour25",
+      "new_itm": "itm_gothic_hv_vampire_armour25",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Vampire Armour",
+      "type": 13,
+      "meshes": [
+        "gothic_hv_dicey_VMP_armor_red_chest_t4_1"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_armour26",
+      "new_itm": "itm_gothic_hv_vampire_armour26",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Vampire Armour",
+      "type": 13,
+      "meshes": [
+        "gothic_hv_dicey_VMP_armor_red_chest_t4_2"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_armour27",
+      "new_itm": "itm_gothic_hv_vampire_armour27",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Vampire Armour",
+      "type": 13,
+      "meshes": [
+        "gothic_hv_dicey_VMP_armor_red_chest_t4_3"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_armour28",
+      "new_itm": "itm_gothic_hv_vampire_armour28",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Female Vampire Armour",
+      "type": 13,
+      "meshes": [
+        "gothic_hv_dicey_VMP_armor_red_chest_t4_1f"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_armour29",
+      "new_itm": "itm_gothic_hv_vampire_armour29",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Female Vampire Armour",
+      "type": 13,
+      "meshes": [
+        "gothic_hv_dicey_VMP_armor_red_chest_t4_2f"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_armour30",
+      "new_itm": "itm_gothic_hv_vampire_armour30",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Female Vampire Armour",
+      "type": 13,
+      "meshes": [
+        "gothic_hv_FemaleVampLegendary"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_armour31",
+      "new_itm": "itm_gothic_hv_vampire_armour31",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Vampire Armour",
+      "type": 13,
+      "meshes": [
+        "gothic_hv_dicey_VMP_armor_black_chest_t3_1"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_armour32",
+      "new_itm": "itm_gothic_hv_vampire_armour32",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Vampire Armour",
+      "type": 13,
+      "meshes": [
+        "gothic_hv_dicey_VMP_armor_black_chest_t3_2"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_armour33",
+      "new_itm": "itm_gothic_hv_vampire_armour33",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Vampire Armour",
+      "type": 13,
+      "meshes": [
+        "gothic_hv_dicey_VMP_armor_black_chest_t3_3"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_armour34",
+      "new_itm": "itm_gothic_hv_vampire_armour34",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Female Vampire Armour",
+      "type": 13,
+      "meshes": [
+        "gothic_hv_VampBrideBlack"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_armour35",
+      "new_itm": "itm_gothic_hv_vampire_armour35",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Female Vampire Armour",
+      "type": 13,
+      "meshes": [
+        "gothic_hv_dicey_VMP_armor_black_chest_t3_2f"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_armour36",
+      "new_itm": "itm_gothic_hv_vampire_armour36",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Female Vampire Armour",
+      "type": 13,
+      "meshes": [
+        "gothic_hv_dicey_VMP_armor_black_chest_t3_3f"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_armour37",
+      "new_itm": "itm_gothic_hv_vampire_armour37",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Vampire Armour",
+      "type": 13,
+      "meshes": [
+        "gothic_hv_dicey_VMP_armor_black_chest_t4_1"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_armour38",
+      "new_itm": "itm_gothic_hv_vampire_armour38",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Vampire Armour",
+      "type": 13,
+      "meshes": [
+        "gothic_hv_dicey_VMP_armor_black_chest_t4_2"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_armour39",
+      "new_itm": "itm_gothic_hv_vampire_armour39",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Vampire Armour",
+      "type": 13,
+      "meshes": [
+        "gothic_hv_dicey_VMP_armor_black_chest_t4_3"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_armour40",
+      "new_itm": "itm_gothic_hv_vampire_armour40",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Female Vampire Armour",
+      "type": 13,
+      "meshes": [
+        "gothic_hv_Lahmian3"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_armour41",
+      "new_itm": "itm_gothic_hv_vampire_armour41",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Female Vampire Armour",
+      "type": 13,
+      "meshes": [
+        "gothic_hv_dicey_VMP_armor_black_chest_t4_2f"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_armour42",
+      "new_itm": "itm_gothic_hv_vampire_armour42",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Female Vampire Armour",
+      "type": 13,
+      "meshes": [
+        "gothic_hv_dicey_VMP_armor_black_chest_t4_3f"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_helm2",
+      "new_itm": "itm_gothic_hv_vampire_helm2",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Vampire Helm",
+      "type": 12,
+      "meshes": [
+        "gothic_hv_dicey_VMP_armor_helmet_t3_1"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_helm3",
+      "new_itm": "itm_gothic_hv_vampire_helm3",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Vampire Helm",
+      "type": 12,
+      "meshes": [
+        "gothic_hv_dicey_VMP_armor_helmet_t3_2"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_helm4",
+      "new_itm": "itm_gothic_hv_vampire_helm4",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Vampire Helm",
+      "type": 12,
+      "meshes": [
+        "gothic_hv_dicey_VMP_armor_helmet_t3_3"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_helm5",
+      "new_itm": "itm_gothic_hv_vampire_helm5",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Vampire Helm",
+      "type": 12,
+      "meshes": [
+        "gothic_hv_dicey_VMP_armor_helmet_t4_1"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_helm6",
+      "new_itm": "itm_gothic_hv_vampire_helm6",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Vampire Helm",
+      "type": 12,
+      "meshes": [
+        "gothic_hv_dicey_VMP_armor_helmet_t4_2"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_helm7",
+      "new_itm": "itm_gothic_hv_vampire_helm7",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Vampire Helm",
+      "type": 12,
+      "meshes": [
+        "gothic_hv_dicey_VMP_armor_helmet_t4_3"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_helm8",
+      "new_itm": "itm_gothic_hv_vampire_helm8",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Vampire Helm",
+      "type": 12,
+      "meshes": [
+        "gothic_hv_BloodDragonHelm"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_helm9",
+      "new_itm": "itm_gothic_hv_vampire_helm9",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Vampire Helm",
+      "type": 12,
+      "meshes": [
+        "gothic_hv_dicey_VMP_armor_red_helmet_t3_2"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_helm10",
+      "new_itm": "itm_gothic_hv_vampire_helm10",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Vampire Helm",
+      "type": 12,
+      "meshes": [
+        "gothic_hv_dicey_VMP_armor_red_helmet_t3_3"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_helm11",
+      "new_itm": "itm_gothic_hv_vampire_helm11",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Vampire Helm",
+      "type": 12,
+      "meshes": [
+        "gothic_hv_dicey_VMP_armor_red_helmet_t4_1"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_helm12",
+      "new_itm": "itm_gothic_hv_vampire_helm12",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Vampire Helm",
+      "type": 12,
+      "meshes": [
+        "gothic_hv_dicey_VMP_armor_red_helmet_t4_2"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_helm13",
+      "new_itm": "itm_gothic_hv_vampire_helm13",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Vampire Helm",
+      "type": 12,
+      "meshes": [
+        "gothic_hv_dicey_VMP_armor_red_helmet_t4_3"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_helm14",
+      "new_itm": "itm_gothic_hv_vampire_helm14",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Vampire Helm",
+      "type": 12,
+      "meshes": [
+        "gothic_hv_dicey_VMP_armor_black_helmet_t3_1"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_helm15",
+      "new_itm": "itm_gothic_hv_vampire_helm15",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Vampire Helm",
+      "type": 12,
+      "meshes": [
+        "gothic_hv_dicey_VMP_armor_black_helmet_t3_2"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_helm16",
+      "new_itm": "itm_gothic_hv_vampire_helm16",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Vampire Helm",
+      "type": 12,
+      "meshes": [
+        "gothic_hv_dicey_VMP_armor_black_helmet_t3_3"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_helm17",
+      "new_itm": "itm_gothic_hv_vampire_helm17",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Vampire Helm",
+      "type": 12,
+      "meshes": [
+        "gothic_hv_dicey_VMP_armor_black_helmet_t4_1"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_helm18",
+      "new_itm": "itm_gothic_hv_vampire_helm18",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Vampire Helm",
+      "type": 12,
+      "meshes": [
+        "gothic_hv_dicey_VMP_armor_black_helmet_t4_2"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_helm19",
+      "new_itm": "itm_gothic_hv_vampire_helm19",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Vampire Helm",
+      "type": 12,
+      "meshes": [
+        "gothic_hv_dicey_VMP_armor_black_helmet_t4_3"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_helm",
+      "new_itm": "itm_gothic_hv_vampire_helm",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Vampire Helm",
+      "type": 12,
+      "meshes": [
+        "gothic_hv_dicey_VMP_armor_helmet_t2_1"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_gauntlets2",
+      "new_itm": "itm_gothic_hv_vampire_gauntlets2",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Vampire Gauntlets",
+      "type": 15,
+      "meshes": [
+        "gothic_hv_dicey_VMP_armor_gloves_t4_1_L"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_gauntlets3",
+      "new_itm": "itm_gothic_hv_vampire_gauntlets3",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Vampire Gauntlets",
+      "type": 15,
+      "meshes": [
+        "gothic_hv_BloodDragonGloves_L"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_gauntlets4",
+      "new_itm": "itm_gothic_hv_vampire_gauntlets4",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Vampire Gauntlets",
+      "type": 15,
+      "meshes": [
+        "gothic_hv_dicey_VMP_armor_red_gloves_t4_1_L"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_gauntlets5",
+      "new_itm": "itm_gothic_hv_vampire_gauntlets5",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Vampire Gauntlets",
+      "type": 15,
+      "meshes": [
+        "gothic_hv_dicey_VMP_armor_black_gloves_t3_1_L"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_gauntlets6",
+      "new_itm": "itm_gothic_hv_vampire_gauntlets6",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Vampire Gauntlets",
+      "type": 15,
+      "meshes": [
+        "gothic_hv_dicey_VMP_armor_black_gloves_t4_1_L"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_greaves2",
+      "new_itm": "itm_gothic_hv_vampire_greaves2",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Vampire Greaves",
+      "type": 14,
+      "meshes": [
+        "gothic_hv_dicey_VMP_armor_boots_t4_1"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_greaves3",
+      "new_itm": "itm_gothic_hv_vampire_greaves3",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Vampire Greaves",
+      "type": 14,
+      "meshes": [
+        "gothic_hv_BloodDragonGreaves"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_greaves4",
+      "new_itm": "itm_gothic_hv_vampire_greaves4",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Vampire Greaves",
+      "type": 14,
+      "meshes": [
+        "gothic_hv_dicey_VMP_armor_red_boots_t4_1"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_greaves5",
+      "new_itm": "itm_gothic_hv_vampire_greaves5",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Vampire Greaves",
+      "type": 14,
+      "meshes": [
+        "gothic_hv_dicey_VMP_armor_black_boots_t3_1"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_greaves6",
+      "new_itm": "itm_gothic_hv_vampire_greaves6",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Vampire Greaves",
+      "type": 14,
+      "meshes": [
+        "gothic_hv_dicey_VMP_armor_black_boots_t4_1"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_sword",
+      "new_itm": "itm_gothic_hv_vampire_sword",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Vampire Sword",
+      "type": 2,
+      "meshes": [
+        "gothic_hv_BloodDragonBlade"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_sword2",
+      "new_itm": "itm_gothic_hv_vampire_sword2",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Blood Drinker",
+      "type": 3,
+      "meshes": [
+        "gothic_hv_mortis_shword_2"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_sword4",
+      "new_itm": "itm_gothic_hv_vampire_sword4",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Vampire Sword",
+      "type": 2,
+      "meshes": [
+        "gothic_hv_dicey_VMP_weapon_t3_1h_sword_2"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_sword5",
+      "new_itm": "itm_gothic_hv_vampire_sword5",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Vampire Sword",
+      "type": 2,
+      "meshes": [
+        "gothic_hv_dicey_VMP_weapon_t3_1h_sword_3"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_sword6",
+      "new_itm": "itm_gothic_hv_vampire_sword6",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Vampire Sword",
+      "type": 2,
+      "meshes": [
+        "gothic_hv_dicey_VMP_weapon_t4_1h_sword_1"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_sword7",
+      "new_itm": "itm_gothic_hv_vampire_sword7",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Vampire Sword",
+      "type": 2,
+      "meshes": [
+        "gothic_hv_dicey_VMP_weapon_t4_1h_sword_2"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_sword8",
+      "new_itm": "itm_gothic_hv_vampire_sword8",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Vampire Sword",
+      "type": 2,
+      "meshes": [
+        "gothic_hv_dicey_VMP_weapon_t4_1h_sword_3"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_two",
+      "new_itm": "itm_gothic_hv_vampire_two",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Vampire Heavy Practice Sword",
+      "type": 3,
+      "meshes": [
+        "gothic_hv_wooden_vampire_sword"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_dagger",
+      "new_itm": "itm_gothic_hv_vampire_dagger",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Vampire dagger",
+      "type": 2,
+      "meshes": [
+        "gothic_hv_dicey_VMP_weapon_t3_1h_dagger_1"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_dagger2",
+      "new_itm": "itm_gothic_hv_vampire_dagger2",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Vampire dagger",
+      "type": 2,
+      "meshes": [
+        "gothic_hv_dicey_VMP_weapon_t3_1h_dagger_2"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_dagger3",
+      "new_itm": "itm_gothic_hv_vampire_dagger3",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Vampire dagger",
+      "type": 2,
+      "meshes": [
+        "gothic_hv_dicey_VMP_weapon_t3_1h_dagger_3"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_dagger4",
+      "new_itm": "itm_gothic_hv_vampire_dagger4",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Vampire dagger",
+      "type": 2,
+      "meshes": [
+        "gothic_hv_dicey_VMP_weapon_t4_1h_dagger_1"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_dagger5",
+      "new_itm": "itm_gothic_hv_vampire_dagger5",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Vampire dagger",
+      "type": 2,
+      "meshes": [
+        "gothic_hv_dicey_VMP_weapon_t4_1h_dagger_2"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_dagger6",
+      "new_itm": "itm_gothic_hv_vampire_dagger6",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Vampire dagger",
+      "type": 2,
+      "meshes": [
+        "gothic_hv_dicey_VMP_weapon_t4_1h_dagger_3"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_axe",
+      "new_itm": "itm_gothic_hv_vampire_axe",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Vampire Axe",
+      "type": 2,
+      "meshes": [
+        "gothic_hv_dicey_VMP_weapon_t3_1h_axe_1"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_axe2",
+      "new_itm": "itm_gothic_hv_vampire_axe2",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Vampire Axe",
+      "type": 2,
+      "meshes": [
+        "gothic_hv_dicey_VMP_weapon_t3_1h_axe_2"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_axe3",
+      "new_itm": "itm_gothic_hv_vampire_axe3",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Vampire Axe",
+      "type": 2,
+      "meshes": [
+        "gothic_hv_dicey_VMP_weapon_t3_1h_axe_3"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_axe4",
+      "new_itm": "itm_gothic_hv_vampire_axe4",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Vampire Axe",
+      "type": 2,
+      "meshes": [
+        "gothic_hv_dicey_VMP_weapon_t4_1h_axe_1"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_axe5",
+      "new_itm": "itm_gothic_hv_vampire_axe5",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Vampire Axe",
+      "type": 2,
+      "meshes": [
+        "gothic_hv_dicey_VMP_weapon_t4_1h_axe_2"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_axe6",
+      "new_itm": "itm_gothic_hv_vampire_axe6",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Vampire Axe",
+      "type": 2,
+      "meshes": [
+        "gothic_hv_dicey_VMP_weapon_t4_1h_axe_3"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_bardiche",
+      "new_itm": "itm_gothic_hv_vampire_bardiche",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Great Vampire Axe",
+      "type": 4,
+      "meshes": [
+        "gothic_hv_dicey_VMP_weapon_t4_3h_polearm_1"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_bardiche2",
+      "new_itm": "itm_gothic_hv_vampire_bardiche2",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Great Vampire Axe",
+      "type": 4,
+      "meshes": [
+        "gothic_hv_dicey_VMP_weapon_t4_3h_polearm_2"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_bardiche3",
+      "new_itm": "itm_gothic_hv_vampire_bardiche3",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Great Vampire Axe",
+      "type": 4,
+      "meshes": [
+        "gothic_hv_dicey_VMP_weapon_t4_3h_polearm_3"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_bardiche_dg",
+      "new_itm": "itm_gothic_hv_vampire_bardiche_dg",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Depth Guard Axe",
+      "type": 4,
+      "meshes": [
+        "gothic_hv_dicey_VMP_weapon_t4_3h_polearm_1_alt"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_bardiche2_dg",
+      "new_itm": "itm_gothic_hv_vampire_bardiche2_dg",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Depth Guard Axe",
+      "type": 4,
+      "meshes": [
+        "gothic_hv_dicey_VMP_weapon_t4_3h_polearm_2_alt"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_bardiche3_dg",
+      "new_itm": "itm_gothic_hv_vampire_bardiche3_dg",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Depth Guard Axe",
+      "type": 4,
+      "meshes": [
+        "gothic_hv_dicey_VMP_weapon_t4_3h_polearm_3_alt"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_mace",
+      "new_itm": "itm_gothic_hv_vampire_mace",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Vampire Mace",
+      "type": 2,
+      "meshes": [
+        "gothic_hv_dicey_VMP_weapon_t3_1h_mace_1"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_mace2",
+      "new_itm": "itm_gothic_hv_vampire_mace2",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Vampire Spiked Mace",
+      "type": 2,
+      "meshes": [
+        "gothic_hv_dicey_VMP_weapon_t3_1h_mace_2"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_mace3",
+      "new_itm": "itm_gothic_hv_vampire_mace3",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Vampire Mace",
+      "type": 2,
+      "meshes": [
+        "gothic_hv_dicey_VMP_weapon_t3_1h_mace_3"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_mace4",
+      "new_itm": "itm_gothic_hv_vampire_mace4",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Vampire Mace",
+      "type": 2,
+      "meshes": [
+        "gothic_hv_dicey_VMP_weapon_t4_1h_mace_1"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_mace5",
+      "new_itm": "itm_gothic_hv_vampire_mace5",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Vampire Spiked Mace",
+      "type": 2,
+      "meshes": [
+        "gothic_hv_dicey_VMP_weapon_t4_1h_mace_2"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_mace6",
+      "new_itm": "itm_gothic_hv_vampire_mace6",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Vampire Mace",
+      "type": 2,
+      "meshes": [
+        "gothic_hv_dicey_VMP_weapon_t4_1h_mace_3"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_staff",
+      "new_itm": "itm_gothic_hv_vampire_staff",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Lesser Vampire Staff",
+      "type": 7,
+      "meshes": [
+        "gothic_hv_krag_vampire_staff_left_hand"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_staff2",
+      "new_itm": "itm_gothic_hv_vampire_staff2",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Greater Vampire Staff",
+      "type": 7,
+      "meshes": [
+        "gothic_hv_krag_vampire_staff_left_hand"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_staff3",
+      "new_itm": "itm_gothic_hv_vampire_staff3",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Master Vampire Staff",
+      "type": 7,
+      "meshes": [
+        "gothic_hv_krag_vampire_staff_left_hand"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_dg_dual_axes",
+      "new_itm": "itm_gothic_hv_vampire_dg_dual_axes",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Dual Depth Guard Axes",
+      "type": 2,
+      "meshes": [
+        "gothic_hv_dicey_VMP_weapon_t4_1h_axe_dg",
+        "gothic_hv_dicey_VMP_weapon_t4_1h_axe_dg_inv"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_dg_dual_axes_lefthand",
+      "new_itm": "itm_gothic_hv_vampire_dg_dual_axes_lefthand",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Dual Depth Guard Axes Left Hand",
+      "type": 7,
+      "meshes": [
+        "gothic_hv_dicey_VMP_weapon_t4_1h_axe_dg_left_hand"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_shield",
+      "new_itm": "itm_gothic_hv_vampire_shield",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Vampire Shield",
+      "type": 7,
+      "meshes": [
+        "gothic_hv_dicey_VMP_weapon_t4_shd_1"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_shield2",
+      "new_itm": "itm_gothic_hv_vampire_shield2",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Vampire Shield",
+      "type": 7,
+      "meshes": [
+        "gothic_hv_dicey_VMP_weapon_t4_shd_2"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_shield3",
+      "new_itm": "itm_gothic_hv_vampire_shield3",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Vampire Shield",
+      "type": 7,
+      "meshes": [
+        "gothic_hv_dicey_VMP_weapon_t4_shd_3"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_shield4",
+      "new_itm": "itm_gothic_hv_vampire_shield4",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Vampire Shield",
+      "type": 7,
+      "meshes": [
+        "gothic_hv_dicey_VMP_weapon_t3_shd_1"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_shield5",
+      "new_itm": "itm_gothic_hv_vampire_shield5",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Vampire Shield",
+      "type": 7,
+      "meshes": [
+        "gothic_hv_dicey_VMP_weapon_t3_shd_2"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_shield6",
+      "new_itm": "itm_gothic_hv_vampire_shield6",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Vampire Shield",
+      "type": 7,
+      "meshes": [
+        "gothic_hv_dicey_VMP_weapon_t3_shd_3"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_hunter",
+      "new_itm": "itm_gothic_hv_vampire_hunter",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Sylvanian Stallion",
+      "type": 1,
+      "meshes": [
+        "gothic_hv_dicey_horse_VMP_t1"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_hunter2",
+      "new_itm": "itm_gothic_hv_vampire_hunter2",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Sylvanian Stallion",
+      "type": 1,
+      "meshes": [
+        "gothic_hv_dicey_horse_VMP_t2"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_vampire_hunter3",
+      "new_itm": "itm_gothic_hv_vampire_hunter3",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Sylvanian Warhorse",
+      "type": 1,
+      "meshes": [
+        "gothic_hv_dicey_horse_VMP_t3"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_blood_lance",
+      "new_itm": "itm_gothic_hv_blood_lance",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Vampire Lance",
+      "type": 4,
+      "meshes": [
+        "gothic_hv_BloodDragonLance"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_blood_lance2",
+      "new_itm": "itm_gothic_hv_blood_lance2",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Vampire Lance",
+      "type": 4,
+      "meshes": [
+        "gothic_hv_dicey_VMP_weapon_t4_3h_spear_2"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_blood_lance3",
+      "new_itm": "itm_gothic_hv_blood_lance3",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Vampire Lance",
+      "type": 4,
+      "meshes": [
+        "gothic_hv_dicey_VMP_weapon_t4_3h_spear_3"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_hunter_boots",
+      "new_itm": "itm_gothic_hv_hunter_boots",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Hunter Boots",
+      "type": 14,
+      "meshes": [
+        "hunter_boots_a"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_huntercoat",
+      "new_itm": "itm_gothic_hv_huntercoat",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Witch Hunter Coat",
+      "type": 13,
+      "meshes": [
+        "gothic_hv_huntercoat"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_huntercoat2",
+      "new_itm": "itm_gothic_hv_huntercoat2",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Witch Hunter Coat",
+      "type": 13,
+      "meshes": [
+        "gothic_hv_Marshal_cazabruja"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_master_huntercoat",
+      "new_itm": "itm_gothic_hv_master_huntercoat",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Master Witch Hunter Coat",
+      "type": 13,
+      "meshes": [
+        "gothic_hv_EM_witchhunter"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_general_huntercoat",
+      "new_itm": "itm_gothic_hv_general_huntercoat",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Witch Hunter General Coat",
+      "type": 13,
+      "meshes": [
+        "gothic_hv_EM_witchhunter_T4"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_hunter_hat1",
+      "new_itm": "itm_gothic_hv_hunter_hat1",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Empire Hunter Hat",
+      "type": 12,
+      "meshes": [
+        "gothic_hv_HelmetE_Hunter_A"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_hunter_hat2",
+      "new_itm": "itm_gothic_hv_hunter_hat2",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Empire Hunter Hat",
+      "type": 12,
+      "meshes": [
+        "gothic_hv_HelmetE_Hunter_C"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_hunter_hat3",
+      "new_itm": "itm_gothic_hv_hunter_hat3",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Empire Hunter Hat",
+      "type": 12,
+      "meshes": [
+        "gothic_hv_HelmetE_Hunter_B"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_hunter_hat4",
+      "new_itm": "itm_gothic_hv_hunter_hat4",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Empire Hunter Hat",
+      "type": 12,
+      "meshes": [
+        "gothic_hv_HelmetE_Hunter_E"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_witchhunt",
+      "new_itm": "itm_gothic_hv_witchhunt",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Witchhunt Hat",
+      "type": 12,
+      "meshes": [
+        "gothic_hv_witchhunt"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_witchhunt2",
+      "new_itm": "itm_gothic_hv_witchhunt2",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Witchhunt Hat",
+      "type": 12,
+      "meshes": [
+        "gothic_hv_Marshal_cazagorro"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_master_witchhunt",
+      "new_itm": "itm_gothic_hv_master_witchhunt",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Witchhunt Hat",
+      "type": 12,
+      "meshes": [
+        "gothic_hv_EM_witchhunterhat"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_general_witchhunt",
+      "new_itm": "itm_gothic_hv_general_witchhunt",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Witchhunter General Hat",
+      "type": 12,
+      "meshes": [
+        "gothic_hv_EM_witchhunter_hat_T4"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_witchhuntboots",
+      "new_itm": "itm_gothic_hv_witchhuntboots",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Witch Hunter Boots",
+      "type": 14,
+      "meshes": [
+        "gothic_hv_EM_witchhunterboots"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_6barrel",
+      "new_itm": "itm_gothic_hv_6barrel",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Witch Hunter Six Barrel",
+      "type": 17,
+      "meshes": [
+        "gothic_hv_EM_Repeater_Handgun"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_flintlock_witch",
+      "new_itm": "itm_gothic_hv_flintlock_witch",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Witch Hunter Pistol",
+      "type": 16,
+      "meshes": [
+        "gothic_hv_EM_witchhunter_pistol2"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_dual_witch",
+      "new_itm": "itm_gothic_hv_dual_witch",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Witch Hunter Dual Pistol",
+      "type": 16,
+      "meshes": [
+        "gothic_hv_EM_witchhunter_pistol"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_witch_rapier",
+      "new_itm": "itm_gothic_hv_witch_rapier",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Witch Hunter Rapier",
+      "type": 2,
+      "meshes": [
+        "gothic_hv_EM_witchhunter_rapier_105"
+      ]
+    },
+    {
+      "source_mod": "[GOTHIC HUNTER/VAMPIRE]",
+      "orig_itm": "itm_witch_sword",
+      "new_itm": "itm_gothic_hv_witch_sword",
+      "display_name": "[GOTHIC HUNTER/VAMPIRE] Witch Hunter Sword",
+      "type": 3,
+      "meshes": [
+        "gothic_hv_EM_witchhunter_rapier2"
+      ]
+    }
+  ]
+}

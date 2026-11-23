@@ -1,0 +1,2408 @@
+{
+  "portable_rebuilt": true,
+  "troops": {
+    "kingdom_1_lord": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": true,
+      "guarantee": [
+        "armor",
+        "boots",
+        "gloves",
+        "helmet",
+        "horse",
+        "ranged",
+        "shield"
+      ],
+      "clear_guarantee": [],
+      "wp_expr": "wp_one_handed(260) | wp_two_handed(280) | wp_polearm(310) | wp_crossbow(250) | wp_firearm(280)",
+      "items": [
+        "itm_ext_mundus_bnw_armour_spa",
+        "itm_k5_npc_civ_executioner_coat",
+        "itm_k5_inq_winged_iron_sallet",
+        "itm_k5_npc_civ_master_hat",
+        "itm_k5_npc_battle_iron_greaves",
+        "itm_hunter_boots",
+        "itm_inns_pc_zona_engineer_h_gauntlet",
+        "itm_k5_inq_salem_halberd_b",
+        "itm_k5_inq_solomon_cross_shield",
+        "itm_k5_inq_six_barrel_carbine",
+        "itm_k5_inq_silver_bullets",
+        "itm_k1_inq_solomon_steam_destrier_t5",
+        "itm_k5_inq_salem_halberd_a",
+        "itm_gothic_hv_vampire_sword4",
+        "itm_k1_inq_scripture_tome_shield"
+      ]
+    },
+    "kingdom_1_pretender": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": true,
+      "guarantee": [
+        "armor",
+        "boots",
+        "gloves",
+        "helmet",
+        "horse",
+        "ranged",
+        "shield"
+      ],
+      "clear_guarantee": [],
+      "wp_expr": "wp_one_handed(255) | wp_polearm(220) | wp_crossbow(300) | wp_firearm(260)",
+      "items": [
+        "itm_ext_be_clothes_urban_male5",
+        "itm_k5_npc_civ_executioner_coat",
+        "itm_k5_npc_battle_master_hat",
+        "itm_k5_npc_civ_master_hat",
+        "itm_k5_npc_battle_iron_greaves",
+        "itm_hunter_boots",
+        "itm_inns_pc_zona_engineer_gauntlet",
+        "itm_k5_inq_van_helsing_xbow",
+        "itm_k5_inq_master_silver_bolts",
+        "itm_k5_inq_silver_engraved_pavise",
+        "itm_gothic_hv_witch_rapier",
+        "itm_k1_inq_solomon_steam_destrier_t5",
+        "itm_k5_inq_salem_glaive_halberd",
+        "itm_gothic_hv_vampire_sword5",
+        "itm_k1_inq_scripture_tome_shield"
+      ]
+    },
+    "knight_1_1": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": true,
+      "guarantee": [
+        "armor",
+        "boots",
+        "gloves",
+        "helmet",
+        "horse",
+        "ranged",
+        "shield"
+      ],
+      "clear_guarantee": [],
+      "wp_expr": "wp_one_handed(235) | wp_two_handed(255) | wp_polearm(280) | wp_firearm(245)",
+      "items": [
+        "itm_ext_mundus_bnw_armour_mil",
+        "itm_k5_npc_civ_executioner_coat",
+        "itm_k5_npc_battle_masked_hat_b",
+        "itm_k5_npc_civ_buckle_hat",
+        "itm_k5_npc_battle_iron_greaves",
+        "itm_hunter_boots",
+        "itm_inns_pc_zona_engineer_h_gauntlet",
+        "itm_k5_inq_silver_wing_partisan",
+        "itm_k5_inq_solomon_cross_shield",
+        "itm_k5_inq_six_barrel_carbine",
+        "itm_k5_inq_silver_bullets",
+        "itm_k1_inq_solomon_steam_destrier_t5",
+        "itm_k5_inq_inquisitor_execution_axe",
+        "itm_gothic_hv_vampire_sword6",
+        "itm_k1_inq_scripture_tome_shield"
+      ]
+    },
+    "knight_1_2": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": true,
+      "guarantee": [
+        "armor",
+        "boots",
+        "gloves",
+        "helmet",
+        "horse",
+        "ranged",
+        "shield"
+      ],
+      "clear_guarantee": [],
+      "wp_expr": "wp_one_handed(235) | wp_two_handed(250) | wp_polearm(275) | wp_firearm(240)",
+      "items": [
+        "itm_k5_npc_battle_church_guard_3",
+        "itm_ext_be_clothes_urban_male6",
+        "itm_k5_inq_winged_iron_sallet",
+        "itm_k5_npc_civ_master_hat",
+        "itm_k5_npc_battle_iron_greaves",
+        "itm_hunter_boots",
+        "itm_inns_pc_zona_engineer_h_gauntlet",
+        "itm_k5_inq_puritan_billhook",
+        "itm_k5_inq_solomon_cross_shield",
+        "itm_k5_inq_six_barrel_carbine",
+        "itm_k5_inq_silver_bullets",
+        "itm_k1_inq_solomon_steam_destrier_t5",
+        "itm_k5_inq_anti_cavalry_pike",
+        "itm_gothic_hv_vampire_sword7",
+        "itm_k1_inq_scripture_tome_shield"
+      ]
+    },
+    "knight_1_3": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": true,
+      "guarantee": [
+        "armor",
+        "boots",
+        "gloves",
+        "helmet",
+        "horse",
+        "ranged",
+        "shield"
+      ],
+      "clear_guarantee": [],
+      "wp_expr": "wp_one_handed(230) | wp_two_handed(250) | wp_polearm(275) | wp_firearm(235)",
+      "items": [
+        "itm_k5_npc_battle_church_guard_3",
+        "itm_k5_npc_civ_executioner_coat",
+        "itm_k5_npc_battle_masked_hat_b",
+        "itm_k5_npc_civ_inquisitor_hat",
+        "itm_k5_npc_battle_iron_greaves",
+        "itm_hunter_boots",
+        "itm_scale_gauntlets",
+        "itm_k5_inq_inquisitor_execution_axe",
+        "itm_k5_inq_solomon_cross_shield",
+        "itm_k5_inq_six_barrel_carbine",
+        "itm_k5_inq_silver_bullets",
+        "itm_k1_inq_solomon_steam_destrier_t5",
+        "itm_k5_inq_salem_halberd_a",
+        "itm_gothic_hv_vampire_sword8",
+        "itm_k1_inq_scripture_tome_shield"
+      ]
+    },
+    "knight_1_4": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": true,
+      "guarantee": [
+        "armor",
+        "boots",
+        "gloves",
+        "helmet",
+        "horse",
+        "ranged",
+        "shield"
+      ],
+      "clear_guarantee": [],
+      "wp_expr": "wp_one_handed(230) | wp_two_handed(245) | wp_polearm(270) | wp_firearm(235)",
+      "items": [
+        "itm_k5_npc_battle_church_guard_2",
+        "itm_ext_be_clothes_urban_male7",
+        "itm_k5_inq_winged_iron_sallet",
+        "itm_k5_npc_civ_buckle_hat",
+        "itm_k5_npc_battle_iron_greaves",
+        "itm_hunter_boots",
+        "itm_inns_pc_zona_engineer_h_gauntlet",
+        "itm_k5_inq_inquisitor_execution_axe",
+        "itm_k5_inq_solomon_cross_shield",
+        "itm_k5_inq_six_barrel_carbine",
+        "itm_k5_inq_silver_bullets",
+        "itm_k1_inq_solomon_steam_destrier_t5",
+        "itm_k5_inq_salem_glaive_halberd",
+        "itm_gothic_hv_vampire_mace4",
+        "itm_k1_inq_scripture_tome_shield"
+      ]
+    },
+    "knight_1_5": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": true,
+      "guarantee": [
+        "armor",
+        "boots",
+        "gloves",
+        "helmet",
+        "horse",
+        "ranged",
+        "shield"
+      ],
+      "clear_guarantee": [],
+      "wp_expr": "wp_one_handed(225) | wp_two_handed(245) | wp_polearm(270) | wp_firearm(230)",
+      "items": [
+        "itm_k5_npc_battle_church_guard_2",
+        "itm_k5_npc_civ_hunter_frock",
+        "itm_k5_npc_battle_masked_hat_b",
+        "itm_k5_npc_civ_master_hat",
+        "itm_k5_npc_battle_iron_greaves",
+        "itm_hunter_boots",
+        "itm_scale_gauntlets",
+        "itm_k5_inq_silver_wing_partisan",
+        "itm_k5_inq_silver_engraved_pavise",
+        "itm_k5_inq_six_barrel_carbine",
+        "itm_k5_inq_silver_bullets",
+        "itm_k1_inq_solomon_steam_destrier_t5",
+        "itm_k5_inq_inquisitor_execution_axe",
+        "itm_gothic_hv_vampire_mace5",
+        "itm_k1_inq_scripture_tome_shield"
+      ]
+    },
+    "knight_1_6": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": true,
+      "guarantee": [
+        "armor",
+        "boots",
+        "gloves",
+        "helmet",
+        "horse",
+        "ranged",
+        "shield"
+      ],
+      "clear_guarantee": [],
+      "wp_expr": "wp_one_handed(225) | wp_two_handed(245) | wp_polearm(265) | wp_firearm(230)",
+      "items": [
+        "itm_k5_npc_battle_church_guard_1",
+        "itm_k5_npc_civ_executioner_coat",
+        "itm_k5_inq_winged_iron_sallet",
+        "itm_k5_npc_civ_inquisitor_hat",
+        "itm_k5_npc_battle_iron_greaves",
+        "itm_hunter_boots",
+        "itm_inns_pc_zona_engineer_h_gauntlet",
+        "itm_k5_inq_inquisitor_execution_axe",
+        "itm_k5_inq_solomon_cross_shield",
+        "itm_k5_inq_six_barrel_carbine",
+        "itm_k5_inq_silver_bullets",
+        "itm_k1_inq_solomon_steam_destrier_t5",
+        "itm_k5_inq_anti_cavalry_pike",
+        "itm_gothic_hv_vampire_mace6",
+        "itm_k1_inq_scripture_tome_shield"
+      ]
+    },
+    "knight_1_7": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": true,
+      "guarantee": [
+        "armor",
+        "boots",
+        "gloves",
+        "helmet",
+        "horse",
+        "ranged",
+        "shield"
+      ],
+      "clear_guarantee": [],
+      "wp_expr": "wp_one_handed(225) | wp_two_handed(245) | wp_polearm(265) | wp_firearm(230)",
+      "items": [
+        "itm_k5_npc_battle_church_guard_1",
+        "itm_ext_be_clothes_urban_male8",
+        "itm_k5_npc_battle_masked_hat_b",
+        "itm_k5_npc_civ_buckle_hat",
+        "itm_k5_npc_battle_iron_greaves",
+        "itm_hunter_boots",
+        "itm_scale_gauntlets",
+        "itm_k5_inq_salem_halberd_b",
+        "itm_k5_inq_st_raban_tower_shield",
+        "itm_k5_inq_six_barrel_carbine",
+        "itm_k5_inq_silver_bullets",
+        "itm_k1_inq_solomon_steam_destrier_t5",
+        "itm_k5_inq_salem_halberd_a",
+        "itm_whn_lotd_nordic_sword",
+        "itm_k1_inq_scripture_tome_shield"
+      ]
+    },
+    "knight_1_8": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": true,
+      "guarantee": [
+        "armor",
+        "boots",
+        "gloves",
+        "helmet",
+        "horse",
+        "ranged",
+        "shield"
+      ],
+      "clear_guarantee": [],
+      "wp_expr": "wp_one_handed(230) | wp_polearm(205) | wp_crossbow(280)",
+      "items": [
+        "itm_gothic_hv_vampire_armour7",
+        "itm_k5_npc_civ_hunter_frock",
+        "itm_k5_npc_battle_masked_hat_b",
+        "itm_k5_npc_civ_buckle_hat",
+        "itm_k5_npc_battle_iron_greaves",
+        "itm_hunter_boots",
+        "itm_scale_gauntlets",
+        "itm_k5_inq_van_helsing_xbow",
+        "itm_k5_inq_master_silver_bolts",
+        "itm_k5_inq_relief_steel_pavise",
+        "itm_gothic_hv_witch_rapier",
+        "itm_k1_inq_solomon_steam_destrier_t5",
+        "itm_k5_inq_salem_glaive_halberd",
+        "itm_gothic_hv_vampire_axe2",
+        "itm_k1_inq_scripture_tome_shield"
+      ]
+    },
+    "knight_1_9": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": true,
+      "guarantee": [
+        "armor",
+        "boots",
+        "gloves",
+        "helmet",
+        "horse",
+        "ranged",
+        "shield"
+      ],
+      "clear_guarantee": [],
+      "wp_expr": "wp_one_handed(225) | wp_polearm(200) | wp_firearm(275)",
+      "items": [
+        "itm_gothic_hv_vampire_armour8",
+        "itm_ext_be_clothes_urban_male5",
+        "itm_k5_npc_battle_masked_hat_a",
+        "itm_k5_npc_civ_inquisitor_hat",
+        "itm_k5_npc_battle_iron_greaves",
+        "itm_hunter_boots",
+        "itm_inns_pc_zona_engineer_gauntlet",
+        "itm_k5_inq_silver_moon_rifle",
+        "itm_k5_inq_silver_bullets",
+        "itm_k5_inq_silver_engraved_pavise",
+        "itm_winged_mace",
+        "itm_k1_inq_steam_courser_t4",
+        "itm_k5_inq_inquisitor_execution_axe",
+        "itm_gothic_hv_vampire_axe3",
+        "itm_k1_inq_scripture_tome_shield"
+      ]
+    },
+    "knight_1_10": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": true,
+      "guarantee": [
+        "armor",
+        "boots",
+        "gloves",
+        "helmet",
+        "horse",
+        "ranged",
+        "shield"
+      ],
+      "clear_guarantee": [],
+      "wp_expr": "wp_one_handed(225) | wp_polearm(200) | wp_crossbow(275)",
+      "items": [
+        "itm_k5_npc_battle_armored_robe_2",
+        "itm_k5_npc_civ_executioner_coat",
+        "itm_k5_npc_battle_master_hat",
+        "itm_k5_npc_civ_master_hat",
+        "itm_k5_npc_battle_iron_greaves",
+        "itm_hunter_boots",
+        "itm_scale_gauntlets",
+        "itm_k5_inq_van_helsing_xbow",
+        "itm_k5_inq_master_silver_bolts",
+        "itm_k5_inq_relief_steel_pavise",
+        "itm_gothic_hv_witch_rapier",
+        "itm_k1_inq_steam_courser_t4",
+        "itm_k5_inq_anti_cavalry_pike",
+        "itm_gothic_hv_vampire_axe4",
+        "itm_k1_inq_scripture_tome_shield"
+      ]
+    },
+    "knight_1_11": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": true,
+      "guarantee": [
+        "armor",
+        "boots",
+        "gloves",
+        "helmet",
+        "horse",
+        "ranged",
+        "shield"
+      ],
+      "clear_guarantee": [],
+      "wp_expr": "wp_one_handed(225) | wp_polearm(200) | wp_firearm(270)",
+      "items": [
+        "itm_k5_npc_battle_armored_robe_2",
+        "itm_k5_npc_civ_hunter_frock",
+        "itm_k5_npc_battle_masked_hat_b",
+        "itm_k5_npc_civ_buckle_hat",
+        "itm_k5_npc_battle_iron_greaves",
+        "itm_hunter_boots",
+        "itm_inns_pc_zona_engineer_gauntlet",
+        "itm_k5_inq_silver_moon_rifle",
+        "itm_k5_inq_silver_bullets",
+        "itm_k5_inq_silver_engraved_pavise",
+        "itm_gothic_hv_witch_rapier",
+        "itm_k1_inq_steam_courser_t4",
+        "itm_k5_inq_salem_halberd_a",
+        "itm_gothic_hv_vampire_sword4",
+        "itm_k1_inq_scripture_tome_shield"
+      ]
+    },
+    "knight_1_12": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": true,
+      "guarantee": [
+        "armor",
+        "boots",
+        "gloves",
+        "helmet",
+        "horse",
+        "ranged",
+        "shield"
+      ],
+      "clear_guarantee": [],
+      "wp_expr": "wp_one_handed(220) | wp_polearm(195) | wp_crossbow(270)",
+      "items": [
+        "itm_k5_npc_battle_armored_robe_1",
+        "itm_ext_be_clothes_urban_male6",
+        "itm_k5_npc_battle_master_hat",
+        "itm_k5_npc_civ_inquisitor_hat",
+        "itm_k5_npc_battle_iron_greaves",
+        "itm_hunter_boots",
+        "itm_mail_mittens",
+        "itm_k5_inq_van_helsing_xbow",
+        "itm_k5_inq_silver_bolts",
+        "itm_k5_inq_relief_steel_pavise",
+        "itm_winged_mace",
+        "itm_k1_inq_steam_courser_t4",
+        "itm_k5_inq_salem_glaive_halberd",
+        "itm_gothic_hv_vampire_sword5",
+        "itm_k1_inq_scripture_tome_shield"
+      ]
+    },
+    "knight_1_13": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": true,
+      "guarantee": [
+        "armor",
+        "boots",
+        "gloves",
+        "helmet",
+        "horse",
+        "ranged",
+        "shield"
+      ],
+      "clear_guarantee": [],
+      "wp_expr": "wp_one_handed(220) | wp_polearm(195) | wp_firearm(270)",
+      "items": [
+        "itm_k5_npc_battle_armored_robe_1",
+        "itm_k5_npc_civ_executioner_coat",
+        "itm_k5_npc_battle_masked_hat_a",
+        "itm_k5_npc_civ_master_hat",
+        "itm_k5_npc_battle_iron_greaves",
+        "itm_hunter_boots",
+        "itm_inns_pc_zona_engineer_gauntlet",
+        "itm_k5_inq_theocracy_sniper",
+        "itm_k5_inq_silver_bullets",
+        "itm_k5_inq_silver_engraved_pavise",
+        "itm_gothic_hv_witch_rapier",
+        "itm_k1_inq_steam_courser_t4",
+        "itm_k5_inq_inquisitor_execution_axe",
+        "itm_gothic_hv_vampire_sword6",
+        "itm_k1_inq_scripture_tome_shield"
+      ]
+    },
+    "knight_1_14": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": true,
+      "guarantee": [
+        "armor",
+        "boots",
+        "gloves",
+        "helmet",
+        "horse",
+        "ranged",
+        "shield"
+      ],
+      "clear_guarantee": [],
+      "wp_expr": "wp_one_handed(250) | wp_two_handed(235) | wp_polearm(285)",
+      "items": [
+        "itm_gothic_hv_vampire_plate_armour",
+        "itm_k5_npc_civ_hunter_frock",
+        "itm_bw_sp_vitzland_salet_heavy_2",
+        "itm_k5_npc_civ_master_hat",
+        "itm_k5_npc_battle_iron_greaves",
+        "itm_hunter_boots",
+        "itm_inns_pc_zona_engineer_h_gauntlet",
+        "itm_k5_inq_solomon_cross_shield",
+        "itm_k5_inq_silver_wing_partisan",
+        "itm_winged_mace",
+        "itm_k1_inq_steam_courser_t4",
+        "itm_k5_inq_anti_cavalry_pike",
+        "itm_gothic_hv_vampire_sword7",
+        "itm_k1_inq_scripture_tome_shield"
+      ]
+    },
+    "knight_1_15": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": true,
+      "guarantee": [
+        "armor",
+        "boots",
+        "gloves",
+        "helmet",
+        "horse",
+        "ranged",
+        "shield"
+      ],
+      "clear_guarantee": [],
+      "wp_expr": "wp_one_handed(245) | wp_two_handed(240) | wp_polearm(280)",
+      "items": [
+        "itm_gothic_hv_vampire_plate_armour_carstein",
+        "itm_ext_be_clothes_urban_male7",
+        "itm_bw_sp_vitzland_salet_guard_2",
+        "itm_k5_npc_civ_buckle_hat",
+        "itm_k5_npc_battle_iron_greaves",
+        "itm_hunter_boots",
+        "itm_inns_pc_zona_engineer_h_gauntlet",
+        "itm_k5_inq_silver_engraved_pavise",
+        "itm_k5_inq_nitre_lucerne_hammer",
+        "itm_winged_mace",
+        "itm_k1_inq_steam_courser_t4",
+        "itm_k5_inq_salem_halberd_a",
+        "itm_gothic_hv_vampire_sword8",
+        "itm_k1_inq_scripture_tome_shield"
+      ]
+    },
+    "knight_1_16": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": true,
+      "guarantee": [
+        "armor",
+        "boots",
+        "gloves",
+        "helmet",
+        "horse",
+        "ranged",
+        "shield"
+      ],
+      "clear_guarantee": [],
+      "wp_expr": "wp_one_handed(245) | wp_two_handed(230) | wp_polearm(280)",
+      "items": [
+        "itm_k5_npc_battle_church_guard_3",
+        "itm_k5_npc_civ_executioner_coat",
+        "itm_bw_sp_vitzland_salet_heavy_2",
+        "itm_k5_npc_civ_inquisitor_hat",
+        "itm_k5_npc_battle_iron_greaves",
+        "itm_hunter_boots",
+        "itm_scale_gauntlets",
+        "itm_k5_inq_solomon_cross_shield",
+        "itm_k5_inq_silver_wing_partisan",
+        "itm_winged_mace",
+        "itm_k1_inq_steam_courser_t4",
+        "itm_k5_inq_salem_glaive_halberd",
+        "itm_gothic_hv_vampire_mace4",
+        "itm_k1_inq_scripture_tome_shield"
+      ]
+    },
+    "knight_1_17": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": true,
+      "guarantee": [
+        "armor",
+        "boots",
+        "gloves",
+        "helmet",
+        "horse",
+        "ranged",
+        "shield"
+      ],
+      "clear_guarantee": [],
+      "wp_expr": "wp_one_handed(240) | wp_two_handed(235) | wp_polearm(275)",
+      "items": [
+        "itm_k5_npc_battle_church_guard_2",
+        "itm_k5_npc_civ_hunter_frock",
+        "itm_bw_sp_vitzland_salet_guard",
+        "itm_k5_npc_civ_master_hat",
+        "itm_k5_npc_battle_iron_greaves",
+        "itm_hunter_boots",
+        "itm_inns_pc_zona_engineer_h_gauntlet",
+        "itm_k5_inq_silver_engraved_pavise",
+        "itm_k5_inq_nitre_lucerne_hammer",
+        "itm_winged_mace",
+        "itm_k1_inq_steam_courser_t4",
+        "itm_k5_inq_inquisitor_execution_axe",
+        "itm_gothic_hv_vampire_mace5",
+        "itm_k1_inq_scripture_tome_shield"
+      ]
+    },
+    "knight_1_18": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": true,
+      "guarantee": [
+        "armor",
+        "boots",
+        "gloves",
+        "helmet",
+        "horse",
+        "ranged",
+        "shield"
+      ],
+      "clear_guarantee": [],
+      "wp_expr": "wp_one_handed(240) | wp_two_handed(230) | wp_polearm(275)",
+      "items": [
+        "itm_k5_npc_battle_church_guard_1",
+        "itm_ext_be_clothes_urban_male8",
+        "itm_bw_sp_vitzland_salet_heavy_2",
+        "itm_k5_npc_civ_buckle_hat",
+        "itm_k5_npc_battle_iron_greaves",
+        "itm_hunter_boots",
+        "itm_scale_gauntlets",
+        "itm_k5_inq_solomon_cross_shield",
+        "itm_k5_inq_blackwood_heavy_halberd",
+        "itm_winged_mace",
+        "itm_k1_inq_steam_courser_t4",
+        "itm_k5_inq_anti_cavalry_pike",
+        "itm_gothic_hv_vampire_mace6",
+        "itm_k1_inq_scripture_tome_shield"
+      ]
+    },
+    "knight_1_19": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": true,
+      "guarantee": [
+        "armor",
+        "boots",
+        "gloves",
+        "helmet",
+        "horse",
+        "ranged",
+        "shield"
+      ],
+      "clear_guarantee": [],
+      "wp_expr": "wp_one_handed(235) | wp_two_handed(225) | wp_polearm(270)",
+      "items": [
+        "itm_gothic_hv_vampire_armour9",
+        "itm_k5_npc_civ_executioner_coat",
+        "itm_k5_inq_winged_iron_sallet",
+        "itm_k5_npc_civ_inquisitor_hat",
+        "itm_k5_npc_battle_iron_greaves",
+        "itm_hunter_boots",
+        "itm_inns_pc_zona_engineer_gauntlet",
+        "itm_k5_inq_st_raban_tower_shield",
+        "itm_k5_inq_silver_wing_partisan",
+        "itm_winged_mace",
+        "itm_k1_inq_steam_courser_t4",
+        "itm_k5_inq_salem_halberd_a",
+        "itm_whn_lotd_nordic_sword",
+        "itm_k1_inq_scripture_tome_shield"
+      ]
+    },
+    "knight_1_20": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": true,
+      "guarantee": [
+        "armor",
+        "boots",
+        "gloves",
+        "helmet",
+        "horse",
+        "ranged",
+        "shield"
+      ],
+      "clear_guarantee": [],
+      "wp_expr": "wp_one_handed(235) | wp_two_handed(230) | wp_polearm(270)",
+      "items": [
+        "itm_gothic_hv_vampire_armour13",
+        "itm_k5_npc_civ_hunter_frock",
+        "itm_bw_sp_vitzland_salet_guard_2",
+        "itm_k5_npc_civ_master_hat",
+        "itm_k5_npc_battle_iron_greaves",
+        "itm_hunter_boots",
+        "itm_scale_gauntlets",
+        "itm_k5_inq_silver_engraved_pavise",
+        "itm_k5_inq_nitre_lucerne_hammer",
+        "itm_winged_mace",
+        "itm_k1_inq_steam_courser_t4",
+        "itm_k5_inq_salem_glaive_halberd",
+        "itm_gothic_hv_vampire_axe2",
+        "itm_k1_inq_scripture_tome_shield"
+      ]
+    },
+    "kingdom_1_lady_1": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_k5_lady_abbess_black_gown",
+        "itm_k5_lady_sister_veil_a",
+        "itm_hunter_boots"
+      ]
+    },
+    "kingdom_1_lady_2": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_k5_lady_battle_sister_habit",
+        "itm_k5_lady_monastic_veil",
+        "itm_hunter_boots"
+      ]
+    },
+    "knight_1_lady_3": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_k5_lady_convent_scholar_gown",
+        "itm_k5_lady_monastic_veil",
+        "itm_hunter_boots"
+      ]
+    },
+    "knight_1_lady_4": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_k5_lady_puritan_dress_a",
+        "itm_k5_lady_sister_veil_a",
+        "itm_hunter_boots"
+      ]
+    },
+    "kingdom_l_lady_5": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_k5_lady_abbess_black_gown",
+        "itm_k5_lady_monastic_veil",
+        "itm_hunter_boots"
+      ]
+    },
+    "kingdom_1_lady_6": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_k5_lady_battle_sister_habit",
+        "itm_k5_lady_sister_veil_a",
+        "itm_hunter_boots"
+      ]
+    },
+    "kingdom_1_lady_7": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_k5_lady_convent_scholar_gown",
+        "itm_dac_black_hood",
+        "itm_hunter_boots"
+      ]
+    },
+    "kingdom_1_lady_8": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_k5_lady_puritan_dress_a",
+        "itm_dac_black_hood",
+        "itm_hunter_boots"
+      ]
+    },
+    "kingdom_1_lady_9": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_k5_lady_puritan_dress_c",
+        "itm_k5_lady_monastic_veil",
+        "itm_hunter_boots"
+      ]
+    },
+    "kingdom_1_lady_10": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_ext_be_urban_dress3",
+        "itm_k5_lady_sister_veil_a",
+        "itm_hunter_boots"
+      ]
+    },
+    "kingdom_1_lady_11": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_k5_lady_abbess_black_gown",
+        "itm_k5_lady_sister_veil_a",
+        "itm_hunter_boots"
+      ]
+    },
+    "kingdom_1_lady_12": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_k5_lady_battle_sister_habit",
+        "itm_k5_lady_monastic_veil",
+        "itm_hunter_boots"
+      ]
+    },
+    "kingdom_l_lady_13": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_k5_lady_convent_scholar_gown",
+        "itm_k5_lady_monastic_veil",
+        "itm_hunter_boots"
+      ]
+    },
+    "kingdom_1_lady_14": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_k5_lady_puritan_dress_a",
+        "itm_k5_lady_sister_veil_a",
+        "itm_hunter_boots"
+      ]
+    },
+    "kingdom_1_lady_15": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_k5_lady_abbess_black_gown",
+        "itm_k5_lady_monastic_veil",
+        "itm_hunter_boots"
+      ]
+    },
+    "kingdom_1_lady_16": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_k5_lady_battle_sister_habit",
+        "itm_k5_lady_sister_veil_a",
+        "itm_hunter_boots"
+      ]
+    },
+    "kingdom_1_lady_17": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_k5_lady_convent_scholar_gown",
+        "itm_dac_black_hood",
+        "itm_hunter_boots"
+      ]
+    },
+    "kingdom_1_lady_18": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_k5_lady_puritan_dress_a",
+        "itm_dac_black_hood",
+        "itm_hunter_boots"
+      ]
+    },
+    "kingdom_1_lady_19": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_k5_lady_puritan_dress_c",
+        "itm_k5_lady_monastic_veil",
+        "itm_hunter_boots"
+      ]
+    },
+    "kingdom_1_lady_20": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_ext_be_urban_dress4",
+        "itm_k5_lady_sister_veil_a",
+        "itm_hunter_boots"
+      ]
+    },
+    "swadian_merchant": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_k5_npc_civ_executioner_coat",
+        "itm_k5_npc_civ_master_hat",
+        "itm_hunter_boots",
+        "itm_gothic_hv_witch_rapier"
+      ]
+    },
+    "swadian_messenger": {
+      "mode": "replace_all",
+      "auto_fix_stats": true,
+      "mounted": true,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "horse"
+      ],
+      "clear_guarantee": [
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "wp_expr": "wp_one_handed(100) | wp_crossbow(95)",
+      "items": [
+        "itm_bw_sp_nomen_robe_5",
+        "itm_k5_inq_puritan_masked_hat_a",
+        "itm_hunter_boots",
+        "itm_wf_morgan_black",
+        "itm_gothic_hv_witch_rapier"
+      ]
+    },
+    "town_4_mayor": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_k5_npc_civ_executioner_coat",
+        "itm_k5_npc_civ_master_hat",
+        "itm_hunter_boots"
+      ]
+    },
+    "town_4_seneschal": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_k5_npc_civ_hunter_frock",
+        "itm_k5_npc_civ_inquisitor_hat",
+        "itm_hunter_boots"
+      ]
+    },
+    "town_4_weaponsmith": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_ext_be_clothes_urban_male6",
+        "itm_k5_npc_civ_buckle_hat",
+        "itm_hunter_boots"
+      ]
+    },
+    "town_4_armorer": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_ext_be_clothes_urban_male7",
+        "itm_k5_inq_puritan_masked_hat_a",
+        "itm_hunter_boots"
+      ]
+    },
+    "town_4_merchant": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_k5_lady_puritan_dress_a",
+        "itm_dac_black_hood",
+        "itm_hunter_boots"
+      ]
+    },
+    "town_4_horse_merchant": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_ext_be_clothes_urban_male8",
+        "itm_k5_npc_civ_inquisitor_hat",
+        "itm_hunter_boots"
+      ]
+    },
+    "town_4_tavernkeeper": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_ext_be_clothes_urban_male5",
+        "itm_ve_civilian_hat1",
+        "itm_hunter_boots"
+      ]
+    },
+    "town_4_arena_master": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_k5_npc_civ_executioner_coat",
+        "itm_k5_inq_puritan_masked_hat_b",
+        "itm_hunter_boots"
+      ]
+    },
+    "town_4_master_craftsman": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_k5_npc_civ_hunter_frock",
+        "itm_k5_npc_civ_master_hat",
+        "itm_hunter_boots"
+      ]
+    },
+    "town_6_mayor": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_k5_npc_civ_executioner_coat",
+        "itm_k5_npc_civ_master_hat",
+        "itm_hunter_boots"
+      ]
+    },
+    "town_6_seneschal": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_k5_npc_civ_hunter_frock",
+        "itm_k5_npc_civ_inquisitor_hat",
+        "itm_hunter_boots"
+      ]
+    },
+    "town_6_weaponsmith": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_ext_be_clothes_urban_male5",
+        "itm_k5_npc_civ_buckle_hat",
+        "itm_hunter_boots"
+      ]
+    },
+    "town_6_armorer": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_ext_be_clothes_urban_male6",
+        "itm_k5_inq_puritan_masked_hat_a",
+        "itm_hunter_boots"
+      ]
+    },
+    "town_6_merchant": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_k5_npc_civ_hunter_frock",
+        "itm_k5_npc_civ_buckle_hat",
+        "itm_hunter_boots"
+      ]
+    },
+    "town_6_horse_merchant": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_ext_be_clothes_urban_male7",
+        "itm_dac_black_hood",
+        "itm_hunter_boots"
+      ]
+    },
+    "town_6_tavernkeeper": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_ext_be_clothes_urban_male7",
+        "itm_k5_npc_civ_buckle_hat",
+        "itm_hunter_boots"
+      ]
+    },
+    "town_6_arena_master": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_k5_npc_civ_executioner_coat",
+        "itm_k5_inq_puritan_masked_hat_b",
+        "itm_hunter_boots"
+      ]
+    },
+    "town_6_master_craftsman": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_k5_npc_civ_hunter_frock",
+        "itm_k5_npc_civ_master_hat",
+        "itm_hunter_boots"
+      ]
+    },
+    "town_7_mayor": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_k5_npc_civ_executioner_coat",
+        "itm_k5_npc_civ_master_hat",
+        "itm_hunter_boots"
+      ]
+    },
+    "town_7_seneschal": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_k5_npc_civ_hunter_frock",
+        "itm_k5_npc_civ_inquisitor_hat",
+        "itm_hunter_boots"
+      ]
+    },
+    "town_7_weaponsmith": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_ext_be_clothes_urban_male8",
+        "itm_k5_npc_civ_buckle_hat",
+        "itm_hunter_boots"
+      ]
+    },
+    "town_7_armorer": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_ext_be_clothes_urban_male5",
+        "itm_k5_inq_puritan_masked_hat_a",
+        "itm_hunter_boots"
+      ]
+    },
+    "town_7_merchant": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_k5_npc_civ_hunter_frock",
+        "itm_k5_npc_civ_buckle_hat",
+        "itm_hunter_boots"
+      ]
+    },
+    "town_7_horse_merchant": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_ext_be_clothes_urban_male6",
+        "itm_k5_npc_civ_inquisitor_hat",
+        "itm_hunter_boots"
+      ]
+    },
+    "town_7_tavernkeeper": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_ext_be_urban_dress3",
+        "itm_k5_lady_sister_veil_a",
+        "itm_hunter_boots"
+      ]
+    },
+    "town_7_arena_master": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_k5_npc_civ_executioner_coat",
+        "itm_k5_inq_puritan_masked_hat_b",
+        "itm_hunter_boots"
+      ]
+    },
+    "town_7_master_craftsman": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_k5_npc_civ_hunter_frock",
+        "itm_k5_npc_civ_master_hat",
+        "itm_hunter_boots"
+      ]
+    },
+    "town_16_mayor": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_k5_npc_civ_executioner_coat",
+        "itm_k5_npc_civ_master_hat",
+        "itm_hunter_boots"
+      ]
+    },
+    "town_16_seneschal": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_k5_npc_civ_hunter_frock",
+        "itm_k5_npc_civ_inquisitor_hat",
+        "itm_hunter_boots"
+      ]
+    },
+    "town_16_weaponsmith": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_ext_be_clothes_urban_male7",
+        "itm_k5_npc_civ_buckle_hat",
+        "itm_hunter_boots"
+      ]
+    },
+    "town_16_armorer": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_ext_be_clothes_urban_male8",
+        "itm_k5_inq_puritan_masked_hat_a",
+        "itm_hunter_boots"
+      ]
+    },
+    "town_16_merchant": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_k5_lady_puritan_dress_a",
+        "itm_dac_black_hood",
+        "itm_hunter_boots"
+      ]
+    },
+    "town_16_horse_merchant": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_ext_be_clothes_urban_male5",
+        "itm_k5_npc_civ_inquisitor_hat",
+        "itm_hunter_boots"
+      ]
+    },
+    "town_16_tavernkeeper": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_ext_be_clothes_urban_male6",
+        "itm_ve_civilian_hat1",
+        "itm_hunter_boots"
+      ]
+    },
+    "town_16_arena_master": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_k5_npc_civ_executioner_coat",
+        "itm_k5_inq_puritan_masked_hat_b",
+        "itm_hunter_boots"
+      ]
+    },
+    "town_16_master_craftsman": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_k5_npc_civ_hunter_frock",
+        "itm_k5_npc_civ_master_hat",
+        "itm_hunter_boots"
+      ]
+    },
+    "village_1_elder": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_ext_be_clothes_rural_male1",
+        "itm_k5_npc_civ_buckle_hat",
+        "itm_hunter_boots"
+      ]
+    },
+    "village_2_elder": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_ext_be_clothes_rural_male2",
+        "itm_k5_npc_civ_inquisitor_hat",
+        "itm_hunter_boots"
+      ]
+    },
+    "village_3_elder": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_k5_npc_civ_hunter_frock",
+        "itm_k5_npc_civ_master_hat",
+        "itm_hunter_boots"
+      ]
+    },
+    "village_4_elder": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_bw_sp_throd_robe_black",
+        "itm_k5_inq_puritan_masked_hat_a",
+        "itm_hunter_boots"
+      ]
+    },
+    "village_6_elder": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_ext_be_clothes_rural_male1",
+        "itm_k5_npc_civ_buckle_hat",
+        "itm_hunter_boots"
+      ]
+    },
+    "village_7_elder": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_ext_be_clothes_rural_male2",
+        "itm_k5_npc_civ_inquisitor_hat",
+        "itm_hunter_boots"
+      ]
+    },
+    "village_13_elder": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_k5_npc_civ_hunter_frock",
+        "itm_k5_npc_civ_master_hat",
+        "itm_hunter_boots"
+      ]
+    },
+    "village_15_elder": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_bw_sp_throd_robe_black",
+        "itm_k5_inq_puritan_masked_hat_a",
+        "itm_hunter_boots"
+      ]
+    },
+    "village_33_elder": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_ext_be_clothes_rural_male1",
+        "itm_k5_npc_civ_buckle_hat",
+        "itm_hunter_boots"
+      ]
+    },
+    "village_34_elder": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_ext_be_clothes_rural_male2",
+        "itm_k5_npc_civ_inquisitor_hat",
+        "itm_hunter_boots"
+      ]
+    },
+    "village_38_elder": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_k5_npc_civ_hunter_frock",
+        "itm_k5_npc_civ_master_hat",
+        "itm_hunter_boots"
+      ]
+    },
+    "village_48_elder": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_bw_sp_throd_robe_black",
+        "itm_k5_inq_puritan_masked_hat_a",
+        "itm_hunter_boots"
+      ]
+    },
+    "village_53_elder": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_ext_be_clothes_rural_male1",
+        "itm_k5_npc_civ_buckle_hat",
+        "itm_hunter_boots"
+      ]
+    },
+    "village_54_elder": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_ext_be_clothes_rural_male2",
+        "itm_k5_npc_civ_inquisitor_hat",
+        "itm_hunter_boots"
+      ]
+    },
+    "village_55_elder": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_k5_npc_civ_hunter_frock",
+        "itm_k5_npc_civ_master_hat",
+        "itm_hunter_boots"
+      ]
+    },
+    "village_57_elder": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_bw_sp_throd_robe_black",
+        "itm_k5_inq_puritan_masked_hat_a",
+        "itm_hunter_boots"
+      ]
+    },
+    "village_60_elder": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_ext_be_clothes_rural_male1",
+        "itm_k5_npc_civ_buckle_hat",
+        "itm_hunter_boots"
+      ]
+    },
+    "village_63_elder": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_ext_be_clothes_rural_male2",
+        "itm_k5_npc_civ_inquisitor_hat",
+        "itm_hunter_boots"
+      ]
+    },
+    "village_65_elder": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_k5_npc_civ_hunter_frock",
+        "itm_k5_npc_civ_master_hat",
+        "itm_hunter_boots"
+      ]
+    },
+    "village_71_elder": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_ext_be_clothes_rural_male1",
+        "itm_k5_npc_civ_buckle_hat",
+        "itm_hunter_boots"
+      ]
+    },
+    "village_72_elder": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_ext_be_clothes_rural_male2",
+        "itm_k5_npc_civ_inquisitor_hat",
+        "itm_hunter_boots"
+      ]
+    },
+    "village_82_elder": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "gloves",
+        "shield",
+        "ranged"
+      ],
+      "items": [
+        "itm_k5_npc_civ_hunter_frock",
+        "itm_k5_npc_civ_master_hat",
+        "itm_hunter_boots"
+      ]
+    }
+  }
+}

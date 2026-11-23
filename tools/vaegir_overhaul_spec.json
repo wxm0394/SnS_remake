@@ -1,0 +1,328 @@
+{
+  "portable_rebuilt": true,
+  "troops": {
+    "vaegir_recruit": {
+      "name": "Tundra Serf Conscript",
+      "plural": "Tundra Serf Conscripts",
+      "mode": "replace_all",
+      "mounted": false,
+      "min_level": 4,
+      "guarantee": [
+        "boots",
+        "armor"
+      ],
+      "clear_guarantee": [
+        "helmet",
+        "shield",
+        "ranged",
+        "horse"
+      ],
+      "wp_expr": "wp_one_handed(65) | wp_two_handed(70) | wp_polearm(60) | wp_firearm(45)",
+      "items": [
+        "itm_vaeg_wg_volunteer",
+        "itm_inns_bw_hood_brown_gasmask",
+        "itm_inns_bw_gas_mask_ca_90",
+        "itm_vaeg_kubanka_gray",
+        "itm_vaeg_serf_puttees",
+        "itm_inns_bw_pickaxe",
+        "itm_inns_bw_crowbar"
+      ]
+    },
+    "vaegir_footman": {
+      "name": "White-Guard Railway Militia",
+      "plural": "White-Guard Railway Militias",
+      "mode": "replace_all",
+      "mounted": false,
+      "min_level": 9,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "gloves"
+      ],
+      "clear_guarantee": [
+        "shield",
+        "horse",
+        "ranged"
+      ],
+      "wp_expr": "wp_one_handed(80) | wp_two_handed(85) | wp_polearm(95) | wp_firearm(60) | wp_throwing(90)",
+      "items": [
+        "itm_vaeg_wg_pvt_coat",
+        "itm_vaeg_kubanka_black",
+        "itm_vaeg_cossack_cap",
+        "itm_vaeg_papakha_black_fur",
+        "itm_vaeg_cossack_gloves",
+        "itm_vaeg_serf_puttees",
+        "itm_vaeg_infantry_boots",
+        "itm_vaeg_mosin_bayonet_melee",
+        "itm_bw_sp_ashmaker_war_club"
+      ]
+    },
+    "vaegir_veteran": {
+      "name": "Markov Shock-Infantry",
+      "plural": "Markov Shock-Infantries",
+      "mode": "replace_all",
+      "mounted": false,
+      "min_level": 14,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "gloves",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "shield",
+        "horse"
+      ],
+      "wp_expr": "wp_one_handed(95) | wp_two_handed(110) | wp_polearm(110) | wp_firearm(90)",
+      "items": [
+        "itm_vaeg_wg_markov_coat",
+        "itm_vaeg_markov_cap",
+        "itm_vaeg_adrian_helm",
+        "itm_vaeg_papakha_black",
+        "itm_inns_bw_vitzland_helmet_gasmask",
+        "itm_vaeg_cossack_gloves",
+        "itm_vaeg_infantry_boots",
+        "itm_bw_sp_sledgehammer",
+        "itm_bw_sp_miasma_pick",
+        "itm_gothic_hv_vampire_bardiche",
+        "itm_vaeg_nagant_revolver",
+        "itm_vaeg_rifle_ammo"
+      ]
+    },
+    "vaegir_infantry": {
+      "name": "Carpathian Ironclad Breacher",
+      "plural": "Carpathian Ironclad Breachers",
+      "mode": "replace_all",
+      "mounted": false,
+      "min_level": 19,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "gloves",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "shield",
+        "horse"
+      ],
+      "wp_expr": "wp_one_handed(110) | wp_two_handed(125) | wp_polearm(125) | wp_firearm(110)",
+      "items": [
+        "itm_vaeg_boyar_heavy_mail",
+        "itm_vaeg_boyar_mask_helm",
+        "itm_inns_bw_vitzland_salet_3_gasmask",
+        "itm_vaeg_adrian_helm",
+        "itm_inns_bw_upgrade_iron_mask_3",
+        "itm_gothic_hv_vampire_gauntlets3",
+        "itm_gothic_hv_vampire_greaves5",
+        "itm_vaeg_infantry_boots",
+        "itm_gothic_hv_vampire_bardiche",
+        "itm_gothic_hv_vampire_bardiche2",
+        "itm_bw_sp_sledgehammer",
+        "itm_vaeg_trench_shotgun",
+        "itm_vaeg_rifle_ammo"
+      ]
+    },
+    "vaegir_guard": {
+      "name": "Red-Death Furnace Immortal",
+      "plural": "Red-Death Furnace Immortals",
+      "mode": "replace_all",
+      "mounted": false,
+      "min_level": 24,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "gloves",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "shield",
+        "horse"
+      ],
+      "wp_expr": "wp_one_handed(130) | wp_two_handed(150) | wp_polearm(145) | wp_firearm(130)",
+      "items": [
+        "itm_vaeg_flame_ammo",
+        "itm_vaeg_flame_ammo",
+        "itm_vaeg_red_death_flamer",
+        "itm_inns_bw_trench_knife_1",
+        "itm_gothic_hv_vampire_plate_armour_red",
+        "itm_k2_dac_red_death_visored_helm",
+        "itm_k2_dac_prospero_gilded_helm",
+        "itm_vaeg_litchina_helm",
+        "itm_vaeg_boyar_mask_helm",
+        "itm_inns_bw_vitzland_salet_3_gasmask",
+        "itm_gothic_hv_vampire_gauntlets4",
+        "itm_gothic_hv_vampire_greaves4",
+        "itm_gothic_hv_vampire_greaves6"
+      ]
+    },
+    "vaegir_skirmisher": {
+      "name": "Siberian Snow Jaeger",
+      "plural": "Siberian Snow Jaegers",
+      "mode": "replace_all",
+      "mounted": false,
+      "min_level": 14,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "gloves",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "shield",
+        "horse"
+      ],
+      "wp_expr": "wp_one_handed(65) | wp_two_handed(60) | wp_polearm(60) | wp_firearm(85)",
+      "items": [
+        "itm_ext_be_ria_infantry5",
+        "itm_vaeg_kubanka_white",
+        "itm_vaeg_papakha_black_fur",
+        "itm_inns_bw_hood_brown_gasmask",
+        "itm_vaeg_cossack_gloves",
+        "itm_vaeg_serf_puttees",
+        "itm_vaeg_infantry_boots",
+        "itm_vaeg_mosin_rifle",
+        "itm_vaeg_rifle_ammo",
+        "itm_inns_bw_pickaxe"
+      ]
+    },
+    "vaegir_archer": {
+      "name": "White-Guard Line Sharpshooter",
+      "plural": "White-Guard Line Sharpshooters",
+      "mode": "replace_all",
+      "mounted": false,
+      "min_level": 19,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "gloves",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "shield",
+        "horse"
+      ],
+      "wp_expr": "wp_one_handed(70) | wp_two_handed(65) | wp_polearm(65) | wp_firearm(105)",
+      "items": [
+        "itm_vaeg_wg_drozd_coat",
+        "itm_vaeg_adrian_helm",
+        "itm_vaeg_papakha_black",
+        "itm_vaeg_kuchma_fur",
+        "itm_vaeg_cossack_gloves",
+        "itm_vaeg_infantry_boots",
+        "itm_vaeg_cossack_boots",
+        "itm_vaeg_mosin_rifle",
+        "itm_vaeg_mosin_bayonet",
+        "itm_vaeg_rifle_ammo",
+        "itm_inns_bw_pickaxe"
+      ]
+    },
+    "vaegir_marksman": {
+      "name": "Carpathian Frost-Marksman",
+      "plural": "Carpathian Frost-Marksmen",
+      "mode": "replace_all",
+      "mounted": false,
+      "min_level": 24,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "gloves",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "shield",
+        "horse"
+      ],
+      "wp_expr": "wp_one_handed(70) | wp_two_handed(65) | wp_polearm(65) | wp_firearm(125)",
+      "items": [
+        "itm_vaeg_wg_wrangel_coat",
+        "itm_vaeg_papakha_colonel",
+        "itm_vaeg_kuchma_fur",
+        "itm_vaeg_adrian_helm",
+        "itm_vaeg_cossack_gloves",
+        "itm_vaeg_infantry_boots",
+        "itm_vaeg_cossack_boots",
+        "itm_vaeg_mosin_bayonet",
+        "itm_vaeg_rifle_ammo",
+        "itm_inns_bw_pickaxe"
+      ]
+    },
+    "vaegir_horseman": {
+      "name": "Cossack Papakha Dragoon",
+      "plural": "Cossack Papakha Dragoons",
+      "mode": "replace_all",
+      "mounted": true,
+      "min_level": 18,
+      "min_riding": 3,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "gloves",
+        "horse",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "shield"
+      ],
+      "wp_expr": "wp_one_handed(80) | wp_two_handed(70) | wp_polearm(80) | wp_firearm(75)",
+      "items": [
+        "itm_ext_be_ria_cavalry3",
+        "itm_vaeg_cossack_horse_1",
+        "itm_vaeg_cossack_horse_2",
+        "itm_vaeg_papakha_black",
+        "itm_vaeg_kuchma_fur",
+        "itm_vaeg_cossack_cap",
+        "itm_vaeg_papakha_black_fur",
+        "itm_vaeg_cossack_gloves",
+        "itm_vaeg_infantry_boots",
+        "itm_vaeg_cossack_boots",
+        "itm_vaeg_cossack_pike",
+        "itm_vaeg_shashka_1881",
+        "itm_vaeg_mosin_carbine",
+        "itm_vaeg_rifle_ammo"
+      ]
+    },
+    "vaegir_knight": {
+      "name": "Metzengerstein Half-Diesel Iron Chevalier",
+      "plural": "Metzengerstein Half-Diesel Iron Chevaliers",
+      "mode": "replace_all",
+      "mounted": true,
+      "min_level": 24,
+      "min_riding": 4,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "gloves",
+        "horse",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "shield"
+      ],
+      "wp_expr": "wp_one_handed(115) | wp_two_handed(100) | wp_polearm(115) | wp_firearm(105)",
+      "items": [
+        "itm_k2_vaeg_diesel_generator_armor",
+        "itm_k2_vaeg_metz_diesel_bike_steed",
+        "itm_vaeg_hetman_papakha",
+        "itm_vaeg_litchina_helm",
+        "itm_inns_bw_vitzland_salet_3_gasmask",
+        "itm_vaeg_cossack_gloves",
+        "itm_vaeg_cossack_boots",
+        "itm_vaeg_black_cav_boots",
+        "itm_vaeg_cossack_pike",
+        "itm_vaeg_shashka_1881",
+        "itm_vaeg_nagant_revolver",
+        "itm_vaeg_mosin_carbine",
+        "itm_vaeg_rifle_ammo"
+      ]
+    }
+  }
+}

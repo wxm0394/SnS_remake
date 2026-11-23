@@ -1,0 +1,278 @@
+{
+  "counts": {
+    "items_total": 26,
+    "items_ve": 26,
+    "textures": 69,
+    "materials": 42,
+    "meshes": 112
+  },
+  "shader_rewrites": {
+    "fresnel_shader_bump_spec -> specular_shader_skin": 28,
+    "standart_shader_bump_nospec_high -> standart_shader_skin_nobump_nospec": 2,
+    "fresnel_shader_bump_spec -> specular_shader": 9,
+    "standart_shader_bump_nospec_high -> standart_shader_nobump_nospec": 1,
+    "skeleton_shader -> standart_shader_skin_nobump_nospec": 1
+  },
+  "items": [
+    {
+      "source_mod": "[VICTORIAN ERA]",
+      "orig_itm": "itm_clothes_urban_male1",
+      "new_itm": "itm_ve_clothes_urban_male1",
+      "display_name": "[VICTORIAN ERA] Three-piece Suit",
+      "type": 13,
+      "meshes": [
+        "ve_clothes_urban_male1"
+      ]
+    },
+    {
+      "source_mod": "[VICTORIAN ERA]",
+      "orig_itm": "itm_clothes_urban_male2",
+      "new_itm": "itm_ve_clothes_urban_male2",
+      "display_name": "[VICTORIAN ERA] Three-piece Suit",
+      "type": 13,
+      "meshes": [
+        "ve_clothes_urban_male2"
+      ]
+    },
+    {
+      "source_mod": "[VICTORIAN ERA]",
+      "orig_itm": "itm_clothes_urban_male3",
+      "new_itm": "itm_ve_clothes_urban_male3",
+      "display_name": "[VICTORIAN ERA] Three-piece Suit",
+      "type": 13,
+      "meshes": [
+        "ve_clothes_urban_male3"
+      ]
+    },
+    {
+      "source_mod": "[VICTORIAN ERA]",
+      "orig_itm": "itm_clothes_adventurer_male1",
+      "new_itm": "itm_ve_clothes_adventurer_male1",
+      "display_name": "[VICTORIAN ERA] Adventurer's Clothes",
+      "type": 13,
+      "meshes": [
+        "ve_clothes_adventurer_male1"
+      ]
+    },
+    {
+      "source_mod": "[VICTORIAN ERA]",
+      "orig_itm": "itm_clothes_adventurer_male_trousers1",
+      "new_itm": "itm_ve_clothes_adventurer_male_trousers1",
+      "display_name": "[VICTORIAN ERA] Adventurer's Trousers",
+      "type": 14,
+      "meshes": [
+        "ve_clothes_adventurer_male_trousers1"
+      ]
+    },
+    {
+      "source_mod": "[VICTORIAN ERA]",
+      "orig_itm": "itm_srb_infantry3",
+      "new_itm": "itm_ve_srb_infantry3",
+      "display_name": "[VICTORIAN ERA] Serbian Military Uniform",
+      "type": 13,
+      "meshes": [
+        "ve_srb_infantry3"
+      ]
+    },
+    {
+      "source_mod": "[VICTORIAN ERA]",
+      "orig_itm": "itm_ria_leader1",
+      "new_itm": "itm_ve_ria_leader1",
+      "display_name": "[VICTORIAN ERA] Russian Tsar Torso",
+      "type": 13,
+      "meshes": [
+        "ve_ria_leader1"
+      ]
+    },
+    {
+      "source_mod": "[VICTORIAN ERA]",
+      "orig_itm": "itm_lou_general",
+      "new_itm": "itm_ve_lou_general",
+      "display_name": "[VICTORIAN ERA] Austrian General Torso",
+      "type": 13,
+      "meshes": [
+        "ve_lou_general"
+      ]
+    },
+    {
+      "source_mod": "[VICTORIAN ERA]",
+      "orig_itm": "itm_urban_dress1",
+      "new_itm": "itm_ve_urban_dress1",
+      "display_name": "[VICTORIAN ERA] Urban Dress",
+      "type": 13,
+      "meshes": [
+        "ve_urban_dress1"
+      ]
+    },
+    {
+      "source_mod": "[VICTORIAN ERA]",
+      "orig_itm": "itm_urban_dress2",
+      "new_itm": "itm_ve_urban_dress2",
+      "display_name": "[VICTORIAN ERA] Urban Dress",
+      "type": 13,
+      "meshes": [
+        "ve_urban_dress2"
+      ]
+    },
+    {
+      "source_mod": "[VICTORIAN ERA]",
+      "orig_itm": "itm_court_dress1",
+      "new_itm": "itm_ve_court_dress1",
+      "display_name": "[VICTORIAN ERA] Court Dress",
+      "type": 13,
+      "meshes": [
+        "ve_court_dress1"
+      ]
+    },
+    {
+      "source_mod": "[VICTORIAN ERA]",
+      "orig_itm": "itm_ria_hat5",
+      "new_itm": "itm_ve_ria_hat5",
+      "display_name": "[VICTORIAN ERA] Russian Cossack Hat",
+      "type": 12,
+      "meshes": [
+        "ve_ria_hat5"
+      ]
+    },
+    {
+      "source_mod": "[VICTORIAN ERA]",
+      "orig_itm": "itm_baf_hat1",
+      "new_itm": "itm_ve_baf_hat1",
+      "display_name": "[VICTORIAN ERA] British Service Kepi",
+      "type": 12,
+      "meshes": [
+        "ve_baf_hat1"
+      ]
+    },
+    {
+      "source_mod": "[VICTORIAN ERA]",
+      "orig_itm": "itm_baf_hat6",
+      "new_itm": "itm_ve_baf_hat6",
+      "display_name": "[VICTORIAN ERA] British Shako",
+      "type": 12,
+      "meshes": [
+        "ve_baf_hat6"
+      ]
+    },
+    {
+      "source_mod": "[VICTORIAN ERA]",
+      "orig_itm": "itm_civilian_hat1",
+      "new_itm": "itm_ve_civilian_hat1",
+      "display_name": "[VICTORIAN ERA] Wide-brimmed Hat",
+      "type": 12,
+      "meshes": [
+        "ve_civilian_hat1"
+      ]
+    },
+    {
+      "source_mod": "[VICTORIAN ERA]",
+      "orig_itm": "itm_civilian_hat2",
+      "new_itm": "itm_ve_civilian_hat2",
+      "display_name": "[VICTORIAN ERA] Wide-brimmed Hat",
+      "type": 12,
+      "meshes": [
+        "ve_civilian_hat2"
+      ]
+    },
+    {
+      "source_mod": "[VICTORIAN ERA]",
+      "orig_itm": "itm_civilian_hat3",
+      "new_itm": "itm_ve_civilian_hat3",
+      "display_name": "[VICTORIAN ERA] Top Hat",
+      "type": 12,
+      "meshes": [
+        "ve_civilian_hat3"
+      ]
+    },
+    {
+      "source_mod": "[VICTORIAN ERA]",
+      "orig_itm": "itm_civilian_hat3b",
+      "new_itm": "itm_ve_civilian_hat3b",
+      "display_name": "[VICTORIAN ERA] Top Hat",
+      "type": 12,
+      "meshes": [
+        "ve_civilian_hat3b"
+      ]
+    },
+    {
+      "source_mod": "[VICTORIAN ERA]",
+      "orig_itm": "itm_civilian_hat4",
+      "new_itm": "itm_ve_civilian_hat4",
+      "display_name": "[VICTORIAN ERA] Bowler Hat",
+      "type": 12,
+      "meshes": [
+        "ve_civilian_hat4"
+      ]
+    },
+    {
+      "source_mod": "[VICTORIAN ERA]",
+      "orig_itm": "itm_civilian_hat4b",
+      "new_itm": "itm_ve_civilian_hat4b",
+      "display_name": "[VICTORIAN ERA] Bowler Hat",
+      "type": 12,
+      "meshes": [
+        "ve_civilian_hat4b"
+      ]
+    },
+    {
+      "source_mod": "[VICTORIAN ERA]",
+      "orig_itm": "itm_civilian_hat4c",
+      "new_itm": "itm_ve_civilian_hat4c",
+      "display_name": "[VICTORIAN ERA] Bowler Hat",
+      "type": 12,
+      "meshes": [
+        "ve_civilian_hat4c"
+      ]
+    },
+    {
+      "source_mod": "[VICTORIAN ERA]",
+      "orig_itm": "itm_civilian_hat4d",
+      "new_itm": "itm_ve_civilian_hat4d",
+      "display_name": "[VICTORIAN ERA] Bowler Hat",
+      "type": 12,
+      "meshes": [
+        "ve_civilian_hat4d"
+      ]
+    },
+    {
+      "source_mod": "[VICTORIAN ERA]",
+      "orig_itm": "itm_urban_dress_hat1",
+      "new_itm": "itm_ve_urban_dress_hat1",
+      "display_name": "[VICTORIAN ERA] Dress Hat",
+      "type": 12,
+      "meshes": [
+        "ve_urban_dress_hat1"
+      ]
+    },
+    {
+      "source_mod": "[VICTORIAN ERA]",
+      "orig_itm": "itm_urban_dress_hat2",
+      "new_itm": "itm_ve_urban_dress_hat2",
+      "display_name": "[VICTORIAN ERA] Dress Hat",
+      "type": 12,
+      "meshes": [
+        "ve_urban_dress_hat2"
+      ]
+    },
+    {
+      "source_mod": "[VICTORIAN ERA]",
+      "orig_itm": "itm_clothes_gala_male1",
+      "new_itm": "itm_ve_clothes_gala_male1",
+      "display_name": "[VICTORIAN ERA] Three-piece Suit",
+      "type": 13,
+      "meshes": [
+        "ve_clothes_gala_male1"
+      ]
+    },
+    {
+      "source_mod": "[VICTORIAN ERA]",
+      "orig_itm": "itm_clothes_gala_male1_trousers",
+      "new_itm": "itm_ve_clothes_gala_male1_trousers",
+      "display_name": "[VICTORIAN ERA] Trousers",
+      "type": 14,
+      "meshes": [
+        "ve_clothes_gala_male1_trousers"
+      ]
+    }
+  ]
+}

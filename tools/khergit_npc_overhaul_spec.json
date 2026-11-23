@@ -1,0 +1,2201 @@
+{
+  "portable_rebuilt": true,
+  "troops": {
+    "kingdom_3_lord": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": true,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "gloves",
+        "horse",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "shield"
+      ],
+      "wp_expr": "wp_one_handed(260) | wp_two_handed(220) | wp_polearm(180) | wp_archery(60) | wp_crossbow(60) | wp_throwing(160) | wp_firearm(360)",
+      "items": [
+        "itm_kherg_baron_marshal",
+        "itm_kherg_civ_marshal",
+        "itm_kherg_baron_tophat_blk",
+        "itm_kherg_civ_tophat_blk",
+        "itm_kherg_outlaw_boots",
+        "itm_kherg_cowboy_boots",
+        "itm_kherg_marshal_gloves",
+        "itm_kherg_cavalry_gloves",
+        "itm_kherg_hand_gatling",
+        "itm_kherg_golden_dual_revolvers",
+        "itm_kherg_cartridges_ammo",
+        "itm_kherg_eaglehead_sabre",
+        "itm_k3_chronomancer_mech_steed_t4"
+      ]
+    },
+    "kingdom_3_pretender": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": true,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "gloves",
+        "horse",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "shield"
+      ],
+      "wp_expr": "wp_one_handed(250) | wp_two_handed(210) | wp_polearm(170) | wp_archery(60) | wp_crossbow(60) | wp_throwing(160) | wp_firearm(350)",
+      "items": [
+        "itm_kherg_baron_gunslinger_blk",
+        "itm_kherg_civ_gunslinger_blk",
+        "itm_kherg_baron_tophat_wht",
+        "itm_kherg_civ_tophat_wht",
+        "itm_kherg_outlaw_boots",
+        "itm_kherg_cowboy_boots",
+        "itm_kherg_marshal_gloves",
+        "itm_kherg_cavalry_gloves",
+        "itm_kherg_hand_gatling",
+        "itm_kherg_lemat_revolver",
+        "itm_kherg_cartridges_ammo",
+        "itm_kherg_cavalry_sabre",
+        "itm_k3_chronomancer_mech_steed_t4"
+      ]
+    },
+    "knight_3_1": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": true,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "gloves",
+        "horse",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "shield"
+      ],
+      "wp_expr": "wp_one_handed(230) | wp_two_handed(180) | wp_polearm(160) | wp_archery(60) | wp_crossbow(60) | wp_throwing(140) | wp_firearm(340)",
+      "items": [
+        "itm_kherg_baron_slate_trench",
+        "itm_kherg_civ_slate_trench",
+        "itm_kherg_baron_hat_blk",
+        "itm_kherg_civ_hat_blk",
+        "itm_kherg_outlaw_boots",
+        "itm_kherg_cowboy_boots",
+        "itm_kherg_marshal_gloves",
+        "itm_kherg_cavalry_gloves",
+        "itm_kherg_hand_gatling",
+        "itm_kherg_golden_dual_revolvers",
+        "itm_kherg_cartridges_ammo",
+        "itm_kherg_eaglehead_sabre",
+        "itm_k3_chronomancer_mech_steed_t4"
+      ]
+    },
+    "knight_3_2": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": true,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "gloves",
+        "horse",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "shield"
+      ],
+      "wp_expr": "wp_one_handed(230) | wp_two_handed(180) | wp_polearm(160) | wp_archery(60) | wp_crossbow(60) | wp_throwing(140) | wp_firearm(278)",
+      "items": [
+        "itm_kherg_baron_plaid_trench",
+        "itm_kherg_civ_plaid_trench",
+        "itm_kherg_baron_hat_brn",
+        "itm_kherg_civ_hat_brn",
+        "itm_kherg_outlaw_boots",
+        "itm_kherg_prospector_boots",
+        "itm_kherg_marshal_gloves",
+        "itm_kherg_cavalry_gloves",
+        "itm_kherg_lord_colt1855",
+        "itm_kherg_lemat_revolver",
+        "itm_kherg_cartridges_ammo",
+        "itm_kherg_cavalry_sabre",
+        "itm_k3_chronomancer_mech_steed_t4"
+      ]
+    },
+    "knight_3_3": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": true,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "gloves",
+        "horse",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "shield"
+      ],
+      "wp_expr": "wp_one_handed(230) | wp_two_handed(180) | wp_polearm(160) | wp_archery(60) | wp_crossbow(60) | wp_throwing(140) | wp_firearm(296)",
+      "items": [
+        "itm_kherg_baron_tailcoat_blk",
+        "itm_kherg_civ_tailcoat_blk",
+        "itm_kherg_baron_hat_grey",
+        "itm_kherg_civ_hat_grey",
+        "itm_kherg_outlaw_boots",
+        "itm_kherg_cowboy_boots",
+        "itm_kherg_marshal_gloves",
+        "itm_kherg_cavalry_gloves",
+        "itm_kherg_lord_colt1855_alt",
+        "itm_kherg_colt_dragoon",
+        "itm_kherg_cartridges_ammo",
+        "itm_kherg_cavalry_sabre",
+        "itm_k3_chronomancer_mech_steed_t4"
+      ]
+    },
+    "knight_3_4": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": true,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "gloves",
+        "horse",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "shield"
+      ],
+      "wp_expr": "wp_one_handed(230) | wp_two_handed(180) | wp_polearm(160) | wp_archery(60) | wp_crossbow(60) | wp_throwing(140) | wp_firearm(314)",
+      "items": [
+        "itm_kherg_baron_tailcoat_brn",
+        "itm_kherg_civ_tailcoat_brn",
+        "itm_kherg_baron_hat_bandit",
+        "itm_kherg_civ_hat_bandit",
+        "itm_kherg_outlaw_boots",
+        "itm_kherg_prospector_boots",
+        "itm_kherg_marshal_gloves",
+        "itm_kherg_cavalry_gloves",
+        "itm_kherg_lord_winchester_horse",
+        "itm_kherg_golden_dual_revolvers",
+        "itm_kherg_cartridges_ammo",
+        "itm_kherg_eaglehead_sabre",
+        "itm_k3_chronomancer_mech_steed_t4"
+      ]
+    },
+    "knight_3_5": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": true,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "gloves",
+        "horse",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "shield"
+      ],
+      "wp_expr": "wp_one_handed(230) | wp_two_handed(180) | wp_polearm(160) | wp_archery(60) | wp_crossbow(60) | wp_throwing(140) | wp_firearm(340)",
+      "items": [
+        "itm_kherg_baron_vestcoat_blk",
+        "itm_kherg_civ_vestcoat_blk",
+        "itm_kherg_baron_undertaker",
+        "itm_kherg_civ_undertaker",
+        "itm_kherg_outlaw_boots",
+        "itm_kherg_cowboy_boots",
+        "itm_kherg_marshal_gloves",
+        "itm_kherg_cavalry_gloves",
+        "itm_kherg_hand_gatling",
+        "itm_kherg_lemat_revolver",
+        "itm_kherg_cartridges_ammo",
+        "itm_kherg_cavalry_sabre",
+        "itm_k3_chronomancer_mech_steed_t4"
+      ]
+    },
+    "knight_3_6": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": true,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "gloves",
+        "horse",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "shield"
+      ],
+      "wp_expr": "wp_one_handed(230) | wp_two_handed(180) | wp_polearm(160) | wp_archery(60) | wp_crossbow(60) | wp_throwing(140) | wp_firearm(260)",
+      "items": [
+        "itm_kherg_baron_tailcoat_gry",
+        "itm_kherg_civ_tailcoat_gry",
+        "itm_kherg_baron_campaign_blk",
+        "itm_kherg_civ_campaign_blk",
+        "itm_kherg_outlaw_boots",
+        "itm_kherg_prospector_boots",
+        "itm_kherg_marshal_gloves",
+        "itm_kherg_cavalry_gloves",
+        "itm_kherg_lord_coach_shotgun",
+        "itm_kherg_colt_dragoon",
+        "itm_kherg_cartridges_ammo",
+        "itm_kherg_cavalry_sabre",
+        "itm_k3_chronomancer_mech_steed_t4"
+      ]
+    },
+    "knight_3_7": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": true,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "gloves",
+        "horse",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "shield"
+      ],
+      "wp_expr": "wp_one_handed(230) | wp_two_handed(180) | wp_polearm(160) | wp_archery(60) | wp_crossbow(60) | wp_throwing(140) | wp_firearm(278)",
+      "items": [
+        "itm_kherg_baron_vestcoat_brn",
+        "itm_kherg_civ_vestcoat_brn",
+        "itm_kherg_baron_campaign_brn",
+        "itm_kherg_civ_campaign_brn",
+        "itm_kherg_outlaw_boots",
+        "itm_kherg_cowboy_boots",
+        "itm_kherg_marshal_gloves",
+        "itm_kherg_cavalry_gloves",
+        "itm_kherg_lord_colt_carbine",
+        "itm_kherg_golden_dual_revolvers",
+        "itm_kherg_cartridges_ammo",
+        "itm_kherg_eaglehead_sabre",
+        "itm_k3_chronomancer_mech_steed_t4"
+      ]
+    },
+    "knight_3_8": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": true,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "gloves",
+        "horse",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "shield"
+      ],
+      "wp_expr": "wp_one_handed(230) | wp_two_handed(180) | wp_polearm(160) | wp_archery(60) | wp_crossbow(60) | wp_throwing(140) | wp_firearm(296)",
+      "items": [
+        "itm_kherg_baron_vestcoat_tan",
+        "itm_kherg_civ_vestcoat_tan",
+        "itm_kherg_baron_campaign_gry",
+        "itm_kherg_civ_campaign_gry",
+        "itm_kherg_outlaw_boots",
+        "itm_kherg_prospector_boots",
+        "itm_kherg_marshal_gloves",
+        "itm_kherg_cavalry_gloves",
+        "itm_kherg_winchester_shorty",
+        "itm_kherg_lemat_revolver",
+        "itm_kherg_cartridges_ammo",
+        "itm_kherg_cavalry_sabre",
+        "itm_k3_chronomancer_mech_steed_t4"
+      ]
+    },
+    "knight_3_11": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": true,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "gloves",
+        "horse",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "shield"
+      ],
+      "wp_expr": "wp_one_handed(230) | wp_two_handed(180) | wp_polearm(160) | wp_archery(60) | wp_crossbow(60) | wp_throwing(140) | wp_firearm(314)",
+      "items": [
+        "itm_kherg_baron_gunslinger_red",
+        "itm_kherg_civ_gunslinger_red",
+        "itm_kherg_baron_sombrero_gold",
+        "itm_wf_sombrero_c",
+        "itm_kherg_outlaw_boots",
+        "itm_kherg_cowboy_boots",
+        "itm_kherg_marshal_gloves",
+        "itm_kherg_cavalry_gloves",
+        "itm_kherg_lord_colt1855",
+        "itm_kherg_colt_dragoon",
+        "itm_kherg_cartridges_ammo",
+        "itm_kherg_cavalry_sabre",
+        "itm_k3_clockwork_skel_steed_t3"
+      ]
+    },
+    "knight_3_12": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": true,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "gloves",
+        "horse",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "shield"
+      ],
+      "wp_expr": "wp_one_handed(230) | wp_two_handed(180) | wp_polearm(160) | wp_archery(60) | wp_crossbow(60) | wp_throwing(140) | wp_firearm(332)",
+      "items": [
+        "itm_kherg_baron_gunslinger_bst",
+        "itm_kherg_civ_gunslinger_bst",
+        "itm_kherg_baron_sombrero_wht",
+        "itm_wf_sombrero_d",
+        "itm_kherg_outlaw_boots",
+        "itm_kherg_prospector_boots",
+        "itm_kherg_marshal_gloves",
+        "itm_kherg_cavalry_gloves",
+        "itm_kherg_lord_winchester_horse",
+        "itm_kherg_golden_dual_revolvers",
+        "itm_kherg_cartridges_ammo",
+        "itm_kherg_eaglehead_sabre",
+        "itm_k3_clockwork_skel_steed_t3"
+      ]
+    },
+    "knight_3_13": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": true,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "gloves",
+        "horse",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "shield"
+      ],
+      "wp_expr": "wp_one_handed(230) | wp_two_handed(180) | wp_polearm(160) | wp_archery(60) | wp_crossbow(60) | wp_throwing(140) | wp_firearm(260)",
+      "items": [
+        "itm_kherg_baron_gunslinger_wht",
+        "itm_kherg_civ_gunslinger_wht",
+        "itm_kherg_marshal_black_hat",
+        "itm_kherg_t1_straw_hat",
+        "itm_kherg_outlaw_boots",
+        "itm_kherg_cowboy_boots",
+        "itm_kherg_marshal_gloves",
+        "itm_kherg_cavalry_gloves",
+        "itm_kherg_lord_coach_shotgun",
+        "itm_kherg_lemat_revolver",
+        "itm_kherg_cartridges_ammo",
+        "itm_kherg_cavalry_sabre",
+        "itm_k3_clockwork_skel_steed_t3"
+      ]
+    },
+    "knight_3_14": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": true,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "gloves",
+        "horse",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "shield"
+      ],
+      "wp_expr": "wp_one_handed(230) | wp_two_handed(180) | wp_polearm(160) | wp_archery(60) | wp_crossbow(60) | wp_throwing(140) | wp_firearm(278)",
+      "items": [
+        "itm_kherg_baron_vaquero_red",
+        "itm_kherg_civ_vaquero_red",
+        "itm_kherg_marshal_iron_bandana",
+        "itm_kherg_t1_brown_hat",
+        "itm_kherg_outlaw_boots",
+        "itm_kherg_prospector_boots",
+        "itm_kherg_marshal_gloves",
+        "itm_kherg_cavalry_gloves",
+        "itm_kherg_lord_colt_carbine",
+        "itm_kherg_colt_dragoon",
+        "itm_kherg_cartridges_ammo",
+        "itm_kherg_cavalry_sabre",
+        "itm_k3_clockwork_skel_steed_t3"
+      ]
+    },
+    "knight_3_15": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": true,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "gloves",
+        "horse",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "shield"
+      ],
+      "wp_expr": "wp_one_handed(230) | wp_two_handed(180) | wp_polearm(160) | wp_archery(60) | wp_crossbow(60) | wp_throwing(140) | wp_firearm(296)",
+      "items": [
+        "itm_kherg_marshal_black_coat",
+        "itm_wf_sheriff_jacket_a",
+        "itm_kherg_marshal_cowboy_mask",
+        "itm_kherg_t1_small_sombrero",
+        "itm_kherg_outlaw_boots",
+        "itm_kherg_cowboy_boots",
+        "itm_kherg_marshal_gloves",
+        "itm_kherg_cavalry_gloves",
+        "itm_kherg_lord_colt1855_alt",
+        "itm_kherg_golden_dual_revolvers",
+        "itm_kherg_cartridges_ammo",
+        "itm_kherg_eaglehead_sabre",
+        "itm_k3_clockwork_skel_steed_t3"
+      ]
+    },
+    "knight_3_16": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": true,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "gloves",
+        "horse",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "shield"
+      ],
+      "wp_expr": "wp_one_handed(230) | wp_two_handed(180) | wp_polearm(160) | wp_archery(60) | wp_crossbow(60) | wp_throwing(140) | wp_firearm(314)",
+      "items": [
+        "itm_kherg_marshal_armored_coat",
+        "itm_wf_waistcoat_a",
+        "itm_kherg_outlaw_sombrero_blk",
+        "itm_wf_hat_a",
+        "itm_kherg_outlaw_boots",
+        "itm_kherg_prospector_boots",
+        "itm_kherg_marshal_gloves",
+        "itm_kherg_cavalry_gloves",
+        "itm_kherg_lord_winchester_horse",
+        "itm_kherg_lemat_revolver",
+        "itm_kherg_cartridges_ammo",
+        "itm_kherg_cavalry_sabre",
+        "itm_k3_clockwork_skel_steed_t3"
+      ]
+    },
+    "knight_3_17": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": true,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "gloves",
+        "horse",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "shield"
+      ],
+      "wp_expr": "wp_one_handed(230) | wp_two_handed(180) | wp_polearm(160) | wp_archery(60) | wp_crossbow(60) | wp_throwing(140) | wp_firearm(332)",
+      "items": [
+        "itm_kherg_marshal_iron_poncho",
+        "itm_wf_waistcoat_ab",
+        "itm_kherg_outlaw_sombrero_wht",
+        "itm_wf_hat_d",
+        "itm_kherg_outlaw_boots",
+        "itm_kherg_cowboy_boots",
+        "itm_kherg_marshal_gloves",
+        "itm_kherg_cavalry_gloves",
+        "itm_kherg_lord_colt1855",
+        "itm_kherg_colt_dragoon",
+        "itm_kherg_cartridges_ammo",
+        "itm_kherg_cavalry_sabre",
+        "itm_k3_clockwork_skel_steed_t3"
+      ]
+    },
+    "knight_3_18": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": true,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "gloves",
+        "horse",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "shield"
+      ],
+      "wp_expr": "wp_one_handed(230) | wp_two_handed(180) | wp_polearm(160) | wp_archery(60) | wp_crossbow(60) | wp_throwing(140) | wp_firearm(260)",
+      "items": [
+        "itm_kherg_marshal_duster_blk",
+        "itm_wf_waistcoat_b",
+        "itm_kherg_outlaw_sombrero_mask",
+        "itm_wf_hat_banded",
+        "itm_kherg_outlaw_boots",
+        "itm_kherg_prospector_boots",
+        "itm_kherg_marshal_gloves",
+        "itm_kherg_cavalry_gloves",
+        "itm_kherg_lord_coach_shotgun",
+        "itm_kherg_golden_dual_revolvers",
+        "itm_kherg_cartridges_ammo",
+        "itm_kherg_eaglehead_sabre",
+        "itm_k3_clockwork_skel_steed_t3"
+      ]
+    },
+    "knight_3_19": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": true,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "gloves",
+        "horse",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "shield"
+      ],
+      "wp_expr": "wp_one_handed(230) | wp_two_handed(180) | wp_polearm(160) | wp_archery(60) | wp_crossbow(60) | wp_throwing(140) | wp_firearm(278)",
+      "items": [
+        "itm_kherg_baron_marshal",
+        "itm_wf_waistcoat_bb",
+        "itm_kherg_baron_tophat_wht",
+        "itm_kherg_civ_tophat_wht",
+        "itm_kherg_outlaw_boots",
+        "itm_kherg_cowboy_boots",
+        "itm_kherg_marshal_gloves",
+        "itm_kherg_cavalry_gloves",
+        "itm_kherg_lord_colt_carbine",
+        "itm_kherg_lemat_revolver",
+        "itm_kherg_cartridges_ammo",
+        "itm_kherg_cavalry_sabre",
+        "itm_k3_clockwork_skel_steed_t3"
+      ]
+    },
+    "knight_3_20": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": true,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "gloves",
+        "horse",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "shield"
+      ],
+      "wp_expr": "wp_one_handed(230) | wp_two_handed(180) | wp_polearm(160) | wp_archery(60) | wp_crossbow(60) | wp_throwing(140) | wp_firearm(340)",
+      "items": [
+        "itm_kherg_baron_gunslinger_blk",
+        "itm_wf_waistcoat_cb",
+        "itm_kherg_baron_tophat_blk",
+        "itm_kherg_civ_tophat_blk",
+        "itm_kherg_outlaw_boots",
+        "itm_kherg_prospector_boots",
+        "itm_kherg_marshal_gloves",
+        "itm_kherg_cavalry_gloves",
+        "itm_kherg_hand_gatling",
+        "itm_kherg_colt_dragoon",
+        "itm_kherg_cartridges_ammo",
+        "itm_kherg_cavalry_sabre",
+        "itm_k3_clockwork_skel_steed_t3"
+      ]
+    },
+    "knight_3_9": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": true,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "gloves",
+        "horse",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "shield"
+      ],
+      "wp_expr": "wp_one_handed(230) | wp_two_handed(180) | wp_polearm(160) | wp_archery(60) | wp_crossbow(60) | wp_throwing(140) | wp_firearm(340)",
+      "items": [
+        "itm_kherg_baron_slate_trench",
+        "itm_kherg_civ_slate_trench",
+        "itm_kherg_baron_hat_blk",
+        "itm_kherg_civ_hat_blk",
+        "itm_kherg_outlaw_boots",
+        "itm_kherg_cowboy_boots",
+        "itm_kherg_marshal_gloves",
+        "itm_kherg_cavalry_gloves",
+        "itm_kherg_hand_gatling",
+        "itm_kherg_golden_dual_revolvers",
+        "itm_kherg_cartridges_ammo",
+        "itm_kherg_eaglehead_sabre",
+        "itm_k3_chronomancer_mech_steed_t4"
+      ]
+    },
+    "knight_3_10": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": true,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "gloves",
+        "horse",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "shield"
+      ],
+      "wp_expr": "wp_one_handed(230) | wp_two_handed(180) | wp_polearm(160) | wp_archery(60) | wp_crossbow(60) | wp_throwing(140) | wp_firearm(278)",
+      "items": [
+        "itm_kherg_baron_plaid_trench",
+        "itm_kherg_civ_plaid_trench",
+        "itm_kherg_baron_hat_brn",
+        "itm_kherg_civ_hat_brn",
+        "itm_kherg_outlaw_boots",
+        "itm_kherg_prospector_boots",
+        "itm_kherg_marshal_gloves",
+        "itm_kherg_cavalry_gloves",
+        "itm_kherg_lord_colt1855",
+        "itm_kherg_lemat_revolver",
+        "itm_kherg_cartridges_ammo",
+        "itm_kherg_cavalry_sabre",
+        "itm_k3_chronomancer_mech_steed_t4"
+      ]
+    },
+    "kingdom_3_lady_1": {
+      "mode": "replace_all",
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "gloves",
+        "ranged"
+      ],
+      "items": [
+        "itm_kherg_lady_col_crimson",
+        "itm_kherg_cowboy_boots",
+        "itm_kherg_lady_hat1_crimson"
+      ]
+    },
+    "kingdom_3_lady_2": {
+      "mode": "replace_all",
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "gloves",
+        "ranged"
+      ],
+      "items": [
+        "itm_kherg_lady_court_sapphire",
+        "itm_kherg_prospector_boots",
+        "itm_kherg_lady_hat2_navy"
+      ]
+    },
+    "kingdom_3_lady_3": {
+      "mode": "replace_all",
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "gloves",
+        "ranged"
+      ],
+      "items": [
+        "itm_kherg_lady_col_navy",
+        "itm_kherg_cowboy_boots",
+        "itm_kherg_lady_hat1_cream"
+      ]
+    },
+    "kingdom_3_lady_4": {
+      "mode": "replace_all",
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "gloves",
+        "ranged"
+      ],
+      "items": [
+        "itm_kherg_lady_court_amber",
+        "itm_kherg_prospector_boots",
+        "itm_kherg_lady_hat2_cream"
+      ]
+    },
+    "kingdom_3_lady_5": {
+      "mode": "replace_all",
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "gloves",
+        "ranged",
+        "helmet"
+      ],
+      "items": [
+        "itm_kherg_lady_col_emerald",
+        "itm_kherg_cowboy_boots"
+      ]
+    },
+    "kingdom_3_lady_6": {
+      "mode": "replace_all",
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "gloves",
+        "ranged"
+      ],
+      "items": [
+        "itm_kherg_lady_court_teal",
+        "itm_kherg_prospector_boots",
+        "itm_kherg_lady_hat1_crimson"
+      ]
+    },
+    "kingdom_3_lady_7": {
+      "mode": "replace_all",
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "gloves",
+        "ranged"
+      ],
+      "items": [
+        "itm_kherg_lady_col_plum",
+        "itm_kherg_cowboy_boots",
+        "itm_kherg_lady_hat2_navy"
+      ]
+    },
+    "kingdom_3_lady_8": {
+      "mode": "replace_all",
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "gloves",
+        "ranged"
+      ],
+      "items": [
+        "itm_kherg_lady_court_ruby",
+        "itm_kherg_prospector_boots",
+        "itm_kherg_lady_hat1_cream"
+      ]
+    },
+    "kingdom_3_lady_9": {
+      "mode": "replace_all",
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "gloves",
+        "ranged"
+      ],
+      "items": [
+        "itm_kherg_lady_col_ochre",
+        "itm_kherg_cowboy_boots",
+        "itm_kherg_lady_hat2_cream"
+      ]
+    },
+    "kingdom_3_lady_10": {
+      "mode": "replace_all",
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "gloves",
+        "ranged",
+        "helmet"
+      ],
+      "items": [
+        "itm_kherg_lady_court_violet",
+        "itm_kherg_prospector_boots"
+      ]
+    },
+    "kingdom_3_lady_11": {
+      "mode": "replace_all",
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "gloves",
+        "ranged"
+      ],
+      "items": [
+        "itm_kherg_lady_urban_ivory",
+        "itm_kherg_cowboy_boots",
+        "itm_kherg_lady_hat1_crimson"
+      ]
+    },
+    "kingdom_3_lady_12": {
+      "mode": "replace_all",
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "gloves",
+        "ranged"
+      ],
+      "items": [
+        "itm_kherg_lady_ranch_plaid",
+        "itm_kherg_prospector_boots",
+        "itm_kherg_lady_hat2_navy"
+      ]
+    },
+    "kingdom_3_lady_13": {
+      "mode": "replace_all",
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "gloves",
+        "ranged"
+      ],
+      "items": [
+        "itm_kherg_lady_urban_sage",
+        "itm_kherg_cowboy_boots",
+        "itm_kherg_lady_hat1_cream"
+      ]
+    },
+    "kingdom_3_lady_14": {
+      "mode": "replace_all",
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "gloves",
+        "ranged"
+      ],
+      "items": [
+        "itm_kherg_lady_ranch_tan",
+        "itm_kherg_prospector_boots",
+        "itm_kherg_lady_hat2_cream"
+      ]
+    },
+    "kingdom_3_lady_15": {
+      "mode": "replace_all",
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "gloves",
+        "ranged",
+        "helmet"
+      ],
+      "items": [
+        "itm_kherg_lady_rural_olive",
+        "itm_kherg_cowboy_boots"
+      ]
+    },
+    "kingdom_3_lady_16": {
+      "mode": "replace_all",
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "gloves",
+        "ranged"
+      ],
+      "items": [
+        "itm_kherg_lady_outlaw_denim",
+        "itm_kherg_prospector_boots",
+        "itm_kherg_lady_hat1_crimson"
+      ]
+    },
+    "kingdom_3_lady_17": {
+      "mode": "replace_all",
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "gloves",
+        "ranged"
+      ],
+      "items": [
+        "itm_kherg_lady_col_crimson",
+        "itm_kherg_cowboy_boots",
+        "itm_kherg_lady_hat1_crimson"
+      ]
+    },
+    "kingdom_3_lady_18": {
+      "mode": "replace_all",
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "gloves",
+        "ranged"
+      ],
+      "items": [
+        "itm_kherg_lady_court_sapphire",
+        "itm_kherg_prospector_boots",
+        "itm_kherg_lady_hat2_navy"
+      ]
+    },
+    "kingdom_3_lady_19": {
+      "mode": "replace_all",
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "gloves",
+        "ranged"
+      ],
+      "items": [
+        "itm_kherg_lady_rural_burgundy",
+        "itm_kherg_cowboy_boots",
+        "itm_kherg_lady_hat2_navy"
+      ]
+    },
+    "kingdom_3_lady_20": {
+      "mode": "replace_all",
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "gloves",
+        "ranged"
+      ],
+      "items": [
+        "itm_kherg_lady_rural_slate",
+        "itm_kherg_prospector_boots",
+        "itm_kherg_lady_hat1_cream"
+      ]
+    },
+    "khergit_messenger": {
+      "mode": "replace_all",
+      "auto_fix_stats": false,
+      "mounted": true,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet",
+        "gloves",
+        "horse",
+        "ranged"
+      ],
+      "clear_guarantee": [
+        "shield"
+      ],
+      "wp_expr": "wp_one_handed(115) | wp_two_handed(90) | wp_polearm(90) | wp_firearm(150)",
+      "items": [
+        "itm_kherg_t2_poncho_b",
+        "itm_kherg_t2_brown_bandana",
+        "itm_kherg_cowboy_boots",
+        "itm_kherg_cavalry_gloves",
+        "itm_wf_quarter_bay",
+        "itm_kherg_winchester_shorty",
+        "itm_kherg_cartridges_ammo",
+        "itm_wf_bowie"
+      ]
+    },
+    "khergit_merchant": {
+      "mode": "replace_all",
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "gloves"
+      ],
+      "wp_expr": "wp_one_handed(120) | wp_firearm(150)",
+      "items": [
+        "itm_kherg_civ_marshal",
+        "itm_kherg_civ_tophat_blk",
+        "itm_kherg_cowboy_boots",
+        "itm_kherg_colt_dragoon",
+        "itm_kherg_cartridges_ammo",
+        "itm_kherg_cavalry_sabre"
+      ]
+    },
+    "khergit_townsman": {
+      "mode": "replace_all",
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "gloves",
+        "ranged"
+      ],
+      "items": [
+        "itm_wf_cowboy_shirt",
+        "itm_wf_cowboy_shirt_b",
+        "itm_wf_cowboy_shirt_d",
+        "itm_kherg_t1_straw_hat",
+        "itm_kherg_t1_brown_hat",
+        "itm_kherg_prospector_boots"
+      ]
+    },
+    "khergit_townswoman": {
+      "mode": "replace_all",
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "gloves",
+        "ranged"
+      ],
+      "items": [
+        "itm_kherg_lady_rural_olive",
+        "itm_kherg_lady_rural_slate",
+        "itm_kherg_lady_col_crimson",
+        "itm_kherg_lady_hat1_cream",
+        "itm_kherg_prospector_boots"
+      ]
+    },
+    "town_10_seneschal": {
+      "mode": "replace_all",
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "gloves",
+        "ranged"
+      ],
+      "items": [
+        "itm_kherg_civ_tailcoat_blk",
+        "itm_kherg_civ_tophat_blk",
+        "itm_kherg_cowboy_boots"
+      ]
+    },
+    "town_10_arena_master": {
+      "mode": "replace_all",
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "gloves",
+        "ranged"
+      ],
+      "items": [
+        "itm_kherg_civ_gunslinger_red",
+        "itm_kherg_civ_hat_bandit",
+        "itm_kherg_cowboy_boots"
+      ]
+    },
+    "town_10_armorer": {
+      "mode": "replace_all",
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "gloves",
+        "ranged"
+      ],
+      "items": [
+        "itm_wf_waistcoat_ab",
+        "itm_kherg_civ_campaign_blk",
+        "itm_kherg_cowboy_boots"
+      ]
+    },
+    "town_10_weaponsmith": {
+      "mode": "replace_all",
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "gloves",
+        "ranged"
+      ],
+      "items": [
+        "itm_wf_sheriff_jacket_a",
+        "itm_kherg_civ_hat_brn",
+        "itm_kherg_cowboy_boots"
+      ]
+    },
+    "town_10_tavernkeeper": {
+      "mode": "replace_all",
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "gloves",
+        "ranged"
+      ],
+      "items": [
+        "itm_kherg_lady_ranch_plaid",
+        "itm_kherg_lady_hat1_cream",
+        "itm_kherg_cowboy_boots"
+      ]
+    },
+    "town_10_merchant": {
+      "mode": "replace_all",
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "gloves",
+        "ranged"
+      ],
+      "items": [
+        "itm_kherg_civ_tailcoat_brn",
+        "itm_kherg_civ_hat_blk",
+        "itm_kherg_cowboy_boots"
+      ]
+    },
+    "town_10_horse_merchant": {
+      "mode": "replace_all",
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "gloves",
+        "ranged"
+      ],
+      "items": [
+        "itm_kherg_lady_outlaw_denim",
+        "itm_kherg_lady_hat2_cream",
+        "itm_kherg_cowboy_boots"
+      ]
+    },
+    "town_10_mayor": {
+      "mode": "replace_all",
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "gloves",
+        "ranged"
+      ],
+      "items": [
+        "itm_kherg_civ_tailcoat_gry",
+        "itm_kherg_civ_tophat_wht",
+        "itm_kherg_cowboy_boots"
+      ]
+    },
+    "town_10_master_craftsman": {
+      "mode": "replace_all",
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "gloves",
+        "ranged"
+      ],
+      "items": [
+        "itm_kherg_civ_plaid_trench",
+        "itm_kherg_civ_undertaker",
+        "itm_kherg_cowboy_boots"
+      ]
+    },
+    "town_14_seneschal": {
+      "mode": "replace_all",
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "gloves",
+        "ranged"
+      ],
+      "items": [
+        "itm_kherg_civ_tailcoat_blk",
+        "itm_kherg_civ_tophat_blk",
+        "itm_kherg_cowboy_boots"
+      ]
+    },
+    "town_14_arena_master": {
+      "mode": "replace_all",
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "gloves",
+        "ranged"
+      ],
+      "items": [
+        "itm_kherg_civ_gunslinger_red",
+        "itm_kherg_civ_hat_bandit",
+        "itm_kherg_cowboy_boots"
+      ]
+    },
+    "town_14_armorer": {
+      "mode": "replace_all",
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "gloves",
+        "ranged"
+      ],
+      "items": [
+        "itm_kherg_lady_col_crimson",
+        "itm_kherg_lady_hat1_crimson",
+        "itm_kherg_cowboy_boots"
+      ]
+    },
+    "town_14_weaponsmith": {
+      "mode": "replace_all",
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "gloves",
+        "ranged"
+      ],
+      "items": [
+        "itm_wf_sheriff_jacket_a",
+        "itm_kherg_civ_hat_brn",
+        "itm_kherg_cowboy_boots"
+      ]
+    },
+    "town_14_tavernkeeper": {
+      "mode": "replace_all",
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "gloves",
+        "ranged"
+      ],
+      "items": [
+        "itm_kherg_civ_gunslinger_wht",
+        "itm_kherg_civ_campaign_brn",
+        "itm_kherg_cowboy_boots"
+      ]
+    },
+    "town_14_merchant": {
+      "mode": "replace_all",
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "gloves",
+        "ranged"
+      ],
+      "items": [
+        "itm_kherg_civ_tailcoat_brn",
+        "itm_kherg_civ_hat_blk",
+        "itm_kherg_cowboy_boots"
+      ]
+    },
+    "town_14_horse_merchant": {
+      "mode": "replace_all",
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "gloves",
+        "ranged"
+      ],
+      "items": [
+        "itm_kherg_lady_ranch_tan",
+        "itm_kherg_lady_hat2_navy",
+        "itm_kherg_cowboy_boots"
+      ]
+    },
+    "town_14_mayor": {
+      "mode": "replace_all",
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "gloves",
+        "ranged"
+      ],
+      "items": [
+        "itm_kherg_civ_tailcoat_gry",
+        "itm_kherg_civ_tophat_wht",
+        "itm_kherg_cowboy_boots"
+      ]
+    },
+    "town_14_master_craftsman": {
+      "mode": "replace_all",
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "gloves",
+        "ranged"
+      ],
+      "items": [
+        "itm_kherg_civ_plaid_trench",
+        "itm_kherg_civ_undertaker",
+        "itm_kherg_cowboy_boots"
+      ]
+    },
+    "town_17_seneschal": {
+      "mode": "replace_all",
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "gloves",
+        "ranged"
+      ],
+      "items": [
+        "itm_kherg_civ_tailcoat_blk",
+        "itm_kherg_civ_tophat_blk",
+        "itm_kherg_cowboy_boots"
+      ]
+    },
+    "town_17_arena_master": {
+      "mode": "replace_all",
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "gloves",
+        "ranged"
+      ],
+      "items": [
+        "itm_kherg_civ_gunslinger_red",
+        "itm_kherg_civ_hat_bandit",
+        "itm_kherg_cowboy_boots"
+      ]
+    },
+    "town_17_armorer": {
+      "mode": "replace_all",
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "gloves",
+        "ranged"
+      ],
+      "items": [
+        "itm_wf_waistcoat_ab",
+        "itm_kherg_civ_campaign_blk",
+        "itm_kherg_cowboy_boots"
+      ]
+    },
+    "town_17_weaponsmith": {
+      "mode": "replace_all",
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "gloves",
+        "ranged"
+      ],
+      "items": [
+        "itm_wf_sheriff_jacket_a",
+        "itm_kherg_civ_hat_brn",
+        "itm_kherg_cowboy_boots"
+      ]
+    },
+    "town_17_tavernkeeper": {
+      "mode": "replace_all",
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "gloves",
+        "ranged"
+      ],
+      "items": [
+        "itm_kherg_lady_urban_ivory",
+        "itm_kherg_lady_hat1_cream",
+        "itm_kherg_cowboy_boots"
+      ]
+    },
+    "town_17_merchant": {
+      "mode": "replace_all",
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "gloves",
+        "ranged"
+      ],
+      "items": [
+        "itm_kherg_lady_col_navy",
+        "itm_kherg_lady_hat2_navy",
+        "itm_kherg_cowboy_boots"
+      ]
+    },
+    "town_17_horse_merchant": {
+      "mode": "replace_all",
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "gloves",
+        "ranged"
+      ],
+      "items": [
+        "itm_kherg_civ_gunslinger_bst",
+        "itm_kherg_civ_hat_grey",
+        "itm_kherg_cowboy_boots"
+      ]
+    },
+    "town_17_mayor": {
+      "mode": "replace_all",
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "gloves",
+        "ranged"
+      ],
+      "items": [
+        "itm_kherg_civ_tailcoat_gry",
+        "itm_kherg_civ_tophat_wht",
+        "itm_kherg_cowboy_boots"
+      ]
+    },
+    "town_17_master_craftsman": {
+      "mode": "replace_all",
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "gloves",
+        "ranged"
+      ],
+      "items": [
+        "itm_kherg_civ_plaid_trench",
+        "itm_kherg_civ_undertaker",
+        "itm_kherg_cowboy_boots"
+      ]
+    },
+    "town_18_seneschal": {
+      "mode": "replace_all",
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "gloves",
+        "ranged"
+      ],
+      "items": [
+        "itm_kherg_civ_tailcoat_blk",
+        "itm_kherg_civ_tophat_blk",
+        "itm_kherg_cowboy_boots"
+      ]
+    },
+    "town_18_arena_master": {
+      "mode": "replace_all",
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "gloves",
+        "ranged"
+      ],
+      "items": [
+        "itm_kherg_civ_gunslinger_red",
+        "itm_kherg_civ_hat_bandit",
+        "itm_kherg_cowboy_boots"
+      ]
+    },
+    "town_18_armorer": {
+      "mode": "replace_all",
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "gloves",
+        "ranged"
+      ],
+      "items": [
+        "itm_kherg_lady_urban_sage",
+        "itm_kherg_lady_hat1_crimson",
+        "itm_kherg_cowboy_boots"
+      ]
+    },
+    "town_18_weaponsmith": {
+      "mode": "replace_all",
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "gloves",
+        "ranged"
+      ],
+      "items": [
+        "itm_wf_sheriff_jacket_a",
+        "itm_kherg_civ_hat_brn",
+        "itm_kherg_cowboy_boots"
+      ]
+    },
+    "town_18_tavernkeeper": {
+      "mode": "replace_all",
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "gloves",
+        "ranged"
+      ],
+      "items": [
+        "itm_kherg_civ_gunslinger_wht",
+        "itm_kherg_civ_campaign_brn",
+        "itm_kherg_cowboy_boots"
+      ]
+    },
+    "town_18_merchant": {
+      "mode": "replace_all",
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "gloves",
+        "ranged"
+      ],
+      "items": [
+        "itm_kherg_civ_tailcoat_brn",
+        "itm_kherg_civ_hat_blk",
+        "itm_kherg_cowboy_boots"
+      ]
+    },
+    "town_18_horse_merchant": {
+      "mode": "replace_all",
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "gloves",
+        "ranged"
+      ],
+      "items": [
+        "itm_kherg_lady_col_ochre",
+        "itm_kherg_lady_hat2_cream",
+        "itm_kherg_cowboy_boots"
+      ]
+    },
+    "town_18_mayor": {
+      "mode": "replace_all",
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "gloves",
+        "ranged"
+      ],
+      "items": [
+        "itm_kherg_civ_tailcoat_gry",
+        "itm_kherg_civ_tophat_wht",
+        "itm_kherg_cowboy_boots"
+      ]
+    },
+    "town_18_master_craftsman": {
+      "mode": "replace_all",
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "gloves",
+        "ranged"
+      ],
+      "items": [
+        "itm_kherg_civ_plaid_trench",
+        "itm_kherg_civ_undertaker",
+        "itm_kherg_cowboy_boots"
+      ]
+    },
+    "village_11_elder": {
+      "mode": "replace_all",
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "gloves",
+        "ranged"
+      ],
+      "items": [
+        "itm_wf_waistcoat_a",
+        "itm_kherg_t1_straw_hat",
+        "itm_kherg_prospector_boots"
+      ]
+    },
+    "village_25_elder": {
+      "mode": "replace_all",
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "gloves",
+        "ranged"
+      ],
+      "items": [
+        "itm_wf_waistcoat_b",
+        "itm_kherg_t1_brown_hat",
+        "itm_kherg_prospector_boots"
+      ]
+    },
+    "village_28_elder": {
+      "mode": "replace_all",
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "gloves",
+        "ranged"
+      ],
+      "items": [
+        "itm_wf_waistcoat_bb",
+        "itm_kherg_t1_small_sombrero",
+        "itm_kherg_prospector_boots"
+      ]
+    },
+    "village_37_elder": {
+      "mode": "replace_all",
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "gloves",
+        "ranged"
+      ],
+      "items": [
+        "itm_wf_waistcoat_c",
+        "itm_kherg_civ_campaign_gry",
+        "itm_kherg_prospector_boots"
+      ]
+    },
+    "village_41_elder": {
+      "mode": "replace_all",
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "gloves",
+        "ranged"
+      ],
+      "items": [
+        "itm_kherg_civ_vestcoat_tan",
+        "itm_kherg_civ_hat_brn",
+        "itm_kherg_prospector_boots"
+      ]
+    },
+    "village_42_elder": {
+      "mode": "replace_all",
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "gloves",
+        "ranged"
+      ],
+      "items": [
+        "itm_kherg_civ_vestcoat_brn",
+        "itm_wf_hat_banded",
+        "itm_kherg_prospector_boots"
+      ]
+    },
+    "village_43_elder": {
+      "mode": "replace_all",
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "gloves",
+        "ranged"
+      ],
+      "items": [
+        "itm_wf_cowboy_shirt_c",
+        "itm_wf_hat_d",
+        "itm_kherg_prospector_boots"
+      ]
+    },
+    "village_44_elder": {
+      "mode": "replace_all",
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "gloves",
+        "ranged"
+      ],
+      "items": [
+        "itm_wf_waistcoat_a",
+        "itm_kherg_t1_straw_hat",
+        "itm_kherg_prospector_boots"
+      ]
+    },
+    "village_45_elder": {
+      "mode": "replace_all",
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "gloves",
+        "ranged"
+      ],
+      "items": [
+        "itm_wf_waistcoat_b",
+        "itm_kherg_t1_brown_hat",
+        "itm_kherg_prospector_boots"
+      ]
+    },
+    "village_52_elder": {
+      "mode": "replace_all",
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "gloves",
+        "ranged"
+      ],
+      "items": [
+        "itm_wf_waistcoat_bb",
+        "itm_kherg_t1_small_sombrero",
+        "itm_kherg_prospector_boots"
+      ]
+    },
+    "village_75_elder": {
+      "mode": "replace_all",
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "gloves",
+        "ranged"
+      ],
+      "items": [
+        "itm_wf_waistcoat_c",
+        "itm_kherg_civ_campaign_gry",
+        "itm_kherg_prospector_boots"
+      ]
+    },
+    "village_76_elder": {
+      "mode": "replace_all",
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "gloves",
+        "ranged"
+      ],
+      "items": [
+        "itm_kherg_civ_vestcoat_tan",
+        "itm_kherg_civ_hat_brn",
+        "itm_kherg_prospector_boots"
+      ]
+    },
+    "village_88_elder": {
+      "mode": "replace_all",
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "gloves",
+        "ranged"
+      ],
+      "items": [
+        "itm_kherg_civ_vestcoat_brn",
+        "itm_wf_hat_banded",
+        "itm_kherg_prospector_boots"
+      ]
+    },
+    "village_89_elder": {
+      "mode": "replace_all",
+      "mounted": false,
+      "guarantee": [
+        "boots",
+        "armor",
+        "helmet"
+      ],
+      "clear_guarantee": [
+        "horse",
+        "shield",
+        "gloves",
+        "ranged"
+      ],
+      "items": [
+        "itm_wf_cowboy_shirt_c",
+        "itm_wf_hat_d",
+        "itm_kherg_prospector_boots"
+      ]
+    }
+  }
+}
