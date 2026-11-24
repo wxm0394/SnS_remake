@@ -436,6 +436,54 @@ def band_leaded_glass(W, H, rng):
     return np.stack([r, g, b], axis=-1).astype(np.uint8)
 
 
+def band_white_candle(W, H, rng):
+    """Ivory-white spermaceti candle wax with subtle vertical drips."""
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+    drip = np.sin(xx * 0.14) * 5.0 + np.sin(yy * 0.04) * 3.0 + rng.normal(0, 2.5, (H, W))
+    r = np.clip(226 + drip, 195, 246)
+    g = np.clip(220 + drip, 188, 240)
+    b = np.clip(204 + drip, 172, 226)
+    return np.stack([r, g, b], axis=-1).astype(np.uint8)
+
+
+def band_parchment_ledger(W, H, rng):
+    """Aged parchment ledger pages with dark ink script lines (for Tribunal lectern)."""
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+    base = 196 + rng.normal(0, 6, (H, W))
+    ink = ((yy % 12) < 2) & (xx > 30) & (xx < W - 30) & (((xx // 16 + yy // 12) % 5) != 0)
+    r = np.clip(base, 140, 225)
+    g = np.clip(base - 12, 128, 215)
+    b = np.clip(base - 34, 105, 195)
+    r[ink] = 54
+    g[ink] = 46
+    b[ink] = 40
+    return np.stack([r, g, b], axis=-1).astype(np.uint8)
+
+
+def build_statue_granite_dds():
+    """Seamless 512x512 sculpted weathered Guadarrama granite for Prophet statues (ZERO brick/mortar lines!)."""
+    W, H = 512, 512
+    rng = np.random.default_rng(1584)
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+    # Multi-frequency smooth seamless stone patina + fine granite mica speckle
+    macro = (
+        np.sin(xx * 2 * math.pi / W * 2.0 + 0.5) * np.cos(yy * 2 * math.pi / H * 2.0) * 10.0
+        + np.sin(xx * 2 * math.pi / W * 5.0 + yy * 2 * math.pi / H * 3.0) * 6.0
+        + np.cos(yy * 2 * math.pi / H * 7.0) * 4.0
+    )
+    speck = rng.normal(0.0, 9.5, (H, W))
+    # Subtle dark mineral flecks characteristic of Guadarrama granite
+    fleck = (rng.random((H, W)) < 0.08).astype(np.float32) * (-24.0)
+    quartz = (rng.random((H, W)) < 0.05).astype(np.float32) * (+18.0)
+    base = 132.0 + macro + speck + fleck + quartz
+    r = np.clip(base + 3.0, 48, 198)
+    g = np.clip(base + 1.0, 46, 196)
+    b = np.clip(base - 3.0, 44, 192)
+    im = Image.fromarray(np.stack([r, g, b], axis=-1).astype(np.uint8), "RGB")
+    save_dds_full_mips(im, TEX_DIR / "k1h_tol_statue_granite.dds", "dxt1")
+    print("  Built Textures/k1h_tol_statue_granite.dds (512x512 seamless sculpted granite, 0 brick seams)")
+
+
 def port_and_recolor_cathedral_windows():
     """Copy window_gothic_*.dds from Carpathian and tone down to sombre K1 leaded glass."""
     for stem in ("high", "low", "large", "rose"):
@@ -629,7 +677,10 @@ class ArchMesh:
                     self.add_quad_tiled(p0, p1, p2, p3, col=col, tile=1.5)
 
     def to_raw(self, name: str, mat_name: str) -> bytes:
-        return build_static_mesh_raw(name, mat_name, self.pos, self.vtx_pos, self.vtx_col, self.vtx_nor, self.vtx_uv, self.tris)
+        # Warband BRF stores V bottom-up (OpenGL: v=1 top of DDS, v=0 bottom of DDS),
+        # whereas ArchMesh emits top-down image UVs (band 0 = top quarter v in [0, 0.25]).
+        gl_uv = [(u, 1.0 - v) for (u, v) in self.vtx_uv]
+        return build_static_mesh_raw(name, mat_name, self.pos, self.vtx_pos, self.vtx_col, self.vtx_nor, gl_uv, self.tris)
 
 
 class ManifoldBodyBuilder:
@@ -1008,115 +1059,286 @@ def port_toledo_cathedral():
     return out_meshes, body_raw
 
 
-def build_toledo_pyre():
+def build_toledo_tribunal():
     """
-    Permanent Herrerian Stone Auto-da-fé Fire-Stake Platform (火刑台):
-      - 6.8 x 6.8m outer stepped granite base (fits 100% inside 7.7x9.0m Plaza AI-mesh cutout,
-        leaving >= 6.1m clear passage on ALL 4 sides!)
-      - 4 walkable stone steps on all 4 sides rising to Z = 1.50m upper deck
-      - Scorched charcoal top slab + stacked oak firewood pyre + glowing ember mound
-      - 4.2m charred execution stake (total H = 5.7m) with forged iron bands, collar & chain
-      - 4 corner stone pedestals with wrought-iron brazier fire-baskets + 8 iron bollards
-      - Native `spr_fire_big` particle flame placed at center (Z + 1.8m) in .sco!
+    Plaza Center Auto-da-fé Judgment Tribunal (宗教裁判所审判台 — NO FIRE!):
+      - Exact 6.8 x 6.8m outer stepped Herrerian ashlar granite platform (100% inside
+        7.7x9.0m Plaza AI-mesh cutout, leaving W=6.1m / E=7.1m / N=9.3m / S=8.5m walkways!)
+      - 3 walkable granite steps on all 4 sides rising to Z = 1.35m dais
+      - Central towering Inquisition Knotted Emerald-Green Cross Altar Monument (Z: 1.35..5.6m)
+        facing due North (+Y) directly toward players entering from EP 0
+      - Front stone Sentencing Lectern (宣判讲台) with open iron-bound verdict ledger
+      - 12 tall white spermaceti candle columns (鲸蜡白蜡烛) on forged-iron standing candelabras
+        flanking the altar & all 4 corners (zero blazing fire!)
     """
-    m_ash = ArchMesh(tile_m=2.8)
-    m_pyr = ArchMesh(tile_m=1.6)   # band 0 ash, 1 charred oak, 2 glowing ember, 3 iron
-    m_irn = ArchMesh(tile_m=1.2)   # band 0 forged iron, 1 emerald enamel
-    col   = ManifoldBodyBuilder()
+    m_ash  = ArchMesh(tile_m=2.8)
+    m_gran = ArchMesh(tile_m=3.0)
+    m_irn  = ArchMesh(tile_m=1.2)   # band 0 forged iron, 1 emerald enamel, 2 oak, 3 dark glass
+    m_cnd  = ArchMesh(tile_m=1.2)   # band 0 white spermaceti wax, 1 parchment ledger, 2 subtle warm wick, 3 iron
+    col    = ManifoldBodyBuilder()
 
-    # Foundation skirt below plaza floor (Z: -0.6..0) so zero gap on slight slope
+    # Foundation skirt below plaza floor (Z: -0.6..0)
     m_ash.add_box(-3.45, 3.45, -3.45, 3.45, -0.6, 0.0, top=False)
 
-    # 4 concentric stepped granite tiers (outer 6.8x6.8 -> upper deck 5.0x5.0 at Z=1.50m)
+    # 3 concentric stepped Herrerian ashlar granite tiers (6.8x6.8 -> upper dais 4.8x4.8 at Z=1.35m)
     tiers = [
-        (3.40, 0.00, 0.38),
-        (3.10, 0.38, 0.76),
-        (2.80, 0.76, 1.14),
-        (2.50, 1.14, 1.50),
+        (3.40, 0.00, 0.45),
+        (2.90, 0.45, 0.90),
+        (2.40, 0.90, 1.35),
     ]
     for hw, z0, z1 in tiers:
         m_ash.add_box(-hw, hw, -hw, hw, z0, z1, top=True)
         col.add_box(-hw, hw, -hw, hw, z0, z1)
 
-    # Recessed stone rim curb around top deck + scorched ash slab (band 0)
-    m_pyr.add_box(-2.22, 2.22, -2.22, 2.22, 1.48, 1.56, band=0)
+    # Smooth Guadarrama granite inlay floor slab on upper dais
+    m_gran.add_box(-2.22, 2.22, -2.22, 2.22, 1.34, 1.40, top=True)
 
-    # 4 corner stone brazier pedestals + wrought-iron fire baskets w/ glowing embers
+    # Perimeter low wrought-iron stanchions & rails on East/West/South rear edges (North open for stairs!)
     for sx in (-1, 1):
-        for sy in (-1, 1):
-            px, py = sx * 2.22, sy * 2.22
-            m_ash.add_box(px - 0.38, px + 0.38, py - 0.38, py + 0.38, 1.50, 2.15, top=True)
-            m_ash.add_box(px - 0.44, px + 0.44, py - 0.44, py + 0.44, 2.15, 2.28, top=True)
-            # Iron brazier stem & flared basket
-            m_irn.add_cylinder(px, py, 2.28, 2.52, 0.14, 0.10, segs=8, band=0)
-            m_irn.add_frustum(px, py, 2.52, 2.95, 0.24, 0.24, 0.42, 0.42, band=0, top=False)
-            # Glowing ember bed inside corner brazier
-            m_pyr.add_frustum(px, py, 2.75, 2.98, 0.30, 0.30, 0.16, 0.16, band=2, top=True)
-            col.add_box(px - 0.40, px + 0.40, py - 0.40, py + 0.40, 1.50, 2.95)
+        for bx, by in [(sx * 2.24, -2.24), (sx * 2.24, -0.8), (sx * 2.24, 0.8), (sx * 2.24, 2.24)]:
+            m_irn.add_cylinder(bx, by, 1.35, 2.20, 0.06, 0.05, segs=8, band=0)
+            m_irn.add_sphere(bx, by, 2.24, 0.09, rings=4, segs=6, band=0)
+        # Side top rails
+        m_irn.add_box(sx * 2.21, sx * 2.27, -2.24, 2.24, 2.02, 2.09, band=0)
+    # Rear (-Y) rail
+    m_irn.add_box(-2.24, 2.24, -2.27, -2.21, 2.02, 2.09, band=0)
 
-    # 8 perimeter forged-iron bollards flanking the 4 stair approaches
-    for sx in (-1, 1):
-        for bx, by in [(sx * 1.4, 3.22), (sx * 1.4, -3.22), (3.22, sx * 1.4), (-3.22, sx * 1.4)]:
-            m_irn.add_cylinder(bx, by, 0.38, 1.18, 0.08, 0.07, segs=8, band=0)
-            m_irn.add_sphere(bx, by, 1.22, 0.11, rings=4, segs=8, band=0)
+    # Central Stepped Granite Altar Plinth + Tall Inquisition Knotted Emerald-Green Cross (at Y=-0.55, Z=1.40..5.65m)
+    cy = -0.55
+    m_ash.add_box(-1.35, 1.35, cy - 0.72, cy + 0.72, 1.38, 1.85, top=True)
+    m_gran.add_box(-0.95, 0.95, cy - 0.55, cy + 0.55, 1.85, 2.55, top=True)
+    m_ash.add_box(-1.05, 1.05, cy - 0.62, cy + 0.62, 2.55, 2.70, top=True)
+    col.add_box(-1.10, 1.10, cy - 0.65, cy + 0.65, 1.38, 5.65)
 
-    # Central ember mound (band 2) + criss-cross stacked charred oak firewood logs (band 1)
-    m_pyr.add_frustum(0.0, 0.0, 1.54, 2.18, 1.38, 1.38, 0.55, 0.55, band=2, top=True)
-    # 3 stacked layers of crossed firewood logs
-    log_layers = [
-        (1.66, 0.0, 1.35, 0.12),
-        (1.86, math.pi / 2, 1.18, 0.11),
-        (2.05, math.pi / 4, 1.00, 0.10),
-        (2.22, -math.pi / 4, 0.85, 0.09),
+    # Monumental Iron-Framed Knotted Emerald Green Cross rising from Altar (Z: 2.70 .. 5.65m, arm span 1.90m)
+    m_irn.add_box(-0.18, 0.18, cy - 0.16, cy + 0.16, 2.70, 5.65, band=0)
+    m_irn.add_box(-0.95, 0.95, cy - 0.16, cy + 0.16, 4.45, 4.82, band=0)
+    # Proud Emerald-Green Enamel Cross faces (+Y and -Y)
+    m_irn.add_box(-0.12, 0.12, cy - 0.21, cy + 0.21, 2.82, 5.56, band=1)
+    m_irn.add_box(-0.88, 0.88, cy - 0.21, cy + 0.21, 4.51, 4.76, band=1)
+    # Knotted tree-branch stubs along vertical shaft & arms
+    for kx, kz in [(-0.24, 3.35), (0.24, 3.85), (-0.24, 5.18), (0.24, 5.30), (-0.58, 4.86), (0.55, 4.41)]:
+        m_irn.add_frustum(kx, cy, kz - 0.08, kz + 0.08, 0.08, 0.16, 0.05, 0.12, band=1, top=True)
+    # Subtle green cross plaque inlaid on North front step riser
+    m_irn.add_box(-0.10, 0.10, 3.39, 3.45, 0.08, 0.42, band=1)
+    m_irn.add_box(-0.24, 0.24, 3.39, 3.45, 0.26, 0.34, band=1)
+
+    # Front Stone Sentencing Lectern (宣判讲台) at (0.0, +1.15, Z=1.40..2.65) facing North (+Y)
+    ly = 1.15
+    m_ash.add_box(-0.55, 0.55, ly - 0.38, ly + 0.38, 1.38, 1.56, top=True)
+    m_gran.add_box(-0.36, 0.36, ly - 0.26, ly + 0.26, 1.56, 2.38, top=True)
+    m_ash.add_box(-0.58, 0.58, ly - 0.36, ly + 0.36, 2.38, 2.52, top=True)
+    # Open iron-bound Sentencing Verdict Book on top of lectern (band 1 parchment + band 2 oak cover)
+    m_irn.add_box(-0.38, 0.38, ly - 0.24, ly + 0.24, 2.52, 2.58, band=2)
+    m_cnd.add_box(-0.34, -0.02, ly - 0.20, ly + 0.20, 2.57, 2.63, band=1)
+    m_cnd.add_box(0.02, 0.34, ly - 0.20, ly + 0.20, 2.57, 2.63, band=1)
+    col.add_box(-0.55, 0.55, ly - 0.38, ly + 0.38, 1.38, 2.65)
+
+    # 12 Tall White Spermaceti Candle Columns (鲸蜡大白蜡烛) on forged-iron candelabras — NO blazing fire!
+    candle_specs = [
+        # 4 tall corner stone-and-iron candelabrum pillars
+        (-2.05,  2.05, 1.38, 1.10, 1.35, 0.10),
+        ( 2.05,  2.05, 1.38, 1.10, 1.35, 0.10),
+        (-2.05, -2.05, 1.38, 1.10, 1.35, 0.10),
+        ( 2.05, -2.05, 1.38, 1.10, 1.35, 0.10),
+        # 4 mid-tier altar flanking tall white candles
+        (-1.55, cy + 0.30, 1.38, 0.85, 1.25, 0.09),
+        ( 1.55, cy + 0.30, 1.38, 0.85, 1.25, 0.09),
+        (-1.55, cy - 0.35, 1.38, 0.95, 1.40, 0.09),
+        ( 1.55, cy - 0.35, 1.38, 0.95, 1.40, 0.09),
+        # 4 altar-top white liturgical candles right beside the Green Cross
+        (-0.78, cy + 0.15, 2.70, 0.22, 0.95, 0.075),
+        ( 0.78, cy + 0.15, 2.70, 0.22, 0.95, 0.075),
+        (-0.50, cy - 0.15, 2.70, 0.28, 1.15, 0.075),
+        ( 0.50, cy - 0.15, 2.70, 0.28, 1.15, 0.075),
     ]
-    for lz, ang, half_l, rad in log_layers:
-        ca, sa = math.cos(ang), math.sin(ang)
-        for off in (-0.62, -0.31, 0.31, 0.62):
-            # Build oriented log prism
-            px0, py0 = -half_l * ca - off * sa, -half_l * sa + off * ca
-            px1, py1 = half_l * ca - off * sa, half_l * sa + off * ca
-            dx_n, dy_n = -sa * rad, ca * rad
-            p00 = (px0 - dx_n, py0 - dy_n, lz - rad)
-            p01 = (px0 + dx_n, py0 + dy_n, lz - rad)
-            p02 = (px0 + dx_n, py0 + dy_n, lz + rad)
-            p03 = (px0 - dx_n, py0 - dy_n, lz + rad)
-            p10 = (px1 - dx_n, py1 - dy_n, lz - rad)
-            p11 = (px1 + dx_n, py1 + dy_n, lz - rad)
-            p12 = (px1 + dx_n, py1 + dy_n, lz + rad)
-            p13 = (px1 - dx_n, py1 - dy_n, lz + rad)
-            v0, v1 = 0.27, 0.48
-            uvq = ((0.04, v1), (0.96, v1), (0.96, v0), (0.04, v0))
-            m_pyr.add_quad_uv(p03, p02, p12, p13, *uvq)  # top
-            m_pyr.add_quad_uv(p00, p10, p13, p03, *uvq)  # side 1
-            m_pyr.add_quad_uv(p01, p02, p12, p11, *uvq)  # side 2
-            m_pyr.add_quad_uv(p00, p03, p02, p01, *uvq)  # end 0
-            m_pyr.add_quad_uv(p10, p11, p12, p13, *uvq)  # end 1
-
-    # Central charred oak execution stake (Z: 1.50 .. 5.70m = 4.2m tall)
-    m_pyr.add_cylinder(0.0, 0.0, 1.50, 5.70, 0.22, 0.17, segs=10, band=1, cap_top=True)
-    # 3 forged iron binding hoops + iron manacle collar + hanging chain links
-    for hz, rr in [(2.65, 0.22), (3.65, 0.21), (4.65, 0.20)]:
-        m_irn.add_cylinder(0.0, 0.0, hz, hz + 0.14, rr, rr, segs=10, band=0)
-    # Hanging iron chains on North & South faces of stake
-    for sy in (-1, 1):
-        for ci in range(5):
-            cz = 3.55 - ci * 0.24
-            cx_off = sy * (0.24 + ci * 0.03)
-            m_irn.add_box(-0.06, 0.06, cx_off - 0.05, cx_off + 0.05, cz - 0.14, cz, band=0)
-    # Subtle carved green Inquisition cross plaque set into North face of lower plinth (facing player on entry!)
-    m_irn.add_box(-0.12, 0.12, 3.38, 3.46, 0.48, 1.32, band=1)
-    m_irn.add_box(-0.42, 0.42, 3.38, 3.46, 0.94, 1.14, band=1)
-
-    col.add_box(-0.35, 0.35, -0.35, 0.35, 1.50, 5.70)
+    for cx_c, cy_c, z_base, stand_h, wax_h, r_wax in candle_specs:
+        # Forged iron tripod base + shaft + drip pan
+        m_irn.add_frustum(cx_c, cy_c, z_base, z_base + 0.12, r_wax * 2.2, r_wax * 2.2, r_wax * 0.9, r_wax * 0.9, band=0)
+        m_irn.add_cylinder(cx_c, cy_c, z_base + 0.12, z_base + stand_h, r_wax * 0.45, r_wax * 0.35, segs=8, band=0)
+        m_irn.add_cylinder(cx_c, cy_c, z_base + stand_h, z_base + stand_h + 0.08, r_wax * 1.6, r_wax * 1.8, segs=10, band=0)
+        # Tall white spermaceti wax column (band 0)
+        z_w0 = z_base + stand_h + 0.08
+        z_w1 = z_w0 + wax_h
+        m_cnd.add_cylinder(cx_c, cy_c, z_w0, z_w1, r_wax, r_wax * 0.90, segs=10, band=0, cap_top=True)
+        # Tiny dark wick + subtle unlit/tiny muted amber tip (NOT a fire particle!)
+        m_irn.add_cylinder(cx_c, cy_c, z_w1, z_w1 + 0.09, 0.014, 0.010, segs=6, band=0)
 
     meshes = [
-        m_ash.to_raw("k1h_toledo_pyre", "k1h_tol_ashlar"),
-        m_pyr.to_raw("k1h_toledo_pyre.1", "k1h_tol_pyre"),
-        m_irn.to_raw("k1h_toledo_pyre.2", "k1h_tol_ironwood"),
+        m_ash.to_raw("k1h_toledo_tribunal", "k1h_tol_ashlar"),
+        m_gran.to_raw("k1h_toledo_tribunal.1", "k1h_tol_granite"),
+        m_irn.to_raw("k1h_toledo_tribunal.2", "k1h_tol_ironwood"),
+        m_cnd.to_raw("k1h_toledo_tribunal.3", "k1h_tol_candle"),
     ]
-    body = col.to_raw("bo_k1h_toledo_pyre")
-    print(f"  Built k1h_toledo_pyre (3 submeshes, 6.8x6.8xH5.7m, {sum(len(m.tris) for m in (m_ash,m_pyr,m_irn))} tris)")
+    body = col.to_raw("bo_k1h_toledo_tribunal")
+    print(f"  Built k1h_toledo_tribunal (4 submeshes, 6.8x6.8xH5.65m, 12 white candles, NO fire, {sum(len(m.tris) for m in (m_ash,m_gran,m_irn,m_cnd))} tris)")
     return meshes, body
+
+
+def build_toledo_tribunal_stands():
+    """
+    4-tier Herrerian Ashlar Granite Spectators' Bleacher (审判广场阶梯看台):
+      - 12.0m long (Y: -6..+6) x 3.6m deep (X: -1.8..+1.8) x H 2.4m, facing West (-X)
+      - Sits cleanly along East plaza border at (263.8, 119.3, 35.3), 100% outside AI-mesh!
+    """
+    m_ash  = ArchMesh(tile_m=3.2)
+    m_gran = ArchMesh(tile_m=3.0)
+    col    = ManifoldBodyBuilder()
+
+    # Foundation skirt
+    m_ash.add_box(-1.85, 1.85, -6.05, 6.05, -0.6, 0.0, top=False)
+    # 4 tiered granite stone seating risers stepping UP toward +X (East)
+    for ti in range(4):
+        x0 = -1.8 + ti * 0.82
+        x1 = 1.8
+        z0 = ti * 0.52
+        z1 = (ti + 1) * 0.52
+        m_ash.add_box(x0, x1, -5.6, 5.6, z0, z1, top=False)
+        m_gran.add_box(x0 - 0.05, x1, -5.6, 5.6, z1 - 0.12, z1, top=True)
+        col.add_box(x0, x1, -5.6, 5.6, z0, z1)
+    # Rear parapet wall (+X) & North/South stepped stone end cheek-walls w/ Herrerian balls
+    m_ash.add_box(1.45, 1.85, -6.0, 6.0, 0.0, 2.75, top=True)
+    col.add_box(1.45, 1.85, -6.0, 6.0, 0.0, 2.75)
+    for sy in (-1, 1):
+        m_ash.add_box(-1.85, 1.85, sy * 5.6 - (0.4 if sy < 0 else 0.0), sy * 5.6 + (0.4 if sy > 0 else 0.0), 0.0, 2.35, top=True)
+        py = sy * 5.8
+        m_ash.add_sphere(1.65, py, 3.05, 0.28, rings=5, segs=8)
+        m_ash.add_sphere(-1.60, py, 2.60, 0.24, rings=5, segs=8)
+
+    meshes = [
+        m_ash.to_raw("k1h_toledo_tribunal_stands", "k1h_tol_ashlar"),
+        m_gran.to_raw("k1h_toledo_tribunal_stands.1", "k1h_tol_granite"),
+    ]
+    body = col.to_raw("bo_k1h_toledo_tribunal_stands")
+    print(f"  Built k1h_toledo_tribunal_stands (2 submeshes, 3.6x12xH2.75m, {len(m_ash.tris)+len(m_gran.tris)} tris)")
+    return meshes, body
+
+
+def build_toledo_quemadero_base():
+    """
+    Permanent Herrerian Stone Quemadero Base (塞维利亚塔布拉达式永久石砌火刑台基):
+      - 8.4 x 8.4m stepped granite platform rising to Z = 1.60m hearth deck
+      - Permanent scorched ash/charcoal central hearth slab (5.4 x 5.4m) ready to host the
+        exact Carpathian Bucharest burning pyre cluster (11x wood_heap_b + 4x impaled heretics
+        + spr_Village_fire_big + spr_light_red)!
+      - 4 corner tall square ashlar granite pedestals (X=+-3.15, Y=+-3.15, Z=1.60..2.85m)
+        built to carry the 4 Seville-Tablada Prophet Statues!
+    """
+    m_ash  = ArchMesh(tile_m=3.0)
+    m_pyr  = ArchMesh(tile_m=1.8)  # band 0 scorched ash/soot, band 2 ember fissures
+    m_irn  = ArchMesh(tile_m=1.2)  # band 0 forged iron rings/chains
+    col    = ManifoldBodyBuilder()
+
+    # Deep foundation skirt (Z: -1.2..0)
+    m_ash.add_box(-4.25, 4.25, -4.25, 4.25, -1.2, 0.0, top=False)
+
+    # 4 heavy stepped Herrerian granite tiers (8.4x8.4 -> 6.6x6.6 upper deck at Z=1.60m)
+    tiers = [
+        (4.20, 0.00, 0.40),
+        (3.90, 0.40, 0.80),
+        (3.60, 0.80, 1.20),
+        (3.30, 1.20, 1.60),
+    ]
+    for hw, z0, z1 in tiers:
+        m_ash.add_box(-hw, hw, -hw, hw, z0, z1, top=True)
+        col.add_box(-hw, hw, -hw, hw, z0, z1)
+
+    # Permanent scorched charcoal/ash hearth bed + low dark charred ash mound (NO garish orange stripes;
+    # real flickering orange fire glow comes from spr_Village_fire_big + spr_light_red!)
+    m_pyr.add_box(-2.90, 2.90, -2.90, 2.90, 1.58, 1.66, band=0)
+    m_pyr.add_frustum(0.0, 0.0, 1.65, 1.88, 2.25, 2.25, 1.55, 1.55, band=1, top=True)
+
+    # 4 corner monumental Prophet Statue pedestals (X=+-3.05, Y=+-3.05, Z=1.60..2.85m)
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            px, py = sx * 3.05, sy * 3.05
+            m_ash.add_box(px - 0.72, px + 0.72, py - 0.72, py + 0.72, 1.60, 1.85, top=True)
+            m_ash.add_box(px - 0.56, px + 0.56, py - 0.56, py + 0.56, 1.85, 2.68, top=True)
+            m_ash.add_box(px - 0.68, px + 0.68, py - 0.68, py + 0.68, 2.68, 2.85, top=True)
+            col.add_box(px - 0.65, px + 0.65, py - 0.65, py + 0.65, 1.60, 5.80)
+            # Forged iron ash-anchor rings on outer plinth face
+            m_irn.add_box(px - 0.14, px + 0.14, py + sy * 0.54, py + sy * 0.64, 2.15, 2.42, band=0)
+
+    meshes = [
+        m_ash.to_raw("k1h_toledo_quemadero_base", "k1h_tol_ashlar"),
+        m_pyr.to_raw("k1h_toledo_quemadero_base.1", "k1h_tol_pyre"),
+        m_irn.to_raw("k1h_toledo_quemadero_base.2", "k1h_tol_ironwood"),
+    ]
+    body = col.to_raw("bo_k1h_toledo_quemadero_base")
+    print(f"  Built k1h_toledo_quemadero_base (3 submeshes, 8.4x8.4xH2.85m pedestals, {sum(len(m.tris) for m in (m_ash,m_pyr,m_irn))} tris)")
+    return meshes, body
+
+
+def port_toledo_prophet_statue():
+    """
+    Clone high-poly robed classical statue `statue_female_marble` from wsc_strongholds_geo.brf,
+    scale cleanly to H = 3.0m (recentered at XY=0, minZ=0), and remap to K1 weathered granite
+    `k1h_tol_granite` for the 4 Seville-Tablada corner Prophet Statues!
+    """
+    src_path = RES_DIR / "wsc_strongholds_geo.brf"
+    secs = frs.parse_brf(str(src_path), stop_on_unknown=True)
+    raw = None
+    for st, items in secs:
+        if st == "mesh":
+            for it in items:
+                if it["name"] == "statue_female_marble":
+                    raw = it["raw"]
+                    break
+    assert raw is not None, "statue_female_marble missing from wsc_strongholds_geo.brf"
+
+    o = 0
+    nl = struct.unpack_from("<I", raw, o)[0]; o += 4 + nl
+    flags_bytes = raw[o : o + 4]; o += 4
+    ml = struct.unpack_from("<I", raw, o)[0]; o += 4 + ml
+    npos = struct.unpack_from("<I", raw, o)[0]; o += 4
+    pts = [struct.unpack_from("<3f", raw, o + i * 12) for i in range(npos)]
+    tail_rest = raw[o + npos * 12 :]
+
+    xs = [p[0] for p in pts]; ys = [p[1] for p in pts]; zs = [p[2] for p in pts]
+    cx, cy, minz = (min(xs) + max(xs)) * 0.5, (min(ys) + max(ys)) * 0.5, min(zs)
+    sc = 3.0 / max(max(zs) - minz, 0.1)
+    sh = bytearray(npos * 12)
+    for i, (x, y, z) in enumerate(pts):
+        struct.pack_into("<3f", sh, i * 12, (x - cx) * sc, (y - cy) * sc, (z - minz) * sc)
+
+    mesh_raw = pack_tag("k1h_toledo_prophet_statue") + flags_bytes + pack_tag("k1h_tol_statue") + struct.pack("<I", npos) + bytes(sh) + tail_rest
+    col = ManifoldBodyBuilder()
+    col.add_box(-0.55, 0.55, -0.55, 0.55, 0.0, 3.0)
+    print(f"  Ported k1h_toledo_prophet_statue (cloned statue_female_marble -> H=3.0m smooth sculpted K1 granite)")
+    return [mesh_raw], col.to_raw("bo_k1h_toledo_prophet_statue")
+
+
+def port_bucharest_pyre_heretic():
+    """
+    Port exact `witcher_impaled_sorcerer` + full-mipmap `k1h_pyre_heretic.dds` from
+    Carpathian Solid & Shade (the exact Bucharest burning-pyre stake figure!).
+    """
+    src_dds = CARP_DIR / "Textures" / "witcher_impaled_sorcerer_diffuse.dds"
+    dst_dds = TEX_DIR / "k1h_pyre_heretic.dds"
+    im = Image.open(src_dds).convert("RGB")
+    save_dds_full_mips(im, dst_dds, "dxt1")
+
+    src_brf = CARP_DIR / "Resource" / "vn_Innistrad_dungeons.brf"
+    secs = frs.parse_brf(str(src_brf), stop_on_unknown=True)
+    raw = None
+    for st, items in secs:
+        if st == "mesh":
+            for it in items:
+                if it["name"] == "witcher_impaled_sorcerer":
+                    raw = it["raw"]
+                    break
+    assert raw is not None, "witcher_impaled_sorcerer missing from Carpathian vn_Innistrad_dungeons.brf"
+
+    o = 0
+    nl = struct.unpack_from("<I", raw, o)[0]; o += 4 + nl
+    flags_bytes = raw[o : o + 4]; o += 4
+    ml = struct.unpack_from("<I", raw, o)[0]; o += 4 + ml
+    rest = raw[o:]
+    mesh_raw = pack_tag("k1h_toledo_pyre_heretic") + flags_bytes + pack_tag("k1h_tol_heretic") + rest
+    col = ManifoldBodyBuilder()
+    col.add_box(-0.35, 0.35, -0.35, 0.35, 0.0, 2.6)
+    print("  Ported k1h_toledo_pyre_heretic (Carpathian Bucharest witcher_impaled_sorcerer + k1h_pyre_heretic.dds)")
+    return [mesh_raw], col.to_raw("bo_k1h_toledo_pyre_heretic")
 
 
 def build_toledo_grand_stairs():
@@ -1271,6 +1493,11 @@ def main():
         TEX_DIR / "k1h_iron_green_cross.dds",
         [band_forged_iron, band_emerald_enamel, band_spanish_oak, band_leaded_glass],
     )
+    build_4band_dds(
+        TEX_DIR / "k1h_tribunal_candle.dds",
+        [band_white_candle, band_parchment_ledger, band_glowing_embers, band_forged_iron],
+    )
+    build_statue_granite_dds()
     port_and_recolor_cathedral_windows()
 
     print("=== [3/4] Packing k1_toledo_landmarks_mat.brf ===")
@@ -1278,6 +1505,9 @@ def main():
         make_tex_raw("k1h_inquisition_full_arms.dds"),
         make_tex_raw("k1h_pyre_char.dds"),
         make_tex_raw("k1h_iron_green_cross.dds"),
+        make_tex_raw("k1h_tribunal_candle.dds"),
+        make_tex_raw("k1h_pyre_heretic.dds"),
+        make_tex_raw("k1h_tol_statue_granite.dds"),
         make_tex_raw("k1h_cath_win_high.dds"),
         make_tex_raw("k1h_cath_win_low.dds"),
         make_tex_raw("k1h_cath_win_large.dds"),
@@ -1293,6 +1523,9 @@ def main():
         make_mat_raw("k1h_tol_ironwood", 0, "standart_shader_nobump_nospec", "k1h_iron_green_cross", spec_coef=16.0, sr=0.55, sg=0.55, sb=0.55),
         make_mat_raw("k1h_tol_inq_arms", 0, "standart_shader_nobump_nospec", "k1h_inquisition_full_arms", spec_coef=2.0, sr=0.15, sg=0.15, sb=0.15),
         make_mat_raw("k1h_tol_pyre", 0, "standart_shader_nobump_nospec", "k1h_pyre_char", spec_coef=6.0, sr=0.35, sg=0.30, sb=0.25),
+        make_mat_raw("k1h_tol_candle", 0, "standart_shader_nobump_nospec", "k1h_tribunal_candle", spec_coef=10.0, sr=0.45, sg=0.43, sb=0.38),
+        make_mat_raw("k1h_tol_heretic", 0, "standart_shader_nobump_nospec", "k1h_pyre_heretic", spec_coef=4.0, sr=0.22, sg=0.20, sb=0.18),
+        make_mat_raw("k1h_tol_statue", 0, "standart_shader_nobump_nospec", "k1h_tol_statue_granite", spec_coef=6.0, sr=0.28, sg=0.28, sb=0.28),
         make_mat_raw("k1h_tol_win_high", 0, "standart_shader_nobump_nospec", "k1h_cath_win_high", spec_coef=12.0, sr=0.45, sg=0.45, sb=0.45),
         make_mat_raw("k1h_tol_win_low", 0, "standart_shader_nobump_nospec", "k1h_cath_win_low", spec_coef=12.0, sr=0.45, sg=0.45, sb=0.45),
         make_mat_raw("k1h_tol_win_large", 0, "standart_shader_nobump_nospec", "k1h_cath_win_large", spec_coef=12.0, sr=0.45, sg=0.45, sb=0.45),
@@ -1307,7 +1540,11 @@ def main():
     for builder in (
         build_toledo_alcazar,
         port_toledo_cathedral,
-        build_toledo_pyre,
+        build_toledo_tribunal,
+        build_toledo_tribunal_stands,
+        build_toledo_quemadero_base,
+        port_toledo_prophet_statue,
+        port_bucharest_pyre_heretic,
         build_toledo_grand_stairs,
         build_toledo_iron_green_cross,
     ):

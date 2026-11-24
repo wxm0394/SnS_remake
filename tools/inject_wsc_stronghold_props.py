@@ -108,6 +108,34 @@ def make_sco_prop(spr_name, sid, x, y, z, yaw_deg=0.0, sx=1.0, sy=1.0, sz=1.0):
     return [0, sid, em, spr_name, 0, 0, sc]
 
 
+def make_sco_prop_mat(spr_name, sid, r0, r1, r2, x, y, z, sx=1.0, sy=1.0, sz=1.0):
+    em = struct.pack("<I12f", 0, r0[0], r0[1], r0[2], r1[0], r1[1], r1[2], r2[0], r2[1], r2[2], x, y, z)
+    sc = struct.pack("<3f", sx, sy, sz)
+    return [0, sid, em, spr_name, 0, 0, sc]
+
+
+# Exact 17-object Carpathian Bucharest burning pyre cluster (relative to stone hearth surface Z=0)
+BUCHAREST_PYRE_CLUSTER = [
+    ("spr_village_fire_big",         (+0.04, -0.01, +0.55), (0.94, -0.34, 0.00), (0.34,  0.94,  0.00), ( 0.00,  0.00, 1.00)),
+    ("spr_light_red",                (+0.28, +0.11, +2.75), (0.96, -0.28, 0.00), (0.28,  0.96,  0.00), ( 0.00,  0.00, 1.00)),
+    ("spr_k1h_toledo_pyre_heretic",  (-0.56, +0.83, +1.55), (0.51, -0.86, 0.00), (0.86,  0.51,  0.00), ( 0.00,  0.00, 1.00)),
+    ("spr_k1h_toledo_pyre_heretic",  (-0.50, -0.49, +1.42), (0.90, -0.43, 0.00), (0.43,  0.90,  0.00), ( 0.00,  0.00, 1.00)),
+    ("spr_k1h_toledo_pyre_heretic",  (+1.56, -0.40, +1.42), (0.99,  0.11, 0.00), (-0.11, 0.99,  0.00), ( 0.00,  0.00, 1.00)),
+    ("spr_k1h_toledo_pyre_heretic",  (+0.53, +0.07, +2.10), (0.99, -0.10, 0.00), (0.10,  0.99,  0.00), ( 0.00,  0.00, 1.00)),
+    ("spr_wood_heap_b",              (+1.13, +0.25, +0.65), (-0.01,-0.10, 0.99), (0.11,  0.99,  0.10), (-0.99,  0.11, 0.00)),
+    ("spr_wood_heap_b",              (+0.22, +0.39, +0.65), (-0.01,-0.10, 0.99), (0.11,  0.99,  0.10), (-0.99,  0.11, 0.00)),
+    ("spr_wood_heap_b",              (-1.44, +0.52, -0.05), (0.54, -0.01, 0.84), (0.08,  1.00, -0.03), (-0.84,  0.09, 0.54)),
+    ("spr_wood_heap_b",              (-1.19, +1.25, -0.05), (0.31, -0.44, 0.84), (0.85,  0.52, -0.03), (-0.43,  0.73, 0.54)),
+    ("spr_wood_heap_b",              (-0.23, +1.76, -0.05), (0.14, -0.52, 0.84), (0.98,  0.21, -0.03), (-0.16,  0.83, 0.54)),
+    ("spr_wood_heap_b",              (+0.98, +1.79, -0.05), (-0.11,-0.53, 0.84), (0.96, -0.26, -0.03), ( 0.24,  0.81, 0.54)),
+    ("spr_wood_heap_b",              (+1.67, +1.57, -0.05), (-0.47,-0.26, 0.84), (0.43, -0.90, -0.03), ( 0.77,  0.34, 0.54)),
+    ("spr_wood_heap_b",              (+2.24, +0.27, -0.05), (-0.53, 0.06, 0.84), (-0.16,-0.99, -0.03), ( 0.83, -0.15, 0.54)),
+    ("spr_wood_heap_b",              (+1.59, -0.64, -0.05), (-0.33, 0.42, 0.84), (-0.82,-0.58, -0.03), ( 0.47, -0.70, 0.54)),
+    ("spr_wood_heap_b",              (-1.06, -0.83, -0.05), (0.33,  0.43, 0.84), (-0.76, 0.65, -0.03), (-0.56, -0.63, 0.54)),
+    ("spr_wood_heap_b",              (+0.20, -1.38, -0.05), (0.08,  0.71, 0.70), (-0.99, 0.11,  0.00), (-0.08, -0.69, 0.72)),
+]
+
+
 def apply_toledo_landmarks(dst_fn, objs, props_lower):
     """
     Inject Toledo (town_6) monumental landmarks into BOTH town_6_center & town_6_walls:
@@ -115,8 +143,11 @@ def apply_toledo_landmarks(dst_fn, objs, props_lower):
       - Main Axis Grand Ceremonial Stairs at (249.5, -2.5, 43.0) leading directly up to Alcazar terrace
       - West High Plateau: Toledo Cathedral (K1 meaux) at (168.0, -34.0, 54.8) [towers Z=122.0m, +86.7m above street]
       - North Gate parapet: Wrought-Iron Green Cross replacing Warhammer statue_sigmar2
-      - Plaza center (town_6_center only): 6.8x6.8m Stone Fire-Stake Platform + spr_fire_big replacing mt_horse_statue
-        (fits 100% inside 7.7x9.0m AI-mesh cutout, leaving >= 6.1m clear passage on all 4 sides)
+      - Plaza center (town_6_center only): Auto-da-fe Judgment Tribunal (granite dais + green cross + 12 white candles,
+        NO fire, 6.8x6.8m inside 7.7x9.0m AI-mesh cutout -> >=6.1m 4-side walkways!) + East Plaza tiered granite stands
+      - West Cemetery Execution Yard (77.5, 35.5, 35.0): Permanent Seville-Tablada Quemadero granite base (8.4x8.4m,
+        0 AI-mesh verts inside) + 4 corner granite Prophet Statues + exact Carpathian Bucharest burning pyre cluster
+        (11x wood_heap_b + 4x impaled heretics + spr_Village_fire_big + spr_light_red — ONLY orange-red fire in Toledo!)
       - Keeps all existing dynamic Lord spr_banner_a intact + adds 2 flanking dynamic Lord banners on Alcazar terrace.
     """
     if dst_fn not in ("scn_town_6_center.sco", "scn_town_6_walls.sco"):
@@ -127,6 +158,12 @@ def apply_toledo_landmarks(dst_fn, objs, props_lower):
         if not hit:
             raise KeyError(f"Toledo landmark prop {name!r} missing from ID_scene_props.py")
         out_list.append(make_sco_prop(hit[0], hit[1], x, y, z, yaw, sx, sy, sz))
+
+    def add_prop_mat(out_list, name, r0, r1, r2, x, y, z, sx=1.0, sy=1.0, sz=1.0):
+        hit = props_lower.get(name.lower())
+        if not hit:
+            raise KeyError(f"Toledo landmark prop {name!r} missing from ID_scene_props.py")
+        out_list.append(make_sco_prop_mat(hit[0], hit[1], r0, r1, r2, x, y, z, sx, sy, sz))
 
     cleaned = []
     removed = 0
@@ -148,8 +185,12 @@ def apply_toledo_landmarks(dst_fn, objs, props_lower):
                 removed += 1
                 continue
             if dst_fn == "scn_town_6_center.sco":
-                # Replace central plaza horse statue with Fire-Stake Platform
+                # Replace central plaza horse statue with Judgment Tribunal (NO fire!)
                 if nm == "spr_k1h_mt_horse_statue":
+                    removed += 1
+                    continue
+                # Remove ALL pre-existing open-air fires & red fire-lights so West Cemetery Quemadero is the SOLE orange-red flame in Toledo
+                if nm in ("spr_fire_big", "spr_brazier_with_fire", "spr_cooking_fire", "spr_light_red"):
                     removed += 1
                     continue
                 # Clear upper-terrace buildings & deco props replaced by Alcazar + Grand Stairs + Cathedral
@@ -167,7 +208,7 @@ def apply_toledo_landmarks(dst_fn, objs, props_lower):
                 ):
                     removed += 1
                     continue
-                # Nudge the 2 plaza guard spawners 1.1m outward so they flank the stone pyre steps cleanly
+                # Nudge the 2 plaza guard spawners 1.1m outward so they flank the Tribunal steps cleanly
                 if nm == "spr_extra_town_guard_spawner_special" and abs(px - 249.4) < 1.0 and abs(py - 115.3) < 1.0:
                     em = bytearray(o[2])
                     struct.pack_into("<fff", em, 40, px, 114.1, pz)
@@ -179,22 +220,37 @@ def apply_toledo_landmarks(dst_fn, objs, props_lower):
         cleaned.append(o)
 
     # Shared skyline landmarks (BOTH town_6_center & town_6_walls!)
-    # 1. Alcazar de Toledo centered DEAD ON Main Axis X = 249.5
     add_prop(cleaned, "spr_k1h_toledo_alcazar", 249.5, -52.0, 64.7)
-    # 2. Grand Ceremonial Stone Staircase centered on Main Axis X = 249.5 leading straight up to Alcazar
     add_prop(cleaned, "spr_k1h_toledo_grand_stairs", 249.5, -2.5, 43.0)
-    # 3. Toledo Cathedral on West High Plateau (29m sky gap from Alcazar, highest skyline peak +86.7m)
     add_prop(cleaned, "spr_k1h_toledo_cathedral", 168.0, -34.0, 54.8)
-    # 4. Wrought-Iron Green Cross crowning North Double Gate parapet
     add_prop(cleaned, "spr_k1h_toledo_iron_green_cross", 250.6, 177.5, 136.0)
-    # 5. Two dynamic Lord Heraldry banners flanking the Alcazar entrance terrace (updates with town owner!)
+    # Two dynamic Lord Heraldry banners flanking the Alcazar entrance terrace (updates with town owner!)
     add_prop(cleaned, "spr_banner_a", 231.0, -24.5, 65.0, sx=2.2, sy=2.2, sz=2.2)
     add_prop(cleaned, "spr_banner_a", 268.0, -24.5, 65.0, sx=2.2, sy=2.2, sz=2.2)
 
     if dst_fn == "scn_town_6_center.sco":
-        # 6. Permanent Herrerian Stone Fire-Stake Platform + roaring engine flame at Plaza center
-        add_prop(cleaned, "spr_k1h_toledo_pyre", 249.5, 119.3, 35.3)
-        add_prop(cleaned, "spr_fire_big", 249.5, 119.3, 37.35, sx=1.35, sy=1.35, sz=1.35)
+        # 1. Plaza Center: Auto-da-fe Judgment Tribunal (granite dais + green cross + 12 white candles, ZERO fire!)
+        add_prop(cleaned, "spr_k1h_toledo_tribunal", 249.5, 119.3, 35.3)
+        # 2. East Plaza Flank: Stepped Granite Spectators' Bleacher facing West toward Tribunal (100% outside AI-mesh!)
+        add_prop(cleaned, "spr_k1h_toledo_tribunal_stands", 263.8, 119.3, 35.3)
+        # 3. West Cemetery Execution Yard (77.5, 35.5, 35.0): Permanent Tablada Quemadero + 4 Corner Prophets + Bucharest Pyre!
+        qx, qy, qz = 77.5, 35.5, 35.0
+        add_prop(cleaned, "spr_k1h_toledo_quemadero_base", qx, qy, qz)
+        # 4 Seville-Tablada Corner Prophet Statues atop the 4 granite pedestals (Z = qz + 2.85), facing diagonally OUTWARD
+        for sx, sy, yaw in [(-1, 1, 45.0), (1, 1, 315.0), (1, -1, 225.0), (-1, -1, 135.0)]:
+            add_prop(cleaned, "spr_k1h_toledo_prophet_statue", qx + sx * 3.05, qy + sy * 3.05, qz + 2.85, yaw=yaw)
+        # Exact 17-object Carpathian Bucharest burning pyre mounted dead-center atop Z = qz + 1.65 hearth deck!
+        # Scale the 11x wood_heap_b log cone by 0.72x so it nests 100% INSIDE the 6.6x6.6m granite hearth
+        # with ZERO clipping into the 4 corner Prophet pedestals, while keeping the 4 impaled heretics 1:1 human scale!
+        for pnm, (dx, dy, dz), r0, r1, r2 in BUCHAREST_PYRE_CLUSTER:
+            cx, cy = (dx - 0.30) * 0.72, (dy - 0.25) * 0.72
+            if pnm == "spr_wood_heap_b":
+                add_prop_mat(cleaned, pnm, r0, r1, r2, qx + cx, qy + cy, qz + 1.68 + dz * 0.72, sx=0.72, sy=0.72, sz=0.72)
+            elif pnm == "spr_k1h_toledo_pyre_heretic":
+                # Seat stakes firmly INSIDE the scaled conical log pile (Z_base ~ +1.05..+1.50 above hearth, logs peak at +1.85!)
+                add_prop_mat(cleaned, pnm, r0, r1, r2, qx + cx, qy + cy, qz + 1.68 + dz * 0.70, sx=1.0, sy=1.0, sz=1.0)
+            else:
+                add_prop_mat(cleaned, pnm, r0, r1, r2, qx + cx, qy + cy, qz + 1.68 + dz * 0.80, sx=1.0, sy=1.0, sz=1.0)
     elif dst_fn == "scn_town_6_walls.sco":
         # Solid Herrerian terrace masonry substructure beneath Alcazar & Cathedral for siege-field sightlines
         add_prop(cleaned, "spr_k1h_empire_plaza_ground_a", 249.5, -52.0, 35.0, sx=3.0, sy=3.0, sz=3.0)
@@ -288,7 +344,7 @@ def main():
                 filtered_objs.append(obj)
             if dst_fn in ("scn_town_6_center.sco", "scn_town_6_walls.sco"):
                 filtered_objs, _tol_rm = apply_toledo_landmarks(dst_fn, filtered_objs, props_lower)
-                print(f"  [Toledo landmarks -> {dst_fn}] removed {_tol_rm} Sigmar/old props, placed Alcazar + Cathedral + Stairs + Gate Cross" + (" + Plaza Pyre" if "center" in dst_fn else " + Siege Plinths"))
+                print(f"  [Toledo landmarks -> {dst_fn}] removed {_tol_rm} Sigmar/old props, placed Alcazar + Cathedral + Stairs + Gate Cross" + (" + Plaza Tribunal/Stands + West Quemadero (Bucharest Pyre)" if "center" in dst_fn else " + Siege Plinths"))
             elif dst_fn in ("scn_town_6_castle.sco", "scn_town_6_arena.sco"):
                 before_n = len(filtered_objs)
                 filtered_objs = [

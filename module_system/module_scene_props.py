@@ -3456,7 +3456,11 @@ _append_k1_herrerian_props(scene_props)
 scene_props.extend([
   ("k1h_toledo_alcazar", 0, "k1h_toledo_alcazar", "bo_k1h_toledo_alcazar", []),
   ("k1h_toledo_cathedral", 0, "k1h_toledo_cathedral", "bo_k1h_toledo_cathedral", []),
-  ("k1h_toledo_pyre", 0, "k1h_toledo_pyre", "bo_k1h_toledo_pyre", []),
+  ("k1h_toledo_tribunal", 0, "k1h_toledo_tribunal", "bo_k1h_toledo_tribunal", []),
+  ("k1h_toledo_tribunal_stands", 0, "k1h_toledo_tribunal_stands", "bo_k1h_toledo_tribunal_stands", []),
+  ("k1h_toledo_quemadero_base", 0, "k1h_toledo_quemadero_base", "bo_k1h_toledo_quemadero_base", []),
+  ("k1h_toledo_prophet_statue", 0, "k1h_toledo_prophet_statue", "bo_k1h_toledo_prophet_statue", []),
+  ("k1h_toledo_pyre_heretic", 0, "k1h_toledo_pyre_heretic", "bo_k1h_toledo_pyre_heretic", []),
   ("k1h_toledo_grand_stairs", 0, "k1h_toledo_grand_stairs", "bo_k1h_toledo_grand_stairs", []),
   ("k1h_toledo_iron_green_cross", 0, "k1h_toledo_iron_green_cross", "bo_k1h_toledo_iron_green_cross", []),
 ])

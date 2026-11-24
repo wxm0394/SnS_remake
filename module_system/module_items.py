@@ -244,7 +244,7 @@ items = [
   ["tools", "Tools", [("iron_hammer", 0)], itp_type_goods|itp_merchandise, 0, 410, weight(50.000000)|abundance(90), imodbits_none],
   ["wax", "Wax", [("Wax", 0)], itp_type_goods|itp_merchandise, 0, 33, weight(20.000000)|abundance(100), imodbits_none],
   ["clay", "Clay", [("Clay", 0)], itp_type_goods|itp_merchandise, 0, 63, weight(40.000000)|abundance(100), imodbits_none],
-  ["silk", "Silk", [("Silk", 0)], itp_type_goods|itp_merchandise, 0, 500, weight(40.000000)|abundance(60), imodbits_none],
+  ["silk", "Silk", [("aidenn_good_silk", 0)], itp_type_goods|itp_merchandise, 0, 500, weight(40.000000)|abundance(60), imodbits_none],
   ["candles", "Candles", [("Candle", 0)], itp_type_goods|itp_merchandise, 0, 66, weight(10.000000)|abundance(100), imodbits_none],
   ["wood", "Wood", [("Wood2", 0)], itp_type_goods|itp_merchandise, 0, 132, weight(30.000000)|abundance(100), imodbits_none],
   ["crystal", "Crystal", [("Crystal", 0)], itp_type_goods|itp_merchandise, 0, 150, weight(10.000000)|abundance(50), imodbits_none],
@@ -271,19 +271,19 @@ items = [
   ["raw_dyes", "Dyes", [("dyes", 0)], itp_merchandise|itp_type_goods, 0, 200, weight(10)|abundance(90), imodbits_none],
   ["raw_leather", "Hides", [("leatherwork_inventory", 0)], itp_merchandise|itp_type_goods, 0, 120, weight(40)|abundance(90), imodbits_none],
   ["leatherwork", "Leatherwork", [("leatherwork_frame", 0)], itp_merchandise|itp_type_goods, 0, 220, weight(40)|abundance(90), imodbits_none],
-  ["raw_date_fruit", "Saltpeter", [("salt_sack", 0)], itp_merchandise|itp_type_goods, 0, 180, weight(40)|abundance(70), imodbits_none], # transformed from Date Fruit -> Saltpeter (non-food)
+  ["raw_date_fruit", "Saltpeter", [("aidenn_good_saltpeter", 0)], itp_merchandise|itp_type_goods, 0, 180, weight(40)|abundance(70), imodbits_none], # transformed from Date Fruit -> Saltpeter (non-food)
   ["raw_grapes", "Wine Grapes", [("grapes_inventory", 0)], itp_merchandise|itp_type_goods, 0, 75, weight(40)|abundance(90), imodbits_none], # winery raw input (non-food)
-  ["raw_olives", "Whale Blubber", [("wine_barrel", 0)], itp_merchandise|itp_type_goods, 0, 120, weight(40)|abundance(90), imodbits_none], # transformed from Olives -> Whale Blubber (non-food)
+  ["raw_olives", "Whale Blubber", [("aidenn_good_blubber", 0)], itp_merchandise|itp_type_goods, 0, 120, weight(40)|abundance(90), imodbits_none], # transformed from Olives -> Whale Blubber (non-food)
 
   # --- Aidenn New 8 industrial/colonial trade goods (slots 334..341, max 349) ---
   ["coal", "Coal", [("BlackSack", 0)], itp_merchandise|itp_type_goods, 0, 60, weight(60)|abundance(100), imodbits_none],
   ["kerosene", "Kerosene", [("inns_bw_oil", 0)], itp_merchandise|itp_type_goods, 0, 300, weight(45)|abundance(70), imodbits_none],
-  ["copper", "Copper", [("Gold2", 0)], itp_merchandise|itp_type_goods, 0, 300, weight(55)|abundance(60), imodbits_none],
-  ["gunpowder", "Gunpowder", [("inns_pc_pyro_powder", 0)], itp_merchandise|itp_type_goods, 0, 500, weight(40)|abundance(50), imodbits_none],
-  ["tobacco", "Tobacco", [("basket_small", 0)], itp_merchandise|itp_type_goods, 0, 400, weight(25)|abundance(60), imodbits_none],
-  ["baleen", "Baleen", [("Ivory", 0)], itp_merchandise|itp_type_goods, 0, 600, weight(20)|abundance(40), imodbits_none],
-  ["clockwork_parts", "Clockwork Parts", [("k5_arkham_clockwork_music_box", 0)], itp_merchandise|itp_type_goods, 0, 900, weight(20)|abundance(35), imodbits_none],
-  ["paper", "Paper", [("Purloined", 0)], itp_merchandise|itp_type_goods, 0, 180, weight(20)|abundance(80), imodbits_none],
+  ["copper", "Copper", [("aidenn_good_copper", 0)], itp_merchandise|itp_type_goods, 0, 300, weight(55)|abundance(60), imodbits_none],
+  ["gunpowder", "Gunpowder", [("aidenn_good_gunpowder", 0)], itp_merchandise|itp_type_goods, 0, 500, weight(40)|abundance(50), imodbits_none],
+  ["tobacco", "Tobacco", [("aidenn_good_tobacco", 0)], itp_merchandise|itp_type_goods, 0, 400, weight(25)|abundance(60), imodbits_none],
+  ["baleen", "Baleen", [("aidenn_good_baleen", 0)], itp_merchandise|itp_type_goods, 0, 600, weight(20)|abundance(40), imodbits_none],
+  ["clockwork_parts", "Clockwork Parts", [("aidenn_good_clockwork_parts", 0)], itp_merchandise|itp_type_goods, 0, 900, weight(20)|abundance(35), imodbits_none],
+  ["paper", "Paper", [("aidenn_good_paper", 0)], itp_merchandise|itp_type_goods, 0, 180, weight(20)|abundance(80), imodbits_none],
 
 
  #Would like to remove flour altogether and reduce chicken, pork and butter (perishables) to non-trade items. Apples could perhaps become a generic "fruit", also representing dried fruit and grapes
