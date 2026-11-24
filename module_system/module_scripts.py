@@ -128,6 +128,13 @@ scripts = [
       (faction_set_slot, "fac_culture_5", slot_faction_tier_4_troop, "trp_rhodok_veteran_spearman"),
       (faction_set_slot, "fac_culture_5", slot_faction_tier_5_troop, "trp_rhodok_sergeant"),
 
+      # Explicit Party-UI & AI division lock: Flame & Sonic Shock-Troops -> Infantry; Ghost-Town Marshal -> Archers
+      (troop_set_class, "trp_swadian_sergeant", grc_infantry),
+      (troop_set_class, "trp_vaegir_guard", grc_infantry),
+      (troop_set_class, "trp_rhodok_veteran_spearman", grc_infantry),
+      (troop_set_class, "trp_rhodok_sergeant", grc_infantry),
+      (troop_set_class, "trp_khergit_veteran_horse_archer", grc_archers),
+
       (faction_set_slot, "fac_culture_6", slot_faction_tier_1_troop, "trp_filth"),
       (faction_set_slot, "fac_culture_6", slot_faction_tier_2_troop, "trp_undead1"),
       (faction_set_slot, "fac_culture_6", slot_faction_tier_3_troop, "trp_undead2"),
@@ -26916,7 +26923,11 @@ scripts = [
         (try_end),
         (eq, ":continue", 1),
         (val_add, ":num_total", 1),
-        (agent_get_class, ":agent_class", ":cur_agent"),
+        (agent_get_division, ":agent_class", ":cur_agent"),
+        (try_begin),
+          (neg|is_between, ":agent_class", grc_infantry, 3),
+          (agent_get_class, ":agent_class", ":cur_agent"),
+        (try_end),
         (try_begin),
           (eq, ":agent_class", grc_infantry),
           (val_add,  ":num_infantry", 1),

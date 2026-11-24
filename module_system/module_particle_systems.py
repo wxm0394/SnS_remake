@@ -1546,7 +1546,7 @@ particle_systems = [
      0.0,
      0.0,
     ),
-    ("inq_white_phosphorus_fire", psf_billboard_3d|psf_global_emit_dir|psf_always_emit|psf_randomize_size|psf_randomize_rotation, "prt_mesh_fire_1",
+    ("inq_white_phosphorus_fire", psf_billboard_3d|psf_always_emit|psf_randomize_size|psf_randomize_rotation, "prt_mesh_fire_1",
      140, 0.42, 0.35, -0.15, 8.0, 0.3,
      (0.0, 0.95), (1.0, 0.0),
      (0.0, 1.65), (1.0, 0.85),
