@@ -392,6 +392,24 @@ def decorate_town_4_lasalle_prison(objs, props_lower):
     return out
 
 
+def decorate_town_16_bamberg_prison(objs, props_lower):
+    """Dress town_16_prison into Bamberg's unique Drudenhaus Witch-Trial Interrogation Chamber."""
+    out = list(objs)
+    druden_props = [
+        ("spr_k1b_interrogation_table",  0.30,  5.70, 0.0, 180.0),
+        ("spr_light",                    0.30,  5.70, 1.35,  0.0),
+        ("spr_k1b_gutenberg_press",     -5.15,  8.65, 0.0,  90.0),
+        ("spr_chair_trunk_b",            0.30,  6.75, 0.0,   0.0),
+        ("spr_chair_trunk_b",            0.30,  4.45, 0.0, 180.0),
+        ("spr_k1b_interrogation_table", -12.10, 8.65, 0.0,  90.0),
+        ("spr_light",                   -12.10, 8.65, 1.35,  0.0),
+    ]
+    for spr, x, y, z, yaw in druden_props:
+        out.append(_make_prop_obj(props_lower, spr, x, y, z, yaw_deg=yaw))
+    print(f"  [Bamberg town_16_prison] dressed unique Drudenhaus Interrogation Cell (+{len(druden_props)} props).")
+    return out
+
+
 def main():
     with open(MANIFEST_PATH, "r", encoding="utf-8") as f:
         manifest = json.load(f)
@@ -553,6 +571,8 @@ def main():
                         lab_extra_fixed += 1
             if fn == "scn_town_4_prison.sco" and "spr_k1l_goya_lantern" in props_lower:
                 objs = decorate_town_4_lasalle_prison(objs, props_lower)
+            elif fn == "scn_town_16_prison.sco" and "spr_k1b_interrogation_table" in props_lower:
+                objs = decorate_town_16_bamberg_prison(objs, props_lower)
             write_sco(dst, magic, ver, objs, tail)
             lab_extra_done += 1
 

@@ -3490,3 +3490,14 @@ scene_props.extend([
   ("k1i_penance_cross", 0, "k1i_penance_cross", "bo_k1i_penance_cross", []),
   ("k1i_plague_bed", 0, "k1i_plague_bed", "bo_k1i_plague_bed", []),
 ])
+
+# === BAMBERG (town_16) 4-TOWER CATHEDRAL, BRIDGE TOWN HALL, LITTLE VENICE, DRUDENHAUS & GUTENBERG PRESS ===
+scene_props.extend([
+  ("k1b_four_tower_cathedral", 0, "k1b_four_tower_cathedral", "bo_k1b_four_tower_cathedral", []),
+  ("k1b_bridge_town_hall", 0, "k1b_bridge_town_hall", "bo_k1b_bridge_town_hall", []),
+  ("k1b_little_venice_house", 0, "k1b_little_venice_house", "bo_k1b_little_venice_house", []),
+  ("k1b_drudenhaus", 0, "k1b_drudenhaus", "bo_k1b_drudenhaus", []),
+  ("k1b_lady_justice", 0, "k1b_lady_justice", "bo_k1b_lady_justice", []),
+  ("k1b_gutenberg_press", 0, "k1b_gutenberg_press", "bo_k1b_gutenberg_press", []),
+  ("k1b_interrogation_table", 0, "k1b_interrogation_table", "bo_k1b_interrogation_table", []),
+])

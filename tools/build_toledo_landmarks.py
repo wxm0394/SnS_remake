@@ -1271,40 +1271,30 @@ def build_toledo_quemadero_base():
 
 def port_toledo_prophet_statue():
     """
-    Clone high-poly robed classical statue `statue_female_marble` from wsc_strongholds_geo.brf,
-    scale cleanly to H = 3.0m (recentered at XY=0, minZ=0), and remap to K1 weathered granite
-    `k1h_tol_granite` for the 4 Seville-Tablada corner Prophet Statues!
+    Build dedicated Hooded Monastic Granite Prophet (H = 3.0m) exclusively for Toledo's
+    4 Seville-Tablada Quemadero corners — ZERO statue duplication with Bamberg's Lady Justice
+    (`statue_female_marble`) or Itras's Bridge Saints!
     """
-    src_path = RES_DIR / "wsc_strongholds_geo.brf"
-    secs = frs.parse_brf(str(src_path), stop_on_unknown=True)
-    raw = None
-    for st, items in secs:
-        if st == "mesh":
-            for it in items:
-                if it["name"] == "statue_female_marble":
-                    raw = it["raw"]
-                    break
-    assert raw is not None, "statue_female_marble missing from wsc_strongholds_geo.brf"
+    m = ArchMesh(tile_m=1.2)
+    # Stepped octagonal granite sub-plinth (Z=0.0..0.28)
+    m.add_cylinder(0.0, 0.0, 0.00, 0.26, 0.56, 0.50, segs=8)
+    # Heavy fluted monastic robe skirt & torso tapering gracefully up to broad shoulders (Z=0.26..2.22)
+    m.add_cylinder(0.0, 0.0, 0.26, 1.38, 0.44, 0.34, segs=12)
+    m.add_cylinder(0.0, 0.0, 1.38, 2.22, 0.35, 0.40, segs=12)
+    # Draped monk mantle & hunched shoulders (Z=2.06..2.38)
+    m.add_cylinder(0.0, 0.0, 2.06, 2.38, 0.42, 0.28, segs=10)
+    # Deep sculpted pointed monastic cowl hood & shadowed bearded prophet head (Z=2.36..3.00)
+    m.add_sphere(0.0, 0.04, 2.58, 0.22, rings=6, segs=10)
+    m.add_cylinder(0.0, -0.02, 2.34, 2.86, 0.27, 0.20, segs=10)
+    m.add_cylinder(0.0, -0.04, 2.84, 3.04, 0.20, 0.05, segs=8)  # Pointed hooded cowl peak
+    # Folded robed forearms clasping a carved Stone Tablet of the Law across chest (+Y = front!)
+    m.add_box(-0.34, 0.34, 0.14, 0.38, 1.52, 1.78)
+    m.add_box(-0.22, 0.22, 0.32, 0.42, 1.56, 2.08)  # Twin carved stone law tablet held to chest
 
-    o = 0
-    nl = struct.unpack_from("<I", raw, o)[0]; o += 4 + nl
-    flags_bytes = raw[o : o + 4]; o += 4
-    ml = struct.unpack_from("<I", raw, o)[0]; o += 4 + ml
-    npos = struct.unpack_from("<I", raw, o)[0]; o += 4
-    pts = [struct.unpack_from("<3f", raw, o + i * 12) for i in range(npos)]
-    tail_rest = raw[o + npos * 12 :]
-
-    xs = [p[0] for p in pts]; ys = [p[1] for p in pts]; zs = [p[2] for p in pts]
-    cx, cy, minz = (min(xs) + max(xs)) * 0.5, (min(ys) + max(ys)) * 0.5, min(zs)
-    sc = 3.0 / max(max(zs) - minz, 0.1)
-    sh = bytearray(npos * 12)
-    for i, (x, y, z) in enumerate(pts):
-        struct.pack_into("<3f", sh, i * 12, (x - cx) * sc, (y - cy) * sc, (z - minz) * sc)
-
-    mesh_raw = pack_tag("k1h_toledo_prophet_statue") + flags_bytes + pack_tag("k1h_tol_statue") + struct.pack("<I", npos) + bytes(sh) + tail_rest
+    mesh_raw = m.to_raw("k1h_toledo_prophet_statue", "k1h_tol_statue")
     col = ManifoldBodyBuilder()
-    col.add_box(-0.55, 0.55, -0.55, 0.55, 0.0, 3.0)
-    print(f"  Ported k1h_toledo_prophet_statue (cloned statue_female_marble -> H=3.0m smooth sculpted K1 granite)")
+    col.add_box(-0.55, 0.55, -0.55, 0.55, 0.0, 3.05)
+    print(f"  Built dedicated k1h_toledo_prophet_statue ({len(m.tris)} tris: Hooded Monastic Granite Prophet, zero K1 duplication)")
     return [mesh_raw], col.to_raw("bo_k1h_toledo_prophet_statue")
 
 

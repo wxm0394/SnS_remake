@@ -372,6 +372,79 @@ def apply_itras_landmarks(dst_fn, objs, props_lower):
     return out, removed
 
 
+def apply_bamberg_landmarks(dst_fn, objs, props_lower):
+    """
+    Inject Bamberg (town_16) monumental landmarks into BOTH town_16_center & town_16_walls:
+      - East Hill (Z=44m): 4-Tower Bamberg Cathedral (k1b_four_tower_cathedral, ewropa_gothic_cathedral
+        + Twin East Choir Towers, cold limestone + dark slate roof) crowning the entire skyline.
+      - South Riverfront (Z=0m water): Old Bridge Town Hall (3 open arches + steep black-slate roof
+        + octagonal cupola + cantilevered half-timbered wing, NO murals) + 5 Little Venice grey-plaster
+        half-timbered fishermen's houses w/ cantilevered balconies & timber boat sheds (NO small_timber_frame_house_a).
+      - Civic Square: Windowless grey-stone Drudenhaus Witch Prison ("DISCITE JUSTITIAM MONITI")
+        + Exclusive Lady Justice (statue_female_marble + blindfold + Sword + balanced Scales on 1.65m plinth)
+        + 2 Bespoke Vertical Twin-Post Central-Screw Gutenberg Printing Presses.
+      - Strip Warhammer clutter (16 light_red, 10 gourd_spike, 6 skeleton_a) & displaced hill/dock generic blocks.
+    """
+    if dst_fn not in ("scn_town_16_center.sco", "scn_town_16_walls.sco"):
+        return objs, 0
+
+    def add_p(out_list, name, x, y, z, yaw=0.0, sx=1.0, sy=1.0, sz=1.0):
+        hit = props_lower.get(name.lower())
+        if not hit:
+            raise KeyError(f"Bamberg landmark prop {name!r} missing from ID_scene_props.py")
+        out_list.append(make_sco_prop(hit[0], hit[1], x, y, z, yaw, sx, sy, sz))
+
+    drop_names = {"spr_light_red", "spr_gourd_spike", "spr_skeleton_a"}
+    out = []
+    removed = 0
+    for obj in objs:
+        if obj[0] == 0:
+            low = obj[3].lower()
+            x, y, z = struct.unpack_from("<fff", obj[2], 40)
+            if low in drop_names:
+                removed += 1
+                continue
+            # Clear displaced East Hill square_keep/round_tower stack where 4-Tower Cathedral rises
+            if low in ("spr_k1h_square_keep_a", "spr_k1h_square_keep_e") and x > 300.0 and 215.0 <= y <= 245.0:
+                removed += 1
+                continue
+            if low in ("spr_k1h_small_round_tower_a", "spr_k1h_small_round_tower_roof_a") and 304.0 <= x <= 314.0 and 236.0 <= y <= 246.0:
+                removed += 1
+                continue
+            # Clear generic riverfront houses replaced by Little Venice fishermen's houses
+            if dst_fn == "scn_town_16_center.sco" and low in ("spr_k1h_town_house_e", "spr_k1h_town_house_j") and y < 120.0:
+                removed += 1
+                continue
+        out.append(obj)
+
+    # 1. East Hill 4-Tower Bamberg Cathedral (dominates skyline in BOTH center & walls!)
+    add_p(out, "spr_k1b_four_tower_cathedral", 308.0, 236.0, 44.0, yaw=95.0)
+
+    # 2. South Riverfront Old Bridge Town Hall (spanning the real Z=0 water channel!)
+    add_p(out, "spr_k1b_bridge_town_hall", 183.0, 108.0, 0.0, yaw=-12.0)
+
+    if dst_fn == "scn_town_16_center.sco":
+        # 3. South Riverfront Little Venice (5 grey-plaster Fachwerk houses w/ balconies & water-level boat sheds)
+        for lx, ly, lz, lyaw in [
+            (158.5, 114.5, 0.2, -82.0),
+            (156.5, 104.5, 0.2, -85.0),
+            (154.5,  94.5, 0.2, -88.0),
+            (147.0,  83.5, 0.2, -78.0),
+            (166.0,  61.5, 0.2,  12.0),
+        ]:
+            add_p(out, "spr_k1b_little_venice_house", lx, ly, lz, yaw=lyaw)
+
+        # 4. Drudenhaus Witch Prison + Exclusive Lady Justice in Civic Square
+        add_p(out, "spr_k1b_drudenhaus",   224.2, 205.5, 10.2, yaw=135.0)
+        add_p(out, "spr_k1b_lady_justice", 219.2, 210.5, 10.2, yaw=135.0)
+
+        # 5. Bespoke Gutenberg Vertical Twin-Post Printing Workshop (2 presses in Guild Market Courtyard)
+        add_p(out, "spr_k1b_gutenberg_press", 209.5, 208.2, 10.2, yaw=-35.0)
+        add_p(out, "spr_k1b_gutenberg_press", 206.4, 209.6, 10.2, yaw=-15.0)
+
+    return out, removed
+
+
 def main():
     with open(MANIFEST_PATH, "r", encoding="utf-8") as f:
         manifest = json.load(f)
@@ -461,6 +534,9 @@ def main():
             elif dst_fn in ("scn_town_7_center.sco", "scn_town_7_walls.sco") and "spr_k1i_bishop_keep" in props_lower:
                 filtered_objs, _itr_rm = apply_itras_landmarks(dst_fn, filtered_objs, props_lower)
                 print(f"  [Itras landmarks -> {dst_fn}] stripped {_itr_rm} fantasy props, placed Summit Bishop Fortress" + (" + 8 Saint Bridge + 14 Via Crucis Shrines + Penance Cross + 1576 Juliusspital Cloister/Beds" if "center" in dst_fn else ""))
+            elif dst_fn in ("scn_town_16_center.sco", "scn_town_16_walls.sco") and "spr_k1b_four_tower_cathedral" in props_lower:
+                filtered_objs, _bam_rm = apply_bamberg_landmarks(dst_fn, filtered_objs, props_lower)
+                print(f"  [Bamberg landmarks -> {dst_fn}] stripped {_bam_rm} clutter/displaced props, placed 4-Tower Cathedral + Bridge Town Hall" + (" + 5 Little Venice Houses + Drudenhaus + Exclusive Lady Justice + 2 Gutenberg Presses" if "center" in dst_fn else ""))
             elif dst_fn in ("scn_town_6_castle.sco", "scn_town_6_arena.sco"):
                 before_n = len(filtered_objs)
                 filtered_objs = [
