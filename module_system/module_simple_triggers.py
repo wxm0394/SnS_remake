@@ -1018,6 +1018,7 @@ simple_triggers = [
             (store_faction_of_troop, ":faction", ":troop_no"),
           (try_end),
 
+          (faction_slot_eq, ":faction", slot_faction_state, sfs_active),
           (faction_get_slot, ":faction_leader", ":faction", slot_faction_leader),
           (neq, ":troop_no", ":faction_leader"),
 			
@@ -1856,6 +1857,9 @@ simple_triggers = [
          (store_troop_faction, ":cur_faction", ":troop_no"),
          (try_begin),
            (eq, ":cur_faction", "fac_outlaws"), #Do nothing
+         (else_try),
+           (eq, ":cur_faction", "fac_kingdom_6"),
+           (neg|party_is_active, "p_town_19"), #Keep The Veil dormant until awakened
          (else_try),         
            (try_begin),
              (eq, "$cheat_mode", 2),
@@ -2680,7 +2684,7 @@ simple_triggers = [
       (store_random_in_range, ":random_no", 0, 100),
       #Add new tournaments with a 30% chance if there are less than 3 tournaments going on
       (lt, ":random_no", 30),
-      (store_random_in_range, ":random_town", towns_begin, towns_end),
+      (store_random_in_range, ":random_town", "p_town_1", "p_town_19"),
       (store_random_in_range, ":random_days", 12, 15),
       (party_set_slot, ":random_town", slot_town_has_tournament, ":random_days"),
       (try_begin),
@@ -3938,28 +3942,17 @@ simple_triggers = [
 
    #this to correct string errors in games started in 1.104 or before
    (party_set_name, "p_steppe_bandit_spawn_point", "str_the_steppes"),
-   (party_set_name, "p_taiga_bandit_spawn_point", "str_the_tundra"),
    (party_set_name, "p_forest_bandit_spawn_point", "str_the_forests"),
    (party_set_name, "p_mountain_bandit_spawn_point", "str_the_highlands"),
    (party_set_name, "p_sea_raider_spawn_point_1", "str_the_coast"),
    (party_set_name, "p_sea_raider_spawn_point_2", "str_the_coast"),
-   (party_set_name, "p_desert_bandit_spawn_point", "str_the_deserts"),
 
    
    #this to correct inappropriate home strings - Katrin to Uxkhal, Matheld to Fearichen
    (troop_set_slot, "trp_npc11", slot_troop_home, "p_town_7"),
    (troop_set_slot, "trp_npc8", slot_troop_home, "p_village_35"),
    
-   (troop_set_slot, "trp_npc15", slot_troop_town_with_contacts, "p_town_20"), #durquba
-   
-   #this to correct linen production at villages of durquba 
-   (party_set_slot, "p_village_93", slot_center_linen_looms, 0), #mazigh
-   (party_set_slot, "p_village_94", slot_center_linen_looms, 0), #sekhtem
-   (party_set_slot, "p_village_95", slot_center_linen_looms, 0), #qalyut
-   (party_set_slot, "p_village_96", slot_center_linen_looms, 0), #tilimsal
-   (party_set_slot, "p_village_97", slot_center_linen_looms, 0), #shibal zumr
-   (party_set_slot, "p_village_102", slot_center_linen_looms, 0), #tamnuh
-   (party_set_slot, "p_village_109", slot_center_linen_looms, 0), #habba
+   (troop_set_slot, "trp_npc15", slot_troop_town_with_contacts, "p_town_14"), #Halmar (SnS map: no Durquba)
 
    (party_set_slot, "p_village_67", slot_center_fishing_fleet, 0), #Tebandra
    (party_set_slot, "p_village_5", slot_center_fishing_fleet, 15), #Kulum

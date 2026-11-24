@@ -1,5 +1,5 @@
 ﻿
-p_zendar|禅 达　
+p_zendar|永 不 复 还　
 p_town_1|萨 哥 斯　
 p_town_2|提 哈　
 p_town_3|维 鲁 加　
@@ -18,10 +18,7 @@ p_town_15|亚 伦　
 p_town_16|班 贝 格　
 p_town_17|艾 车 莫 尔　
 p_town_18|拉 那　
-p_town_19|沙 瑞 兹　
-p_town_20|老禅达 (Old Zendar)
-p_town_21|冥府死灵之城 (The Unknown)
-p_town_22|四路客栈遗址 (Four Ways Inn)
+p_town_19|韦 尔　
 p_castle_1|库 儿 玛 堡　
 p_castle_2|马 勒 格 堡　
 p_castle_3|布 鲁 加 堡　
@@ -62,14 +59,6 @@ p_castle_37|德 瑞 玛 格 堡　
 p_castle_38|图 尔 布 克 堡　
 p_castle_39|色 雷 兹 克 堡　
 p_castle_40|阿 乎 恩 堡　
-p_castle_41|物物交易镇 (Barter Town)
-p_castle_42|象牙神殿 (Ivory Temple)
-p_castle_43|厄舍林 (Usherwood)
-p_castle_44|盗贼巢穴 (Thieves Den)
-p_castle_45|家园·希拉埃斯 (Hiraeth)
-p_castle_46|废弃盐矿 (Salt Mine)
-p_castle_47|萨 马 拉 堡　
-p_castle_48|巴 拉 达 克 堡　
 p_village_1|叶 瑞 阁　
 p_village_2|比 格 伦　
 p_village_3|阿 兹 哥 德　
@@ -160,41 +149,27 @@ p_village_87|乌 迪 尼 拉 德　
 p_village_88|图 尔 布 克　
 p_village_89|阿 乎 恩　
 p_village_90|加 米 奇　
-p_village_91|绿陨石旷野 (Green Meteorite)
-p_village_92|陨落反英雄古战场 (Fallen Antihero)
-p_village_93|厄舍庄园林地 (Usherwood Estate)
-p_village_94|喷血池与拉弥亚洞窟 (Bloodfountain & Cave)
-p_village_95|塔 姆 努　
-p_village_96|哈 巴　
-p_village_97|色 库 腾　
-p_village_98|马 维 提　
-p_village_99|费 沙 拉　
-p_village_100|奇 巴 伊　
-p_village_101|乌 兹 汗　
-p_village_102|什 巴 · 祖 默　
-p_village_103|米 加 耶 特　
-p_village_104|塔 居 纳 特　
-p_village_105|阿 波　
-p_village_106|哈 瓦 哈　
-p_village_107|乌 丽 亚　
-p_village_108|米 特 · 努 恩　
-p_village_109|提 里 姆 萨　
-p_village_110|鲁 什 戴 尔　
-p_salt_mine|盐 矿　
-p_four_ways_inn|四 方 客 栈　
+p_salt_mine|梅 尔 策 尔 盐 坑　
+p_four_ways_inn|埃 尔 多 拉 多 客 栈　
+p_barter_town|人 群 集 市　
+p_sherwood|厄 舍 府　
+p_sherwood2|失 窃 之 信　
+p_ivorytemple|不 安 的 山 谷　
+p_homestead|奥 伯 湖　
+p_greenmeteorite|旷 野　
+p_spiritcircle|巨 石 阵　
+p_deadantihero|陨 落 的 反 英 雄　
 p_test_scene|测 试 场 景　
 p_battlefields|战 场　
 p_dhorak_keep|多 拉 克 要 塞　
 p_training_ground|训 练 场　
-p_training_ground_1|训 练 场　
-p_training_ground_2|训 练 场　
-p_training_ground_3|训 练 场　
-p_training_ground_4|训 练 场　
-p_training_ground_5|训 练 场　
+p_training_ground_1|旧 石 刑 场　
+p_training_ground_2|旧 车 裂 场　
+p_training_ground_3|旧 绞 刑 场　
+p_training_ground_4|旧 火 刑 场　
+p_training_ground_5|旧 溺 刑 场　
 p_steppe_bandit_spawn_point|草 原　
-p_taiga_bandit_spawn_point|雪 原　
 p_forest_bandit_spawn_point|森 林　
 p_mountain_bandit_spawn_point|高 地　
 p_sea_raider_spawn_point_1|海 岸　
 p_sea_raider_spawn_point_2|海 岸　
-p_desert_bandit_spawn_point|沙 漠　

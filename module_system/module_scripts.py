@@ -230,7 +230,7 @@ scripts = [
 	  (call_script, "script_initialize_trade_routes"),
 	  (call_script, "script_initialize_town_arena_info"),
       #start some tournaments
-      (try_for_range, ":town_no", towns_begin, towns_end),
+      (try_for_range, ":town_no", "p_town_1", "p_town_19"),
         (store_random_in_range, ":rand", 0, 100),
         (lt, ":rand", 20),
         (store_random_in_range, ":random_days", 12, 15),
@@ -353,9 +353,6 @@ scripts = [
       (party_set_slot,"p_castle_35", slot_center_siege_with_belfry, 1),
       (party_set_slot,"p_castle_38", slot_center_siege_with_belfry, 1),
       (party_set_slot,"p_castle_40", slot_center_siege_with_belfry, 1),
-      (party_set_slot,"p_castle_41", slot_center_siege_with_belfry, 1),
-      (party_set_slot,"p_castle_42", slot_center_siege_with_belfry, 1),
-      (party_set_slot,"p_castle_43", slot_center_siege_with_belfry, 1),
 
 	  # Villages characters
       (try_for_range, ":village_no", villages_begin, villages_end),
@@ -501,16 +498,13 @@ scripts = [
 	  (call_script, "script_give_center_to_faction_aux", "p_town_17", "fac_kingdom_3"),
 	  (call_script, "script_give_center_to_faction_aux", "p_town_18", "fac_kingdom_3"),
 	  (call_script, "script_give_center_to_faction_aux", "p_town_19", "fac_kingdom_6"),
-	  (call_script, "script_give_center_to_faction_aux", "p_town_20", "fac_kingdom_6"),
-	  (call_script, "script_give_center_to_faction_aux", "p_town_21", "fac_kingdom_6"),
-	  (call_script, "script_give_center_to_faction_aux", "p_town_22", "fac_kingdom_6"),
 	  
       (call_script, "script_give_center_to_faction_aux", "p_castle_1", "fac_kingdom_5"),
       (call_script, "script_give_center_to_faction_aux", "p_castle_2", "fac_kingdom_3"),
       (call_script, "script_give_center_to_faction_aux", "p_castle_3", "fac_kingdom_2"),
       (call_script, "script_give_center_to_faction_aux", "p_castle_4", "fac_kingdom_2"),
       (call_script, "script_give_center_to_faction_aux", "p_castle_5", "fac_kingdom_4"),
-      (call_script, "script_give_center_to_faction_aux", "p_castle_6", "fac_kingdom_1"),
+      (call_script, "script_give_center_to_faction_aux", "p_castle_6", "fac_kingdom_2"),
       (call_script, "script_give_center_to_faction_aux", "p_castle_7", "fac_kingdom_3"),
       (call_script, "script_give_center_to_faction_aux", "p_castle_8", "fac_kingdom_2"),
       (call_script, "script_give_center_to_faction_aux", "p_castle_9", "fac_kingdom_5"),
@@ -552,15 +546,6 @@ scripts = [
       (call_script, "script_give_center_to_faction_aux", "p_castle_39", "fac_kingdom_2"),
       (call_script, "script_give_center_to_faction_aux", "p_castle_40", "fac_kingdom_3"),
       
-      (call_script, "script_give_center_to_faction_aux", "p_castle_41", "fac_kingdom_6"),
-      (call_script, "script_give_center_to_faction_aux", "p_castle_42", "fac_kingdom_6"),
-      (call_script, "script_give_center_to_faction_aux", "p_castle_43", "fac_kingdom_6"),
-      (call_script, "script_give_center_to_faction_aux", "p_castle_44", "fac_kingdom_6"),
-      (call_script, "script_give_center_to_faction_aux", "p_castle_45", "fac_kingdom_6"),
-      (call_script, "script_give_center_to_faction_aux", "p_castle_46", "fac_kingdom_6"),
-      (call_script, "script_give_center_to_faction_aux", "p_castle_47", "fac_kingdom_6"),
-      (call_script, "script_give_center_to_faction_aux", "p_castle_48", "fac_kingdom_6"),
-      
 
 	  #Now give towns to great lords
       (call_script, "script_give_center_to_lord", "p_town_1",  "trp_kingdom_4_lord", 0),
@@ -585,9 +570,6 @@ scripts = [
       (call_script, "script_give_center_to_lord", "p_town_18", "trp_knight_3_3", 0),	  
 	  
       (call_script, "script_give_center_to_lord", "p_town_19", "trp_kingdom_6_lord", 0),
-      (call_script, "script_give_center_to_lord", "p_town_20", "trp_knight_6_1", 0), 
-      (call_script, "script_give_center_to_lord", "p_town_21", "trp_knight_6_2", 0),
-      (call_script, "script_give_center_to_lord", "p_town_22", "trp_knight_6_3", 0),	  
 
       # Give family castles to certain nobles.
       (call_script, "script_give_center_to_lord", "p_castle_29", "trp_knight_2_10", 0), #Nelag_Castle
@@ -609,15 +591,16 @@ scripts = [
 	  (party_set_slot, "p_castle_10", slot_center_ex_faction, "fac_kingdom_2"), #vaegirs claim nord-held alburq
 	  (party_set_slot, "p_castle_13", slot_center_ex_faction, "fac_kingdom_4"), #nords claim swadian-held kelredan
 	  (party_set_slot, "p_castle_15", slot_center_ex_faction, "fac_kingdom_1"), #swadians claim rhodok-held ergelon
-	  (party_set_slot, "p_castle_46", slot_center_ex_faction, "fac_kingdom_5"), #rhodoks claim sarranid-held weyyah
-	  (party_set_slot, "p_castle_40", slot_center_ex_faction, "fac_kingdom_6"), #sarranids claim khergit-held uhhun
 	  (party_set_slot, "p_town_11",   slot_center_ex_faction, "fac_kingdom_3"), #Khergits claim vaegir-held curaw
 	  
 	  #Swadians, being in the middle, will have additional claims on two of their neighhbors
-	  (party_set_slot, "p_castle_15", slot_center_ex_faction, "fac_kingdom_1"), #swadians claim vaegir-held tilbault
+	  (party_set_slot, "p_castle_6",  slot_center_ex_faction, "fac_kingdom_1"), #swadians claim vaegir-held tilbault
 	  (party_set_slot, "p_castle_22", slot_center_ex_faction, "fac_kingdom_1"), #swadians claim khergit-held unuzdaq	  	  	  	  
 	  
       (call_script, "script_update_village_market_towns"),	  
+
+      # Keep The Veil (fac_kingdom_6) dormant until awakened (p_town_19 activated)
+      (faction_set_slot, "fac_kingdom_6", slot_faction_state, sfs_inactive),
 
 	  #this should come after assignment of territorial grievances
       (try_for_range, ":unused", 0, 70),
@@ -710,6 +693,7 @@ scripts = [
         (party_set_slot, ":center_no", slot_party_food_store, ":food_store_limit"),
 
         #create lord parties
+        (party_is_active, ":center_no"),
         (party_get_slot, ":center_lord", ":center_no", slot_town_lord),
         (ge, ":center_lord", 1),
         (troop_slot_eq, ":center_lord", slot_troop_leaded_party, 0),
@@ -5967,14 +5951,13 @@ scripts = [
       (call_script, "script_set_trade_route_between_centers", "p_town_2", "p_town_11"), #Tihr - Curaw      
       (call_script, "script_set_trade_route_between_centers", "p_town_2", "p_town_16"), #Thir - Dhirim
 
-	  #VELUCA - 8 Routes
+	  #VELUCA - 7 Routes
       (call_script, "script_set_trade_route_between_centers", "p_town_3", "p_town_7"), #Veluca- Uxkhal
       (call_script, "script_set_trade_route_between_centers", "p_town_3", "p_town_5"), #Veluca - Jelkala
       (call_script, "script_set_trade_route_between_centers", "p_town_3", "p_town_15"), #Veluca - Yalen
       (call_script, "script_set_trade_route_between_centers", "p_town_3", "p_town_16"), #Veluca - Dhirim
       (call_script, "script_set_trade_route_between_centers", "p_town_3", "p_town_14"), #Veluca - Halmar
       (call_script, "script_set_trade_route_between_centers", "p_town_3", "p_town_4"), #Veluca - Suno
-      (call_script, "script_set_trade_route_between_centers", "p_town_3", "p_town_19"), #Veluca - Shariz
       (call_script, "script_set_trade_route_between_centers", "p_town_3", "p_town_6"), #Veluca - Praven
 
 	  #SUNO - 11 routes
@@ -5988,12 +5971,11 @@ scripts = [
       (call_script, "script_set_trade_route_between_centers", "p_town_4", "p_town_5"), #Suno - Jelkala
       (call_script, "script_set_trade_route_between_centers", "p_town_4", "p_town_15"), #Suno - Yalen
 
-	  #JELKALA - 6 ROUTES
+	  #JELKALA - 5 ROUTES
       #Veluca, Suno
       (call_script, "script_set_trade_route_between_centers", "p_town_5", "p_town_15"), #Jelkala - Yalen
       (call_script, "script_set_trade_route_between_centers", "p_town_5", "p_town_6"), #Jelkala - Praven
       (call_script, "script_set_trade_route_between_centers", "p_town_5", "p_town_7"), #Jelkala - Uxkhal
-      (call_script, "script_set_trade_route_between_centers", "p_town_5", "p_town_19"), #Jelkala - Shariz
 	  
 	  #PRAVEN - 7 ROUTES
 	  #Tihr, Veluca, Suno, Jelkala
@@ -6001,11 +5983,10 @@ scripts = [
       (call_script, "script_set_trade_route_between_centers", "p_town_6", "p_town_15"), #Praven - Yalen
       (call_script, "script_set_trade_route_between_centers", "p_town_6", "p_town_16"), #Praven - Dhirim
 
-	  #UXKHAL - 9 Routes
+	  #UXKHAL - 8 Routes
 	  #Sargoth, Tihr, Suno, Jelkala, Praven 
       (call_script, "script_set_trade_route_between_centers", "p_town_7", "p_town_15"), #Yalen
       (call_script, "script_set_trade_route_between_centers", "p_town_7", "p_town_16"), #Dhirim
-      (call_script, "script_set_trade_route_between_centers", "p_town_7", "p_town_19"), #Shariz
       (call_script, "script_set_trade_route_between_centers", "p_town_7", "p_town_14"), #Halmar
 
 	  #REYVADIN - 9 Routes
@@ -6028,14 +6009,11 @@ scripts = [
       (call_script, "script_set_trade_route_between_centers", "p_town_9", "p_town_16"), #Dhirim
       (call_script, "script_set_trade_route_between_centers", "p_town_9", "p_town_18"), #Narra
 
-	  #TULGA - 7 Routes
+	  #TULGA - 4 Routes
 	  #Khudan
       (call_script, "script_set_trade_route_between_centers", "p_town_10", "p_town_17"), #Ichamur
       (call_script, "script_set_trade_route_between_centers", "p_town_10", "p_town_18"), #Narra
-      (call_script, "script_set_trade_route_between_centers", "p_town_10", "p_town_22"), #Bariyye
-      (call_script, "script_set_trade_route_between_centers", "p_town_10", "p_town_21"), #Ahmerrad
       (call_script, "script_set_trade_route_between_centers", "p_town_10", "p_town_14"), #Halmar
-      (call_script, "script_set_trade_route_between_centers", "p_town_10", "p_town_20"), #Durquba
 
 	  #CURAW - 9 Routes
 	  #Khudan, Reyvadin, Sargoth, Suno
@@ -6053,52 +6031,25 @@ scripts = [
 	  #Sargoth, Reyvadin, Khudan, Curaw, Wercheg
       (call_script, "script_set_trade_route_between_centers", "p_town_13", "p_town_17"), #Ichamur
 
-	  #HALMAR- 11 Routes 
+	  #HALMAR- 7 Routes 
 	  #Veluca, Uxkhal, Tulga, Curaw
       (call_script, "script_set_trade_route_between_centers", "p_town_14", "p_town_17"), #Ichamur
       (call_script, "script_set_trade_route_between_centers", "p_town_14", "p_town_18"), #Narra
-      (call_script, "script_set_trade_route_between_centers", "p_town_14", "p_town_21"), #Ahmerrad
-      (call_script, "script_set_trade_route_between_centers", "p_town_14", "p_town_22"), #Bariyye
-      (call_script, "script_set_trade_route_between_centers", "p_town_14", "p_town_20"), #Durquba
-      (call_script, "script_set_trade_route_between_centers", "p_town_14", "p_town_19"), #Shariz
       (call_script, "script_set_trade_route_between_centers", "p_town_14", "p_town_16"), #Dhirim
 
 	  #YALEN - 7 Routes
 	  #Sargoth, Tihr, Veluca, Suno, Jelkala, Praven, Uxkhal
 	  
-	  #DHIRIM - 13 Routes
+	  #DHIRIM - 11 Routes
 	  #Sargoth, Thir, Veluca, Suno, Praven, Uxkhal, Reyvadin, Khudan, Curaw, Halmar
       (call_script, "script_set_trade_route_between_centers", "p_town_16", "p_town_18"), #Narra
-      (call_script, "script_set_trade_route_between_centers", "p_town_16", "p_town_20"), #Durquba
-      (call_script, "script_set_trade_route_between_centers", "p_town_16", "p_town_19"), #Shariz
 	  
 	  #ICHAMUR - 7 Routes
       #Reyvadin, Khudan, Tulga, Curaw, Rivacheg, Halmar
       (call_script, "script_set_trade_route_between_centers", "p_town_17", "p_town_18"), #Narra
 
-	  #NARRA - 9 Routes
+	  #NARRA - 6 Routes
       #Reyvadin, Khudan, Tulga, Halmar, Dhirim, Ichamur
-      (call_script, "script_set_trade_route_between_centers", "p_town_18", "p_town_20"), #Durquba
-      (call_script, "script_set_trade_route_between_centers", "p_town_18", "p_town_21"), #Ahmerrad
-      (call_script, "script_set_trade_route_between_centers", "p_town_18", "p_town_22"), #Bariyye
-	  
-	  #SHARIZ - 8 Routes
-      #Veluca, Jelkala, Uxkhal, Halmar, Dhirim
-      (call_script, "script_set_trade_route_between_centers", "p_town_19", "p_town_20"), #Durquba
-      (call_script, "script_set_trade_route_between_centers", "p_town_19", "p_town_21"), #Ahmerrad
-      (call_script, "script_set_trade_route_between_centers", "p_town_19", "p_town_22"), #Bariyye
-	  
-	  #DURQUBA - 7 Routes
-      #Tulga, Halmar, Dhirim, Narra, Shariz
-      (call_script, "script_set_trade_route_between_centers", "p_town_20", "p_town_21"), #Ahmerrad
-      (call_script, "script_set_trade_route_between_centers", "p_town_20", "p_town_22"), #Bariyye
-
-	  #AHMERRAD - 6 Routes
-      #Tulga, Halmar, Narra, Shariz, Durquba
-      (call_script, "script_set_trade_route_between_centers", "p_town_21", "p_town_22"), #Bariyye
-
-	  #BARIYYE - 6 Routes
-      #Tulga, Halmar, Narra, Shariz, Durquba, Ahmerrad
 	]),
 	
 	
@@ -6648,27 +6599,6 @@ scripts = [
       (party_set_slot,"p_town_19", slot_town_arena_melee_2_team_size,   4),
       (party_set_slot,"p_town_19", slot_town_arena_melee_3_num_teams,   4),
       (party_set_slot,"p_town_19", slot_town_arena_melee_3_team_size,   6),
-
-      (party_set_slot,"p_town_20", slot_town_arena_melee_1_num_teams,   4),
-      (party_set_slot,"p_town_20", slot_town_arena_melee_1_team_size,   2),
-      (party_set_slot,"p_town_20", slot_town_arena_melee_2_num_teams,   4),
-      (party_set_slot,"p_town_20", slot_town_arena_melee_2_team_size,   4),
-      (party_set_slot,"p_town_20", slot_town_arena_melee_3_num_teams,   4),
-      (party_set_slot,"p_town_20", slot_town_arena_melee_3_team_size,   6),
-
-      (party_set_slot,"p_town_21", slot_town_arena_melee_1_num_teams,   3),
-      (party_set_slot,"p_town_21", slot_town_arena_melee_1_team_size,   3),
-      (party_set_slot,"p_town_21", slot_town_arena_melee_2_num_teams,   2),
-      (party_set_slot,"p_town_21", slot_town_arena_melee_2_team_size,   6),
-      (party_set_slot,"p_town_21", slot_town_arena_melee_3_num_teams,   2),
-      (party_set_slot,"p_town_21", slot_town_arena_melee_3_team_size,   8),
-
-      (party_set_slot,"p_town_22", slot_town_arena_melee_1_num_teams,   4),
-      (party_set_slot,"p_town_22", slot_town_arena_melee_1_team_size,   3),
-      (party_set_slot,"p_town_22", slot_town_arena_melee_2_num_teams,   3),
-      (party_set_slot,"p_town_22", slot_town_arena_melee_2_team_size,   4),
-      (party_set_slot,"p_town_22", slot_town_arena_melee_3_num_teams,   2),
-      (party_set_slot,"p_town_22", slot_town_arena_melee_3_team_size,   6),
 	]),	
 
 	("initialize_banner_info",	
@@ -6945,60 +6875,9 @@ scripts = [
 	#Narra (wool cloth, oil)
 	(party_set_slot, "p_town_18", slot_center_wool_looms, 35), 	    
 	(party_set_slot, "p_town_18", slot_center_olive_presses, 10), 	
-	  
-	#Shariz (leatherwork, smoked fish, oil)
-	(party_set_slot, "p_town_19", slot_center_tanneries, 5), 	    
-	(party_set_slot, "p_town_19", slot_center_breweries, 0), 	    #no alcohol (ale) in arabic region
-	(party_set_slot, "p_town_19", slot_center_wine_presses, 0), 	#no alcohol (wine) in arabic region
-	(party_set_slot, "p_town_19", slot_center_fishing_fleet, 5), 	
-	(party_set_slot, "p_town_19", slot_center_olive_presses, 5), 	
-	#also produces 50 spice
-
-	#Darquba (linen, pottery, oil)
-	(party_set_slot, "p_town_20", slot_center_breweries, 0), 	    #no alcohol (ale) in arabic region
-	(party_set_slot, "p_town_20", slot_center_wine_presses, 0), 	#no alcohol (wine) in arabic region
-	(party_set_slot, "p_town_20", slot_center_linen_looms, 15), 
-	(party_set_slot, "p_town_20", slot_center_pottery_kilns, 12),	
-	(party_set_slot, "p_town_19", slot_center_olive_presses, 3), 		
-
-	#Ahmerrad (pottery, salt)
-	(party_set_slot, "p_town_21", slot_center_breweries, 0), 	    #no alcohol (ale) in arabic region
-	(party_set_slot, "p_town_21", slot_center_wine_presses, 0), 	#no alcohol (wine) in arabic region
-	(party_set_slot, "p_town_21", slot_center_pottery_kilns, 24),	
-	(party_set_slot, "p_town_21", slot_center_salt_pans, 1),
-	  
-	#Bariyye (salt, pottery, spice)	
-	(party_set_slot, "p_town_22", slot_center_breweries, 0), 	    #no alcohol (ale) in arabic region
-	(party_set_slot, "p_town_22", slot_center_wine_presses, 0), 	#no alcohol (wine) in arabic region	
-	(party_set_slot, "p_town_22", slot_center_pottery_kilns, 12),		
-	(party_set_slot, "p_town_22", slot_center_salt_pans, 2), 		
-	#also produces 50 spice
 	
     (try_for_range, ":village_no", villages_begin, villages_end),
-      (try_begin),
-	    (this_or_next|eq, ":village_no", "p_village_93"), #mazigh
-		(this_or_next|eq, ":village_no", "p_village_94"), #sekhtem
-		(this_or_next|eq, ":village_no", "p_village_95"), #qalyut
-		(this_or_next|eq, ":village_no", "p_village_96"), #tilimsal
-		(this_or_next|eq, ":village_no", "p_village_97"), #shibal zumr
-		(this_or_next|eq, ":village_no", "p_village_102"), #tamnuh
-		(this_or_next|eq, ":village_no", "p_village_109"), #habba
-		(this_or_next|eq, ":village_no", "p_village_98"), #mawiti
-		(this_or_next|eq, ":village_no", "p_village_103"), #mijayet
-		(this_or_next|eq, ":village_no", "p_village_105"), #aab
-		(this_or_next|eq, ":village_no", "p_village_99"), #fishara
-		(this_or_next|eq, ":village_no", "p_village_100"), #iqbayl
-		(this_or_next|eq, ":village_no", "p_village_107"), #unriya
-		(this_or_next|eq, ":village_no", "p_village_101"), #uzgha
-		(this_or_next|eq, ":village_no", "p_village_104"), #tazjunat
-        (this_or_next|eq, ":village_no", "p_village_110"), #rushdigh
-		(this_or_next|eq, ":village_no", "p_village_108"), #mit nun
-		(eq, ":village_no", "p_village_92"), #dhibbain
-
-		(assign, ":village_is_at_desert", 1),
-	  (else_try),
-		(assign, ":village_is_at_desert", 0),
-	  (try_end),
+      (assign, ":village_is_at_desert", 0),
 
       (store_random_in_range, ":random_cattle", 20, 100),
 	  (try_begin),
@@ -7186,37 +7065,6 @@ scripts = [
         (party_set_slot, ":village_no", slot_center_iron_deposits, 3),
 		(party_set_slot, ":village_no", slot_center_apiaries, 8),
 		(party_set_slot, ":village_no", slot_center_acres_flax, 4000),
-			
-      #Shariz (village productions : Ayn Assuadi, Dhibbain, Qalyut, Tilimsal and Rushdigh)
-      (else_try),
-        (party_slot_eq, ":village_no", slot_village_market_town, "p_town_19"), 
-        (party_set_slot, ":village_no", slot_center_acres_grain, 6000), #low grain (partially desert)
-        (party_set_slot, ":village_no", slot_center_acres_flax, 2000),
-        (party_set_slot, ":village_no", slot_center_acres_olives, 3000),
-        (party_set_slot, ":village_no", slot_center_acres_dates, 5000),									
-
-      #Durquba (village productions : Tamnuh and Sekhtem)
-      (else_try),
-        (party_slot_eq, ":village_no", slot_village_market_town, "p_town_20"), 
-        (party_set_slot, ":village_no", slot_center_acres_grain, 3000), #low grain (heavy desert)
-        (party_set_slot, ":village_no", slot_center_acres_dates, 10000),
-        (party_set_slot, ":village_no", slot_center_salt_pans, 1),									
-			
-      #Ahmerrad (village productions : Mawiti, Uzgha and Mijayet)
-      (else_try),
-        (party_slot_eq, ":village_no", slot_village_market_town, "p_town_21"), 
-        (party_set_slot, ":village_no", slot_center_acres_grain, 3000), #low grain (heavy desert)
-        (party_set_slot, ":village_no", slot_center_acres_dates, 5000),
-		(party_set_slot, ":village_no", slot_center_kirmiz_farms, 1500),
-
-      #Bariyye (village productions : Fishara and Iqbayl)
-      (else_try),
-        (party_slot_eq, ":village_no", slot_village_market_town, "p_town_22"), 
-        (party_set_slot, ":village_no", slot_center_acres_grain, 2000), #low grain (heavy desert)
-        (party_set_slot, ":village_no", slot_center_acres_flax, 2000),
-        (party_set_slot, ":village_no", slot_center_acres_dates, 10000),
-        (party_set_slot, ":village_no", slot_center_salt_pans, 1),
-        (party_set_slot, ":village_no", slot_center_kirmiz_farms, 1500),
 						
       (try_end),
 	(try_end),
@@ -14642,20 +14490,12 @@ scripts = [
 				(eq, ":center_no", "p_town_17"), #Ichamur
 				(assign, ":base_production", 50),
 			(else_try),
-				(eq, ":center_no", "p_town_19"), #Shariz
-				(assign, ":base_production", 50),
-			(else_try),
-				(eq, ":center_no", "p_town_22"), #Bariyye
-				(assign, ":base_production", 50),
-			(else_try),
 				(this_or_next|eq, ":center_no", "p_village_11"), #Dusturil (village of Tulga)
 				(eq, ":center_no", "p_village_25"), #Dashbigha (village of Tulga)
 				(assign, ":base_production", 50),
 			(else_try),
 				(this_or_next|eq, ":center_no", "p_village_37"), #Ada Kulun (village of Ichlamur)
-				(this_or_next|eq, ":center_no", "p_village_42"), #Dirigh Aban (village of Ichlamur)
-				(this_or_next|eq, ":center_no", "p_village_99"), #Fishara (village of Bariyye)
-				(eq, ":center_no", "p_village_100"), #Iqbayl (village of Bariyye)
+				(eq, ":center_no", "p_village_42"), #Dirigh Aban (village of Ichlamur)
 				(assign, ":base_production", 25),
 			(try_end),	
 		(try_end),
@@ -14739,11 +14579,6 @@ scripts = [
 
 		(assign, ":consumer_consumption", 0),
 		(try_begin),
-			(this_or_next|is_between, ":center_no", "p_town_19", "p_castle_1"),		
-				(ge, ":center_no", "p_village_91"),
-			(item_slot_ge, ":cur_good", slot_item_desert_demand, 0), #Otherwise use rural or urban
-			(item_get_slot, ":consumer_consumption", ":cur_good", slot_item_desert_demand),
-		(else_try),
 			(is_between, ":center_no", villages_begin, villages_end),
 			(item_get_slot, ":consumer_consumption", ":cur_good", slot_item_rural_demand),
 		(else_try),
@@ -15388,7 +15223,7 @@ scripts = [
             #bandits or deserters won and captured companion. So place it randomly in a town's tavern.
             (assign, ":end_condition", 1000),
             (try_for_range, ":unused", 0, ":end_condition"),
-              (store_random_in_range, ":town_no", towns_begin, towns_end),
+              (store_random_in_range, ":town_no", "p_town_1", "p_town_19"),
               (neg|troop_slot_eq, ":stack_troop", slot_troop_home, ":town_no"),
               (neg|troop_slot_eq, ":stack_troop", slot_troop_first_encountered, ":town_no"),
               (assign, ":end_condition", -1),
@@ -17372,6 +17207,7 @@ scripts = [
       # First count num matching towns
       (assign, ":no_towns", 0),
       (try_for_range,":cur_town", towns_begin, towns_end),
+        (party_is_active, ":cur_town"),
         (store_faction_of_party, ":cur_faction", ":cur_town"),
         (store_relation,":reln", ":cur_faction", ":faction_no"),
         (ge, ":reln", 0),
@@ -17382,6 +17218,7 @@ scripts = [
       (assign, ":no_towns", 0),
       (try_for_range,":cur_town", towns_begin, towns_end),
         (eq, ":result", -1),
+        (party_is_active, ":cur_town"),
         (store_faction_of_party, ":cur_faction", ":cur_town"),
         (store_relation,":reln", ":cur_faction", ":faction_no"),
         (ge, ":reln", 0),
@@ -17409,6 +17246,7 @@ scripts = [
       (try_for_range, ":cur_slot", slot_town_trade_routes_begin, slot_town_trade_routes_end),
         (party_get_slot, ":cur_town", ":town_no", ":cur_slot"),
         (gt, ":cur_town", 0),
+        (party_is_active, ":cur_town"),
         (store_faction_of_party, ":cur_faction", ":cur_town"),
         (store_relation, ":reln", ":cur_faction", ":faction_no"),
         (ge, ":reln", 0),
@@ -17420,6 +17258,7 @@ scripts = [
         (eq, ":result", -1),
         (party_get_slot, ":cur_town", ":town_no", ":cur_slot"),
         (gt, ":cur_town", 0),
+        (party_is_active, ":cur_town"),
         (store_faction_of_party, ":cur_faction", ":cur_town"),
         (store_relation, ":reln", ":cur_faction", ":faction_no"),
         (ge, ":reln", 0),
@@ -22154,11 +21993,6 @@ scripts = [
           (assign, ":normal_village_icon", "icon_village_snow_a"),  
           (assign, ":burnt_village_icon", "icon_village_snow_burnt_a"), 
           (assign, ":deserted_village_icon", "icon_village_snow_deserted_a"), 
-        (else_try), 
-          (is_between, ":village_no", "p_village_91", "p_salt_mine"), #Ayn Assuadi through Rushdigh 
-          (assign, ":normal_village_icon", "icon_village_c"),  
-          (assign, ":burnt_village_icon", "icon_village_burnt_c"), 
-          (assign, ":deserted_village_icon", "icon_village_deserted_c"), 
         (else_try), 
           (assign, ":normal_village_icon", "icon_village_a"), 
           (assign, ":burnt_village_icon", "icon_village_burnt_a"), 
@@ -31385,7 +31219,7 @@ scripts = [
               (is_between, ":party_no", towns_begin, towns_end),
               (troop_set_slot, ":cur_troop_id", slot_troop_cur_center, ":party_no"),
             (else_try),
-              (store_random_in_range, ":random_town_no", towns_begin, towns_end),       
+              (store_random_in_range, ":random_town_no", "p_town_1", "p_town_19"),       
               (troop_set_slot, ":cur_troop_id", slot_troop_cur_center, ":random_town_no"),
             (try_end),  
           (try_end),
@@ -31971,7 +31805,7 @@ scripts = [
         
         (neg|troop_slot_ge, ":troop_no", slot_troop_prisoner_of_party, 0),
         
-        (store_random_in_range, ":town_no", towns_begin, towns_end),
+        (store_random_in_range, ":town_no", "p_town_1", "p_town_19"),
         (try_begin),
           (neg|troop_slot_eq, ":troop_no", slot_troop_home, ":town_no"),
           (neg|troop_slot_eq, ":troop_no", slot_troop_first_encountered, ":town_no"),
@@ -31995,7 +31829,7 @@ scripts = [
      (try_end),
      
      (try_for_range, ":troop_no", ransom_brokers_begin, ransom_brokers_end),
-       (store_random_in_range, ":town_no", towns_begin, towns_end),
+       (store_random_in_range, ":town_no", "p_town_1", "p_town_19"),
        (party_set_slot, ":town_no", slot_center_ransom_broker, ":troop_no"),
      (try_end),
 
@@ -32011,7 +31845,7 @@ scripts = [
      (try_end),
      
      (try_for_range, ":troop_no", tavern_travelers_begin, tavern_travelers_end),
-       (store_random_in_range, ":town_no", towns_begin, towns_end),
+       (store_random_in_range, ":town_no", "p_town_1", "p_town_19"),
        (party_set_slot, ":town_no", slot_center_tavern_traveler, ":troop_no"),
        (assign, ":end_cond", 15),
        (try_for_range, ":unused", 0, ":end_cond"),
@@ -32103,7 +31937,7 @@ scripts = [
      (try_end),
      
      (try_for_range, ":troop_no", tavern_booksellers_begin, tavern_booksellers_end),
-       (store_random_in_range, ":town_no", towns_begin, towns_end),
+       (store_random_in_range, ":town_no", "p_town_1", "p_town_19"),
        (party_set_slot, ":town_no", slot_center_tavern_bookseller, ":troop_no"),
      (try_end),
 	 
@@ -32120,7 +31954,7 @@ scripts = [
      (try_end),
      
      (try_for_range, ":troop_no", tavern_minstrels_begin, tavern_minstrels_end),
-       (store_random_in_range, ":town_no", towns_begin, towns_end),
+       (store_random_in_range, ":town_no", "p_town_1", "p_town_19"),
        (party_set_slot, ":town_no", slot_center_tavern_minstrel, ":troop_no"),
 	   (try_begin),
 		(eq, "$cheat_mode", 1),
@@ -32136,10 +31970,10 @@ scripts = [
  
   ("update_other_taverngoers", 
   [
-	(store_random_in_range, ":fight_promoter_tavern", towns_begin, towns_end),
+	(store_random_in_range, ":fight_promoter_tavern", "p_town_1", "p_town_19"),
 	(troop_set_slot, "trp_fight_promoter", slot_troop_cur_center, ":fight_promoter_tavern"),
 	
-	(store_random_in_range, ":belligerent_drunk_tavern", towns_begin, towns_end),
+	(store_random_in_range, ":belligerent_drunk_tavern", "p_town_1", "p_town_19"),
 	(troop_set_slot, "trp_belligerent_drunk", slot_troop_cur_center, ":belligerent_drunk_tavern"),	
 	]), 
 	
@@ -33496,18 +33330,14 @@ scripts = [
 	 (try_end),
 	 
 	 (party_template_set_slot, "pt_steppe_bandits", slot_party_template_lair_type, "pt_steppe_bandit_lair"),
-	 (party_template_set_slot, "pt_taiga_bandits", slot_party_template_lair_type, "pt_taiga_bandit_lair"),
 	 (party_template_set_slot, "pt_mountain_bandits", slot_party_template_lair_type, "pt_mountain_bandit_lair"),
 	 (party_template_set_slot, "pt_forest_bandits", slot_party_template_lair_type, "pt_forest_bandit_lair"),
 	 (party_template_set_slot, "pt_sea_raiders", slot_party_template_lair_type, "pt_sea_raider_lair"),
-	 (party_template_set_slot, "pt_desert_bandits", slot_party_template_lair_type, "pt_desert_bandit_lair"),
 	
 	 (party_template_set_slot, "pt_steppe_bandits", slot_party_template_lair_spawnpoint, "p_steppe_bandit_spawn_point"),
-	 (party_template_set_slot, "pt_taiga_bandits", slot_party_template_lair_spawnpoint, "p_taiga_bandit_spawn_point"),
 	 (party_template_set_slot, "pt_mountain_bandits", slot_party_template_lair_spawnpoint, "p_mountain_bandit_spawn_point"),
 	 (party_template_set_slot, "pt_forest_bandits", slot_party_template_lair_spawnpoint, "p_forest_bandit_spawn_point"),
 	 (party_template_set_slot, "pt_sea_raiders", slot_party_template_lair_spawnpoint, "p_sea_raider_spawn_point_1"),
-	 (party_template_set_slot, "pt_desert_bandits", slot_party_template_lair_spawnpoint, "p_desert_bandit_spawn_point"),
 		
      (try_begin),
        (store_num_parties_of_template, ":num_parties", "pt_mountain_bandits"),
@@ -33540,22 +33370,6 @@ scripts = [
        (val_add,":spawn_point","p_steppe_bandit_spawn_point"),
        (set_spawn_radius, 25),
        (spawn_around_party,":spawn_point","pt_steppe_bandits"),
-     (try_end),
-     (try_begin),
-       (store_num_parties_of_template, ":num_parties", "pt_taiga_bandits"),
-       (lt,":num_parties",16), #was 14 at mount&blade, 18 in warband, 16 last decision
-       (store_random,":spawn_point",num_taiga_bandit_spawn_points),
-       (val_add,":spawn_point","p_taiga_bandit_spawn_point"),
-       (set_spawn_radius, 25),
-       (spawn_around_party,":spawn_point","pt_taiga_bandits"),
-     (try_end),
-     (try_begin),
-       (store_num_parties_of_template, ":num_parties", "pt_desert_bandits"),
-       (lt,":num_parties",16), #was 14 at mount&blade, 18 in warband, 16 last decision
-       (store_random,":spawn_point",num_desert_bandit_spawn_points),
-       (val_add,":spawn_point","p_desert_bandit_spawn_point"),
-       (set_spawn_radius, 25),
-       (spawn_around_party,":spawn_point","pt_desert_bandits"),
      (try_end),
      (try_begin),
        (store_num_parties_of_template, ":num_parties", "pt_looters"),
@@ -33620,6 +33434,8 @@ scripts = [
 		
 		(party_template_get_slot, ":bandit_lair_template", ":bandit_template", slot_party_template_lair_type),
 		(party_template_get_slot, ":bandit_lair_template_spawnpoint", ":bandit_template", slot_party_template_lair_spawnpoint),
+		(gt, ":bandit_lair_template", 0),
+		(gt, ":bandit_lair_template_spawnpoint", 0),
 	 
 		(set_spawn_radius, 20),
 	 
@@ -52255,8 +52071,8 @@ scripts = [
      (troop_add_item, "trp_player", "itm_inns_bw_canned_fish", 0),
      (troop_equip_items, "trp_player"),
 
-     # Random town on Calradia map, bypass startup quest ambush completely
-     (store_random_in_range, "$g_starting_town", towns_begin, towns_end),
+     # Random mortal town on Aidenn map, bypass startup quest ambush completely
+     (store_random_in_range, "$g_starting_town", "p_town_1", "p_town_19"),
      (assign, "$current_town", "$g_starting_town"),
      (party_relocate_near_party, "p_main_party", "$g_starting_town", 2),
      (party_set_morale, "p_main_party", 100),

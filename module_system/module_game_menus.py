@@ -77,7 +77,7 @@ game_menus = [
       (try_end),
     ],
     [
-      ("town_1",[(eq, "$current_startup_quest_phase", 0),],"join a caravan to Praven, in the Kingdom of Swadia.",
+      ("town_1",[(eq, "$current_startup_quest_phase", 0),],"join a caravan to Toledo, in the Kingdom of Swadia.",
        [
          (assign, "$current_town", "p_town_6"),
          (assign, "$g_starting_town", "$current_town"),
@@ -126,17 +126,6 @@ game_menus = [
 #         (party_relocate_near_party, "p_main_party", "$g_starting_town", 2),
 #         (change_screen_return),
        ]),
-       
-      ("town_6",[(eq, "$current_startup_quest_phase", 0),],"join a caravan to Shariz, in the Sarranid Sultanate.",
-       [
-         (assign, "$current_town", "p_town_19"),
-         (assign, "$g_starting_town", "$current_town"),
-         (assign, "$g_journey_string", "str_journey_to_shariz"),
-		 (jump_to_menu, "mnu_start_phase_2_5"),
-#         (party_relocate_near_party, "p_main_party", "$g_starting_town", 2),
-#         (change_screen_return),
-       ]),
-
 	   
       ("tutorial_cheat",[(eq,1,0)],"{!}CHEAT!",
        [
@@ -7508,12 +7497,7 @@ game_menus = [
 
           (store_div, ":str_id", ":prosperity", 20),
 		  (val_min, ":str_id", 4),
-		  (try_begin),
-			(is_between, "$current_town", "p_village_91", villages_end),
-			(val_add, ":str_id", "str_oasis_village_alt_prosperity_0"),
-		  (else_try),
-			(val_add, ":str_id", "str_village_alt_prosperity_0"),
-		  (try_end),
+		  (val_add, ":str_id", "str_village_alt_prosperity_0"),
 		  
           (str_store_string, s12, ":str_id"),		  		 		  
         (try_end),
@@ -14497,10 +14481,6 @@ game_menus = [
           (eq, "$current_town", "p_town_10"),
           (assign, ":town_merchant", "trp_khergit_merchant"),
           (assign, ":town_room_scene", "scn_town_10_room"),
-        (else_try),  
-          (eq, "$current_town", "p_town_19"),
-          (assign, ":town_merchant", "trp_sarranid_merchant"),
-          (assign, ":town_room_scene", "scn_town_19_room"),
         (try_end),        
           
         (modify_visitors_at_site, ":town_room_scene"),     

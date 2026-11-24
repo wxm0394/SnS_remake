@@ -23,7 +23,17 @@ from inject_srml_stronghold_props import load_id_map, parse_sco, write_sco
 
 # Mapping: dst_lab_scn_id -> src_sns_scn_id
 SCO_DEPLOY_MAP = {
-    # === Town 21 (Ahmerrad -> The Unknown / 冥府死灵之城, full 8 sub-scenes) ===
+    # === Town 19 (The Unknown / 韦尔, SnS 1.011 native K6 capital) ===
+    "town_19_center": "town_19_center",
+    "town_19_castle": "town_19_castle",
+    "town_19_tavern": "town_19_tavern",
+    "town_19_store":  "town_19_store",
+    "town_19_arena":  "town_19_arena",
+    "town_19_prison": "town_19_prison",
+    "town_19_walls":  "town_19_walls",
+    "town_19_alley":  "town_19_alley",
+
+    # === Town 21 (kept as Scene Viewer alias for The Unknown) ===
     "town_21_center": "town_19_center",
     "town_21_castle": "town_19_castle",
     "town_21_tavern": "town_19_tavern",

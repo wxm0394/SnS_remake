@@ -79,8 +79,8 @@ triggers = [
   ],
   [
     (set_spawn_radius, 1),
-    (store_add, ":p_town_22_plus_one", "p_town_22", 1),
-    (store_random_in_range, ":selected_town", "p_town_1", ":p_town_22_plus_one"),
+    # Spawn manhunters around mortal towns (town_1..town_18; exclude hidden off-map town_19 The Unknown)
+    (store_random_in_range, ":selected_town", "p_town_1", "p_town_19"),
     (spawn_around_party, ":selected_town", "pt_manhunters"),
   ]),
 

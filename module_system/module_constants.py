@@ -1567,7 +1567,7 @@ centers_begin = towns_begin
 centers_end   = villages_end
 
 training_grounds_begin   = "p_training_ground_1"
-training_grounds_end     = "p_Bridge_1"
+training_grounds_end     = "p_bridge_1"
 
 scenes_begin = "scn_town_1_center"
 scenes_end = "scn_castle_1_exterior"
@@ -1585,7 +1585,7 @@ vaegir_merc_parties_begin  = "p_town_8_mercs"
 vaegir_merc_parties_end    = "p_zendar"
 
 arena_masters_begin    = "trp_town_1_arena_master"
-arena_masters_end      = "trp_town_1_armorer"
+arena_masters_end      = "trp_town_20_arena_master"
 
 training_gound_trainers_begin    = "trp_trainer_1"
 training_gound_trainers_end      = "trp_ransom_broker_1"
@@ -1603,25 +1603,25 @@ walkers_begin = town_walkers_begin
 walkers_end   = spy_walkers_end
 
 armor_merchants_begin  = "trp_town_1_armorer"
-armor_merchants_end    = "trp_town_1_weaponsmith"
+armor_merchants_end    = "trp_town_20_armorer"
 
 weapon_merchants_begin = "trp_town_1_weaponsmith"
-weapon_merchants_end   = "trp_town_1_tavernkeeper"
+weapon_merchants_end   = "trp_town_20_weaponsmith"
 
 tavernkeepers_begin    = "trp_town_1_tavernkeeper"
-tavernkeepers_end      = "trp_town_1_merchant"
+tavernkeepers_end      = "trp_town_20_tavernkeeper"
 
 goods_merchants_begin  = "trp_town_1_merchant"
-goods_merchants_end    = "trp_town_1_horse_merchant"
+goods_merchants_end    = "trp_town_20_merchant"
 
 horse_merchants_begin  = "trp_town_1_horse_merchant"
-horse_merchants_end    = "trp_town_1_mayor"
+horse_merchants_end    = "trp_town_20_horse_merchant"
 
 mayors_begin           = "trp_town_1_mayor"
-mayors_end             = "trp_village_1_elder"
+mayors_end             = "trp_town_20_mayor"
 
 village_elders_begin   = "trp_village_1_elder"
-village_elders_end     = "trp_merchants_end"
+village_elders_end     = "trp_village_91_elder"
 
 startup_merchants_begin = "trp_swadian_merchant"
 startup_merchants_end = "trp_startup_merchants_end"
