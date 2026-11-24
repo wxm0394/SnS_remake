@@ -537,6 +537,19 @@ def main():
             elif dst_fn in ("scn_town_16_center.sco", "scn_town_16_walls.sco") and "spr_k1b_four_tower_cathedral" in props_lower:
                 filtered_objs, _bam_rm = apply_bamberg_landmarks(dst_fn, filtered_objs, props_lower)
                 print(f"  [Bamberg landmarks -> {dst_fn}] stripped {_bam_rm} clutter/displaced props, placed 4-Tower Cathedral + Bridge Town Hall" + (" + 5 Little Venice Houses + Drudenhaus + Exclusive Lady Justice + 2 Gutenberg Presses" if "center" in dst_fn else ""))
+            elif dst_fn == "scn_town_16_prison.sco" and "spr_k1b_interrogation_table" in props_lower:
+                for pnm, px, py, pz, pyaw in [
+                    ("spr_k1b_interrogation_table",  0.30,  5.70, 0.0, 180.0),
+                    ("spr_light",                    0.30,  5.70, 1.35,  0.0),
+                    ("spr_k1b_gutenberg_press",     -5.15,  8.65, 0.0,  90.0),
+                    ("spr_chair_trunk_b",            0.30,  6.75, 0.0,   0.0),
+                    ("spr_chair_trunk_b",            0.30,  4.45, 0.0, 180.0),
+                    ("spr_k1b_interrogation_table", -12.10, 8.65, 0.0,  90.0),
+                    ("spr_light",                   -12.10, 8.65, 1.35,  0.0),
+                ]:
+                    hit = props_lower[pnm.lower()]
+                    filtered_objs.append(make_sco_prop(hit[0], hit[1], px, py, pz, pyaw))
+                print("  [Bamberg Drudenhaus -> scn_town_16_prison.sco] dressed unique Witch-Trial Interrogation Cell (+7 props)")
             elif dst_fn in ("scn_town_6_castle.sco", "scn_town_6_arena.sco"):
                 before_n = len(filtered_objs)
                 filtered_objs = [

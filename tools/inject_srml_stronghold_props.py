@@ -571,8 +571,6 @@ def main():
                         lab_extra_fixed += 1
             if fn == "scn_town_4_prison.sco" and "spr_k1l_goya_lantern" in props_lower:
                 objs = decorate_town_4_lasalle_prison(objs, props_lower)
-            elif fn == "scn_town_16_prison.sco" and "spr_k1b_interrogation_table" in props_lower:
-                objs = decorate_town_16_bamberg_prison(objs, props_lower)
             write_sco(dst, magic, ver, objs, tail)
             lab_extra_done += 1
 
