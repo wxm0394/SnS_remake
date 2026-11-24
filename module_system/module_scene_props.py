@@ -3217,7 +3217,7 @@ scene_props = [
   ("clipper_steamer", 0, "clipper_steamer", "bo_clipper_steamer", []),
   ("coal_hopper", 0, "coal_hopper", "bo_coal_hopper", []),
   ("codori_shed", 0, "codori_shed", "bo_codori_shed", []),
-  ("coffee", 0, "coffee", "0", []),
+  ("coffee", 0, "acw_prop_coffee", "0", []),
   ("conscription_confed", 0, "conscription_confed", "0", []),
   ("cottage", 0, "cottage", "bo_cottage", []),
   ("cottage_b", 0, "cottage_b", "bo_cottage_b", []),
