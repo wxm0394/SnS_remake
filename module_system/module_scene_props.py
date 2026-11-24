@@ -3453,16 +3453,17 @@ def _append_k1_herrerian_props(props_list):
 _append_k1_herrerian_props(scene_props)
 
 # === TOLEDO (town_6) MONUMENTAL LANDMARK PROPS ===
+# Standing Rule: Do NOT hand-model buildings/props when external mod assets exist; items marked [TODO_MODEL_UPGRADE] are cataloged in docs/PROCEDURAL_MODEL_UPGRADE_LIST.md
 scene_props.extend([
-  ("k1h_toledo_alcazar", 0, "k1h_toledo_alcazar", "bo_k1h_toledo_alcazar", []),
-  ("k1h_toledo_cathedral", 0, "k1h_toledo_cathedral", "bo_k1h_toledo_cathedral", []),
-  ("k1h_toledo_tribunal", 0, "k1h_toledo_tribunal", "bo_k1h_toledo_tribunal", []),
-  ("k1h_toledo_tribunal_stands", 0, "k1h_toledo_tribunal_stands", "bo_k1h_toledo_tribunal_stands", []),
-  ("k1h_toledo_quemadero_base", 0, "k1h_toledo_quemadero_base", "bo_k1h_toledo_quemadero_base", []),
+  ("k1h_toledo_alcazar", 0, "k1h_toledo_alcazar", "bo_k1h_toledo_alcazar", []),  # [TODO_MODEL_UPGRADE: procedural placeholder — replace with external mod mesh later]
+  ("k1h_toledo_cathedral", 0, "k1h_toledo_cathedral", "bo_k1h_toledo_cathedral", []),  # [TODO_MODEL_UPGRADE: procedural placeholder — replace with external mod mesh later]
+  ("k1h_toledo_tribunal", 0, "k1h_toledo_tribunal", "bo_k1h_toledo_tribunal", []),  # [TODO_MODEL_UPGRADE: procedural placeholder — replace with external mod mesh later]
+  ("k1h_toledo_tribunal_stands", 0, "k1h_toledo_tribunal_stands", "bo_k1h_toledo_tribunal_stands", []),  # [TODO_MODEL_UPGRADE: procedural placeholder — replace with external mod mesh later]
+  ("k1h_toledo_quemadero_base", 0, "k1h_toledo_quemadero_base", "bo_k1h_toledo_quemadero_base", []),  # [TODO_MODEL_UPGRADE: procedural placeholder — replace with external mod mesh later]
   ("k1h_toledo_prophet_statue", 0, "k1h_toledo_prophet_statue", "bo_k1h_toledo_prophet_statue", []),
   ("k1h_toledo_pyre_heretic", 0, "k1h_toledo_pyre_heretic", "bo_k1h_toledo_pyre_heretic", []),
-  ("k1h_toledo_grand_stairs", 0, "k1h_toledo_grand_stairs", "bo_k1h_toledo_grand_stairs", []),
-  ("k1h_toledo_iron_green_cross", 0, "k1h_toledo_iron_green_cross", "bo_k1h_toledo_iron_green_cross", []),
+  ("k1h_toledo_grand_stairs", 0, "k1h_toledo_grand_stairs", "bo_k1h_toledo_grand_stairs", []),  # [TODO_MODEL_UPGRADE: procedural placeholder — replace with external mod mesh later]
+  ("k1h_toledo_iron_green_cross", 0, "k1h_toledo_iron_green_cross", "bo_k1h_toledo_iron_green_cross", []),  # [TODO_MODEL_UPGRADE: procedural placeholder — replace with external mod mesh later]
 ])
 
 # === LASALLE (town_4) NAPOLEONIC FORTRESS LANDMARK PROPS ===
@@ -3471,8 +3472,8 @@ scene_props.extend([
   ("k1l_cannon_12lb", 0, "k1l_cannon_12lb", "bo_k1l_cannon_12lb", []),
   ("k1l_cannon_6lb", 0, "k1l_cannon_6lb", "bo_k1l_cannon_6lb", []),
   ("k1l_fortress_cannon", 0, "k1l_fortress_cannon", "bo_k1l_fortress_cannon", []),
-  ("k1l_execution_wall", 0, "k1l_execution_wall", "bo_k1l_execution_wall", []),
-  ("k1l_goya_lantern", 0, "k1l_goya_lantern", "bo_k1l_goya_lantern", []),
+  ("k1l_execution_wall", 0, "k1l_execution_wall", "bo_k1l_execution_wall", []),  # [TODO_MODEL_UPGRADE: procedural placeholder — replace with external mod mesh later]
+  ("k1l_goya_lantern", 0, "k1l_goya_lantern", "bo_k1l_goya_lantern", []),  # [TODO_MODEL_UPGRADE: procedural placeholder — replace with external mod mesh later]
 ])
 
 # === ITRAS (town_7 / WURZBURG) MOUNTAIN BISHOP FORTRESS, SAINT BRIDGE & JULIUSSPITAL PROPS ===
@@ -3485,19 +3486,24 @@ scene_props.extend([
   ("k1i_saint_monarch", 0, "k1i_saint_monarch", "bo_k1i_saint_monarch", []),
   ("k1i_saint_lady", 0, "k1i_saint_lady", "bo_k1i_saint_lady", []),
   ("k1i_saint_sentinel", 0, "k1i_saint_sentinel", "bo_k1i_saint_sentinel", []),
-  ("k1i_bridge_parapet", 0, "k1i_bridge_parapet", "bo_k1i_bridge_parapet", []),
-  ("k1i_via_crucis_shrine", 0, "k1i_via_crucis_shrine", "bo_k1i_via_crucis_shrine", []),
-  ("k1i_penance_cross", 0, "k1i_penance_cross", "bo_k1i_penance_cross", []),
-  ("k1i_plague_bed", 0, "k1i_plague_bed", "bo_k1i_plague_bed", []),
+  ("k1i_bridge_parapet", 0, "k1i_bridge_parapet", "bo_k1i_bridge_parapet", []),  # [TODO_MODEL_UPGRADE: procedural placeholder — replace with external mod mesh later]
+  ("k1i_via_crucis_shrine", 0, "k1i_via_crucis_shrine", "bo_k1i_via_crucis_shrine", []),  # [TODO_MODEL_UPGRADE: procedural placeholder — replace with external mod mesh later]
+  ("k1i_penance_cross", 0, "k1i_penance_cross", "bo_k1i_penance_cross", []),  # [TODO_MODEL_UPGRADE: procedural placeholder — replace with external mod mesh later]
+  ("k1i_plague_bed", 0, "k1i_plague_bed", "bo_k1i_plague_bed", []),  # [TODO_MODEL_UPGRADE: procedural placeholder — replace with external mod mesh later]
 ])
 
 # === BAMBERG (town_16) 4-TOWER CATHEDRAL, BRIDGE TOWN HALL, LITTLE VENICE, DRUDENHAUS & GUTENBERG PRESS ===
 scene_props.extend([
   ("k1b_four_tower_cathedral", 0, "k1b_four_tower_cathedral", "bo_k1b_four_tower_cathedral", []),
-  ("k1b_bridge_town_hall", 0, "k1b_bridge_town_hall", "bo_k1b_bridge_town_hall", []),
-  ("k1b_little_venice_house", 0, "k1b_little_venice_house", "bo_k1b_little_venice_house", []),
-  ("k1b_drudenhaus", 0, "k1b_drudenhaus", "bo_k1b_drudenhaus", []),
+  ("k1b_bridge_town_hall", 0, "k1b_bridge_town_hall", "bo_k1b_bridge_town_hall", []),  # [TODO_MODEL_UPGRADE: procedural placeholder — replace with external mod mesh later]
+  ("k1b_little_venice_house", 0, "k1b_little_venice_house", "bo_k1b_little_venice_house", []),  # [TODO_MODEL_UPGRADE: procedural placeholder — replace with external mod mesh later]
+  ("k1b_drudenhaus", 0, "k1b_drudenhaus", "bo_k1b_drudenhaus", []),  # [TODO_MODEL_UPGRADE: procedural placeholder — replace with external mod mesh later]
   ("k1b_lady_justice", 0, "k1b_lady_justice", "bo_k1b_lady_justice", []),
-  ("k1b_gutenberg_press", 0, "k1b_gutenberg_press", "bo_k1b_gutenberg_press", []),
-  ("k1b_interrogation_table", 0, "k1b_interrogation_table", "bo_k1b_interrogation_table", []),
+  ("k1b_gutenberg_press", 0, "k1b_gutenberg_press", "bo_k1b_gutenberg_press", []),  # [TODO_MODEL_UPGRADE: procedural placeholder — replace with external mod mesh later]
+  ("k1b_interrogation_table", 0, "k1b_interrogation_table", "bo_k1b_interrogation_table", []),  # [TODO_MODEL_UPGRADE: procedural placeholder — replace with external mod mesh later]
+])
+
+# === K4 WHALING GUILD CAPITAL (town_1) HERO FLENSED DEAD SPERM WHALE ===
+scene_props.extend([
+  ("k4_flensed_sperm_whale", 0, "k4_flensed_sperm_whale", "bo_k4_flensed_sperm_whale", []),
 ])

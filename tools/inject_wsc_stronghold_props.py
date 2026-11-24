@@ -528,7 +528,32 @@ def main():
                     obj[3] = hit[0]
                     wsc_items_remapped += 1
                 filtered_objs.append(obj)
-            if dst_fn in ("scn_town_6_center.sco", "scn_town_6_walls.sco"):
+            if dst_fn in ("scn_town_1_center.sco", "scn_town_1_walls.sco") and "spr_k4_flensed_sperm_whale" in props_lower:
+                # Clear WSC's small placeholder fish/cart/baskets on the Z=2.89m harbor pier (X=124..136, Y=119..124)
+                before_k4 = len(filtered_objs)
+                kept_k4 = []
+                for o in filtered_objs:
+                    if o[0] == 0:
+                        nm_l = o[3].lower()
+                        px, py, pz = struct.unpack_from("<fff", o[2], 40)
+                        if (
+                            nm_l in ("spr_fish_a", "spr_cart", "spr_basket_big", "spr_basket_a", "spr_basket_big_green")
+                            and 124.0 <= px <= 135.5
+                            and 119.5 <= py <= 123.5
+                            and pz < 5.0
+                        ):
+                            continue
+                    kept_k4.append(o)
+                wh_hit = props_lower["spr_k4_flensed_sperm_whale"]
+                # Place 14.6m Flensed Dead Sperm Whale on the Z=2.89m pier dead-ahead of EP0/EP1=(113.9, 125.3, 11.7)
+                # at yaw=44 deg: snout front-left (NW), tail rear-right (SE), flensed flank/jaw facing viewer, derrick behind!
+                kept_k4.append(make_sco_prop(wh_hit[0], wh_hit[1], 132.6, 123.8, 2.89, 44.0))
+                print(
+                    f"  [Whaling Capital -> {dst_fn}] cleared {before_k4 - (len(kept_k4) - 1)} placeholder fish/baskets, "
+                    f"placed spr_k4_flensed_sperm_whale at (132.6, 123.8, 2.89) dead-ahead of player spawn"
+                )
+                filtered_objs = kept_k4
+            elif dst_fn in ("scn_town_6_center.sco", "scn_town_6_walls.sco"):
                 filtered_objs, _tol_rm = apply_toledo_landmarks(dst_fn, filtered_objs, props_lower)
                 print(f"  [Toledo landmarks -> {dst_fn}] removed {_tol_rm} Sigmar/old props, placed Alcazar + Cathedral + Stairs + Gate Cross" + (" + Plaza Tribunal/Stands + West Quemadero (Bucharest Pyre)" if "center" in dst_fn else " + Siege Plinths"))
             elif dst_fn in ("scn_town_7_center.sco", "scn_town_7_walls.sco") and "spr_k1i_bishop_keep" in props_lower:

@@ -156,6 +156,9 @@ def fix_town_4_lasalle_center(objs):
             drop = False
             if low in ("spr_gong_1239_guang", "spr_gong_1659_counter_tavern", "spr_gong_1261_door_a"):
                 drop = False
+            elif low == "spr_gong_1221_siege_wall_a" and 114.0 <= x <= 126.0 and 94.0 <= y <= 114.0:
+                # Preserve the two structural timber support towers beneath the elevated Z=59.6m wooden platform & bridge
+                drop = False
             elif low in ("spr_he_1627_castle_g_gate_house_door_b", "spr_siege_ladder_move_6m"):
                 drop = True
             elif low == "spr_ai_limiter_4m" and 136.0 <= x <= 153.0 and 116.0 <= y <= 138.0 and 44.0 <= z <= 50.0:
@@ -241,11 +244,11 @@ def decorate_town_4_lasalle_center(objs, props_lower):
     upper_bats = []
     bar_hit = props_lower["spr_k1l_french_barracks"]
 
-    # Courtyard perimeter houses to swap in-place to French Stone Barracks: (target_x, target_y, new_yaw)
+    # Courtyard perimeter houses to swap in-place to French Stone Barracks (East flank ONLY —
+    # preserve North-West houses (119.3, 121.8) & (104.9, 119.3) which visually support the Z=64m overhead ladder/platform!)
     barracks_targets = [
-        (119.3, 121.8, 172.0),  # North-Center Barracks (CASERNE N 2 facing South into plaza!)
-        (104.9, 119.3, 168.0),  # North-West Twin Barracks facing South
-        (163.9,  97.0, -82.0),  # East Flank Barracks facing West onto plaza
+        (163.9,  97.0, -82.0),  # East-South Flank Barracks facing West onto plaza
+        (168.2, 109.1, -68.0),  # East-North Flank Barracks facing West onto plaza
     ]
 
     for obj in objs:
@@ -253,14 +256,13 @@ def decorate_town_4_lasalle_center(objs, props_lower):
         if ot == 0:
             low = sname.lower()
             x, y, z = struct.unpack_from("<fff", em, 40)
-            # 1. Strip leftover SRML burning siege fires, smoke, fantasy brazier-statue & parade rubble
+            # 1. Strip leftover SRML burning siege fires, smoke & fantasy brazier-statue
+            # (NOTE: Keep spr_k1h_destroy_castle_a & spr_k1h_destroy_heap at (116.8,108.9)/(121.3,105.2) —
+            #  they are the original stone tower base supporting the elevated wooden platform at Z=59.6m!)
             if low in ("spr_village_fire_big", "spr_battle_field_smoke", "spr_k1h_kai_shan_zhe_hao_hua_diao_xiang", "spr_huo_peng_1"):
                 removed += 1
                 continue
             if low == "spr_light_red" and 134.0 <= x <= 142.0 and 88.0 <= y <= 96.0:
-                removed += 1
-                continue
-            if low in ("spr_k1h_destroy_castle_a", "spr_k1h_destroy_heap") and 112.0 <= x <= 126.0 and 100.0 <= y <= 113.0:
                 removed += 1
                 continue
             if low == "spr_barrier_4m" and 132.0 <= x <= 143.0 and 87.0 <= y <= 93.0 and abs(z - 46.0) < 2.0:
@@ -298,12 +300,12 @@ def decorate_town_4_lasalle_center(objs, props_lower):
     add("spr_light",              137.5, 93.7, 46.60, yaw=0.0)
 
     # 4. Lower Parade Ground Napoleonic Field Artillery Park (12-lb & 6-lb) + Ammo + Musket Racks
-    # West-Center 12-Pounder Battery (3 guns aimed NNE toward gate & plaza)
-    add("spr_k1l_cannon_12lb", 114.8, 102.8, 46.0, yaw=28.0)
-    add("spr_k1l_cannon_12lb", 119.2, 101.6, 46.0, yaw=25.0)
-    add("spr_k1l_cannon_12lb", 123.6, 100.4, 46.0, yaw=22.0)
-    add("spr_usa_ammo_stack",  117.0,  98.8, 46.0, yaw=18.0)
-    add("spr_usa_ammo_box",    121.6,  98.0, 46.0, yaw=35.0)
+    # West Parade 12-Pounder Battery (3 guns in clear open courtyard West of restored platform structure)
+    add("spr_k1l_cannon_12lb",  96.0,  99.0, 46.0, yaw=26.0)
+    add("spr_k1l_cannon_12lb", 100.5, 100.0, 46.0, yaw=24.0)
+    add("spr_k1l_cannon_12lb", 105.0, 101.0, 46.0, yaw=22.0)
+    add("spr_usa_ammo_stack",   98.2,  96.2, 46.0, yaw=18.0)
+    add("spr_usa_ammo_box",    102.8,  97.2, 46.0, yaw=35.0)
     # East Parade 6-Pounder Battery (2 light guns flanking East Barracks)
     add("spr_k1l_cannon_6lb",  153.2, 106.8, 46.0, yaw=-48.0)
     add("spr_k1l_cannon_6lb",  155.2, 100.2, 46.0, yaw=-60.0)
@@ -320,8 +322,8 @@ def decorate_town_4_lasalle_center(objs, props_lower):
     add("spr_tent_soldier",   156.8,  73.5, 46.0, yaw=-25.0)
 
     for gx, gy, gyaw in [
-        (115.0, 114.2, 172.0),
-        (122.0, 115.2, 172.0),
+        ( 98.5, 103.8, 168.0),
+        (128.0, 115.0, 172.0),
         (108.5, 112.6, 168.0),
         (156.5,  95.5, -82.0),
         ( 85.2, 113.5, 165.0),
