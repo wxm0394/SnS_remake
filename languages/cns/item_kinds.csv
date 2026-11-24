@@ -31,8 +31,8 @@ itm_tutorial_axe|斧
 itm_tutorial_axe_pl|斧 
 itm_tutorial_dagger|匕 首 
 itm_tutorial_dagger_pl|匕 首 
-itm_horse_meat|马 肉 
-itm_horse_meat_pl|马 肉 
+itm_horse_meat|马肉
+itm_horse_meat_pl|马肉
 itm_practice_sword|练 习 剑 
 itm_practice_sword_pl|练 习 剑 
 itm_heavy_practice_sword|重 型 练 习 剑 
@@ -181,74 +181,74 @@ itm_book_training_reference|兵 器 手 册
 itm_book_training_reference_pl|兵 器 手 册 
 itm_book_surgery_reference|手 术 大 全 
 itm_book_surgery_reference_pl|手 术 大 全 
-itm_spice|香 料 
-itm_spice_pl|香 料 
-itm_salt|盐 
-itm_salt_pl|盐 
-itm_oil|油 
-itm_oil_pl|油 
-itm_pottery|陶 器 
-itm_pottery_pl|陶 器 
-itm_raw_flax|亚 麻 捆 
-itm_raw_flax_pl|亚 麻 捆 
-itm_linen|亚 麻 布 
-itm_linen_pl|亚 麻 布 
-itm_wool|羊 毛 
-itm_wool_pl|羊 毛 
-itm_wool_cloth|毛 呢 
-itm_wool_cloth_pl|毛 呢 
-itm_raw_silk|生 丝 
-itm_raw_silk_pl|生 丝 
-itm_raw_dyes|染 料 
-itm_raw_dyes_pl|染 料 
-itm_velvet|天 鹅 绒 
-itm_velvet_pl|天 鹅 绒 
-itm_iron|生 铁 
-itm_iron_pl|生 铁 
-itm_tools|工 具 
-itm_tools_pl|工 具 
-itm_raw_leather|兽 皮 
-itm_raw_leather_pl|兽 皮 
-itm_leatherwork|皮 革 制 品 
-itm_leatherwork_pl|皮 革 制 品 
-itm_raw_date_fruit|枣 肉 
-itm_raw_date_fruit_pl|枣 肉 
-itm_furs|毛 皮 
-itm_furs_pl|毛 皮 
-itm_wine|葡 萄 酒 
-itm_wine_pl|葡 萄 酒 
-itm_ale|麦 芽 酒 
-itm_ale_pl|麦 芽 酒 
-itm_smoked_fish|熏 鱼 
-itm_smoked_fish_pl|熏 鱼 
-itm_cheese|奶 酪 
-itm_cheese_pl|奶 酪 
-itm_honey|蜂 蜜 
-itm_honey_pl|蜂 蜜 
-itm_sausages|腊 肠 
-itm_sausages_pl|腊 肠 
-itm_cabbages|卷 心 菜 
-itm_cabbages_pl|卷 心 菜 
-itm_dried_meat|风 干 肉 
-itm_dried_meat_pl|风 干 肉 
-itm_apples|苹 果 
-itm_apples_pl|苹 果 
-itm_raw_grapes|葡 萄 
-itm_raw_grapes_pl|葡 萄 
-itm_raw_olives|橄 榄 
-itm_raw_olives_pl|橄 榄 
-itm_grain|小 麦 
-itm_grain_pl|小 麦 
-itm_cattle_meat|牛 肉 
-itm_cattle_meat_pl|牛 肉 
-itm_bread|面 包 
-itm_bread_pl|面 包 
-itm_chicken|鸡 肉 
-itm_chicken_pl|鸡 肉 
-itm_pork|猪 肉 
-itm_pork_pl|猪 肉 
-itm_butter|奶 油 
-itm_butter_pl|奶 油 
+itm_spice|香料
+itm_spice_pl|香料
+itm_salt|盐
+itm_salt_pl|盐
+itm_oil|鲸油
+itm_oil_pl|鲸油
+itm_pottery|陶瓷器
+itm_pottery_pl|陶瓷器
+itm_raw_flax|亚麻
+itm_raw_flax_pl|亚麻
+itm_linen|亚麻布
+itm_linen_pl|亚麻布
+itm_wool|羊毛
+itm_wool_pl|羊毛
+itm_wool_cloth|毛呢
+itm_wool_cloth_pl|毛呢
+itm_raw_silk|生丝
+itm_raw_silk_pl|生丝
+itm_raw_dyes|染料
+itm_raw_dyes_pl|染料
+itm_velvet|提花丝绒
+itm_velvet_pl|提花丝绒
+itm_iron|生铁
+itm_iron_pl|生铁
+itm_tools|工具
+itm_tools_pl|工具
+itm_raw_leather|生皮
+itm_raw_leather_pl|生皮
+itm_leatherwork|皮革制品
+itm_leatherwork_pl|皮革制品
+itm_raw_date_fruit|硝石
+itm_raw_date_fruit_pl|硝石
+itm_furs|毛皮
+itm_furs_pl|毛皮
+itm_wine|葡萄酒
+itm_wine_pl|葡萄酒
+itm_ale|啤酒
+itm_ale_pl|啤酒
+itm_smoked_fish|鳕鱼干
+itm_smoked_fish_pl|鳕鱼干
+itm_cheese|奶酪
+itm_cheese_pl|奶酪
+itm_honey|蜂蜜
+itm_honey_pl|蜂蜜
+itm_sausages|香肠
+itm_sausages_pl|香肠
+itm_cabbages|蔬菜
+itm_cabbages_pl|蔬菜
+itm_dried_meat|腌肉
+itm_dried_meat_pl|腌肉
+itm_apples|水果
+itm_apples_pl|水果
+itm_raw_grapes|酿酒葡萄
+itm_raw_grapes_pl|酿酒葡萄
+itm_raw_olives|鲸脂
+itm_raw_olives_pl|鲸脂
+itm_grain|小麦
+itm_grain_pl|小麦
+itm_cattle_meat|牛肉
+itm_cattle_meat_pl|牛肉
+itm_bread|面包
+itm_bread_pl|面包
+itm_chicken|鸡肉
+itm_chicken_pl|鸡肉
+itm_pork|猪肉
+itm_pork_pl|猪肉
+itm_butter|黄油
+itm_butter_pl|黄油
 itm_siege_supply|补 给 品 
 itm_siege_supply_pl|补 给 品 
 itm_quest_wine|葡 萄 酒 
@@ -1389,3 +1389,119 @@ itm_k1_hand_xbow_bolts|所罗门手弩圣银短矢
 itm_k1_hand_xbow_bolts_pl|所罗门手弩圣银短矢
 itm_merc_hand_xbow_bolts|提灯修女手弩钢制短矢
 itm_merc_hand_xbow_bolts_pl|提灯修女手弩钢制短矢
+itm_eggs|鸡蛋
+itm_eggs_pl|鸡蛋
+itm_raw_fish|鲜鱼
+itm_raw_fish_pl|鲜鱼
+itm_milk|牛奶
+itm_milk_pl|牛奶
+itm_mulberries|桑葚
+itm_mulberries_pl|桑葚
+itm_grapes|鲜食葡萄
+itm_grapes_pl|鲜食葡萄
+itm_entrails|内脏
+itm_entrails_pl|内脏
+itm_corpse|人尸
+itm_corpse_pl|人尸
+itm_horsecorpse|马尸
+itm_horsecorpse_pl|马尸
+itm_skin|人皮
+itm_skin_pl|人皮
+itm_flesh|人肉
+itm_flesh_pl|人肉
+itm_bones|骨头
+itm_bones_pl|骨头
+itm_eyes|眼睛
+itm_eyes_pl|眼睛
+itm_brain|大脑
+itm_brain_pl|大脑
+itm_heart|心脏
+itm_heart_pl|心脏
+itm_liver|肝脏
+itm_liver_pl|肝脏
+itm_blood|血
+itm_blood_pl|血
+itm_bonebread|亡者面包
+itm_bonebread_pl|亡者面包
+itm_vblood|吸血鬼血
+itm_vblood_pl|吸血鬼血
+itm_wblood|狼人血
+itm_wblood_pl|狼人血
+itm_bloodwine|血酒
+itm_bloodwine_pl|血酒
+itm_marshmallows|棉花糖
+itm_marshmallows_pl|棉花糖
+itm_mumiyo|木乃伊粉
+itm_mumiyo_pl|木乃伊粉
+itm_nog|蛋酒
+itm_nog_pl|蛋酒
+itm_bloodpudding|血布丁
+itm_bloodpudding_pl|血布丁
+itm_coffee|咖啡豆
+itm_coffee_pl|咖啡豆
+itm_tea|茶叶
+itm_tea_pl|茶叶
+itm_meatpie|肉馅饼
+itm_meatpie_pl|肉馅饼
+itm_glogg|香料热酒
+itm_glogg_pl|香料热酒
+itm_flour|面粉
+itm_flour_pl|面粉
+itm_wax|蜂蜡
+itm_wax_pl|蜂蜡
+itm_clay|黏土
+itm_clay_pl|黏土
+itm_silk|丝绸
+itm_silk_pl|丝绸
+itm_candles|鲸蜡蜡烛
+itm_candles_pl|鲸蜡蜡烛
+itm_wood|木材
+itm_wood_pl|木材
+itm_crystal|水晶
+itm_crystal_pl|水晶
+itm_silver|银锭
+itm_silver_pl|银锭
+itm_sulphur|硫酸
+itm_sulphur_pl|硫酸
+itm_formaldehyde|甲醛
+itm_formaldehyde_pl|甲醛
+itm_gold|金
+itm_gold_pl|金
+itm_diamonds|钻石
+itm_diamonds_pl|钻石
+itm_diamondelixir|金刚石灵药
+itm_diamondelixir_pl|金刚石灵药
+itm_soil|墓土
+itm_soil_pl|墓土
+itm_garlic|拉多吉尔堡大蒜
+itm_garlic_pl|拉多吉尔堡大蒜
+itm_aconite|鲸油储备堡乌头草
+itm_aconite_pl|鲸油储备堡乌头草
+itm_mullein|赫尔塞根毛蕊花
+itm_mullein_pl|赫尔塞根毛蕊花
+itm_mandrake|曼德拉草
+itm_mandrake_pl|曼德拉草
+itm_crocus|番红花
+itm_crocus_pl|番红花
+itm_ghostwood|幽灵木
+itm_ghostwood_pl|幽灵木
+itm_snakeoil|蛇油
+itm_snakeoil_pl|蛇油
+itm_ivory|象牙
+itm_ivory_pl|象牙
+itm_coal|煤
+itm_coal_pl|煤
+itm_kerosene|煤油
+itm_kerosene_pl|煤油
+itm_copper|铜
+itm_copper_pl|铜
+itm_gunpowder|火药
+itm_gunpowder_pl|火药
+itm_tobacco|烟草
+itm_tobacco_pl|烟草
+itm_baleen|鲸须
+itm_baleen_pl|鲸须
+itm_clockwork_parts|发条零件
+itm_clockwork_parts_pl|发条零件
+itm_paper|纸张
+itm_paper_pl|纸张

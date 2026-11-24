@@ -6143,35 +6143,54 @@ scripts = [
 	 
     ("initialize_item_info",
     [	 
-	  # Setting food bonuses - these have been changed to incentivize using historical rations. Bread is the most cost-efficient
-	  #Staples
-      (item_set_slot, "itm_bread", slot_item_food_bonus, 8), #brought up from 4
-      (item_set_slot, "itm_grain", slot_item_food_bonus, 2), #new - can be boiled as porridge
-	  
-	  #Fat sources - preserved
-      (item_set_slot, "itm_smoked_fish", slot_item_food_bonus, 4),
+      # Setting food bonuses - SnS 1.011 full food bonus table (47 items, v1.2 compatible)
+      (item_set_slot, "itm_smoked_fish", slot_item_food_bonus, 5),
       (item_set_slot, "itm_dried_meat", slot_item_food_bonus, 5),
+      (item_set_slot, "itm_cattle_meat", slot_item_food_bonus, 7),
+      (item_set_slot, "itm_pork", slot_item_food_bonus, 6),
+      (item_set_slot, "itm_bread", slot_item_food_bonus, 4),
+      (item_set_slot, "itm_apples", slot_item_food_bonus, 5),
       (item_set_slot, "itm_cheese", slot_item_food_bonus, 5),
+      (item_set_slot, "itm_chicken", slot_item_food_bonus, 6),
+      (item_set_slot, "itm_honey", slot_item_food_bonus, 10),
+      (item_set_slot, "itm_cabbages", slot_item_food_bonus, 4),
       (item_set_slot, "itm_sausages", slot_item_food_bonus, 5),
-      (item_set_slot, "itm_butter", slot_item_food_bonus, 4), #brought down from 8
-
-	  #Fat sources - perishable
-      (item_set_slot, "itm_chicken", slot_item_food_bonus, 8), #brought up from 7
-      (item_set_slot, "itm_cattle_meat", slot_item_food_bonus, 7), #brought down from 7
-      (item_set_slot, "itm_pork", slot_item_food_bonus, 6), #brought down from 6
-	  
-	  #Produce
-      (item_set_slot, "itm_raw_olives", slot_item_food_bonus, 1),
-      (item_set_slot, "itm_cabbages", slot_item_food_bonus, 2),
-      (item_set_slot, "itm_raw_grapes", slot_item_food_bonus, 3),
-      (item_set_slot, "itm_apples", slot_item_food_bonus, 4), #brought down from 5
-
-	  #Sweet items
-      (item_set_slot, "itm_raw_date_fruit", slot_item_food_bonus, 4), #brought down from 8
-      (item_set_slot, "itm_honey", slot_item_food_bonus, 6), #brought down from 12
-      
+      (item_set_slot, "itm_butter", slot_item_food_bonus, 8),
       (item_set_slot, "itm_wine", slot_item_food_bonus, 5),
       (item_set_slot, "itm_ale", slot_item_food_bonus, 4),
+      (item_set_slot, "itm_spice", slot_item_food_bonus, 3),
+      (item_set_slot, "itm_salt", slot_item_food_bonus, 2),
+      (item_set_slot, "itm_grain", slot_item_food_bonus, 4),
+      (item_set_slot, "itm_flour", slot_item_food_bonus, 3),
+      (item_set_slot, "itm_horse_meat", slot_item_food_bonus, 6),
+      (item_set_slot, "itm_bonebread", slot_item_food_bonus, 6),
+      (item_set_slot, "itm_eggs", slot_item_food_bonus, 7),
+      (item_set_slot, "itm_raw_fish", slot_item_food_bonus, 7),
+      (item_set_slot, "itm_milk", slot_item_food_bonus, 10),
+      (item_set_slot, "itm_mulberries", slot_item_food_bonus, 6),
+      (item_set_slot, "itm_grapes", slot_item_food_bonus, 5),
+      (item_set_slot, "itm_vblood", slot_item_food_bonus, 1),
+      (item_set_slot, "itm_wblood", slot_item_food_bonus, 1),
+      (item_set_slot, "itm_blood", slot_item_food_bonus, 1),
+      (item_set_slot, "itm_bloodwine", slot_item_food_bonus, 13),
+      (item_set_slot, "itm_marshmallows", slot_item_food_bonus, 4),
+      (item_set_slot, "itm_mumiyo", slot_item_food_bonus, 19),
+      (item_set_slot, "itm_nog", slot_item_food_bonus, 13),
+      (item_set_slot, "itm_bloodpudding", slot_item_food_bonus, 11),
+      (item_set_slot, "itm_tea", slot_item_food_bonus, 10),
+      (item_set_slot, "itm_coffee", slot_item_food_bonus, 10),
+      (item_set_slot, "itm_meatpie", slot_item_food_bonus, 8),
+      (item_set_slot, "itm_glogg", slot_item_food_bonus, 12),
+      (item_set_slot, "itm_eyes", slot_item_food_bonus, 1),
+      (item_set_slot, "itm_heart", slot_item_food_bonus, 1),
+      (item_set_slot, "itm_brain", slot_item_food_bonus, 1),
+      (item_set_slot, "itm_liver", slot_item_food_bonus, 1),
+      (item_set_slot, "itm_entrails", slot_item_food_bonus, 1),
+      (item_set_slot, "itm_flesh", slot_item_food_bonus, 1),
+      (item_set_slot, "itm_skin", slot_item_food_bonus, 1),
+      (item_set_slot, "itm_bones", slot_item_food_bonus, 1),
+      (item_set_slot, "itm_corpse", slot_item_food_bonus, 1),
+      (item_set_slot, "itm_horsecorpse", slot_item_food_bonus, 1),
 
 	  #Item economic settings	  
 	  (item_set_slot, "itm_grain", slot_item_urban_demand, 20),
@@ -13683,15 +13702,19 @@ scripts = [
       (store_script_param, ":extra_text_id", 2),
       (store_script_param, ":item_modifier", 3),
       (try_begin),
+        (this_or_next|eq, ":item_no", "itm_horse_meat"),
         (is_between, ":item_no", food_begin, food_end),
         (try_begin),
           (eq, ":extra_text_id", 0),
           (assign, ":continue", 1),
           (try_begin),
             (this_or_next|eq, ":item_no", "itm_cattle_meat"),
+            (this_or_next|eq, ":item_no", "itm_raw_fish"),
+            (this_or_next|eq, ":item_no", "itm_horse_meat"),
             (this_or_next|eq, ":item_no", "itm_pork"),
-				(eq, ":item_no", "itm_chicken"),
-				
+            (this_or_next|eq, ":item_no", "itm_chicken"),
+            (this_or_next|eq, ":item_no", "itm_milk"),
+            (is_between, ":item_no", "itm_entrails", "itm_bonebread"),
             (eq, ":item_modifier", imod_rotten),
             (assign, ":continue", 0),
           (try_end),
@@ -45147,8 +45170,13 @@ scripts = [
 	(assign, ":drink_amount", 0),
 	(assign, ":drink_variety", 0),
 	(store_div, ":servings_div_by_4", ":num_servings", 4),
-	(try_for_range, ":drink_iterator", "itm_wine", "itm_smoked_fish"),
-		(assign, ":drink_item", ":drink_iterator"),
+	(try_for_range, ":drink_iterator", 0, 2),
+		(try_begin),
+			(eq, ":drink_iterator", 0),
+			(assign, ":drink_item", "itm_wine"),
+		(else_try),
+			(assign, ":drink_item", "itm_ale"),
+		(try_end),
 		(item_get_slot, ":drink_in_slot", ":drink_item", slot_item_amount_available),
 		
 		(val_add, ":drink_amount", ":drink_in_slot"),

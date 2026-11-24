@@ -11252,7 +11252,7 @@ game_menus = [
      (try_for_range, ":unused", 0, ":max_iteration"),
        (store_random_in_range, ":random_trade_good", trade_goods_begin, trade_goods_end),
 
-       (store_random_in_range, ":random_town", towns_begin, towns_end),
+       (store_random_in_range, ":random_town", "p_town_1", "p_town_19"),
 
        (party_get_slot, ":cur_merchant", ":org_encountered_party", slot_town_merchant),       
 	   (assign, ":num_items_in_town_inventory", 0),

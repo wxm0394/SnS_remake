@@ -478,7 +478,7 @@ slot_town_trade_routes_begin = slot_town_trade_route_1
 slot_town_trade_routes_end = slot_town_trade_route_15 + 1
 
 
-num_trade_goods = itm_siege_supply - itm_spice
+num_trade_goods = itm_siege_supply - itm_smoked_fish
 slot_town_trade_good_productions_begin       = 500 #a harmless number, until it can be deprecated
 
 #These affect production but in some cases also demand, so it is perhaps easier to itemize them than to have separate 
@@ -1635,10 +1635,10 @@ maximum_price_factor = 10000
 village_prod_min = 0 #was -5
 village_prod_max = 20 #was 20
 
-trade_goods_begin = "itm_spice"
+trade_goods_begin = "itm_smoked_fish"
 trade_goods_end = "itm_siege_supply"
 food_begin = "itm_smoked_fish"
-food_end = "itm_siege_supply"
+food_end = "itm_iron"
 reference_books_begin = "itm_book_wound_treatment_reference"
 reference_books_end   = trade_goods_begin
 readable_books_begin = "itm_book_tactics"
