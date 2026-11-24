@@ -226,7 +226,7 @@ STEP2_PUNK_OVERHAUL_ITEMS = [
    abundance(30)|hit_points(245)|body_armor(62)|difficulty(3)|horse_speed(41)|horse_maneuver(39)|horse_charge(42)|horse_scale(103), imodbits_horse_basic],
 
   ["k3_bw_war_mech_spider", "[K3/WEST] Barbed-Wire 8-Legged Steam Arachnid Strider", [("k3_bw_mech_spider_ref", 0)],
-   itp_type_horse|itp_merchandise, 0, 3450,
+   itp_type_horse, 0, 3450,
    abundance(20)|hit_points(270)|body_armor(66)|difficulty(4)|horse_speed(39)|horse_maneuver(44)|horse_charge(46)|horse_scale(114), imodbits_horse_basic],
 
   ["k3_sharps_buffalo_sniper", "[K3/WEST] Sharps .50-90 Scoped Buffalo Heavy Sniper Rifle", [("wf_sharps_rifle", 0), ("wf_sharps_rifle_inv", ixmesh_inventory)],
