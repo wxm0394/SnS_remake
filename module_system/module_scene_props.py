@@ -3474,3 +3474,19 @@ scene_props.extend([
   ("k1l_execution_wall", 0, "k1l_execution_wall", "bo_k1l_execution_wall", []),
   ("k1l_goya_lantern", 0, "k1l_goya_lantern", "bo_k1l_goya_lantern", []),
 ])
+
+# === ITRAS (town_7 / WURZBURG) MOUNTAIN BISHOP FORTRESS, SAINT BRIDGE & JULIUSSPITAL PROPS ===
+scene_props.extend([
+  ("k1i_bishop_keep", 0, "k1i_bishop_keep", "bo_k1i_bishop_keep", []),
+  ("k1i_bishop_tower", 0, "k1i_bishop_tower", "bo_k1i_bishop_tower", []),
+  ("k1i_julius_cloister", 0, "k1i_julius_cloister", "bo_k1i_julius_cloister", []),
+  ("k1i_saint_bishop", 0, "k1i_saint_bishop", "bo_k1i_saint_bishop", []),
+  ("k1i_saint_scholar", 0, "k1i_saint_scholar", "bo_k1i_saint_scholar", []),
+  ("k1i_saint_monarch", 0, "k1i_saint_monarch", "bo_k1i_saint_monarch", []),
+  ("k1i_saint_lady", 0, "k1i_saint_lady", "bo_k1i_saint_lady", []),
+  ("k1i_saint_sentinel", 0, "k1i_saint_sentinel", "bo_k1i_saint_sentinel", []),
+  ("k1i_bridge_parapet", 0, "k1i_bridge_parapet", "bo_k1i_bridge_parapet", []),
+  ("k1i_via_crucis_shrine", 0, "k1i_via_crucis_shrine", "bo_k1i_via_crucis_shrine", []),
+  ("k1i_penance_cross", 0, "k1i_penance_cross", "bo_k1i_penance_cross", []),
+  ("k1i_plague_bed", 0, "k1i_plague_bed", "bo_k1i_plague_bed", []),
+])

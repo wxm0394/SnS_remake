@@ -259,6 +259,119 @@ def apply_toledo_landmarks(dst_fn, objs, props_lower):
     return cleaned, removed
 
 
+def apply_itras_landmarks(dst_fn, objs, props_lower):
+    """
+    Inject Itras (town_7 / Würzburg Marienberg + Old Main Bridge + 1576 Juliusspital) landmarks:
+      - Strip Warhammer fantasy props (man_ruined_statue, ruined_horse_statue, 7 torture_tool_a,
+        skull_rock_a, spiderwebs, red lights) & replace generic castle_gaillard/empire_palace_tower.
+      - Summit Bishop's Fortress: non-Calradia Sayazn pr_castle_keep_a + pr_castle_tower_a in cold
+        Herrerian grey granite + steep black slate roof crowning the skyline.
+      - Entry Saint Bridge: Old-Main-Bridge carved granite parapets + 8 robed Franconian granite
+        Saints (S7 bishop, S8 scholar, S5 monarch, S2 lady, strictly max 1x S6 sentinel; ZERO
+        statue_female_marble, ZERO ruined_man_statue).
+      - 14-Station Via Crucis: 14 Franconian granite Bildstock shrines climbing the 4-flight
+        mountain stone stairway from the Saint Bridge straight up to the Upper Gatehouse & Square.
+      - Bare Penance Square (NO bleachers): single austere 5.8m Dark-Iron & Granite Processional Cross.
+      - 1576 Juliusspital Stone Hospital (NO 19th-century tents): 3-wing grey stone cloister arcade
+        (gondor_colonnade_1) sheltering 6 dark-oak monastic wooden plague beds.
+    """
+    if dst_fn not in ("scn_town_7_center.sco", "scn_town_7_walls.sco"):
+        return objs, 0
+
+    def add_p(out_list, name, x, y, z, yaw=0.0, sx=1.0, sy=1.0, sz=1.0):
+        hit = props_lower.get(name.lower())
+        if not hit:
+            raise KeyError(f"Itras landmark prop {name!r} missing from ID_scene_props.py")
+        out_list.append(make_sco_prop(hit[0], hit[1], x, y, z, yaw, sx, sy, sz))
+
+    drop_set = {
+        "spr_k1h_man_ruined_statue",
+        "spr_k1h_ruined_horse_statue",
+        "spr_torture_tool_a",
+        "spr_tunnel_spiderweb1",
+        "spr_skull_rock_a",
+        "spr_skull_rock_a_jaw",
+        "spr_light_red",
+        "spr_brazier_with_fire",
+        "spr_k1h_castle_gaillard",
+        "spr_k1h_empire_palace_tower",
+    }
+    out = []
+    removed = 0
+    for obj in objs:
+        if obj[0] == 0 and obj[3].lower() in drop_set:
+            removed += 1
+            continue
+        out.append(obj)
+
+    # 1. Summit Bishop's Fortress (crowning the highest mountain citadel — both center & walls!)
+    add_p(out, "spr_k1i_bishop_keep",  211.5, 206.5, 51.0, yaw=-28.0)
+    add_p(out, "spr_k1i_bishop_tower", 224.2, 185.0, 55.5, yaw=0.0)
+
+    if dst_fn == "scn_town_7_center.sco":
+        # 2. Old-Main-Bridge Entry Parapets flanking the player's entry road (EP31 -> EP0 -> Stairway Foot)
+        for bx, by, bz in [
+            (134.8, 231.2, 19.0),
+            (144.6, 228.8, 20.1),
+            (133.0, 223.0, 18.8),
+            (142.8, 220.4, 19.9),
+        ]:
+            add_p(out, "spr_k1i_bridge_parapet", bx, by, bz, yaw=-14.0)
+
+        # 3. 8 Robed Franconian Granite Saints lining BOTH sides of the Saint Bridge (strictly 1x sentinel!)
+        bridge_saints = [
+            ("spr_k1i_saint_bishop",   131.6, 232.0, 19.0, 166.0),
+            ("spr_k1i_saint_scholar",  130.0, 223.8, 18.8, -14.0),
+            ("spr_k1i_saint_monarch",  137.8, 230.5, 19.6, 166.0),
+            ("spr_k1i_saint_lady",     136.4, 222.2, 19.4, -14.0),
+            ("spr_k1i_saint_bishop",   144.2, 229.0, 20.2, 166.0),
+            ("spr_k1i_saint_scholar",  142.8, 220.6, 20.0, -14.0),
+            ("spr_k1i_saint_monarch",  149.8, 227.2, 20.2, 166.0),
+            ("spr_k1i_saint_sentinel", 148.5, 219.0, 20.2, -14.0),  # Strictly MAX 1 knight/sentinel!
+        ]
+        for snm, sx, sy, sz, syaw in bridge_saints:
+            add_p(out, snm, sx, sy, sz, yaw=syaw)
+
+        # 4. 14-Station Via Crucis Granite Wayside Shrines (climbing the 4-flight mountain stairway!)
+        via_crucis_14 = [
+            (150.2, 218.2, 20.3,  35.0),  # I   - Stairway Foot West
+            (155.4, 217.0, 20.3, -145.0), # II  - Stairway Foot East
+            (150.4, 212.5, 23.4,  45.0),  # III - Flight 1 Mid
+            (154.6, 209.4, 26.2, -135.0), # IV  - Landing 1 Approach
+            (150.2, 206.4, 26.4,  55.0),  # V   - Landing 1 Outer Rim
+            (156.8, 205.5, 29.6, -125.0), # VI  - Flight 2 Mid
+            (159.2, 200.2, 32.7,  60.0),  # VII - Landing 2 West
+            (163.8, 202.2, 32.9, -120.0), # VIII- Landing 2 East
+            (165.4, 197.4, 36.0,  70.0),  # IX  - Flight 3 Mid
+            (169.8, 198.4, 39.0, -110.0), # X   - Landing 3 North
+            (171.2, 193.6, 39.2,  80.0),  # XI  - Flight 4 Base
+            (174.6, 198.0, 42.5, -100.0), # XII - Upper Gate Approach
+            (179.4, 197.2, 45.3, -155.0), # XIII- Inside Upper Gate North
+            (184.6, 191.2, 46.2,  15.0),  # XIV - Penance Square Threshold
+        ]
+        for vx, vy, vz, vyaw in via_crucis_14:
+            add_p(out, "spr_k1i_via_crucis_shrine", vx, vy, vz, yaw=vyaw)
+
+        # 5. Bare Penance Square (NO bleachers): single austere 5.8m Dark-Iron & Granite Processional Cross
+        add_p(out, "spr_k1i_penance_cross", 193.8, 188.0, 46.5, yaw=-15.0)
+
+        # 6. 1576 Juliusspital Stone Hospital & Cloister Courtyard (NO 19th-century tents!)
+        add_p(out, "spr_k1i_julius_cloister", 162.5, 174.2, 45.1, yaw=176.0)  # North wing (opens South)
+        add_p(out, "spr_k1i_julius_cloister", 154.0, 164.0, 45.1, yaw=86.0)   # West wing (opens East)
+        add_p(out, "spr_k1i_julius_cloister", 172.0, 165.0, 45.1, yaw=-94.0)  # East wing (opens West)
+        for px, py, pyaw in [
+            (159.2, 173.0, -94.0),
+            (162.5, 173.2, -94.0),
+            (165.8, 173.4, -94.0),
+            (155.2, 167.2, 176.0),
+            (155.0, 164.0, 176.0),
+            (154.8, 160.8, 176.0),
+        ]:
+            add_p(out, "spr_k1i_plague_bed", px, py, 45.1, yaw=pyaw)
+
+    return out, removed
+
+
 def main():
     with open(MANIFEST_PATH, "r", encoding="utf-8") as f:
         manifest = json.load(f)
@@ -345,6 +458,9 @@ def main():
             if dst_fn in ("scn_town_6_center.sco", "scn_town_6_walls.sco"):
                 filtered_objs, _tol_rm = apply_toledo_landmarks(dst_fn, filtered_objs, props_lower)
                 print(f"  [Toledo landmarks -> {dst_fn}] removed {_tol_rm} Sigmar/old props, placed Alcazar + Cathedral + Stairs + Gate Cross" + (" + Plaza Tribunal/Stands + West Quemadero (Bucharest Pyre)" if "center" in dst_fn else " + Siege Plinths"))
+            elif dst_fn in ("scn_town_7_center.sco", "scn_town_7_walls.sco") and "spr_k1i_bishop_keep" in props_lower:
+                filtered_objs, _itr_rm = apply_itras_landmarks(dst_fn, filtered_objs, props_lower)
+                print(f"  [Itras landmarks -> {dst_fn}] stripped {_itr_rm} fantasy props, placed Summit Bishop Fortress" + (" + 8 Saint Bridge + 14 Via Crucis Shrines + Penance Cross + 1576 Juliusspital Cloister/Beds" if "center" in dst_fn else ""))
             elif dst_fn in ("scn_town_6_castle.sco", "scn_town_6_arena.sco"):
                 before_n = len(filtered_objs)
                 filtered_objs = [
