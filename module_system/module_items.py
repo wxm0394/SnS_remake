@@ -204,7 +204,7 @@ items = [
   ["raw_fish", "Raw Fish", [("fish_a", 0)], itp_type_goods|itp_consumable|itp_food|itp_merchandise, 0, 90, weight(20.000000)|abundance(110)|head_armor(70)|max_ammo(70), imodbits_none],
   ["milk", "Milk", [("honey_pot", 0)], itp_type_goods|itp_consumable|itp_food|itp_merchandise, 0, 66, weight(20.000000)|abundance(110)|head_armor(40)|max_ammo(30), imodbits_none],
   ["mulberries", "Mulberries", [("Mulberries", 0)], itp_type_goods|itp_consumable|itp_food|itp_merchandise, 0, 88, weight(20.000000)|abundance(55)|head_armor(50)|max_ammo(50), imodbits_none],
-  ["grapes", "Grapes", [("Grapes2", 0)], itp_type_goods|itp_consumable|itp_food|itp_merchandise, 0, 44, weight(20.000000)|abundance(110)|head_armor(40)|max_ammo(50), imodbits_none],
+  ["grapes", "Grapes", [("aidenn_good_table_grapes", 0)], itp_type_goods|itp_consumable|itp_food|itp_merchandise, 0, 44, weight(20.000000)|abundance(110)|head_armor(40)|max_ammo(50), imodbits_none],
   ["entrails", "Entrails", [("Entrails", 0)], itp_type_goods|itp_consumable|itp_food, 0, 1, weight(9.000000)|abundance(100)|head_armor(70)|max_ammo(9), imodbits_none],
   ["corpse", "Human Corpse", [("DeadCorpse", 0)], itp_type_goods|itp_consumable|itp_food, 0, 1, weight(55.000000)|abundance(100)|head_armor(70)|max_ammo(54), imodbits_none],
   ["horsecorpse", "Horse Corpse", [("HeadlessHorseface", 0)], itp_type_goods|itp_consumable|itp_food, 0, 1, weight(55.000000)|abundance(100)|head_armor(70)|max_ammo(54), imodbits_none],
@@ -233,7 +233,7 @@ items = [
   ["spice", "Spice", [("spice_sack", 0)], itp_type_goods|itp_consumable|itp_food|itp_merchandise, 0, 880, weight(40.000000)|abundance(25)|head_armor(45)|max_ammo(50), imodbits_none],
   ["salt", "Salt", [("salt_sack", 0)], itp_type_goods|itp_consumable|itp_food|itp_merchandise, 0, 255, weight(50.000000)|abundance(120)|head_armor(40)|max_ammo(50), imodbits_none],
   ["grain", "Wheat", [("wheat_sack", 0)], itp_type_goods|itp_consumable|itp_food|itp_merchandise, 0, 77, weight(50.000000)|abundance(110)|head_armor(40)|max_ammo(50), imodbits_none],
-  ["flour", "Flour", [("salt_sack", 0)], itp_type_goods|itp_consumable|itp_food|itp_merchandise, 0, 91, weight(50.000000)|abundance(100)|head_armor(45)|max_ammo(50), imodbits_none],
+  ["flour", "Flour", [("aidenn_good_flour", 0)], itp_type_goods|itp_consumable|itp_food|itp_merchandise, 0, 91, weight(50.000000)|abundance(100)|head_armor(45)|max_ammo(50), imodbits_none],
   ["iron", "Iron", [("iron", 0)], itp_type_goods|itp_merchandise, 0, 264, weight(60.000000)|abundance(60), imodbits_none],
   ["oil", "Oil", [("oil", 0)], itp_type_goods|itp_merchandise, 0, 484, weight(50.000000)|abundance(60), imodbits_none],
   ["pottery", "Pottery", [("jug", 0)], itp_type_goods|itp_merchandise, 0, 126, weight(50.000000)|abundance(90), imodbits_none],
@@ -242,7 +242,7 @@ items = [
   ["wool", "Wool", [("wool_sack", 0)], itp_type_goods|itp_merchandise, 0, 130, weight(40.000000)|abundance(90), imodbits_none],
   ["velvet", "Velvet", [("velvet", 0)], itp_type_goods|itp_merchandise, 0, 1025, weight(40.000000)|abundance(30), imodbits_none],
   ["tools", "Tools", [("iron_hammer", 0)], itp_type_goods|itp_merchandise, 0, 410, weight(50.000000)|abundance(90), imodbits_none],
-  ["wax", "Wax", [("Wax", 0)], itp_type_goods|itp_merchandise, 0, 33, weight(20.000000)|abundance(100), imodbits_none],
+  ["wax", "Wax", [("aidenn_good_wax", 0)], itp_type_goods|itp_merchandise, 0, 33, weight(20.000000)|abundance(100), imodbits_none],
   ["clay", "Clay", [("Clay", 0)], itp_type_goods|itp_merchandise, 0, 63, weight(40.000000)|abundance(100), imodbits_none],
   ["silk", "Silk", [("aidenn_good_silk", 0)], itp_type_goods|itp_merchandise, 0, 500, weight(40.000000)|abundance(60), imodbits_none],
   ["candles", "Candles", [("Candle", 0)], itp_type_goods|itp_merchandise, 0, 66, weight(10.000000)|abundance(100), imodbits_none],
@@ -276,7 +276,7 @@ items = [
   ["raw_olives", "Whale Blubber", [("aidenn_good_blubber", 0)], itp_merchandise|itp_type_goods, 0, 120, weight(40)|abundance(90), imodbits_none], # transformed from Olives -> Whale Blubber (non-food)
 
   # --- Aidenn New 8 industrial/colonial trade goods (slots 334..341, max 349) ---
-  ["coal", "Coal", [("BlackSack", 0)], itp_merchandise|itp_type_goods, 0, 60, weight(60)|abundance(100), imodbits_none],
+  ["coal", "Coal", [("aidenn_good_coal", 0)], itp_merchandise|itp_type_goods, 0, 60, weight(60)|abundance(100), imodbits_none],
   ["kerosene", "Kerosene", [("inns_bw_oil", 0)], itp_merchandise|itp_type_goods, 0, 300, weight(45)|abundance(70), imodbits_none],
   ["copper", "Copper", [("aidenn_good_copper", 0)], itp_merchandise|itp_type_goods, 0, 300, weight(55)|abundance(60), imodbits_none],
   ["gunpowder", "Gunpowder", [("aidenn_good_gunpowder", 0)], itp_merchandise|itp_type_goods, 0, 500, weight(40)|abundance(50), imodbits_none],

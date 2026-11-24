@@ -141,20 +141,6 @@ def make_donor_textures():
     baleen[..., 2] = np.where(is_rope, np.clip(lum * 0.72 + 4, 38, 148), kb)
     save_dds_full_mips(Image.fromarray(baleen.astype(np.uint8), "RGB"), TEX_DIR / "aidenn_good_baleen.dds")
 
-    # --- B. Tobacco (cloned raw_flax sheaf on raw_materials.dds) ---
-    # Verified exact UV region: u >= 0.62, y_img in [0.45..1.00], waist rope at y_img in [0.745..0.795].
-    # Recolor pale straw flax into warm medium-bright cured amber-russet dried Virginia tobacco leaves!
-    tob = raw_mat_arr.copy()
-    tlum = 0.299 * tob[..., 0] + 0.587 * tob[..., 1] + 0.114 * tob[..., 2]
-    rope_zone = (yy_r >= 0.742) & (yy_r <= 0.798)
-    tr = np.clip(tlum * 1.06 + 20, 34, 212)
-    tg = np.clip(tlum * 0.62 + 8, 20, 140)
-    tb = np.clip(tlum * 0.25 + 2, 10, 68)
-    tob[..., 0] = np.where(rope_zone, np.clip(tlum * 1.12 + 12, 60, 224), tr)
-    tob[..., 1] = np.where(rope_zone, np.clip(tlum * 0.98 + 8, 52, 198), tg)
-    tob[..., 2] = np.where(rope_zone, np.clip(tlum * 0.72 + 4, 36, 152), tb)
-    save_dds_full_mips(Image.fromarray(tob.astype(np.uint8), "RGB"), TEX_DIR / "aidenn_good_tobacco.dds")
-
     # --- C. Copper Ingot (cloned Gold2 on Bezoar.dds) ---
     cop = bez_arr.copy()
     clum = 0.299 * cop[..., 0] + 0.587 * cop[..., 1] + 0.114 * cop[..., 2]
@@ -183,28 +169,40 @@ def make_donor_textures():
     sp[..., 2] = np.where(is_crystal, cb, bb)
     save_dds_full_mips(Image.fromarray(sp.astype(np.uint8), "RGB"), TEX_DIR / "aidenn_good_saltpeter.dds")
 
-    # --- E. Gunpowder Keg (cloned ale_barrel.24 on objects.dds) ---
-    # Verified exact UV regions:
-    #   - Metal barrel hoops: u in [0.00..0.09], y_img in [0.16..0.41] -> crisp brushed gunmetal-silver iron hoops!
-    #   - Wooden staves & lid: u >= 0.48, y_img >= 0.82               -> deep soot-charred black-brown oak staves!
-    gp = obj_arr.copy()
-    glum = 0.299 * gp[..., 0] + 0.587 * gp[..., 1] + 0.114 * gp[..., 2]
-    is_hoop = (xx_o <= 0.10) & (yy_o >= 0.15) & (yy_o <= 0.42)
-    # Deep soot-charred oak staves (dark charcoal-brown with visible stave grain)
-    wr = np.clip((glum - 20.0) * 0.42 + 16.0, 14, 72)
-    wg = np.clip((glum - 20.0) * 0.38 + 14.0, 12, 64)
-    wb = np.clip((glum - 20.0) * 0.36 + 13.0, 12, 60)
-    # High-contrast forged brushed gunmetal iron hoops
-    hr = np.clip(glum * 1.15 + 32.0, 72, 198)
-    hg = np.clip(glum * 1.18 + 34.0, 76, 204)
-    hb = np.clip(glum * 1.24 + 38.0, 82, 214)
-    gp[..., 0] = np.where(is_hoop, hr, wr)
-    gp[..., 1] = np.where(is_hoop, hg, wg)
-    gp[..., 2] = np.where(is_hoop, hb, wb)
-    save_dds_full_mips(Image.fromarray(gp.astype(np.uint8), "RGB"), TEX_DIR / "aidenn_good_gunpowder.dds")
+    # --- E. Gunpowder Keg (ported HD 434v blackpowder_barrel from 1860s Old America 1.5!) ---
+    MODS_DIR = GAME_DIR / "Modules"
+    bp_tex = MODS_DIR / "1860s Old America 1.5" / "Textures" / "black_powder_barrel.dds"
+    save_dds_full_mips(Image.open(bp_tex).convert("RGB"), TEX_DIR / "aidenn_good_gunpowder.dds")
 
-    # --- F. Whale Blubber Cask (cloned wine_barrel.24 w/ reset_vcol=True on objects.dds) ---
+    # --- F. Tobacco (ported HD 182v wooden bowl of shredded tobacco from Nova Aetas v5.0!) ---
+    tob_tex = MODS_DIR / "Nova Aetas - v5.0" / "Textures" / "tobacco.dds"
+    save_dds_full_mips(Image.open(tob_tex).convert("RGB"), TEX_DIR / "aidenn_good_tobacco.dds")
+
+    # --- G. Coal Sack (ported HD 114v photorealistic coal-lump burlap sack from Paradigm Chronomancer!) ---
+    coal_tex = MODS_DIR / "Paradigm Chronomancer" / "Textures" / "new_goods_objects.dds"
+    save_dds_full_mips(Image.open(coal_tex).convert("RGB"), TEX_DIR / "aidenn_good_coal.dds")
+
+    # --- H. Beeswax Crate & Flour Sack (ported HD 134v beeswax crate + 82v stamped flour sack from ACW Revived!) ---
+    acw_tex = MODS_DIR / "The American Civil War Mod Revived" / "Textures" / "objects2.dds"
+    save_dds_full_mips(Image.open(acw_tex).convert("RGB"), TEX_DIR / "aidenn_good_acw_goods.dds")
+
+    # --- I. Fresh Green Table Grapes (cloned HD grapes_inventory on raw_materials.dds, RGBA DXT5 alpha preserved!) ---
+    raw_rgba = Image.open(GAME_DIR / "Textures" / "raw_materials.dds").convert("RGBA")
+    tg = np.asarray(raw_rgba, dtype=np.float32)
+    r_c, g_c, b_c = tg[..., 0], tg[..., 1], tg[..., 2]
+    tlum = 0.299 * r_c + 0.587 * g_c + 0.114 * b_c
+    # Purple grape berries sit in u in [0.05..0.46], y_img in [0.35..0.60] with purple hue (B >= G or R > G+3)
+    in_grape_zone = (xx_r >= 0.04) & (xx_r <= 0.48) & (yy_r >= 0.34) & (yy_r <= 0.62)
+    is_purple = in_grape_zone & ((b_c > g_c + 2.0) | ((r_c > g_c + 4.0) & (b_c > 24.0)))
+    # Luminous pale golden-green Muscat table grapes (distinct from purple Wine Grapes!)
+    tg[..., 0] = np.where(is_purple, np.clip(tlum * 1.18 + 38.0, 52, 212), r_c)
+    tg[..., 1] = np.where(is_purple, np.clip(tlum * 1.42 + 54.0, 68, 236), g_c)
+    tg[..., 2] = np.where(is_purple, np.clip(tlum * 0.62 + 12.0, 22, 126), b_c)
+    save_dds_full_mips(Image.fromarray(tg.astype(np.uint8), "RGBA"), TEX_DIR / "aidenn_good_table_grapes.dds", comp="dxt5")
+
+    # --- J. Whale Blubber Cask (cloned wine_barrel.24 w/ reset_vcol=True on objects.dds) ---
     # Rich dark oiled whale-blubber mahogany-umber staves + dark rusted iron hoops (heavier/darker than wine/ale casks)
+    is_hoop = (xx_o <= 0.10) & (yy_o >= 0.15) & (yy_o <= 0.42)
     bl = obj_arr.copy()
     blum = 0.299 * bl[..., 0] + 0.587 * bl[..., 1] + 0.114 * bl[..., 2]
     bl_wr = np.clip(blum * 0.72 + 14.0, 26, 128)
@@ -217,7 +215,7 @@ def make_donor_textures():
     bl[..., 1] = np.where(is_hoop, bl_hg, bl_wg)
     bl[..., 2] = np.where(is_hoop, bl_hb, bl_wb)
     save_dds_full_mips(Image.fromarray(bl.astype(np.uint8), "RGB"), TEX_DIR / "aidenn_good_blubber.dds")
-    print("  Built 6 UV-verified donor goods DDS textures (baleen/tobacco/copper/saltpeter/gunpowder/blubber)")
+    print("  Built 9 donor/HD-ported goods DDS textures (baleen/copper/saltpeter/blubber/gunpowder/tobacco/coal/acw_goods/table_grapes)")
 
 
 # ===========================================================================
@@ -560,20 +558,25 @@ def build_silk_bolt():
 
 
 def main():
-    print("=== [1/3] Generating 6 pixel-accurate donor goods DDS textures ===")
+    print("=== [1/3] Generating donor & HD-ported goods DDS textures ===")
     make_donor_textures()
 
-    print("=== [2/3] Building 3 custom handcrafted goods + cloning 6 donor goods meshes ===")
+    MODS_DIR = GAME_DIR / "Modules"
+    print("=== [2/3] Building 3 custom handcrafted goods + cloning/porting 10 HD trade goods meshes ===")
     meshes = [
         build_clockwork_parts(),
         clone_and_transform_brf_mesh(GAME_DIR / "CommonRes" / "raw_materials.brf", "raw_silk_bundle", "aidenn_good_baleen", "aidenn_mat_baleen", scale=1.0),
         clone_and_transform_brf_mesh(RES_DIR / "solidandshade.brf", "Gold2", "aidenn_good_copper", "aidenn_mat_copper", scale=1.0),
-        clone_and_transform_brf_mesh(GAME_DIR / "CommonRes" / "goods_meshes.brf", "ale_barrel.24", "aidenn_good_gunpowder", "aidenn_mat_gunpowder", scale=0.72),
-        clone_and_transform_brf_mesh(GAME_DIR / "CommonRes" / "raw_materials.brf", "raw_flax", "aidenn_good_tobacco", "aidenn_mat_tobacco", scale=1.0),
+        clone_and_transform_brf_mesh(MODS_DIR / "1860s Old America 1.5" / "Resource" / "misc_a.brf", "blackpowder_barrel", "aidenn_good_gunpowder", "aidenn_mat_gunpowder", scale=1.0),
+        clone_and_transform_brf_mesh(MODS_DIR / "Nova Aetas - v5.0" / "Resource" / "Items.brf", "tobacco", "aidenn_good_tobacco", "aidenn_mat_tobacco", scale=1.0),
         build_silk_bolt(),
         clone_and_transform_brf_mesh(GAME_DIR / "CommonRes" / "goods_meshes.brf", "salt_sack.24", "aidenn_good_saltpeter", "aidenn_mat_saltpeter", scale=1.0),
         build_paper_ream(),
         clone_and_transform_brf_mesh(GAME_DIR / "CommonRes" / "goods_meshes.brf", "wine_barrel.24", "aidenn_good_blubber", "aidenn_mat_blubber", scale=0.95, reset_vcol=True),
+        clone_and_transform_brf_mesh(MODS_DIR / "Paradigm Chronomancer" / "Resource" / "new_goods_meshes.brf", "gunpowder", "aidenn_good_coal", "aidenn_mat_coal", scale=1.0),
+        clone_and_transform_brf_mesh(MODS_DIR / "The American Civil War Mod Revived" / "Resource" / "misc_e.brf", "beeswax", "aidenn_good_wax", "aidenn_mat_acw_goods", scale=1.0),
+        clone_and_transform_brf_mesh(MODS_DIR / "The American Civil War Mod Revived" / "Resource" / "misc_e.brf", "flour", "aidenn_good_flour", "aidenn_mat_acw_goods", scale=1.0),
+        clone_and_transform_brf_mesh(GAME_DIR / "CommonRes" / "raw_materials.brf", "grapes_inventory", "aidenn_good_table_grapes", "aidenn_mat_table_grapes", scale=1.0),
     ]
 
     print("=== [3/3] Packing aidenn_goods_v12_mat.brf & aidenn_goods_v12_geo.brf ===")
@@ -587,6 +590,9 @@ def main():
         "aidenn_good_saltpeter.dds",
         "aidenn_good_paper.dds",
         "aidenn_good_blubber.dds",
+        "aidenn_good_coal.dds",
+        "aidenn_good_acw_goods.dds",
+        "aidenn_good_table_grapes.dds",
     ]
     tex_recs = [make_tex_raw(t) for t in tex_names]
     mat_recs = [
@@ -599,6 +605,9 @@ def main():
         make_mat_raw("aidenn_mat_saltpeter", 0, "standart_shader_nobump_nospec", "aidenn_good_saltpeter", spec_coef=8.0, sr=0.36, sg=0.35, sb=0.24),
         make_mat_raw("aidenn_mat_paper", 0, "standart_shader_nobump_nospec", "aidenn_good_paper", spec_coef=6.0, sr=0.32, sg=0.30, sb=0.26),
         make_mat_raw("aidenn_mat_blubber", 0, "standart_shader_nobump_nospec", "aidenn_good_blubber", spec_coef=12.0, sr=0.40, sg=0.35, sb=0.28),
+        make_mat_raw("aidenn_mat_coal", 0, "standart_shader_nobump_nospec", "aidenn_good_coal", spec_coef=10.0, sr=0.30, sg=0.30, sb=0.32),
+        make_mat_raw("aidenn_mat_acw_goods", 0, "standart_shader_nobump_nospec", "aidenn_good_acw_goods", spec_coef=6.0, sr=0.26, sg=0.24, sb=0.20),
+        make_mat_raw("aidenn_mat_table_grapes", 0x720, "standart_shader_nobump_nospec", "aidenn_good_table_grapes", spec_coef=16.0, sr=0.42, sg=0.48, sb=0.32),
     ]
     write_full_brf(RES_DIR / "aidenn_goods_v12_mat.brf", [("texture", tex_recs), ("material", mat_recs)])
     write_full_brf(RES_DIR / "aidenn_goods_v12_geo.brf", [("mesh", meshes)])
