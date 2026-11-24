@@ -94,11 +94,11 @@ ARCH_EXC = (
 
 # Texture -> bucket classification (keys lowercased, without .dds)
 TEXTURE_BUCKETS = {
-    # 1. Herrerian Grey Granite (walls, towers, battlements, stone steps, plazas, rocks, statues)
+    # 1a. Herrerian Grey Granite (clean neutral-cool ashlar, e.g. wall3)
     **{k: "GRANITE" for k in (
         "wall3", "wallnew", "wall5", "wall4",
         "stone_wall_2", "stone_wall_3", "stone_wall_5", "stone_wall_7",
-        "stone_wall_8", "stone_wall_8b", "stone_wall_9", "stone_wall_10",
+        "stone_wall_8", "stone_wall_8b", "stone_wall_10",
         "floor_1", "new_floor1", "floor_rounded-edit2-tiled",
         "ado_fantasy_props2", "ado_fantasy_props3", "ado_fantasy_temple", "ado_fantasy_temple2",
         "building_acc_gondor", "dark_elves_buildings", "dark_elves_tower", "details_15",
@@ -109,15 +109,19 @@ TEXTURE_BUCKETS = {
         "kai_shan_zhe_diao_xiang_1_1", "kai_shan_zhe_diao_xiang_2_1",
         "kai_shan_zhe_diao_xiang_3_1", "kai_shan_zhe_diao_xiang_4_1",
     )},
-    # 2. Brick -> Cut Grey Granite Ashlar (Toledo/Itras/Bamberg brick facades)
+    # 1b. Clean Moss-Lifted Granite (stone_wall_9: desaturate without crushing dark moss into black blotches)
+    "stone_wall_9": "GRANITE_LIFTED",
+    # 2. Brick -> Guadarrama Neutral-Warm Light Grey Granite (Toledo/Itras/Bamberg brick facades; remove blue slate cast)
     **{k: "BRICK_TO_GRANITE" for k in (
         "new_brick_2", "new_brick_3", "gon_brick", "gon_brick_edges", "brick_wall",
     )},
-    # 3. Flemish Black Slate Roofs (all red/brown/blue tiles & thatch)
+    # 3a. Flemish Black Slate Roofs (charcoal-slate shingles; floor lifted so overcast/night stays readable)
     **{k: "BLACK_SLATE" for k in (
         "roof_plates", "roof_plates_new", "roof_tiles", "roof_tiles-edit",
-        "roof_tiles-edit2", "new_roof_1", "roofe", "tile_roof", "roof_thatched",
+        "roof_tiles-edit2", "new_roof_1", "roofe", "tile_roof",
     )},
+    # 3b. Weathered Aged Thatch (dark grey-brown old straw, one full value tier brighter than slate)
+    "roof_thatched": "WEATHERED_THATCH",
     # 4. Cool Ash-Grey Plaster / Stucco (restrained Herrera townhouse walls)
     **{k: "STUCCO_ASH" for k in (
         "stucco_2", "stucco_4", "stucco_6", "fake_houses",
@@ -130,9 +134,10 @@ TEXTURE_BUCKETS = {
         "building_details_5", "building_details_7", "new_building_details",
     )},
     # 6. Side-street Market Awnings & Red Cloth -> Mid-Dark Grey Canvas (NEVER pure black!)
-    **{k: "DARK_GREY_CANVAS" for k in (
-        "tent", "fabric_plain_windmill_red", "blue_dress",
-    )},
+    #    Special-case `tent` so bottom-right wood/leather stall frame keeps dark brown timber grain.
+    "tent": "TENT_HYBRID",
+    "fabric_plain_windmill_red": "DARK_GREY_CANVAS",
+    "blue_dress": "DARK_GREY_CANVAS",
     # 7. Fixed Decorative Banner (qi_zhi_243) -> K1 Deep Green Cross Banner
     "banners_a": "K1_GREEN_CROSS_FLAG",
 }
@@ -263,49 +268,83 @@ def recolor_array(arr: np.ndarray, bucket: str) -> np.ndarray:
     if bucket == "GRANITE":
         luma = 0.32 * rgb[..., 0] + 0.55 * rgb[..., 1] + 0.13 * rgb[..., 2]
         mean_l = float(np.mean(luma))
-        # Gently normalize mean into crisp medium grey granite [0.38, 0.50] without blowing highlights
-        target_mean = np.clip(mean_l, 0.38, 0.49)
-        if mean_l > 0.52:
-            scale = 0.46 / max(mean_l, 1e-4)
+        target_mean = np.clip(mean_l, 0.40, 0.50)
+        if mean_l > 0.53:
+            scale = 0.47 / max(mean_l, 1e-4)
         elif mean_l < 0.30:
-            scale = 0.36 / max(mean_l, 1e-4)
+            scale = 0.38 / max(mean_l, 1e-4)
         else:
             scale = target_mean / max(mean_l, 1e-4)
-        luma_n = np.clip((luma * scale - 0.42) * 1.12 + 0.42, 0.07, 0.78)
-        # Retain tiny residual micro-hue (10% saturation, max 0.045) for organic stone weathering
+        luma_n = np.clip((luma * scale - 0.44) * 1.08 + 0.44, 0.11, 0.78)
         h, s, _ = rgb_to_hsv_np(rgb)
-        s_new = np.minimum(s * 0.10, 0.045)
+        s_new = np.minimum(s * 0.08, 0.035)
         tinted = hsv_to_rgb_np(h, s_new, luma_n)
-        # Cool Herrera granite blue-grey shift
+        # Clean neutral-cool granite (no blue slate cast)
         out = np.stack([
-            tinted[..., 0] * 0.95,
-            tinted[..., 1] * 0.98,
-            tinted[..., 2] * 1.04,
+            tinted[..., 0] * 0.99,
+            tinted[..., 1] * 0.99,
+            tinted[..., 2] * 1.01,
+        ], axis=-1)
+
+    elif bucket == "GRANITE_LIFTED":
+        # stone_wall_9: desaturate mossy stone WITHOUT crushing dark moss into dirty black blotches
+        luma = 0.30 * rgb[..., 0] + 0.58 * rgb[..., 1] + 0.12 * rgb[..., 2]
+        mean_l = float(np.mean(luma))
+        scale = 0.46 / max(mean_l, 1e-4)
+        # Lift shadows smoothly via gamma 0.80 + floor 0.21 so moss pockets become clean mid-dark grey stone
+        luma_s = np.clip(luma * scale, 0.0, 1.0) ** 0.80
+        luma_n = np.clip(0.18 + luma_s * 0.56, 0.18, 0.74)
+        h, s, _ = rgb_to_hsv_np(rgb)
+        s_new = np.minimum(s * 0.07, 0.03)
+        tinted = hsv_to_rgb_np(h, s_new, luma_n)
+        out = np.stack([
+            tinted[..., 0] * 1.00,
+            tinted[..., 1] * 1.00,
+            tinted[..., 2] * 0.99,
         ], axis=-1)
 
     elif bucket == "BRICK_TO_GRANITE":
-        # Weight red channel strongly so red bricks turn into bright-medium ashlar granite blocks
-        luma = 0.48 * rgb[..., 0] + 0.38 * rgb[..., 1] + 0.14 * rgb[..., 2]
+        # Guadarrama Granite (Escorial): neutral-slightly-warm light grey ashlar, NO blue cast!
+        luma = 0.46 * rgb[..., 0] + 0.40 * rgb[..., 1] + 0.14 * rgb[..., 2]
         mean_l = float(np.mean(luma))
-        scale = 0.44 / max(mean_l, 1e-4)
-        luma_n = np.clip((luma * scale - 0.44) * 1.08 + 0.44, 0.09, 0.76)
+        scale = 0.49 / max(mean_l, 1e-4)
+        luma_n = np.clip((luma * scale - 0.48) * 1.04 + 0.48, 0.14, 0.78)
         out = np.stack([
-            luma_n * 0.95,
-            luma_n * 0.98,
-            luma_n * 1.04,
+            luma_n * 1.01,
+            luma_n * 1.00,
+            luma_n * 0.96,
         ], axis=-1)
 
     elif bucket == "BLACK_SLATE":
-        # Flemish dark charcoal-slate shingles (V mean ~0.18-0.21, highlights up to 0.34, never 0.0 void)
+        # Flemish dark charcoal-slate shingles: shadow floor lifted (0.13..0.37, mean ~0.23)
+        # so night & overcast lighting keeps tile edges sharp without turning into a black blob
         luma = 0.45 * rgb[..., 0] + 0.40 * rgb[..., 1] + 0.15 * rgb[..., 2]
         mean_l = float(np.mean(luma))
-        # Normalize then compress with slate gamma into crisp dark slate range
-        norm = np.clip(luma / max(mean_l * 2.0, 0.35), 0.0, 1.0)
-        slate_v = 0.09 + 0.25 * (norm ** 1.25)
+        norm = np.clip(luma / max(mean_l * 1.95, 0.35), 0.0, 1.0)
+        slate_v = 0.13 + 0.25 * (norm ** 1.16)
         out = np.stack([
-            slate_v * 0.90,
-            slate_v * 0.96,
-            slate_v * 1.07,
+            slate_v * 0.93,
+            slate_v * 0.97,
+            slate_v * 1.04,
+        ], axis=-1)
+
+    elif bucket == "WEATHERED_THATCH":
+        # Historical rain-aged dark grey-brown straw (NOT burnt black ruins; 1 tier brighter than slate!)
+        # Preserve pure-black transparent alpha trim at bottom edge (luma <= 0.02)
+        luma = 0.34 * rgb[..., 0] + 0.52 * rgb[..., 1] + 0.14 * rgb[..., 2]
+        fg = luma > 0.02
+        mean_l = float(np.mean(luma[fg])) if np.any(fg) else 0.45
+        norm = np.clip(luma / max(mean_l * 1.90, 0.35), 0.0, 1.0)
+        straw_v = np.where(fg, 0.20 + 0.28 * (norm ** 1.05), 0.0)
+        h, s, _ = rgb_to_hsv_np(rgb)
+        s_new = np.where(fg, np.clip(s * 0.35, 0.08, 0.17), 0.0)
+        # Anchor hue smoothly to muted weathered straw-taupe (~0.105 = warm grey-brown)
+        h_aged = np.full_like(h, 0.105)
+        tinted = hsv_to_rgb_np(h_aged, s_new, straw_v)
+        out = np.stack([
+            tinted[..., 0] * 1.01,
+            tinted[..., 1] * 0.99,
+            tinted[..., 2] * 0.94,
         ], axis=-1)
 
     elif bucket == "STUCCO_ASH":
@@ -315,16 +354,15 @@ def recolor_array(arr: np.ndarray, bucket: str) -> np.ndarray:
         scale = 0.51 / max(mean_l, 1e-4)
         luma_n = np.clip((luma * scale - 0.51) * 1.05 + 0.51, 0.12, 0.76)
         out = np.stack([
-            luma_n * 0.96,
             luma_n * 0.98,
-            luma_n * 1.03,
+            luma_n * 0.99,
+            luma_n * 1.01,
         ], axis=-1)
 
     elif bucket == "DARK_TIMBER":
         # Smoked dark walnut / charred oak architectural wood & shutter/door details
         h, s, v = rgb_to_hsv_np(rgb)
         s_new = np.minimum(s * 0.24, 0.11)
-        # Keep detail readability (darks floored at 0.08, bright details damped smoothly)
         v_new = np.clip(0.06 + (v ** 1.15) * 0.54, 0.07, 0.62)
         tinted = hsv_to_rgb_np(h, s_new, v_new)
         out = np.stack([
@@ -333,18 +371,41 @@ def recolor_array(arr: np.ndarray, bucket: str) -> np.ndarray:
             tinted[..., 2] * 1.00,
         ], axis=-1)
 
-    elif bucket == "DARK_GREY_CANVAS":
-        # Side-street market awning dark-grey canvas: V in [0.22, 0.40], mean ~0.30 (NEVER pure black!)
-        # Preserve pure-black UV margin pixels (luma <= 0.02) so alpha/padding stays clean.
+    elif bucket == "TENT_HYBRID":
+        # Awning atlas (`tent.dds`):
+        #   - Canvas awning panels -> mid-dark grey canvas (V ~ 0.22..0.40, never pure black)
+        #   - Bottom-right brown wood/leather frame quadrant (x >= 0.54W, y >= 0.50H) -> dark brown timber grain
+        H, W = rgb.shape[:2]
         luma = 0.35 * rgb[..., 0] + 0.50 * rgb[..., 1] + 0.15 * rgb[..., 2]
         fg = luma > 0.02
         mean_l = float(np.mean(luma[fg])) if np.any(fg) else 0.4
         norm = np.clip(luma / max(mean_l * 1.85, 0.35), 0.0, 1.0)
         canvas_v = np.where(fg, 0.21 + 0.20 * norm, 0.0)
         out = np.stack([
-            canvas_v * 0.96,
+            canvas_v * 0.97,
             canvas_v * 0.98,
-            canvas_v * 1.02,
+            canvas_v * 1.01,
+        ], axis=-1)
+        # Preserve warm dark smoked wood/leather on bottom-right quadrant (x >= 0.54W, y >= 0.48H)
+        yy, xx = np.mgrid[0:H, 0:W]
+        wood_zone = (xx >= int(W * 0.54)) & (yy >= int(H * 0.48)) & fg
+        h, s, v = rgb_to_hsv_np(rgb)
+        s_w = np.clip(s * 0.55, 0.14, 0.34)
+        v_w = np.clip(0.08 + (v ** 1.05) * 0.52, 0.08, 0.52)
+        wood_rgb = hsv_to_rgb_np(h, s_w, v_w)
+        out[wood_zone] = wood_rgb[wood_zone]
+
+    elif bucket == "DARK_GREY_CANVAS":
+        # Side-street market awning dark-grey canvas: V in [0.22, 0.40], mean ~0.30 (NEVER pure black!)
+        luma = 0.35 * rgb[..., 0] + 0.50 * rgb[..., 1] + 0.15 * rgb[..., 2]
+        fg = luma > 0.02
+        mean_l = float(np.mean(luma[fg])) if np.any(fg) else 0.4
+        norm = np.clip(luma / max(mean_l * 1.85, 0.35), 0.0, 1.0)
+        canvas_v = np.where(fg, 0.21 + 0.20 * norm, 0.0)
+        out = np.stack([
+            canvas_v * 0.97,
+            canvas_v * 0.98,
+            canvas_v * 1.01,
         ], axis=-1)
 
     else:
@@ -629,16 +690,16 @@ def main():
     # 7. Build QA Before/After Contact Sheet across all 7 buckets
     SHOWCASE = [
         ("k1h_wall3", "GRANITE: wall3 (Altdorf/Walls)"),
-        ("k1h_stone_wall_9", "GRANITE: stone_wall_9 (Lasalle/H)"),
-        ("k1h_new_brick_2", "BRICK->GRANITE: new_brick_2"),
-        ("k1h_new_brick_3", "BRICK->GRANITE: new_brick_3"),
+        ("k1h_stone_wall_9", "GRANITE_LIFTED: stone_wall_9"),
+        ("k1h_new_brick_2", "GUADARRAMA GRANITE: new_brick_2"),
+        ("k1h_new_brick_3", "GUADARRAMA GRANITE: new_brick_3"),
         ("k1h_roof_tiles", "BLACK_SLATE: roof_tiles"),
         ("k1h_roof_plates", "BLACK_SLATE: roof_plates"),
         ("k1h_new_roof_1", "BLACK_SLATE: new_roof_1"),
-        ("k1h_roof_thatched", "BLACK_SLATE: roof_thatched"),
+        ("k1h_roof_thatched", "WEATHERED_THATCH: roof_thatched"),
         ("k1h_stucco_4", "STUCCO_ASH: stucco_4"),
         ("k1h_planks", "DARK_TIMBER: planks"),
-        ("k1h_tent", "DARK_GREY_CANVAS: tent (Awning)"),
+        ("k1h_tent", "TENT_HYBRID: canvas+wood (Awning)"),
         ("k1h_banner_greencross", "K1_GREEN_CROSS: qi_zhi_243"),
     ]
     CELL = 220
