@@ -55,7 +55,7 @@ parties = [
   ("castle_1","Culmarr Castle",icon_castle_a|pf_is_static|pf_label_medium|pf_always_visible|pf_show_faction, no_menu, pt_none, fac_neutral,0,ai_bhvr_hold,0,(-69.2, 31.3),[], 50),
   ("castle_2","Malayurg Castle",icon_castle_b|pf_is_static|pf_label_medium|pf_always_visible|pf_show_faction, no_menu, pt_none, fac_neutral,0,ai_bhvr_hold,0,(33.6, -45.6),[], 75),
   ("castle_3","Bulugha Castle",icon_castle_a|pf_is_static|pf_label_medium|pf_always_visible|pf_show_faction, no_menu, pt_none, fac_neutral,0,ai_bhvr_hold,0,(67, 75),[], 100),
-  ("castle_4","Radoghir Castle",icon_castle_c|pf_is_static|pf_label_medium|pf_always_visible|pf_show_faction, no_menu, pt_none, fac_neutral,0,ai_bhvr_hold,0,(91.5, 85.3),[], 180),
+  ("castle_4","Albazin Fort",icon_castle_c|pf_is_static|pf_label_medium|pf_always_visible|pf_show_faction, no_menu, pt_none, fac_neutral,0,ai_bhvr_hold,0,(91.5, 85.3),[], 180),
   ("castle_5","Tehlrog Castle",icon_castle_c|pf_is_static|pf_label_medium|pf_always_visible|pf_show_faction, no_menu, pt_none, fac_neutral,0,ai_bhvr_hold,0,(-19.7, 50.1),[], 90),
   ("castle_6","Tilbaut Castle",icon_castle_a|pf_is_static|pf_label_medium|pf_always_visible|pf_show_faction, no_menu, pt_none, fac_neutral,0,ai_bhvr_hold,0,(23.3, 57.3),[], 55),
   ("castle_7","Sungetche Castle",icon_castle_snow_a|pf_is_static|pf_label_medium|pf_always_visible|pf_show_faction, no_menu, pt_none, fac_neutral,0,ai_bhvr_hold,0,(62, -28.5),[], 45),

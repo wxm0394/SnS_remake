@@ -255,7 +255,7 @@ items = [
   ["diamonds", "Diamonds", [("Diamonds2", 0)], itp_type_goods|itp_merchandise, 0, 1500, weight(10.000000)|abundance(10), imodbits_none],
   ["diamondelixir", "Elixir Adamas", [("DiamondsBottle", 0)], itp_type_goods, 0, 1, weight(30.000000)|abundance(100), imodbits_none],
   ["soil", "Graveyard Soil", [("Soil", 0)], itp_type_goods, 0, 1, weight(30.000000)|abundance(100), imodbits_none],
-  ["garlic", "Radoghir Garlic", [("garlic_b", 0)], itp_type_goods, 0, 1, weight(10.000000)|abundance(100), imodbits_none],
+  ["garlic", "Albazin Garlic", [("garlic_b", 0)], itp_type_goods, 0, 1, weight(10.000000)|abundance(100), imodbits_none],
   ["aconite", "Whale-Oil Keep Aconite", [("blue_flower", 0)], itp_type_goods, 0, 1, weight(10.000000)|abundance(100), imodbits_none],
   ["mullein", "Hersegen Mullein", [("buddy_plant", 0)], itp_type_goods, 0, 1, weight(10.000000)|abundance(100), imodbits_none],
   ["mandrake", "Mandrake", [("seedy_plant_a", 0)], itp_type_goods, 0, 1, weight(10.000000)|abundance(100), imodbits_none],

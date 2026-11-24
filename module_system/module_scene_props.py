@@ -3451,3 +3451,12 @@ def _append_k1_herrerian_props(props_list):
         if _src is not None:
             props_list.append((f"k1h_{_orig}", _src[1], _new_mesh, _src[3], _src[4]))
 _append_k1_herrerian_props(scene_props)
+
+# === TOLEDO (town_6) MONUMENTAL LANDMARK PROPS ===
+scene_props.extend([
+  ("k1h_toledo_alcazar", 0, "k1h_toledo_alcazar", "bo_k1h_toledo_alcazar", []),
+  ("k1h_toledo_cathedral", 0, "k1h_toledo_cathedral", "bo_k1h_toledo_cathedral", []),
+  ("k1h_toledo_pyre", 0, "k1h_toledo_pyre", "bo_k1h_toledo_pyre", []),
+  ("k1h_toledo_grand_stairs", 0, "k1h_toledo_grand_stairs", "bo_k1h_toledo_grand_stairs", []),
+  ("k1h_toledo_iron_green_cross", 0, "k1h_toledo_iron_green_cross", "bo_k1h_toledo_iron_green_cross", []),
+])
