@@ -3464,3 +3464,13 @@ scene_props.extend([
   ("k1h_toledo_grand_stairs", 0, "k1h_toledo_grand_stairs", "bo_k1h_toledo_grand_stairs", []),
   ("k1h_toledo_iron_green_cross", 0, "k1h_toledo_iron_green_cross", "bo_k1h_toledo_iron_green_cross", []),
 ])
+
+# === LASALLE (town_4) NAPOLEONIC FORTRESS LANDMARK PROPS ===
+scene_props.extend([
+  ("k1l_french_barracks", 0, "k1l_french_barracks", "bo_k1l_french_barracks", []),
+  ("k1l_cannon_12lb", 0, "k1l_cannon_12lb", "bo_k1l_cannon_12lb", []),
+  ("k1l_cannon_6lb", 0, "k1l_cannon_6lb", "bo_k1l_cannon_6lb", []),
+  ("k1l_fortress_cannon", 0, "k1l_fortress_cannon", "bo_k1l_fortress_cannon", []),
+  ("k1l_execution_wall", 0, "k1l_execution_wall", "bo_k1l_execution_wall", []),
+  ("k1l_goya_lantern", 0, "k1l_goya_lantern", "bo_k1l_goya_lantern", []),
+])

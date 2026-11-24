@@ -208,6 +208,190 @@ def fix_town_4_lasalle_center(objs):
     return cleaned
 
 
+def _make_prop_obj(props_lower, spr_name, x, y, z, yaw_deg=0.0, sx=1.0, sy=1.0, sz=1.0, fwd_xy=None):
+    """Build a right-handed Warband SCO prop record [0, sid, extra52, sname, 0, 0, scale12]."""
+    hit = props_lower.get(spr_name.lower())
+    if not hit:
+        raise KeyError(f"Lasalle landmark prop {spr_name!r} missing from ID_scene_props.py")
+    if fwd_xy is not None:
+        fx, fy = fwd_xy
+        n = math.hypot(fx, fy)
+        fx, fy = (fx / n, fy / n) if n > 1e-6 else (0.0, 1.0)
+    else:
+        rad = math.radians(yaw_deg)
+        fx, fy = math.sin(rad), math.cos(rad)
+    # Right-handed Warband basis: right = (fy, -fx, 0), forward = (fx, fy, 0), up = (0, 0, 1)
+    rx, ry = fy, -fx
+    extra = struct.pack("<I9f3f", 0, rx, ry, 0.0, fx, fy, 0.0, 0.0, 0.0, 1.0, x, y, z)
+    scale = struct.pack("<3f", sx, sy, sz)
+    return [0, hit[1], extra, hit[0], 0, 0, scale]
+
+
+def decorate_town_4_lasalle_center(objs, props_lower):
+    """Transform town_4_center (Fort Lasalle) into K1's 1808 Napoleonic occupation fortress:
+      1. Extinguish 24 leftover SRML siege fires & 9 smoke plumes + strip fantasy brazier/rubble.
+      2. Swap 3 courtyard houses in-place to French 1808 Stone Garrison Barracks (k1l_french_barracks).
+      3. Place Goya 'Third of May 1808' bullet-pocked Execution Wall + glowing Ground Box Lantern.
+      4. Place Lower Parade Ground 12lb/6lb Field Artillery Park, Hospital Tent, Soldier Tents, Gunracks.
+      5. Mount 10 heavy Fortress Guns (k1l_fortress_cannon) on the Upper Citadel Battlements.
+    """
+    out = []
+    removed = 0
+    swapped_barracks = 0
+    upper_bats = []
+    bar_hit = props_lower["spr_k1l_french_barracks"]
+
+    # Courtyard perimeter houses to swap in-place to French Stone Barracks: (target_x, target_y, new_yaw)
+    barracks_targets = [
+        (119.3, 121.8, 172.0),  # North-Center Barracks (CASERNE N 2 facing South into plaza!)
+        (104.9, 119.3, 168.0),  # North-West Twin Barracks facing South
+        (163.9,  97.0, -82.0),  # East Flank Barracks facing West onto plaza
+    ]
+
+    for obj in objs:
+        ot, sid, em, sname, var1, var2, scale = obj
+        if ot == 0:
+            low = sname.lower()
+            x, y, z = struct.unpack_from("<fff", em, 40)
+            # 1. Strip leftover SRML burning siege fires, smoke, fantasy brazier-statue & parade rubble
+            if low in ("spr_village_fire_big", "spr_battle_field_smoke", "spr_k1h_kai_shan_zhe_hao_hua_diao_xiang", "spr_huo_peng_1"):
+                removed += 1
+                continue
+            if low == "spr_light_red" and 134.0 <= x <= 142.0 and 88.0 <= y <= 96.0:
+                removed += 1
+                continue
+            if low in ("spr_k1h_destroy_castle_a", "spr_k1h_destroy_heap") and 112.0 <= x <= 126.0 and 100.0 <= y <= 113.0:
+                removed += 1
+                continue
+            if low == "spr_barrier_4m" and 132.0 <= x <= 143.0 and 87.0 <= y <= 93.0 and abs(z - 46.0) < 2.0:
+                removed += 1
+                continue
+
+            # 2. Swap 3 courtyard perimeter houses in-place to French Stone Barracks
+            swapped = False
+            if ("house_" in low or "houses_" in low) and 44.0 <= z <= 48.0:
+                for tx, ty, nyaw in barracks_targets:
+                    if math.hypot(x - tx, y - ty) < 2.2:
+                        out.append(_make_prop_obj(props_lower, "spr_k1l_french_barracks", x, y, 46.0, yaw_deg=nyaw))
+                        swapped_barracks += 1
+                        swapped = True
+                        break
+            if swapped:
+                continue
+
+            # Record Upper Citadel battlements for Fortress Cannon mounting
+            if low == "spr_k1h_castle_h_battlement_a" and 70.0 <= z <= 74.0 and 85.0 <= x <= 210.0 and 42.0 <= y <= 135.0:
+                r00, r01, r02, r10, r11, r12, r20, r21, r22 = struct.unpack_from("<9f", em, 4)
+                upper_bats.append((x, y, z, r00, r01, r10, r11))
+
+        out.append(obj)
+
+    added = 0
+    def add(spr, x, y, z, yaw=0.0, sx=1.0, sy=1.0, sz=1.0, fwd_xy=None):
+        nonlocal added
+        out.append(_make_prop_obj(props_lower, spr, x, y, z, yaw_deg=yaw, sx=sx, sy=sy, sz=sz, fwd_xy=fwd_xy))
+        added += 1
+
+    # 3. Goya "Third of May 1808" Execution Wall + Glowing Ground Box Lantern (dead-ahead from North Gate!)
+    add("spr_k1l_execution_wall", 137.5, 90.6, 46.0, yaw=0.0)
+    add("spr_k1l_goya_lantern",   137.5, 93.7, 46.0, yaw=18.0)
+    add("spr_light",              137.5, 93.7, 46.60, yaw=0.0)
+
+    # 4. Lower Parade Ground Napoleonic Field Artillery Park (12-lb & 6-lb) + Ammo + Musket Racks
+    # West-Center 12-Pounder Battery (3 guns aimed NNE toward gate & plaza)
+    add("spr_k1l_cannon_12lb", 114.8, 102.8, 46.0, yaw=28.0)
+    add("spr_k1l_cannon_12lb", 119.2, 101.6, 46.0, yaw=25.0)
+    add("spr_k1l_cannon_12lb", 123.6, 100.4, 46.0, yaw=22.0)
+    add("spr_usa_ammo_stack",  117.0,  98.8, 46.0, yaw=18.0)
+    add("spr_usa_ammo_box",    121.6,  98.0, 46.0, yaw=35.0)
+    # East Parade 6-Pounder Battery (2 light guns flanking East Barracks)
+    add("spr_k1l_cannon_6lb",  153.2, 106.8, 46.0, yaw=-48.0)
+    add("spr_k1l_cannon_6lb",  155.2, 100.2, 46.0, yaw=-60.0)
+    add("spr_usa_ammo_stack",  156.8, 103.5, 46.0, yaw=-52.0)
+    add("spr_usa_ammo_box",    155.5, 108.2, 46.0, yaw=-35.0)
+
+    # Military Field Hospital Tent (moved from Itras!) in West Garrison Courtyard (verified 8.9m clear radius!)
+    add("spr_hospital_tent",   77.0, 111.0, 46.0, yaw=115.0, sx=0.78, sy=0.78, sz=0.78)
+
+    # Tidy French Garrison Bivouac Tent Rows + Stacked Enfield Musket Racks
+    add("spr_tent_soldier",    82.5, 119.5, 46.0, yaw=165.0)
+    add("spr_tent_soldier",    88.2, 120.4, 46.0, yaw=165.0)
+    add("spr_tent_soldier",   148.5,  76.2, 46.0, yaw=-20.0)
+    add("spr_tent_soldier",   156.8,  73.5, 46.0, yaw=-25.0)
+
+    for gx, gy, gyaw in [
+        (115.0, 114.2, 172.0),
+        (122.0, 115.2, 172.0),
+        (108.5, 112.6, 168.0),
+        (156.5,  95.5, -82.0),
+        ( 85.2, 113.5, 165.0),
+        (126.8, 101.2,  20.0),
+    ]:
+        add("spr_gunrack_enfield", gx, gy, 46.0, yaw=gyaw)
+
+    # 5. Upper Citadel Ramparts: mount 2 heavy Fortress Guns per upper battlement (10 guns overlooking city!)
+    rampart_guns = 0
+    for bx, by, bz, r00, r01, r10, r11 in upper_bats[:5]:
+        for x_off in (-4.2, 4.2):
+            # Local walkway deck: Z_local = +9.65m, Y_local = -0.15m behind parapet; muzzle aims outward (-r10, -r11)
+            gx = bx + r00 * x_off + r10 * (-0.15)
+            gy = by + r01 * x_off + r11 * (-0.15)
+            gz = bz + 9.65
+            add("spr_k1l_fortress_cannon", gx, gy, gz, fwd_xy=(-r10, -r11))
+            rampart_guns += 1
+
+    print(
+        f"  [Lasalle town_4_center] stripped {removed} siege fires/rubble, swapped {swapped_barracks} French Barracks, "
+        f"placed Goya Execution Wall + Lantern, 5 Field Guns, Hospital Tent, 4 Tents, 6 Gunracks, {rampart_guns} Upper Rampart Guns."
+    )
+    return out
+
+
+def decorate_town_4_lasalle_walls(objs, props_lower):
+    """Mount heavy Fortress Guns along town_4_walls front siege ramparts + 2 field guns in inner bailey."""
+    out = list(objs)
+    added = 0
+    bat_count = 0
+    for obj in objs:
+        if obj[0] != 0 or obj[3].lower() != "spr_k1h_castle_h_battlement_a":
+            continue
+        x, y, z = struct.unpack_from("<fff", obj[2], 40)
+        if 3.8 <= z <= 5.8 and 85.0 <= x <= 180.0 and 145.0 <= y <= 215.0 and bat_count < 4:
+            r00, r01, _, r10, r11, _, _, _, _ = struct.unpack_from("<9f", obj[2], 4)
+            gx = x + r10 * (-0.15)
+            gy = y + r11 * (-0.15)
+            out.append(_make_prop_obj(props_lower, "spr_k1l_fortress_cannon", gx, gy, z + 9.65, fwd_xy=(-r10, -r11)))
+            bat_count += 1
+            added += 1
+    # 2x 12-lb field guns & ammo in inner courtyard behind gate
+    out.append(_make_prop_obj(props_lower, "spr_k1l_cannon_12lb", 136.0, 122.0, 2.7, yaw_deg=-40.0))
+    out.append(_make_prop_obj(props_lower, "spr_k1l_cannon_12lb", 142.0, 118.0, 2.7, yaw_deg=-45.0))
+    out.append(_make_prop_obj(props_lower, "spr_usa_ammo_stack",  139.0, 116.5, 2.7, yaw_deg=-42.0))
+    added += 3
+    print(f"  [Lasalle town_4_walls] mounted {bat_count} Fortress Rampart Guns + 2 inner 12-lb Field Guns.")
+    return out
+
+
+def decorate_town_4_lasalle_prison(objs, props_lower):
+    """Dress town_4_prison into Lasalle's unique Napoleonic Fortress Artillery Casemate Dungeon."""
+    out = list(objs)
+    casemate_props = [
+        ("spr_gunrack_enfield",   2.35,  9.85, 0.0, -90.0),
+        ("spr_usa_ammo_stack",   -4.35,  8.10, 0.0,  15.0),
+        ("spr_usa_ammo_box",     -4.45,  6.20, 0.0, -10.0),
+        ("spr_usa_ammo_stack",    3.45,  3.85, 0.0, -85.0),
+        ("spr_usa_ammo_box",     -7.20,  9.15, 0.0,  20.0),
+        ("spr_k1l_goya_lantern", -0.25,  6.00, 0.0,  22.0),
+        ("spr_light",            -0.25,  6.00, 0.58,  0.0),
+        ("spr_k1l_goya_lantern", -11.40, 8.75, 0.0, -15.0),
+        ("spr_light",            -11.40, 8.75, 0.58,  0.0),
+    ]
+    for spr, x, y, z, yaw in casemate_props:
+        out.append(_make_prop_obj(props_lower, spr, x, y, z, yaw_deg=yaw))
+    print(f"  [Lasalle town_4_prison] dressed unique Napoleonic Fortress Casemate Dungeon (+{len(casemate_props)} props).")
+    return out
+
+
 def main():
     with open(MANIFEST_PATH, "r", encoding="utf-8") as f:
         manifest = json.load(f)
@@ -308,6 +492,12 @@ def main():
                             o[3] = hit[0]
                             k1h_srml_remapped += 1
 
+        # Apply Lasalle (town_4) Napoleonic Fortress landmarks & artillery park
+        if fn == "scn_town_4_center.sco" and "spr_k1l_execution_wall" in props_lower:
+            objs = decorate_town_4_lasalle_center(objs, props_lower)
+        elif fn == "scn_town_4_walls.sco" and "spr_k1l_fortress_cannon" in props_lower:
+            objs = decorate_town_4_lasalle_walls(objs, props_lower)
+
         write_sco(dst, magic, ver, objs, tail)
         srml_done += 1
 
@@ -361,6 +551,8 @@ def main():
                         obj[1] = 0
                         obj[3] = "itm_no_item"
                         lab_extra_fixed += 1
+            if fn == "scn_town_4_prison.sco" and "spr_k1l_goya_lantern" in props_lower:
+                objs = decorate_town_4_lasalle_prison(objs, props_lower)
             write_sco(dst, magic, ver, objs, tail)
             lab_extra_done += 1
 
