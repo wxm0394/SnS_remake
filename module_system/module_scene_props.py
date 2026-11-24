@@ -3435,3 +3435,19 @@ scene_props = [
 # === END SNS SCENE PROPS ===
   ("k3_gelin_tripod", 0, "k3_gelin_tripod_ground", "0", []),
 ]
+
+# === K1 HERRERIAN RECOLORED ARCHITECTURE PROPS (auto-cloned from k1_herrerian_manifest.json) ===
+def _append_k1_herrerian_props(props_list):
+    import json, os
+    mp = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools", "k1_herrerian_manifest.json")
+    if not os.path.isfile(mp):
+        return
+    with open(mp, "r", encoding="utf-8") as _f:
+        _k1m = json.load(_f)
+    _wanted = _k1m.get("prop_mesh_remap", {})
+    _by_name = {p[0]: p for p in props_list}
+    for _orig, _new_mesh in sorted(_wanted.items()):
+        _src = _by_name.get(_orig)
+        if _src is not None:
+            props_list.append((f"k1h_{_orig}", _src[1], _new_mesh, _src[3], _src[4]))
+_append_k1_herrerian_props(scene_props)

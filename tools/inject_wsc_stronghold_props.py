@@ -21,6 +21,7 @@ WSC_DIR = os.path.join(GAME_DIR, "Modules", "WSC_mistletoe")
 WSC_SCO_DIR = os.path.join(WSC_DIR, "SceneObj")
 LAB_SCO_DIR = os.path.join(LAB_DIR, "SceneObj")
 MANIFEST_PATH = os.path.join(LAB_DIR, "tools", "wsc_strongholds_manifest.json")
+K1H_MANIFEST_PATH = os.path.join(LAB_DIR, "tools", "k1_herrerian_manifest.json")
 ID_PROPS_PATH = os.path.join(LAB_DIR, "module_system", "ID_scene_props.py")
 ID_ITEMS_PATH = os.path.join(LAB_DIR, "module_system", "ID_items.py")
 
@@ -110,21 +111,36 @@ def main():
     _, props_lower = load_id_map(ID_PROPS_PATH)
     _, items_lower = load_id_map(ID_ITEMS_PATH)
 
+    k1h_towns = set()
+    k1h_prop_remap = {}
+    k1h_drop_boxes = {}
+    if os.path.isfile(K1H_MANIFEST_PATH):
+        with open(K1H_MANIFEST_PATH, "r", encoding="utf-8") as kf:
+            k1m = json.load(kf)
+        k1h_towns = set(k1m.get("k1_towns", []))
+        k1h_prop_remap = {k.lower(): v for k, v in k1m.get("prop_spr_remap", {}).items()}
+        k1h_drop_boxes = k1m.get("awning_drop_boxes", {})
+
     wsc_done = 0
     wsc_props_remapped = 0
     wsc_items_remapped = 0
+    k1h_remapped = 0
+    k1h_dropped = 0
 
     for dst_str, tinfo in sorted(town_map.items(), key=lambda kv: int(kv[0])):
         dst_t = int(dst_str)
         src_t = int(tinfo["wsc_town"])
+        is_k1 = dst_t in k1h_towns
         for suf in WSC_SUFFIXES:
             src_fn = f"scn_town_{src_t}_{suf}.sco"
             dst_fn = f"scn_town_{dst_t}_{suf}.sco"
             src = os.path.join(WSC_SCO_DIR, src_fn)
             dst = os.path.join(LAB_SCO_DIR, dst_fn)
             magic, ver, _, objs, tail = parse_sco(src)
+            drop_rules = k1h_drop_boxes.get(dst_fn, []) if is_k1 else []
+            filtered_objs = []
             for obj in objs:
-                ot, sid, _, sname, _, _, _ = obj
+                ot, sid, em, sname, _, _, _ = obj
                 if ot == 0:
                     norm = sname if (ver > 3 and sname.lower().startswith("spr_")) else ("spr_" + sname)
                     if not norm.lower().startswith("spr_"):
@@ -133,6 +149,21 @@ def main():
                     if key not in prop_map:
                         raise KeyError(f"{src_fn}: unmapped WSC prop {key!r}")
                     target_name = prop_map[key]
+                    if is_k1 and drop_rules:
+                        px, py, _pz = struct.unpack_from("<fff", em, 40)
+                        if any(
+                            target_name.lower() in [p.lower() for p in r["props"]]
+                            and r["x"][0] <= px <= r["x"][1]
+                            and r["y"][0] <= py <= r["y"][1]
+                            for r in drop_rules
+                        ):
+                            k1h_dropped += 1
+                            continue
+                    if is_k1 and target_name.lower() in k1h_prop_remap:
+                        k1_target = k1h_prop_remap[target_name.lower()]
+                        if k1_target.lower() in props_lower:
+                            target_name = k1_target
+                            k1h_remapped += 1
                     hit = props_lower.get(target_name.lower())
                     if not hit:
                         raise KeyError(f"{src_fn}: {target_name!r} missing from ID_scene_props.py")
@@ -150,12 +181,15 @@ def main():
                     obj[1] = hit[1]
                     obj[3] = hit[0]
                     wsc_items_remapped += 1
-            write_sco(dst, magic, ver, objs, tail)
+                filtered_objs.append(obj)
+            write_sco(dst, magic, ver, filtered_objs, tail)
             wsc_done += 1
 
     print(
         f"Injected {wsc_done} WSC town .sco files across {len(town_map)} towns "
-        f"({wsc_props_remapped} props, {wsc_items_remapped} items remapped; town_4 & town_19 untouched)."
+        f"({wsc_props_remapped} props, {wsc_items_remapped} items remapped; "
+        f"K1 Herrerian: {k1h_remapped} arch props recolored, {k1h_dropped} main-axis awnings removed; "
+        f"town_4 & town_19 untouched)."
     )
 
 

@@ -27,6 +27,7 @@ SRML_DIR = os.path.join(GAME_DIR, "Modules", "SRML 0.76 RTS NC1.7")
 SRML_SCO_DIR = os.path.join(SRML_DIR, "SceneObj")
 LAB_SCO_DIR = os.path.join(LAB_DIR, "SceneObj")
 MANIFEST_PATH = os.path.join(LAB_DIR, "tools", "srml_strongholds_manifest.json")
+K1H_MANIFEST_PATH = os.path.join(LAB_DIR, "tools", "k1_herrerian_manifest.json")
 ID_PROPS_PATH = os.path.join(LAB_DIR, "module_system", "ID_scene_props.py")
 ID_ITEMS_PATH = os.path.join(LAB_DIR, "module_system", "ID_items.py")
 
@@ -216,6 +217,13 @@ def main():
     props_exact, props_lower = load_id_map(ID_PROPS_PATH)
     items_exact, items_lower = load_id_map(ID_ITEMS_PATH)
 
+    k1h_prop_remap = {}
+    if os.path.isfile(K1H_MANIFEST_PATH):
+        with open(K1H_MANIFEST_PATH, "r", encoding="utf-8") as kf:
+            k1m = json.load(kf)
+        k1h_prop_remap = {k.lower(): v for k, v in k1m.get("prop_spr_remap", {}).items()}
+    k1h_srml_remapped = 0
+
     # 1. Transform all 138 SRML town_*.sco scenes + curated showcase extra_scenes
     srml_done = 0
     srml_props_remapped = 0
@@ -288,6 +296,18 @@ def main():
                     struct.pack_into("<fff", new_extra, 40, 64.0, 26.1, 5.2)
                     o[2] = bytes(new_extra)
 
+        # Apply K1 Herrerian arch recolor remap to town_4 (Lasalle) across all SRML sub-scenes
+        if fn.startswith("scn_town_4_") and k1h_prop_remap:
+            for o in objs:
+                if o[0] == 0:
+                    k1_t = k1h_prop_remap.get(o[3].lower())
+                    if k1_t:
+                        hit = props_lower.get(k1_t.lower())
+                        if hit:
+                            o[1] = hit[1]
+                            o[3] = hit[0]
+                            k1h_srml_remapped += 1
+
         write_sco(dst, magic, ver, objs, tail)
         srml_done += 1
 
@@ -316,6 +336,11 @@ def main():
                         norm = "spr_" + norm
                     hit = props_lower.get(norm.lower())
                     if hit:
+                        if t == 4 and hit[0].lower() in k1h_prop_remap:
+                            k1_hit = props_lower.get(k1h_prop_remap[hit[0].lower()].lower())
+                            if k1_hit:
+                                hit = k1_hit
+                                k1h_srml_remapped += 1
                         if obj[1] != hit[1] or obj[3] != hit[0]:
                             lab_extra_fixed += 1
                         obj[1] = hit[1]
@@ -341,7 +366,8 @@ def main():
 
     print(
         f"Injected {srml_done} SRML town .sco files "
-        f"({srml_props_remapped} props, {srml_items_remapped} items remapped) "
+        f"({srml_props_remapped} props, {srml_items_remapped} items remapped; "
+        f"K1 Lasalle arch recolored: {k1h_srml_remapped}) "
         f"+ synced {lab_extra_done} Lab store/prison .sco files ({lab_extra_fixed} ID fixes)."
     )
 
