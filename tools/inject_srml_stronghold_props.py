@@ -15,6 +15,7 @@ For Lab's own 22 store + 22 prison .sco files (scn_town_1..22_{store,prison}.sco
 """
 
 import json
+import math
 import os
 import re
 import shutil
@@ -30,6 +31,10 @@ ID_PROPS_PATH = os.path.join(LAB_DIR, "module_system", "ID_scene_props.py")
 ID_ITEMS_PATH = os.path.join(LAB_DIR, "module_system", "ID_items.py")
 
 SRML_SUFFIXES = ("center", "castle", "tavern", "arena", "walls", "alley", "room")
+# Swapped town_6 (Toledo -> WSC Altdorf) <-> town_8 (Reyvadin <- SRML town_6)
+# Swapped town_4 (Lasalle <- SRML town_15) <-> town_15 (Yalen -> WSC Mousillon)
+SRML_TOWN_REMAP = {6: 8, 15: 4}
+SRML_TOWN_SKIP_SRC = {8, 4}
 
 
 def load_id_map(path):
@@ -109,6 +114,99 @@ def ensure_orig_backup(lab_path):
         shutil.copy2(lab_path, bak)
 
 
+def _make_ep_extra(template_extra, x, y, z, target_x, target_y):
+    dx = target_x - x
+    dy = target_y - y
+    norm = math.hypot(dx, dy)
+    fx, fy = (dx / norm, dy / norm) if norm > 1e-6 else (0.0, 1.0)
+    # Right-handed Warband SCO basis: row0 = right (+X), row1 = forward (+Y), row2 = up (+Z)
+    rx, ry = fy, -fx
+    buf = bytearray(template_extra)
+    struct.pack_into("<9f", buf, 4, rx, ry, 0.0, fx, fy, 0.0, 0.0, 0.0, 1.0)
+    struct.pack_into("<fff", buf, 40, x, y, z)
+    return bytes(buf)
+
+
+def fix_town_4_lasalle_center(objs):
+    """Fix SRML town_15_center (now town_4 Fort Lasalle) for peacetime town_center play:
+    1. Remove 96 siege-mode barricades, invisible Z=46m street/gate barriers, closed archway
+       doors, and gatehouse AI limiters that block player movement & AI walker pathing.
+    2. Delete duplicate off-mesh cliff EP 0s and place EP 0/1 cleanly in the Z=46.2m main plaza.
+    3. Relocate stranded merchants (EP 9,10,12), Guild Master (EP 11), guards (EP 23,24,25),
+       and walkers (EP 34,36..39) onto verified connected Comp-2 AI-mesh faces with clear
+       outward facing (+2.5m walker browse spots strictly inside AI mesh).
+    """
+    cleaned = []
+    ep_template = None
+    removed_props = 0
+    removed_ep0 = 0
+
+    for obj in objs:
+        ot, sid, em, sname, var1, var2, scale = obj
+        x, y, z = struct.unpack_from("<fff", em, 40)
+        if ot == 1:
+            if ep_template is None and var1 != 0:
+                ep_template = obj
+            if var1 == 0:
+                removed_ep0 += 1
+                continue
+        elif ot == 0:
+            low = sname.lower()
+            drop = False
+            if low in ("spr_gong_1239_guang", "spr_gong_1659_counter_tavern", "spr_gong_1261_door_a"):
+                drop = False
+            elif low in ("spr_he_1627_castle_g_gate_house_door_b", "spr_siege_ladder_move_6m"):
+                drop = True
+            elif low == "spr_ai_limiter_4m" and 136.0 <= x <= 153.0 and 116.0 <= y <= 138.0 and 44.0 <= z <= 50.0:
+                drop = True
+            elif low == "spr_gong_1654_barrier_8m":
+                drop = (z < 55.0 and y < 205.0)
+            elif "gong_" in low:
+                drop = not (low == "spr_gong_1226_tree_house_guard_b" and z > 55.0)
+            if drop:
+                removed_props += 1
+                continue
+        cleaned.append(obj)
+
+    # Target placements: ep_id -> (x, y, z, face_tx, face_ty)
+    ep_fixes = {
+        0:  (137.0, 112.5, 46.2, 124.0, 108.0),  # Player repeat/night spawn (Main Plaza)
+        1:  (141.5, 112.5, 46.2, 130.0, 105.0),  # Player first daytime spawn (Inside North Gate)
+        9:  ( 93.8, 106.5, 46.2, 105.0, 104.0),  # Armorer (West Market stalls)
+        10: (103.5, 108.5, 46.2, 112.0, 110.5),  # Weaponsmith (Market Row)
+        11: (124.0, 113.5, 46.2, 135.0, 108.0),  # Guild Master (Main Plaza)
+        12: (107.5,  93.5, 46.2, 118.0,  94.5),  # Horse Merchant (By Stable)
+        23: (146.5, 114.5, 46.2, 138.0, 108.0),  # Castle Guard (Gatehouse East)
+        24: (147.0, 104.5, 46.2, 138.0, 105.0),  # Prison Guard (East Plaza, grounded)
+        25: (154.0,  82.5, 46.2, 146.0,  86.0),  # Town Guard 1 (SE Plaza)
+        34: (139.0, 103.5, 46.2, 131.0, 103.0),  # Walker 3 (Plaza Center)
+        36: (148.58, 143.19, 46.2, 146.0, 128.0),  # Walker 5 (North Gate Approach)
+        37: (151.86, 167.11, 46.2, 149.0, 150.0),  # Walker 6 (North Bridge)
+        38: ( 91.15,  89.89, 46.2,  95.0, 100.0),  # Walker 7 (SW Market Street)
+        39: ( 74.63,  76.42, 46.2,  82.0,  84.0),  # Walker 8 (SW Avenue)
+    }
+
+    updated = set()
+    for obj in cleaned:
+        if obj[0] == 1 and obj[4] in ep_fixes:
+            x, y, z, tx, ty = ep_fixes[obj[4]]
+            obj[2] = _make_ep_extra(obj[2], x, y, z, tx, ty)
+            updated.add(obj[4])
+
+    # Insert clean single EP 0 (and any missing target EP)
+    if ep_template is not None:
+        for ep_id, (x, y, z, tx, ty) in sorted(ep_fixes.items()):
+            if ep_id not in updated:
+                new_em = _make_ep_extra(ep_template[2], x, y, z, tx, ty)
+                cleaned.append([1, 0, new_em, ep_template[3], ep_id, ep_template[5], ep_template[6]])
+
+    print(
+        f"  [town_4_center Fort Lasalle fix] removed {removed_props} siege/blocker props "
+        f"& {removed_ep0} broken EP0s; placed {len(ep_fixes)} grounded AI-mesh EPs."
+    )
+    return cleaned
+
+
 def main():
     with open(MANIFEST_PATH, "r", encoding="utf-8") as f:
         manifest = json.load(f)
@@ -122,20 +220,24 @@ def main():
     srml_done = 0
     srml_props_remapped = 0
     srml_items_remapped = 0
-    target_scos = []
+    target_scos = []  # (src_fn, dst_fn)
     for t in range(1, 23):
+        if t in SRML_TOWN_SKIP_SRC:
+            continue
+        dst_t = SRML_TOWN_REMAP.get(t, t)
         for suf in SRML_SUFFIXES:
-            fn = f"scn_town_{t}_{suf}.sco"
-            if os.path.isfile(os.path.join(SRML_SCO_DIR, fn)):
-                target_scos.append(fn)
-    seen_targets = set(target_scos)
+            src_fn = f"scn_town_{t}_{suf}.sco"
+            dst_fn = f"scn_town_{dst_t}_{suf}.sco"
+            if os.path.isfile(os.path.join(SRML_SCO_DIR, src_fn)):
+                target_scos.append((src_fn, dst_fn))
+    seen_targets = {d for _, d in target_scos}
     for fn in manifest.get("extra_scenes", []):
         if fn not in seen_targets and os.path.isfile(os.path.join(SRML_SCO_DIR, fn)):
             seen_targets.add(fn)
-            target_scos.append(fn)
+            target_scos.append((fn, fn))
 
-    for fn in target_scos:
-        src = os.path.join(SRML_SCO_DIR, fn)
+    for src_fn, fn in target_scos:
+        src = os.path.join(SRML_SCO_DIR, src_fn)
         dst = os.path.join(LAB_SCO_DIR, fn)
         ensure_orig_backup(dst)
         magic, ver, _, objs, tail = parse_sco(src)
@@ -167,8 +269,10 @@ def main():
                 obj[3] = hit[0]
                 srml_items_remapped += 1
 
-        # Fix missing/underwater Entry Point 0 in SRML showcase scenes
-        if fn == "scn_jing_kong_xuan_chuan.sco":
+        # Fix missing/underwater Entry Point 0 in SRML showcase scenes & Fort Lasalle (town_4_center)
+        if fn == "scn_town_4_center.sco":
+            objs = fix_town_4_lasalle_center(objs)
+        elif fn == "scn_jing_kong_xuan_chuan.sco":
             # Clone an existing entry point and place EP 0 on the Maijiate fortress deck (93.7, -136.0, 43.0)
             ep_template = next((o for o in objs if o[0] == 1 and o[4] == 28), None)
             if ep_template and not any(o[0] == 1 and o[4] == 0 for o in objs):
@@ -190,12 +294,16 @@ def main():
     # 2. Reindex Lab store & prison .sco files so sub_id matches Lab ID_scene_props / ID_items
     lab_extra_done = 0
     lab_extra_fixed = 0
+    rev_remap = {v: k for k, v in SRML_TOWN_REMAP.items()}
     for t in range(1, 23):
+        src_t = rev_remap.get(t, t)
         for suf in ("store", "prison"):
             fn = f"scn_town_{t}_{suf}.sco"
+            src_fn = f"scn_town_{src_t}_{suf}.sco"
             dst = os.path.join(LAB_SCO_DIR, fn)
-            bak = dst + ".orig_pre_srml"
-            src = bak if os.path.isfile(bak) else dst
+            src_base = os.path.join(LAB_SCO_DIR, src_fn)
+            bak = src_base + ".orig_pre_srml"
+            src = bak if os.path.isfile(bak) else src_base
             if not os.path.isfile(src):
                 continue
             ensure_orig_backup(dst)

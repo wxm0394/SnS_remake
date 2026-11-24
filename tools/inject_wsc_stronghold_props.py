@@ -2,7 +2,7 @@
 """
 Deploy & remap all 13 WSC_mistletoe towns (104 .sco files across 8 sub-scenes each) into SnS_Gothic_Lab.
 
-Strictly excludes town_15 (Yalen / 亚伦) and town_19 (Shariz / 沙瑞兹).
+Strictly excludes town_4 (Lasalle / 拉萨尔, SRML town_15) and town_19 (Shariz / 沙瑞兹).
 For each of the 104 target WSC town_{src}_{center,castle,tavern,store,arena,prison,walls,alley}.sco files:
   - Remaps every otype==0 prop (via wsc_strongholds_manifest.json prop_map) -> sets BOTH sub_id & sname to Lab ID.
   - Remaps every otype==2 item (via wsc_strongholds_manifest.json item_map) -> sets BOTH sub_id & sname to Lab ID.
@@ -105,7 +105,7 @@ def main():
     prop_map = manifest["prop_map"]
     item_map = manifest["item_map"]
 
-    assert "15" not in town_map and "19" not in town_map, "town_15 (Yalen) & town_19 (Shariz) must remain untouched!"
+    assert "4" not in town_map and "19" not in town_map, "town_4 (Lasalle) & town_19 (Shariz) must remain SRML!"
 
     _, props_lower = load_id_map(ID_PROPS_PATH)
     _, items_lower = load_id_map(ID_ITEMS_PATH)
@@ -154,8 +154,8 @@ def main():
             wsc_done += 1
 
     print(
-        f"Injected {wsc_done} WSC town .sco files across 13 towns "
-        f"({wsc_props_remapped} props, {wsc_items_remapped} items remapped; town_15 & town_19 untouched)."
+        f"Injected {wsc_done} WSC town .sco files across {len(town_map)} towns "
+        f"({wsc_props_remapped} props, {wsc_items_remapped} items remapped; town_4 & town_19 untouched)."
     )
 
 

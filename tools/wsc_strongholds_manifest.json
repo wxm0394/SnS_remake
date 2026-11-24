@@ -16,25 +16,20 @@
       "wsc_name": "Bechafen",
       "desc": "贝查芬 (帝国东境奥斯特马克红堡巨城)"
     },
-    "4": {
-      "wsc_town": 6,
-      "wsc_name": "Mousillon",
-      "desc": "穆席隆 (巴托尼亚诅咒瘟疫乱葬死城)"
-    },
     "5": {
-      "wsc_town": 45,
-      "wsc_name": "Waldenhof",
-      "desc": "瓦登霍夫 (希尔瓦尼亚吸血鬼黑雾巨城)"
+      "wsc_town": 36,
+      "wsc_name": "Naggarond",
+      "desc": "纳迦隆德 (暗精黑塔要塞，暂与原town_5对调)"
+    },
+    "6": {
+      "wsc_town": 24,
+      "wsc_name": "Altdorf",
+      "desc": "阿尔道夫 -> 托莱多 (K1首都灰石帝国巨城母体)"
     },
     "7": {
       "wsc_town": 44,
       "wsc_name": "Drakenhof",
-      "desc": "邓肯霍夫 (希尔瓦尼亚吸血鬼古堡主城)"
-    },
-    "8": {
-      "wsc_town": 24,
-      "wsc_name": "Altdorf",
-      "desc": "阿尔道夫 (帝国火炮重工首都)"
+      "desc": "邓肯霍夫 -> 伊特拉斯 (K1山顶悬崖主教要塞)"
     },
     "9": {
       "wsc_town": 37,
@@ -61,10 +56,15 @@
       "wsc_name": "Karaz_A_Karak",
       "desc": "卡拉兹·阿·卡拉克 (矮人永恒峰深坑岩石矿城)"
     },
+    "15": {
+      "wsc_town": 6,
+      "wsc_name": "Mousillon",
+      "desc": "穆席隆 (巴托尼亚诅咒瘟疫乱葬死城，与原town_4拉萨尔对调)"
+    },
     "16": {
-      "wsc_town": 36,
-      "wsc_name": "Naggarond",
-      "desc": "纳迦隆德 (暗精巫王黑塔弩炮要塞)"
+      "wsc_town": 45,
+      "wsc_name": "Waldenhof",
+      "desc": "瓦登霍夫 -> 班贝格 (K1哥特陡坡石阶尖塔城)"
     },
     "17": {
       "wsc_town": 54,
