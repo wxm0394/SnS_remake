@@ -38,9 +38,9 @@ STEP2_PUNK_OVERHAUL_ITEMS = [
    itcf_overswing_polearm|itcf_slashright_polearm|itcf_slashleft_polearm|itcf_thrust_polearm|itcf_parry_forward_polearm|itcf_parry_up_polearm|itcf_parry_right_polearm|itcf_parry_left_polearm|itcf_carry_spear,
    2850, weight(4.4)|abundance(35)|difficulty(11)|spd_rtng(91)|weapon_length(168)|swing_damage(54, cut)|thrust_damage(32, pierce), imodbits_polearm],
 
-  ["k1_inq_holy_phosphorus_flamer", "[K1/INQ] Purifier Consecrated White-Phosphorus Flamethrower", [("k1_inq_byzantine_flamer", 0)],
+  ["k1_inq_holy_phosphorus_flamer", "[K1/INQ] Purifier Consecrated White-Phosphorus Flamethrower", [("k1_inq_byzantine_flamer", 0), ("k1_inq_byzantine_flamer_carry", ixmesh_carry)],
    itp_type_musket|itp_merchandise|itp_two_handed|itp_primary|itp_cant_reload_on_horseback|itp_can_penetrate_shield|itp_bonus_against_shield,
-   itcf_shoot_musket|itcf_reload_musket|itcf_carry_crossbow_back,
+   itcf_shoot_musket|itcf_reload_musket|itcf_carry_sword_back,
    3800, weight(5.8)|abundance(20)|difficulty(0)|spd_rtng(72)|shoot_speed(36)|weapon_length(85)|thrust_damage(42, cut)|max_ammo(25)|accuracy(68), imodbits_none,
    [(ti_on_weapon_attack, [
        (store_trigger_param_1, ":attacker"),
