@@ -16,7 +16,7 @@ GAME_DIR = "/home/wxm/GOG Games/Mount Blade Warband/game"
 LAB_DIR = os.path.join(GAME_DIR, "Modules", "SnS_Gothic_Lab")
 SNS_SCO_DIR = os.path.join(GAME_DIR, "Modules", "SolidAndShadeWB", "SceneObj")
 LAB_SCO_DIR = os.path.join(LAB_DIR, "SceneObj")
-MS_ORIG_DIR = "/home/wxm/.gemini/antigravity/brain/bd205a2a-4507-45aa-b018-901a2066a38e/scratch/ms_orig"
+MS_ORIG_DIR = "/home/wxm/SnS_ModuleSystem"
 
 sys.path.insert(0, os.path.join(LAB_DIR, "tools"))
 from inject_srml_stronghold_props import load_id_map, parse_sco, write_sco
@@ -89,6 +89,41 @@ SCO_DEPLOY_MAP = {
     "sns_fairyrealm":       "fairyrealm",
     "sns_whalebelly":       "whalebelly",
     "sns_museum":           "museum",
+
+    # === M5: Direct SnS Quest, Hidden-Site & Classic-Location Scenes (27 SnS-only + 6 classic SnS) ===
+    "town_6_catacombs":         "town_6_catacombs",
+    "town_9_basement":          "town_9_basement",
+    "town_14_reliquary":        "town_14_reliquary",
+    "town_14_reliquary_nikola": "town_14_reliquary_nikola",
+    "village_67_cave":          "village_67_cave",
+    "salt_cave":                "salt_cave",
+    "zendar_reliquary":         "zendar_reliquary",
+    "village_43_tomb":          "village_43_tomb",
+    "necropolis_fates":         "necropolis_fates",
+    "museum":                   "museum",
+    "cretanlabyrinth":          "cretanlabyrinth",
+    "nightmarerealm":           "nightmarerealm",
+    "whalebelly":               "whalebelly",
+    "greenmeteorite":           "greenmeteorite",
+    "four_ways_inn_cellar":     "four_ways_inn_cellar",
+    "fairyrealm":               "fairyrealm",
+    "sherwood":                 "sherwood",
+    "sherwood2":                "sherwood2",
+    "village_4_usherwood":      "village_4_usherwood",
+    "village_4_mansion":        "village_4_mansion",
+    "barter_town":              "barter_town",
+    "barter_town_cellar":       "barter_town_cellar",
+    "fallenantihero":           "fallenantihero",
+    "heartbearer_tomb":         "heartbearer_tomb",
+    "homestead":                "homestead",
+    "interior_homestead":       "interior_homestead",
+    "ivory_temple":             "ivory_temple",
+    "zendar_center":            "zendar_center",
+    "the_happy_boar":           "the_happy_boar",
+    "zendar_merchant":          "zendar_merchant",
+    "zendar_arena":             "zendar_arena",
+    "four_ways_inn":            "four_ways_inn",
+    "salt_mine":                "salt_mine",
 }
 
 

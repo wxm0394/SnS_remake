@@ -1639,33 +1639,33 @@ party_templates,pt_kingdom_6_reinforcements_f,M4,ported (M4)
 presentations,prsnt_blindness,M6,pending
 presentations,prsnt_hp_hud,M6,pending
 presentations,prsnt_game_escape,M6,pending
-scenes,scn_town_6_catacombs,M5,pending
-scenes,scn_town_9_basement,M5,pending
-scenes,scn_town_14_reliquary,M5,pending
-scenes,scn_town_14_reliquary_nikola,M5,pending
-scenes,scn_village_67_cave,M5,pending
-scenes,scn_salt_cave,M5,pending
-scenes,scn_zendar_reliquary,M5,pending
-scenes,scn_village_43_tomb,M5,pending
-scenes,scn_necropolis_fates,M5,pending
-scenes,scn_museum,M5,pending
-scenes,scn_cretanlabyrinth,M5,pending
-scenes,scn_nightmarerealm,M5,pending
-scenes,scn_whalebelly,M5,pending
-scenes,scn_greenmeteorite,M5,pending
-scenes,scn_four_ways_inn_cellar,M5,pending
-scenes,scn_fairyrealm,M5,pending
-scenes,scn_sherwood,M5,pending
-scenes,scn_sherwood2,M5,pending
-scenes,scn_village_4_usherwood,M5,pending
-scenes,scn_village_4_mansion,M5,pending
-scenes,scn_barter_town,M5,pending
-scenes,scn_barter_town_cellar,M5,pending
-scenes,scn_fallenantihero,M5,pending
-scenes,scn_heartbearer_tomb,M5,pending
-scenes,scn_homestead,M5,pending
-scenes,scn_interior_homestead,M5,pending
-scenes,scn_ivory_temple,M5,pending
+scenes,scn_town_6_catacombs,M5,ported (M5)
+scenes,scn_town_9_basement,M5,ported (M5)
+scenes,scn_town_14_reliquary,M5,ported (M5)
+scenes,scn_town_14_reliquary_nikola,M5,ported (M5)
+scenes,scn_village_67_cave,M5,ported (M5)
+scenes,scn_salt_cave,M5,ported (M5)
+scenes,scn_zendar_reliquary,M5,ported (M5)
+scenes,scn_village_43_tomb,M5,ported (M5)
+scenes,scn_necropolis_fates,M5,ported (M5)
+scenes,scn_museum,M5,ported (M5)
+scenes,scn_cretanlabyrinth,M5,ported (M5)
+scenes,scn_nightmarerealm,M5,ported (M5)
+scenes,scn_whalebelly,M5,ported (M5)
+scenes,scn_greenmeteorite,M5,ported (M5)
+scenes,scn_four_ways_inn_cellar,M5,ported (M5)
+scenes,scn_fairyrealm,M5,ported (M5)
+scenes,scn_sherwood,M5,ported (M5)
+scenes,scn_sherwood2,M5,ported (M5)
+scenes,scn_village_4_usherwood,M5,ported (M5)
+scenes,scn_village_4_mansion,M5,ported (M5)
+scenes,scn_barter_town,M5,ported (M5)
+scenes,scn_barter_town_cellar,M5,ported (M5)
+scenes,scn_fallenantihero,M5,ported (M5)
+scenes,scn_heartbearer_tomb,M5,ported (M5)
+scenes,scn_homestead,M5,ported (M5)
+scenes,scn_interior_homestead,M5,ported (M5)
+scenes,scn_ivory_temple,M5,ported (M5)
 scripts,script_center_change_trade_good_production,SKIP (1.011 AI/diplomacy/family/economy; use Lab),skipped
 scripts,script_get_random_quest,M7,pending
 scripts,script_cf_get_random_kingdom_hero_as_lover,M7,pending
