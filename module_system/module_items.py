@@ -1424,6 +1424,17 @@ items = [
 # === BEGIN BW TOWN ITEMS IMPORT ===
 ] + BW_TOWN_ITEMS + [
 # === END BW TOWN ITEMS IMPORT ===
+  ["kangxi_blackhat2", "[KANGXI] Black Hat 2", [("blackhat2", 0)], itp_type_head_armor|itp_merchandise, 0, 100, weight(0.5)|abundance(100)|head_armor(5), imodbits_cloth],
+  ["kangxi_cheapsword2", "[KANGXI] Cheap Sword 2", [("cheapsword2", 0)], itp_type_one_handed_wpn|itp_merchandise|itp_primary, itc_scimitar, 50, weight(1.5)|difficulty(0)|spd_rtng(90)|weapon_length(85)|swing_damage(18, cut)|thrust_damage(12, pierce), imodbits_sword],
+  ["kangxi_goodrapier1", "[KANGXI] Good Rapier 1", [("goodrapier1", 0)], itp_type_one_handed_wpn|itp_merchandise|itp_primary, itc_longsword, 100, weight(1.2)|difficulty(0)|spd_rtng(100)|weapon_length(100)|swing_damage(15, pierce)|thrust_damage(20, pierce), imodbits_sword],
+  ["kangxi_goodrapier2", "[KANGXI] Good Rapier 2", [("goodrapier2", 0)], itp_type_one_handed_wpn|itp_merchandise|itp_primary, itc_longsword, 150, weight(1.2)|difficulty(0)|spd_rtng(102)|weapon_length(102)|swing_damage(16, pierce)|thrust_damage(22, pierce), imodbits_sword],
+  ["kangxi_goodrapier3", "[KANGXI] Good Rapier 3", [("goodrapier3", 0)], itp_type_one_handed_wpn|itp_merchandise|itp_primary, itc_longsword, 200, weight(1.2)|difficulty(0)|spd_rtng(104)|weapon_length(104)|swing_damage(17, pierce)|thrust_damage(24, pierce), imodbits_sword],
+  ["kangxi_goodsword2", "[KANGXI] Good Sword 2", [("goodsword2", 0)], itp_type_one_handed_wpn|itp_merchandise|itp_primary, itc_scimitar, 200, weight(1.8)|difficulty(0)|spd_rtng(95)|weapon_length(90)|swing_damage(22, cut)|thrust_damage(15, pierce), imodbits_sword],
+  ["kangxi_evr_musket_udarniy_a_melee", "[KANGXI] Musket Udarniy A Melee", [("evr_musket_udarniy_a_melee", 0)], itp_type_two_handed_wpn|itp_merchandise|itp_primary, itc_musket_melee, 300, weight(4.5)|difficulty(0)|spd_rtng(70)|weapon_length(150)|swing_damage(25, blunt)|thrust_damage(30, pierce), imodbits_sword],
+  ["kangxi_evr_musket_udarniy_b_melee", "[KANGXI] Musket Udarniy B Melee", [("evr_musket_udarniy_b_melee", 0)], itp_type_two_handed_wpn|itp_merchandise|itp_primary, itc_musket_melee, 350, weight(4.5)|difficulty(0)|spd_rtng(72)|weapon_length(150)|swing_damage(26, blunt)|thrust_damage(32, pierce), imodbits_sword],
+  ["kangxi_pistol_pure_c", "[KANGXI] Pistol Pure C", [("pistol_pure_c", 0)], itp_type_pistol|itp_merchandise|itp_primary, itcf_shoot_pistol|itcf_carry_pistol_front_left, 250, weight(1.5)|difficulty(0)|spd_rtng(85)|weapon_length(30)|max_ammo(1)|thrust_damage(40, pierce), imodbits_none],
+  ["kangxi_pistol_2stwol", "[KANGXI] Pistol 2stwol", [("pistol_2stwol", 0)], itp_type_pistol|itp_merchandise|itp_primary, itcf_shoot_pistol|itcf_carry_pistol_front_left, 300, weight(1.8)|difficulty(0)|spd_rtng(80)|weapon_length(35)|max_ammo(2)|thrust_damage(45, pierce), imodbits_none],
+
   ["k3_gelin_ammo_belt", "[KHERG/WEST] Gatling Twin-Drum Brass Cartridges (32)", [("wf_bullet_5", 0), ("wf_nothing", ixmesh_flying_ammo), ("wf_bullet_5", ixmesh_inventory)],
    itp_type_bullets|itp_merchandise, 0, 380,
    weight(2.2)|abundance(40)|weapon_length(55)|max_ammo(32)|thrust_damage(2, pierce), imodbits_none],

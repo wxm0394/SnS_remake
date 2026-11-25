@@ -52,16 +52,24 @@ def fbm3(p: Vector, octaves=4, lacunarity=2.15, gain=0.48):
 def spine_transform(s: float):
     """s in [0, 1]: s=0.0 at caudal peduncle end (Y=-5.95), s=1.0 at snout prow (Y=+7.20)."""
     y = -5.95 + s * 13.15
-    cx = 0.14 * math.sin((s - 0.45) * 3.2) + 0.18 * ((1.0 - s) ** 2.4)
-    if s >= 0.65:
-        h_rad = 1.02 * smoothstep(1.004, 0.915, s) ** 0.30
-        w_rad = 0.82 * smoothstep(1.004, 0.920, s) ** 0.34
+    # Natural S-curve spine from Glass whale morphology
+    cx = 0.08 * math.sin((s - 0.50) * 2.8) + 0.10 * ((1.0 - s) ** 2.0)
+    
+    # Glass whale proportion profile:
+    # Mid-body (s ~ 0.55-0.65) is maximum girth, tapering gracefully to blunt snout (s=1.0) and peduncle (s=0.0)
+    if s >= 0.60:
+        t_head = (s - 0.60) / 0.40
+        # Taper head gracefully towards snout while retaining blunt spermaceti prow
+        h_rad = 1.25 * (1.0 - 0.52 * (t_head ** 1.4))
+        w_rad = 1.15 * (1.0 - 0.58 * (t_head ** 1.5))
     else:
-        t = s / 0.65
-        h_rad = 0.20 + 0.88 * (t ** 0.72) * (1.0 + 0.10 * math.sin(t * math.pi))
-        w_rad = 0.13 + 0.74 * (t ** 0.88) * (1.0 + 0.12 * math.sin(t * math.pi))
+        t_tail = s / 0.60
+        # Smooth organic expansion from caudal peduncle to mid-body peak
+        h_rad = 0.22 + 1.03 * (t_tail ** 0.82)
+        w_rad = 0.16 + 0.99 * (t_tail ** 0.90)
 
-    roll_deg = 4.0 + 21.5 * smoothstep(0.08, 0.55, s)
+    # Roll angle for flensed posture on slipway deck
+    roll_deg = 3.0 + 16.0 * smoothstep(0.08, 0.55, s)
     roll = math.radians(roll_deg)
     cz = DECK_Z + max(0.18, h_rad * 0.84 * math.cos(roll) + w_rad * 0.42 * math.sin(roll))
     return cx, y, cz, w_rad, h_rad, roll
@@ -246,7 +254,7 @@ def build_submesh_body():
             for lp in f.loops:
                 lp[uv_lay].uv = (u_uv, 0.57)
 
-    # Tail Flukes
+    # Tail Flukes - refined for more natural, Glass-whale-like fluke shape
     FNU, FNV = 38, 24
     fluke_grid = []
     ped_x, _, ped_z, _, _, _ = spine_transform(0.02)
@@ -254,17 +262,19 @@ def build_submesh_body():
         sp = -1.0 + 2.0 * (ispan / (FNU - 1))
         ab = abs(sp)
         x_fl = ped_x + sp * 1.84
-        y_lead = -5.42 - 1.28 * (ab ** 1.35)
+        # Smoother leading/trailing edge curves
+        y_lead = -5.42 - 1.28 * (ab ** 1.3)
         notch = 0.34 * math.exp(-((sp / 0.085) ** 2))
-        y_trail = -6.98 - 0.44 * (ab ** 1.6) + notch + 0.025 * math.sin(sp * 22.0)
+        y_trail = -6.98 - 0.44 * (ab ** 1.5) + notch + 0.02 * math.sin(sp * 20.0)
         chord = max(0.14, y_lead - y_trail)
-        thick = 0.15 * ((1.0 - ab ** 1.5) ** 0.8) + 0.016
+        # Thinner, more tapered fluke tips
+        thick = 0.13 * ((1.0 - ab ** 1.4) ** 0.85) + 0.014
         z_base = max(DECK_Z + 0.028, ped_z * (1.0 - 0.72 * (ab ** 0.85)) + (DECK_Z + 0.035) * (0.72 * (ab ** 0.85)))
         frow = []
         for iv in range(FNV):
             ang = (iv / FNV) * 2.0 * math.pi
             c_t = 0.5 * (1.0 - math.cos(ang))
-            foil = math.sin(ang) * (1.0 - 0.58 * c_t) * thick
+            foil = math.sin(ang) * (1.0 - 0.55 * c_t) * thick
             v = bm.verts.new(Vector((x_fl, y_lead - c_t * chord, max(DECK_Z + 0.008, z_base + foil))))
             v[v_blub], v[v_musc] = 0.0, 0.0
             frow.append(v)
@@ -283,7 +293,7 @@ def build_submesh_body():
             for lp, uv in zip(f.loops, ((u0, v0_uv), (u1, v0_uv), (u1, v1_uv), (u0, v1_uv))):
                 lp[uv_lay].uv = uv
 
-    # Pectoral Flippers
+    # Pectoral Flippers - refined for more natural, Glass-whale-like shape
     def add_flipper(base_co: Vector, axis_len: Vector, axis_chord: Vector, length: float, max_chord: float, u_box):
         axis_len = axis_len.normalized()
         axis_chord = (axis_chord - axis_len * axis_chord.dot(axis_len)).normalized()
@@ -292,9 +302,10 @@ def build_submesh_body():
         pgrid = []
         for il in range(PNL):
             t = il / (PNL - 1)
-            chord = max_chord * (0.58 + 0.62 * math.sin(t * math.pi * 0.86)) * math.sqrt(max(0.02, 1.0 - (t ** 3.2)))
-            thk = 0.14 * (1.0 - 0.76 * t) * math.sqrt(max(0.02, 1.0 - (t ** 3.0)))
-            sweep = -0.16 * (t ** 1.8)
+            # More natural flipper planform: broader base, smooth taper to rounded tip (Glass whale style)
+            chord = max_chord * (0.62 + 0.58 * math.sin(t * math.pi * 0.82)) * math.sqrt(max(0.02, 1.0 - (t ** 2.8)))
+            thk = 0.12 * (1.0 - 0.70 * t) * math.sqrt(max(0.02, 1.0 - (t ** 2.6)))
+            sweep = -0.12 * (t ** 1.6)
             prow = []
             for ic in range(PNC):
                 ang = (ic / PNC) * 2.0 * math.pi
@@ -424,14 +435,15 @@ def build_submesh_anatomy():
     uv_lay = bm.loops.layers.uv.new("UVMap")
     f_mat = bm.faces.layers.int.new("mat_id")
 
-    roll = math.radians(25.5)
+    # Match the head's actual spine roll (~18.5 deg around head region)
+    roll = math.radians(18.5)
     up_head = Vector((math.sin(roll), 0.0, math.cos(roll))).normalized()
     rt_head = Vector((math.cos(roll), 0.0, -math.sin(roll))).normalized()
 
-    # A. Slack Gaping Narrow Lower Jaw
+    # A. Slack Gaping Narrow Lower Jaw (aligned with upper palate recess)
     JNU, JNV = 46, 30
-    jaw_hinge = Vector((-0.06, 2.86, 0.62))
-    jaw_tip = Vector((-0.34, 6.26, DECK_Z + 0.085))
+    jaw_hinge = Vector((-0.02, 2.86, 0.58))
+    jaw_tip = Vector((-0.24, 6.26, DECK_Z + 0.085))
     jaw_grid = []
     tooth_mounts = []
     for iu in range(JNU):
@@ -1183,11 +1195,14 @@ def eval_skin_arrays(xs, ys, zs, ccs, is_jaw=False):
     n_fine = hash_fbm3_vec(xs * 8.5, ys * 8.5, zs * 8.5, octaves=3)
     n_pore = hash_fbm3_vec(xs * 32.0, ys * 32.0, zs * 32.0, octaves=2)
 
-    # Deep Wet Obsidian-Anthracite Whale Skin (matches reference photo's rich dark wet hide!)
+    # Glass-whale inspired smooth vertical gradient: slightly bluer/lighter dorsal crown transitioning to rich anthracite flanks
+    z_grad = np.clip((zs - 0.2) / 1.8, 0.0, 1.0)
+    
     base = np.zeros((len(xs), 3), dtype=np.float32)
-    base[:, 0] = 0.017 + 0.008 * n_macro + 0.004 * n_fine
-    base[:, 1] = 0.020 + 0.009 * n_macro + 0.005 * n_fine
-    base[:, 2] = 0.025 + 0.011 * n_macro + 0.006 * n_fine
+    # Lighter/bluer dorsal sheen (Glass whale influence) blended with deep obsidian skin
+    base[:, 0] = 0.017 + 0.008 * n_macro + 0.004 * n_fine + 0.006 * z_grad
+    base[:, 1] = 0.020 + 0.009 * n_macro + 0.005 * n_fine + 0.012 * z_grad
+    base[:, 2] = 0.025 + 0.011 * n_macro + 0.006 * n_fine + 0.022 * z_grad
 
     if is_jaw:
         # Authentic mottled chalk-white & pinkish-slate ventral lower-jaw skin along the gape!
