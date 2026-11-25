@@ -1636,9 +1636,9 @@ party_templates,pt_nemesis,M4,ported (M4)
 party_templates,pt_kingdom_6_reinforcements_d,M4,ported (M4)
 party_templates,pt_kingdom_6_reinforcements_e,M4,ported (M4)
 party_templates,pt_kingdom_6_reinforcements_f,M4,ported (M4)
-presentations,prsnt_blindness,M6,pending
-presentations,prsnt_hp_hud,M6,pending
-presentations,prsnt_game_escape,M6,pending
+presentations,prsnt_blindness,M6,ported (M6)
+presentations,prsnt_hp_hud,M6,ported (M6)
+presentations,prsnt_game_escape,M6,ported (M6)
 scenes,scn_town_6_catacombs,M5,ported (M5)
 scenes,scn_town_9_basement,M5,ported (M5)
 scenes,scn_town_14_reliquary,M5,ported (M5)
@@ -1753,801 +1753,801 @@ sounds,snd_corporeal_male_yell,M3,ported (M3)
 sounds,snd_corporeal_male_victory,M3,ported (M3)
 sounds,snd_corporeal_female_hit,M3,ported (M3)
 sounds,snd_corporeal_female_die,M3,ported (M3)
-strings,str_tutorial_map2,M6,pending
-strings,str_tutorial_map3,M6,pending
-strings,str_tutorial_map4,M6,pending
-strings,str_necropolis,M6,pending
-strings,str_evil,M6,pending
-strings,str_greenmeteorite,M6,pending
-strings,str_isaghost,M6,pending
-strings,str_isavampire,M6,pending
-strings,str_isawerewolf,M6,pending
-strings,str_isalich,M6,pending
-strings,str_isanantihero,M6,pending
-strings,str_isdeath,M6,pending
-strings,str_isrelicmaster,M6,pending
-strings,str_isaghoul,M6,pending
-strings,str_iscuredvampire,M6,pending
-strings,str_iscuredwerewolf,M6,pending
-strings,str_isfairykin,M6,pending
-strings,str_isundeath,M6,pending
-strings,str_isavatar,M6,pending
-strings,str_ismaneater,M6,pending
-strings,str_stonebroke,M6,pending
-strings,str_infinitystone,M6,pending
-strings,str_ouijaa,M6,pending
-strings,str_ouijab,M6,pending
-strings,str_ouijac,M6,pending
-strings,str_ouijad,M6,pending
-strings,str_ouijae,M6,pending
-strings,str_ouijaf,M6,pending
-strings,str_ouijag,M6,pending
-strings,str_ouijah,M6,pending
-strings,str_ouijai,M6,pending
-strings,str_ouijaj,M6,pending
-strings,str_ouijak,M6,pending
-strings,str_ouijal,M6,pending
-strings,str_ouijam,M6,pending
-strings,str_ouijan,M6,pending
-strings,str_ouijao,M6,pending
-strings,str_ouijap,M6,pending
-strings,str_ouijaq,M6,pending
-strings,str_ouijar,M6,pending
-strings,str_ouijas,M6,pending
-strings,str_ouijat,M6,pending
-strings,str_ouijau,M6,pending
-strings,str_ouijav,M6,pending
-strings,str_ouijaw,M6,pending
-strings,str_ouijax,M6,pending
-strings,str_ouijay,M6,pending
-strings,str_ouijaz,M6,pending
-strings,str_ouija0,M6,pending
-strings,str_ouija1,M6,pending
-strings,str_ouija2,M6,pending
-strings,str_ouija3,M6,pending
-strings,str_ouija4,M6,pending
-strings,str_ouija5,M6,pending
-strings,str_ouija6,M6,pending
-strings,str_ouija7,M6,pending
-strings,str_ouija8,M6,pending
-strings,str_ouija9,M6,pending
-strings,str_ouijaa2,M6,pending
-strings,str_ouijab2,M6,pending
-strings,str_ouijac2,M6,pending
-strings,str_ouijad2,M6,pending
-strings,str_ouijae2,M6,pending
-strings,str_ouijaf2,M6,pending
-strings,str_ouijag2,M6,pending
-strings,str_ouijah2,M6,pending
-strings,str_ouijai2,M6,pending
-strings,str_ouijaj2,M6,pending
-strings,str_ouijak2,M6,pending
-strings,str_ouijal2,M6,pending
-strings,str_ouijam2,M6,pending
-strings,str_ouijan2,M6,pending
-strings,str_ouijao2,M6,pending
-strings,str_ouijap2,M6,pending
-strings,str_ouijaq2,M6,pending
-strings,str_ouijar2,M6,pending
-strings,str_ouijas2,M6,pending
-strings,str_ouijat2,M6,pending
-strings,str_ouijau2,M6,pending
-strings,str_ouijav2,M6,pending
-strings,str_ouijaw2,M6,pending
-strings,str_ouijax2,M6,pending
-strings,str_ouijay2,M6,pending
-strings,str_ouijaz2,M6,pending
-strings,str_ouija02,M6,pending
-strings,str_ouija12,M6,pending
-strings,str_ouija22,M6,pending
-strings,str_ouija32,M6,pending
-strings,str_ouija42,M6,pending
-strings,str_ouija52,M6,pending
-strings,str_ouija62,M6,pending
-strings,str_ouija72,M6,pending
-strings,str_ouija82,M6,pending
-strings,str_ouija92,M6,pending
-strings,str_ouijaa3,M6,pending
-strings,str_ouijab3,M6,pending
-strings,str_ouijac3,M6,pending
-strings,str_ouijad3,M6,pending
-strings,str_ouijae3,M6,pending
-strings,str_ouijaf3,M6,pending
-strings,str_ouijag3,M6,pending
-strings,str_ouijah3,M6,pending
-strings,str_ouijai3,M6,pending
-strings,str_ouijaj3,M6,pending
-strings,str_ouijak3,M6,pending
-strings,str_ouijal3,M6,pending
-strings,str_ouijam3,M6,pending
-strings,str_ouijan3,M6,pending
-strings,str_ouijao3,M6,pending
-strings,str_ouijap3,M6,pending
-strings,str_ouijaq3,M6,pending
-strings,str_ouijar3,M6,pending
-strings,str_ouijas3,M6,pending
-strings,str_ouijat3,M6,pending
-strings,str_ouijau3,M6,pending
-strings,str_ouijav3,M6,pending
-strings,str_ouijaw3,M6,pending
-strings,str_ouijax3,M6,pending
-strings,str_ouijay3,M6,pending
-strings,str_ouijaz3,M6,pending
-strings,str_ouija03,M6,pending
-strings,str_ouija13,M6,pending
-strings,str_ouija23,M6,pending
-strings,str_ouija33,M6,pending
-strings,str_ouija43,M6,pending
-strings,str_ouija53,M6,pending
-strings,str_ouija63,M6,pending
-strings,str_ouija73,M6,pending
-strings,str_ouija83,M6,pending
-strings,str_ouija93,M6,pending
-strings,str_ouijayes,M6,pending
-strings,str_ouijano,M6,pending
-strings,str_ouijagoodbye,M6,pending
-strings,str_ouijalive,M6,pending
-strings,str_ouijadie,M6,pending
-strings,str_ouijared,M6,pending
-strings,str_ouijagreen,M6,pending
-strings,str_ouijablue,M6,pending
-strings,str_ouijayellow,M6,pending
-strings,str_ouijanorth,M6,pending
-strings,str_ouijaeast,M6,pending
-strings,str_ouijasouth,M6,pending
-strings,str_ouijawest,M6,pending
-strings,str_ouijathe,M6,pending
-strings,str_ouijain,M6,pending
-strings,str_ouijaof,M6,pending
-strings,str_ouijafire,M6,pending
-strings,str_ouijawater,M6,pending
-strings,str_ouijaearth,M6,pending
-strings,str_ouijawind,M6,pending
-strings,str_ouijarain,M6,pending
-strings,str_ouijasun,M6,pending
-strings,str_ouijamoon,M6,pending
-strings,str_ouijastar,M6,pending
-strings,str_ouijablood,M6,pending
-strings,str_ouijaend,M6,pending
-strings,str_custom_battle_6a,M6,pending
-strings,str_custom_battle_6b,M6,pending
-strings,str_2january_reg1_reg2,M6,pending
-strings,str_2february_reg1_reg2,M6,pending
-strings,str_2march_reg1_reg2,M6,pending
-strings,str_2april_reg1_reg2,M6,pending
-strings,str_2may_reg1_reg2,M6,pending
-strings,str_2june_reg1_reg2,M6,pending
-strings,str_2july_reg1_reg2,M6,pending
-strings,str_2august_reg1_reg2,M6,pending
-strings,str_2september_reg1_reg2,M6,pending
-strings,str_2october_reg1_reg2,M6,pending
-strings,str_2november_reg1_reg2,M6,pending
-strings,str_2december_reg1_reg2,M6,pending
-strings,str_3january_reg1_reg2,M6,pending
-strings,str_3february_reg1_reg2,M6,pending
-strings,str_3march_reg1_reg2,M6,pending
-strings,str_3april_reg1_reg2,M6,pending
-strings,str_3may_reg1_reg2,M6,pending
-strings,str_3june_reg1_reg2,M6,pending
-strings,str_3july_reg1_reg2,M6,pending
-strings,str_3august_reg1_reg2,M6,pending
-strings,str_3september_reg1_reg2,M6,pending
-strings,str_3october_reg1_reg2,M6,pending
-strings,str_3november_reg1_reg2,M6,pending
-strings,str_3december_reg1_reg2,M6,pending
-strings,str_4january_reg1_reg2,M6,pending
-strings,str_4february_reg1_reg2,M6,pending
-strings,str_4march_reg1_reg2,M6,pending
-strings,str_4april_reg1_reg2,M6,pending
-strings,str_4may_reg1_reg2,M6,pending
-strings,str_4june_reg1_reg2,M6,pending
-strings,str_4july_reg1_reg2,M6,pending
-strings,str_4august_reg1_reg2,M6,pending
-strings,str_4september_reg1_reg2,M6,pending
-strings,str_4october_reg1_reg2,M6,pending
-strings,str_4november_reg1_reg2,M6,pending
-strings,str_4december_reg1_reg2,M6,pending
-strings,str_5january_reg1_reg2,M6,pending
-strings,str_5february_reg1_reg2,M6,pending
-strings,str_5march_reg1_reg2,M6,pending
-strings,str_5april_reg1_reg2,M6,pending
-strings,str_5may_reg1_reg2,M6,pending
-strings,str_5june_reg1_reg2,M6,pending
-strings,str_5july_reg1_reg2,M6,pending
-strings,str_5august_reg1_reg2,M6,pending
-strings,str_5september_reg1_reg2,M6,pending
-strings,str_5october_reg1_reg2,M6,pending
-strings,str_5november_reg1_reg2,M6,pending
-strings,str_5december_reg1_reg2,M6,pending
-strings,str_6january_reg1_reg2,M6,pending
-strings,str_6february_reg1_reg2,M6,pending
-strings,str_6march_reg1_reg2,M6,pending
-strings,str_6april_reg1_reg2,M6,pending
-strings,str_6may_reg1_reg2,M6,pending
-strings,str_6june_reg1_reg2,M6,pending
-strings,str_6july_reg1_reg2,M6,pending
-strings,str_6august_reg1_reg2,M6,pending
-strings,str_6september_reg1_reg2,M6,pending
-strings,str_6october_reg1_reg2,M6,pending
-strings,str_6november_reg1_reg2,M6,pending
-strings,str_6december_reg1_reg2,M6,pending
-strings,str_7january_reg1_reg2,M6,pending
-strings,str_7february_reg1_reg2,M6,pending
-strings,str_7march_reg1_reg2,M6,pending
-strings,str_7april_reg1_reg2,M6,pending
-strings,str_7may_reg1_reg2,M6,pending
-strings,str_7june_reg1_reg2,M6,pending
-strings,str_7july_reg1_reg2,M6,pending
-strings,str_7august_reg1_reg2,M6,pending
-strings,str_7september_reg1_reg2,M6,pending
-strings,str_7october_reg1_reg2,M6,pending
-strings,str_7november_reg1_reg2,M6,pending
-strings,str_7december_reg1_reg2,M6,pending
-strings,str_8january_reg1_reg2,M6,pending
-strings,str_8february_reg1_reg2,M6,pending
-strings,str_8march_reg1_reg2,M6,pending
-strings,str_8april_reg1_reg2,M6,pending
-strings,str_8may_reg1_reg2,M6,pending
-strings,str_8june_reg1_reg2,M6,pending
-strings,str_8july_reg1_reg2,M6,pending
-strings,str_8august_reg1_reg2,M6,pending
-strings,str_8september_reg1_reg2,M6,pending
-strings,str_8october_reg1_reg2,M6,pending
-strings,str_8november_reg1_reg2,M6,pending
-strings,str_8december_reg1_reg2,M6,pending
-strings,str_friday,M6,pending
-strings,str_saturday,M6,pending
-strings,str_sunday,M6,pending
-strings,str_monday,M6,pending
-strings,str_tuesday,M6,pending
-strings,str_wednesday,M6,pending
-strings,str_thursday,M6,pending
-strings,str_npc17_intro,M6,pending
-strings,str_npc18_intro,M6,pending
-strings,str_npc19_intro,M6,pending
-strings,str_npc20_intro,M6,pending
-strings,str_npc21_intro,M6,pending
-strings,str_npc22_intro,M6,pending
-strings,str_npc23_intro,M6,pending
-strings,str_npc24_intro,M6,pending
-strings,str_npc25_intro,M6,pending
-strings,str_npc26_intro,M6,pending
-strings,str_npc27_intro,M6,pending
-strings,str_npc28_intro,M6,pending
-strings,str_npc29_intro,M6,pending
-strings,str_npc30_intro,M6,pending
-strings,str_npc31_intro,M6,pending
-strings,str_npc32_intro,M6,pending
-strings,str_npc33_intro,M6,pending
-strings,str_npc34_intro,M6,pending
-strings,str_npc17_intro_response_1,M6,pending
-strings,str_npc18_intro_response_1,M6,pending
-strings,str_npc19_intro_response_1,M6,pending
-strings,str_npc20_intro_response_1,M6,pending
-strings,str_npc21_intro_response_1,M6,pending
-strings,str_npc22_intro_response_1,M6,pending
-strings,str_npc23_intro_response_1,M6,pending
-strings,str_npc24_intro_response_1,M6,pending
-strings,str_npc25_intro_response_1,M6,pending
-strings,str_npc26_intro_response_1,M6,pending
-strings,str_npc27_intro_response_1,M6,pending
-strings,str_npc28_intro_response_1,M6,pending
-strings,str_npc29_intro_response_1,M6,pending
-strings,str_npc30_intro_response_1,M6,pending
-strings,str_npc31_intro_response_1,M6,pending
-strings,str_npc32_intro_response_1,M6,pending
-strings,str_npc33_intro_response_1,M6,pending
-strings,str_npc34_intro_response_1,M6,pending
-strings,str_npc17_intro_response_2,M6,pending
-strings,str_npc18_intro_response_2,M6,pending
-strings,str_npc19_intro_response_2,M6,pending
-strings,str_npc20_intro_response_2,M6,pending
-strings,str_npc21_intro_response_2,M6,pending
-strings,str_npc22_intro_response_2,M6,pending
-strings,str_npc23_intro_response_2,M6,pending
-strings,str_npc24_intro_response_2,M6,pending
-strings,str_npc25_intro_response_2,M6,pending
-strings,str_npc26_intro_response_2,M6,pending
-strings,str_npc27_intro_response_2,M6,pending
-strings,str_npc28_intro_response_2,M6,pending
-strings,str_npc29_intro_response_2,M6,pending
-strings,str_npc30_intro_response_2,M6,pending
-strings,str_npc31_intro_response_2,M6,pending
-strings,str_npc32_intro_response_2,M6,pending
-strings,str_npc33_intro_response_2,M6,pending
-strings,str_npc34_intro_response_2,M6,pending
-strings,str_npc17_backstory_a,M6,pending
-strings,str_npc18_backstory_a,M6,pending
-strings,str_npc19_backstory_a,M6,pending
-strings,str_npc20_backstory_a,M6,pending
-strings,str_npc21_backstory_a,M6,pending
-strings,str_npc22_backstory_a,M6,pending
-strings,str_npc23_backstory_a,M6,pending
-strings,str_npc24_backstory_a,M6,pending
-strings,str_npc25_backstory_a,M6,pending
-strings,str_npc26_backstory_a,M6,pending
-strings,str_npc27_backstory_a,M6,pending
-strings,str_npc28_backstory_a,M6,pending
-strings,str_npc29_backstory_a,M6,pending
-strings,str_npc30_backstory_a,M6,pending
-strings,str_npc31_backstory_a,M6,pending
-strings,str_npc32_backstory_a,M6,pending
-strings,str_npc33_backstory_a,M6,pending
-strings,str_npc34_backstory_a,M6,pending
-strings,str_npc17_backstory_b,M6,pending
-strings,str_npc18_backstory_b,M6,pending
-strings,str_npc19_backstory_b,M6,pending
-strings,str_npc20_backstory_b,M6,pending
-strings,str_npc21_backstory_b,M6,pending
-strings,str_npc22_backstory_b,M6,pending
-strings,str_npc23_backstory_b,M6,pending
-strings,str_npc24_backstory_b,M6,pending
-strings,str_npc25_backstory_b,M6,pending
-strings,str_npc26_backstory_b,M6,pending
-strings,str_npc27_backstory_b,M6,pending
-strings,str_npc28_backstory_b,M6,pending
-strings,str_npc29_backstory_b,M6,pending
-strings,str_npc30_backstory_b,M6,pending
-strings,str_npc31_backstory_b,M6,pending
-strings,str_npc32_backstory_b,M6,pending
-strings,str_npc33_backstory_b,M6,pending
-strings,str_npc34_backstory_b,M6,pending
-strings,str_npc17_backstory_c,M6,pending
-strings,str_npc18_backstory_c,M6,pending
-strings,str_npc19_backstory_c,M6,pending
-strings,str_npc20_backstory_c,M6,pending
-strings,str_npc21_backstory_c,M6,pending
-strings,str_npc22_backstory_c,M6,pending
-strings,str_npc23_backstory_c,M6,pending
-strings,str_npc24_backstory_c,M6,pending
-strings,str_npc25_backstory_c,M6,pending
-strings,str_npc26_backstory_c,M6,pending
-strings,str_npc27_backstory_c,M6,pending
-strings,str_npc28_backstory_c,M6,pending
-strings,str_npc29_backstory_c,M6,pending
-strings,str_npc30_backstory_c,M6,pending
-strings,str_npc31_backstory_c,M6,pending
-strings,str_npc32_backstory_c,M6,pending
-strings,str_npc33_backstory_c,M6,pending
-strings,str_npc34_backstory_c,M6,pending
-strings,str_npc17_backstory_later,M6,pending
-strings,str_npc18_backstory_later,M6,pending
-strings,str_npc19_backstory_later,M6,pending
-strings,str_npc20_backstory_later,M6,pending
-strings,str_npc21_backstory_later,M6,pending
-strings,str_npc22_backstory_later,M6,pending
-strings,str_npc23_backstory_later,M6,pending
-strings,str_npc24_backstory_later,M6,pending
-strings,str_npc25_backstory_later,M6,pending
-strings,str_npc26_backstory_later,M6,pending
-strings,str_npc27_backstory_later,M6,pending
-strings,str_npc28_backstory_later,M6,pending
-strings,str_npc29_backstory_later,M6,pending
-strings,str_npc30_backstory_later,M6,pending
-strings,str_npc31_backstory_later,M6,pending
-strings,str_npc32_backstory_later,M6,pending
-strings,str_npc33_backstory_later,M6,pending
-strings,str_npc34_backstory_later,M6,pending
-strings,str_npc17_backstory_response_1,M6,pending
-strings,str_npc18_backstory_response_1,M6,pending
-strings,str_npc19_backstory_response_1,M6,pending
-strings,str_npc20_backstory_response_1,M6,pending
-strings,str_npc21_backstory_response_1,M6,pending
-strings,str_npc22_backstory_response_1,M6,pending
-strings,str_npc23_backstory_response_1,M6,pending
-strings,str_npc24_backstory_response_1,M6,pending
-strings,str_npc25_backstory_response_1,M6,pending
-strings,str_npc26_backstory_response_1,M6,pending
-strings,str_npc27_backstory_response_1,M6,pending
-strings,str_npc28_backstory_response_1,M6,pending
-strings,str_npc29_backstory_response_1,M6,pending
-strings,str_npc30_backstory_response_1,M6,pending
-strings,str_npc31_backstory_response_1,M6,pending
-strings,str_npc32_backstory_response_1,M6,pending
-strings,str_npc33_backstory_response_1,M6,pending
-strings,str_npc34_backstory_response_1,M6,pending
-strings,str_npc17_backstory_response_2,M6,pending
-strings,str_npc18_backstory_response_2,M6,pending
-strings,str_npc19_backstory_response_2,M6,pending
-strings,str_npc20_backstory_response_2,M6,pending
-strings,str_npc21_backstory_response_2,M6,pending
-strings,str_npc22_backstory_response_2,M6,pending
-strings,str_npc23_backstory_response_2,M6,pending
-strings,str_npc24_backstory_response_2,M6,pending
-strings,str_npc25_backstory_response_2,M6,pending
-strings,str_npc26_backstory_response_2,M6,pending
-strings,str_npc27_backstory_response_2,M6,pending
-strings,str_npc28_backstory_response_2,M6,pending
-strings,str_npc29_backstory_response_2,M6,pending
-strings,str_npc30_backstory_response_2,M6,pending
-strings,str_npc31_backstory_response_2,M6,pending
-strings,str_npc32_backstory_response_2,M6,pending
-strings,str_npc33_backstory_response_2,M6,pending
-strings,str_npc34_backstory_response_2,M6,pending
-strings,str_npc17_signup,M6,pending
-strings,str_npc18_signup,M6,pending
-strings,str_npc19_signup,M6,pending
-strings,str_npc20_signup,M6,pending
-strings,str_npc21_signup,M6,pending
-strings,str_npc22_signup,M6,pending
-strings,str_npc23_signup,M6,pending
-strings,str_npc24_signup,M6,pending
-strings,str_npc25_signup,M6,pending
-strings,str_npc26_signup,M6,pending
-strings,str_npc27_signup,M6,pending
-strings,str_npc28_signup,M6,pending
-strings,str_npc29_signup,M6,pending
-strings,str_npc30_signup,M6,pending
-strings,str_npc31_signup,M6,pending
-strings,str_npc32_signup,M6,pending
-strings,str_npc33_signup,M6,pending
-strings,str_npc34_signup,M6,pending
-strings,str_npc17_signup_2,M6,pending
-strings,str_npc18_signup_2,M6,pending
-strings,str_npc19_signup_2,M6,pending
-strings,str_npc20_signup_2,M6,pending
-strings,str_npc21_signup_2,M6,pending
-strings,str_npc22_signup_2,M6,pending
-strings,str_npc23_signup_2,M6,pending
-strings,str_npc24_signup_2,M6,pending
-strings,str_npc25_signup_2,M6,pending
-strings,str_npc26_signup_2,M6,pending
-strings,str_npc27_signup_2,M6,pending
-strings,str_npc28_signup_2,M6,pending
-strings,str_npc29_signup_2,M6,pending
-strings,str_npc30_signup_2,M6,pending
-strings,str_npc31_signup_2,M6,pending
-strings,str_npc32_signup_2,M6,pending
-strings,str_npc33_signup_2,M6,pending
-strings,str_npc34_signup_2,M6,pending
-strings,str_npc17_signup_response_1,M6,pending
-strings,str_npc18_signup_response_1,M6,pending
-strings,str_npc19_signup_response_1,M6,pending
-strings,str_npc20_signup_response_1,M6,pending
-strings,str_npc21_signup_response_1,M6,pending
-strings,str_npc22_signup_response_1,M6,pending
-strings,str_npc23_signup_response_1,M6,pending
-strings,str_npc24_signup_response_1,M6,pending
-strings,str_npc25_signup_response_1,M6,pending
-strings,str_npc26_signup_response_1,M6,pending
-strings,str_npc27_signup_response_1,M6,pending
-strings,str_npc28_signup_response_1,M6,pending
-strings,str_npc29_signup_response_1,M6,pending
-strings,str_npc30_signup_response_1,M6,pending
-strings,str_npc31_signup_response_1,M6,pending
-strings,str_npc32_signup_response_1,M6,pending
-strings,str_npc33_signup_response_1,M6,pending
-strings,str_npc34_signup_response_1,M6,pending
-strings,str_npc17_signup_response_2,M6,pending
-strings,str_npc18_signup_response_2,M6,pending
-strings,str_npc19_signup_response_2,M6,pending
-strings,str_npc20_signup_response_2,M6,pending
-strings,str_npc21_signup_response_2,M6,pending
-strings,str_npc22_signup_response_2,M6,pending
-strings,str_npc23_signup_response_2,M6,pending
-strings,str_npc24_signup_response_2,M6,pending
-strings,str_npc25_signup_response_2,M6,pending
-strings,str_npc26_signup_response_2,M6,pending
-strings,str_npc27_signup_response_2,M6,pending
-strings,str_npc28_signup_response_2,M6,pending
-strings,str_npc29_signup_response_2,M6,pending
-strings,str_npc30_signup_response_2,M6,pending
-strings,str_npc31_signup_response_2,M6,pending
-strings,str_npc32_signup_response_2,M6,pending
-strings,str_npc33_signup_response_2,M6,pending
-strings,str_npc34_signup_response_2,M6,pending
-strings,str_npc17_payment,M6,pending
-strings,str_npc18_payment,M6,pending
-strings,str_npc19_payment,M6,pending
-strings,str_npc20_payment,M6,pending
-strings,str_npc21_payment,M6,pending
-strings,str_npc22_payment,M6,pending
-strings,str_npc23_payment,M6,pending
-strings,str_npc24_payment,M6,pending
-strings,str_npc25_payment,M6,pending
-strings,str_npc26_payment,M6,pending
-strings,str_npc27_payment,M6,pending
-strings,str_npc28_payment,M6,pending
-strings,str_npc29_payment,M6,pending
-strings,str_npc30_payment,M6,pending
-strings,str_npc31_payment,M6,pending
-strings,str_npc32_payment,M6,pending
-strings,str_npc33_payment,M6,pending
-strings,str_npc34_payment,M6,pending
-strings,str_npc17_payment_response,M6,pending
-strings,str_npc18_payment_response,M6,pending
-strings,str_npc19_payment_response,M6,pending
-strings,str_npc20_payment_response,M6,pending
-strings,str_npc21_payment_response,M6,pending
-strings,str_npc22_payment_response,M6,pending
-strings,str_npc23_payment_response,M6,pending
-strings,str_npc24_payment_response,M6,pending
-strings,str_npc25_payment_response,M6,pending
-strings,str_npc26_payment_response,M6,pending
-strings,str_npc27_payment_response,M6,pending
-strings,str_npc28_payment_response,M6,pending
-strings,str_npc29_payment_response,M6,pending
-strings,str_npc30_payment_response,M6,pending
-strings,str_npc31_payment_response,M6,pending
-strings,str_npc32_payment_response,M6,pending
-strings,str_npc33_payment_response,M6,pending
-strings,str_npc34_payment_response,M6,pending
-strings,str_npc17_morality_speech,M6,pending
-strings,str_npc18_morality_speech,M6,pending
-strings,str_npc19_morality_speech,M6,pending
-strings,str_npc20_morality_speech,M6,pending
-strings,str_npc21_morality_speech,M6,pending
-strings,str_npc22_morality_speech,M6,pending
-strings,str_npc23_morality_speech,M6,pending
-strings,str_npc24_morality_speech,M6,pending
-strings,str_npc25_morality_speech,M6,pending
-strings,str_npc26_morality_speech,M6,pending
-strings,str_npc27_morality_speech,M6,pending
-strings,str_npc28_morality_speech,M6,pending
-strings,str_npc29_morality_speech,M6,pending
-strings,str_npc30_morality_speech,M6,pending
-strings,str_npc31_morality_speech,M6,pending
-strings,str_npc32_morality_speech,M6,pending
-strings,str_npc33_morality_speech,M6,pending
-strings,str_npc34_morality_speech,M6,pending
-strings,str_npc17_2ary_morality_speech,M6,pending
-strings,str_npc18_2ary_morality_speech,M6,pending
-strings,str_npc19_2ary_morality_speech,M6,pending
-strings,str_npc20_2ary_morality_speech,M6,pending
-strings,str_npc21_2ary_morality_speech,M6,pending
-strings,str_npc22_2ary_morality_speech,M6,pending
-strings,str_npc23_2ary_morality_speech,M6,pending
-strings,str_npc24_2ary_morality_speech,M6,pending
-strings,str_npc25_2ary_morality_speech,M6,pending
-strings,str_npc26_2ary_morality_speech,M6,pending
-strings,str_npc27_2ary_morality_speech,M6,pending
-strings,str_npc28_2ary_morality_speech,M6,pending
-strings,str_npc29_2ary_morality_speech,M6,pending
-strings,str_npc30_2ary_morality_speech,M6,pending
-strings,str_npc31_2ary_morality_speech,M6,pending
-strings,str_npc32_2ary_morality_speech,M6,pending
-strings,str_npc33_2ary_morality_speech,M6,pending
-strings,str_npc34_2ary_morality_speech,M6,pending
-strings,str_npc17_personalityclash_speech,M6,pending
-strings,str_npc18_personalityclash_speech,M6,pending
-strings,str_npc19_personalityclash_speech,M6,pending
-strings,str_npc20_personalityclash_speech,M6,pending
-strings,str_npc21_personalityclash_speech,M6,pending
-strings,str_npc22_personalityclash_speech,M6,pending
-strings,str_npc23_personalityclash_speech,M6,pending
-strings,str_npc24_personalityclash_speech,M6,pending
-strings,str_npc25_personalityclash_speech,M6,pending
-strings,str_npc26_personalityclash_speech,M6,pending
-strings,str_npc27_personalityclash_speech,M6,pending
-strings,str_npc28_personalityclash_speech,M6,pending
-strings,str_npc29_personalityclash_speech,M6,pending
-strings,str_npc30_personalityclash_speech,M6,pending
-strings,str_npc31_personalityclash_speech,M6,pending
-strings,str_npc32_personalityclash_speech,M6,pending
-strings,str_npc33_personalityclash_speech,M6,pending
-strings,str_npc34_personalityclash_speech,M6,pending
-strings,str_npc17_personalityclash_speech_b,M6,pending
-strings,str_npc18_personalityclash_speech_b,M6,pending
-strings,str_npc19_personalityclash_speech_b,M6,pending
-strings,str_npc20_personalityclash_speech_b,M6,pending
-strings,str_npc21_personalityclash_speech_b,M6,pending
-strings,str_npc22_personalityclash_speech_b,M6,pending
-strings,str_npc23_personalityclash_speech_b,M6,pending
-strings,str_npc24_personalityclash_speech_b,M6,pending
-strings,str_npc25_personalityclash_speech_b,M6,pending
-strings,str_npc26_personalityclash_speech_b,M6,pending
-strings,str_npc27_personalityclash_speech_b,M6,pending
-strings,str_npc28_personalityclash_speech_b,M6,pending
-strings,str_npc29_personalityclash_speech_b,M6,pending
-strings,str_npc30_personalityclash_speech_b,M6,pending
-strings,str_npc31_personalityclash_speech_b,M6,pending
-strings,str_npc32_personalityclash_speech_b,M6,pending
-strings,str_npc33_personalityclash_speech_b,M6,pending
-strings,str_npc34_personalityclash_speech_b,M6,pending
-strings,str_npc17_personalityclash2_speech,M6,pending
-strings,str_npc18_personalityclash2_speech,M6,pending
-strings,str_npc19_personalityclash2_speech,M6,pending
-strings,str_npc20_personalityclash2_speech,M6,pending
-strings,str_npc21_personalityclash2_speech,M6,pending
-strings,str_npc22_personalityclash2_speech,M6,pending
-strings,str_npc23_personalityclash2_speech,M6,pending
-strings,str_npc24_personalityclash2_speech,M6,pending
-strings,str_npc25_personalityclash2_speech,M6,pending
-strings,str_npc26_personalityclash2_speech,M6,pending
-strings,str_npc27_personalityclash2_speech,M6,pending
-strings,str_npc28_personalityclash2_speech,M6,pending
-strings,str_npc29_personalityclash2_speech,M6,pending
-strings,str_npc30_personalityclash2_speech,M6,pending
-strings,str_npc31_personalityclash2_speech,M6,pending
-strings,str_npc32_personalityclash2_speech,M6,pending
-strings,str_npc33_personalityclash2_speech,M6,pending
-strings,str_npc34_personalityclash2_speech,M6,pending
-strings,str_npc17_personalityclash2_speech_b,M6,pending
-strings,str_npc18_personalityclash2_speech_b,M6,pending
-strings,str_npc19_personalityclash2_speech_b,M6,pending
-strings,str_npc20_personalityclash2_speech_b,M6,pending
-strings,str_npc21_personalityclash2_speech_b,M6,pending
-strings,str_npc22_personalityclash2_speech_b,M6,pending
-strings,str_npc23_personalityclash2_speech_b,M6,pending
-strings,str_npc24_personalityclash2_speech_b,M6,pending
-strings,str_npc25_personalityclash2_speech_b,M6,pending
-strings,str_npc26_personalityclash2_speech_b,M6,pending
-strings,str_npc27_personalityclash2_speech_b,M6,pending
-strings,str_npc28_personalityclash2_speech_b,M6,pending
-strings,str_npc29_personalityclash2_speech_b,M6,pending
-strings,str_npc30_personalityclash2_speech_b,M6,pending
-strings,str_npc31_personalityclash2_speech_b,M6,pending
-strings,str_npc32_personalityclash2_speech_b,M6,pending
-strings,str_npc33_personalityclash2_speech_b,M6,pending
-strings,str_npc34_personalityclash2_speech_b,M6,pending
-strings,str_npc17_personalitymatch_speech,M6,pending
-strings,str_npc18_personalitymatch_speech,M6,pending
-strings,str_npc19_personalitymatch_speech,M6,pending
-strings,str_npc20_personalitymatch_speech,M6,pending
-strings,str_npc21_personalitymatch_speech,M6,pending
-strings,str_npc22_personalitymatch_speech,M6,pending
-strings,str_npc23_personalitymatch_speech,M6,pending
-strings,str_npc24_personalitymatch_speech,M6,pending
-strings,str_npc25_personalitymatch_speech,M6,pending
-strings,str_npc26_personalitymatch_speech,M6,pending
-strings,str_npc27_personalitymatch_speech,M6,pending
-strings,str_npc28_personalitymatch_speech,M6,pending
-strings,str_npc29_personalitymatch_speech,M6,pending
-strings,str_npc30_personalitymatch_speech,M6,pending
-strings,str_npc31_personalitymatch_speech,M6,pending
-strings,str_npc32_personalitymatch_speech,M6,pending
-strings,str_npc33_personalitymatch_speech,M6,pending
-strings,str_npc34_personalitymatch_speech,M6,pending
-strings,str_npc17_personalitymatch_speech_b,M6,pending
-strings,str_npc18_personalitymatch_speech_b,M6,pending
-strings,str_npc19_personalitymatch_speech_b,M6,pending
-strings,str_npc20_personalitymatch_speech_b,M6,pending
-strings,str_npc21_personalitymatch_speech_b,M6,pending
-strings,str_npc22_personalitymatch_speech_b,M6,pending
-strings,str_npc23_personalitymatch_speech_b,M6,pending
-strings,str_npc24_personalitymatch_speech_b,M6,pending
-strings,str_npc25_personalitymatch_speech_b,M6,pending
-strings,str_npc26_personalitymatch_speech_b,M6,pending
-strings,str_npc27_personalitymatch_speech_b,M6,pending
-strings,str_npc28_personalitymatch_speech_b,M6,pending
-strings,str_npc29_personalitymatch_speech_b,M6,pending
-strings,str_npc30_personalitymatch_speech_b,M6,pending
-strings,str_npc31_personalitymatch_speech_b,M6,pending
-strings,str_npc32_personalitymatch_speech_b,M6,pending
-strings,str_npc33_personalitymatch_speech_b,M6,pending
-strings,str_npc34_personalitymatch_speech_b,M6,pending
-strings,str_npc17_retirement_speech,M6,pending
-strings,str_npc18_retirement_speech,M6,pending
-strings,str_npc19_retirement_speech,M6,pending
-strings,str_npc20_retirement_speech,M6,pending
-strings,str_npc21_retirement_speech,M6,pending
-strings,str_npc22_retirement_speech,M6,pending
-strings,str_npc23_retirement_speech,M6,pending
-strings,str_npc24_retirement_speech,M6,pending
-strings,str_npc25_retirement_speech,M6,pending
-strings,str_npc26_retirement_speech,M6,pending
-strings,str_npc27_retirement_speech,M6,pending
-strings,str_npc28_retirement_speech,M6,pending
-strings,str_npc29_retirement_speech,M6,pending
-strings,str_npc30_retirement_speech,M6,pending
-strings,str_npc31_retirement_speech,M6,pending
-strings,str_npc32_retirement_speech,M6,pending
-strings,str_npc33_retirement_speech,M6,pending
-strings,str_npc34_retirement_speech,M6,pending
-strings,str_npc17_rehire_speech,M6,pending
-strings,str_npc18_rehire_speech,M6,pending
-strings,str_npc19_rehire_speech,M6,pending
-strings,str_npc20_rehire_speech,M6,pending
-strings,str_npc21_rehire_speech,M6,pending
-strings,str_npc22_rehire_speech,M6,pending
-strings,str_npc23_rehire_speech,M6,pending
-strings,str_npc24_rehire_speech,M6,pending
-strings,str_npc25_rehire_speech,M6,pending
-strings,str_npc26_rehire_speech,M6,pending
-strings,str_npc27_rehire_speech,M6,pending
-strings,str_npc28_rehire_speech,M6,pending
-strings,str_npc29_rehire_speech,M6,pending
-strings,str_npc30_rehire_speech,M6,pending
-strings,str_npc31_rehire_speech,M6,pending
-strings,str_npc32_rehire_speech,M6,pending
-strings,str_npc33_rehire_speech,M6,pending
-strings,str_npc34_rehire_speech,M6,pending
-strings,str_npc17_home_intro,M6,pending
-strings,str_npc18_home_intro,M6,pending
-strings,str_npc19_home_intro,M6,pending
-strings,str_npc20_home_intro,M6,pending
-strings,str_npc21_home_intro,M6,pending
-strings,str_npc22_home_intro,M6,pending
-strings,str_npc23_home_intro,M6,pending
-strings,str_npc24_home_intro,M6,pending
-strings,str_npc25_home_intro,M6,pending
-strings,str_npc26_home_intro,M6,pending
-strings,str_npc27_home_intro,M6,pending
-strings,str_npc28_home_intro,M6,pending
-strings,str_npc29_home_intro,M6,pending
-strings,str_npc30_home_intro,M6,pending
-strings,str_npc31_home_intro,M6,pending
-strings,str_npc32_home_intro,M6,pending
-strings,str_npc33_home_intro,M6,pending
-strings,str_npc34_home_intro,M6,pending
-strings,str_npc17_home_description,M6,pending
-strings,str_npc18_home_description,M6,pending
-strings,str_npc19_home_description,M6,pending
-strings,str_npc20_home_description,M6,pending
-strings,str_npc21_home_description,M6,pending
-strings,str_npc22_home_description,M6,pending
-strings,str_npc23_home_description,M6,pending
-strings,str_npc24_home_description,M6,pending
-strings,str_npc25_home_description,M6,pending
-strings,str_npc26_home_description,M6,pending
-strings,str_npc27_home_description,M6,pending
-strings,str_npc28_home_description,M6,pending
-strings,str_npc29_home_description,M6,pending
-strings,str_npc30_home_description,M6,pending
-strings,str_npc31_home_description,M6,pending
-strings,str_npc32_home_description,M6,pending
-strings,str_npc33_home_description,M6,pending
-strings,str_npc34_home_description,M6,pending
-strings,str_npc17_home_description_2,M6,pending
-strings,str_npc18_home_description_2,M6,pending
-strings,str_npc19_home_description_2,M6,pending
-strings,str_npc20_home_description_2,M6,pending
-strings,str_npc21_home_description_2,M6,pending
-strings,str_npc22_home_description_2,M6,pending
-strings,str_npc23_home_description_2,M6,pending
-strings,str_npc24_home_description_2,M6,pending
-strings,str_npc25_home_description_2,M6,pending
-strings,str_npc26_home_description_2,M6,pending
-strings,str_npc27_home_description_2,M6,pending
-strings,str_npc28_home_description_2,M6,pending
-strings,str_npc29_home_description_2,M6,pending
-strings,str_npc30_home_description_2,M6,pending
-strings,str_npc31_home_description_2,M6,pending
-strings,str_npc32_home_description_2,M6,pending
-strings,str_npc33_home_description_2,M6,pending
-strings,str_npc34_home_description_2,M6,pending
-strings,str_npc17_home_recap,M6,pending
-strings,str_npc18_home_recap,M6,pending
-strings,str_npc19_home_recap,M6,pending
-strings,str_npc20_home_recap,M6,pending
-strings,str_npc21_home_recap,M6,pending
-strings,str_npc22_home_recap,M6,pending
-strings,str_npc23_home_recap,M6,pending
-strings,str_npc24_home_recap,M6,pending
-strings,str_npc25_home_recap,M6,pending
-strings,str_npc26_home_recap,M6,pending
-strings,str_npc27_home_recap,M6,pending
-strings,str_npc28_home_recap,M6,pending
-strings,str_npc29_home_recap,M6,pending
-strings,str_npc30_home_recap,M6,pending
-strings,str_npc31_home_recap,M6,pending
-strings,str_npc32_home_recap,M6,pending
-strings,str_npc33_home_recap,M6,pending
-strings,str_npc34_home_recap,M6,pending
-strings,str_npc17_honorific,M6,pending
-strings,str_npc18_honorific,M6,pending
-strings,str_npc19_honorific,M6,pending
-strings,str_npc20_honorific,M6,pending
-strings,str_npc21_honorific,M6,pending
-strings,str_npc22_honorific,M6,pending
-strings,str_npc23_honorific,M6,pending
-strings,str_npc24_honorific,M6,pending
-strings,str_npc25_honorific,M6,pending
-strings,str_npc26_honorific,M6,pending
-strings,str_npc27_honorific,M6,pending
-strings,str_npc28_honorific,M6,pending
-strings,str_npc29_honorific,M6,pending
-strings,str_npc30_honorific,M6,pending
-strings,str_npc31_honorific,M6,pending
-strings,str_npc32_honorific,M6,pending
-strings,str_npc33_honorific,M6,pending
-strings,str_npc34_honorific,M6,pending
-strings,str_evil_rebellion_pretender_intro,M6,pending
-strings,str_evil_rebellion_pretender_story_1,M6,pending
-strings,str_evil_rebellion_pretender_story_2,M6,pending
-strings,str_evil_rebellion_pretender_story_3,M6,pending
-strings,str_evil_rebellion_monarch_response_1,M6,pending
-strings,str_evil_rebellion_monarch_response_2,M6,pending
+strings,str_tutorial_map2,M6,ported (M6)
+strings,str_tutorial_map3,M6,ported (M6)
+strings,str_tutorial_map4,M6,ported (M6)
+strings,str_necropolis,M6,ported (M6)
+strings,str_evil,M6,ported (M6)
+strings,str_greenmeteorite,M6,ported (M6)
+strings,str_isaghost,M6,ported (M6)
+strings,str_isavampire,M6,ported (M6)
+strings,str_isawerewolf,M6,ported (M6)
+strings,str_isalich,M6,ported (M6)
+strings,str_isanantihero,M6,ported (M6)
+strings,str_isdeath,M6,ported (M6)
+strings,str_isrelicmaster,M6,ported (M6)
+strings,str_isaghoul,M6,ported (M6)
+strings,str_iscuredvampire,M6,ported (M6)
+strings,str_iscuredwerewolf,M6,ported (M6)
+strings,str_isfairykin,M6,ported (M6)
+strings,str_isundeath,M6,ported (M6)
+strings,str_isavatar,M6,ported (M6)
+strings,str_ismaneater,M6,ported (M6)
+strings,str_stonebroke,M6,ported (M6)
+strings,str_infinitystone,M6,ported (M6)
+strings,str_ouijaa,M6,ported (M6)
+strings,str_ouijab,M6,ported (M6)
+strings,str_ouijac,M6,ported (M6)
+strings,str_ouijad,M6,ported (M6)
+strings,str_ouijae,M6,ported (M6)
+strings,str_ouijaf,M6,ported (M6)
+strings,str_ouijag,M6,ported (M6)
+strings,str_ouijah,M6,ported (M6)
+strings,str_ouijai,M6,ported (M6)
+strings,str_ouijaj,M6,ported (M6)
+strings,str_ouijak,M6,ported (M6)
+strings,str_ouijal,M6,ported (M6)
+strings,str_ouijam,M6,ported (M6)
+strings,str_ouijan,M6,ported (M6)
+strings,str_ouijao,M6,ported (M6)
+strings,str_ouijap,M6,ported (M6)
+strings,str_ouijaq,M6,ported (M6)
+strings,str_ouijar,M6,ported (M6)
+strings,str_ouijas,M6,ported (M6)
+strings,str_ouijat,M6,ported (M6)
+strings,str_ouijau,M6,ported (M6)
+strings,str_ouijav,M6,ported (M6)
+strings,str_ouijaw,M6,ported (M6)
+strings,str_ouijax,M6,ported (M6)
+strings,str_ouijay,M6,ported (M6)
+strings,str_ouijaz,M6,ported (M6)
+strings,str_ouija0,M6,ported (M6)
+strings,str_ouija1,M6,ported (M6)
+strings,str_ouija2,M6,ported (M6)
+strings,str_ouija3,M6,ported (M6)
+strings,str_ouija4,M6,ported (M6)
+strings,str_ouija5,M6,ported (M6)
+strings,str_ouija6,M6,ported (M6)
+strings,str_ouija7,M6,ported (M6)
+strings,str_ouija8,M6,ported (M6)
+strings,str_ouija9,M6,ported (M6)
+strings,str_ouijaa2,M6,ported (M6)
+strings,str_ouijab2,M6,ported (M6)
+strings,str_ouijac2,M6,ported (M6)
+strings,str_ouijad2,M6,ported (M6)
+strings,str_ouijae2,M6,ported (M6)
+strings,str_ouijaf2,M6,ported (M6)
+strings,str_ouijag2,M6,ported (M6)
+strings,str_ouijah2,M6,ported (M6)
+strings,str_ouijai2,M6,ported (M6)
+strings,str_ouijaj2,M6,ported (M6)
+strings,str_ouijak2,M6,ported (M6)
+strings,str_ouijal2,M6,ported (M6)
+strings,str_ouijam2,M6,ported (M6)
+strings,str_ouijan2,M6,ported (M6)
+strings,str_ouijao2,M6,ported (M6)
+strings,str_ouijap2,M6,ported (M6)
+strings,str_ouijaq2,M6,ported (M6)
+strings,str_ouijar2,M6,ported (M6)
+strings,str_ouijas2,M6,ported (M6)
+strings,str_ouijat2,M6,ported (M6)
+strings,str_ouijau2,M6,ported (M6)
+strings,str_ouijav2,M6,ported (M6)
+strings,str_ouijaw2,M6,ported (M6)
+strings,str_ouijax2,M6,ported (M6)
+strings,str_ouijay2,M6,ported (M6)
+strings,str_ouijaz2,M6,ported (M6)
+strings,str_ouija02,M6,ported (M6)
+strings,str_ouija12,M6,ported (M6)
+strings,str_ouija22,M6,ported (M6)
+strings,str_ouija32,M6,ported (M6)
+strings,str_ouija42,M6,ported (M6)
+strings,str_ouija52,M6,ported (M6)
+strings,str_ouija62,M6,ported (M6)
+strings,str_ouija72,M6,ported (M6)
+strings,str_ouija82,M6,ported (M6)
+strings,str_ouija92,M6,ported (M6)
+strings,str_ouijaa3,M6,ported (M6)
+strings,str_ouijab3,M6,ported (M6)
+strings,str_ouijac3,M6,ported (M6)
+strings,str_ouijad3,M6,ported (M6)
+strings,str_ouijae3,M6,ported (M6)
+strings,str_ouijaf3,M6,ported (M6)
+strings,str_ouijag3,M6,ported (M6)
+strings,str_ouijah3,M6,ported (M6)
+strings,str_ouijai3,M6,ported (M6)
+strings,str_ouijaj3,M6,ported (M6)
+strings,str_ouijak3,M6,ported (M6)
+strings,str_ouijal3,M6,ported (M6)
+strings,str_ouijam3,M6,ported (M6)
+strings,str_ouijan3,M6,ported (M6)
+strings,str_ouijao3,M6,ported (M6)
+strings,str_ouijap3,M6,ported (M6)
+strings,str_ouijaq3,M6,ported (M6)
+strings,str_ouijar3,M6,ported (M6)
+strings,str_ouijas3,M6,ported (M6)
+strings,str_ouijat3,M6,ported (M6)
+strings,str_ouijau3,M6,ported (M6)
+strings,str_ouijav3,M6,ported (M6)
+strings,str_ouijaw3,M6,ported (M6)
+strings,str_ouijax3,M6,ported (M6)
+strings,str_ouijay3,M6,ported (M6)
+strings,str_ouijaz3,M6,ported (M6)
+strings,str_ouija03,M6,ported (M6)
+strings,str_ouija13,M6,ported (M6)
+strings,str_ouija23,M6,ported (M6)
+strings,str_ouija33,M6,ported (M6)
+strings,str_ouija43,M6,ported (M6)
+strings,str_ouija53,M6,ported (M6)
+strings,str_ouija63,M6,ported (M6)
+strings,str_ouija73,M6,ported (M6)
+strings,str_ouija83,M6,ported (M6)
+strings,str_ouija93,M6,ported (M6)
+strings,str_ouijayes,M6,ported (M6)
+strings,str_ouijano,M6,ported (M6)
+strings,str_ouijagoodbye,M6,ported (M6)
+strings,str_ouijalive,M6,ported (M6)
+strings,str_ouijadie,M6,ported (M6)
+strings,str_ouijared,M6,ported (M6)
+strings,str_ouijagreen,M6,ported (M6)
+strings,str_ouijablue,M6,ported (M6)
+strings,str_ouijayellow,M6,ported (M6)
+strings,str_ouijanorth,M6,ported (M6)
+strings,str_ouijaeast,M6,ported (M6)
+strings,str_ouijasouth,M6,ported (M6)
+strings,str_ouijawest,M6,ported (M6)
+strings,str_ouijathe,M6,ported (M6)
+strings,str_ouijain,M6,ported (M6)
+strings,str_ouijaof,M6,ported (M6)
+strings,str_ouijafire,M6,ported (M6)
+strings,str_ouijawater,M6,ported (M6)
+strings,str_ouijaearth,M6,ported (M6)
+strings,str_ouijawind,M6,ported (M6)
+strings,str_ouijarain,M6,ported (M6)
+strings,str_ouijasun,M6,ported (M6)
+strings,str_ouijamoon,M6,ported (M6)
+strings,str_ouijastar,M6,ported (M6)
+strings,str_ouijablood,M6,ported (M6)
+strings,str_ouijaend,M6,ported (M6)
+strings,str_custom_battle_6a,M6,ported (M6)
+strings,str_custom_battle_6b,M6,ported (M6)
+strings,str_2january_reg1_reg2,M6,ported (M6)
+strings,str_2february_reg1_reg2,M6,ported (M6)
+strings,str_2march_reg1_reg2,M6,ported (M6)
+strings,str_2april_reg1_reg2,M6,ported (M6)
+strings,str_2may_reg1_reg2,M6,ported (M6)
+strings,str_2june_reg1_reg2,M6,ported (M6)
+strings,str_2july_reg1_reg2,M6,ported (M6)
+strings,str_2august_reg1_reg2,M6,ported (M6)
+strings,str_2september_reg1_reg2,M6,ported (M6)
+strings,str_2october_reg1_reg2,M6,ported (M6)
+strings,str_2november_reg1_reg2,M6,ported (M6)
+strings,str_2december_reg1_reg2,M6,ported (M6)
+strings,str_3january_reg1_reg2,M6,ported (M6)
+strings,str_3february_reg1_reg2,M6,ported (M6)
+strings,str_3march_reg1_reg2,M6,ported (M6)
+strings,str_3april_reg1_reg2,M6,ported (M6)
+strings,str_3may_reg1_reg2,M6,ported (M6)
+strings,str_3june_reg1_reg2,M6,ported (M6)
+strings,str_3july_reg1_reg2,M6,ported (M6)
+strings,str_3august_reg1_reg2,M6,ported (M6)
+strings,str_3september_reg1_reg2,M6,ported (M6)
+strings,str_3october_reg1_reg2,M6,ported (M6)
+strings,str_3november_reg1_reg2,M6,ported (M6)
+strings,str_3december_reg1_reg2,M6,ported (M6)
+strings,str_4january_reg1_reg2,M6,ported (M6)
+strings,str_4february_reg1_reg2,M6,ported (M6)
+strings,str_4march_reg1_reg2,M6,ported (M6)
+strings,str_4april_reg1_reg2,M6,ported (M6)
+strings,str_4may_reg1_reg2,M6,ported (M6)
+strings,str_4june_reg1_reg2,M6,ported (M6)
+strings,str_4july_reg1_reg2,M6,ported (M6)
+strings,str_4august_reg1_reg2,M6,ported (M6)
+strings,str_4september_reg1_reg2,M6,ported (M6)
+strings,str_4october_reg1_reg2,M6,ported (M6)
+strings,str_4november_reg1_reg2,M6,ported (M6)
+strings,str_4december_reg1_reg2,M6,ported (M6)
+strings,str_5january_reg1_reg2,M6,ported (M6)
+strings,str_5february_reg1_reg2,M6,ported (M6)
+strings,str_5march_reg1_reg2,M6,ported (M6)
+strings,str_5april_reg1_reg2,M6,ported (M6)
+strings,str_5may_reg1_reg2,M6,ported (M6)
+strings,str_5june_reg1_reg2,M6,ported (M6)
+strings,str_5july_reg1_reg2,M6,ported (M6)
+strings,str_5august_reg1_reg2,M6,ported (M6)
+strings,str_5september_reg1_reg2,M6,ported (M6)
+strings,str_5october_reg1_reg2,M6,ported (M6)
+strings,str_5november_reg1_reg2,M6,ported (M6)
+strings,str_5december_reg1_reg2,M6,ported (M6)
+strings,str_6january_reg1_reg2,M6,ported (M6)
+strings,str_6february_reg1_reg2,M6,ported (M6)
+strings,str_6march_reg1_reg2,M6,ported (M6)
+strings,str_6april_reg1_reg2,M6,ported (M6)
+strings,str_6may_reg1_reg2,M6,ported (M6)
+strings,str_6june_reg1_reg2,M6,ported (M6)
+strings,str_6july_reg1_reg2,M6,ported (M6)
+strings,str_6august_reg1_reg2,M6,ported (M6)
+strings,str_6september_reg1_reg2,M6,ported (M6)
+strings,str_6october_reg1_reg2,M6,ported (M6)
+strings,str_6november_reg1_reg2,M6,ported (M6)
+strings,str_6december_reg1_reg2,M6,ported (M6)
+strings,str_7january_reg1_reg2,M6,ported (M6)
+strings,str_7february_reg1_reg2,M6,ported (M6)
+strings,str_7march_reg1_reg2,M6,ported (M6)
+strings,str_7april_reg1_reg2,M6,ported (M6)
+strings,str_7may_reg1_reg2,M6,ported (M6)
+strings,str_7june_reg1_reg2,M6,ported (M6)
+strings,str_7july_reg1_reg2,M6,ported (M6)
+strings,str_7august_reg1_reg2,M6,ported (M6)
+strings,str_7september_reg1_reg2,M6,ported (M6)
+strings,str_7october_reg1_reg2,M6,ported (M6)
+strings,str_7november_reg1_reg2,M6,ported (M6)
+strings,str_7december_reg1_reg2,M6,ported (M6)
+strings,str_8january_reg1_reg2,M6,ported (M6)
+strings,str_8february_reg1_reg2,M6,ported (M6)
+strings,str_8march_reg1_reg2,M6,ported (M6)
+strings,str_8april_reg1_reg2,M6,ported (M6)
+strings,str_8may_reg1_reg2,M6,ported (M6)
+strings,str_8june_reg1_reg2,M6,ported (M6)
+strings,str_8july_reg1_reg2,M6,ported (M6)
+strings,str_8august_reg1_reg2,M6,ported (M6)
+strings,str_8september_reg1_reg2,M6,ported (M6)
+strings,str_8october_reg1_reg2,M6,ported (M6)
+strings,str_8november_reg1_reg2,M6,ported (M6)
+strings,str_8december_reg1_reg2,M6,ported (M6)
+strings,str_friday,M6,ported (M6)
+strings,str_saturday,M6,ported (M6)
+strings,str_sunday,M6,ported (M6)
+strings,str_monday,M6,ported (M6)
+strings,str_tuesday,M6,ported (M6)
+strings,str_wednesday,M6,ported (M6)
+strings,str_thursday,M6,ported (M6)
+strings,str_npc17_intro,M6,ported (M6)
+strings,str_npc18_intro,M6,ported (M6)
+strings,str_npc19_intro,M6,ported (M6)
+strings,str_npc20_intro,M6,ported (M6)
+strings,str_npc21_intro,M6,ported (M6)
+strings,str_npc22_intro,M6,ported (M6)
+strings,str_npc23_intro,M6,ported (M6)
+strings,str_npc24_intro,M6,ported (M6)
+strings,str_npc25_intro,M6,ported (M6)
+strings,str_npc26_intro,M6,ported (M6)
+strings,str_npc27_intro,M6,ported (M6)
+strings,str_npc28_intro,M6,ported (M6)
+strings,str_npc29_intro,M6,ported (M6)
+strings,str_npc30_intro,M6,ported (M6)
+strings,str_npc31_intro,M6,ported (M6)
+strings,str_npc32_intro,M6,ported (M6)
+strings,str_npc33_intro,M6,ported (M6)
+strings,str_npc34_intro,M6,ported (M6)
+strings,str_npc17_intro_response_1,M6,ported (M6)
+strings,str_npc18_intro_response_1,M6,ported (M6)
+strings,str_npc19_intro_response_1,M6,ported (M6)
+strings,str_npc20_intro_response_1,M6,ported (M6)
+strings,str_npc21_intro_response_1,M6,ported (M6)
+strings,str_npc22_intro_response_1,M6,ported (M6)
+strings,str_npc23_intro_response_1,M6,ported (M6)
+strings,str_npc24_intro_response_1,M6,ported (M6)
+strings,str_npc25_intro_response_1,M6,ported (M6)
+strings,str_npc26_intro_response_1,M6,ported (M6)
+strings,str_npc27_intro_response_1,M6,ported (M6)
+strings,str_npc28_intro_response_1,M6,ported (M6)
+strings,str_npc29_intro_response_1,M6,ported (M6)
+strings,str_npc30_intro_response_1,M6,ported (M6)
+strings,str_npc31_intro_response_1,M6,ported (M6)
+strings,str_npc32_intro_response_1,M6,ported (M6)
+strings,str_npc33_intro_response_1,M6,ported (M6)
+strings,str_npc34_intro_response_1,M6,ported (M6)
+strings,str_npc17_intro_response_2,M6,ported (M6)
+strings,str_npc18_intro_response_2,M6,ported (M6)
+strings,str_npc19_intro_response_2,M6,ported (M6)
+strings,str_npc20_intro_response_2,M6,ported (M6)
+strings,str_npc21_intro_response_2,M6,ported (M6)
+strings,str_npc22_intro_response_2,M6,ported (M6)
+strings,str_npc23_intro_response_2,M6,ported (M6)
+strings,str_npc24_intro_response_2,M6,ported (M6)
+strings,str_npc25_intro_response_2,M6,ported (M6)
+strings,str_npc26_intro_response_2,M6,ported (M6)
+strings,str_npc27_intro_response_2,M6,ported (M6)
+strings,str_npc28_intro_response_2,M6,ported (M6)
+strings,str_npc29_intro_response_2,M6,ported (M6)
+strings,str_npc30_intro_response_2,M6,ported (M6)
+strings,str_npc31_intro_response_2,M6,ported (M6)
+strings,str_npc32_intro_response_2,M6,ported (M6)
+strings,str_npc33_intro_response_2,M6,ported (M6)
+strings,str_npc34_intro_response_2,M6,ported (M6)
+strings,str_npc17_backstory_a,M6,ported (M6)
+strings,str_npc18_backstory_a,M6,ported (M6)
+strings,str_npc19_backstory_a,M6,ported (M6)
+strings,str_npc20_backstory_a,M6,ported (M6)
+strings,str_npc21_backstory_a,M6,ported (M6)
+strings,str_npc22_backstory_a,M6,ported (M6)
+strings,str_npc23_backstory_a,M6,ported (M6)
+strings,str_npc24_backstory_a,M6,ported (M6)
+strings,str_npc25_backstory_a,M6,ported (M6)
+strings,str_npc26_backstory_a,M6,ported (M6)
+strings,str_npc27_backstory_a,M6,ported (M6)
+strings,str_npc28_backstory_a,M6,ported (M6)
+strings,str_npc29_backstory_a,M6,ported (M6)
+strings,str_npc30_backstory_a,M6,ported (M6)
+strings,str_npc31_backstory_a,M6,ported (M6)
+strings,str_npc32_backstory_a,M6,ported (M6)
+strings,str_npc33_backstory_a,M6,ported (M6)
+strings,str_npc34_backstory_a,M6,ported (M6)
+strings,str_npc17_backstory_b,M6,ported (M6)
+strings,str_npc18_backstory_b,M6,ported (M6)
+strings,str_npc19_backstory_b,M6,ported (M6)
+strings,str_npc20_backstory_b,M6,ported (M6)
+strings,str_npc21_backstory_b,M6,ported (M6)
+strings,str_npc22_backstory_b,M6,ported (M6)
+strings,str_npc23_backstory_b,M6,ported (M6)
+strings,str_npc24_backstory_b,M6,ported (M6)
+strings,str_npc25_backstory_b,M6,ported (M6)
+strings,str_npc26_backstory_b,M6,ported (M6)
+strings,str_npc27_backstory_b,M6,ported (M6)
+strings,str_npc28_backstory_b,M6,ported (M6)
+strings,str_npc29_backstory_b,M6,ported (M6)
+strings,str_npc30_backstory_b,M6,ported (M6)
+strings,str_npc31_backstory_b,M6,ported (M6)
+strings,str_npc32_backstory_b,M6,ported (M6)
+strings,str_npc33_backstory_b,M6,ported (M6)
+strings,str_npc34_backstory_b,M6,ported (M6)
+strings,str_npc17_backstory_c,M6,ported (M6)
+strings,str_npc18_backstory_c,M6,ported (M6)
+strings,str_npc19_backstory_c,M6,ported (M6)
+strings,str_npc20_backstory_c,M6,ported (M6)
+strings,str_npc21_backstory_c,M6,ported (M6)
+strings,str_npc22_backstory_c,M6,ported (M6)
+strings,str_npc23_backstory_c,M6,ported (M6)
+strings,str_npc24_backstory_c,M6,ported (M6)
+strings,str_npc25_backstory_c,M6,ported (M6)
+strings,str_npc26_backstory_c,M6,ported (M6)
+strings,str_npc27_backstory_c,M6,ported (M6)
+strings,str_npc28_backstory_c,M6,ported (M6)
+strings,str_npc29_backstory_c,M6,ported (M6)
+strings,str_npc30_backstory_c,M6,ported (M6)
+strings,str_npc31_backstory_c,M6,ported (M6)
+strings,str_npc32_backstory_c,M6,ported (M6)
+strings,str_npc33_backstory_c,M6,ported (M6)
+strings,str_npc34_backstory_c,M6,ported (M6)
+strings,str_npc17_backstory_later,M6,ported (M6)
+strings,str_npc18_backstory_later,M6,ported (M6)
+strings,str_npc19_backstory_later,M6,ported (M6)
+strings,str_npc20_backstory_later,M6,ported (M6)
+strings,str_npc21_backstory_later,M6,ported (M6)
+strings,str_npc22_backstory_later,M6,ported (M6)
+strings,str_npc23_backstory_later,M6,ported (M6)
+strings,str_npc24_backstory_later,M6,ported (M6)
+strings,str_npc25_backstory_later,M6,ported (M6)
+strings,str_npc26_backstory_later,M6,ported (M6)
+strings,str_npc27_backstory_later,M6,ported (M6)
+strings,str_npc28_backstory_later,M6,ported (M6)
+strings,str_npc29_backstory_later,M6,ported (M6)
+strings,str_npc30_backstory_later,M6,ported (M6)
+strings,str_npc31_backstory_later,M6,ported (M6)
+strings,str_npc32_backstory_later,M6,ported (M6)
+strings,str_npc33_backstory_later,M6,ported (M6)
+strings,str_npc34_backstory_later,M6,ported (M6)
+strings,str_npc17_backstory_response_1,M6,ported (M6)
+strings,str_npc18_backstory_response_1,M6,ported (M6)
+strings,str_npc19_backstory_response_1,M6,ported (M6)
+strings,str_npc20_backstory_response_1,M6,ported (M6)
+strings,str_npc21_backstory_response_1,M6,ported (M6)
+strings,str_npc22_backstory_response_1,M6,ported (M6)
+strings,str_npc23_backstory_response_1,M6,ported (M6)
+strings,str_npc24_backstory_response_1,M6,ported (M6)
+strings,str_npc25_backstory_response_1,M6,ported (M6)
+strings,str_npc26_backstory_response_1,M6,ported (M6)
+strings,str_npc27_backstory_response_1,M6,ported (M6)
+strings,str_npc28_backstory_response_1,M6,ported (M6)
+strings,str_npc29_backstory_response_1,M6,ported (M6)
+strings,str_npc30_backstory_response_1,M6,ported (M6)
+strings,str_npc31_backstory_response_1,M6,ported (M6)
+strings,str_npc32_backstory_response_1,M6,ported (M6)
+strings,str_npc33_backstory_response_1,M6,ported (M6)
+strings,str_npc34_backstory_response_1,M6,ported (M6)
+strings,str_npc17_backstory_response_2,M6,ported (M6)
+strings,str_npc18_backstory_response_2,M6,ported (M6)
+strings,str_npc19_backstory_response_2,M6,ported (M6)
+strings,str_npc20_backstory_response_2,M6,ported (M6)
+strings,str_npc21_backstory_response_2,M6,ported (M6)
+strings,str_npc22_backstory_response_2,M6,ported (M6)
+strings,str_npc23_backstory_response_2,M6,ported (M6)
+strings,str_npc24_backstory_response_2,M6,ported (M6)
+strings,str_npc25_backstory_response_2,M6,ported (M6)
+strings,str_npc26_backstory_response_2,M6,ported (M6)
+strings,str_npc27_backstory_response_2,M6,ported (M6)
+strings,str_npc28_backstory_response_2,M6,ported (M6)
+strings,str_npc29_backstory_response_2,M6,ported (M6)
+strings,str_npc30_backstory_response_2,M6,ported (M6)
+strings,str_npc31_backstory_response_2,M6,ported (M6)
+strings,str_npc32_backstory_response_2,M6,ported (M6)
+strings,str_npc33_backstory_response_2,M6,ported (M6)
+strings,str_npc34_backstory_response_2,M6,ported (M6)
+strings,str_npc17_signup,M6,ported (M6)
+strings,str_npc18_signup,M6,ported (M6)
+strings,str_npc19_signup,M6,ported (M6)
+strings,str_npc20_signup,M6,ported (M6)
+strings,str_npc21_signup,M6,ported (M6)
+strings,str_npc22_signup,M6,ported (M6)
+strings,str_npc23_signup,M6,ported (M6)
+strings,str_npc24_signup,M6,ported (M6)
+strings,str_npc25_signup,M6,ported (M6)
+strings,str_npc26_signup,M6,ported (M6)
+strings,str_npc27_signup,M6,ported (M6)
+strings,str_npc28_signup,M6,ported (M6)
+strings,str_npc29_signup,M6,ported (M6)
+strings,str_npc30_signup,M6,ported (M6)
+strings,str_npc31_signup,M6,ported (M6)
+strings,str_npc32_signup,M6,ported (M6)
+strings,str_npc33_signup,M6,ported (M6)
+strings,str_npc34_signup,M6,ported (M6)
+strings,str_npc17_signup_2,M6,ported (M6)
+strings,str_npc18_signup_2,M6,ported (M6)
+strings,str_npc19_signup_2,M6,ported (M6)
+strings,str_npc20_signup_2,M6,ported (M6)
+strings,str_npc21_signup_2,M6,ported (M6)
+strings,str_npc22_signup_2,M6,ported (M6)
+strings,str_npc23_signup_2,M6,ported (M6)
+strings,str_npc24_signup_2,M6,ported (M6)
+strings,str_npc25_signup_2,M6,ported (M6)
+strings,str_npc26_signup_2,M6,ported (M6)
+strings,str_npc27_signup_2,M6,ported (M6)
+strings,str_npc28_signup_2,M6,ported (M6)
+strings,str_npc29_signup_2,M6,ported (M6)
+strings,str_npc30_signup_2,M6,ported (M6)
+strings,str_npc31_signup_2,M6,ported (M6)
+strings,str_npc32_signup_2,M6,ported (M6)
+strings,str_npc33_signup_2,M6,ported (M6)
+strings,str_npc34_signup_2,M6,ported (M6)
+strings,str_npc17_signup_response_1,M6,ported (M6)
+strings,str_npc18_signup_response_1,M6,ported (M6)
+strings,str_npc19_signup_response_1,M6,ported (M6)
+strings,str_npc20_signup_response_1,M6,ported (M6)
+strings,str_npc21_signup_response_1,M6,ported (M6)
+strings,str_npc22_signup_response_1,M6,ported (M6)
+strings,str_npc23_signup_response_1,M6,ported (M6)
+strings,str_npc24_signup_response_1,M6,ported (M6)
+strings,str_npc25_signup_response_1,M6,ported (M6)
+strings,str_npc26_signup_response_1,M6,ported (M6)
+strings,str_npc27_signup_response_1,M6,ported (M6)
+strings,str_npc28_signup_response_1,M6,ported (M6)
+strings,str_npc29_signup_response_1,M6,ported (M6)
+strings,str_npc30_signup_response_1,M6,ported (M6)
+strings,str_npc31_signup_response_1,M6,ported (M6)
+strings,str_npc32_signup_response_1,M6,ported (M6)
+strings,str_npc33_signup_response_1,M6,ported (M6)
+strings,str_npc34_signup_response_1,M6,ported (M6)
+strings,str_npc17_signup_response_2,M6,ported (M6)
+strings,str_npc18_signup_response_2,M6,ported (M6)
+strings,str_npc19_signup_response_2,M6,ported (M6)
+strings,str_npc20_signup_response_2,M6,ported (M6)
+strings,str_npc21_signup_response_2,M6,ported (M6)
+strings,str_npc22_signup_response_2,M6,ported (M6)
+strings,str_npc23_signup_response_2,M6,ported (M6)
+strings,str_npc24_signup_response_2,M6,ported (M6)
+strings,str_npc25_signup_response_2,M6,ported (M6)
+strings,str_npc26_signup_response_2,M6,ported (M6)
+strings,str_npc27_signup_response_2,M6,ported (M6)
+strings,str_npc28_signup_response_2,M6,ported (M6)
+strings,str_npc29_signup_response_2,M6,ported (M6)
+strings,str_npc30_signup_response_2,M6,ported (M6)
+strings,str_npc31_signup_response_2,M6,ported (M6)
+strings,str_npc32_signup_response_2,M6,ported (M6)
+strings,str_npc33_signup_response_2,M6,ported (M6)
+strings,str_npc34_signup_response_2,M6,ported (M6)
+strings,str_npc17_payment,M6,ported (M6)
+strings,str_npc18_payment,M6,ported (M6)
+strings,str_npc19_payment,M6,ported (M6)
+strings,str_npc20_payment,M6,ported (M6)
+strings,str_npc21_payment,M6,ported (M6)
+strings,str_npc22_payment,M6,ported (M6)
+strings,str_npc23_payment,M6,ported (M6)
+strings,str_npc24_payment,M6,ported (M6)
+strings,str_npc25_payment,M6,ported (M6)
+strings,str_npc26_payment,M6,ported (M6)
+strings,str_npc27_payment,M6,ported (M6)
+strings,str_npc28_payment,M6,ported (M6)
+strings,str_npc29_payment,M6,ported (M6)
+strings,str_npc30_payment,M6,ported (M6)
+strings,str_npc31_payment,M6,ported (M6)
+strings,str_npc32_payment,M6,ported (M6)
+strings,str_npc33_payment,M6,ported (M6)
+strings,str_npc34_payment,M6,ported (M6)
+strings,str_npc17_payment_response,M6,ported (M6)
+strings,str_npc18_payment_response,M6,ported (M6)
+strings,str_npc19_payment_response,M6,ported (M6)
+strings,str_npc20_payment_response,M6,ported (M6)
+strings,str_npc21_payment_response,M6,ported (M6)
+strings,str_npc22_payment_response,M6,ported (M6)
+strings,str_npc23_payment_response,M6,ported (M6)
+strings,str_npc24_payment_response,M6,ported (M6)
+strings,str_npc25_payment_response,M6,ported (M6)
+strings,str_npc26_payment_response,M6,ported (M6)
+strings,str_npc27_payment_response,M6,ported (M6)
+strings,str_npc28_payment_response,M6,ported (M6)
+strings,str_npc29_payment_response,M6,ported (M6)
+strings,str_npc30_payment_response,M6,ported (M6)
+strings,str_npc31_payment_response,M6,ported (M6)
+strings,str_npc32_payment_response,M6,ported (M6)
+strings,str_npc33_payment_response,M6,ported (M6)
+strings,str_npc34_payment_response,M6,ported (M6)
+strings,str_npc17_morality_speech,M6,ported (M6)
+strings,str_npc18_morality_speech,M6,ported (M6)
+strings,str_npc19_morality_speech,M6,ported (M6)
+strings,str_npc20_morality_speech,M6,ported (M6)
+strings,str_npc21_morality_speech,M6,ported (M6)
+strings,str_npc22_morality_speech,M6,ported (M6)
+strings,str_npc23_morality_speech,M6,ported (M6)
+strings,str_npc24_morality_speech,M6,ported (M6)
+strings,str_npc25_morality_speech,M6,ported (M6)
+strings,str_npc26_morality_speech,M6,ported (M6)
+strings,str_npc27_morality_speech,M6,ported (M6)
+strings,str_npc28_morality_speech,M6,ported (M6)
+strings,str_npc29_morality_speech,M6,ported (M6)
+strings,str_npc30_morality_speech,M6,ported (M6)
+strings,str_npc31_morality_speech,M6,ported (M6)
+strings,str_npc32_morality_speech,M6,ported (M6)
+strings,str_npc33_morality_speech,M6,ported (M6)
+strings,str_npc34_morality_speech,M6,ported (M6)
+strings,str_npc17_2ary_morality_speech,M6,ported (M6)
+strings,str_npc18_2ary_morality_speech,M6,ported (M6)
+strings,str_npc19_2ary_morality_speech,M6,ported (M6)
+strings,str_npc20_2ary_morality_speech,M6,ported (M6)
+strings,str_npc21_2ary_morality_speech,M6,ported (M6)
+strings,str_npc22_2ary_morality_speech,M6,ported (M6)
+strings,str_npc23_2ary_morality_speech,M6,ported (M6)
+strings,str_npc24_2ary_morality_speech,M6,ported (M6)
+strings,str_npc25_2ary_morality_speech,M6,ported (M6)
+strings,str_npc26_2ary_morality_speech,M6,ported (M6)
+strings,str_npc27_2ary_morality_speech,M6,ported (M6)
+strings,str_npc28_2ary_morality_speech,M6,ported (M6)
+strings,str_npc29_2ary_morality_speech,M6,ported (M6)
+strings,str_npc30_2ary_morality_speech,M6,ported (M6)
+strings,str_npc31_2ary_morality_speech,M6,ported (M6)
+strings,str_npc32_2ary_morality_speech,M6,ported (M6)
+strings,str_npc33_2ary_morality_speech,M6,ported (M6)
+strings,str_npc34_2ary_morality_speech,M6,ported (M6)
+strings,str_npc17_personalityclash_speech,M6,ported (M6)
+strings,str_npc18_personalityclash_speech,M6,ported (M6)
+strings,str_npc19_personalityclash_speech,M6,ported (M6)
+strings,str_npc20_personalityclash_speech,M6,ported (M6)
+strings,str_npc21_personalityclash_speech,M6,ported (M6)
+strings,str_npc22_personalityclash_speech,M6,ported (M6)
+strings,str_npc23_personalityclash_speech,M6,ported (M6)
+strings,str_npc24_personalityclash_speech,M6,ported (M6)
+strings,str_npc25_personalityclash_speech,M6,ported (M6)
+strings,str_npc26_personalityclash_speech,M6,ported (M6)
+strings,str_npc27_personalityclash_speech,M6,ported (M6)
+strings,str_npc28_personalityclash_speech,M6,ported (M6)
+strings,str_npc29_personalityclash_speech,M6,ported (M6)
+strings,str_npc30_personalityclash_speech,M6,ported (M6)
+strings,str_npc31_personalityclash_speech,M6,ported (M6)
+strings,str_npc32_personalityclash_speech,M6,ported (M6)
+strings,str_npc33_personalityclash_speech,M6,ported (M6)
+strings,str_npc34_personalityclash_speech,M6,ported (M6)
+strings,str_npc17_personalityclash_speech_b,M6,ported (M6)
+strings,str_npc18_personalityclash_speech_b,M6,ported (M6)
+strings,str_npc19_personalityclash_speech_b,M6,ported (M6)
+strings,str_npc20_personalityclash_speech_b,M6,ported (M6)
+strings,str_npc21_personalityclash_speech_b,M6,ported (M6)
+strings,str_npc22_personalityclash_speech_b,M6,ported (M6)
+strings,str_npc23_personalityclash_speech_b,M6,ported (M6)
+strings,str_npc24_personalityclash_speech_b,M6,ported (M6)
+strings,str_npc25_personalityclash_speech_b,M6,ported (M6)
+strings,str_npc26_personalityclash_speech_b,M6,ported (M6)
+strings,str_npc27_personalityclash_speech_b,M6,ported (M6)
+strings,str_npc28_personalityclash_speech_b,M6,ported (M6)
+strings,str_npc29_personalityclash_speech_b,M6,ported (M6)
+strings,str_npc30_personalityclash_speech_b,M6,ported (M6)
+strings,str_npc31_personalityclash_speech_b,M6,ported (M6)
+strings,str_npc32_personalityclash_speech_b,M6,ported (M6)
+strings,str_npc33_personalityclash_speech_b,M6,ported (M6)
+strings,str_npc34_personalityclash_speech_b,M6,ported (M6)
+strings,str_npc17_personalityclash2_speech,M6,ported (M6)
+strings,str_npc18_personalityclash2_speech,M6,ported (M6)
+strings,str_npc19_personalityclash2_speech,M6,ported (M6)
+strings,str_npc20_personalityclash2_speech,M6,ported (M6)
+strings,str_npc21_personalityclash2_speech,M6,ported (M6)
+strings,str_npc22_personalityclash2_speech,M6,ported (M6)
+strings,str_npc23_personalityclash2_speech,M6,ported (M6)
+strings,str_npc24_personalityclash2_speech,M6,ported (M6)
+strings,str_npc25_personalityclash2_speech,M6,ported (M6)
+strings,str_npc26_personalityclash2_speech,M6,ported (M6)
+strings,str_npc27_personalityclash2_speech,M6,ported (M6)
+strings,str_npc28_personalityclash2_speech,M6,ported (M6)
+strings,str_npc29_personalityclash2_speech,M6,ported (M6)
+strings,str_npc30_personalityclash2_speech,M6,ported (M6)
+strings,str_npc31_personalityclash2_speech,M6,ported (M6)
+strings,str_npc32_personalityclash2_speech,M6,ported (M6)
+strings,str_npc33_personalityclash2_speech,M6,ported (M6)
+strings,str_npc34_personalityclash2_speech,M6,ported (M6)
+strings,str_npc17_personalityclash2_speech_b,M6,ported (M6)
+strings,str_npc18_personalityclash2_speech_b,M6,ported (M6)
+strings,str_npc19_personalityclash2_speech_b,M6,ported (M6)
+strings,str_npc20_personalityclash2_speech_b,M6,ported (M6)
+strings,str_npc21_personalityclash2_speech_b,M6,ported (M6)
+strings,str_npc22_personalityclash2_speech_b,M6,ported (M6)
+strings,str_npc23_personalityclash2_speech_b,M6,ported (M6)
+strings,str_npc24_personalityclash2_speech_b,M6,ported (M6)
+strings,str_npc25_personalityclash2_speech_b,M6,ported (M6)
+strings,str_npc26_personalityclash2_speech_b,M6,ported (M6)
+strings,str_npc27_personalityclash2_speech_b,M6,ported (M6)
+strings,str_npc28_personalityclash2_speech_b,M6,ported (M6)
+strings,str_npc29_personalityclash2_speech_b,M6,ported (M6)
+strings,str_npc30_personalityclash2_speech_b,M6,ported (M6)
+strings,str_npc31_personalityclash2_speech_b,M6,ported (M6)
+strings,str_npc32_personalityclash2_speech_b,M6,ported (M6)
+strings,str_npc33_personalityclash2_speech_b,M6,ported (M6)
+strings,str_npc34_personalityclash2_speech_b,M6,ported (M6)
+strings,str_npc17_personalitymatch_speech,M6,ported (M6)
+strings,str_npc18_personalitymatch_speech,M6,ported (M6)
+strings,str_npc19_personalitymatch_speech,M6,ported (M6)
+strings,str_npc20_personalitymatch_speech,M6,ported (M6)
+strings,str_npc21_personalitymatch_speech,M6,ported (M6)
+strings,str_npc22_personalitymatch_speech,M6,ported (M6)
+strings,str_npc23_personalitymatch_speech,M6,ported (M6)
+strings,str_npc24_personalitymatch_speech,M6,ported (M6)
+strings,str_npc25_personalitymatch_speech,M6,ported (M6)
+strings,str_npc26_personalitymatch_speech,M6,ported (M6)
+strings,str_npc27_personalitymatch_speech,M6,ported (M6)
+strings,str_npc28_personalitymatch_speech,M6,ported (M6)
+strings,str_npc29_personalitymatch_speech,M6,ported (M6)
+strings,str_npc30_personalitymatch_speech,M6,ported (M6)
+strings,str_npc31_personalitymatch_speech,M6,ported (M6)
+strings,str_npc32_personalitymatch_speech,M6,ported (M6)
+strings,str_npc33_personalitymatch_speech,M6,ported (M6)
+strings,str_npc34_personalitymatch_speech,M6,ported (M6)
+strings,str_npc17_personalitymatch_speech_b,M6,ported (M6)
+strings,str_npc18_personalitymatch_speech_b,M6,ported (M6)
+strings,str_npc19_personalitymatch_speech_b,M6,ported (M6)
+strings,str_npc20_personalitymatch_speech_b,M6,ported (M6)
+strings,str_npc21_personalitymatch_speech_b,M6,ported (M6)
+strings,str_npc22_personalitymatch_speech_b,M6,ported (M6)
+strings,str_npc23_personalitymatch_speech_b,M6,ported (M6)
+strings,str_npc24_personalitymatch_speech_b,M6,ported (M6)
+strings,str_npc25_personalitymatch_speech_b,M6,ported (M6)
+strings,str_npc26_personalitymatch_speech_b,M6,ported (M6)
+strings,str_npc27_personalitymatch_speech_b,M6,ported (M6)
+strings,str_npc28_personalitymatch_speech_b,M6,ported (M6)
+strings,str_npc29_personalitymatch_speech_b,M6,ported (M6)
+strings,str_npc30_personalitymatch_speech_b,M6,ported (M6)
+strings,str_npc31_personalitymatch_speech_b,M6,ported (M6)
+strings,str_npc32_personalitymatch_speech_b,M6,ported (M6)
+strings,str_npc33_personalitymatch_speech_b,M6,ported (M6)
+strings,str_npc34_personalitymatch_speech_b,M6,ported (M6)
+strings,str_npc17_retirement_speech,M6,ported (M6)
+strings,str_npc18_retirement_speech,M6,ported (M6)
+strings,str_npc19_retirement_speech,M6,ported (M6)
+strings,str_npc20_retirement_speech,M6,ported (M6)
+strings,str_npc21_retirement_speech,M6,ported (M6)
+strings,str_npc22_retirement_speech,M6,ported (M6)
+strings,str_npc23_retirement_speech,M6,ported (M6)
+strings,str_npc24_retirement_speech,M6,ported (M6)
+strings,str_npc25_retirement_speech,M6,ported (M6)
+strings,str_npc26_retirement_speech,M6,ported (M6)
+strings,str_npc27_retirement_speech,M6,ported (M6)
+strings,str_npc28_retirement_speech,M6,ported (M6)
+strings,str_npc29_retirement_speech,M6,ported (M6)
+strings,str_npc30_retirement_speech,M6,ported (M6)
+strings,str_npc31_retirement_speech,M6,ported (M6)
+strings,str_npc32_retirement_speech,M6,ported (M6)
+strings,str_npc33_retirement_speech,M6,ported (M6)
+strings,str_npc34_retirement_speech,M6,ported (M6)
+strings,str_npc17_rehire_speech,M6,ported (M6)
+strings,str_npc18_rehire_speech,M6,ported (M6)
+strings,str_npc19_rehire_speech,M6,ported (M6)
+strings,str_npc20_rehire_speech,M6,ported (M6)
+strings,str_npc21_rehire_speech,M6,ported (M6)
+strings,str_npc22_rehire_speech,M6,ported (M6)
+strings,str_npc23_rehire_speech,M6,ported (M6)
+strings,str_npc24_rehire_speech,M6,ported (M6)
+strings,str_npc25_rehire_speech,M6,ported (M6)
+strings,str_npc26_rehire_speech,M6,ported (M6)
+strings,str_npc27_rehire_speech,M6,ported (M6)
+strings,str_npc28_rehire_speech,M6,ported (M6)
+strings,str_npc29_rehire_speech,M6,ported (M6)
+strings,str_npc30_rehire_speech,M6,ported (M6)
+strings,str_npc31_rehire_speech,M6,ported (M6)
+strings,str_npc32_rehire_speech,M6,ported (M6)
+strings,str_npc33_rehire_speech,M6,ported (M6)
+strings,str_npc34_rehire_speech,M6,ported (M6)
+strings,str_npc17_home_intro,M6,ported (M6)
+strings,str_npc18_home_intro,M6,ported (M6)
+strings,str_npc19_home_intro,M6,ported (M6)
+strings,str_npc20_home_intro,M6,ported (M6)
+strings,str_npc21_home_intro,M6,ported (M6)
+strings,str_npc22_home_intro,M6,ported (M6)
+strings,str_npc23_home_intro,M6,ported (M6)
+strings,str_npc24_home_intro,M6,ported (M6)
+strings,str_npc25_home_intro,M6,ported (M6)
+strings,str_npc26_home_intro,M6,ported (M6)
+strings,str_npc27_home_intro,M6,ported (M6)
+strings,str_npc28_home_intro,M6,ported (M6)
+strings,str_npc29_home_intro,M6,ported (M6)
+strings,str_npc30_home_intro,M6,ported (M6)
+strings,str_npc31_home_intro,M6,ported (M6)
+strings,str_npc32_home_intro,M6,ported (M6)
+strings,str_npc33_home_intro,M6,ported (M6)
+strings,str_npc34_home_intro,M6,ported (M6)
+strings,str_npc17_home_description,M6,ported (M6)
+strings,str_npc18_home_description,M6,ported (M6)
+strings,str_npc19_home_description,M6,ported (M6)
+strings,str_npc20_home_description,M6,ported (M6)
+strings,str_npc21_home_description,M6,ported (M6)
+strings,str_npc22_home_description,M6,ported (M6)
+strings,str_npc23_home_description,M6,ported (M6)
+strings,str_npc24_home_description,M6,ported (M6)
+strings,str_npc25_home_description,M6,ported (M6)
+strings,str_npc26_home_description,M6,ported (M6)
+strings,str_npc27_home_description,M6,ported (M6)
+strings,str_npc28_home_description,M6,ported (M6)
+strings,str_npc29_home_description,M6,ported (M6)
+strings,str_npc30_home_description,M6,ported (M6)
+strings,str_npc31_home_description,M6,ported (M6)
+strings,str_npc32_home_description,M6,ported (M6)
+strings,str_npc33_home_description,M6,ported (M6)
+strings,str_npc34_home_description,M6,ported (M6)
+strings,str_npc17_home_description_2,M6,ported (M6)
+strings,str_npc18_home_description_2,M6,ported (M6)
+strings,str_npc19_home_description_2,M6,ported (M6)
+strings,str_npc20_home_description_2,M6,ported (M6)
+strings,str_npc21_home_description_2,M6,ported (M6)
+strings,str_npc22_home_description_2,M6,ported (M6)
+strings,str_npc23_home_description_2,M6,ported (M6)
+strings,str_npc24_home_description_2,M6,ported (M6)
+strings,str_npc25_home_description_2,M6,ported (M6)
+strings,str_npc26_home_description_2,M6,ported (M6)
+strings,str_npc27_home_description_2,M6,ported (M6)
+strings,str_npc28_home_description_2,M6,ported (M6)
+strings,str_npc29_home_description_2,M6,ported (M6)
+strings,str_npc30_home_description_2,M6,ported (M6)
+strings,str_npc31_home_description_2,M6,ported (M6)
+strings,str_npc32_home_description_2,M6,ported (M6)
+strings,str_npc33_home_description_2,M6,ported (M6)
+strings,str_npc34_home_description_2,M6,ported (M6)
+strings,str_npc17_home_recap,M6,ported (M6)
+strings,str_npc18_home_recap,M6,ported (M6)
+strings,str_npc19_home_recap,M6,ported (M6)
+strings,str_npc20_home_recap,M6,ported (M6)
+strings,str_npc21_home_recap,M6,ported (M6)
+strings,str_npc22_home_recap,M6,ported (M6)
+strings,str_npc23_home_recap,M6,ported (M6)
+strings,str_npc24_home_recap,M6,ported (M6)
+strings,str_npc25_home_recap,M6,ported (M6)
+strings,str_npc26_home_recap,M6,ported (M6)
+strings,str_npc27_home_recap,M6,ported (M6)
+strings,str_npc28_home_recap,M6,ported (M6)
+strings,str_npc29_home_recap,M6,ported (M6)
+strings,str_npc30_home_recap,M6,ported (M6)
+strings,str_npc31_home_recap,M6,ported (M6)
+strings,str_npc32_home_recap,M6,ported (M6)
+strings,str_npc33_home_recap,M6,ported (M6)
+strings,str_npc34_home_recap,M6,ported (M6)
+strings,str_npc17_honorific,M6,ported (M6)
+strings,str_npc18_honorific,M6,ported (M6)
+strings,str_npc19_honorific,M6,ported (M6)
+strings,str_npc20_honorific,M6,ported (M6)
+strings,str_npc21_honorific,M6,ported (M6)
+strings,str_npc22_honorific,M6,ported (M6)
+strings,str_npc23_honorific,M6,ported (M6)
+strings,str_npc24_honorific,M6,ported (M6)
+strings,str_npc25_honorific,M6,ported (M6)
+strings,str_npc26_honorific,M6,ported (M6)
+strings,str_npc27_honorific,M6,ported (M6)
+strings,str_npc28_honorific,M6,ported (M6)
+strings,str_npc29_honorific,M6,ported (M6)
+strings,str_npc30_honorific,M6,ported (M6)
+strings,str_npc31_honorific,M6,ported (M6)
+strings,str_npc32_honorific,M6,ported (M6)
+strings,str_npc33_honorific,M6,ported (M6)
+strings,str_npc34_honorific,M6,ported (M6)
+strings,str_evil_rebellion_pretender_intro,M6,ported (M6)
+strings,str_evil_rebellion_pretender_story_1,M6,ported (M6)
+strings,str_evil_rebellion_pretender_story_2,M6,ported (M6)
+strings,str_evil_rebellion_pretender_story_3,M6,ported (M6)
+strings,str_evil_rebellion_monarch_response_1,M6,ported (M6)
+strings,str_evil_rebellion_monarch_response_2,M6,ported (M6)
 tableau_materials,tableau_retired_troop,M3,ported (M3)
 troops,trp_game,M4,ported (M4)
 troops,trp_unarmed_troop,M4,ported (M4)
