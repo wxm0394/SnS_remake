@@ -26285,3 +26285,8 @@ I suppose there are plenty of bounty hunters around to get the job done . . .", 
   [anyone|plyr,"free", [[neg|in_meta_mission]], " [Leave]", "close_window",[]],
 #  [anyone,"free", [], "NO MATCHING SENTENCE!", "close_window",[]],
 ]
+
+# BEGIN SNS_DIALOGS_IMPORT (M7e)
+from sns_dialogs_merge import apply_sns_dialogs
+apply_sns_dialogs(dialogs)
+# END SNS_DIALOGS_IMPORT
