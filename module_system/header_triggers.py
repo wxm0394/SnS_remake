@@ -334,3 +334,6 @@ trigger_consequences_pos = 4
 
 def ti_val(iv):
   return iv
+
+# SnS migration alias
+key_backspace = 0x0e

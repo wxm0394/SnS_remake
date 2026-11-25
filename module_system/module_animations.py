@@ -1934,13 +1934,27 @@ animations = [
  ["unused_human_anim_91", 0, 0, [1.0, "anim_human", 0, 1, 0]],
  ["unused_human_anim_92", 0, 0, [1.0, "anim_human", 0, 1, 0]],
  ["unused_human_anim_93", 0, 0, [1.0, "anim_human", 0, 1, 0]],
- ["unused_human_anim_94", 0, 0, [1.0, "anim_human", 0, 1, 0]],
- ["unused_human_anim_95", 0, 0, [1.0, "anim_human", 0, 1, 0]],
- ["unused_human_anim_96", 0, 0, [1.0, "anim_human", 0, 1, 0]],
- ["unused_human_anim_97", 0, 0, [1.0, "anim_human", 0, 1, 0]],
- ["unused_human_anim_98", 0, 0, [1.0, "anim_human", 0, 1, 0]],
- ["unused_human_anim_99", 0, 0, [1.0, "anim_human", 0, 1, 0]],
- ["unused_human_anim_100", 0, 0, [1.0, "anim_human", 0, 1, 0]],
+ ["bleeding", 0,amf_priority_fall_from_horse|amf_play|amf_accurate_body, 
+    (2.300000, "strikes", 1618, 1640, arf_blend_in_3, 0, (0.000000, 0.000000, 0.000000), 0.000000)
+  ],
+ ["sitting_drinking_low", acf_enforce_all,amf_priority_die|amf_play, 
+    (20.000000, "dedal_sitting_drinking_low", 0, 311, arf_use_stand_progress|arf_cyclic, 0, (0.000000, 0.000000, 0.000000), 0.250000)
+  ],
+ ["sitting_low", acf_enforce_all,amf_priority_die|amf_keep, 
+    (18.000000, "dedal_sitting_low", 3, 301, arf_use_stand_progress|arf_cyclic, 0, (0.000000, 0.000000, 0.000000), 0.250000)
+  ],
+ ["lute_sitting", acf_enforce_all,amf_priority_die|amf_play, 
+    (2.050000, "dedal_lute_sitting", 3, 7, arf_use_stand_progress|arf_cyclic, 0, (0.000000, 0.000000, 0.000000), 0.250000)
+  ],
+ ["lute_standing", acf_enforce_all,amf_priority_die|amf_play, 
+    (2.050000, "dedal_lute_standing", 3, 7, arf_use_stand_progress|arf_cyclic, 0, (0.000000, 0.000000, 0.000000), 0.250000)
+  ],
+ ["lyre_sitting", acf_enforce_all,amf_priority_die|amf_play, 
+    (2.050000, "dedal_lyre_sitting", 3, 7, arf_use_stand_progress|arf_cyclic, 0, (0.000000, 0.000000, 0.000000), 0.250000)
+  ],
+ ["lyre_standing", acf_enforce_all,amf_priority_die|amf_play, 
+    (2.050000, "dedal_lyre_standing", 3, 7, arf_use_stand_progress|arf_cyclic, 0, (0.000000, 0.000000, 0.000000), 0.250000)
+  ],
 
  ["horse_stand", 0, amf_client_prediction,
 ##   [5.0, "anim_horse", 1000, 1044, arf_cyclic],

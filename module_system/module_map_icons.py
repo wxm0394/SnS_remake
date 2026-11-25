@@ -254,5 +254,13 @@ map_icons = [
   ("map_flag_kingdom_e",0,"map_flag_kingdom_e", banner_scale,0),
   ("map_flag_kingdom_f",0,"map_flag_kingdom_f", banner_scale,0),
   ("banner_136",0,"map_flag_15", banner_scale,0),
+  # === SNS BANNERS g11..g16 (map_flag_74..79 from sns_map_flags_g.brf) ===
+  ("banner_137",0,"map_flag_74", banner_scale,0),
+  ("banner_138",0,"map_flag_75", banner_scale,0),
+  ("banner_139",0,"map_flag_76", banner_scale,0),
+  ("banner_140",0,"map_flag_77", banner_scale,0),
+  ("banner_141",0,"map_flag_78", banner_scale,0),
+  ("banner_142",0,"map_flag_79", banner_scale,0),
   ("bandit_lair",mcn_no_shadow,"map_bandit_lair", 0.45, 0),
+  ("temple",mcn_no_shadow,"TempleIcon", 0.45, 0),
 ]

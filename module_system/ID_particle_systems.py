@@ -114,3 +114,4 @@ psys_k3_brass_furnace_extinguish_smoke = 112
 psys_k1_air_rifle_mist = 113
 psys_soh_mg_fire = 114
 psys_soh_mg_smoke = 115
+psys_musket_smoke = 116

@@ -1671,7 +1671,7 @@ coop_drops_descriptions_end = "str_npc1_1"
 # Banner constants
 
 banner_meshes_begin = "mesh_banner_a01"
-banner_meshes_end_minus_one = "mesh_banner_f21"
+banner_meshes_end_minus_one = "mesh_banner_g16"
 
 arms_meshes_begin = "mesh_arms_a01"
 arms_meshes_end_minus_one = "mesh_arms_f21"
@@ -1695,7 +1695,7 @@ custom_banner_map_icons_begin = "icon_custom_banner_01"
 custom_banner_map_icons_end = "icon_banner_01"
 
 banner_map_icons_begin = "icon_banner_01"
-banner_map_icons_end_minus_one = "icon_banner_136"
+banner_map_icons_end_minus_one = "icon_banner_142"
 
 banner_scene_props_begin = "spr_banner_a"
 banner_scene_props_end_minus_one = "spr_banner_f21"
@@ -1706,7 +1706,7 @@ khergit_banners_end_offset = 84
 sarranid_banners_begin_offset = 105
 sarranid_banners_end_offset = 125
 
-banners_end_offset = 136
+banners_end_offset = 142
 
 # Some constants for merchant invenotries
 merchant_inventory_space = 30
@@ -1924,3 +1924,106 @@ troop_tree_left    = 60
 # === FORMATIONS AI V5 CONSTANTS ===
 from formations_v5.formations_constants import *
 from formations_v5.formAI_constants import *
+
+# === BEGIN SNS MIGRATION CONSTANTS & REMAPPED SLOTS ===
+# Remapped SnS-only slots (strictly outside Lab module_constants + formations_v5 bounds)
+slot_agent_initial_entry_point = 80  # SnS original: 0 (agent)
+slot_town_belongs_to_kingdom = 700  # SnS original: 6 (party)
+slot_village_land_quality = 701  # SnS original: 44 (party)
+slot_troop_loyalty = 200  # SnS original: 15 (troop)
+slot_troop_family_begin = 201  # SnS original: 30 (troop)
+slot_troop_daughter = 202  # SnS original: 33 (troop)
+slot_troop_son = 203  # SnS original: 34 (troop)
+slot_troop_sibling = 204  # SnS original: 35 (troop)
+slot_troop_family_end = 205  # SnS original: 36 (troop)
+slot_troop_lover = 205  # SnS original: 36 (troop)
+slot_troop_enemies_begin = 206  # SnS original: 40 (troop)
+slot_troop_enemy_1 = 206  # SnS original: 40 (troop)
+slot_troop_enemy_2 = 207  # SnS original: 41 (troop)
+slot_troop_enemy_3 = 208  # SnS original: 42 (troop)
+slot_troop_enemy_4 = 209  # SnS original: 43 (troop)
+slot_troop_enemy_5 = 210  # SnS original: 44 (troop)
+slot_troop_enemies_end = 211  # SnS original: 45 (troop)
+slot_troop_honorable = 212  # SnS original: 50 (troop)
+slot_troop_readiness_to_join_army = 213  # SnS original: 57 (troop)
+slot_troop_readiness_to_follow_orders = 214  # SnS original: 58 (troop)
+slot_troop_support_base = 215  # SnS original: 141 (troop)
+slot_troop_sns_khanfist_dropped = 216  # SnS original: 142 (troop)
+slot_troop_sns_hadesrobe_dropped = 217  # SnS original: 143 (troop)
+slot_troop_sns_infinitystone_dropped = 218  # SnS original: 144 (troop)
+slot_troop_sns_mummydagger_dropped = 219  # SnS original: 145 (troop)
+
+# Item-group bitmask slot replacing 14 broken/reversed/bloated SnS inline itm_* ranges (K1-K5 read-only safe!)
+slot_item_sns_group = 110
+sns_itm_grp_black_helmet_to_monstereviscerator = 0x1  # itm_black_helmet..itm_monstereviscerator (7 items)
+sns_itm_grp_book_wound_treatment_reference_to_book_infinitystone = 0x2  # itm_book_wound_treatment_reference..itm_book_infinitystone (16 items)
+sns_itm_grp_deathscythe_to_rasputinstaff = 0x4  # itm_deathscythe..itm_rasputinstaff (5 items)
+sns_itm_grp_horse_meat_to_wooden_stick = 0x8  # itm_horse_meat..itm_wooden_stick (301 items)
+sns_itm_grp_lamiastaff_to_vampire_sword = 0x10  # itm_lamiastaff..itm_vampire_sword (26 items)
+sns_itm_grp_poedagger_to_strange_armor = 0x20  # itm_poedagger..itm_strange_armor (6 items)
+sns_itm_grp_strange_armor_to_black_helmet = 0x40  # itm_strange_armor..itm_black_helmet (10 items)
+sns_itm_grp_vampire_sword_to_wolfclaw = 0x80  # itm_vampire_sword..itm_wolfclaw (7 items)
+
+# SnS-only character backgrounds & gameplay constants
+spai_recruiting_troops = 16
+logent_fief_granted_village = 22
+reinforcement_cost = 400
+kingdom_heroes_begin = "trp_knight_1_1"
+kingdom_heroes_end = "trp_kingdom_heroes_including_player_end"
+human_kingdoms_begin = "fac_kingdom_1"
+human_kingdoms_end = "fac_kingdom_6"
+undead_lords_begin = "trp_knight_6_1"
+undead_lords_end = "trp_kingdom_1_pretender"
+cb_mortician = 8
+cb_taxidermist = 9
+cb_chandler = 10
+cb_executioner = 11
+cb_writer = 12
+cb_anarchist = 13
+cb_manhunter = 14
+cb_fairy = 15
+cb_fisherman = 16
+cb_darkknight = 17
+cb_maneater = 18
+cb_archaeologist = 19
+cb2_gravedigger = 5
+cb2_butcher = 6
+cb2_farmhand = 7
+cb2_mummer = 8
+cb2_investigator = 9
+cb2_bottler = 10
+cb2_baker = 11
+cb2_fletcher = 12
+cb2_herder = 13
+cb2_monk = 14
+cb2_tailor = 15
+cb2_munitions = 16
+cb2_distiller = 17
+cb3_necromancer = 11
+cb3_murderer = 12
+cb3_seer = 13
+cb3_assassin = 14
+cb3_searaider = 15
+cb3_charlatan = 16
+cb3_courtesan = 17
+cb3_eunuch = 18
+cb3_bandit = 19
+cb3_barber = 20
+cb3_handmaiden = 21
+cb3_inventor = 22
+cb3_missionary = 23
+cb4_possession = 7
+cb4_inspiration = 8
+cb4_charmed = 9
+cb4_lucky = 10
+cb4_battle = 11
+cb4_blind = 12
+cb4_contagion = 13
+cb4_paranormal = 14
+cb4_undeath = 15
+cb4_fanatic = 16
+cb4_knowledge = 17
+cb4_futurist = 18
+cb4_convict = 19
+cb4_homesteader = 20
+# === END SNS MIGRATION CONSTANTS & REMAPPED SLOTS ===
