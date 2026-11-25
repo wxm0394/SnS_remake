@@ -1,0 +1,300 @@
+{
+  "safe_base": {
+    "troop": 200,
+    "party": 700,
+    "faction": 250,
+    "item": 110,
+    "agent": 80,
+    "team": 350,
+    "scene": 50,
+    "quest": 50,
+    "party_template": 50,
+    "player": 100,
+    "other": 300
+  },
+  "slot_item_sns_group": 110,
+  "sns_only_remap": {
+    "slot_agent_initial_entry_point": {
+      "obj_type": "agent",
+      "sns_id": 0,
+      "lab_id": 80,
+      "collided": false,
+      "ref_count": 4,
+      "ref_files": "scripts/scripts_04_town_quests.py(4)"
+    },
+    "slot_town_belongs_to_kingdom": {
+      "obj_type": "party",
+      "sns_id": 6,
+      "lab_id": 700,
+      "collided": true,
+      "ref_count": 0,
+      "ref_files": ""
+    },
+    "slot_village_land_quality": {
+      "obj_type": "party",
+      "sns_id": 44,
+      "lab_id": 701,
+      "collided": false,
+      "ref_count": 2,
+      "ref_files": "scripts/scripts_01_game_hooks.py(1), scripts/scripts_05_companions_notes.py(1)"
+    },
+    "slot_troop_loyalty": {
+      "obj_type": "troop",
+      "sns_id": 15,
+      "lab_id": 200,
+      "collided": false,
+      "ref_count": 3,
+      "ref_files": "scripts/scripts_01_game_hooks.py(2), scripts/scripts_05_companions_notes.py(1)"
+    },
+    "slot_troop_family_begin": {
+      "obj_type": "troop",
+      "sns_id": 30,
+      "lab_id": 201,
+      "collided": true,
+      "ref_count": 3,
+      "ref_files": "scripts/scripts_03_combat_ai.py(3)"
+    },
+    "slot_troop_daughter": {
+      "obj_type": "troop",
+      "sns_id": 33,
+      "lab_id": 202,
+      "collided": true,
+      "ref_count": 17,
+      "ref_files": "dialogs/dialogs_04_lords_quests.py(1), scripts/scripts_01_game_hooks.py(1), scripts/scripts_02_world_economy.py(1), scripts/scripts_03_combat_ai.py(14)"
+    },
+    "slot_troop_son": {
+      "obj_type": "troop",
+      "sns_id": 34,
+      "lab_id": 203,
+      "collided": true,
+      "ref_count": 15,
+      "ref_files": "scripts/scripts_01_game_hooks.py(1), scripts/scripts_03_combat_ai.py(14)"
+    },
+    "slot_troop_sibling": {
+      "obj_type": "troop",
+      "sns_id": 35,
+      "lab_id": 204,
+      "collided": true,
+      "ref_count": 12,
+      "ref_files": "scripts/scripts_01_game_hooks.py(1), scripts/scripts_03_combat_ai.py(11)"
+    },
+    "slot_troop_family_end": {
+      "obj_type": "troop",
+      "sns_id": 36,
+      "lab_id": 205,
+      "collided": true,
+      "ref_count": 2,
+      "ref_files": "scripts/scripts_03_combat_ai.py(2)"
+    },
+    "slot_troop_lover": {
+      "obj_type": "troop",
+      "sns_id": 36,
+      "lab_id": 205,
+      "collided": true,
+      "ref_count": 5,
+      "ref_files": "scripts/scripts_01_game_hooks.py(3), scripts/scripts_02_world_economy.py(2)"
+    },
+    "slot_troop_enemies_begin": {
+      "obj_type": "troop",
+      "sns_id": 40,
+      "lab_id": 206,
+      "collided": false,
+      "ref_count": 13,
+      "ref_files": "dialogs/dialogs_05_ladies_town_bandits.py(1), scripts/scripts_01_game_hooks.py(8), scripts/scripts_02_world_economy.py(2), scripts/scripts_03_combat_ai.py(2)"
+    },
+    "slot_troop_enemy_1": {
+      "obj_type": "troop",
+      "sns_id": 40,
+      "lab_id": 206,
+      "collided": false,
+      "ref_count": 2,
+      "ref_files": "dialogs/dialogs_05_ladies_town_bandits.py(2)"
+    },
+    "slot_troop_enemy_2": {
+      "obj_type": "troop",
+      "sns_id": 41,
+      "lab_id": 207,
+      "collided": false,
+      "ref_count": 0,
+      "ref_files": ""
+    },
+    "slot_troop_enemy_3": {
+      "obj_type": "troop",
+      "sns_id": 42,
+      "lab_id": 208,
+      "collided": false,
+      "ref_count": 0,
+      "ref_files": ""
+    },
+    "slot_troop_enemy_4": {
+      "obj_type": "troop",
+      "sns_id": 43,
+      "lab_id": 209,
+      "collided": false,
+      "ref_count": 0,
+      "ref_files": ""
+    },
+    "slot_troop_enemy_5": {
+      "obj_type": "troop",
+      "sns_id": 44,
+      "lab_id": 210,
+      "collided": false,
+      "ref_count": 0,
+      "ref_files": ""
+    },
+    "slot_troop_enemies_end": {
+      "obj_type": "troop",
+      "sns_id": 45,
+      "lab_id": 211,
+      "collided": true,
+      "ref_count": 10,
+      "ref_files": "scripts/scripts_01_game_hooks.py(6), scripts/scripts_02_world_economy.py(2), scripts/scripts_03_combat_ai.py(2)"
+    },
+    "slot_troop_honorable": {
+      "obj_type": "troop",
+      "sns_id": 50,
+      "lab_id": 212,
+      "collided": true,
+      "ref_count": 0,
+      "ref_files": ""
+    },
+    "slot_troop_readiness_to_join_army": {
+      "obj_type": "troop",
+      "sns_id": 57,
+      "lab_id": 213,
+      "collided": false,
+      "ref_count": 5,
+      "ref_files": "module_simple_triggers.py(2), scripts/scripts_01_game_hooks.py(1), scripts/scripts_02_world_economy.py(1), scripts/scripts_05_companions_notes.py(1)"
+    },
+    "slot_troop_readiness_to_follow_orders": {
+      "obj_type": "troop",
+      "sns_id": 58,
+      "lab_id": 214,
+      "collided": false,
+      "ref_count": 7,
+      "ref_files": "dialogs/dialogs_04_lords_quests.py(2), module_simple_triggers.py(2), scripts/scripts_01_game_hooks.py(1), scripts/scripts_03_combat_ai.py(1)"
+    },
+    "slot_troop_support_base": {
+      "obj_type": "troop",
+      "sns_id": 141,
+      "lab_id": 215,
+      "collided": true,
+      "ref_count": 8,
+      "ref_files": "dialogs/dialogs_04_lords_quests.py(2), scripts/scripts_05_companions_notes.py(6)"
+    },
+    "slot_troop_sns_khanfist_dropped": {
+      "obj_type": "troop",
+      "sns_id": 142,
+      "lab_id": 216,
+      "collided": true,
+      "ref_count": 4,
+      "ref_files": "module_mission_templates.py(2), scripts/scripts_02_world_economy.py(2)"
+    },
+    "slot_troop_sns_hadesrobe_dropped": {
+      "obj_type": "troop",
+      "sns_id": 143,
+      "lab_id": 217,
+      "collided": true,
+      "ref_count": 4,
+      "ref_files": "module_mission_templates.py(2), scripts/scripts_02_world_economy.py(2)"
+    },
+    "slot_troop_sns_infinitystone_dropped": {
+      "obj_type": "troop",
+      "sns_id": 144,
+      "lab_id": 218,
+      "collided": true,
+      "ref_count": 4,
+      "ref_files": "module_mission_templates.py(2), scripts/scripts_02_world_economy.py(2)"
+    },
+    "slot_troop_sns_mummydagger_dropped": {
+      "obj_type": "troop",
+      "sns_id": 145,
+      "lab_id": 219,
+      "collided": true,
+      "ref_count": 4,
+      "ref_files": "module_mission_templates.py(2), scripts/scripts_02_world_economy.py(2)"
+    }
+  },
+  "same_name_diff_val": {
+    "slot_center_faction_when_oath_renounced": {
+      "sns_id": 155,
+      "lab_id": 159,
+      "file": "module_constants.py"
+    },
+    "slot_center_has_bandits": {
+      "sns_id": 149,
+      "lab_id": 155,
+      "file": "module_constants.py"
+    },
+    "slot_faction_ai_last_offensive_time": {
+      "sns_id": 6,
+      "lab_id": 95,
+      "file": "module_constants.py"
+    },
+    "slot_faction_ai_offensive_max_followers": {
+      "sns_id": 8,
+      "lab_id": 9,
+      "file": "module_constants.py"
+    },
+    "slot_faction_culture": {
+      "sns_id": 9,
+      "lab_id": 10,
+      "file": "module_constants.py"
+    },
+    "slot_faction_leader": {
+      "sns_id": 10,
+      "lab_id": 11,
+      "file": "module_constants.py"
+    },
+    "slot_faction_marshall": {
+      "sns_id": 7,
+      "lab_id": 8,
+      "file": "module_constants.py"
+    },
+    "slot_town_has_tournament": {
+      "sns_id": 150,
+      "lab_id": 156,
+      "file": "module_constants.py"
+    },
+    "slot_town_tournament_max_team_size": {
+      "sns_id": 152,
+      "lab_id": 158,
+      "file": "module_constants.py"
+    },
+    "slot_town_tournament_max_teams": {
+      "sns_id": 151,
+      "lab_id": 157,
+      "file": "module_constants.py"
+    },
+    "slot_town_trade_good_productions_begin": {
+      "sns_id": 205,
+      "lab_id": 500,
+      "file": "module_constants.py"
+    },
+    "slot_troop_discussed_rebellion": {
+      "sns_id": 140,
+      "lab_id": 78,
+      "file": "module_constants.py"
+    },
+    "slot_troop_payment_request": {
+      "sns_id": 132,
+      "lab_id": 141,
+      "file": "module_constants.py"
+    },
+    "slot_troop_present_at_event": {
+      "sns_id": 19,
+      "lab_id": 9,
+      "file": "module_constants.py"
+    },
+    "slot_troop_strings_end": {
+      "sns_id": 131,
+      "lab_id": 141,
+      "file": "module_constants.py"
+    },
+    "slot_village_number_of_cattle": {
+      "sns_id": 45,
+      "lab_id": 205,
+      "file": "module_constants.py"
+    }
+  }
+}

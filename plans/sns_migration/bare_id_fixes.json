@@ -1,0 +1,552 @@
+[
+  {
+    "file": "dialogs/dialogs_01_special_npcs_a.py",
+    "line": 261,
+    "op": "party_remove_members",
+    "arg_idx": 2,
+    "etype": "trp",
+    "bare_int": 38,
+    "resolved_sym": "trp_mother",
+    "snippet": "(party_remove_members, 0, 38, 1),"
+  },
+  {
+    "file": "dialogs/dialogs_01_special_npcs_a.py",
+    "line": 289,
+    "op": "party_remove_members",
+    "arg_idx": 2,
+    "etype": "trp",
+    "bare_int": 39,
+    "resolved_sym": "trp_son1",
+    "snippet": "(party_remove_members, 0, 39, 1),"
+  },
+  {
+    "file": "dialogs/dialogs_01_special_npcs_a.py",
+    "line": 317,
+    "op": "party_remove_members",
+    "arg_idx": 2,
+    "etype": "trp",
+    "bare_int": 40,
+    "resolved_sym": "trp_son2",
+    "snippet": "(party_remove_members, 0, 40, 1),"
+  },
+  {
+    "file": "dialogs/dialogs_01_special_npcs_a.py",
+    "line": 345,
+    "op": "party_remove_members",
+    "arg_idx": 2,
+    "etype": "trp",
+    "bare_int": 41,
+    "resolved_sym": "trp_son3",
+    "snippet": "(party_remove_members, 0, 41, 1),"
+  },
+  {
+    "file": "dialogs/dialogs_01_special_npcs_a.py",
+    "line": 373,
+    "op": "party_remove_members",
+    "arg_idx": 2,
+    "etype": "trp",
+    "bare_int": 42,
+    "resolved_sym": "trp_son4",
+    "snippet": "(party_remove_members, 0, 42, 1),"
+  },
+  {
+    "file": "dialogs/dialogs_01_special_npcs_a.py",
+    "line": 401,
+    "op": "party_remove_members",
+    "arg_idx": 2,
+    "etype": "trp",
+    "bare_int": 43,
+    "resolved_sym": "trp_daughter1",
+    "snippet": "(party_remove_members, 0, 43, 1),"
+  },
+  {
+    "file": "dialogs/dialogs_01_special_npcs_a.py",
+    "line": 429,
+    "op": "party_remove_members",
+    "arg_idx": 2,
+    "etype": "trp",
+    "bare_int": 44,
+    "resolved_sym": "trp_daughter2",
+    "snippet": "(party_remove_members, 0, 44, 1),"
+  },
+  {
+    "file": "dialogs/dialogs_01_special_npcs_a.py",
+    "line": 457,
+    "op": "party_remove_members",
+    "arg_idx": 2,
+    "etype": "trp",
+    "bare_int": 45,
+    "resolved_sym": "trp_daughter3",
+    "snippet": "(party_remove_members, 0, 45, 1),"
+  },
+  {
+    "file": "dialogs/dialogs_01_special_npcs_a.py",
+    "line": 485,
+    "op": "party_remove_members",
+    "arg_idx": 2,
+    "etype": "trp",
+    "bare_int": 46,
+    "resolved_sym": "trp_daughter4",
+    "snippet": "(party_remove_members, 0, 46, 1),"
+  },
+  {
+    "file": "dialogs/dialogs_01_special_npcs_a.py",
+    "line": 513,
+    "op": "party_remove_members",
+    "arg_idx": 2,
+    "etype": "trp",
+    "bare_int": 47,
+    "resolved_sym": "trp_olredder",
+    "snippet": "(party_remove_members, 0, 47, 1),"
+  },
+  {
+    "file": "dialogs/dialogs_02_special_npcs_b.py",
+    "line": 1549,
+    "op": "party_remove_members",
+    "arg_idx": 2,
+    "etype": "trp",
+    "bare_int": 111,
+    "resolved_sym": "trp_goldgolem",
+    "snippet": "(party_remove_members, 0, 111, 1),"
+  },
+  {
+    "file": "dialogs/dialogs_02_special_npcs_b.py",
+    "line": 3915,
+    "op": "party_remove_members",
+    "arg_idx": 2,
+    "etype": "trp",
+    "bare_int": 346,
+    "resolved_sym": "trp_npc24",
+    "snippet": "(party_remove_members, 0, 346, 1),"
+  },
+  {
+    "file": "dialogs/dialogs_03_companions_party.py",
+    "line": 4811,
+    "op": "party_remove_members",
+    "arg_idx": 2,
+    "etype": "trp",
+    "bare_int": 341,
+    "resolved_sym": "trp_npc19",
+    "snippet": "(party_remove_members, 0, 341, 1),"
+  },
+  {
+    "file": "dialogs/dialogs_03_companions_party.py",
+    "line": 5042,
+    "op": "party_remove_members",
+    "arg_idx": 2,
+    "etype": "trp",
+    "bare_int": 342,
+    "resolved_sym": "trp_npc20",
+    "snippet": "(party_remove_members, 0, 342, 1),"
+  },
+  {
+    "file": "dialogs/dialogs_03_companions_party.py",
+    "line": 5273,
+    "op": "party_remove_members",
+    "arg_idx": 2,
+    "etype": "trp",
+    "bare_int": 343,
+    "resolved_sym": "trp_npc21",
+    "snippet": "(party_remove_members, 0, 343, 1),"
+  },
+  {
+    "file": "dialogs/dialogs_03_companions_party.py",
+    "line": 5506,
+    "op": "party_remove_members",
+    "arg_idx": 2,
+    "etype": "trp",
+    "bare_int": 348,
+    "resolved_sym": "trp_npc26",
+    "snippet": "(party_remove_members, 0, 348, 1),"
+  },
+  {
+    "file": "dialogs/dialogs_04_lords_quests.py",
+    "line": 1978,
+    "op": "party_remove_prisoners",
+    "arg_idx": 2,
+    "etype": "trp",
+    "bare_int": 838,
+    "resolved_sym": "trp_spy",
+    "snippet": "(party_remove_prisoners, 0, 838, 1),"
+  },
+  {
+    "file": "dialogs/dialogs_04_lords_quests.py",
+    "line": 1979,
+    "op": "party_remove_prisoners",
+    "arg_idx": 2,
+    "etype": "trp",
+    "bare_int": 839,
+    "resolved_sym": "trp_spy_partner",
+    "snippet": "(party_remove_prisoners, 0, 839, 1),"
+  },
+  {
+    "file": "dialogs/dialogs_04_lords_quests.py",
+    "line": 1997,
+    "op": "party_remove_prisoners",
+    "arg_idx": 2,
+    "etype": "trp",
+    "bare_int": 838,
+    "resolved_sym": "trp_spy",
+    "snippet": "(party_remove_prisoners, 0, 838, 1),"
+  },
+  {
+    "file": "dialogs/dialogs_04_lords_quests.py",
+    "line": 2015,
+    "op": "party_remove_prisoners",
+    "arg_idx": 2,
+    "etype": "trp",
+    "bare_int": 839,
+    "resolved_sym": "trp_spy_partner",
+    "snippet": "(party_remove_prisoners, 0, 839, 1),"
+  },
+  {
+    "file": "dialogs/dialogs_05_ladies_town_bandits.py",
+    "line": 4855,
+    "op": "party_remove_members",
+    "arg_idx": 2,
+    "etype": "trp",
+    "bare_int": 270,
+    "resolved_sym": "trp_kidnapped_girl",
+    "snippet": "(party_remove_members, \":cur_party\", 270, 1),"
+  },
+  {
+    "file": "dialogs/dialogs_05_ladies_town_bandits.py",
+    "line": 4856,
+    "op": "party_remove_prisoners",
+    "arg_idx": 2,
+    "etype": "trp",
+    "bare_int": 270,
+    "resolved_sym": "trp_kidnapped_girl",
+    "snippet": "(party_remove_prisoners, \":cur_party\", 270, 1),"
+  },
+  {
+    "file": "dialogs/dialogs_05_ladies_town_bandits.py",
+    "line": 6300,
+    "op": "store_troop_kind_count",
+    "arg_idx": 2,
+    "etype": "trp",
+    "bare_int": 248,
+    "resolved_sym": "trp_looter",
+    "snippet": "(store_troop_kind_count, 0, 248),"
+  },
+  {
+    "file": "dialogs/dialogs_05_ladies_town_bandits.py",
+    "line": 6314,
+    "op": "store_troop_kind_count",
+    "arg_idx": 2,
+    "etype": "trp",
+    "bare_int": 249,
+    "resolved_sym": "trp_bandit",
+    "snippet": "(store_troop_kind_count, 0, 249),"
+  },
+  {
+    "file": "dialogs/dialogs_05_ladies_town_bandits.py",
+    "line": 6328,
+    "op": "store_troop_kind_count",
+    "arg_idx": 2,
+    "etype": "trp",
+    "bare_int": 250,
+    "resolved_sym": "trp_brigand",
+    "snippet": "(store_troop_kind_count, 0, 250),"
+  },
+  {
+    "file": "dialogs/dialogs_05_ladies_town_bandits.py",
+    "line": 6967,
+    "op": "party_remove_members",
+    "arg_idx": 2,
+    "etype": "trp",
+    "bare_int": 126,
+    "resolved_sym": "trp_galatea",
+    "snippet": "(party_remove_members, 0, 126, 1),"
+  },
+  {
+    "file": "dialogs/dialogs_05_ladies_town_bandits.py",
+    "line": 7001,
+    "op": "party_remove_members",
+    "arg_idx": 2,
+    "etype": "trp",
+    "bare_int": 128,
+    "resolved_sym": "trp_woodnymph",
+    "snippet": "(party_remove_members, 0, 128, 1),"
+  },
+  {
+    "file": "menus/menus_02_camp_occult.py",
+    "line": 755,
+    "op": "party_remove_members",
+    "arg_idx": 2,
+    "etype": "trp",
+    "bare_int": 267,
+    "resolved_sym": "trp_slave_girl",
+    "snippet": "(party_remove_members, 0, 267, 1),"
+  },
+  {
+    "file": "menus/menus_02_camp_occult.py",
+    "line": 2777,
+    "op": "party_remove_members",
+    "arg_idx": 2,
+    "etype": "trp",
+    "bare_int": 129,
+    "resolved_sym": "trp_respite",
+    "snippet": "(party_remove_members, 0, 129, 1),"
+  },
+  {
+    "file": "menus/menus_02_camp_occult.py",
+    "line": 2783,
+    "op": "party_remove_members",
+    "arg_idx": 2,
+    "etype": "trp",
+    "bare_int": 130,
+    "resolved_sym": "trp_nepenthe",
+    "snippet": "(party_remove_members, 0, 130, 1),"
+  },
+  {
+    "file": "menus/menus_02_camp_occult.py",
+    "line": 2855,
+    "op": "party_remove_members",
+    "arg_idx": 2,
+    "etype": "trp",
+    "bare_int": 129,
+    "resolved_sym": "trp_respite",
+    "snippet": "(party_remove_members, 0, 129, 1),"
+  },
+  {
+    "file": "menus/menus_02_camp_occult.py",
+    "line": 2861,
+    "op": "party_remove_members",
+    "arg_idx": 2,
+    "etype": "trp",
+    "bare_int": 130,
+    "resolved_sym": "trp_nepenthe",
+    "snippet": "(party_remove_members, 0, 130, 1),"
+  },
+  {
+    "file": "menus/menus_04_rituals_masks.py",
+    "line": 836,
+    "op": "party_remove_members",
+    "arg_idx": 2,
+    "etype": "trp",
+    "bare_int": 180,
+    "resolved_sym": "trp_plaguerats",
+    "snippet": "(party_remove_members, 0, 180, 1),"
+  },
+  {
+    "file": "menus/menus_04_rituals_masks.py",
+    "line": 1982,
+    "op": "party_remove_members",
+    "arg_idx": 2,
+    "etype": "trp",
+    "bare_int": 139,
+    "resolved_sym": "trp_chrysalis",
+    "snippet": "(party_remove_members, 0, 139, 1),"
+  },
+  {
+    "file": "menus/menus_04_rituals_masks.py",
+    "line": 1990,
+    "op": "party_remove_members",
+    "arg_idx": 2,
+    "etype": "trp",
+    "bare_int": 139,
+    "resolved_sym": "trp_chrysalis",
+    "snippet": "(party_remove_members, 0, 139, 1),"
+  },
+  {
+    "file": "menus/menus_06_cards_misc.py",
+    "line": 3520,
+    "op": "party_remove_prisoners",
+    "arg_idx": 2,
+    "etype": "trp",
+    "bare_int": 267,
+    "resolved_sym": "trp_slave_girl",
+    "snippet": "(party_remove_prisoners, 0, 267, 1),"
+  },
+  {
+    "file": "menus/menus_06_cards_misc.py",
+    "line": 3528,
+    "op": "party_remove_prisoners",
+    "arg_idx": 2,
+    "etype": "trp",
+    "bare_int": 265,
+    "resolved_sym": "trp_refugee",
+    "snippet": "(party_remove_prisoners, 0, 265, 1),"
+  },
+  {
+    "file": "menus/menus_06_cards_misc.py",
+    "line": 3536,
+    "op": "party_remove_prisoners",
+    "arg_idx": 2,
+    "etype": "trp",
+    "bare_int": 266,
+    "resolved_sym": "trp_peasant_woman",
+    "snippet": "(party_remove_prisoners, 0, 266, 1),"
+  },
+  {
+    "file": "menus/menus_06_cards_misc.py",
+    "line": 3544,
+    "op": "party_remove_prisoners",
+    "arg_idx": 2,
+    "etype": "trp",
+    "bare_int": 261,
+    "resolved_sym": "trp_follower_woman",
+    "snippet": "(party_remove_prisoners, 0, 261, 1),"
+  },
+  {
+    "file": "menus/menus_06_cards_misc.py",
+    "line": 3552,
+    "op": "party_remove_prisoners",
+    "arg_idx": 2,
+    "etype": "trp",
+    "bare_int": 262,
+    "resolved_sym": "trp_hunter_woman",
+    "snippet": "(party_remove_prisoners, 0, 262, 1),"
+  },
+  {
+    "file": "menus/menus_06_cards_misc.py",
+    "line": 3560,
+    "op": "party_remove_prisoners",
+    "arg_idx": 2,
+    "etype": "trp",
+    "bare_int": 263,
+    "resolved_sym": "trp_fighter_woman",
+    "snippet": "(party_remove_prisoners, 0, 263, 1),"
+  },
+  {
+    "file": "menus/menus_06_cards_misc.py",
+    "line": 3568,
+    "op": "party_remove_prisoners",
+    "arg_idx": 2,
+    "etype": "trp",
+    "bare_int": 264,
+    "resolved_sym": "trp_sword_sister",
+    "snippet": "(party_remove_prisoners, 0, 264, 1),"
+  },
+  {
+    "file": "module_triggers.py",
+    "line": 161,
+    "op": "party_remove_members",
+    "arg_idx": 2,
+    "etype": "trp",
+    "bare_int": 172,
+    "resolved_sym": "trp_nemesis1g",
+    "snippet": "(party_remove_members, \":cur_party\", 172, 1),"
+  },
+  {
+    "file": "module_triggers.py",
+    "line": 201,
+    "op": "party_remove_members",
+    "arg_idx": 2,
+    "etype": "trp",
+    "bare_int": 173,
+    "resolved_sym": "trp_nemesis1e",
+    "snippet": "(party_remove_members, \":cur_party_2\", 173, \":member_count\"),"
+  },
+  {
+    "file": "module_triggers.py",
+    "line": 204,
+    "op": "party_remove_members",
+    "arg_idx": 2,
+    "etype": "trp",
+    "bare_int": 172,
+    "resolved_sym": "trp_nemesis1g",
+    "snippet": "(party_remove_members, \":cur_party_2\", 172, \":member_count_2\"),"
+  },
+  {
+    "file": "module_triggers.py",
+    "line": 215,
+    "op": "party_remove_members",
+    "arg_idx": 2,
+    "etype": "trp",
+    "bare_int": 172,
+    "resolved_sym": "trp_nemesis1g",
+    "snippet": "(party_remove_members, \":cur_party_3\", 172, 1),"
+  },
+  {
+    "file": "module_triggers.py",
+    "line": 231,
+    "op": "party_remove_members",
+    "arg_idx": 2,
+    "etype": "trp",
+    "bare_int": 172,
+    "resolved_sym": "trp_nemesis1g",
+    "snippet": "(party_remove_members, \":cur_party_3\", 172, 1),"
+  },
+  {
+    "file": "module_triggers.py",
+    "line": 261,
+    "op": "party_remove_members",
+    "arg_idx": 2,
+    "etype": "trp",
+    "bare_int": 175,
+    "resolved_sym": "trp_nemesis2e",
+    "snippet": "(party_remove_members, \":cur_party_2\", 175, \":member_count\"),"
+  },
+  {
+    "file": "module_triggers.py",
+    "line": 264,
+    "op": "party_remove_members",
+    "arg_idx": 2,
+    "etype": "trp",
+    "bare_int": 174,
+    "resolved_sym": "trp_nemesis2g",
+    "snippet": "(party_remove_members, \":cur_party_2\", 174, \":member_count_2\"),"
+  },
+  {
+    "file": "module_triggers.py",
+    "line": 275,
+    "op": "party_remove_members",
+    "arg_idx": 2,
+    "etype": "trp",
+    "bare_int": 172,
+    "resolved_sym": "trp_nemesis1g",
+    "snippet": "(party_remove_members, \":cur_party_3\", 172, 1),"
+  },
+  {
+    "file": "module_triggers.py",
+    "line": 293,
+    "op": "party_remove_members",
+    "arg_idx": 2,
+    "etype": "trp",
+    "bare_int": 172,
+    "resolved_sym": "trp_nemesis1g",
+    "snippet": "(party_remove_members, \":cur_party_3\", 172, 1),"
+  },
+  {
+    "file": "module_triggers.py",
+    "line": 3435,
+    "op": "party_remove_members",
+    "arg_idx": 2,
+    "etype": "trp",
+    "bare_int": 180,
+    "resolved_sym": "trp_plaguerats",
+    "snippet": "(party_remove_members, \":encountered_party\", 180, 1),"
+  },
+  {
+    "file": "module_triggers.py",
+    "line": 3451,
+    "op": "party_remove_members",
+    "arg_idx": 2,
+    "etype": "trp",
+    "bare_int": 180,
+    "resolved_sym": "trp_plaguerats",
+    "snippet": "(party_remove_members, \":encountered_party\", 180, 1),"
+  },
+  {
+    "file": "scripts/scripts_02_world_economy.py",
+    "line": 3258,
+    "op": "party_remove_members",
+    "arg_idx": 2,
+    "etype": "trp",
+    "bare_int": 20,
+    "resolved_sym": "trp_cattle",
+    "snippet": "(party_remove_members, \":party_no\", 20, \":amount\"),"
+  },
+  {
+    "file": "scripts/scripts_05_companions_notes.py",
+    "line": 1838,
+    "op": "party_remove_members",
+    "arg_idx": 2,
+    "etype": "trp",
+    "bare_int": 20,
+    "resolved_sym": "trp_cattle",
+    "snippet": "(party_remove_members, \":cur_party\", 20, \":cur_req\"),"
+  }
+]
