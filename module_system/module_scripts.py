@@ -886,6 +886,8 @@ scripts = [
       (try_for_range, ":party_no", centers_begin, centers_end),
         (party_set_note_available, ":party_no", 1),
       (try_end),
+      # [SnS M7a] init item/troop groups, occult food bonuses, K6 guards/lords
+      (call_script, "script_sns_game_start_hook"),
     ]),
 
   #script_game_get_use_string
@@ -3004,6 +3006,8 @@ scripts = [
            (jump_to_menu, "mnu_ship_reembark"),
          (else_try),
            (party_slot_eq, "$g_encountered_party", slot_party_type, spt_village),
+           (call_script, "script_sns_game_event_party_encounter"),
+           (eq, reg0, 0),
            (jump_to_menu, "mnu_village"),
          (else_try),
            (party_slot_eq, "$g_encountered_party", slot_party_type, spt_cattle_herd),
@@ -3040,6 +3044,9 @@ scripts = [
            (eq, "$g_encountered_party", "p_camp_bandits"),           
            (jump_to_menu, "mnu_camp"),
          (else_try),
+           # [SnS M7a/M7d] SnS hidden sites, stalk/hunt templates & quest encounters
+           (call_script, "script_sns_game_event_party_encounter"),
+           (eq, reg0, 0),
            (jump_to_menu, "mnu_simple_encounter"),
          (try_end),
        (else_try), #Battle or siege
@@ -4369,91 +4376,11 @@ scripts = [
   # OUTPUT: result string = date
   ("game_get_date_text",
     [
-      (store_script_param_2, ":num_hours"),
-      (store_div, ":num_days", ":num_hours", 24),
-      (store_add, ":cur_day", ":num_days", 23),
-      (assign, ":cur_month", 3),
-      (assign, ":cur_year", 1257),
-      (assign, ":try_range", 99999),
-      (try_for_range, ":unused", 0, ":try_range"),
-        (try_begin),
-          (this_or_next|eq, ":cur_month", 1),
-          (this_or_next|eq, ":cur_month", 3),
-          (this_or_next|eq, ":cur_month", 5),
-          (this_or_next|eq, ":cur_month", 7),
-          (this_or_next|eq, ":cur_month", 8),
-          (this_or_next|eq, ":cur_month", 10),
-          (eq, ":cur_month", 12),
-          (assign, ":month_day_limit", 31),
-        (else_try),
-          (this_or_next|eq, ":cur_month", 4),
-          (this_or_next|eq, ":cur_month", 6),
-          (this_or_next|eq, ":cur_month", 9),
-          (eq, ":cur_month", 11),
-          (assign, ":month_day_limit", 30),
-        (else_try),
-          (try_begin),
-            (store_div, ":cur_year_div_4", ":cur_year", 4),
-            (val_mul, ":cur_year_div_4", 4),
-            (eq, ":cur_year_div_4", ":cur_year"),
-            (assign, ":month_day_limit", 29),
-          (else_try),
-            (assign, ":month_day_limit", 28),      
-          (try_end),
-        (try_end),
-        (try_begin),
-          (gt, ":cur_day", ":month_day_limit"),
-          (val_sub, ":cur_day", ":month_day_limit"),
-          (val_add, ":cur_month", 1),
-          (try_begin),
-            (gt, ":cur_month", 12),
-            (val_sub, ":cur_month", 12),
-            (val_add, ":cur_year", 1),
-          (try_end),
-        (else_try),
-          (assign, ":try_range", 0),
-        (try_end),
-      (try_end),
-      (assign, reg1, ":cur_day"),
-      (assign, reg2, ":cur_year"),
-      (try_begin),
-        (eq, ":cur_month", 1),
-        (str_store_string, s1, "str_january_reg1_reg2"),
-      (else_try),
-        (eq, ":cur_month", 2),
-        (str_store_string, s1, "str_february_reg1_reg2"),
-      (else_try),
-        (eq, ":cur_month", 3),
-        (str_store_string, s1, "str_march_reg1_reg2"),
-      (else_try),
-        (eq, ":cur_month", 4),
-        (str_store_string, s1, "str_april_reg1_reg2"),
-      (else_try),
-        (eq, ":cur_month", 5),
-        (str_store_string, s1, "str_may_reg1_reg2"),
-      (else_try),
-        (eq, ":cur_month", 6),
-        (str_store_string, s1, "str_june_reg1_reg2"),
-      (else_try),
-        (eq, ":cur_month", 7),
-        (str_store_string, s1, "str_july_reg1_reg2"),
-      (else_try),
-        (eq, ":cur_month", 8),
-        (str_store_string, s1, "str_august_reg1_reg2"),
-      (else_try),
-        (eq, ":cur_month", 9),
-        (str_store_string, s1, "str_september_reg1_reg2"),
-      (else_try),
-        (eq, ":cur_month", 10),
-        (str_store_string, s1, "str_october_reg1_reg2"),
-      (else_try),
-        (eq, ":cur_month", 11),
-        (str_store_string, s1, "str_november_reg1_reg2"),
-      (else_try),
-        (eq, ":cur_month", 12),
-        (str_store_string, s1, "str_december_reg1_reg2"),
-      (try_end),
-      (set_result_string, s1),
+    (store_script_param_1, ":unused"),
+    (store_script_param_2, ":num_hours"),
+    # [SnS M7a] SnS Friday Oct 13 1313/1413 + 8-moonphase calendar
+    (call_script, "script_sns_game_get_date_text", ":unused", ":num_hours"),
+
     ]),  
   
   #script_game_get_money_text:
@@ -13705,65 +13632,12 @@ scripts = [
   # OUTPUT: result_string = item extra text, trigger_result = text color (0 for default)
   ("game_get_item_extra_text",
     [
-      (store_script_param, ":item_no", 1),
-      (store_script_param, ":extra_text_id", 2),
-      (store_script_param, ":item_modifier", 3),
-      (try_begin),
-        (this_or_next|eq, ":item_no", "itm_horse_meat"),
-        (is_between, ":item_no", food_begin, food_end),
-        (try_begin),
-          (eq, ":extra_text_id", 0),
-          (assign, ":continue", 1),
-          (try_begin),
-            (this_or_next|eq, ":item_no", "itm_cattle_meat"),
-            (this_or_next|eq, ":item_no", "itm_raw_fish"),
-            (this_or_next|eq, ":item_no", "itm_horse_meat"),
-            (this_or_next|eq, ":item_no", "itm_pork"),
-            (this_or_next|eq, ":item_no", "itm_chicken"),
-            (this_or_next|eq, ":item_no", "itm_milk"),
-            (is_between, ":item_no", "itm_entrails", "itm_bonebread"),
-            (eq, ":item_modifier", imod_rotten),
-            (assign, ":continue", 0),
-          (try_end),
-          (eq, ":continue", 1),
-          (item_get_slot, ":food_bonus", ":item_no", slot_item_food_bonus),
-          (assign, reg1, ":food_bonus"),
-          (set_result_string, "@+{reg1} to party morale"),
-          (set_trigger_result, 0x4444FF),
-        (try_end),
-      (else_try),
-        (is_between, ":item_no", readable_books_begin, readable_books_end),
-        (try_begin),
-          (eq, ":extra_text_id", 0),
-          (item_get_slot, reg1, ":item_no", slot_item_intelligence_requirement),
-          (set_result_string, "@Requires {reg1} intelligence to read"),
-          (set_trigger_result, 0xFFEEDD),
-        (else_try),
-          (eq, ":extra_text_id", 1),
-          (item_get_slot, ":progress", ":item_no", slot_item_book_reading_progress),
-          (val_div, ":progress", 10),
-          (assign, reg1, ":progress"),
-          (set_result_string, "@Reading Progress: {reg1}%"),
-          (set_trigger_result, 0xFFEEDD),
-        (try_end),
-      (else_try),
-        (is_between, ":item_no", reference_books_begin, reference_books_end),
-        (try_begin),
-          (eq, ":extra_text_id", 0),
-          (try_begin),
-            (eq, ":item_no", "itm_book_wound_treatment_reference"),
-            (str_store_string, s1, "@wound treament"),
-          (else_try),
-            (eq, ":item_no", "itm_book_training_reference"),
-            (str_store_string, s1, "@trainer"),
-          (else_try),
-            (eq, ":item_no", "itm_book_surgery_reference"),
-            (str_store_string, s1, "@surgery"),
-          (try_end),
-          (set_result_string, "@+1 to {s1} while in inventory"),
-          (set_trigger_result, 0xFFEEDD),
-        (try_end),
-      (try_end),
+    (store_script_param, ":item_no", 1),
+    (store_script_param, ":extra_text_id", 2),
+    (store_script_param, ":item_modifier", 3),
+    # [SnS M7a] SnS full item tooltip table (includes food/books + bitmask-safe occult tooltips)
+    (call_script, "script_sns_game_get_item_extra_text", ":item_no", ":extra_text_id", ":item_modifier"),
+
   ]),
 
   #script_game_on_disembark:
@@ -13834,26 +13708,12 @@ scripts = [
   # INPUT: arg1 = troop_no, arg2 = skill_no
   # OUTPUT: trigger_result = modifier_value
   ("game_get_skill_modifier_for_troop",
-   [(store_script_param, ":troop_no", 1),
+   [
+    (store_script_param, ":troop_no", 1),
     (store_script_param, ":skill_no", 2),
-    (assign, ":modifier_value", 0),
-    (try_begin),
-      (eq, ":skill_no", "skl_wound_treatment"),
-      (call_script, "script_get_troop_item_amount", ":troop_no", "itm_book_wound_treatment_reference"),
-      (gt, reg0, 0),
-      (val_add, ":modifier_value", 1),
-    (else_try),
-      (eq, ":skill_no", "skl_trainer"),
-      (call_script, "script_get_troop_item_amount", ":troop_no", "itm_book_training_reference"),
-      (gt, reg0, 0),
-      (val_add, ":modifier_value", 1),
-    (else_try),
-      (eq, ":skill_no", "skl_surgery"),
-      (call_script, "script_get_troop_item_amount", ":troop_no", "itm_book_surgery_reference"),
-      (gt, reg0, 0),
-      (val_add, ":modifier_value", 1),
-    (try_end),
-    (set_trigger_result, ":modifier_value"),
+    # [SnS M7a] SnS full skill modifier table (includes Native 3 reference books + occult relics)
+    (call_script, "script_sns_game_get_skill_modifier_for_troop", ":troop_no", ":skill_no"),
+
     ]),
 
 # Note to modders: Uncomment these if you'd like to use the following.
@@ -15022,6 +14882,8 @@ scripts = [
       #  (troop_set_inventory_slot, "trp_temp_troop", ":i_slot", -1),
       #(try_end),
 
+      # [SnS M7a] award SnS boss relic drops (khanfist/hadesrobe/infinitystone/mummydagger)
+      (call_script, "script_sns_party_calculate_loot"),
       (troop_get_inventory_capacity, ":inv_cap", "trp_temp_troop"),
       (try_for_range, ":i_slot", 0, ":inv_cap"),
         (troop_get_inventory_slot, ":item_id", "trp_temp_troop", ":i_slot"),
@@ -28774,6 +28636,12 @@ scripts = [
          (val_add,":walker_troop_slot",4), # select spy troop id slot
        (try_end),
        (faction_get_slot, ":walker_troop_id", ":center_culture", ":walker_troop_slot"),
+       # [SnS M7a] plague village_41 & futurist/necro town_19 walkers
+       (call_script, "script_sns_center_set_walker_override", ":center_no"),
+       (try_begin),
+         (ge, reg0, 0),
+         (assign, ":walker_troop_id", reg0),
+       (try_end),
        (try_begin),
          (eq,":walker_type", walkert_spy),
          (faction_get_slot, ":original_walker", ":center_culture", ":original_walker_slot"),
@@ -31832,7 +31700,7 @@ scripts = [
         (display_message, "str_shuffling_companion_locations"),
       (try_end),
       
-      (try_for_range, ":troop_no", companions_begin, companions_end),
+      (try_for_range, ":troop_no", companions_begin, "trp_npc17"),  # [SnS M7a] npc17..34 are special SnS companions
         (troop_set_slot, ":troop_no", slot_troop_cur_center, -1),
         (troop_slot_eq, ":troop_no", slot_troop_days_on_mission, 0),
         (troop_slot_eq, ":troop_no", slot_troop_occupation, slto_inactive),
@@ -31974,6 +31842,8 @@ scripts = [
        (store_random_in_range, ":town_no", "p_town_1", "p_town_19"),
        (party_set_slot, ":town_no", slot_center_tavern_bookseller, ":troop_no"),
      (try_end),
+      # [SnS M7a] place alchemist & Mopsus tarot reader
+      (call_script, "script_sns_update_booksellers"),
 	 
 
 	 
@@ -33545,6 +33415,8 @@ scripts = [
 		(else_try),
 		(try_end),	 	 
 	(try_end),
+    # [SnS M7a] spawn River Styx Pirates
+    (call_script, "script_sns_spawn_bandits"),
      ]),
 
   #script_count_mission_casualties_from_agents
@@ -34332,6 +34204,8 @@ scripts = [
         (try_for_range, ":pretender", pretenders_begin, pretenders_end),
             (troop_set_slot, ":pretender", slot_lord_reputation_type, lrep_none),
         (try_end),
+        # [SnS M7a] initialize SnS companions npc17..npc34
+        (call_script, "script_sns_initialize_npcs"),
 #Rebellion changes end
      ]),
 
@@ -38647,6 +38521,10 @@ scripts = [
       (store_script_param, ":crossbow_sword_chance", 8),
       (store_script_param, ":armor_item_begin", 9),
       (store_script_param, ":helm_item_begin", 10),
+      (try_begin),
+        (eq, "$current_town", "p_town_19"),
+        (call_script, "script_sns_set_items_for_tournament_town_19", ":horse_chance", ":lance_chance", ":sword_chance", ":axe_chance", ":bow_chance", ":javelin_chance", ":mounted_bow_chance", ":crossbow_sword_chance", ":armor_item_begin", ":helm_item_begin"),
+      (else_try),
       (store_add, ":total_chance", ":sword_chance", ":axe_chance"),
       (val_add, ":total_chance", ":crossbow_sword_chance"),
       (try_for_range, ":i_ep", 0, 32),
@@ -38732,6 +38610,7 @@ scripts = [
           (store_add, ":cur_helm_item", ":helm_item_begin", ":cur_team"),
           (mission_tpl_entry_add_override_item, "mt_arena_melee_fight", ":i_ep", ":cur_helm_item"),
         (try_end),
+      (try_end),
       (try_end),
      ]),
 
@@ -52140,3 +52019,8 @@ scripts.extend(DESTINY_CUSTOM_BATTLE_SCRIPTS)
 # === FORMATIONS AI V5 SCRIPTS ===
 from formations_v5.bridge import merge_scripts as _fv5_merge_scripts
 _fv5_merge_scripts(scripts)
+
+# BEGIN SNS_SCRIPTS_IMPORT (M7a)
+from sns_scripts import sns_scripts
+scripts += sns_scripts
+# END SNS_SCRIPTS_IMPORT

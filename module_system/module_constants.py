@@ -1969,7 +1969,7 @@ spai_recruiting_troops = 16
 logent_fief_granted_village = 22
 reinforcement_cost = 400
 kingdom_heroes_begin = "trp_knight_1_1"
-kingdom_heroes_end = "trp_kingdom_heroes_including_player_end"
+kingdom_heroes_end = "trp_kingdom_1_pretender"
 human_kingdoms_begin = "fac_kingdom_1"
 human_kingdoms_end = "fac_kingdom_6"
 undead_lords_begin = "trp_knight_6_1"
@@ -2027,3 +2027,10 @@ cb4_futurist = 18
 cb4_convict = 19
 cb4_homesteader = 20
 # === END SNS MIGRATION CONSTANTS & REMAPPED SLOTS ===
+
+# BEGIN SNS_TROOP_GROUP_SLOTS (M7a — single-op boolean slots above formations_v5 & SnS remapped slots)
+slot_troop_sns_is_infected    = 230  # trp_infected1..trp_plaguerats (2 troops)
+slot_troop_sns_is_cultist_ldr = 231  # trp_bloodpreserverleader..trp_hades (5 troops)
+slot_troop_sns_is_hareck_grp  = 232  # trp_constable_hareck..trp_guide (3 troops)
+slot_troop_sns_is_much_grp    = 233  # trp_much..trp_swadian_recruit (135 troops)
+# END SNS_TROOP_GROUP_SLOTS

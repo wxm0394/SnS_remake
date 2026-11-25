@@ -694,5 +694,23 @@ script_tld_weapon_use_backup_weapon = 692
 script_tld_weapon_use_classify_agent = 693
 script_tld_classify_mounted_rider = 694
 script_tld_store_breakout_position = 695
+script_sns_game_start_init_groups = 696
+script_sns_game_start_hook = 697
+script_create_fac_6_hero_party = 698
+script_get_random_quest = 699
+script_cf_get_random_kingdom_hero_as_lover = 700
+script_update_tavern_travelers = 701
+script_update_tavern_minstels = 702
+script_start_kingdom_counsel_conversation = 703
+script_sns_game_get_skill_modifier_for_troop = 704
+script_sns_game_get_item_extra_text = 705
+script_sns_game_get_date_text = 706
+script_sns_initialize_npcs = 707
+script_sns_spawn_bandits = 708
+script_sns_party_calculate_loot = 709
+script_sns_update_booksellers = 710
+script_sns_set_items_for_tournament_town_19 = 711
+script_sns_center_set_walker_override = 712
+script_sns_game_event_party_encounter = 713
 
 
