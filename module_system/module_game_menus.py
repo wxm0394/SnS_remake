@@ -14692,3 +14692,8 @@ game_menus.extend(BW_SHOWCASE_MENUS)
 
 from sns_otherworld_scenes import SNS_OTHERWORLD_MENUS
 game_menus.extend(SNS_OTHERWORLD_MENUS)
+
+# BEGIN SNS_MENUS_IMPORT (M7c)
+from sns_menus_merges import apply_sns_menu_merges
+apply_sns_menu_merges(game_menus)
+# END SNS_MENUS_IMPORT

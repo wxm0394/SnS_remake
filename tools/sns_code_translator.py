@@ -379,7 +379,7 @@ class SnSTranslator:
         out = []
         last_col = 0
         for tok in tokens:
-            if tok.type in (tokenize.ENDMARKER, tokenize.NEWLINE, tokenize.NL):
+            if tok.type in (tokenize.ENDMARKER, tokenize.NEWLINE, tokenize.NL, tokenize.INDENT, tokenize.DEDENT):
                 continue
             scol = tok.start[1]
             ecol = tok.end[1]

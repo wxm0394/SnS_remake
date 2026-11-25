@@ -2175,7 +2175,13 @@ common_battle_order_panel = (
   [
     (game_key_clicked, gk_view_orders),
     (neg|is_presentation_active, "prsnt_battle"),
-    (start_presentation, "prsnt_battle"),
+    (try_begin),  # [SnS M7b] blind player order panel
+         (this_or_next|eq, "$background_answer_4", cb4_blind),
+         (eq, "$blinded", 1),
+         (start_presentation, "prsnt_blindness"),
+       (else_try),
+         (start_presentation, "prsnt_battle"),
+       (try_end),
     ])
 
 common_battle_order_panel_tick = (
@@ -18031,3 +18037,8 @@ mission_templates = [
 # === FORMATIONS AI V5 MISSION TEMPLATES ===
 from formations_v5.bridge import merge_mission_templates as _fv5_merge_mts
 _fv5_merge_mts(mission_templates)
+
+# BEGIN SNS_MISSION_TEMPLATES_IMPORT (M7b)
+from sns_mission_templates import apply_sns_mission_templates
+apply_sns_mission_templates(mission_templates, globals())
+# END SNS_MISSION_TEMPLATES_IMPORT
