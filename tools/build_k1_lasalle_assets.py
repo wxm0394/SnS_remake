@@ -416,10 +416,78 @@ def build_goya_lantern():
     return tex_recs, mat_recs, [m.to_raw("k1l_goya_lantern", "k1l_mat_goya_lantern")], [body]
 
 
+# ===========================================================================
+# 5. SRML French Tethered Hydrogen Observation Balloon (Compagnie d'Aérostiers)
+# ===========================================================================
+def build_french_balloon():
+    """
+    Port SRML's netted aerostat (jing_kong_re_qi_qiu from srml_strongholds_geo.brf, 1,712 tris,
+    0 hand-modeled geometry) into an authentic 1808 French Military Hydrogen Observation Balloon:
+      - Erase the fantasy white spider decal on the netted canvas panel (x=1470..2048, y=740..1610)
+        while preserving 100% of the warm brown hemp/wood netting struts.
+      - Neutralize the tiny neon-purple collar detail (x=310..395, y=620..710) into weathered brass.
+      - Registered as static prop without hot-air fire/steam emitters (hydrogen aerostat).
+    """
+    im_src = Image.open(TEX_DIR / "jing_kong_re_qi_qiu.dds").convert("RGB")
+    arr = np.asarray(im_src, dtype=np.float32).copy()
+    rng = np.random.default_rng(17940626)  # Battle of Fleurus (first French military hydrogen balloon!)
+
+    # 1. Erase white fantasy spider emblem in netted dark-canvas panel (x=1470..2048, y=740..1610)
+    sub = arr[740:1610, 1470:2048]
+    lum = 0.299 * sub[..., 0] + 0.587 * sub[..., 1] + 0.114 * sub[..., 2]
+    warm = sub[..., 0] - sub[..., 2]
+    # Catch both bright core (lum > 82 even if DXT1-tinted) and faint DXT1 dithered grey edges (lum > 51.5 & low warmth)
+    base_spider = (lum > 82.0) | ((lum > 51.5) & (warm < 15.5))
+    dilated = base_spider.copy()
+    h_s, w_s = base_spider.shape
+    for dy in range(-4, 5):
+        for dx in range(-4, 5):
+            if dy == 0 and dx == 0:
+                continue
+            y0_s = max(0, dy); y1_s = min(h_s, h_s + dy)
+            x0_s = max(0, dx); x1_s = min(w_s, w_s + dx)
+            dilated[y0_s:y1_s, x0_s:x1_s] |= base_spider[y0_s - dy : y1_s - dy, x0_s - dx : x1_s - dx]
+    # Protect genuine warm brown hemp/wooden netting bars (warm >= 13.5 and moderate wood luminance < 84)
+    is_wood_strut = (warm >= 13.5) & (lum < 84.0)
+    mask = dilated & (~is_wood_strut)
+    grain = rng.normal(0.0, 3.2, (h_s, w_s, 1)).astype(np.float32)
+    canvas_fill = np.clip(np.array([[[45.5, 45.2, 43.4]]], dtype=np.float32) + grain, 32.0, 56.0)
+    sub[mask] = canvas_fill[mask]
+    arr[740:1610, 1470:2048] = sub
+
+    # 2. Neutralize tiny neon-purple band on burner/valve cylinder (x=310..395, y=620..710) -> tarnished brass
+    cyl = arr[620:710, 310:395]
+    pmask = (cyl[..., 2] > cyl[..., 1] + 28.0) & (cyl[..., 0] > cyl[..., 1] + 20.0)
+    clum = 0.299 * cyl[..., 0] + 0.587 * cyl[..., 1] + 0.114 * cyl[..., 2]
+    brass = np.stack([clum * 0.92, clum * 0.84, clum * 0.68], axis=-1)
+    cyl[pmask] = brass[pmask]
+    arr[620:710, 310:395] = cyl
+
+    save_dds_full_mips(Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8), "RGB"), TEX_DIR / "k1l_french_balloon.dds", comp="dxt1")
+    tex_recs = [make_tex_raw("k1l_french_balloon.dds")]
+    mat_recs = [make_mat_raw("k1l_mat_french_balloon", 0, "standart_shader_nobump_nospec", "k1l_french_balloon", spec_coef=8.0, sr=0.25, sg=0.25, sb=0.26)]
+
+    srml_brf = RES_DIR / "srml_strongholds_geo.brf"
+    secs = frs.parse_brf(str(srml_brf), stop_on_unknown=True)
+    meshes = []
+    for st, recs in secs:
+        if st != "mesh":
+            continue
+        for r in recs:
+            if r["name"] == "jing_kong_re_qi_qiu":
+                meshes.append(remap_mesh_raw(r["raw"], "k1l_french_balloon", "k1l_mat_french_balloon", scale=1.0))
+                break
+
+    if not meshes:
+        raise RuntimeError("jing_kong_re_qi_qiu not found in srml_strongholds_geo.brf!")
+    print("  Built k1l_french_balloon (ported SRML jing_kong_re_qi_qiu, spider decal erased, 0 fire emitters)")
+    return tex_recs, mat_recs, meshes, []
+
+
 def main():
     print("=== Building K1 City 1: Fort Lasalle (town_4) Landmarks & Military Assets ===")
     all_tex, all_mat, all_mesh, all_body = [], [], [], []
-    for builder in (build_french_barracks, build_lasalle_artillery, build_execution_wall, build_goya_lantern):
+    for builder in (build_french_barracks, build_lasalle_artillery, build_execution_wall, build_goya_lantern, build_french_balloon):
         t, ma, me, bo = builder()
         all_tex.extend(t); all_mat.extend(ma); all_mesh.extend(me); all_body.extend(bo)
 

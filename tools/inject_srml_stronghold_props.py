@@ -342,15 +342,31 @@ def decorate_town_4_lasalle_center(objs, props_lower):
             add("spr_k1l_fortress_cannon", gx, gy, gz, fwd_xy=(-r10, -r11))
             rampart_guns += 1
 
+    # 6. 5 French Tethered Hydrogen Observation Balloons (Compagnie d'Aérostiers) irregularly arrayed
+    #    300-500m directly above the East French Garrison Barracks ((163.9, 97.0, 46.0) & (168.2, 109.1, 46.0))
+    balloon_specs = [
+        (152.0, 124.5, 46.0 + 312.0,  37.0, 1.22),  # +312m above barracks (Z=358.0m)
+        (194.5,  88.0, 46.0 + 354.0, 143.0, 1.18),  # +354m above barracks (Z=400.0m)
+        (134.5,  82.5, 46.0 + 398.0, -67.0, 1.30),  # +398m above barracks (Z=444.0m)
+        (202.0, 128.0, 46.0 + 444.0, 214.0, 1.25),  # +444m above barracks (Z=490.0m)
+        (166.5,  98.5, 46.0 + 488.0,  19.0, 1.35),  # +488m above barracks (Z=534.0m)
+    ]
+    balloons_placed = 0
+    if "spr_k1l_french_balloon" in props_lower:
+        for bx, by, bz, byaw, bsc in balloon_specs:
+            add("spr_k1l_french_balloon", bx, by, bz, yaw=byaw, sx=bsc, sy=bsc, sz=bsc)
+            balloons_placed += 1
+
     print(
         f"  [Lasalle town_4_center] stripped {removed} siege fires/rubble, swapped {swapped_barracks} French Barracks, "
-        f"placed Goya Execution Wall + Lantern, 5 Field Guns, Hospital Tent, 4 Tents, 6 Gunracks, {rampart_guns} Upper Rampart Guns."
+        f"placed Goya Execution Wall + Lantern, 5 Field Guns, Hospital Tent, 4 Tents, 6 Gunracks, "
+        f"{rampart_guns} Upper Rampart Guns, {balloons_placed} French Observation Balloons (+312..488m)."
     )
     return out
 
 
 def decorate_town_4_lasalle_walls(objs, props_lower):
-    """Mount heavy Fortress Guns along town_4_walls front siege ramparts + 2 field guns in inner bailey."""
+    """Mount heavy Fortress Guns along town_4_walls front siege ramparts + 2 field guns + 5 sky observation balloons."""
     out = list(objs)
     added = 0
     bat_count = 0
@@ -370,7 +386,19 @@ def decorate_town_4_lasalle_walls(objs, props_lower):
     out.append(_make_prop_obj(props_lower, "spr_k1l_cannon_12lb", 142.0, 118.0, 2.7, yaw_deg=-45.0))
     out.append(_make_prop_obj(props_lower, "spr_usa_ammo_stack",  139.0, 116.5, 2.7, yaw_deg=-42.0))
     added += 3
-    print(f"  [Lasalle town_4_walls] mounted {bat_count} Fortress Rampart Guns + 2 inner 12-lb Field Guns.")
+    # 5 French Tethered Hydrogen Observation Balloons 312-488m above inner East garrison quarter (ground Z=2.7m)
+    wall_balloons = 0
+    if "spr_k1l_french_balloon" in props_lower:
+        for bx, by, bz, byaw, bsc in [
+            (152.0, 144.5, 2.7 + 312.0,  37.0, 1.22),
+            (194.5, 108.0, 2.7 + 354.0, 143.0, 1.18),
+            (134.5, 102.5, 2.7 + 398.0, -67.0, 1.30),
+            (202.0, 148.0, 2.7 + 444.0, 214.0, 1.25),
+            (166.5, 118.5, 2.7 + 488.0,  19.0, 1.35),
+        ]:
+            out.append(_make_prop_obj(props_lower, "spr_k1l_french_balloon", bx, by, bz, yaw_deg=byaw, sx=bsc, sy=bsc, sz=bsc))
+            wall_balloons += 1
+    print(f"  [Lasalle town_4_walls] mounted {bat_count} Fortress Rampart Guns + 2 inner 12-lb Field Guns + {wall_balloons} Observation Balloons.")
     return out
 
 

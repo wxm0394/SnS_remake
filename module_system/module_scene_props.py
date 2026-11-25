@@ -3474,6 +3474,7 @@ scene_props.extend([
   ("k1l_fortress_cannon", 0, "k1l_fortress_cannon", "bo_k1l_fortress_cannon", []),
   ("k1l_execution_wall", 0, "k1l_execution_wall", "bo_k1l_execution_wall", []),  # [TODO_MODEL_UPGRADE: procedural placeholder — replace with external mod mesh later]
   ("k1l_goya_lantern", 0, "k1l_goya_lantern", "bo_k1l_goya_lantern", []),  # [TODO_MODEL_UPGRADE: procedural placeholder — replace with external mod mesh later]
+  ("k1l_french_balloon", 0, "k1l_french_balloon", "0", []),
 ])
 
 # === ITRAS (town_7 / WURZBURG) MOUNTAIN BISHOP FORTRESS, SAINT BRIDGE & JULIUSSPITAL PROPS ===
