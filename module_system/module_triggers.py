@@ -1528,3 +1528,8 @@ triggers = [
 
  
 ]
+
+# BEGIN SNS_TRIGGERS_IMPORT (M7d)
+from sns_triggers import sns_triggers
+triggers += sns_triggers
+# END SNS_TRIGGERS_IMPORT

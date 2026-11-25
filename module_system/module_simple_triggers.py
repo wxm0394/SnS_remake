@@ -374,6 +374,7 @@ simple_triggers = [
   # Reducing luck by 1 in every 180 hours
   (180,
    [
+     (neq, "$background_answer_4", cb4_lucky),  # [SnS M7d] lucky background never loses luck
      (val_sub, "$g_player_luck", 1),
      (val_max, "$g_player_luck", 0),
     ]),
