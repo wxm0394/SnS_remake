@@ -1573,69 +1573,69 @@ music,track_MoonTooth,M3,ported (M3)
 music,track_Redemption,M3,ported (M3)
 music,track_GoLieInYourGrave,M3,ported (M3)
 particle_systems,psys_musket_smoke,M3,ported (M3)
-party_templates,pt_men,M4,pending
-party_templates,pt_women,M4,pending
-party_templates,pt_muggers,M4,pending
-party_templates,pt_servants,M4,pending
-party_templates,pt_traveling,M4,pending
-party_templates,pt_guards,M4,pending
-party_templates,pt_children,M4,pending
-party_templates,pt_elderly,M4,pending
-party_templates,pt_peasants,M4,pending
-party_templates,pt_campers,M4,pending
-party_templates,pt_hermits,M4,pending
-party_templates,pt_murderers,M4,pending
-party_templates,pt_rabbits,M4,pending
-party_templates,pt_wildboars,M4,pending
-party_templates,pt_coyotes,M4,pending
-party_templates,pt_quail,M4,pending
-party_templates,pt_deer,M4,pending
-party_templates,pt_bears,M4,pending
-party_templates,pt_mountaingoats,M4,pending
-party_templates,pt_lynxes,M4,pending
-party_templates,pt_yeti,M4,pending
-party_templates,pt_antelope,M4,pending
-party_templates,pt_buffaloes,M4,pending
-party_templates,pt_wolves,M4,pending
-party_templates,pt_warthogs,M4,pending
-party_templates,pt_hippopotami,M4,pending
-party_templates,pt_elephants,M4,pending
-party_templates,pt_slayers,M4,pending
-party_templates,pt_alchemists,M4,pending
-party_templates,pt_riverstyxpirates,M4,pending
-party_templates,pt_acolytes,M4,pending
-party_templates,pt_highacolytes,M4,pending
-party_templates,pt_necromancers,M4,pending
-party_templates,pt_highnecromancers,M4,pending
-party_templates,pt_fleshburners,M4,pending
-party_templates,pt_highfleshburners,M4,pending
-party_templates,pt_plaguedoctors,M4,pending
-party_templates,pt_highplaguedoctors,M4,pending
-party_templates,pt_bloodpreservers,M4,pending
-party_templates,pt_highbloodpreservers,M4,pending
-party_templates,pt_scavengers,M4,pending
-party_templates,pt_highscavengers,M4,pending
-party_templates,pt_hellraisers,M4,pending
-party_templates,pt_highhellraisers,M4,pending
-party_templates,pt_apocalypsehellraisers,M4,pending
-party_templates,pt_shadowlords,M4,pending
-party_templates,pt_highshadowlords,M4,pending
-party_templates,pt_darkestshadowlords,M4,pending
-party_templates,pt_artificers,M4,pending
-party_templates,pt_highartificers,M4,pending
-party_templates,pt_juggernautartificers,M4,pending
-party_templates,pt_vampires,M4,pending
-party_templates,pt_werewolves,M4,pending
-party_templates,pt_hell,M4,pending
-party_templates,pt_kraken,M4,pending
-party_templates,pt_respite,M4,pending
-party_templates,pt_nepenthe,M4,pending
-party_templates,pt_casanova,M4,pending
-party_templates,pt_harlot,M4,pending
-party_templates,pt_nemesis,M4,pending
-party_templates,pt_kingdom_6_reinforcements_d,M4,pending
-party_templates,pt_kingdom_6_reinforcements_e,M4,pending
-party_templates,pt_kingdom_6_reinforcements_f,M4,pending
+party_templates,pt_men,M4,ported (M4)
+party_templates,pt_women,M4,ported (M4)
+party_templates,pt_muggers,M4,ported (M4)
+party_templates,pt_servants,M4,ported (M4)
+party_templates,pt_traveling,M4,ported (M4)
+party_templates,pt_guards,M4,ported (M4)
+party_templates,pt_children,M4,ported (M4)
+party_templates,pt_elderly,M4,ported (M4)
+party_templates,pt_peasants,M4,ported (M4)
+party_templates,pt_campers,M4,ported (M4)
+party_templates,pt_hermits,M4,ported (M4)
+party_templates,pt_murderers,M4,ported (M4)
+party_templates,pt_rabbits,M4,ported (M4)
+party_templates,pt_wildboars,M4,ported (M4)
+party_templates,pt_coyotes,M4,ported (M4)
+party_templates,pt_quail,M4,ported (M4)
+party_templates,pt_deer,M4,ported (M4)
+party_templates,pt_bears,M4,ported (M4)
+party_templates,pt_mountaingoats,M4,ported (M4)
+party_templates,pt_lynxes,M4,ported (M4)
+party_templates,pt_yeti,M4,ported (M4)
+party_templates,pt_antelope,M4,ported (M4)
+party_templates,pt_buffaloes,M4,ported (M4)
+party_templates,pt_wolves,M4,ported (M4)
+party_templates,pt_warthogs,M4,ported (M4)
+party_templates,pt_hippopotami,M4,ported (M4)
+party_templates,pt_elephants,M4,ported (M4)
+party_templates,pt_slayers,M4,ported (M4)
+party_templates,pt_alchemists,M4,ported (M4)
+party_templates,pt_riverstyxpirates,M4,ported (M4)
+party_templates,pt_acolytes,M4,ported (M4)
+party_templates,pt_highacolytes,M4,ported (M4)
+party_templates,pt_necromancers,M4,ported (M4)
+party_templates,pt_highnecromancers,M4,ported (M4)
+party_templates,pt_fleshburners,M4,ported (M4)
+party_templates,pt_highfleshburners,M4,ported (M4)
+party_templates,pt_plaguedoctors,M4,ported (M4)
+party_templates,pt_highplaguedoctors,M4,ported (M4)
+party_templates,pt_bloodpreservers,M4,ported (M4)
+party_templates,pt_highbloodpreservers,M4,ported (M4)
+party_templates,pt_scavengers,M4,ported (M4)
+party_templates,pt_highscavengers,M4,ported (M4)
+party_templates,pt_hellraisers,M4,ported (M4)
+party_templates,pt_highhellraisers,M4,ported (M4)
+party_templates,pt_apocalypsehellraisers,M4,ported (M4)
+party_templates,pt_shadowlords,M4,ported (M4)
+party_templates,pt_highshadowlords,M4,ported (M4)
+party_templates,pt_darkestshadowlords,M4,ported (M4)
+party_templates,pt_artificers,M4,ported (M4)
+party_templates,pt_highartificers,M4,ported (M4)
+party_templates,pt_juggernautartificers,M4,ported (M4)
+party_templates,pt_vampires,M4,ported (M4)
+party_templates,pt_werewolves,M4,ported (M4)
+party_templates,pt_hell,M4,ported (M4)
+party_templates,pt_kraken,M4,ported (M4)
+party_templates,pt_respite,M4,ported (M4)
+party_templates,pt_nepenthe,M4,ported (M4)
+party_templates,pt_casanova,M4,ported (M4)
+party_templates,pt_harlot,M4,ported (M4)
+party_templates,pt_nemesis,M4,ported (M4)
+party_templates,pt_kingdom_6_reinforcements_d,M4,ported (M4)
+party_templates,pt_kingdom_6_reinforcements_e,M4,ported (M4)
+party_templates,pt_kingdom_6_reinforcements_f,M4,ported (M4)
 presentations,prsnt_blindness,M6,pending
 presentations,prsnt_hp_hud,M6,pending
 presentations,prsnt_game_escape,M6,pending
@@ -2549,80 +2549,80 @@ strings,str_evil_rebellion_pretender_story_3,M6,pending
 strings,str_evil_rebellion_monarch_response_1,M6,pending
 strings,str_evil_rebellion_monarch_response_2,M6,pending
 tableau_materials,tableau_retired_troop,M3,ported (M3)
-troops,trp_game,M4,pending
-troops,trp_unarmed_troop,M4,pending
-troops,trp_prey,M4,pending
-troops,trp_wife,M4,pending
-troops,trp_husband,M4,pending
-troops,trp_mother,M4,pending
-troops,trp_son1,M4,pending
-troops,trp_son2,M4,pending
-troops,trp_son3,M4,pending
-troops,trp_son4,M4,pending
-troops,trp_daughter1,M4,pending
-troops,trp_daughter2,M4,pending
-troops,trp_daughter3,M4,pending
-troops,trp_daughter4,M4,pending
-troops,trp_casanova,M4,pending
-troops,trp_harlot,M4,pending
-troops,trp_forlorn_man,M4,pending
-troops,trp_tarot_reader_1,M4,pending
-troops,trp_npc17,M4,pending
-troops,trp_npc19,M4,pending
-troops,trp_npc20,M4,pending
-troops,trp_npc21,M4,pending
-troops,trp_npc23,M4,pending
-troops,trp_npc24,M4,pending
-troops,trp_npc25,M4,pending
-troops,trp_npc28,M4,pending
-troops,trp_npc29,M4,pending
-troops,trp_npc30,M4,pending
-troops,trp_npc33,M4,pending
-troops,trp_npc34,M4,pending
-troops,trp_knight_2_1_wife,M4,pending
-troops,trp_knight_3_1_wife,M4,pending
-troops,trp_knight_4_1_wife,M4,pending
-troops,trp_knight_5_1_wife,M4,pending
-troops,trp_knight_6_1_wife,M4,pending
-troops,trp_knight_1_2_wife,M4,pending
-troops,trp_knight_2_2_wife,M4,pending
-troops,trp_knight_3_2_wife,M4,pending
-troops,trp_knight_4_2_wife,M4,pending
-troops,trp_knight_5_2_wife,M4,pending
-troops,trp_knight_1_1_daughter,M4,pending
-troops,trp_knight_2_1_daughter,M4,pending
-troops,trp_knight_3_1_daughter,M4,pending
-troops,trp_knight_4_1_daughter,M4,pending
-troops,trp_knight_5_1_daughter,M4,pending
-troops,trp_knight_1_2_daughter,M4,pending
-troops,trp_knight_2_2_daughter,M4,pending
-troops,trp_knight_3_2_daughter,M4,pending
-troops,trp_knight_4_2_daughter,M4,pending
-troops,trp_knight_5_2_daughter,M4,pending
-troops,trp_bonus_chest_4,M4,pending
-troops,trp_bonus_chest_5,M4,pending
-troops,trp_bonus_chest_6,M4,pending
-troops,trp_bonus_chest_7,M4,pending
-troops,trp_bonus_chest_8,M4,pending
-troops,trp_bonus_chest_9,M4,pending
-troops,trp_bonus_chest_10,M4,pending
-troops,trp_bonus_chest_11,M4,pending
-troops,trp_bonus_chest_12,M4,pending
-troops,trp_bonus_chest_13,M4,pending
-troops,trp_bonus_chest_14,M4,pending
-troops,trp_bonus_chest_15,M4,pending
-troops,trp_bonus_chest_16,M4,pending
-troops,trp_bonus_chest_17,M4,pending
-troops,trp_bonus_chest_18,M4,pending
-troops,trp_bonus_chest_19,M4,pending
-troops,trp_bonus_chest_20,M4,pending
-troops,trp_bonus_chest_21,M4,pending
-troops,trp_bonus_chest_22,M4,pending
-troops,trp_bonus_chest_23,M4,pending
-troops,trp_bonus_chest_24,M4,pending
-troops,trp_bonus_chest_25,M4,pending
-troops,trp_bonus_chest_26,M4,pending
-troops,trp_bonus_chest_27,M4,pending
+troops,trp_game,M4,ported (M4)
+troops,trp_unarmed_troop,M4,ported (M4)
+troops,trp_prey,M4,ported (M4)
+troops,trp_wife,M4,ported (M4)
+troops,trp_husband,M4,ported (M4)
+troops,trp_mother,M4,ported (M4)
+troops,trp_son1,M4,ported (M4)
+troops,trp_son2,M4,ported (M4)
+troops,trp_son3,M4,ported (M4)
+troops,trp_son4,M4,ported (M4)
+troops,trp_daughter1,M4,ported (M4)
+troops,trp_daughter2,M4,ported (M4)
+troops,trp_daughter3,M4,ported (M4)
+troops,trp_daughter4,M4,ported (M4)
+troops,trp_casanova,M4,ported (M4)
+troops,trp_harlot,M4,ported (M4)
+troops,trp_forlorn_man,M4,ported (M4)
+troops,trp_tarot_reader_1,M4,ported (M4)
+troops,trp_npc17,M4,ported (M4)
+troops,trp_npc19,M4,ported (M4)
+troops,trp_npc20,M4,ported (M4)
+troops,trp_npc21,M4,ported (M4)
+troops,trp_npc23,M4,ported (M4)
+troops,trp_npc24,M4,ported (M4)
+troops,trp_npc25,M4,ported (M4)
+troops,trp_npc28,M4,ported (M4)
+troops,trp_npc29,M4,ported (M4)
+troops,trp_npc30,M4,ported (M4)
+troops,trp_npc33,M4,ported (M4)
+troops,trp_npc34,M4,ported (M4)
+troops,trp_knight_2_1_wife,M4,ported (M4)
+troops,trp_knight_3_1_wife,M4,ported (M4)
+troops,trp_knight_4_1_wife,M4,ported (M4)
+troops,trp_knight_5_1_wife,M4,ported (M4)
+troops,trp_knight_6_1_wife,M4,ported (M4)
+troops,trp_knight_1_2_wife,M4,ported (M4)
+troops,trp_knight_2_2_wife,M4,ported (M4)
+troops,trp_knight_3_2_wife,M4,ported (M4)
+troops,trp_knight_4_2_wife,M4,ported (M4)
+troops,trp_knight_5_2_wife,M4,ported (M4)
+troops,trp_knight_1_1_daughter,M4,ported (M4)
+troops,trp_knight_2_1_daughter,M4,ported (M4)
+troops,trp_knight_3_1_daughter,M4,ported (M4)
+troops,trp_knight_4_1_daughter,M4,ported (M4)
+troops,trp_knight_5_1_daughter,M4,ported (M4)
+troops,trp_knight_1_2_daughter,M4,ported (M4)
+troops,trp_knight_2_2_daughter,M4,ported (M4)
+troops,trp_knight_3_2_daughter,M4,ported (M4)
+troops,trp_knight_4_2_daughter,M4,ported (M4)
+troops,trp_knight_5_2_daughter,M4,ported (M4)
+troops,trp_bonus_chest_4,M4,ported (M4)
+troops,trp_bonus_chest_5,M4,ported (M4)
+troops,trp_bonus_chest_6,M4,ported (M4)
+troops,trp_bonus_chest_7,M4,ported (M4)
+troops,trp_bonus_chest_8,M4,ported (M4)
+troops,trp_bonus_chest_9,M4,ported (M4)
+troops,trp_bonus_chest_10,M4,ported (M4)
+troops,trp_bonus_chest_11,M4,ported (M4)
+troops,trp_bonus_chest_12,M4,ported (M4)
+troops,trp_bonus_chest_13,M4,ported (M4)
+troops,trp_bonus_chest_14,M4,ported (M4)
+troops,trp_bonus_chest_15,M4,ported (M4)
+troops,trp_bonus_chest_16,M4,ported (M4)
+troops,trp_bonus_chest_17,M4,ported (M4)
+troops,trp_bonus_chest_18,M4,ported (M4)
+troops,trp_bonus_chest_19,M4,ported (M4)
+troops,trp_bonus_chest_20,M4,ported (M4)
+troops,trp_bonus_chest_21,M4,ported (M4)
+troops,trp_bonus_chest_22,M4,ported (M4)
+troops,trp_bonus_chest_23,M4,ported (M4)
+troops,trp_bonus_chest_24,M4,ported (M4)
+troops,trp_bonus_chest_25,M4,ported (M4)
+troops,trp_bonus_chest_26,M4,ported (M4)
+troops,trp_bonus_chest_27,M4,ported (M4)
 menus_extended,menu_start_game_1,M7d merge,pending
 menus_extended,menu_start_game_3,M7d merge,pending
 menus_extended,menu_start_character_1,M7d merge,pending
