@@ -1651,15 +1651,8 @@ common_punk_mounts_and_special_gear_fx = (
         # (Holy-Water Sprinkler mace smoke uses native zero-overhead ti_on_init_item;
         #  K1 Silver-Bolt sparkle moved to bolt ti_on_missile_hit impact point!)
         (agent_get_wielded_item, ":wielded", ":agent_no", 0),
+        # (K1 Burning Torch fire now parented to the item mesh via ti_on_init_item -> no agent-offset burst here.)
         (try_begin),
-          (eq, ":wielded", "itm_k1_inq_burning_torch"),
-          (agent_get_position, pos1, ":agent_no"),
-          (position_move_x, pos1, 32),
-          (position_move_y, pos1, 42),
-          (position_move_z, pos1, 155),
-          (particle_system_burst, "psys_torch_fire", pos1, 8),
-          (particle_system_burst, "psys_torch_smoke", pos1, 4),
-        (else_try),
           # K1 Brass Censer Flail: subtle 20% incense ONLY when alive & actively wielded in right hand (0 smoke when holstered or dropped!)
           (eq, ":wielded", "itm_k1_inq_brass_censer_flail"),
           (agent_get_position, pos1, ":agent_no"),

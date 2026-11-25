@@ -34,10 +34,14 @@ AIDENN_NEUTRAL_ITEMS = [
    itp_type_one_handed_wpn|itp_merchandise|itp_primary|itp_wooden_parry,
    itcf_slashright_onehanded|itcf_slashleft_onehanded|itcf_overswing_onehanded|itcf_parry_forward_onehanded|itcf_parry_up_onehanded|itcf_parry_right_onehanded|itcf_parry_left_onehanded|itcf_carry_mace_left_hip,
    240, weight(1.6)|abundance(95)|difficulty(0)|spd_rtng(98)|weapon_length(82)|swing_damage(27, blunt)|thrust_damage(18, blunt), imodbits_mace,
-   [(ti_on_weapon_attack, [
-       (position_move_y, pos1, 68),
-       (particle_system_burst, "psys_torch_fire", pos1, 14),
-       (particle_system_burst, "psys_torch_smoke", pos1, 6),
+   # Fire is parented to the item entity (native torch method) -> follows the pitch cage through every swing/idle anim.
+   # dac_k1_burning_torch: grip at Y=0, pitch cage spans Y=0.35..0.68m (widest at Y~0.58) -> flame anchored at cage crown.
+   [(ti_on_init_item, [
+       (set_position_delta, -1, 65, 3),
+       (particle_system_add_new, "psys_torch_fire"),
+       (particle_system_add_new, "psys_torch_smoke"),
+       (set_current_color, 150, 130, 70),
+       (add_point_light, 10, 30),
    ])]],
 
   ["k2_dac_prospero_gilded_helm", "[K2/METZ] Prospero Gilded Visored Masque Bascinet", [("dac_k2_prospero_gilded_helm", 0)],

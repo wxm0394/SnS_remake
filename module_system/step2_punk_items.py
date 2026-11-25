@@ -83,8 +83,8 @@ STEP2_PUNK_OVERHAUL_ITEMS = [
        (try_end),
    ])]],
 
-  ["k1_inq_holy_phosphorus_ammo", "[K1/INQ] Consecrated White-Phosphorus Alchemical Canister", [("k5_bullet_bag_silver", 0)],
-   itp_type_bullets|itp_merchandise|itp_default_ammo|itp_can_penetrate_shield, 0, 560,
+  ["k1_inq_holy_phosphorus_ammo", "[K1/INQ] Consecrated White-Phosphorus Alchemical Canister", [("wf_nothing", 0), ("wf_nothing", ixmesh_flying_ammo), ("k5_bullet_bag_silver", ixmesh_inventory)],
+   itp_type_bullets|itp_merchandise|itp_default_ammo|itp_can_penetrate_shield|itp_no_blur, 0, 560,
    weight(2.5)|abundance(40)|weapon_length(4)|thrust_damage(2, pierce)|max_ammo(40), imodbits_none],
 
   ["k1_inq_brass_censer_flail", "[K1/INQ] Sanctified Brass Holy-Water Sprinkler", [("k1_inq_holy_water_sprinkler", 0)],
@@ -145,7 +145,7 @@ STEP2_PUNK_OVERHAUL_ITEMS = [
    1480, weight(1.2)|abundance(0)|difficulty(0)|spd_rtng(112)|weapon_length(92)|swing_damage(29, cut)|thrust_damage(38, pierce), imodbits_sword_high],
 
   ["k5_arkham_clockwork_music_box", "[K5/ARKHAM] Miskatonic Gramophone RF-Acoustic Pistol", [("k5_arkham_gramophone_pistol", 0)],
-   itp_type_pistol|itp_merchandise|itp_primary|itp_bonus_against_shield|itp_can_penetrate_shield,
+   itp_type_pistol|itp_merchandise|itp_primary|itp_bonus_against_shield|itp_can_penetrate_shield|itp_no_blur,
    itcf_shoot_pistol|itcf_reload_pistol,
    2650, weight(2.2)|abundance(40)|difficulty(0)|spd_rtng(68)|shoot_speed(32)|thrust_damage(10, blunt)|max_ammo(20)|accuracy(68), imodbits_none,
    [(ti_on_weapon_attack, [
@@ -193,8 +193,8 @@ STEP2_PUNK_OVERHAUL_ITEMS = [
        (try_end),
    ])]],
 
-  ["k5_arkham_sonic_wave_ammo", "[K5/ARKHAM] High-Frequency Brass Acoustic Cylinder", [("k5_bullet_bag_silver", 0)],
-   itp_type_bullets|itp_merchandise|itp_can_penetrate_shield, 0, 380,
+  ["k5_arkham_sonic_wave_ammo", "[K5/ARKHAM] High-Frequency Brass Acoustic Cylinder", [("wf_nothing", 0), ("wf_nothing", ixmesh_flying_ammo), ("k5_bullet_bag_silver", ixmesh_inventory)],
+   itp_type_bullets|itp_merchandise|itp_can_penetrate_shield|itp_no_blur, 0, 380,
    weight(1.2)|abundance(60)|weapon_length(3)|thrust_damage(2, blunt)|max_ammo(40), imodbits_none,
    [(ti_on_missile_hit, [
        (play_sound_at_position, "snd_punk_music_box_sonic", pos1),
