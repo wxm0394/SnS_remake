@@ -16,7 +16,7 @@ import bpy
 import bmesh
 from mathutils import Vector, Matrix, Euler
 
-LAB_DIR = pathlib.Path("/home/wxm/GOG Games/Mount Blade Warband/game/Modules/SnS_Gothic_Lab")
+LAB_DIR = pathlib.Path(__file__).resolve().parent.parent
 PROTO_DIR = LAB_DIR / "tools" / "prototypes"
 BLEND_PATH = PROTO_DIR / "k3_brass_flame_clockwork_steed_v2.blend"
 

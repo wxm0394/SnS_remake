@@ -1,3 +1,4 @@
+import os
 
 import bpy, math, os, sys
 from mathutils import Vector
@@ -5,7 +6,7 @@ from mathutils import Vector
 sys.path.insert(0, "/home/wxm/Downloads")
 import blender_warband_sco as bws
 
-LAB = "/home/wxm/GOG Games/Mount Blade Warband/game/Modules/SnS_Gothic_Lab"
+LAB = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 def clear_scene():
     bpy.ops.wm.read_factory_settings(use_empty=True)

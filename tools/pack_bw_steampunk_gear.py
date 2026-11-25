@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Barbed Wire Steampunk, Gas-Mask Knight, Automaton & Inquisitor Soldier Gear Packer for SnS_Gothic_Lab.
+Barbed Wire Steampunk, Gas-Mask Knight, Automaton & Inquisitor Soldier Gear Packer for SnS_remake.
 
 Extracts 212 curated, deduplicated steampunk/dieselpunk soldier gear items from Barbed Wire
 (tag: [BW/SP], prefix: bw_sp_), excluding diving suits and zombies/ghouls/mutants:
@@ -32,7 +32,7 @@ sys.path.insert(0, "/home/wxm/Downloads")
 import blender_warband_sco as bws
 
 GAME_DIR = "/agent_data/GOG Games/Mount Blade Warband/game"
-LAB_DIR = os.path.join(GAME_DIR, "Modules", "SnS_Gothic_Lab")
+LAB_DIR = os.path.join(GAME_DIR, "Modules", "SnS_remake")
 BW_DIR = os.path.join(GAME_DIR, "Modules", "Barbed Wire")
 
 sys.path.insert(0, os.path.join(LAB_DIR, "tools"))

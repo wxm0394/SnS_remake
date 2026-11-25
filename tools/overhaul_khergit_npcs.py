@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Overhaul K3 (fac_kingdom_3 -> Weird-West Rail Syndicate, Frontier Marshals & Plains Allies)
-Phase 2 NPCs (96 troops + dynamic town/village civilians) for SnS_Gothic_Lab:
+Phase 2 NPCs (96 troops + dynamic town/village civilians) for SnS_remake:
   - Tier 1: kingdom_3_lord (Sanjar Khan), kingdom_3_pretender (Dustum Khan), knight_3_1..20 (ALL 22 mounted!)
       * Strictly 2 Native American Warlords: knight_3_9 (Apache) & knight_3_10 (Comanche)
       * Other 18 Lords + 2 Khans: non-repetitive Frontier Mining Marshals / Rail Barons (ZERO medieval/Calradian armor!)
@@ -21,7 +21,7 @@ import os
 import re
 import sys
 
-LAB_DIR = "/home/wxm/GOG Games/Mount Blade Warband/game/Modules/SnS_Gothic_Lab"
+LAB_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MS_DIR = os.path.join(LAB_DIR, "module_system")
 SPEC_OUT = os.path.join(LAB_DIR, "tools", "khergit_npc_overhaul_spec.json")
 

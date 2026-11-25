@@ -1,20 +1,32 @@
-# SnS Remake — `SnS_Gothic_Lab` Baseline
+# SnS_remake (Solid & Shade Remake for Mount & Blade: Warband 1.174)
 
-Mount & Blade: Warband (Linux-safe) total-conversion laboratory for **Solid & Shade Remake** (`SnS_Gothic_Lab`).
+Linux-safe Warband 1.174 total conversion combining the complete **Solid & Shade** occult/necromancy campaign, storylines, special NPCs, rituals, hidden realms, and 80-track dark soundtrack with a six-faction Gothic-Industrial-Weird-West military, scene, and 92-commodity economy overhaul.
 
-## Current Baseline (`v1-5factions-gear-complete`)
-- **5 Human Kingdoms Equipment, Troops & Mounts Overhaul (Complete & Verified)**:
-  - **K1 Swadia (Inquisition / Steam-Arc)**: Girandoni M1780 Repeating Air Rifle (20-shot, cold mist & air-rifle audio), repeating hand-crossbows (`DE_hand_crossbow`, pneumatic 6-shot lantern-sister xbow, pistol aim + crossbow reload, zero-float bolts), PoP Silver Knight Lance, muted Brass Censer Flail VFX.
-  - **K2 Vaegirs (Tsarist White-Guard / Armored Train Diesel)**: Half-Diesel Warhorse (+15% widened rear armored carriage, soot-blackened exhaust stacks, irregular flaking WWI iron-oxide rust), authentic *1812 Russian Campaign* black-leather `ranets` knapsacks grafted onto T3 `vaegir_skirmisher` & T4 `vaegir_archer`.
-  - **K3 Khergits (Weird-West Clockwork Marshals)**: Reverted balanced coat armors, Ghost-Town Marshal Brass Gatling Repeater (standing pose, retractable tripod, ~333 RPM full-auto `add_missile`, 2×16 twin-drum ammo belt `itm_k3_gelin_ammo_belt` before melee saber switch), single-target shield-breaking bolas.
-  - **K4 Nords (Innsmouth Abyssal Whalers)** & **K5 Rhodoks (Gothic Plague / Inquisition)** & **K6 Undead (Solid & Shade)** + **Neutral Mercenaries** (Lantern Sisters, Frontier Guards).
-- **Automated Scene Prop & `.sco` Pipelines**: SRML, WSC 13 Strongholds, Barbed Wire P1 Ports, SnS K6 Otherworld hooks inside `build_lab.sh`.
-- **Next Phase**: K1–K5 real city (`town_1..18`) & castle (`castle_1..40`) scene reskinning, followed by final merge with `SolidAndShade_Rebuilt/SnS_ModuleSystem`.
+## Key Features (`v2.0-sns-merged`)
+- **Complete Solid & Shade Campaign & Occult Systems (`SnS_ModuleSystem` `94ac77a` full port)**:
+  - Full occult character creation (omens, birthdays, gravedigger/executioner/butcher/mummer/blind/convict/futurist backgrounds), 8-moonphase calendar (Friday, Oct 13, 1313/1413), necromancy, blood alchemy, cauldron rituals, bard songs, familiars, masks, tarot/ouija, corpse decay, plague progression, and 1,140+ event/camp/occult menus.
+  - All 34 companions (`npc1..npc34`), 27 secret treasure chests (`bonus_chest_1..27`), 21 K6 Veil undead lords (`knight_6_1..21`), 15+ hidden realms & quests (Usherwood, Barter Town, Ivory Temple, Homestead/Hiraeth, Nightmare & Fairy Realms, Whalebelly, Graeae/Izanagi duels, Old Zendar, Four Ways Inn, Old Salt Mine), and 1,732 ported SnS dialogs.
+  - Full Option-A 80-track Solid & Shade soundtrack + 63 occult SFX + `prsnt_hp_hud`, `prsnt_blindness`, and `prsnt_game_escape`.
+  - Warband 1.174 strategic AI + `formations_v5` tactical AI (zero slot collisions) + K6 Veil hooks.
+- **Six-Faction Military Overhaul & Aidenn 92-Goods Economy**:
+  - **K1 (Inquisition / Steam-Arc)**: Girandoni M1780 Repeating Air Rifle (with pneumatic cylinder assembly), sonic/arc specialist troops, Fort Lasalle Napoleonic fortress with tethered observation balloons, Herrerian Toledo/Itras/Bamberg architecture.
+  - **K2 (Tsarist White-Guard / Armored Diesel)**: Half-Diesel armored mounts, 1812 Russian `ranets` knapsacks, flamethrower & siege units.
+  - **K3 (Weird-West Clockwork Marshals)**: Ghost-Town Marshal Brass Gatling Repeater, clockwork mounts, frontier towns & gunfighters.
+  - **K4 (Innsmouth Abyssal Whalers)**: Whaling Guild capital with flensed sperm whale dockyard centerpiece, harpoon/abyssal infantry.
+  - **K5 (Gothic Inquisition / Plague Order)**: Witch-hunter & inquisitorial troops, burning torches, flamethrowers, plague orders.
+  - **K6 (The Veil / Solid & Shade Undead)**: 21 undead lords, Necropolis (`town_19`), occult arenas, and all Solid & Shade undead/cultist factions.
+- **Automated Scene & `.sco` Pipelines**: SRML, WSC strongholds, Barbed Wire ports, Burgundian castles, and 86 Solid & Shade K6/Otherworld `.sco` scenes built cleanly via `build.sh`.
 
 ## Build
 ```bash
-bash build_lab.sh
+bash build.sh
 ```
+(`build_lab.sh` is retained as a forwarding alias to `build.sh`.)
+
+## Credits & Attribution
+- **Solid & Shade** original mod by **N0ught** (rebuilt module system baseline: `SnS_ModuleSystem`).
+- **Formations AI v5** by **Motomataru**.
+- External community assets integrated for K1–K5 military & scene overhauls (SRML, WSC, Barbed Wire, 1860s Old America, ACW Revived, TLD, PoP, 1812 Russian Campaign, Burgundian/Kangxi architecture).
 
 ## Binary Assets
-Heavy binary folders (`Resource/`, `Textures/`, `SceneObj/`, `Sounds/`, `Music/`) are excluded from Git and pinned by `ASSET_MANIFEST.sha256` (local offline archive: `_SnS_Lab_Backups/milestone_v1_5factions_gear_complete.tar.zst`).
+Heavy binary folders (`Resource/`, `Textures/`, `SceneObj/`, `Sounds/`, `Music/`) are excluded from Git and verified locally with Linux exact-case & DDS mipmap safety audits.

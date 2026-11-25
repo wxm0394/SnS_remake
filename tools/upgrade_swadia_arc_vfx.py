@@ -17,7 +17,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 GAME_DIR = "/home/wxm/GOG Games/Mount Blade Warband/game"
-LAB_DIR = os.path.join(GAME_DIR, "Modules", "SnS_Gothic_Lab")
+LAB_DIR = os.path.join(GAME_DIR, "Modules", "SnS_remake")
 SMC_DIR = "/agent_data/GOG Games/Mount Blade Warband/game/Modules/Skilled Magic Calradia"
 TEX_DIR = os.path.join(LAB_DIR, "Textures")
 MAT_BRF = os.path.join(LAB_DIR, "Resource", "swadia_electro_mounts_mat.brf")

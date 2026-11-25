@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Fix remaining rigging & Linux skin-shader defects across SnS_Gothic_Lab BRFs:
+Fix remaining rigging & Linux skin-shader defects across SnS_remake BRFs:
 1. Rig `bw_sp_union_shanna_w_gasmask_2.1` (b=0 submesh inside an itp_attach_armature
    headgear whose .0 submesh is rigged to head bone 9) 100% to bone 9 and bind it to
    cloned skin material `bw_sp_wb_mortars_stat_skin` (leaving static `bw_sp_wb_mortars_stat` untouched).
@@ -14,7 +14,7 @@ Fix remaining rigging & Linux skin-shader defects across SnS_Gothic_Lab BRFs:
 import os
 import struct
 
-MOD = "/home/wxm/GOG Games/Mount Blade Warband/game/Modules/SnS_Gothic_Lab"
+MOD = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RES = f"{MOD}/Resource"
 
 SKIN_UPGRADE = {

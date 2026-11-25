@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """
-Comprehensive Equipment BRF, Mesh, Material, Shader, Sound & Particle Optimizer for SnS_Gothic_Lab.
+Comprehensive Equipment BRF, Mesh, Material, Shader, Sound & Particle Optimizer for SnS_remake.
 
 Fixes all imported gear packs (innsmouth_gear, gothic_hunter_vampire, dac_hoods, victorian_clothing,
 dazaibian_horror, western_frontier, srml_steampunk, whitelinghand_nonhuman):
   1. Enables scan_module_sounds = 1 in module.ini and copies 45 authentic weapon sound files
-     (including lowercase fl_pistol.wav for Linux ext4) into SnS_Gothic_Lab/Sounds/.
+     (including lowercase fl_pistol.wav for Linux ext4) into SnS_remake/Sounds/.
   2. Registers 30 custom weapon sound definitions in module_system/module_sounds.py.
   3. Registers 10 custom weapon particle systems (muzzle_flash, flashpan_flash, rifle_smoke,
      rifle_sparks, sawn_off_sparks, pistol_flare, pistol_smoke_large, musket_warp_smoke,
@@ -28,7 +28,7 @@ import struct
 import sys
 
 GAME_DIR = "/home/wxm/GOG Games/Mount Blade Warband/game"
-LAB_DIR = os.path.join(GAME_DIR, "Modules", "SnS_Gothic_Lab")
+LAB_DIR = os.path.join(GAME_DIR, "Modules", "SnS_remake")
 MS_DIR = os.path.join(LAB_DIR, "module_system")
 TOOLS_DIR = os.path.join(LAB_DIR, "tools")
 

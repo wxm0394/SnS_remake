@@ -8,7 +8,7 @@ import os
 import struct
 import sys
 
-LAB_DIR = "/home/wxm/GOG Games/Mount Blade Warband/game/Modules/SnS_Gothic_Lab"
+LAB_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(LAB_DIR, "tools"))
 from pack_innsmouth_gear import build_brf, pack_tag, scan_brf_file
 

@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """
-Migrate & Upgrade Destiny-EpicWar1.0's 7-Column Custom Battle Testing System into SnS_Gothic_Lab:
+Migrate & Upgrade Destiny-EpicWar1.0's 7-Column Custom Battle Testing System into SnS_remake:
 - 7 columns: Player Commander + 3 Friendly Squads + 3 Enemy Squads (exact unit + count 1..200 + live 3D portrait + Lv/HP).
 - 17 Faction/Unit Categories covering ALL 6 Kingdoms (K1-K6), ALL 141 SnS units/bosses, ALL 10 1889 Bandits, Mercenaries/Erinyes, Manhunters, and ALL Six-Kingdom Lords & Monarchs.
 - 8 Dedicated Battlefields (830x830 Destiny terrains + CQB 65m + Long-Range 320m + Steppe) with clean face-to-face Entry 0/1/2 .sco files.
 - Spectator Mode (Team 2 Neutral AI-vs-AI pure benchmark) + Full-Annihilation victory/defeat (does NOT abort if player falls!) + F9 live headcount + Per-Troop Kill/Wound/Death Scoreboard + Instant Rematch button.
-- Full SnS_Gothic_Lab combat trigger parity (common_enforce_*_kits + common_punk_mounts_and_special_gear_fx + lab_atmo_*).
+- Full SnS_remake combat trigger parity (common_enforce_*_kits + common_punk_mounts_and_special_gear_fx + lab_atmo_*).
 """
 
 import math
@@ -13,7 +13,7 @@ import os
 import re
 import struct
 
-LAB_DIR = "/home/wxm/GOG Games/Mount Blade Warband/game/Modules/SnS_Gothic_Lab"
+LAB_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MS_DIR = os.path.join(LAB_DIR, "module_system")
 DESTINY_DIR = "/home/wxm/GOG Games/Mount Blade Warband/game/Modules/Destiny-EpicWar1.0"
 SCENEOBJ_DIR = os.path.join(LAB_DIR, "SceneObj")

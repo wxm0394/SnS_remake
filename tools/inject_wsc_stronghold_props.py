@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Deploy & remap all 13 WSC_mistletoe towns (104 .sco files across 8 sub-scenes each) into SnS_Gothic_Lab.
+Deploy & remap all 13 WSC_mistletoe towns (104 .sco files across 8 sub-scenes each) into SnS_remake.
 
 Strictly excludes town_4 (Lasalle / 拉萨尔, SRML town_15) and town_19 (Shariz / 沙瑞兹).
 For each of the 104 target WSC town_{src}_{center,castle,tavern,store,arena,prison,walls,alley}.sco files:
@@ -16,7 +16,7 @@ import re
 import struct
 
 GAME_DIR = "/home/wxm/GOG Games/Mount Blade Warband/game"
-LAB_DIR = os.path.join(GAME_DIR, "Modules", "SnS_Gothic_Lab")
+LAB_DIR = os.path.join(GAME_DIR, "Modules", "SnS_remake")
 WSC_DIR = os.path.join(GAME_DIR, "Modules", "WSC_mistletoe")
 WSC_SCO_DIR = os.path.join(WSC_DIR, "SceneObj")
 LAB_SCO_DIR = os.path.join(LAB_DIR, "SceneObj")

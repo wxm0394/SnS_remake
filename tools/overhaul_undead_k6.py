@@ -27,7 +27,7 @@ and Restoration of K1-K5 Troop Tree Upgrade Declarations.
 import pathlib
 import re
 
-LAB = pathlib.Path("/home/wxm/GOG Games/Mount Blade Warband/game/Modules/SnS_Gothic_Lab")
+LAB = pathlib.Path(__file__).resolve().parent.parent
 MS_DIR = LAB / "module_system"
 MS_ORIG = pathlib.Path("/home/wxm/.gemini/antigravity/brain/bd205a2a-4507-45aa-b018-901a2066a38e/scratch/ms_orig")
 CSNS = pathlib.Path("/home/wxm/GOG Games/Mount Blade Warband/game/Modules/Carpathian Solid & Shade")

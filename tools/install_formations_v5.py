@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Clean, modular, Python-3-native installer for Motomataru Formations AI v5
-(sourced from BloodGoryandFlamere_WB/BAF_source_nowse2/mod files/) into SnS_Gothic_Lab
+(sourced from BloodGoryandFlamere_WB/BAF_source_nowse2/mod files/) into SnS_remake
 — designed for 1-step clean migration to SolidAndShade_Rebuilt!
 
 Built-in safeguards:
@@ -22,7 +22,7 @@ import shutil
 
 GAME_DIR = pathlib.Path("/home/wxm/GOG Games/Mount Blade Warband/game")
 BAF_SRC = GAME_DIR / "Modules" / "BloodGoryandFlamere_WB" / "BAF_source_nowse2" / "mod files"
-LAB_MS = GAME_DIR / "Modules" / "SnS_Gothic_Lab" / "module_system"
+LAB_MS = GAME_DIR / "Modules" / "SnS_remake" / "module_system"
 FV5_DIR = LAB_MS / "formations_v5"
 
 FILES_TO_COPY = [
@@ -50,7 +50,7 @@ def strip_modmerger_tail(txt: str) -> str:
 
 def install_formations_files():
     FV5_DIR.mkdir(parents=True, exist_ok=True)
-    (FV5_DIR / "__init__.py").write_text("# Motomataru Formations AI v5 (SnS_Gothic_Lab & SnS_Rebuilt clean module)\n", encoding="utf-8")
+    (FV5_DIR / "__init__.py").write_text("# Motomataru Formations AI v5 (SnS_remake & SnS_Rebuilt clean module)\n", encoding="utf-8")
 
     for fn in FILES_TO_COPY:
         src = BAF_SRC / fn

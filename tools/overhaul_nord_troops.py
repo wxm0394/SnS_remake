@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Phase 2 (K4 Fac_Kingdom_4): Overhaul Nord regular troop tree + guards/deserters/sea_raiders
-for SnS_Gothic_Lab.
+for SnS_remake.
 
 Theme: 19c Deep-Sea Whaling & Whale-Oil Monopoly x Poe's Grampus x Innsmouth Blood-Pact x Siebe-Gorman Brass Diving Titans.
 Strict Rules Enforced:
@@ -20,7 +20,7 @@ import os
 import re
 import sys
 
-LAB_DIR = "/home/wxm/GOG Games/Mount Blade Warband/game/Modules/SnS_Gothic_Lab"
+LAB_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MS_DIR = os.path.join(LAB_DIR, "module_system")
 SPEC_PATH = os.path.join(LAB_DIR, "tools", "nord_overhaul_spec.json")
 CNS_TROOPS = os.path.join(LAB_DIR, "languages", "cns", "troops.csv")

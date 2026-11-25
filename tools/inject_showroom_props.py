@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Transform 3 ACW coastal port .sco scenes into SnS_Gothic_Lab town centers.
+"""Transform 3 ACW coastal port .sco scenes into SnS_remake town centers.
 
 Idempotently preserves original pre-ACW SnS .sco files as *.orig_pre_acw,
 caches untouched ACW source .sco files as *.orig_acw_base, remaps aliased props
@@ -12,7 +12,7 @@ import os
 import shutil
 import struct
 
-LAB_DIR = "/home/wxm/GOG Games/Mount Blade Warband/game/Modules/SnS_Gothic_Lab"
+LAB_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SCENE_DIR = os.path.join(LAB_DIR, "SceneObj")
 ACW_SCENE_DIR = (
     "/home/wxm/GOG Games/Mount Blade Warband/game/Modules/"

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-M3 Builder: Port SnS Resource Layer (L0-L1) into SnS_Gothic_Lab on migrate/sns-full.
+M3 Builder: Port SnS Resource Layer (L0-L1) into SnS_remake on migrate/sns-full.
   1. No-overwrite copy of Music (79 missing OGGs), Sounds (93 missing files),
      UI BRFs (mypictures.brf, banners_b.brf, hud_hp_shadow.brf, map_flags_d.brf -> sns_map_flags_g.brf),
      and missing DDS textures referenced by mypictures.brf + banners_g + hud_hp_shadow + pic_losscard.

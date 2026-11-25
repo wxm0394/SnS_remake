@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Deploy & remap all SolidAndShadeWB K6 strongholds (3 towns + 6 castles + 4 villages = 40 .sco)
-and 5 Pure Otherworld Scene Viewer scenes (5 .sco) into SnS_Gothic_Lab/SceneObj/.
+and 5 Pure Otherworld Scene Viewer scenes (5 .sco) into SnS_remake/SceneObj/.
 
 Runs at the end of build_lab.sh (after SRML/WSC/BW injectors) so K6 SnS .sco files
 always stay intact with exact compiled Lab ID_scene_props.py & ID_items.py indices.
@@ -13,7 +13,7 @@ import struct
 import sys
 
 GAME_DIR = "/home/wxm/GOG Games/Mount Blade Warband/game"
-LAB_DIR = os.path.join(GAME_DIR, "Modules", "SnS_Gothic_Lab")
+LAB_DIR = os.path.join(GAME_DIR, "Modules", "SnS_remake")
 SNS_SCO_DIR = os.path.join(GAME_DIR, "Modules", "SolidAndShadeWB", "SceneObj")
 LAB_SCO_DIR = os.path.join(LAB_DIR, "SceneObj")
 MS_ORIG_DIR = "/home/wxm/SnS_ModuleSystem"

@@ -23,7 +23,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 GAME_DIR = pathlib.Path("/home/wxm/GOG Games/Mount Blade Warband/game")
-LAB_DIR = GAME_DIR / "Modules" / "SnS_Gothic_Lab"
+LAB_DIR = GAME_DIR / "Modules" / "SnS_remake"
 RES_DIR = LAB_DIR / "Resource"
 TEX_DIR = LAB_DIR / "Textures"
 ART_DIR = pathlib.Path("/home/wxm/.gemini/antigravity/brain/bd205a2a-4507-45aa-b018-901a2066a38e")
@@ -70,7 +70,7 @@ from mathutils import Vector
 sys.path.insert(0, "/home/wxm/Downloads")
 import blender_warband_sco as bws
 
-LAB = "/home/wxm/GOG Games/Mount Blade Warband/game/Modules/SnS_Gothic_Lab"
+LAB = str(Path(__file__).resolve().parent.parent)
 BRF = LAB + "/Resource/k4_whaling_whale_geo.brf"
 TEX_DIR = LAB + "/Textures"
 OUT_DIR = "/tmp/k4_whale_qa_tiles"

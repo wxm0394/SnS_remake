@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-M4 Builder: Port SnS Data Layer (L2) into SnS_Gothic_Lab on migrate/sns-full.
+M4 Builder: Port SnS Data Layer (L2) into SnS_remake on migrate/sns-full.
   1. module_troops.py:
      - Move existing out-of-order npc18/22/26/27/31/32 and insert ALL 18 companions
        (npc17..npc34) contiguously immediately after npc16 (before kings_begin).

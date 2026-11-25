@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
-Surgical kangxi_v0.35 Gothic Cathedral asset extractor & packer for SnS_Gothic_Lab:
+Surgical kangxi_v0.35 Gothic Cathedral asset extractor & packer for SnS_remake:
   - Extracts ONLY textures, materials, meshes (including multi-meshes), and collision bodies
     needed by town_50 scenes (Gothic Cathedral), skipping anything already provided by CommonRes
-    or existing SnS_Gothic_Lab Resource BRFs.
+    or existing SnS_remake Resource BRFs.
   - Rewrites unsafe/skinned shaders to Linux OpenGL Warband-safe static shaders.
   - Writes clean Resource/kangxi_cathedral_mat.brf and Resource/kangxi_cathedral_geo.brf.
   - Copies matching .dds files into Textures/ with exact case matching BRF texture entries.
@@ -18,7 +18,7 @@ sys.path.insert(0, "/home/wxm/Downloads")
 import blender_warband_sco as bws
 
 GAME_DIR = "/agent_data/GOG Games/Mount Blade Warband/game"
-LAB_DIR = os.path.join(GAME_DIR, "Modules", "SnS_Gothic_Lab")
+LAB_DIR = os.path.join(GAME_DIR, "Modules", "SnS_remake")
 KANGXI_DIR = os.path.join(GAME_DIR, "Modules", "kangxi_v0.35")
 
 OUTPUT_BRFS = ("kangxi_cathedral_mat.brf", "kangxi_cathedral_geo.brf")

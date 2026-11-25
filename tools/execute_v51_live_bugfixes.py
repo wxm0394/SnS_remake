@@ -33,7 +33,7 @@ import subprocess
 import sys
 
 GAME_DIR = pathlib.Path("/home/wxm/GOG Games/Mount Blade Warband/game")
-LAB_DIR = GAME_DIR / "Modules" / "SnS_Gothic_Lab"
+LAB_DIR = GAME_DIR / "Modules" / "SnS_remake"
 MS_DIR = LAB_DIR / "module_system"
 TOOLS_DIR = LAB_DIR / "tools"
 RES_DIR = LAB_DIR / "Resource"

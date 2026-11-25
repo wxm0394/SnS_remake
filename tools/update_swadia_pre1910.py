@@ -19,7 +19,7 @@ import struct
 import sys
 
 GAME_DIR = "/agent_data/GOG Games/Mount Blade Warband/game"
-LAB_DIR = os.path.join(GAME_DIR, "Modules", "SnS_Gothic_Lab")
+LAB_DIR = os.path.join(GAME_DIR, "Modules", "SnS_remake")
 BW_DIR = os.path.join(GAME_DIR, "Modules", "Barbed Wire")
 
 sys.path.insert(0, "/home/wxm/Downloads")

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-M6 Builder: Port SnS Text & UI Layer (L4) into SnS_Gothic_Lab on migrate/sns-full.
+M6 Builder: Port SnS Text & UI Layer (L4) into SnS_remake on migrate/sns-full.
   1. module_strings.py:
      - For ALL 30 SnS companion string groups (`npc17_<suf>..npc34_<suf>`), insert all 18 entries
        contiguously right after Lab's `npc16_<suf>` so `(val_add, ":str", ":npc_offset")` resolves

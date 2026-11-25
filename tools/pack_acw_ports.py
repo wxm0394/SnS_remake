@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
-Surgical ACW 3-port asset extractor & packer for SnS_Gothic_Lab:
+Surgical ACW 3-port asset extractor & packer for SnS_remake:
   - Extracts ONLY textures, materials, meshes (including multi-meshes), and collision bodies
     needed by ACW scenes scn_town_11_center, scn_town_35_center, scn_town_22_center + outer_terrain_beach_3,
-    skipping anything already provided by CommonRes or existing SnS_Gothic_Lab Resource BRFs.
+    skipping anything already provided by CommonRes or existing SnS_remake Resource BRFs.
   - Rewrites unsafe/skinned shaders (skeleton_shader, agent_shader, *_skin_*, tangent-less bump_static)
     to Linux OpenGL Warband-safe static shaders.
   - Writes clean Resource/acw_ports_mat.brf and Resource/acw_ports_geo.brf.
@@ -20,7 +20,7 @@ sys.path.insert(0, "/home/wxm/Downloads")
 import blender_warband_sco as bws
 
 GAME_DIR = "/agent_data/GOG Games/Mount Blade Warband/game"
-LAB_DIR = os.path.join(GAME_DIR, "Modules", "SnS_Gothic_Lab")
+LAB_DIR = os.path.join(GAME_DIR, "Modules", "SnS_remake")
 ACW_DIR = os.path.join(GAME_DIR, "Modules", "The American Civil War Mod Revived")
 
 TARGET_SCENES = (

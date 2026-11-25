@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Import ALL remaining SolidAndShadeWB non-NPC (non-hero) combat units into SnS_Gothic_Lab,
+Import ALL remaining SolidAndShadeWB non-NPC (non-hero) combat units into SnS_remake,
 wire slave_girl -> follower_woman (alongside existing farmer -> butcher -> watchman),
 and synchronize the Troop Tree Viewer (prsnt_faction_troop_tree + script_prsnt_culture_troop_tree)
 so EVERY non-NPC combat unit in Solid & Shade is inspectable in-game.
@@ -14,7 +14,7 @@ import pathlib
 import re
 import sys
 
-LAB = pathlib.Path("/home/wxm/GOG Games/Mount Blade Warband/game/Modules/SnS_Gothic_Lab")
+LAB = pathlib.Path(__file__).resolve().parent.parent
 MS_DIR = LAB / "module_system"
 MS_ORIG = pathlib.Path("/home/wxm/.gemini/antigravity/brain/bd205a2a-4507-45aa-b018-901a2066a38e/scratch/ms_orig")
 CSNS = pathlib.Path("/home/wxm/GOG Games/Mount Blade Warband/game/Modules/Carpathian Solid & Shade")

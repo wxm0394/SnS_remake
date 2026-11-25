@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Deploy & remap all 14 Barbed Wire P1 showcase scenes (`scn_bw_*.sco`) into SnS_Gothic_Lab.
+Deploy & remap all 14 Barbed Wire P1 showcase scenes (`scn_bw_*.sco`) into SnS_remake.
 
 For each of the 14 target BW scenes in `bw_strongholds_manifest.json`:
   - Remaps every otype==0 prop (via `prop_map`) -> sets BOTH sub_id & sname to Lab ID.
@@ -15,7 +15,7 @@ import re
 import struct
 
 GAME_DIR = "/home/wxm/GOG Games/Mount Blade Warband/game"
-LAB_DIR = os.path.join(GAME_DIR, "Modules", "SnS_Gothic_Lab")
+LAB_DIR = os.path.join(GAME_DIR, "Modules", "SnS_remake")
 BW_DIR = os.path.join(GAME_DIR, "Modules", "Barbed Wire")
 BW_SCO_DIR = os.path.join(BW_DIR, "SceneObj")
 LAB_SCO_DIR = os.path.join(LAB_DIR, "SceneObj")

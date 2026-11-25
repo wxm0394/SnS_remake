@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Barbed Wire P1 Industrial / Innsmouth Port / Sewer / Quarry Scenes & Props Packer for SnS_Gothic_Lab.
+Barbed Wire P1 Industrial / Innsmouth Port / Sewer / Quarry Scenes & Props Packer for SnS_remake.
 
 Migrates 14 high-value Barbed Wire P1 scenes into the Lab Scene Viewer (Category 5: Barbed Wire
 Industrial Ports, Factories & Sewers) under non-colliding `scn_bw_*` IDs, AND packs all required
@@ -25,7 +25,7 @@ import sys
 import types
 
 GAME_DIR = "/home/wxm/GOG Games/Mount Blade Warband/game"
-LAB_DIR = os.path.join(GAME_DIR, "Modules", "SnS_Gothic_Lab")
+LAB_DIR = os.path.join(GAME_DIR, "Modules", "SnS_remake")
 BW_DIR = os.path.join(GAME_DIR, "Modules", "Barbed Wire")
 MS_DIR = os.path.join(LAB_DIR, "module_system")
 TOOLS_DIR = os.path.join(LAB_DIR, "tools")

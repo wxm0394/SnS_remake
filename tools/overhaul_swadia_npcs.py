@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Overhaul all 4 tiers of fac_kingdom_1 (Swadia) NPCs in SnS_Gothic_Lab:
+Overhaul all 4 tiers of fac_kingdom_1 (Swadia) NPCs in SnS_remake:
   Tier 1: King (kingdom_1_lord), Pretender (kingdom_1_pretender),
           20 unique Lords (knight_1_1..20), 20 unique Ladies
   Tier 2: swadian_castle_guard, swadian_prison_guard, swadian_messenger, swadian_deserter
@@ -19,7 +19,7 @@ import os
 import re
 import sys
 
-LAB_DIR = "/home/wxm/GOG Games/Mount Blade Warband/game/Modules/SnS_Gothic_Lab"
+LAB_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MS_DIR = os.path.join(LAB_DIR, "module_system")
 SPEC_PATH = os.path.join(LAB_DIR, "tools", "swadia_npc_overhaul_spec.json")
 

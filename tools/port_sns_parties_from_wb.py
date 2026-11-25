@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Generate SnS_Gothic_Lab/module_system/module_parties.py 1-to-1 from SolidAndShadeWB/parties.txt.
+Generate SnS_remake/module_system/module_parties.py 1-to-1 from SolidAndShadeWB/parties.txt.
   - Exact SnS 1.011 coordinates (toks[14]=X, toks[15]=Y), flags, icons, factions, rotations.
   - Preserves K1 English city renames (Toledo, Itras, Bamberg, Lasalle).
   - Keeps Warband reserved_1..5 after spawn_points_end.
@@ -9,7 +9,7 @@ import os
 import re
 
 GAME = "/home/wxm/GOG Games/Mount Blade Warband/game"
-LAB_MS = os.path.join(GAME, "Modules", "SnS_Gothic_Lab", "module_system")
+LAB_MS = os.path.join(GAME, "Modules", "SnS_remake", "module_system")
 REB_MS = os.path.join(GAME, "Modules", "SolidAndShade_Rebuilt", "SnS_ModuleSystem")
 WB_PARTIES = os.path.join(GAME, "Modules", "SolidAndShadeWB", "parties.txt")
 OUT_PY = os.path.join(LAB_MS, "module_parties.py")

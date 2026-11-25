@@ -2,7 +2,7 @@
 """
 TLD Tactical Weapon-Switching, Lancer Cycle-Charging & Mounted Skirmisher AI
 Ported from The Last Days of the Third Age (github.com/wxm0394/tldmod, InVain/Swyter/Motomataru)
-and adapted cleanly for SnS_Gothic_Lab / Aidenn firearms + SolidAndShade_Rebuilt migration safety:
+and adapted cleanly for SnS_remake / Aidenn firearms + SolidAndShade_Rebuilt migration safety:
 
   1. ZERO `agent_unequip_item` calls (ONLY `agent_set_wielded_item` -> 0 bare-fist risk!).
   2. Isolated agent slots 60..64 (`formations_constants.py`).

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Deploy & remap [TEST] Deeds of Arms and Chivalry burgundian_castle_13 cluster
-into SnS_Gothic_Lab castle_13, replacing the kangxi cathedral content.
+into SnS_remake castle_13, replacing the kangxi cathedral content.
 
 Mapping:
   burgundian_castle_13_exterior -> castle_13_exterior  (Burgundian fortress exterior)
@@ -15,7 +15,7 @@ import os
 import sys
 
 GAME_DIR = "/home/wxm/GOG Games/Mount Blade Warband/game"
-LAB_DIR = os.path.join(GAME_DIR, "Modules", "SnS_Gothic_Lab")
+LAB_DIR = os.path.join(GAME_DIR, "Modules", "SnS_remake")
 DOAC_DIR = os.path.join(GAME_DIR, "Modules", "[TEST] Deeds of Arms and Chivalry 21 March.7z")
 
 LAB_SCO_DIR = os.path.join(LAB_DIR, "SceneObj")

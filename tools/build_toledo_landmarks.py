@@ -30,7 +30,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
 GAME_DIR = pathlib.Path("/home/wxm/GOG Games/Mount Blade Warband/game")
-LAB_DIR = GAME_DIR / "Modules" / "SnS_Gothic_Lab"
+LAB_DIR = GAME_DIR / "Modules" / "SnS_remake"
 CARP_DIR = GAME_DIR / "Modules" / "Carpathian Solid & Shade"
 RES_DIR = LAB_DIR / "Resource"
 TEX_DIR = LAB_DIR / "Textures"

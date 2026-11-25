@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Import SolidAndShadeWB K6 Towns, Castles, Villages, Pure Otherworld Scene Viewer Scenes,
-132 Custom SnS Scene Props, World-Map Names, and Original Scene-Resident SnS NPCs into SnS_Gothic_Lab.
+132 Custom SnS Scene Props, World-Map Names, and Original Scene-Resident SnS NPCs into SnS_remake.
 
 Strict Guarantees:
   - ZERO modifications to K1-K5 human kingdoms or town_19 (Shariz).
@@ -13,7 +13,7 @@ import pathlib
 import re
 import sys
 
-LAB = pathlib.Path("/home/wxm/GOG Games/Mount Blade Warband/game/Modules/SnS_Gothic_Lab")
+LAB = pathlib.Path(__file__).resolve().parent.parent
 MS_DIR = LAB / "module_system"
 MS_ORIG = pathlib.Path("/home/wxm/.gemini/antigravity/brain/bd205a2a-4507-45aa-b018-901a2066a38e/scratch/ms_orig")
 CSNS = pathlib.Path("/home/wxm/GOG Games/Mount Blade Warband/game/Modules/Carpathian Solid & Shade")

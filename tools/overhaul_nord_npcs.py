@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Overhaul K4 (fac_kingdom_4 -> Deep-Sea Whaling & Whale-Oil Monopoly / Innsmouth Blackport)
-Phase 3 NPCs (~94 troops + dynamic town/village civilians) for SnS_Gothic_Lab:
+Phase 3 NPCs (~94 troops + dynamic town/village civilians) for SnS_remake:
   - Tier 1: kingdom_4_lord (King Ragnar), kingdom_4_pretender (Lethwin Far-Seeker), knight_4_1..20
       * 100% ALL ON-FOOT (mounted=False, ZERO horses! Matches K4 zero-cavalry doctrine,
         prevents diving-suit/greatcoat horse clipping, enables crossbow harpoon reload!).
@@ -27,7 +27,7 @@ import os
 import re
 import sys
 
-LAB_DIR = "/home/wxm/GOG Games/Mount Blade Warband/game/Modules/SnS_Gothic_Lab"
+LAB_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MS_DIR = os.path.join(LAB_DIR, "module_system")
 SPEC_OUT = os.path.join(LAB_DIR, "tools", "nord_npc_overhaul_spec.json")
 

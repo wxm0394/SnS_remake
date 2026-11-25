@@ -6,7 +6,7 @@ import os, struct, glob, math, subprocess, tempfile
 
 GAME = "/home/wxm/GOG Games/Mount Blade Warband/game"
 MODS = f"{GAME}/Modules"
-LAB  = f"{MODS}/SnS_Gothic_Lab"
+LAB  = f"{MODS}/SnS_remake"
 RES  = f"{LAB}/Resource"
 TEX  = f"{LAB}/Textures"
 

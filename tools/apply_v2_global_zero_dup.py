@@ -4,7 +4,7 @@ Civilians, Walkers, and ALL colliding Lords/NPCs, with strict global cross-check
 import os, re, json, subprocess
 from collections import defaultdict
 
-MOD   = "/home/wxm/GOG Games/Mount Blade Warband/game/Modules/SnS_Gothic_Lab"
+MOD   = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TOOLS = f"{MOD}/tools"
 MS    = f"{MOD}/module_system"
 

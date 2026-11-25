@@ -4,7 +4,7 @@ Full SRML 0.76 RTS NC1.7 22-Town Lossless Migrator (Assets, Props, Items & Manif
 
 Extracts every scene prop, scene shell, outer terrain, and ot==2 scene item used across
 all 22 towns (156 town scenes in scenes.txt, 138 valid .sco files in SceneObj/) from
-SRML 0.76 RTS NC1.7 into SnS_Gothic_Lab:
+SRML 0.76 RTS NC1.7 into SnS_remake:
   - Resource/srml_strongholds_mat.brf  (Linux-safe OpenGL shaders, deduped vs Lab/CommonRes)
   - Resource/srml_strongholds_geo.brf  (all needed SRML meshes/LODs/collision bodies)
   - Textures/<name>.dds                (needed SRML textures without clobbering Root/other packs)
@@ -24,7 +24,7 @@ import sys
 import types
 
 GAME_DIR = "/home/wxm/GOG Games/Mount Blade Warband/game"
-LAB_DIR = os.path.join(GAME_DIR, "Modules", "SnS_Gothic_Lab")
+LAB_DIR = os.path.join(GAME_DIR, "Modules", "SnS_remake")
 SRML_DIR = os.path.join(GAME_DIR, "Modules", "SRML 0.76 RTS NC1.7")
 MS_DIR = os.path.join(LAB_DIR, "module_system")
 TOOLS_DIR = os.path.join(LAB_DIR, "tools")

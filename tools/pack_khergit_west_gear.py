@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Phase 1 (K3 Fac_Kingdom_3): Pack Weird-West & Ironclad Marshal assets for SnS_Gothic_Lab.
+Phase 1 (K3 Fac_Kingdom_3): Pack Weird-West & Ironclad Marshal assets for SnS_remake.
 
 Creates:
   - Resource/khergit_west_mat.brf & Resource/khergit_west_geo.brf
@@ -25,7 +25,7 @@ import sys
 import tempfile
 import zipfile
 
-LAB_DIR = "/home/wxm/GOG Games/Mount Blade Warband/game/Modules/SnS_Gothic_Lab"
+LAB_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BW_ZIP = "/agent_data/download/Barbed_Wire.1.zip"
 M1860_DIR = "/home/wxm/GOG Games/Mount Blade Warband/game/Modules/1860s Old America 1.5"
 MVE_DIR = "/home/wxm/GOG Games/Mount Blade Warband/game/Modules/Victorian Era 0.7"

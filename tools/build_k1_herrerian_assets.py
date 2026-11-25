@@ -30,7 +30,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 GAME_DIR = "/home/wxm/GOG Games/Mount Blade Warband/game"
-LAB_DIR = os.path.join(GAME_DIR, "Modules", "SnS_Gothic_Lab")
+LAB_DIR = os.path.join(GAME_DIR, "Modules", "SnS_remake")
 TEX_LAB = os.path.join(LAB_DIR, "Textures")
 TEX_COM = os.path.join(GAME_DIR, "Textures")
 RES_LAB = os.path.join(LAB_DIR, "Resource")

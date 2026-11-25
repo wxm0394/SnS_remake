@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Phase 1 (K3 Fac_Kingdom_3): Overhaul Khergit regular troop tree + guards/deserters
-for SnS_Gothic_Lab.
+for SnS_remake.
 
 Theme: Weird West Frontier x Gold-Mine Blasting x Ancient Tomb Claims (100% Dismounted).
 Strict Rules Enforced:
@@ -18,7 +18,7 @@ import os
 import re
 import sys
 
-LAB_DIR = "/home/wxm/GOG Games/Mount Blade Warband/game/Modules/SnS_Gothic_Lab"
+LAB_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MS_DIR = os.path.join(LAB_DIR, "module_system")
 SPEC_PATH = os.path.join(LAB_DIR, "tools", "khergit_overhaul_spec.json")
 CNS_TROOPS = os.path.join(LAB_DIR, "languages", "cns", "troops.csv")

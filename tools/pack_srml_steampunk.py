@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-SRML Steampunk Gear Extractor for SnS_Gothic_Lab.
+SRML Steampunk Gear Extractor for SnS_remake.
 
 Curates the reviewed weapon and equipment candidates from SRML 0.76 RTS NC1.7 (tag: [SRML/STEAM], prefix: steam_).
 
@@ -23,7 +23,7 @@ sys.path.insert(0, "/home/wxm/Downloads")
 import blender_warband_sco as bws
 
 GAME_DIR = "/agent_data/GOG Games/Mount Blade Warband/game"
-LAB_DIR = os.path.join(GAME_DIR, "Modules", "SnS_Gothic_Lab")
+LAB_DIR = os.path.join(GAME_DIR, "Modules", "SnS_remake")
 sys.path.insert(0, os.path.join(LAB_DIR, "tools"))
 from pack_acw_ports import build_brf, pack_tag, scan_brf_file
 

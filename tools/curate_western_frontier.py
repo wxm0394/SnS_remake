@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Western/Frontier gear curation for SnS_Gothic_Lab.
+Western/Frontier gear curation for SnS_remake.
 
 Parses 1866_for_Warband-master item_kinds1.txt, filters Western/Frontier
 candidates, validates every mesh against the source BRF index, and writes
@@ -22,7 +22,7 @@ OUT_JSON = os.path.join(os.path.dirname(os.path.abspath(__file__)), "western_fro
 
 # CommonRes + Lab existing mesh names (for items whose meshes come from Native)
 COMMON_RES_DIR = os.path.join(GAME_DIR, "CommonRes")
-LAB_RES_DIR = os.path.join(GAME_DIR, "Modules", "SnS_Gothic_Lab", "Resource")
+LAB_RES_DIR = os.path.join(GAME_DIR, "Modules", "SnS_remake", "Resource")
 
 
 def parse_item_kinds(path):

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Deploy & remap kangxi_v0.35 castle_13 cluster (town_50_center + town_50_castle + town_50_prison)
-into SnS_Gothic_Lab castle_13, replacing Kelredan Castle.
+into SnS_remake castle_13, replacing Kelredan Castle.
 
 Mapping:
   town_50_center -> castle_13_exterior  (Gothic cathedral exterior + siege)
@@ -15,7 +15,7 @@ import os
 import sys
 
 GAME_DIR = "/home/wxm/GOG Games/Mount Blade Warband/game"
-LAB_DIR = os.path.join(GAME_DIR, "Modules", "SnS_Gothic_Lab")
+LAB_DIR = os.path.join(GAME_DIR, "Modules", "SnS_remake")
 KX_DIR = os.path.join(GAME_DIR, "Modules", "kangxi_v0.35")
 
 LAB_SCO_DIR = os.path.join(LAB_DIR, "SceneObj")

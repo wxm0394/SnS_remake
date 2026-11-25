@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """
 Surgical [TEST] Deeds of Arms and Chivalry burgundian_castle_8 asset extractor & packer
-for SnS_Gothic_Lab:
+for SnS_remake:
   - Extracts ONLY textures, materials, meshes (including multi-meshes/LODs), and collision
     bodies needed by the castle_25 (Ryibelet) scenes, skipping anything already provided by
-    CommonRes or existing SnS_Gothic_Lab Resource BRFs.
+    CommonRes or existing SnS_remake Resource BRFs.
   - Rewrites unsafe/skinned shaders to Linux OpenGL Warband-safe static shaders.
   - Writes clean Resource/dac_castle8_mat.brf and Resource/dac_castle8_geo.brf.
   - Copies matching .dds files into Textures/ with exact case matching BRF texture entries.
@@ -22,7 +22,7 @@ from pack_kangxi_cathedral import (
 )
 
 GAME_DIR = "/agent_data/GOG Games/Mount Blade Warband/game"
-LAB_DIR = os.path.join(GAME_DIR, "Modules", "SnS_Gothic_Lab")
+LAB_DIR = os.path.join(GAME_DIR, "Modules", "SnS_remake")
 DOAC_DIR = os.path.join(GAME_DIR, "Modules", "[TEST] Deeds of Arms and Chivalry 21 March.7z")
 
 OUTPUT_BRFS = ("dac_castle8_mat.brf", "dac_castle8_geo.brf")

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
-Complete SolidAndShadeWB Supernatural & Undead Gear Packer for SnS_Gothic_Lab.
+Complete SolidAndShadeWB Supernatural & Undead Gear Packer for SnS_remake.
 Extracts ALL custom items from SolidAndShadeWB/item_kinds1.txt that do not
-already exist in SnS_Gothic_Lab's non-undead module_system files, outputs
+already exist in SnS_remake's non-undead module_system files, outputs
 module_system/undead_gear_items.py, and wires UNDEAD_GEAR_ITEMS into module_items.py.
 """
 import os
@@ -11,7 +11,7 @@ import re
 
 GAME_DIR = "/home/wxm/GOG Games/Mount Blade Warband/game"
 SRC_MOD_DIR = os.path.join(GAME_DIR, "Modules", "SolidAndShadeWB")
-LAB_DIR = os.path.join(GAME_DIR, "Modules", "SnS_Gothic_Lab")
+LAB_DIR = os.path.join(GAME_DIR, "Modules", "SnS_remake")
 MS_DIR = os.path.join(LAB_DIR, "module_system")
 
 

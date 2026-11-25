@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Aidenn v5.1 Polish & Asset Salvage Pipeline for SnS_Gothic_Lab:
+Aidenn v5.1 Polish & Asset Salvage Pipeline for SnS_remake:
 1. Synthesizes 9 authentic high-voltage electric shock / Tesla arc discharge WAVs replacing Star-Wars blaster sounds.
 2. Fixes K2 Half-Diesel Warhorse black smoke (pitch-black billowing soot + fixed_point_multiplier=100 speed trigger fix + 0.18s tick) & adds burning torch fire FX while keeping K1 silver crossbow sparkles.
 3. Extracts & packs 3 mortal DAC assets (Burning Torch + Prospero Gilded Visored Bascinet + Red-Death Crimson/Gold Visored Bascinet) into aidenn_dac_assets_mat/geo.brf (zero SnS undead reuse, Linux-safe Warband shaders).
@@ -22,7 +22,7 @@ import wave
 from PIL import Image, ImageEnhance
 
 GAME_DIR = pathlib.Path("/home/wxm/GOG Games/Mount Blade Warband/game")
-LAB_DIR = GAME_DIR / "Modules" / "SnS_Gothic_Lab"
+LAB_DIR = GAME_DIR / "Modules" / "SnS_remake"
 DAC_DIR = GAME_DIR / "Modules" / "[TEST] Deeds of Arms and Chivalry 21 March.7z"
 MS_DIR = LAB_DIR / "module_system"
 TOOLS_DIR = LAB_DIR / "tools"

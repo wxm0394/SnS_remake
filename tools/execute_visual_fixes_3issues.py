@@ -17,7 +17,7 @@ import os, re, struct, json, math, shutil, subprocess, tempfile
 import numpy as np
 from PIL import Image
 
-MOD = "/home/wxm/GOG Games/Mount Blade Warband/game/Modules/SnS_Gothic_Lab"
+MOD = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RES = f"{MOD}/Resource"
 TEX = f"{MOD}/Textures"
 MS  = f"{MOD}/module_system"

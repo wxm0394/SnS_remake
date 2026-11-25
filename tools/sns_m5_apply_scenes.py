@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-M5 Builder: Port SnS Scene Layer (L3) into SnS_Gothic_Lab on migrate/sns-full.
+M5 Builder: Port SnS Scene Layer (L3) into SnS_remake on migrate/sns-full.
   1. Replace town_19_* (Veil) and classic hidden-site definitions (zendar_center, the_happy_boar,
      four_ways_inn, salt_mine) in module_scenes.py in-place with SnS exact terrain/passages/chests.
   2. Update chest bindings on existing shared scenes (town_1/2/5/13_center, town_3_store,

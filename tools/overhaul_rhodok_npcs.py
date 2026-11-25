@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Overhaul K5 (fac_kingdom_5 -> The Salem Puritan Inquisition / 塞勒姆清教徒审判庭)
-Phase 2 NPCs (98 fixed NPCs + dynamic town/village civilians) for SnS_Gothic_Lab:
+Phase 2 NPCs (98 fixed NPCs + dynamic town/village civilians) for SnS_remake:
   - Tier 1: 22 K5 Heroes (King Graveth, Pretender Kastor, knight_5_1..20)
       * 100% ALL ON-FOOT (`mounted=False`, ZERO horses, `riding=0`!).
       * High foot-commander stats: STR 24..30, Ironflesh 6..8, Power Strike 6..7,
@@ -26,7 +26,7 @@ import os
 import re
 import sys
 
-LAB_DIR = "/home/wxm/GOG Games/Mount Blade Warband/game/Modules/SnS_Gothic_Lab"
+LAB_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MS_DIR = os.path.join(LAB_DIR, "module_system")
 SPEC_OUT = os.path.join(LAB_DIR, "tools", "rhodok_npc_overhaul_spec.json")
 

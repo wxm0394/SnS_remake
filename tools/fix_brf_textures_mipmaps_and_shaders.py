@@ -19,7 +19,7 @@ import sys
 from pathlib import Path
 
 GAME_DIR = Path("/agent_data/GOG Games/Mount Blade Warband/game")
-LAB_DIR = GAME_DIR / "Modules" / "SnS_Gothic_Lab"
+LAB_DIR = GAME_DIR / "Modules" / "SnS_remake"
 COMMON_RES = GAME_DIR / "CommonRes"
 
 sys.path.insert(0, "/home/wxm/Downloads")

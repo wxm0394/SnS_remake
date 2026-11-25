@@ -25,7 +25,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 GAME_DIR = pathlib.Path("/home/wxm/GOG Games/Mount Blade Warband/game")
 MODS_DIR = GAME_DIR / "Modules"
-LAB_DIR = MODS_DIR / "SnS_Gothic_Lab"
+LAB_DIR = MODS_DIR / "SnS_remake"
 RES_DIR = LAB_DIR / "Resource"
 TEX_DIR = LAB_DIR / "Textures"
 

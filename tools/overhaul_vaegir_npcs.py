@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Phase 3: Overhaul all 4 tiers of fac_kingdom_2 (Vaegir) NPCs in SnS_Gothic_Lab:
+Phase 3: Overhaul all 4 tiers of fac_kingdom_2 (Vaegir) NPCs in SnS_remake:
 Theme: 1919-1923 White-Guard Warlords x Carpathian Boyars x Poe's Red Death / Metzengerstein.
 
   Tier 1: Tsar Yaroglek (kingdom_2_lord), Pretender Prince Valdym (kingdom_2_pretender),
@@ -26,7 +26,7 @@ import os
 import re
 import sys
 
-LAB_DIR = "/home/wxm/GOG Games/Mount Blade Warband/game/Modules/SnS_Gothic_Lab"
+LAB_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MS_DIR = os.path.join(LAB_DIR, "module_system")
 SPEC_PATH = os.path.join(LAB_DIR, "tools", "vaegir_npc_overhaul_spec.json")
 

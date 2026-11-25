@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Step 2 All-In-One Total Assembly, Integration & Overhaul Script for SnS_Gothic_Lab:
+Step 2 All-In-One Total Assembly, Integration & Overhaul Script for SnS_remake:
 1. Registers step1_kitbash_mat & step1_kitbash_geo in module.ini.
 2. Synthesizes 5 procedural 16-bit PCM WAV sound effects in Sounds/ and registers 6 new sound entries in module_sounds.py.
 3. Re-colors green Tesla arc DDS textures and particle systems to High-Voltage Cobalt-Cyan Electric Blue, and adds 8 new particle systems in module_particle_systems.py.
@@ -20,7 +20,7 @@ import struct
 import wave
 from PIL import Image
 
-LAB_DIR = "/home/wxm/GOG Games/Mount Blade Warband/game/Modules/SnS_Gothic_Lab"
+LAB_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MS_DIR = os.path.join(LAB_DIR, "module_system")
 TOOLS_DIR = os.path.join(LAB_DIR, "tools")
 SOUNDS_DIR = os.path.join(LAB_DIR, "Sounds")

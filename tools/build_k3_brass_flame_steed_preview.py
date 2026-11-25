@@ -33,7 +33,7 @@ import bpy
 import bmesh
 from mathutils import Vector, Matrix, Euler
 
-LAB_DIR = pathlib.Path("/home/wxm/GOG Games/Mount Blade Warband/game/Modules/SnS_Gothic_Lab")
+LAB_DIR = pathlib.Path(__file__).resolve().parent.parent
 PROTO_DIR = LAB_DIR / "tools" / "prototypes"
 PROTO_DIR.mkdir(parents=True, exist_ok=True)
 ARTIFACT_IMG = pathlib.Path(

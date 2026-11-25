@@ -15,7 +15,7 @@ Handcrafted Batch 2 Asset Overhaul + Blender Visual QA:
   8. k2_vaeg_half_diesel_warhorse:
        .0 Front Half <- Vasnar Innistrad_vampire_houses :: crimson_honor_guard_horse
                         (heaviest dark spiked cataphract barded warhorse, hind bones 18..27 & Y<-0.42 cut)
-       .1 Rear Half  <- SnS_Gothic_Lab lab_vehicles_geo :: lab_veh_ww2_motto_97_rust
+       .1 Rear Half  <- SnS_remake lab_vehicles_geo :: lab_veh_ww2_motto_97_rust
                         (handcrafted rusted heavy motorcycle rear engine/exhaust/fender/wheel,
                          cut Y>-0.14, rigidly bound to bone 0 hb_pelvis, X in [-0.29,+0.25] -> ZERO leg clipping!)
 
@@ -35,7 +35,7 @@ import sys
 
 GAME_DIR = pathlib.Path("/home/wxm/GOG Games/Mount Blade Warband/game")
 MODS_DIR = GAME_DIR / "Modules"
-LAB_DIR = MODS_DIR / "SnS_Gothic_Lab"
+LAB_DIR = MODS_DIR / "SnS_remake"
 RES_DIR = LAB_DIR / "Resource"
 TEX_DIR = LAB_DIR / "Textures"
 ART_DIR = pathlib.Path("/home/wxm/.gemini/antigravity/brain/bd205a2a-4507-45aa-b018-901a2066a38e")

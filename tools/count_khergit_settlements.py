@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Count Khergit (fac_kingdom_3) settlements in SnS_Gothic_Lab.
+Count Khergit (fac_kingdom_3) settlements in SnS_remake.
 
 Method:
   1. Parse parties.txt for all town/castle/village map coordinates.
@@ -157,7 +157,7 @@ def main():
     ownership = parse_ownership()
 
     print("=" * 70)
-    print("KHERGIT (fac_kingdom_3) SETTLEMENT COUNT — SnS_Gothic_Lab")
+    print("KHERGIT (fac_kingdom_3) SETTLEMENT COUNT — SnS_remake")
     print("=" * 70)
 
     # Towns

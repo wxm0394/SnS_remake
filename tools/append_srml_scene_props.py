@@ -5,7 +5,7 @@ Append SRML missing and alias scene props to SnS scene_props.txt
 import json
 import os
 
-LAB_DIR = "/agent_data/GOG Games/Mount Blade Warband/game/Modules/SnS_Gothic_Lab"
+LAB_DIR = "/agent_data/GOG Games/Mount Blade Warband/game/Modules/SnS_remake"
 MANIFEST_PATH = os.path.join(LAB_DIR, "tools", "srml_strongholds_manifest.json")
 SCENE_PROPS_PATH = os.path.join(LAB_DIR, "scene_props.txt")
 

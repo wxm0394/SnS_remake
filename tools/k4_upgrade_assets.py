@@ -25,7 +25,7 @@ import blender_warband_sco as bws
 
 GAME_DIR = "/agent_data/GOG Games/Mount Blade Warband/game"
 MODS_DIR = os.path.join(GAME_DIR, "Modules")
-LAB_DIR = os.path.join(MODS_DIR, "SnS_Gothic_Lab")
+LAB_DIR = os.path.join(MODS_DIR, "SnS_remake")
 
 sys.path.insert(0, os.path.join(LAB_DIR, "tools"))
 from pack_acw_ports import pack_tag

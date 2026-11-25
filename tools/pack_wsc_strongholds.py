@@ -3,7 +3,7 @@
 WSC_mistletoe 13-Town Lossless Migrator (Assets, Props, Items, Scenes & Manifest).
 
 Migrates all 8 sub-scenes (center, castle, tavern, store, arena, prison, walls, alley = 104 scenes)
-of the 13 selected Warhammer / Gothic / Industrial towns from WSC_mistletoe into SnS_Gothic_Lab,
+of the 13 selected Warhammer / Gothic / Industrial towns from WSC_mistletoe into SnS_remake,
 strictly preserving town_15 (Yalen / 亚伦) and town_19 (Shariz / 沙瑞兹) untouched:
   - Resource/wsc_strongholds_mat.brf  (Linux-safe OpenGL shaders, deduped vs CommonRes/Lab/SRML)
   - Resource/wsc_strongholds_geo.brf  (all needed WSC meshes/LODs/collision bodies)
@@ -24,7 +24,7 @@ import sys
 import types
 
 GAME_DIR = "/home/wxm/GOG Games/Mount Blade Warband/game"
-LAB_DIR = os.path.join(GAME_DIR, "Modules", "SnS_Gothic_Lab")
+LAB_DIR = os.path.join(GAME_DIR, "Modules", "SnS_remake")
 WSC_DIR = os.path.join(GAME_DIR, "Modules", "WSC_mistletoe")
 MS_DIR = os.path.join(LAB_DIR, "module_system")
 TOOLS_DIR = os.path.join(LAB_DIR, "tools")

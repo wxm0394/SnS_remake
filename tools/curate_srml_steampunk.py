@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-SRML Steampunk Gear Curation for SnS_Gothic_Lab.
+SRML Steampunk Gear Curation for SnS_remake.
 
 Parses SRML 0.76 RTS NC1.7 item_kinds1.txt, filters steampunk/mechanical
 candidates, validates every mesh against the source BRF index, and writes
@@ -22,7 +22,7 @@ OUT_JSON = os.path.join(os.path.dirname(os.path.abspath(__file__)), "srml_steamp
 
 # CommonRes + Lab existing mesh names (for items whose meshes come from Native)
 COMMON_RES_DIR = os.path.join(GAME_DIR, "CommonRes")
-LAB_RES_DIR = os.path.join(GAME_DIR, "Modules", "SnS_Gothic_Lab", "Resource")
+LAB_RES_DIR = os.path.join(GAME_DIR, "Modules", "SnS_remake", "Resource")
 
 
 def parse_item_kinds(path):

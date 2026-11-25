@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Phase 1 (K5 Fac_Kingdom_5): Overhaul Rhodok regular 9-troop tree + guards/deserters (12 troops total)
-for SnS_Gothic_Lab.
+for SnS_remake.
 
 Theme: The Salem Puritan Inquisition (塞勒姆清教徒审判庭 / 猎魔神权国)
   - Poe's "The Pit and the Pendulum" & "The Cask of Amontillado" x Solomon Kane x Van Helsing x Bloodborne Healing Church.
@@ -21,7 +21,7 @@ import os
 import re
 import sys
 
-LAB_DIR = "/home/wxm/GOG Games/Mount Blade Warband/game/Modules/SnS_Gothic_Lab"
+LAB_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MS_DIR = os.path.join(LAB_DIR, "module_system")
 SPEC_PATH = os.path.join(LAB_DIR, "tools", "rhodok_overhaul_spec.json")
 CNS_TROOPS = os.path.join(LAB_DIR, "languages", "cns", "troops.csv")

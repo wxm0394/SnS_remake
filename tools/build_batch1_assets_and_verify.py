@@ -31,7 +31,7 @@ import wave
 from PIL import Image, ImageDraw
 
 GAME_DIR = pathlib.Path("/home/wxm/GOG Games/Mount Blade Warband/game")
-LAB_DIR = GAME_DIR / "Modules" / "SnS_Gothic_Lab"
+LAB_DIR = GAME_DIR / "Modules" / "SnS_remake"
 RES_DIR = LAB_DIR / "Resource"
 TEX_DIR = LAB_DIR / "Textures"
 SND_DIR = LAB_DIR / "Sounds"
@@ -803,7 +803,7 @@ sys.path.insert(0, "/home/wxm/Downloads")
 import blender_warband_sco as bws
 
 GAME = "/home/wxm/GOG Games/Mount Blade Warband/game"
-LAB  = GAME + "/Modules/SnS_Gothic_Lab"
+LAB  = GAME + "/Modules/SnS_remake"
 OUT_DIR = "/tmp/batch1_qa_tiles"
 os.makedirs(OUT_DIR, exist_ok=True)
 
