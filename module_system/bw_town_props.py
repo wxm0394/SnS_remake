@@ -139,7 +139,7 @@ BW_TOWN_PROPS = [
   ('prop_dest_city_2', 0, 'dest_city_2', 'bo_dest_city_2', []),
   ('prop_dest_city_3', 0, 'dest_city_3', 'bo_dest_city_3', []),
   ('prop_house_shop_c', 0, 'prop_house_shop_c', 'bo_prop_house_shop_a', []),
-  ('prop_gas', 0, 'gas', 'bo_gas', []),
+  ('prop_gas', 0, 'gas', 'bo_gas', [(ti_on_scene_prop_init, [(store_trigger_param_1, ":inst"), (prop_instance_get_position, pos1, ":inst"), (position_move_z, pos1, 100), (particle_system_add_new, "psys_gas_leak", pos1)])]),
   ('prop_new_ammo_box_c', 0, 'ammon_box_c', 'bo_ammon_box_c', []),
   ('prop_barrier_timber_4m_c', 0, 'barrier_timber_4m_c', 'bo_barrier_timber_4m_c', []),
   ('prop_bigfaena', 0, 'bigfaena', '0', []),
@@ -591,4 +591,6 @@ BW_TOWN_PROPS = [
   ('bw_siege_ladder_10m', 11, 'siege_ladder_move_10m', 'bo_siege_ladder_move_10m_new', []),
   ('bw_siege_ladder_14m', 11, 'siege_ladder_14m', 'bo_siege_ladder_14m_new', []),
   ('bw_factory_interior', 0, 'factory_interior', 'bo_factory_interior', []),
+  ('gas_shell', 0, 'p_rus_rb_gas_canister_02_lod01', 'bo_p_rus_rb_gas_canister_02_lod01', [(ti_on_scene_prop_init, [(particle_system_add_new, "psys_gas_leak")])]),
+  ('poison_smoke_big', 0, '0', '0', [(ti_on_scene_prop_init, [(particle_system_add_new, "psys_poison_smoke_big")])]),
 ]

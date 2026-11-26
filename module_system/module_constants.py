@@ -17,6 +17,7 @@ slot_item_food_bonus               = 1
 slot_item_book_reading_progress    = 2
 slot_item_book_read                = 3
 slot_item_intelligence_requirement = 4
+slot_item_gas_mask_protection      = 5
 
 slot_item_amount_available         = 7
 
@@ -92,6 +93,7 @@ slot_agent_doom_javelin_attacker  = 28
 slot_agent_gelin_tripod_prop      = 29
 slot_agent_gelin_last_fire_time   = 30
 slot_agent_gelin_burst_left       = 31
+slot_agent_tear_gas_recover_time  = 32
     
 ########################################################
 ##  FACTION SLOTS          #############################
