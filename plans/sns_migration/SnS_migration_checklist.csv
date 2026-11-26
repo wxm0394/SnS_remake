@@ -15,1146 +15,1146 @@ map_icons,icon_banner_139,M3,ported (M3)
 map_icons,icon_banner_140,M3,ported (M3)
 map_icons,icon_banner_141,M3,ported (M3)
 map_icons,icon_banner_142,M3,ported (M3)
-menus,menu_custom_battle_2,M7,pending
-menus,menu_start_character_1b,M7,pending
-menus,menu_start_character_2b,M7,pending
-menus,menu_start_character_3b,M7,pending
-menus,menu_start_character_4b,M7,pending
-menus,menu_choose_skill2,M7,pending
-menus,menu_camp_action_overflow,M7,pending
-menus,menu_camp_action_overflow2,M7,pending
-menus,menu_overflow_retrieve_fn,M7,pending
-menus,menu_overflow_retrieve_fn_continue,M7,pending
-menus,menu_overflow_retrieve_tm,M7,pending
-menus,menu_overflow_retrieve_tm_continue,M7,pending
-menus,menu_overflow_retrieve_un,M7,pending
-menus,menu_overflow_retrieve_un_continue,M7,pending
-menus,menu_overflow_retrieve_mc,M7,pending
-menus,menu_overflow_retrieve_mc_continue,M7,pending
-menus,menu_overflow_retrieve_ga,M7,pending
-menus,menu_overflow_retrieve_ga_continue,M7,pending
-menus,menu_overflow_retrieve_ta,M7,pending
-menus,menu_overflow_retrieve_ta_continue,M7,pending
-menus,menu_overflow_retrieve_vi,M7,pending
-menus,menu_overflow_retrieve_vi_continue,M7,pending
-menus,menu_overflow_retrieve_vif,M7,pending
-menus,menu_overflow_retrieve_vif_continue,M7,pending
-menus,menu_overflow_retrieve_wi,M7,pending
-menus,menu_overflow_retrieve_wi_continue,M7,pending
-menus,menu_overflow_retrieve_li,M7,pending
-menus,menu_overflow_retrieve_li_continue,M7,pending
-menus,menu_overflow_retrieve_hh,M7,pending
-menus,menu_overflow_retrieve_hh_continue,M7,pending
-menus,menu_overflow_retrieve_ah,M7,pending
-menus,menu_overflow_retrieve_ah_continue,M7,pending
-menus,menu_overflow_retrieve_bw,M7,pending
-menus,menu_overflow_retrieve_bw_continue,M7,pending
-menus,menu_overflow_retrieve_mh,M7,pending
-menus,menu_overflow_retrieve_mh_continue,M7,pending
-menus,menu_overflow_retrieve_gf,M7,pending
-menus,menu_overflow_retrieve_gf_continue,M7,pending
-menus,menu_overflow_retrieve_rv,M7,pending
-menus,menu_overflow_retrieve_rv_continue,M7,pending
-menus,menu_overflow_retrieve_gr,M7,pending
-menus,menu_overflow_retrieve_gr_continue,M7,pending
-menus,menu_overflow_retrieve_di,M7,pending
-menus,menu_overflow_retrieve_di_continue,M7,pending
-menus,menu_overflow_retrieve_vv,M7,pending
-menus,menu_overflow_retrieve_vv_continue,M7,pending
-menus,menu_overflow_retrieve_te,M7,pending
-menus,menu_overflow_retrieve_te_continue,M7,pending
-menus,menu_overflow_retrieve_gs,M7,pending
-menus,menu_overflow_retrieve_gs_continue,M7,pending
-menus,menu_overflow_retrieve_md,M7,pending
-menus,menu_overflow_retrieve_md_continue,M7,pending
-menus,menu_overflow_retrieve_is,M7,pending
-menus,menu_overflow_retrieve_is_continue,M7,pending
-menus,menu_overflow_retrieve_pf,M7,pending
-menus,menu_overflow_retrieve_pf_continue,M7,pending
-menus,menu_camp_action_read_necronomicon_nopledge,M7,pending
-menus,menu_camp_action_read_necronomicon,M7,pending
-menus,menu_camp_action_read_necronomicon2,M7,pending
-menus,menu_camp_action_read_necronomicon3,M7,pending
-menus,menu_camp_action_read_necronomicon4,M7,pending
-menus,menu_camp_action_read_necronomicon5,M7,pending
-menus,menu_camp_action_necronomicon_patchwork,M7,pending
-menus,menu_camp_action_necronomicon_dismember,M7,pending
-menus,menu_camp_action_necronomicon_dismember_two,M7,pending
-menus,menu_camp_action_necronomicon_dismember_continue,M7,pending
-menus,menu_camp_action_necronomicon_dismember_continue_two,M7,pending
-menus,menu_camp_action_necronomicon_dismember_continue_three,M7,pending
-menus,menu_camp_action_necronomicon_dismember_continue_four,M7,pending
-menus,menu_camp_action_necronomicon_dismember_continue_five,M7,pending
-menus,menu_camp_action_necronomicon_dismember_continue_bloodbones,M7,pending
-menus,menu_camp_action_necronomicon_dismember_continue_brainheart,M7,pending
-menus,menu_camp_action_necronomicon_dismember_continue_blood,M7,pending
-menus,menu_camp_action_necronomicon_dismember_continue_blood_butcher,M7,pending
-menus,menu_camp_action_necronomicon_dismember_continue_eyes,M7,pending
-menus,menu_camp_action_necronomicon_dismember_continue_brain,M7,pending
-menus,menu_camp_action_necronomicon_dismember_continue_heart,M7,pending
-menus,menu_camp_action_necronomicon_dismember_continue_liver,M7,pending
-menus,menu_camp_action_necronomicon_dismember_continue_entrails,M7,pending
-menus,menu_camp_action_necronomicon_dismember_continue_skin,M7,pending
-menus,menu_camp_action_necronomicon_dismember_continue_bones,M7,pending
-menus,menu_camp_action_necronomicon_dismember_continue_flesh,M7,pending
-menus,menu_camp_action_necronomicon_dismember_continue_hands,M7,pending
-menus,menu_camp_action_necronomicon_dismember_continue_feet,M7,pending
-menus,menu_camp_action_necronomicon_dismember_continue_body,M7,pending
-menus,menu_camp_action_necronomicon_dismember_continue_head,M7,pending
-menus,menu_camp_action_necronomicon_make_ouijaboard,M7,pending
-menus,menu_camp_action_necronomicon_make_ouijaboard_continue,M7,pending
-menus,menu_camp_action_necronomicon_raise_zombie,M7,pending
-menus,menu_camp_action_necronomicon_raise_zombie_continue,M7,pending
-menus,menu_camp_action_necronomicon_raise_five_zombie_continue,M7,pending
-menus,menu_camp_action_necronomicon_raise_ten_zombie_continue,M7,pending
-menus,menu_camp_action_necronomicon_raise_twenty_zombie_continue,M7,pending
-menus,menu_camp_action_necronomicon_raise_deathhorse,M7,pending
-menus,menu_camp_action_necronomicon_raise_deathhorse_continue,M7,pending
-menus,menu_camp_action_necronomicon_make_bezoar,M7,pending
-menus,menu_camp_action_necronomicon_make_bezoar_continue,M7,pending
-menus,menu_camp_action_necronomicon_make_skindrum,M7,pending
-menus,menu_camp_action_necronomicon_make_skindrum_continue,M7,pending
-menus,menu_camp_action_necronomicon_make_handofglory,M7,pending
-menus,menu_camp_action_necronomicon_make_handofglory_continue,M7,pending
-menus,menu_camp_action_necronomicon_make_evileye,M7,pending
-menus,menu_camp_action_necronomicon_make_evileye_continue,M7,pending
-menus,menu_camp_action_necronomicon_make_pandorasbox,M7,pending
-menus,menu_camp_action_necronomicon_make_pandorasbox_continue,M7,pending
-menus,menu_camp_action_necronomicon_make_chains,M7,pending
-menus,menu_camp_action_necronomicon_make_chains_continue,M7,pending
-menus,menu_camp_action_necronomicon_make_poppet,M7,pending
-menus,menu_camp_action_necronomicon_make_poppet_continue,M7,pending
-menus,menu_camp_action_necronomicon_make_artillery,M7,pending
-menus,menu_camp_action_necronomicon_make_artillery_continue,M7,pending
-menus,menu_camp_action_necronomicon_make_shrunken,M7,pending
-menus,menu_camp_action_necronomicon_make_shrunken_continue,M7,pending
-menus,menu_camp_action_necronomicon_make_blackring,M7,pending
-menus,menu_camp_action_necronomicon_make_blackring_continue,M7,pending
-menus,menu_camp_action_necronomicon_make_dummy,M7,pending
-menus,menu_camp_action_necronomicon_make_dummy_continue,M7,pending
-menus,menu_camp_action_necronomicon_make_bonebread,M7,pending
-menus,menu_camp_action_necronomicon_make_bonebread_continue,M7,pending
-menus,menu_camp_action_necronomicon_make_bonebread_continue_baker,M7,pending
-menus,menu_camp_action_necronomicon_make_bonebread_continue_five,M7,pending
-menus,menu_camp_action_necronomicon_make_bonebread_continue_five_baker,M7,pending
-menus,menu_camp_action_necronomicon_make_philosopherstone,M7,pending
-menus,menu_camp_action_necronomicon_make_philosopherstone_continue,M7,pending
-menus,menu_camp_action_necronomicon_raise_burned,M7,pending
-menus,menu_camp_action_necronomicon_raise_burned_self_continue,M7,pending
-menus,menu_camp_action_necronomicon_raise_burned_selfb_continue,M7,pending
-menus,menu_camp_action_necronomicon_raise_burned_zombie_continue,M7,pending
-menus,menu_camp_action_necronomicon_raise_burned_zombie_continue_five,M7,pending
-menus,menu_camp_action_necronomicon_raise_burned_zombie_continue_ten,M7,pending
-menus,menu_camp_action_necronomicon_raise_burned_revenant_continue,M7,pending
-menus,menu_camp_action_necronomicon_raise_burned_revenant_continue_five,M7,pending
-menus,menu_camp_action_necronomicon_raise_burned_revenant_continue_ten,M7,pending
-menus,menu_camp_action_necronomicon_raise_burned_horror_continue,M7,pending
-menus,menu_camp_action_necronomicon_raise_burned_horror_continue_five,M7,pending
-menus,menu_camp_action_necronomicon_raise_burned_horror_continue_ten,M7,pending
-menus,menu_camp_action_necronomicon_raise_burned_abomination_continue,M7,pending
-menus,menu_camp_action_necronomicon_raise_burned_abomination_continue_five,M7,pending
-menus,menu_camp_action_necronomicon_raise_burned_abomination_continue_ten,M7,pending
-menus,menu_camp_action_necronomicon_raise_burnedhorse_continue,M7,pending
-menus,menu_camp_action_necronomicon_raise_burnedhorse_continue_five,M7,pending
-menus,menu_camp_action_necronomicon_raise_burnedhorse_continue_ten,M7,pending
-menus,menu_camp_action_necronomicon_raise_putrid,M7,pending
-menus,menu_camp_action_necronomicon_raise_putrid_self_continue,M7,pending
-menus,menu_camp_action_necronomicon_raise_putrid_selfb_continue,M7,pending
-menus,menu_camp_action_necronomicon_raise_putrid_zombie_continue,M7,pending
-menus,menu_camp_action_necronomicon_raise_putrid_zombie_continue_five,M7,pending
-menus,menu_camp_action_necronomicon_raise_putrid_zombie_continue_ten,M7,pending
-menus,menu_camp_action_necronomicon_raise_putrid_revenant_continue,M7,pending
-menus,menu_camp_action_necronomicon_raise_putrid_revenant_continue_five,M7,pending
-menus,menu_camp_action_necronomicon_raise_putrid_revenant_continue_ten,M7,pending
-menus,menu_camp_action_necronomicon_raise_putrid_horror_continue,M7,pending
-menus,menu_camp_action_necronomicon_raise_putrid_horror_continue_five,M7,pending
-menus,menu_camp_action_necronomicon_raise_putrid_horror_continue_ten,M7,pending
-menus,menu_camp_action_necronomicon_raise_putrid_abomination_continue,M7,pending
-menus,menu_camp_action_necronomicon_raise_putrid_abomination_continue_five,M7,pending
-menus,menu_camp_action_necronomicon_raise_putrid_abomination_continue_ten,M7,pending
-menus,menu_camp_action_necronomicon_raise_putridhorse_continue,M7,pending
-menus,menu_camp_action_necronomicon_raise_putridhorse_continue_five,M7,pending
-menus,menu_camp_action_necronomicon_raise_putridhorse_continue_ten,M7,pending
-menus,menu_camp_action_necronomicon_raise_preserved,M7,pending
-menus,menu_camp_action_necronomicon_raise_preserved_self_continue,M7,pending
-menus,menu_camp_action_necronomicon_raise_preserved_selfb_continue,M7,pending
-menus,menu_camp_action_necronomicon_raise_preserved_zombie_continue,M7,pending
-menus,menu_camp_action_necronomicon_raise_preserved_zombie_continue_five,M7,pending
-menus,menu_camp_action_necronomicon_raise_preserved_zombie_continue_ten,M7,pending
-menus,menu_camp_action_necronomicon_raise_preserved_revenant_continue,M7,pending
-menus,menu_camp_action_necronomicon_raise_preserved_revenant_continue_five,M7,pending
-menus,menu_camp_action_necronomicon_raise_preserved_revenant_continue_ten,M7,pending
-menus,menu_camp_action_necronomicon_raise_preserved_horror_continue,M7,pending
-menus,menu_camp_action_necronomicon_raise_preserved_horror_continue_five,M7,pending
-menus,menu_camp_action_necronomicon_raise_preserved_horror_continue_ten,M7,pending
-menus,menu_camp_action_necronomicon_raise_preserved_abomination_continue,M7,pending
-menus,menu_camp_action_necronomicon_raise_preserved_abomination_continue_five,M7,pending
-menus,menu_camp_action_necronomicon_raise_preserved_abomination_continue_ten,M7,pending
-menus,menu_camp_action_necronomicon_raise_preservedhorse_continue,M7,pending
-menus,menu_camp_action_necronomicon_raise_preservedhorse_continue_five,M7,pending
-menus,menu_camp_action_necronomicon_raise_preservedhorse_continue_ten,M7,pending
-menus,menu_camp_action_necronomicon_make_familiar,M7,pending
-menus,menu_camp_action_necronomicon_make_familiar_continue,M7,pending
-menus,menu_camp_action_necronomicon_make_bloodwine,M7,pending
-menus,menu_camp_action_necronomicon_make_bloodwine_continue,M7,pending
-menus,menu_camp_action_necronomicon_make_bloodwine_continue_bottler,M7,pending
-menus,menu_camp_action_necronomicon_make_bloodwine_continue_five,M7,pending
-menus,menu_camp_action_necronomicon_make_bloodwine_continue_five_bottler,M7,pending
-menus,menu_camp_action_necronomicon_make_gold,M7,pending
-menus,menu_camp_action_necronomicon_make_gold_continue,M7,pending
-menus,menu_camp_action_necronomicon_make_gold_continue_five,M7,pending
-menus,menu_camp_action_necronomicon_raise_demon,M7,pending
-menus,menu_camp_action_necronomicon_raise_demon_continue,M7,pending
-menus,menu_camp_action_necronomicon_raise_homunculus,M7,pending
-menus,menu_camp_action_necronomicon_raise_homunculus_continue,M7,pending
-menus,menu_camp_action_necronomicon_raise_golem,M7,pending
-menus,menu_camp_action_necronomicon_raise_golem_continue,M7,pending
-menus,menu_camp_action_necronomicon_raise_irongolem,M7,pending
-menus,menu_camp_action_necronomicon_raise_irongolem_continue,M7,pending
-menus,menu_camp_action_necronomicon_raise_goldgolem,M7,pending
-menus,menu_camp_action_necronomicon_raise_goldgolem_continue,M7,pending
-menus,menu_camp_action_necronomicon_raise_brollachan,M7,pending
-menus,menu_camp_action_necronomicon_raise_brollachan_continue,M7,pending
-menus,menu_camp_action_necronomicon_raise_keres,M7,pending
-menus,menu_camp_action_necronomicon_raise_keres_continue,M7,pending
-menus,menu_camp_action_necronomicon_raise_hellworm,M7,pending
-menus,menu_camp_action_necronomicon_raise_hellworm_continue,M7,pending
-menus,menu_camp_action_necronomicon_make_mumiyo,M7,pending
-menus,menu_camp_action_necronomicon_make_mumiyo_continue,M7,pending
-menus,menu_camp_action_necronomicon_make_mumiyo_continue_five,M7,pending
-menus,menu_camp_action_xstatus0,M7,pending
-menus,menu_camp_action_xstatus1,M7,pending
-menus,menu_camp_action_xstatus2,M7,pending
-menus,menu_camp_action_xstatus3,M7,pending
-menus,menu_camp_action_xstatus4,M7,pending
-menus,menu_camp_action_xstatus5,M7,pending
-menus,menu_camp_action_xstatus6,M7,pending
-menus,menu_camp_action_xstatus0b,M7,pending
-menus,menu_camp_action_xstatus1b,M7,pending
-menus,menu_camp_action_xstatus2b,M7,pending
-menus,menu_camp_action_xstatus3b,M7,pending
-menus,menu_camp_action_xstatus4b,M7,pending
-menus,menu_camp_action_xstatus5b,M7,pending
-menus,menu_camp_action_xstatus6b,M7,pending
-menus,menu_camp_action_xstatus0c,M7,pending
-menus,menu_camp_action_xstatus1c,M7,pending
-menus,menu_camp_action_xstatus2c,M7,pending
-menus,menu_camp_action_xstatus3c,M7,pending
-menus,menu_camp_action_xstatus4c,M7,pending
-menus,menu_camp_action_xstatus5c,M7,pending
-menus,menu_camp_action_xstatus6c,M7,pending
-menus,menu_camp_action_plaguestatus0,M7,pending
-menus,menu_camp_action_plaguestatus1,M7,pending
-menus,menu_camp_action_plaguestatus2,M7,pending
-menus,menu_camp_action_plaguestatus3,M7,pending
-menus,menu_camp_action_plaguestatus4,M7,pending
-menus,menu_camp_action_plaguestatus5,M7,pending
-menus,menu_camp_action_plaguestatus6,M7,pending
-menus,menu_camp_action_plaguestatus7,M7,pending
-menus,menu_camp_action_plaguestatus8,M7,pending
-menus,menu_camp_action_plaguestatus9,M7,pending
-menus,menu_camp_action_plaguestatus10,M7,pending
-menus,menu_corpsedecay1,M7,pending
-menus,menu_corpsedecay2,M7,pending
-menus,menu_corpsedecay3,M7,pending
-menus,menu_corpsedecay4,M7,pending
-menus,menu_corpsewife1,M7,pending
-menus,menu_action_create_corpsewife1,M7,pending
-menus,menu_corpsewife2,M7,pending
-menus,menu_action_corpsewife2_view,M7,pending
-menus,menu_action_corpsewife2_body,M7,pending
-menus,menu_action_corpsewife2_body2,M7,pending
-menus,menu_action_corpsewife2_image,M7,pending
-menus,menu_action_corpsewife2_image2,M7,pending
-menus,menu_action_corpsewife2_embrace,M7,pending
-menus,menu_action_corpsewife2_embrace2,M7,pending
-menus,menu_action_corpsewife2_step,M7,pending
-menus,menu_action_corpsewife2_step2,M7,pending
-menus,menu_action_corpsewife2_watch,M7,pending
-menus,menu_action_corpsewife2_watch2,M7,pending
-menus,menu_action_corpsewife2_composure,M7,pending
-menus,menu_action_corpsewife2_composure2,M7,pending
-menus,menu_action_corpsewife2_spirit,M7,pending
-menus,menu_action_corpsewife2_spirit2,M7,pending
-menus,menu_action_corpsewife2_mind,M7,pending
-menus,menu_action_corpsewife2_mind2,M7,pending
-menus,menu_action_corpsewife2_kiss,M7,pending
-menus,menu_action_corpsewife2_kiss2,M7,pending
-menus,menu_action_corpsewife2_soul,M7,pending
-menus,menu_action_corpsewife2_soul2,M7,pending
-menus,menu_action_corpsewife2_shape,M7,pending
-menus,menu_action_corpsewife2_shape2,M7,pending
-menus,menu_action_corpsewife2_scars,M7,pending
-menus,menu_action_corpsewife2_scars2,M7,pending
-menus,menu_action_corpsewife2_pieces,M7,pending
-menus,menu_action_corpsewife2_pieces2,M7,pending
-menus,menu_action_corpsewifeishtar_view,M7,pending
-menus,menu_action_corpsewife2_discard,M7,pending
-menus,menu_action_corpsewife2_discard2,M7,pending
-menus,menu_familiarneeds1,M7,pending
-menus,menu_familiarneeds2,M7,pending
-menus,menu_familiarneeds3,M7,pending
-menus,menu_familiarneeds4,M7,pending
-menus,menu_familiarneeds5,M7,pending
-menus,menu_familiarneeds6,M7,pending
-menus,menu_familiardiesalittle,M7,pending
-menus,menu_familiarstasis,M7,pending
-menus,menu_familiarstasisrecover,M7,pending
-menus,menu_familiardiesalot,M7,pending
-menus,menu_familiarhealed,M7,pending
-menus,menu_camp_action_familiar_menu_nothungry,M7,pending
-menus,menu_camp_action_familiar_menu_hungry,M7,pending
-menus,menu_camp_action_familiar_menu_blood,M7,pending
-menus,menu_camp_action_familiar_menu_horsecorpse,M7,pending
-menus,menu_camp_action_familiar_menu_poisoned,M7,pending
-menus,menu_camp_action_familiar_menu_illness,M7,pending
-menus,menu_camp_action_familiar_menu_necrotic,M7,pending
-menus,menu_camp_action_familiar_menu_feeding,M7,pending
-menus,menu_camp_action_familiar_menu_bloodfeeding,M7,pending
-menus,menu_camp_action_familiar_menu_horsecorpsefeeding,M7,pending
-menus,menu_camp_action_familiar_menu_poisonedfeeding_nog,M7,pending
-menus,menu_camp_action_familiar_menu_poisonedfeeding,M7,pending
-menus,menu_camp_action_familiar_menu_illnessfeeding_bloodwine,M7,pending
-menus,menu_camp_action_familiar_menu_illnessfeeding,M7,pending
-menus,menu_lovetumults,M7,pending
-menus,menu_lovetemperance,M7,pending
-menus,menu_lovesloth,M7,pending
-menus,menu_loveenvy,M7,pending
-menus,menu_lovegluttony,M7,pending
-menus,menu_lovedelusion,M7,pending
-menus,menu_lovegreed,M7,pending
-menus,menu_lovelust,M7,pending
-menus,menu_lovepride,M7,pending
-menus,menu_lovewrath,M7,pending
-menus,menu_lovetherise,M7,pending
-menus,menu_lovethefall,M7,pending
-menus,menu_camp_action_lover_killscasanovaharlot,M7,pending
-menus,menu_camp_action_lover_apology,M7,pending
-menus,menu_loveneeds1,M7,pending
-menus,menu_camp_action_lover_nothing,M7,pending
-menus,menu_loveneeds2,M7,pending
-menus,menu_camp_action_lover_soil,M7,pending
-menus,menu_loveneeds3,M7,pending
-menus,menu_camp_action_lover_humancorpse,M7,pending
-menus,menu_loveneeds4,M7,pending
-menus,menu_camp_action_lover_horsecorpse,M7,pending
-menus,menu_loveneeds5,M7,pending
-menus,menu_camp_action_lover_wax,M7,pending
-menus,menu_loveneeds6,M7,pending
-menus,menu_camp_action_lover_clay,M7,pending
-menus,menu_loveneeds7,M7,pending
-menus,menu_camp_action_lover_candles,M7,pending
-menus,menu_loveneeds8,M7,pending
-menus,menu_camp_action_lover_flour,M7,pending
-menus,menu_loveneeds9,M7,pending
-menus,menu_camp_action_lover_pottery,M7,pending
-menus,menu_loveneeds10,M7,pending
-menus,menu_camp_action_lover_wool,M7,pending
-menus,menu_loveneeds11,M7,pending
-menus,menu_camp_action_lover_wood,M7,pending
-menus,menu_loveneeds12,M7,pending
-menus,menu_camp_action_lover_wine,M7,pending
-menus,menu_loveneeds13,M7,pending
-menus,menu_camp_action_lover_crystal,M7,pending
-menus,menu_loveneeds14,M7,pending
-menus,menu_camp_action_lover_necronomicon,M7,pending
-menus,menu_loveneeds15,M7,pending
-menus,menu_camp_action_lover_linen,M7,pending
-menus,menu_loveneeds16,M7,pending
-menus,menu_camp_action_lover_silver,M7,pending
-menus,menu_loveneeds17,M7,pending
-menus,menu_camp_action_lover_salt,M7,pending
-menus,menu_loveneeds18,M7,pending
-menus,menu_camp_action_lover_iron,M7,pending
-menus,menu_loveneeds19,M7,pending
-menus,menu_camp_action_lover_furs,M7,pending
-menus,menu_loveneeds20,M7,pending
-menus,menu_camp_action_lover_tools,M7,pending
-menus,menu_loveneeds21,M7,pending
-menus,menu_camp_action_lover_oil,M7,pending
-menus,menu_loveneeds22,M7,pending
-menus,menu_camp_action_lover_sulfuricacid,M7,pending
-menus,menu_loveneeds23,M7,pending
-menus,menu_camp_action_lover_formaldehyde,M7,pending
-menus,menu_loveneeds24,M7,pending
-menus,menu_camp_action_lover_silk,M7,pending
-menus,menu_loveneeds25,M7,pending
-menus,menu_camp_action_lover_gold,M7,pending
-menus,menu_loveneeds26,M7,pending
-menus,menu_camp_action_lover_velvet,M7,pending
-menus,menu_loveneeds27,M7,pending
-menus,menu_camp_action_lover_diamonds,M7,pending
-menus,menu_loveneeds28,M7,pending
-menus,menu_loveneeds28_drinky,M7,pending
-menus,menu_camp_action_lover_booze,M7,pending
-menus,menu_loveneeds29,M7,pending
-menus,menu_loveneeds29_stabby,M7,pending
-menus,menu_camp_action_lover_sacrifice,M7,pending
-menus,menu_loveneeds30,M7,pending
-menus,menu_loveneeds30_brainy,M7,pending
-menus,menu_camp_action_lover_books,M7,pending
-menus,menu_loveneeds31,M7,pending
-menus,menu_loveneeds31_ritzy,M7,pending
-menus,menu_camp_action_lover_opulence,M7,pending
-menus,menu_camp_action_gavegift,M7,pending
-menus,menu_camp_action_summon_plague_rats,M7,pending
-menus,menu_summon_plague_rats_now,M7,pending
-menus,menu_summon_plague_rats_now_five,M7,pending
-menus,menu_summon_plague_rats_now_ten,M7,pending
-menus,menu_summon_plague_rats_now_twenty,M7,pending
-menus,menu_camp_action_kill_prisoner_slimes,M7,pending
-menus,menu_kill_prisoners_slimes_now,M7,pending
-menus,menu_kill_prisoners_slimes_now_five,M7,pending
-menus,menu_kill_prisoners_slimes_now_ten,M7,pending
-menus,menu_kill_prisoners_slimes_now_twenty,M7,pending
-menus,menu_camp_action_kill_prisoner,M7,pending
-menus,menu_kill_prisoners_now,M7,pending
-menus,menu_kill_prisoners_now_five,M7,pending
-menus,menu_kill_prisoners_now_ten,M7,pending
-menus,menu_kill_prisoners_now_twenty,M7,pending
-menus,menu_camp_action_kill_horses,M7,pending
-menus,menu_kill_horse_now,M7,pending
-menus,menu_camp_action_make_bicycle,M7,pending
-menus,menu_camp_action_bicyclemaking_continue,M7,pending
-menus,menu_camp_action_snake_oil,M7,pending
-menus,menu_kill_horse_oil_now,M7,pending
-menus,menu_camp_action_use_kafemanteia,M7,pending
-menus,menu_kafe_izanagi,M7,pending
-menus,menu_kafe_now,M7,pending
-menus,menu_kafecrown,M7,pending
-menus,menu_kafedagger,M7,pending
-menus,menu_kafeshroud,M7,pending
-menus,menu_kafelunatic,M7,pending
-menus,menu_kafewriter,M7,pending
-menus,menu_kafedoor,M7,pending
-menus,menu_kafeunclear,M7,pending
-menus,menu_kafecannibal,M7,pending
-menus,menu_kafedeadtree,M7,pending
-menus,menu_kafecripple,M7,pending
-menus,menu_kafedoctor,M7,pending
-menus,menu_kafeskull,M7,pending
-menus,menu_kaferaven,M7,pending
-menus,menu_camp_action_use_extispicy,M7,pending
-menus,menu_ex_horse_now,M7,pending
-menus,menu_exbest,M7,pending
-menus,menu_exyes,M7,pending
-menus,menu_exno,M7,pending
-menus,menu_exworst,M7,pending
-menus,menu_exunclear,M7,pending
-menus,menu_village_action_sell_extispicy,M7,pending
-menus,menu_villex_horse_now,M7,pending
-menus,menu_villexbest,M7,pending
-menus,menu_villexyes,M7,pending
-menus,menu_villexno,M7,pending
-menus,menu_villexworst,M7,pending
-menus,menu_villexunclear,M7,pending
-menus,menu_askouija,M7,pending
-menus,menu_askouija1,M7,pending
-menus,menu_askouija2,M7,pending
-menus,menu_village_action_preach,M7,pending
-menus,menu_preach_now,M7,pending
-menus,menu_preachbest,M7,pending
-menus,menu_preachyes,M7,pending
-menus,menu_preachno,M7,pending
-menus,menu_preachworst,M7,pending
-menus,menu_preachunclear,M7,pending
-menus,menu_create_quicksilver,M7,pending
-menus,menu_won_quicksilver,M7,pending
-menus,menu_create_terracotta,M7,pending
-menus,menu_make_terracotta,M7,pending
-menus,menu_izanagi_make_terracotta,M7,pending
-menus,menu_izanagi_make_terracotta_eye,M7,pending
-menus,menu_izanagi_duel,M7,pending
-menus,menu_teleport_fates,M7,pending
-menus,menu_teleport_zendar,M7,pending
-menus,menu_teleport_necropolis,M7,pending
-menus,menu_teleport_disk,M7,pending
-menus,menu_teleport_sunstone,M7,pending
-menus,menu_pay_day,M7,pending
-menus,menu_barter_town,M7,pending
-menus,menu_nomar_usherwood,M7,pending
-menus,menu_sherwood,M7,pending
-menus,menu_sherwood2,M7,pending
-menus,menu_spiritcircle,M7,pending
-menus,menu_fallenantihero,M7,pending
-menus,menu_greenmeteorite,M7,pending
-menus,menu_homestead,M7,pending
-menus,menu_ivorytemple,M7,pending
-menus,menu_center_tax,M7,pending
-menus,menu_take_your_life,M7,pending
-menus,menu_stonedeath,M7,pending
-menus,menu_poseidondeath,M7,pending
-menus,menu_serve_poseidon,M7,pending
-menus,menu_player_death_mandrake,M7,pending
-menus,menu_undying_stay,M7,pending
-menus,menu_lamia_noflesh,M7,pending
-menus,menu_crossbones_caught,M7,pending
-menus,menu_mummy_kills,M7,pending
-menus,menu_golemnow,M7,pending
-menus,menu_player_enters_underworld_lichlater,M7,pending
-menus,menu_player_enters_underworld_lich,M7,pending
-menus,menu_player_enters_underworld_hematite,M7,pending
-menus,menu_player_enters_underworld,M7,pending
-menus,menu_player_enters_underworld_necroticfamiliar,M7,pending
-menus,menu_player_enters_underworld_demilich,M7,pending
-menus,menu_player_dies_treachery,M7,pending
-menus,menu_player_is_death_terrormask,M7,pending
-menus,menu_make_sure_cannot,M7,pending
-menus,menu_make_sure,M7,pending
-menus,menu_player_is_death,M7,pending
-menus,menu_start_graverobbing,M7,pending
-menus,menu_start_sellmusic,M7,pending
-menus,menu_start_mummershow,M7,pending
-menus,menu_start_sleuthing,M7,pending
-menus,menu_start_eunuchescort,M7,pending
-menus,menu_start_courtesanescort,M7,pending
-menus,menu_start_sellsnakeoil,M7,pending
-menus,menu_start_pickpockets,M7,pending
-menus,menu_start_domestic,M7,pending
-menus,menu_start_tonsorial,M7,pending
-menus,menu_start_armory,M7,pending
-menus,menu_start_tinkering,M7,pending
-menus,menu_tell_fortunes,M7,pending
-menus,menu_checktime,M7,pending
-menus,menu_town_infestation,M7,pending
-menus,menu_town_rathunt,M7,pending
-menus,menu_infection,M7,pending
-menus,menu_remission,M7,pending
-menus,menu_player_earns_phoenixfire,M7,pending
-menus,menu_player_earns_antihero,M7,pending
-menus,menu_player_earns_avatar,M7,pending
-menus,menu_player_earns_betterscavenging,M7,pending
-menus,menu_player_earns_medusahead,M7,pending
-menus,menu_player_earns_death,M7,pending
-menus,menu_player_earns_ghost,M7,pending
-menus,menu_player_earns_ghost_suicide,M7,pending
-menus,menu_player_is_plagued,M7,pending
-menus,menu_player_earns_ghoul,M7,pending
-menus,menu_player_cures_vampire,M7,pending
-menus,menu_player_cures_werewolf,M7,pending
-menus,menu_player_is_blinded,M7,pending
-menus,menu_player_earns_unicorn,M7,pending
-menus,menu_player_earns_birthday,M7,pending
-menus,menu_player_earns_birthday_ghost,M7,pending
-menus,menu_player_addiction_benefits_first_time,M7,pending
-menus,menu_player_addiction_woes_first_time,M7,pending
-menus,menu_player_addiction_benefits_backonthehorse,M7,pending
-menus,menu_behemothborn,M7,pending
-menus,menu_infectchrysalis,M7,pending
-menus,menu_askmetatron,M7,pending
-menus,menu_askmetatron1,M7,pending
-menus,menu_askmetatron2,M7,pending
-menus,menu_readbones,M7,pending
-menus,menu_readbones1,M7,pending
-menus,menu_goodbone1,M7,pending
-menus,menu_goodbone2,M7,pending
-menus,menu_goodbone3,M7,pending
-menus,menu_goodbone4,M7,pending
-menus,menu_goodbone5,M7,pending
-menus,menu_goodbone6,M7,pending
-menus,menu_goodbone7,M7,pending
-menus,menu_goodbone8,M7,pending
-menus,menu_goodbone9,M7,pending
-menus,menu_goodbone10,M7,pending
-menus,menu_goodbone11,M7,pending
-menus,menu_goodbone12,M7,pending
-menus,menu_goodbone13,M7,pending
-menus,menu_goodbone14,M7,pending
-menus,menu_goodbone15,M7,pending
-menus,menu_goodbone16,M7,pending
-menus,menu_goodbone17,M7,pending
-menus,menu_goodbone18,M7,pending
-menus,menu_goodbone19,M7,pending
-menus,menu_goodbone20,M7,pending
-menus,menu_badbone,M7,pending
-menus,menu_badbone1,M7,pending
-menus,menu_badbone2,M7,pending
-menus,menu_badbone3,M7,pending
-menus,menu_badbone4,M7,pending
-menus,menu_badbone5,M7,pending
-menus,menu_badbone6,M7,pending
-menus,menu_badbone7,M7,pending
-menus,menu_badbone8,M7,pending
-menus,menu_badbone9,M7,pending
-menus,menu_badbone10,M7,pending
-menus,menu_badbone11,M7,pending
-menus,menu_badbone12,M7,pending
-menus,menu_badbone13,M7,pending
-menus,menu_badbone14,M7,pending
-menus,menu_badbone15,M7,pending
-menus,menu_badbone16,M7,pending
-menus,menu_badbone17,M7,pending
-menus,menu_badbone18,M7,pending
-menus,menu_badbone19,M7,pending
-menus,menu_badbone20,M7,pending
-menus,menu_changeling_ritual,M7,pending
-menus,menu_changeling_ritual2,M7,pending
-menus,menu_changeling_ritualruined_shovelburnedearly,M7,pending
-menus,menu_changeling_ritualgood_ironbar,M7,pending
-menus,menu_changeling_ritualruined_ironcageearly,M7,pending
-menus,menu_changeling_ritualgood_shovelburned,M7,pending
-menus,menu_changeling_ritualgood_ironcage,M7,pending
-menus,menu_self_exorcism,M7,pending
-menus,menu_self_exorcism2,M7,pending
-menus,menu_self_exorcist_total_success,M7,pending
-menus,menu_self_exorcist_failure_playerdead,M7,pending
-menus,menu_tarot_reader_exorcism1,M7,pending
-menus,menu_tarot_exorcism2,M7,pending
-menus,menu_exorcist_total_success,M7,pending
-menus,menu_exorcist_success_switch,M7,pending
-menus,menu_exorcist_success_mopsusdead,M7,pending
-menus,menu_exorcist_failure_mopsusdead,M7,pending
-menus,menu_exorcist_failure_playerdead,M7,pending
-menus,menu_exorcist_failure_bothdead,M7,pending
-menus,menu_tarot_reader,M7,pending
-menus,menu_kafe_reader,M7,pending
-menus,menu_tarot_reader1,M7,pending
-menus,menu_fool_past,M7,pending
-menus,menu_foolreverse_past,M7,pending
-menus,menu_magician_past,M7,pending
-menus,menu_magicianreverse_past,M7,pending
-menus,menu_highpriestess_past,M7,pending
-menus,menu_highpriestessreverse_past,M7,pending
-menus,menu_empress_past,M7,pending
-menus,menu_empressreverse_past,M7,pending
-menus,menu_emperor_past,M7,pending
-menus,menu_emperorreverse_past,M7,pending
-menus,menu_heirophant_past,M7,pending
-menus,menu_heirophantreverse_past,M7,pending
-menus,menu_lovers_past,M7,pending
-menus,menu_loversreverse_past,M7,pending
-menus,menu_chariot_past,M7,pending
-menus,menu_chariotreverse_past,M7,pending
-menus,menu_adjustment_past,M7,pending
-menus,menu_adjustmentreverse_past,M7,pending
-menus,menu_hermit_past,M7,pending
-menus,menu_hermitreverse_past,M7,pending
-menus,menu_wheeloffortune_past,M7,pending
-menus,menu_wheeloffortunereverse_past,M7,pending
-menus,menu_passion_past,M7,pending
-menus,menu_passionreverse_past,M7,pending
-menus,menu_hangedman_past,M7,pending
-menus,menu_hangedmanreverse_past,M7,pending
-menus,menu_death_past,M7,pending
-menus,menu_deathreverse_past,M7,pending
-menus,menu_art_past,M7,pending
-menus,menu_artreverse_past,M7,pending
-menus,menu_devil_past,M7,pending
-menus,menu_devilreverse_past,M7,pending
-menus,menu_tower_past,M7,pending
-menus,menu_towerreverse_past,M7,pending
-menus,menu_star_past,M7,pending
-menus,menu_starreverse_past,M7,pending
-menus,menu_moon_past,M7,pending
-menus,menu_moonreverse_past,M7,pending
-menus,menu_sun_past,M7,pending
-menus,menu_sunreverse_past,M7,pending
-menus,menu_aeon_past,M7,pending
-menus,menu_aeonreverse_past,M7,pending
-menus,menu_universe_past,M7,pending
-menus,menu_universereverse_past,M7,pending
-menus,menu_tarot_reader2,M7,pending
-menus,menu_fool_present,M7,pending
-menus,menu_foolreverse_present,M7,pending
-menus,menu_magician_present,M7,pending
-menus,menu_magicianreverse_present,M7,pending
-menus,menu_highpriestess_present,M7,pending
-menus,menu_highpriestessreverse_present,M7,pending
-menus,menu_empress_present,M7,pending
-menus,menu_empressreverse_present,M7,pending
-menus,menu_emperor_present,M7,pending
-menus,menu_emperorreverse_present,M7,pending
-menus,menu_heirophant_present,M7,pending
-menus,menu_heirophantreverse_present,M7,pending
-menus,menu_lovers_present,M7,pending
-menus,menu_loversreverse_present,M7,pending
-menus,menu_chariot_present,M7,pending
-menus,menu_chariotreverse_present,M7,pending
-menus,menu_adjustment_present,M7,pending
-menus,menu_adjustmentreverse_present,M7,pending
-menus,menu_hermit_present,M7,pending
-menus,menu_hermitreverse_present,M7,pending
-menus,menu_wheeloffortune_present,M7,pending
-menus,menu_wheeloffortunereverse_present,M7,pending
-menus,menu_passion_present,M7,pending
-menus,menu_passionreverse_present,M7,pending
-menus,menu_hangedman_present,M7,pending
-menus,menu_hangedmanreverse_present,M7,pending
-menus,menu_death_present,M7,pending
-menus,menu_deathreverse_present,M7,pending
-menus,menu_art_present,M7,pending
-menus,menu_artreverse_present,M7,pending
-menus,menu_devil_present,M7,pending
-menus,menu_devilreverse_present,M7,pending
-menus,menu_tower_present,M7,pending
-menus,menu_towerreverse_present,M7,pending
-menus,menu_star_present,M7,pending
-menus,menu_starreverse_present,M7,pending
-menus,menu_moon_present,M7,pending
-menus,menu_moonreverse_present,M7,pending
-menus,menu_sun_present,M7,pending
-menus,menu_sunreverse_present,M7,pending
-menus,menu_aeon_present,M7,pending
-menus,menu_aeonreverse_present,M7,pending
-menus,menu_universe_present,M7,pending
-menus,menu_universereverse_present,M7,pending
-menus,menu_tarot_reader3,M7,pending
-menus,menu_fool_future,M7,pending
-menus,menu_foolreverse_future,M7,pending
-menus,menu_magician_future,M7,pending
-menus,menu_magicianreverse_future,M7,pending
-menus,menu_highpriestess_future,M7,pending
-menus,menu_highpriestessreverse_future,M7,pending
-menus,menu_empress_future,M7,pending
-menus,menu_empressreverse_future,M7,pending
-menus,menu_emperor_future,M7,pending
-menus,menu_emperorreverse_future,M7,pending
-menus,menu_heirophant_future,M7,pending
-menus,menu_heirophantreverse_future,M7,pending
-menus,menu_lovers_future,M7,pending
-menus,menu_loversreverse_future,M7,pending
-menus,menu_chariot_future,M7,pending
-menus,menu_chariotreverse_future,M7,pending
-menus,menu_adjustment_future,M7,pending
-menus,menu_adjustmentreverse_future,M7,pending
-menus,menu_hermit_future,M7,pending
-menus,menu_hermitreverse_future,M7,pending
-menus,menu_wheeloffortune_future,M7,pending
-menus,menu_wheeloffortunereverse_future,M7,pending
-menus,menu_passion_future,M7,pending
-menus,menu_passionreverse_future,M7,pending
-menus,menu_hangedman_future,M7,pending
-menus,menu_hangedmanreverse_future,M7,pending
-menus,menu_death_future,M7,pending
-menus,menu_deathreverse_future,M7,pending
-menus,menu_art_future,M7,pending
-menus,menu_artreverse_future,M7,pending
-menus,menu_devil_future,M7,pending
-menus,menu_devilreverse_future,M7,pending
-menus,menu_tower_future,M7,pending
-menus,menu_towerreverse_future,M7,pending
-menus,menu_star_future,M7,pending
-menus,menu_starreverse_future,M7,pending
-menus,menu_moon_future,M7,pending
-menus,menu_moonreverse_future,M7,pending
-menus,menu_sun_future,M7,pending
-menus,menu_sunreverse_future,M7,pending
-menus,menu_aeon_future,M7,pending
-menus,menu_aeonreverse_future,M7,pending
-menus,menu_universe_future,M7,pending
-menus,menu_universereverse_future,M7,pending
-menus,menu_village_action_heartbearer,M7,pending
-menus,menu_make_heartbearer,M7,pending
-menus,menu_heartbearer_first_success,M7,pending
-menus,menu_heartbearer_first_failure,M7,pending
-menus,menu_heartbearer_second_success,M7,pending
-menus,menu_heartbearer_second_failure,M7,pending
-menus,menu_village_action_meatpies,M7,pending
-menus,menu_village_action_venisonpie,M7,pending
-menus,menu_village_action_rawfishpie,M7,pending
-menus,menu_village_action_smokedfishpie,M7,pending
-menus,menu_village_action_driedmeatpie,M7,pending
-menus,menu_village_action_beefpie,M7,pending
-menus,menu_village_action_porkpie,M7,pending
-menus,menu_village_action_chickenpie,M7,pending
-menus,menu_village_action_sausagepie,M7,pending
-menus,menu_village_action_fleshpie,M7,pending
-menus,menu_village_action_smeltblood0,M7,pending
-menus,menu_village_action_smeltblood1,M7,pending
-menus,menu_village_action_smeltblood2,M7,pending
-menus,menu_village_action_smeltblood3,M7,pending
-menus,menu_village_action_smeltblood4,M7,pending
-menus,menu_village_action_smeltblood5,M7,pending
-menus,menu_village_action_bloodsword_continue,M7,pending
-menus,menu_village_action_smeltblood_continue,M7,pending
-menus,menu_village_action_smeltblood_continue_five,M7,pending
-menus,menu_village_action_smeltblood_continue_ten,M7,pending
-menus,menu_village_action_smeltblood_continue_twenty,M7,pending
-menus,menu_village_action_read_farmersalmanac,M7,pending
-menus,menu_village_action_farmersalmanac_gather,M7,pending
-menus,menu_village_action_millingflour,M7,pending
-menus,menu_village_action_millingflour_continue,M7,pending
-menus,menu_village_action_cheesemaking,M7,pending
-menus,menu_village_action_cheesemaking_continue,M7,pending
-menus,menu_village_action_churningbutter,M7,pending
-menus,menu_village_action_churningbutter_continue,M7,pending
-menus,menu_village_action_breadmaking,M7,pending
-menus,menu_village_action_breadmaking_continue,M7,pending
-menus,menu_village_action_breadmaking_continue_baker,M7,pending
-menus,menu_village_action_dryingmeat,M7,pending
-menus,menu_village_action_dryingmeat_continue,M7,pending
-menus,menu_village_action_dryingvenison_continue,M7,pending
-menus,menu_village_action_dryingflesh_continue,M7,pending
-menus,menu_village_action_sausagemaking,M7,pending
-menus,menu_village_action_sausagemaking_continue,M7,pending
-menus,menu_village_action_sausagemakingchicken_continue,M7,pending
-menus,menu_village_action_sausagemakingflesh_continue,M7,pending
-menus,menu_village_action_alemaking,M7,pending
-menus,menu_village_action_alemaking_continue,M7,pending
-menus,menu_village_action_alemaking_continue_bottler,M7,pending
-menus,menu_village_action_winemaking,M7,pending
-menus,menu_village_action_winemaking_continue,M7,pending
-menus,menu_village_action_winemaking_continue_bottler,M7,pending
-menus,menu_village_action_processing,M7,pending
-menus,menu_village_action_processing_continue,M7,pending
-menus,menu_village_action_processing_continue_five,M7,pending
-menus,menu_village_action_processing_continue_butcher,M7,pending
-menus,menu_village_action_processing_continue_butcher_five,M7,pending
-menus,menu_village_action_processing_horse_continue,M7,pending
-menus,menu_village_action_processing_horse_continue_five,M7,pending
-menus,menu_village_action_processing_horse_continue_butcher,M7,pending
-menus,menu_village_action_processing_horse_continue_butcher_five,M7,pending
-menus,menu_village_action_spicemaking,M7,pending
-menus,menu_village_action_spicemaking_continue,M7,pending
-menus,menu_village_action_spicemaking_continue_five,M7,pending
-menus,menu_village_action_nog,M7,pending
-menus,menu_village_action_nog_continue,M7,pending
-menus,menu_village_action_nog_continue_five,M7,pending
-menus,menu_village_action_nog_continue_bottler,M7,pending
-menus,menu_village_action_nog_continue_bottler_five,M7,pending
-menus,menu_village_action_glogg,M7,pending
-menus,menu_village_action_glogg_continue,M7,pending
-menus,menu_village_action_glogg_continue_five,M7,pending
-menus,menu_village_action_glogg_continue_bottler,M7,pending
-menus,menu_village_action_glogg_continue_bottler_five,M7,pending
-menus,menu_village_action_bloodpudding,M7,pending
-menus,menu_village_action_bloodpudding_continue,M7,pending
-menus,menu_village_action_bloodpudding_continue_five,M7,pending
-menus,menu_village_action_bloodpudding_continue_baker,M7,pending
-menus,menu_village_action_bloodpudding_continue_baker_five,M7,pending
-menus,menu_village_action_read_craftsmansalmanac,M7,pending
-menus,menu_village_action_craftsmansalmanac_gather,M7,pending
-menus,menu_village_action_candlemaking,M7,pending
-menus,menu_village_action_candlemaking_continue,M7,pending
-menus,menu_village_action_candlemaking_continue_chandler,M7,pending
-menus,menu_village_action_firingpottery,M7,pending
-menus,menu_village_action_firingpottery_continue,M7,pending
-menus,menu_village_action_weavinglinen,M7,pending
-menus,menu_village_action_weavinglinen_continue,M7,pending
-menus,menu_village_action_weavinglinen_continue_tailor,M7,pending
-menus,menu_village_action_spinningvelvet,M7,pending
-menus,menu_village_action_spinningvelvet_continue,M7,pending
-menus,menu_village_action_spinningvelvet_continue_tailor,M7,pending
-menus,menu_village_action_toolmaking,M7,pending
-menus,menu_village_action_toolmaking_continue,M7,pending
-menus,menu_village_action_trapmaking,M7,pending
-menus,menu_village_action_trapmaking_continue,M7,pending
-menus,menu_village_action_sicklemaking,M7,pending
-menus,menu_village_action_sicklemaking_continue,M7,pending
-menus,menu_village_action_hayforkmaking,M7,pending
-menus,menu_village_action_hayforkmaking_continue,M7,pending
-menus,menu_village_action_spadeshovelmaking,M7,pending
-menus,menu_village_action_spadeshovelmaking_continue,M7,pending
-menus,menu_village_action_grainscythemaking,M7,pending
-menus,menu_village_action_grainscythemaking_continue,M7,pending
-menus,menu_village_action_meatgrindermaking,M7,pending
-menus,menu_village_action_meatgrindermaking_continue,M7,pending
-menus,menu_village_action_fishing,M7,pending
-menus,menu_village_action_fishing_gather,M7,pending
-menus,menu_village_action_smokingfish,M7,pending
-menus,menu_village_action_smokingfish_continue,M7,pending
-menus,menu_village_action_smokingfish_continue_five,M7,pending
-menus,menu_village_action_smokingfish_continue_ten_steppe_child,M7,pending
-menus,menu_whaledone,M7,pending
-menus,menu_camp_action_meditation,M7,pending
-menus,menu_camp_action_read_manoutoftimepartone,M7,pending
-menus,menu_camp_action_manoutoftime_gather,M7,pending
-menus,menu_camp_action_manoutoftime_ect,M7,pending
-menus,menu_village_action_ectmaking_continue,M7,pending
-menus,menu_camp_action_read_malleuspartone,M7,pending
-menus,menu_camp_action_malleus_gather,M7,pending
-menus,menu_camp_action_slayerhat,M7,pending
-menus,menu_camp_action_slayerhatmaking_continue,M7,pending
-menus,menu_camp_action_slayerarmor,M7,pending
-menus,menu_camp_action_slayerarmormaking_continue,M7,pending
-menus,menu_camp_action_slayergloves,M7,pending
-menus,menu_camp_action_slayerglovesmaking_continue,M7,pending
-menus,menu_camp_action_slayerboots,M7,pending
-menus,menu_camp_action_slayerbootsmaking_continue,M7,pending
-menus,menu_camp_action_slayercrossbow,M7,pending
-menus,menu_camp_action_slayercrossbowmaking_continue,M7,pending
-menus,menu_camp_action_slayersilverdarts,M7,pending
-menus,menu_camp_action_slayersilverdartsmaking_continue,M7,pending
-menus,menu_camp_action_slayersaltdarts,M7,pending
-menus,menu_camp_action_slayersaltdartsmaking_continue,M7,pending
-menus,menu_camp_action_munitions,M7,pending
-menus,menu_camp_action_munitionsmaking_continue,M7,pending
-menus,menu_camp_action_distilling,M7,pending
-menus,menu_camp_action_distilling_continue,M7,pending
-menus,menu_camp_action_read_oldcookbookpartone,M7,pending
-menus,menu_camp_action_read_oldcookbookparttwo,M7,pending
-menus,menu_camp_action_read_oldcookbookpartthree,M7,pending
-menus,menu_camp_action_oldcookbook_gather,M7,pending
-menus,menu_camp_action_throwingknives,M7,pending
-menus,menu_camp_action_throwingknivesmaking_continue,M7,pending
-menus,menu_camp_action_javelin,M7,pending
-menus,menu_camp_action_javelinmaking_continue,M7,pending
-menus,menu_camp_action_throwingaxes,M7,pending
-menus,menu_camp_action_throwingaxesmaking_continue,M7,pending
-menus,menu_camp_action_arrows,M7,pending
-menus,menu_camp_action_arrowsmaking_continue,M7,pending
-menus,menu_camp_action_arrowsmaking_continue_fletcher,M7,pending
-menus,menu_camp_action_huntingbow,M7,pending
-menus,menu_camp_action_huntingbowmaking_continue,M7,pending
-menus,menu_camp_action_bolts,M7,pending
-menus,menu_camp_action_boltsmaking_continue,M7,pending
-menus,menu_camp_action_huntingcrossbow,M7,pending
-menus,menu_camp_action_huntingcrossbowmaking_continue,M7,pending
-menus,menu_camp_action_cartridges,M7,pending
-menus,menu_camp_action_cartridgesmaking_continue,M7,pending
-menus,menu_camp_action_flintlockpistol,M7,pending
-menus,menu_camp_action_flintlockpistolmaking_continue,M7,pending
-menus,menu_camp_action_woodenshield,M7,pending
-menus,menu_camp_action_woodenshieldmaking_continue,M7,pending
-menus,menu_camp_action_furcoveredshield,M7,pending
-menus,menu_camp_action_furcoveredshieldmaking_continue,M7,pending
-menus,menu_camp_action_steelshield,M7,pending
-menus,menu_camp_action_steelshieldmaking_continue,M7,pending
-menus,menu_camp_action_knife,M7,pending
-menus,menu_camp_action_knifemaking_continue,M7,pending
-menus,menu_camp_action_club,M7,pending
-menus,menu_camp_action_clubmaking_continue,M7,pending
-menus,menu_camp_action_wingedmace,M7,pending
-menus,menu_camp_action_wingedmacemaking_continue,M7,pending
-menus,menu_camp_action_hatchet,M7,pending
-menus,menu_camp_action_hatchetmaking_continue,M7,pending
-menus,menu_camp_action_falchion,M7,pending
-menus,menu_camp_action_falchionmaking_continue,M7,pending
-menus,menu_camp_action_maul,M7,pending
-menus,menu_camp_action_maulmaking_continue,M7,pending
-menus,menu_camp_action_axe,M7,pending
-menus,menu_camp_action_axemaking_continue,M7,pending
-menus,menu_camp_action_bastardsword,M7,pending
-menus,menu_camp_action_bastardswordmaking_continue,M7,pending
-menus,menu_camp_action_staff,M7,pending
-menus,menu_camp_action_staffmaking_continue,M7,pending
-menus,menu_camp_action_quarterstaff,M7,pending
-menus,menu_camp_action_quarterstaffmaking_continue,M7,pending
-menus,menu_camp_action_shortenedspear,M7,pending
-menus,menu_camp_action_shortenedspearmaking_continue,M7,pending
-menus,menu_camp_action_spear,M7,pending
-menus,menu_camp_action_spearmaking_continue,M7,pending
-menus,menu_camp_action_glaive,M7,pending
-menus,menu_camp_action_glaivemaking_continue,M7,pending
-menus,menu_camp_action_headcloth,M7,pending
-menus,menu_camp_action_headclothmaking_continue,M7,pending
-menus,menu_camp_action_felthat,M7,pending
-menus,menu_camp_action_felthatmaking_continue,M7,pending
-menus,menu_camp_action_furhat,M7,pending
-menus,menu_camp_action_furhatmaking_continue,M7,pending
-menus,menu_camp_action_leathercap,M7,pending
-menus,menu_camp_action_leathercapmaking_continue,M7,pending
-menus,menu_camp_action_shirt,M7,pending
-menus,menu_camp_action_shirtmaking_continue,M7,pending
-menus,menu_camp_action_rawhidecoat,M7,pending
-menus,menu_camp_action_rawhidecoatmaking_continue,M7,pending
-menus,menu_camp_action_furcoat,M7,pending
-menus,menu_camp_action_furcoatmaking_continue,M7,pending
-menus,menu_camp_action_leatherjerkin,M7,pending
-menus,menu_camp_action_leatherjerkinmaking_continue,M7,pending
-menus,menu_camp_action_wrappingboots,M7,pending
-menus,menu_camp_action_wrappingbootsmaking_continue,M7,pending
-menus,menu_camp_action_hideboots,M7,pending
-menus,menu_camp_action_hidebootsmaking_continue,M7,pending
-menus,menu_camp_action_nomadboots,M7,pending
-menus,menu_camp_action_nomadbootsmaking_continue,M7,pending
-menus,menu_camp_action_leatherboots,M7,pending
-menus,menu_camp_action_leatherbootsmaking_continue,M7,pending
-menus,menu_camp_action_leathergloves,M7,pending
-menus,menu_camp_action_leatherglovesmaking_continue,M7,pending
-menus,menu_camp_action_woodlore,M7,pending
-menus,menu_camp_action_woodlore_ghost,M7,pending
-menus,menu_camp_action_woodlore_gather,M7,pending
-menus,menu_camp_action_practiceshield,M7,pending
-menus,menu_camp_action_practiceshieldmaking_continue,M7,pending
-menus,menu_camp_action_ghostwoodshieldmaking_continue,M7,pending
-menus,menu_camp_action_practicesword,M7,pending
-menus,menu_camp_action_practiceswordmaking_continue,M7,pending
-menus,menu_camp_action_ghostwoodswordmaking_continue,M7,pending
-menus,menu_camp_action_heavypracticesword,M7,pending
-menus,menu_camp_action_heavypracticeswordmaking_continue,M7,pending
-menus,menu_camp_action_heavyghostwoodswordmaking_continue,M7,pending
-menus,menu_camp_action_practiceaxe,M7,pending
-menus,menu_camp_action_practiceaxemaking_continue,M7,pending
-menus,menu_camp_action_ghostwoodaxemaking_continue,M7,pending
-menus,menu_camp_action_practicestaff,M7,pending
-menus,menu_camp_action_practicestaffmaking_continue,M7,pending
-menus,menu_camp_action_ghostwoodstaffmaking_continue,M7,pending
-menus,menu_camp_action_practicelance,M7,pending
-menus,menu_camp_action_practicelancemaking_continue,M7,pending
-menus,menu_camp_action_ghostwoodlancemaking_continue,M7,pending
-menus,menu_camp_action_practicejavelin,M7,pending
-menus,menu_camp_action_practicejavelinmaking_continue,M7,pending
-menus,menu_camp_action_ghostwoodjavelinmaking_continue,M7,pending
-menus,menu_camp_action_practicearrows,M7,pending
-menus,menu_camp_action_practicearrowmaking_continue,M7,pending
-menus,menu_camp_action_practicearrowmaking_continue_fletcher,M7,pending
-menus,menu_camp_action_ghostwoodarrowmaking_continue,M7,pending
-menus,menu_camp_action_ghostwoodarrowmaking_continue_fletcher,M7,pending
-menus,menu_camp_action_practicebow,M7,pending
-menus,menu_camp_action_practicebowmaking_continue,M7,pending
-menus,menu_camp_action_ghostwoodbowmaking_continue,M7,pending
-menus,menu_camp_action_practicebolts,M7,pending
-menus,menu_camp_action_practiceboltmaking_continue,M7,pending
-menus,menu_camp_action_ghostwoodboltmaking_continue,M7,pending
-menus,menu_camp_action_practicecrossbow,M7,pending
-menus,menu_camp_action_practicecrossbowmaking_continue,M7,pending
-menus,menu_camp_action_ghostwoodcrossbowmaking_continue,M7,pending
-menus,menu_thirteen_start,M7,pending
-menus,menu_thirteen13goodfortune,M7,pending
-menus,menu_thirteenloadeddicecaught,M7,pending
-menus,menu_thirteen13youlose,M7,pending
-menus,menu_thirteen14win,M7,pending
-menus,menu_thirteen14push,M7,pending
-menus,menu_thirteen15win,M7,pending
-menus,menu_thirteen15push,M7,pending
-menus,menu_thirteen16win,M7,pending
-menus,menu_thirteen16push,M7,pending
-menus,menu_thirteen17win,M7,pending
-menus,menu_thirteen17push,M7,pending
-menus,menu_thirteen18win,M7,pending
-menus,menu_thirteen18push,M7,pending
-menus,menu_notepersephone,M7,pending
-menus,menu_notemallows,M7,pending
-menus,menu_necropolis,M7,pending
-menus,menu_ramundead,M7,pending
-menus,menu_poppet1,M7,pending
-menus,menu_poppet2,M7,pending
-menus,menu_poppet3,M7,pending
-menus,menu_poppet4,M7,pending
-menus,menu_poppet5,M7,pending
-menus,menu_wheat_to_gold,M7,pending
-menus,menu_camp_action_wheat_to_gold_continue,M7,pending
-menus,menu_camp_action_wheat_to_gold_continue_five,M7,pending
-menus,menu_make_adamas,M7,pending
-menus,menu_make_adamas_continue,M7,pending
-menus,menu_make_sappercharges,M7,pending
-menus,menu_make_sappercharges_continue,M7,pending
-menus,menu_bulletchooser,M7,pending
-menus,menu_cardchooser,M7,pending
-menus,menu_cardchooser2,M7,pending
-menus,menu_AceOfClubs,M7,pending
-menus,menu_TwoOfClubs,M7,pending
-menus,menu_ThreeOfClubs,M7,pending
-menus,menu_FourOfClubs,M7,pending
-menus,menu_FiveOfClubs,M7,pending
-menus,menu_SixOfClubs,M7,pending
-menus,menu_SevenOfClubs,M7,pending
-menus,menu_EightOfClubs,M7,pending
-menus,menu_NineOfClubs,M7,pending
-menus,menu_TenOfClubs,M7,pending
-menus,menu_JackOfClubs,M7,pending
-menus,menu_QueenOfClubs,M7,pending
-menus,menu_KingOfClubs,M7,pending
-menus,menu_AceOfHearts,M7,pending
-menus,menu_TwoOfHearts,M7,pending
-menus,menu_ThreeOfHearts,M7,pending
-menus,menu_FourOfHearts,M7,pending
-menus,menu_FiveOfHearts,M7,pending
-menus,menu_SixOfHearts,M7,pending
-menus,menu_SevenOfHearts,M7,pending
-menus,menu_EightOfHearts,M7,pending
-menus,menu_NineOfHearts,M7,pending
-menus,menu_TenOfHearts,M7,pending
-menus,menu_JackOfHearts,M7,pending
-menus,menu_QueenOfHearts,M7,pending
-menus,menu_KingOfHearts,M7,pending
-menus,menu_AceOfDiamonds,M7,pending
-menus,menu_TwoOfDiamonds,M7,pending
-menus,menu_ThreeOfDiamonds,M7,pending
-menus,menu_FourOfDiamonds,M7,pending
-menus,menu_FiveOfDiamonds,M7,pending
-menus,menu_SixOfDiamonds,M7,pending
-menus,menu_SevenOfDiamonds,M7,pending
-menus,menu_EightOfDiamonds,M7,pending
-menus,menu_NineOfDiamonds,M7,pending
-menus,menu_TenOfDiamonds,M7,pending
-menus,menu_JackOfDiamonds,M7,pending
-menus,menu_QueenOfDiamonds,M7,pending
-menus,menu_KingOfDiamonds,M7,pending
-menus,menu_AceOfSpades,M7,pending
-menus,menu_TwoOfSpades,M7,pending
-menus,menu_ThreeOfSpades,M7,pending
-menus,menu_FourOfSpades,M7,pending
-menus,menu_FiveOfSpades,M7,pending
-menus,menu_SixOfSpades,M7,pending
-menus,menu_SevenOfSpades,M7,pending
-menus,menu_JokerColor,M7,pending
-menus,menu_JokerMono,M7,pending
-menus,menu_EndCard,M7,pending
-menus,menu_WinCard,M7,pending
-menus,menu_SoulWin,M7,pending
-menus,menu_SoulLoss,M7,pending
-menus,menu_StoneWinBoth,M7,pending
-menus,menu_StoneLossMeph,M7,pending
-menus,menu_StoneWinMeph,M7,pending
-menus,menu_StoneLossPlayer,M7,pending
-menus,menu_cubenumbers1,M7,pending
-menus,menu_madnessnightmare,M7,pending
-menus,menu_fairyrealm,M7,pending
-menus,menu_whalebelly,M7,pending
-menus,menu_spirit_center_dull,M7,pending
-menus,menu_spirit_center_glowing,M7,pending
-menus,menu_spirit_center_bright,M7,pending
-menus,menu_spirit_center_found,M7,pending
-menus,menu_spirit_center_mist,M7,pending
-menus,menu_spirit_center_orbs,M7,pending
-menus,menu_spirit_center_figure,M7,pending
-menus,menu_spirit_center_contact,M7,pending
-menus,menu_fallen_travel,M7,pending
-menus,menu_fallen_culture1,M7,pending
-menus,menu_fallen_culture2,M7,pending
-menus,menu_fallen_culture3,M7,pending
-menus,menu_fallen_culture4,M7,pending
-menus,menu_fallen_culture5,M7,pending
-menus,menu_fallen_close,M7,pending
-menus,menu_fallen_found,M7,pending
-menus,menu_heavy_metal_dull,M7,pending
-menus,menu_heavy_metal_glowing,M7,pending
-menus,menu_heavy_metal_bright,M7,pending
-menus,menu_heavy_metal_found,M7,pending
-menus,menu_defeated_graeae,M7,pending
-menus,menu_defeated_izanagi,M7,pending
-menus,menu_pothinusdead,M7,pending
-menus,menu_revoltnow,M7,pending
-menus,menu_pothinus_sell_prisoners,M7,pending
-menus,menu_stalking,M7,pending
-menus,menu_stalknow,M7,pending
-menus,menu_stalking_killtwo,M7,pending
-menus,menu_stalking_killone,M7,pending
-menus,menu_stalking_miss,M7,pending
-menus,menu_stalking_attacked,M7,pending
-menus,menu_hunting,M7,pending
-menus,menu_huntnow,M7,pending
-menus,menu_hunting_killtwo,M7,pending
-menus,menu_hunting_killone,M7,pending
-menus,menu_hunting_miss,M7,pending
-menus,menu_hunting_attacked,M7,pending
-menus,menu_robinwin,M7,pending
-menus,menu_robinrushghost,M7,pending
-menus,menu_robinrush,M7,pending
-menus,menu_alandistract,M7,pending
-menus,menu_playerdistract2,M7,pending
-menus,menu_playerdistract,M7,pending
-menus,menu_boatsuccess,M7,pending
-menus,menu_boatcapsize,M7,pending
-menus,menu_boatcircesaves,M7,pending
-menus,menu_sascredits,M7,pending
-menus,menu_start_incarceration1,M7,pending
-menus,menu_start_incarceration2,M7,pending
-menus,menu_start_incarceration3,M7,pending
-menus,menu_start_incarceration4,M7,pending
-menus,menu_incarceration_mining,M7,pending
-menus,menu_incarceration_escape,M7,pending
-menus,menu_incarceration_almost,M7,pending
-menus,menu_incarceration_there,M7,pending
-menus,menu_make_looters,M7,pending
-menus,menu_convictexecution1,M7,pending
-menus,menu_convictexecution2,M7,pending
-menus,menu_convictexecution3,M7,pending
-menus,menu_convictexecution4,M7,pending
-menus,menu_convictexecution5,M7,pending
-menus,menu_convictexecution6,M7,pending
+menus,menu_custom_battle_2,M7,ported (M7c)
+menus,menu_start_character_1b,M7,ported (M7c)
+menus,menu_start_character_2b,M7,ported (M7c)
+menus,menu_start_character_3b,M7,ported (M7c)
+menus,menu_start_character_4b,M7,ported (M7c)
+menus,menu_choose_skill2,M7,ported (M7c)
+menus,menu_camp_action_overflow,M7,ported (M7c)
+menus,menu_camp_action_overflow2,M7,ported (M7c)
+menus,menu_overflow_retrieve_fn,M7,ported (M7c)
+menus,menu_overflow_retrieve_fn_continue,M7,ported (M7c)
+menus,menu_overflow_retrieve_tm,M7,ported (M7c)
+menus,menu_overflow_retrieve_tm_continue,M7,ported (M7c)
+menus,menu_overflow_retrieve_un,M7,ported (M7c)
+menus,menu_overflow_retrieve_un_continue,M7,ported (M7c)
+menus,menu_overflow_retrieve_mc,M7,ported (M7c)
+menus,menu_overflow_retrieve_mc_continue,M7,ported (M7c)
+menus,menu_overflow_retrieve_ga,M7,ported (M7c)
+menus,menu_overflow_retrieve_ga_continue,M7,ported (M7c)
+menus,menu_overflow_retrieve_ta,M7,ported (M7c)
+menus,menu_overflow_retrieve_ta_continue,M7,ported (M7c)
+menus,menu_overflow_retrieve_vi,M7,ported (M7c)
+menus,menu_overflow_retrieve_vi_continue,M7,ported (M7c)
+menus,menu_overflow_retrieve_vif,M7,ported (M7c)
+menus,menu_overflow_retrieve_vif_continue,M7,ported (M7c)
+menus,menu_overflow_retrieve_wi,M7,ported (M7c)
+menus,menu_overflow_retrieve_wi_continue,M7,ported (M7c)
+menus,menu_overflow_retrieve_li,M7,ported (M7c)
+menus,menu_overflow_retrieve_li_continue,M7,ported (M7c)
+menus,menu_overflow_retrieve_hh,M7,ported (M7c)
+menus,menu_overflow_retrieve_hh_continue,M7,ported (M7c)
+menus,menu_overflow_retrieve_ah,M7,ported (M7c)
+menus,menu_overflow_retrieve_ah_continue,M7,ported (M7c)
+menus,menu_overflow_retrieve_bw,M7,ported (M7c)
+menus,menu_overflow_retrieve_bw_continue,M7,ported (M7c)
+menus,menu_overflow_retrieve_mh,M7,ported (M7c)
+menus,menu_overflow_retrieve_mh_continue,M7,ported (M7c)
+menus,menu_overflow_retrieve_gf,M7,ported (M7c)
+menus,menu_overflow_retrieve_gf_continue,M7,ported (M7c)
+menus,menu_overflow_retrieve_rv,M7,ported (M7c)
+menus,menu_overflow_retrieve_rv_continue,M7,ported (M7c)
+menus,menu_overflow_retrieve_gr,M7,ported (M7c)
+menus,menu_overflow_retrieve_gr_continue,M7,ported (M7c)
+menus,menu_overflow_retrieve_di,M7,ported (M7c)
+menus,menu_overflow_retrieve_di_continue,M7,ported (M7c)
+menus,menu_overflow_retrieve_vv,M7,ported (M7c)
+menus,menu_overflow_retrieve_vv_continue,M7,ported (M7c)
+menus,menu_overflow_retrieve_te,M7,ported (M7c)
+menus,menu_overflow_retrieve_te_continue,M7,ported (M7c)
+menus,menu_overflow_retrieve_gs,M7,ported (M7c)
+menus,menu_overflow_retrieve_gs_continue,M7,ported (M7c)
+menus,menu_overflow_retrieve_md,M7,ported (M7c)
+menus,menu_overflow_retrieve_md_continue,M7,ported (M7c)
+menus,menu_overflow_retrieve_is,M7,ported (M7c)
+menus,menu_overflow_retrieve_is_continue,M7,ported (M7c)
+menus,menu_overflow_retrieve_pf,M7,ported (M7c)
+menus,menu_overflow_retrieve_pf_continue,M7,ported (M7c)
+menus,menu_camp_action_read_necronomicon_nopledge,M7,ported (M7c)
+menus,menu_camp_action_read_necronomicon,M7,ported (M7c)
+menus,menu_camp_action_read_necronomicon2,M7,ported (M7c)
+menus,menu_camp_action_read_necronomicon3,M7,ported (M7c)
+menus,menu_camp_action_read_necronomicon4,M7,ported (M7c)
+menus,menu_camp_action_read_necronomicon5,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_patchwork,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_dismember,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_dismember_two,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_dismember_continue,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_dismember_continue_two,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_dismember_continue_three,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_dismember_continue_four,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_dismember_continue_five,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_dismember_continue_bloodbones,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_dismember_continue_brainheart,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_dismember_continue_blood,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_dismember_continue_blood_butcher,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_dismember_continue_eyes,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_dismember_continue_brain,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_dismember_continue_heart,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_dismember_continue_liver,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_dismember_continue_entrails,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_dismember_continue_skin,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_dismember_continue_bones,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_dismember_continue_flesh,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_dismember_continue_hands,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_dismember_continue_feet,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_dismember_continue_body,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_dismember_continue_head,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_make_ouijaboard,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_make_ouijaboard_continue,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_raise_zombie,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_raise_zombie_continue,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_raise_five_zombie_continue,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_raise_ten_zombie_continue,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_raise_twenty_zombie_continue,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_raise_deathhorse,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_raise_deathhorse_continue,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_make_bezoar,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_make_bezoar_continue,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_make_skindrum,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_make_skindrum_continue,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_make_handofglory,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_make_handofglory_continue,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_make_evileye,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_make_evileye_continue,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_make_pandorasbox,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_make_pandorasbox_continue,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_make_chains,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_make_chains_continue,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_make_poppet,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_make_poppet_continue,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_make_artillery,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_make_artillery_continue,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_make_shrunken,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_make_shrunken_continue,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_make_blackring,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_make_blackring_continue,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_make_dummy,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_make_dummy_continue,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_make_bonebread,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_make_bonebread_continue,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_make_bonebread_continue_baker,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_make_bonebread_continue_five,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_make_bonebread_continue_five_baker,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_make_philosopherstone,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_make_philosopherstone_continue,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_raise_burned,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_raise_burned_self_continue,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_raise_burned_selfb_continue,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_raise_burned_zombie_continue,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_raise_burned_zombie_continue_five,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_raise_burned_zombie_continue_ten,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_raise_burned_revenant_continue,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_raise_burned_revenant_continue_five,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_raise_burned_revenant_continue_ten,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_raise_burned_horror_continue,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_raise_burned_horror_continue_five,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_raise_burned_horror_continue_ten,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_raise_burned_abomination_continue,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_raise_burned_abomination_continue_five,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_raise_burned_abomination_continue_ten,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_raise_burnedhorse_continue,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_raise_burnedhorse_continue_five,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_raise_burnedhorse_continue_ten,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_raise_putrid,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_raise_putrid_self_continue,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_raise_putrid_selfb_continue,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_raise_putrid_zombie_continue,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_raise_putrid_zombie_continue_five,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_raise_putrid_zombie_continue_ten,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_raise_putrid_revenant_continue,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_raise_putrid_revenant_continue_five,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_raise_putrid_revenant_continue_ten,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_raise_putrid_horror_continue,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_raise_putrid_horror_continue_five,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_raise_putrid_horror_continue_ten,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_raise_putrid_abomination_continue,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_raise_putrid_abomination_continue_five,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_raise_putrid_abomination_continue_ten,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_raise_putridhorse_continue,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_raise_putridhorse_continue_five,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_raise_putridhorse_continue_ten,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_raise_preserved,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_raise_preserved_self_continue,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_raise_preserved_selfb_continue,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_raise_preserved_zombie_continue,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_raise_preserved_zombie_continue_five,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_raise_preserved_zombie_continue_ten,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_raise_preserved_revenant_continue,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_raise_preserved_revenant_continue_five,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_raise_preserved_revenant_continue_ten,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_raise_preserved_horror_continue,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_raise_preserved_horror_continue_five,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_raise_preserved_horror_continue_ten,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_raise_preserved_abomination_continue,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_raise_preserved_abomination_continue_five,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_raise_preserved_abomination_continue_ten,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_raise_preservedhorse_continue,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_raise_preservedhorse_continue_five,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_raise_preservedhorse_continue_ten,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_make_familiar,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_make_familiar_continue,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_make_bloodwine,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_make_bloodwine_continue,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_make_bloodwine_continue_bottler,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_make_bloodwine_continue_five,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_make_bloodwine_continue_five_bottler,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_make_gold,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_make_gold_continue,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_make_gold_continue_five,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_raise_demon,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_raise_demon_continue,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_raise_homunculus,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_raise_homunculus_continue,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_raise_golem,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_raise_golem_continue,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_raise_irongolem,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_raise_irongolem_continue,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_raise_goldgolem,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_raise_goldgolem_continue,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_raise_brollachan,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_raise_brollachan_continue,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_raise_keres,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_raise_keres_continue,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_raise_hellworm,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_raise_hellworm_continue,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_make_mumiyo,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_make_mumiyo_continue,M7,ported (M7c)
+menus,menu_camp_action_necronomicon_make_mumiyo_continue_five,M7,ported (M7c)
+menus,menu_camp_action_xstatus0,M7,ported (M7c)
+menus,menu_camp_action_xstatus1,M7,ported (M7c)
+menus,menu_camp_action_xstatus2,M7,ported (M7c)
+menus,menu_camp_action_xstatus3,M7,ported (M7c)
+menus,menu_camp_action_xstatus4,M7,ported (M7c)
+menus,menu_camp_action_xstatus5,M7,ported (M7c)
+menus,menu_camp_action_xstatus6,M7,ported (M7c)
+menus,menu_camp_action_xstatus0b,M7,ported (M7c)
+menus,menu_camp_action_xstatus1b,M7,ported (M7c)
+menus,menu_camp_action_xstatus2b,M7,ported (M7c)
+menus,menu_camp_action_xstatus3b,M7,ported (M7c)
+menus,menu_camp_action_xstatus4b,M7,ported (M7c)
+menus,menu_camp_action_xstatus5b,M7,ported (M7c)
+menus,menu_camp_action_xstatus6b,M7,ported (M7c)
+menus,menu_camp_action_xstatus0c,M7,ported (M7c)
+menus,menu_camp_action_xstatus1c,M7,ported (M7c)
+menus,menu_camp_action_xstatus2c,M7,ported (M7c)
+menus,menu_camp_action_xstatus3c,M7,ported (M7c)
+menus,menu_camp_action_xstatus4c,M7,ported (M7c)
+menus,menu_camp_action_xstatus5c,M7,ported (M7c)
+menus,menu_camp_action_xstatus6c,M7,ported (M7c)
+menus,menu_camp_action_plaguestatus0,M7,ported (M7c)
+menus,menu_camp_action_plaguestatus1,M7,ported (M7c)
+menus,menu_camp_action_plaguestatus2,M7,ported (M7c)
+menus,menu_camp_action_plaguestatus3,M7,ported (M7c)
+menus,menu_camp_action_plaguestatus4,M7,ported (M7c)
+menus,menu_camp_action_plaguestatus5,M7,ported (M7c)
+menus,menu_camp_action_plaguestatus6,M7,ported (M7c)
+menus,menu_camp_action_plaguestatus7,M7,ported (M7c)
+menus,menu_camp_action_plaguestatus8,M7,ported (M7c)
+menus,menu_camp_action_plaguestatus9,M7,ported (M7c)
+menus,menu_camp_action_plaguestatus10,M7,ported (M7c)
+menus,menu_corpsedecay1,M7,ported (M7c)
+menus,menu_corpsedecay2,M7,ported (M7c)
+menus,menu_corpsedecay3,M7,ported (M7c)
+menus,menu_corpsedecay4,M7,ported (M7c)
+menus,menu_corpsewife1,M7,ported (M7c)
+menus,menu_action_create_corpsewife1,M7,ported (M7c)
+menus,menu_corpsewife2,M7,ported (M7c)
+menus,menu_action_corpsewife2_view,M7,ported (M7c)
+menus,menu_action_corpsewife2_body,M7,ported (M7c)
+menus,menu_action_corpsewife2_body2,M7,ported (M7c)
+menus,menu_action_corpsewife2_image,M7,ported (M7c)
+menus,menu_action_corpsewife2_image2,M7,ported (M7c)
+menus,menu_action_corpsewife2_embrace,M7,ported (M7c)
+menus,menu_action_corpsewife2_embrace2,M7,ported (M7c)
+menus,menu_action_corpsewife2_step,M7,ported (M7c)
+menus,menu_action_corpsewife2_step2,M7,ported (M7c)
+menus,menu_action_corpsewife2_watch,M7,ported (M7c)
+menus,menu_action_corpsewife2_watch2,M7,ported (M7c)
+menus,menu_action_corpsewife2_composure,M7,ported (M7c)
+menus,menu_action_corpsewife2_composure2,M7,ported (M7c)
+menus,menu_action_corpsewife2_spirit,M7,ported (M7c)
+menus,menu_action_corpsewife2_spirit2,M7,ported (M7c)
+menus,menu_action_corpsewife2_mind,M7,ported (M7c)
+menus,menu_action_corpsewife2_mind2,M7,ported (M7c)
+menus,menu_action_corpsewife2_kiss,M7,ported (M7c)
+menus,menu_action_corpsewife2_kiss2,M7,ported (M7c)
+menus,menu_action_corpsewife2_soul,M7,ported (M7c)
+menus,menu_action_corpsewife2_soul2,M7,ported (M7c)
+menus,menu_action_corpsewife2_shape,M7,ported (M7c)
+menus,menu_action_corpsewife2_shape2,M7,ported (M7c)
+menus,menu_action_corpsewife2_scars,M7,ported (M7c)
+menus,menu_action_corpsewife2_scars2,M7,ported (M7c)
+menus,menu_action_corpsewife2_pieces,M7,ported (M7c)
+menus,menu_action_corpsewife2_pieces2,M7,ported (M7c)
+menus,menu_action_corpsewifeishtar_view,M7,ported (M7c)
+menus,menu_action_corpsewife2_discard,M7,ported (M7c)
+menus,menu_action_corpsewife2_discard2,M7,ported (M7c)
+menus,menu_familiarneeds1,M7,ported (M7c)
+menus,menu_familiarneeds2,M7,ported (M7c)
+menus,menu_familiarneeds3,M7,ported (M7c)
+menus,menu_familiarneeds4,M7,ported (M7c)
+menus,menu_familiarneeds5,M7,ported (M7c)
+menus,menu_familiarneeds6,M7,ported (M7c)
+menus,menu_familiardiesalittle,M7,ported (M7c)
+menus,menu_familiarstasis,M7,ported (M7c)
+menus,menu_familiarstasisrecover,M7,ported (M7c)
+menus,menu_familiardiesalot,M7,ported (M7c)
+menus,menu_familiarhealed,M7,ported (M7c)
+menus,menu_camp_action_familiar_menu_nothungry,M7,ported (M7c)
+menus,menu_camp_action_familiar_menu_hungry,M7,ported (M7c)
+menus,menu_camp_action_familiar_menu_blood,M7,ported (M7c)
+menus,menu_camp_action_familiar_menu_horsecorpse,M7,ported (M7c)
+menus,menu_camp_action_familiar_menu_poisoned,M7,ported (M7c)
+menus,menu_camp_action_familiar_menu_illness,M7,ported (M7c)
+menus,menu_camp_action_familiar_menu_necrotic,M7,ported (M7c)
+menus,menu_camp_action_familiar_menu_feeding,M7,ported (M7c)
+menus,menu_camp_action_familiar_menu_bloodfeeding,M7,ported (M7c)
+menus,menu_camp_action_familiar_menu_horsecorpsefeeding,M7,ported (M7c)
+menus,menu_camp_action_familiar_menu_poisonedfeeding_nog,M7,ported (M7c)
+menus,menu_camp_action_familiar_menu_poisonedfeeding,M7,ported (M7c)
+menus,menu_camp_action_familiar_menu_illnessfeeding_bloodwine,M7,ported (M7c)
+menus,menu_camp_action_familiar_menu_illnessfeeding,M7,ported (M7c)
+menus,menu_lovetumults,M7,ported (M7c)
+menus,menu_lovetemperance,M7,ported (M7c)
+menus,menu_lovesloth,M7,ported (M7c)
+menus,menu_loveenvy,M7,ported (M7c)
+menus,menu_lovegluttony,M7,ported (M7c)
+menus,menu_lovedelusion,M7,ported (M7c)
+menus,menu_lovegreed,M7,ported (M7c)
+menus,menu_lovelust,M7,ported (M7c)
+menus,menu_lovepride,M7,ported (M7c)
+menus,menu_lovewrath,M7,ported (M7c)
+menus,menu_lovetherise,M7,ported (M7c)
+menus,menu_lovethefall,M7,ported (M7c)
+menus,menu_camp_action_lover_killscasanovaharlot,M7,ported (M7c)
+menus,menu_camp_action_lover_apology,M7,ported (M7c)
+menus,menu_loveneeds1,M7,ported (M7c)
+menus,menu_camp_action_lover_nothing,M7,ported (M7c)
+menus,menu_loveneeds2,M7,ported (M7c)
+menus,menu_camp_action_lover_soil,M7,ported (M7c)
+menus,menu_loveneeds3,M7,ported (M7c)
+menus,menu_camp_action_lover_humancorpse,M7,ported (M7c)
+menus,menu_loveneeds4,M7,ported (M7c)
+menus,menu_camp_action_lover_horsecorpse,M7,ported (M7c)
+menus,menu_loveneeds5,M7,ported (M7c)
+menus,menu_camp_action_lover_wax,M7,ported (M7c)
+menus,menu_loveneeds6,M7,ported (M7c)
+menus,menu_camp_action_lover_clay,M7,ported (M7c)
+menus,menu_loveneeds7,M7,ported (M7c)
+menus,menu_camp_action_lover_candles,M7,ported (M7c)
+menus,menu_loveneeds8,M7,ported (M7c)
+menus,menu_camp_action_lover_flour,M7,ported (M7c)
+menus,menu_loveneeds9,M7,ported (M7c)
+menus,menu_camp_action_lover_pottery,M7,ported (M7c)
+menus,menu_loveneeds10,M7,ported (M7c)
+menus,menu_camp_action_lover_wool,M7,ported (M7c)
+menus,menu_loveneeds11,M7,ported (M7c)
+menus,menu_camp_action_lover_wood,M7,ported (M7c)
+menus,menu_loveneeds12,M7,ported (M7c)
+menus,menu_camp_action_lover_wine,M7,ported (M7c)
+menus,menu_loveneeds13,M7,ported (M7c)
+menus,menu_camp_action_lover_crystal,M7,ported (M7c)
+menus,menu_loveneeds14,M7,ported (M7c)
+menus,menu_camp_action_lover_necronomicon,M7,ported (M7c)
+menus,menu_loveneeds15,M7,ported (M7c)
+menus,menu_camp_action_lover_linen,M7,ported (M7c)
+menus,menu_loveneeds16,M7,ported (M7c)
+menus,menu_camp_action_lover_silver,M7,ported (M7c)
+menus,menu_loveneeds17,M7,ported (M7c)
+menus,menu_camp_action_lover_salt,M7,ported (M7c)
+menus,menu_loveneeds18,M7,ported (M7c)
+menus,menu_camp_action_lover_iron,M7,ported (M7c)
+menus,menu_loveneeds19,M7,ported (M7c)
+menus,menu_camp_action_lover_furs,M7,ported (M7c)
+menus,menu_loveneeds20,M7,ported (M7c)
+menus,menu_camp_action_lover_tools,M7,ported (M7c)
+menus,menu_loveneeds21,M7,ported (M7c)
+menus,menu_camp_action_lover_oil,M7,ported (M7c)
+menus,menu_loveneeds22,M7,ported (M7c)
+menus,menu_camp_action_lover_sulfuricacid,M7,ported (M7c)
+menus,menu_loveneeds23,M7,ported (M7c)
+menus,menu_camp_action_lover_formaldehyde,M7,ported (M7c)
+menus,menu_loveneeds24,M7,ported (M7c)
+menus,menu_camp_action_lover_silk,M7,ported (M7c)
+menus,menu_loveneeds25,M7,ported (M7c)
+menus,menu_camp_action_lover_gold,M7,ported (M7c)
+menus,menu_loveneeds26,M7,ported (M7c)
+menus,menu_camp_action_lover_velvet,M7,ported (M7c)
+menus,menu_loveneeds27,M7,ported (M7c)
+menus,menu_camp_action_lover_diamonds,M7,ported (M7c)
+menus,menu_loveneeds28,M7,ported (M7c)
+menus,menu_loveneeds28_drinky,M7,ported (M7c)
+menus,menu_camp_action_lover_booze,M7,ported (M7c)
+menus,menu_loveneeds29,M7,ported (M7c)
+menus,menu_loveneeds29_stabby,M7,ported (M7c)
+menus,menu_camp_action_lover_sacrifice,M7,ported (M7c)
+menus,menu_loveneeds30,M7,ported (M7c)
+menus,menu_loveneeds30_brainy,M7,ported (M7c)
+menus,menu_camp_action_lover_books,M7,ported (M7c)
+menus,menu_loveneeds31,M7,ported (M7c)
+menus,menu_loveneeds31_ritzy,M7,ported (M7c)
+menus,menu_camp_action_lover_opulence,M7,ported (M7c)
+menus,menu_camp_action_gavegift,M7,ported (M7c)
+menus,menu_camp_action_summon_plague_rats,M7,ported (M7c)
+menus,menu_summon_plague_rats_now,M7,ported (M7c)
+menus,menu_summon_plague_rats_now_five,M7,ported (M7c)
+menus,menu_summon_plague_rats_now_ten,M7,ported (M7c)
+menus,menu_summon_plague_rats_now_twenty,M7,ported (M7c)
+menus,menu_camp_action_kill_prisoner_slimes,M7,ported (M7c)
+menus,menu_kill_prisoners_slimes_now,M7,ported (M7c)
+menus,menu_kill_prisoners_slimes_now_five,M7,ported (M7c)
+menus,menu_kill_prisoners_slimes_now_ten,M7,ported (M7c)
+menus,menu_kill_prisoners_slimes_now_twenty,M7,ported (M7c)
+menus,menu_camp_action_kill_prisoner,M7,ported (M7c)
+menus,menu_kill_prisoners_now,M7,ported (M7c)
+menus,menu_kill_prisoners_now_five,M7,ported (M7c)
+menus,menu_kill_prisoners_now_ten,M7,ported (M7c)
+menus,menu_kill_prisoners_now_twenty,M7,ported (M7c)
+menus,menu_camp_action_kill_horses,M7,ported (M7c)
+menus,menu_kill_horse_now,M7,ported (M7c)
+menus,menu_camp_action_make_bicycle,M7,ported (M7c)
+menus,menu_camp_action_bicyclemaking_continue,M7,ported (M7c)
+menus,menu_camp_action_snake_oil,M7,ported (M7c)
+menus,menu_kill_horse_oil_now,M7,ported (M7c)
+menus,menu_camp_action_use_kafemanteia,M7,ported (M7c)
+menus,menu_kafe_izanagi,M7,ported (M7c)
+menus,menu_kafe_now,M7,ported (M7c)
+menus,menu_kafecrown,M7,ported (M7c)
+menus,menu_kafedagger,M7,ported (M7c)
+menus,menu_kafeshroud,M7,ported (M7c)
+menus,menu_kafelunatic,M7,ported (M7c)
+menus,menu_kafewriter,M7,ported (M7c)
+menus,menu_kafedoor,M7,ported (M7c)
+menus,menu_kafeunclear,M7,ported (M7c)
+menus,menu_kafecannibal,M7,ported (M7c)
+menus,menu_kafedeadtree,M7,ported (M7c)
+menus,menu_kafecripple,M7,ported (M7c)
+menus,menu_kafedoctor,M7,ported (M7c)
+menus,menu_kafeskull,M7,ported (M7c)
+menus,menu_kaferaven,M7,ported (M7c)
+menus,menu_camp_action_use_extispicy,M7,ported (M7c)
+menus,menu_ex_horse_now,M7,ported (M7c)
+menus,menu_exbest,M7,ported (M7c)
+menus,menu_exyes,M7,ported (M7c)
+menus,menu_exno,M7,ported (M7c)
+menus,menu_exworst,M7,ported (M7c)
+menus,menu_exunclear,M7,ported (M7c)
+menus,menu_village_action_sell_extispicy,M7,ported (M7c)
+menus,menu_villex_horse_now,M7,ported (M7c)
+menus,menu_villexbest,M7,ported (M7c)
+menus,menu_villexyes,M7,ported (M7c)
+menus,menu_villexno,M7,ported (M7c)
+menus,menu_villexworst,M7,ported (M7c)
+menus,menu_villexunclear,M7,ported (M7c)
+menus,menu_askouija,M7,ported (M7c)
+menus,menu_askouija1,M7,ported (M7c)
+menus,menu_askouija2,M7,ported (M7c)
+menus,menu_village_action_preach,M7,ported (M7c)
+menus,menu_preach_now,M7,ported (M7c)
+menus,menu_preachbest,M7,ported (M7c)
+menus,menu_preachyes,M7,ported (M7c)
+menus,menu_preachno,M7,ported (M7c)
+menus,menu_preachworst,M7,ported (M7c)
+menus,menu_preachunclear,M7,ported (M7c)
+menus,menu_create_quicksilver,M7,ported (M7c)
+menus,menu_won_quicksilver,M7,ported (M7c)
+menus,menu_create_terracotta,M7,ported (M7c)
+menus,menu_make_terracotta,M7,ported (M7c)
+menus,menu_izanagi_make_terracotta,M7,ported (M7c)
+menus,menu_izanagi_make_terracotta_eye,M7,ported (M7c)
+menus,menu_izanagi_duel,M7,ported (M7c)
+menus,menu_teleport_fates,M7,ported (M7c)
+menus,menu_teleport_zendar,M7,ported (M7c)
+menus,menu_teleport_necropolis,M7,ported (M7c)
+menus,menu_teleport_disk,M7,ported (M7c)
+menus,menu_teleport_sunstone,M7,ported (M7c)
+menus,menu_pay_day,M7,ported (M7c)
+menus,menu_barter_town,M7,ported (M7c)
+menus,menu_nomar_usherwood,M7,ported (M7c)
+menus,menu_sherwood,M7,ported (M7c)
+menus,menu_sherwood2,M7,ported (M7c)
+menus,menu_spiritcircle,M7,ported (M7c)
+menus,menu_fallenantihero,M7,ported (M7c)
+menus,menu_greenmeteorite,M7,ported (M7c)
+menus,menu_homestead,M7,ported (M7c)
+menus,menu_ivorytemple,M7,ported (M7c)
+menus,menu_center_tax,M7,ported (M7c)
+menus,menu_take_your_life,M7,ported (M7c)
+menus,menu_stonedeath,M7,ported (M7c)
+menus,menu_poseidondeath,M7,ported (M7c)
+menus,menu_serve_poseidon,M7,ported (M7c)
+menus,menu_player_death_mandrake,M7,ported (M7c)
+menus,menu_undying_stay,M7,ported (M7c)
+menus,menu_lamia_noflesh,M7,ported (M7c)
+menus,menu_crossbones_caught,M7,ported (M7c)
+menus,menu_mummy_kills,M7,ported (M7c)
+menus,menu_golemnow,M7,ported (M7c)
+menus,menu_player_enters_underworld_lichlater,M7,ported (M7c)
+menus,menu_player_enters_underworld_lich,M7,ported (M7c)
+menus,menu_player_enters_underworld_hematite,M7,ported (M7c)
+menus,menu_player_enters_underworld,M7,ported (M7c)
+menus,menu_player_enters_underworld_necroticfamiliar,M7,ported (M7c)
+menus,menu_player_enters_underworld_demilich,M7,ported (M7c)
+menus,menu_player_dies_treachery,M7,ported (M7c)
+menus,menu_player_is_death_terrormask,M7,ported (M7c)
+menus,menu_make_sure_cannot,M7,ported (M7c)
+menus,menu_make_sure,M7,ported (M7c)
+menus,menu_player_is_death,M7,ported (M7c)
+menus,menu_start_graverobbing,M7,ported (M7c)
+menus,menu_start_sellmusic,M7,ported (M7c)
+menus,menu_start_mummershow,M7,ported (M7c)
+menus,menu_start_sleuthing,M7,ported (M7c)
+menus,menu_start_eunuchescort,M7,ported (M7c)
+menus,menu_start_courtesanescort,M7,ported (M7c)
+menus,menu_start_sellsnakeoil,M7,ported (M7c)
+menus,menu_start_pickpockets,M7,ported (M7c)
+menus,menu_start_domestic,M7,ported (M7c)
+menus,menu_start_tonsorial,M7,ported (M7c)
+menus,menu_start_armory,M7,ported (M7c)
+menus,menu_start_tinkering,M7,ported (M7c)
+menus,menu_tell_fortunes,M7,ported (M7c)
+menus,menu_checktime,M7,ported (M7c)
+menus,menu_town_infestation,M7,ported (M7c)
+menus,menu_town_rathunt,M7,ported (M7c)
+menus,menu_infection,M7,ported (M7c)
+menus,menu_remission,M7,ported (M7c)
+menus,menu_player_earns_phoenixfire,M7,ported (M7c)
+menus,menu_player_earns_antihero,M7,ported (M7c)
+menus,menu_player_earns_avatar,M7,ported (M7c)
+menus,menu_player_earns_betterscavenging,M7,ported (M7c)
+menus,menu_player_earns_medusahead,M7,ported (M7c)
+menus,menu_player_earns_death,M7,ported (M7c)
+menus,menu_player_earns_ghost,M7,ported (M7c)
+menus,menu_player_earns_ghost_suicide,M7,ported (M7c)
+menus,menu_player_is_plagued,M7,ported (M7c)
+menus,menu_player_earns_ghoul,M7,ported (M7c)
+menus,menu_player_cures_vampire,M7,ported (M7c)
+menus,menu_player_cures_werewolf,M7,ported (M7c)
+menus,menu_player_is_blinded,M7,ported (M7c)
+menus,menu_player_earns_unicorn,M7,ported (M7c)
+menus,menu_player_earns_birthday,M7,ported (M7c)
+menus,menu_player_earns_birthday_ghost,M7,ported (M7c)
+menus,menu_player_addiction_benefits_first_time,M7,ported (M7c)
+menus,menu_player_addiction_woes_first_time,M7,ported (M7c)
+menus,menu_player_addiction_benefits_backonthehorse,M7,ported (M7c)
+menus,menu_behemothborn,M7,ported (M7c)
+menus,menu_infectchrysalis,M7,ported (M7c)
+menus,menu_askmetatron,M7,ported (M7c)
+menus,menu_askmetatron1,M7,ported (M7c)
+menus,menu_askmetatron2,M7,ported (M7c)
+menus,menu_readbones,M7,ported (M7c)
+menus,menu_readbones1,M7,ported (M7c)
+menus,menu_goodbone1,M7,ported (M7c)
+menus,menu_goodbone2,M7,ported (M7c)
+menus,menu_goodbone3,M7,ported (M7c)
+menus,menu_goodbone4,M7,ported (M7c)
+menus,menu_goodbone5,M7,ported (M7c)
+menus,menu_goodbone6,M7,ported (M7c)
+menus,menu_goodbone7,M7,ported (M7c)
+menus,menu_goodbone8,M7,ported (M7c)
+menus,menu_goodbone9,M7,ported (M7c)
+menus,menu_goodbone10,M7,ported (M7c)
+menus,menu_goodbone11,M7,ported (M7c)
+menus,menu_goodbone12,M7,ported (M7c)
+menus,menu_goodbone13,M7,ported (M7c)
+menus,menu_goodbone14,M7,ported (M7c)
+menus,menu_goodbone15,M7,ported (M7c)
+menus,menu_goodbone16,M7,ported (M7c)
+menus,menu_goodbone17,M7,ported (M7c)
+menus,menu_goodbone18,M7,ported (M7c)
+menus,menu_goodbone19,M7,ported (M7c)
+menus,menu_goodbone20,M7,ported (M7c)
+menus,menu_badbone,M7,ported (M7c)
+menus,menu_badbone1,M7,ported (M7c)
+menus,menu_badbone2,M7,ported (M7c)
+menus,menu_badbone3,M7,ported (M7c)
+menus,menu_badbone4,M7,ported (M7c)
+menus,menu_badbone5,M7,ported (M7c)
+menus,menu_badbone6,M7,ported (M7c)
+menus,menu_badbone7,M7,ported (M7c)
+menus,menu_badbone8,M7,ported (M7c)
+menus,menu_badbone9,M7,ported (M7c)
+menus,menu_badbone10,M7,ported (M7c)
+menus,menu_badbone11,M7,ported (M7c)
+menus,menu_badbone12,M7,ported (M7c)
+menus,menu_badbone13,M7,ported (M7c)
+menus,menu_badbone14,M7,ported (M7c)
+menus,menu_badbone15,M7,ported (M7c)
+menus,menu_badbone16,M7,ported (M7c)
+menus,menu_badbone17,M7,ported (M7c)
+menus,menu_badbone18,M7,ported (M7c)
+menus,menu_badbone19,M7,ported (M7c)
+menus,menu_badbone20,M7,ported (M7c)
+menus,menu_changeling_ritual,M7,ported (M7c)
+menus,menu_changeling_ritual2,M7,ported (M7c)
+menus,menu_changeling_ritualruined_shovelburnedearly,M7,ported (M7c)
+menus,menu_changeling_ritualgood_ironbar,M7,ported (M7c)
+menus,menu_changeling_ritualruined_ironcageearly,M7,ported (M7c)
+menus,menu_changeling_ritualgood_shovelburned,M7,ported (M7c)
+menus,menu_changeling_ritualgood_ironcage,M7,ported (M7c)
+menus,menu_self_exorcism,M7,ported (M7c)
+menus,menu_self_exorcism2,M7,ported (M7c)
+menus,menu_self_exorcist_total_success,M7,ported (M7c)
+menus,menu_self_exorcist_failure_playerdead,M7,ported (M7c)
+menus,menu_tarot_reader_exorcism1,M7,ported (M7c)
+menus,menu_tarot_exorcism2,M7,ported (M7c)
+menus,menu_exorcist_total_success,M7,ported (M7c)
+menus,menu_exorcist_success_switch,M7,ported (M7c)
+menus,menu_exorcist_success_mopsusdead,M7,ported (M7c)
+menus,menu_exorcist_failure_mopsusdead,M7,ported (M7c)
+menus,menu_exorcist_failure_playerdead,M7,ported (M7c)
+menus,menu_exorcist_failure_bothdead,M7,ported (M7c)
+menus,menu_tarot_reader,M7,ported (M7c)
+menus,menu_kafe_reader,M7,ported (M7c)
+menus,menu_tarot_reader1,M7,ported (M7c)
+menus,menu_fool_past,M7,ported (M7c)
+menus,menu_foolreverse_past,M7,ported (M7c)
+menus,menu_magician_past,M7,ported (M7c)
+menus,menu_magicianreverse_past,M7,ported (M7c)
+menus,menu_highpriestess_past,M7,ported (M7c)
+menus,menu_highpriestessreverse_past,M7,ported (M7c)
+menus,menu_empress_past,M7,ported (M7c)
+menus,menu_empressreverse_past,M7,ported (M7c)
+menus,menu_emperor_past,M7,ported (M7c)
+menus,menu_emperorreverse_past,M7,ported (M7c)
+menus,menu_heirophant_past,M7,ported (M7c)
+menus,menu_heirophantreverse_past,M7,ported (M7c)
+menus,menu_lovers_past,M7,ported (M7c)
+menus,menu_loversreverse_past,M7,ported (M7c)
+menus,menu_chariot_past,M7,ported (M7c)
+menus,menu_chariotreverse_past,M7,ported (M7c)
+menus,menu_adjustment_past,M7,ported (M7c)
+menus,menu_adjustmentreverse_past,M7,ported (M7c)
+menus,menu_hermit_past,M7,ported (M7c)
+menus,menu_hermitreverse_past,M7,ported (M7c)
+menus,menu_wheeloffortune_past,M7,ported (M7c)
+menus,menu_wheeloffortunereverse_past,M7,ported (M7c)
+menus,menu_passion_past,M7,ported (M7c)
+menus,menu_passionreverse_past,M7,ported (M7c)
+menus,menu_hangedman_past,M7,ported (M7c)
+menus,menu_hangedmanreverse_past,M7,ported (M7c)
+menus,menu_death_past,M7,ported (M7c)
+menus,menu_deathreverse_past,M7,ported (M7c)
+menus,menu_art_past,M7,ported (M7c)
+menus,menu_artreverse_past,M7,ported (M7c)
+menus,menu_devil_past,M7,ported (M7c)
+menus,menu_devilreverse_past,M7,ported (M7c)
+menus,menu_tower_past,M7,ported (M7c)
+menus,menu_towerreverse_past,M7,ported (M7c)
+menus,menu_star_past,M7,ported (M7c)
+menus,menu_starreverse_past,M7,ported (M7c)
+menus,menu_moon_past,M7,ported (M7c)
+menus,menu_moonreverse_past,M7,ported (M7c)
+menus,menu_sun_past,M7,ported (M7c)
+menus,menu_sunreverse_past,M7,ported (M7c)
+menus,menu_aeon_past,M7,ported (M7c)
+menus,menu_aeonreverse_past,M7,ported (M7c)
+menus,menu_universe_past,M7,ported (M7c)
+menus,menu_universereverse_past,M7,ported (M7c)
+menus,menu_tarot_reader2,M7,ported (M7c)
+menus,menu_fool_present,M7,ported (M7c)
+menus,menu_foolreverse_present,M7,ported (M7c)
+menus,menu_magician_present,M7,ported (M7c)
+menus,menu_magicianreverse_present,M7,ported (M7c)
+menus,menu_highpriestess_present,M7,ported (M7c)
+menus,menu_highpriestessreverse_present,M7,ported (M7c)
+menus,menu_empress_present,M7,ported (M7c)
+menus,menu_empressreverse_present,M7,ported (M7c)
+menus,menu_emperor_present,M7,ported (M7c)
+menus,menu_emperorreverse_present,M7,ported (M7c)
+menus,menu_heirophant_present,M7,ported (M7c)
+menus,menu_heirophantreverse_present,M7,ported (M7c)
+menus,menu_lovers_present,M7,ported (M7c)
+menus,menu_loversreverse_present,M7,ported (M7c)
+menus,menu_chariot_present,M7,ported (M7c)
+menus,menu_chariotreverse_present,M7,ported (M7c)
+menus,menu_adjustment_present,M7,ported (M7c)
+menus,menu_adjustmentreverse_present,M7,ported (M7c)
+menus,menu_hermit_present,M7,ported (M7c)
+menus,menu_hermitreverse_present,M7,ported (M7c)
+menus,menu_wheeloffortune_present,M7,ported (M7c)
+menus,menu_wheeloffortunereverse_present,M7,ported (M7c)
+menus,menu_passion_present,M7,ported (M7c)
+menus,menu_passionreverse_present,M7,ported (M7c)
+menus,menu_hangedman_present,M7,ported (M7c)
+menus,menu_hangedmanreverse_present,M7,ported (M7c)
+menus,menu_death_present,M7,ported (M7c)
+menus,menu_deathreverse_present,M7,ported (M7c)
+menus,menu_art_present,M7,ported (M7c)
+menus,menu_artreverse_present,M7,ported (M7c)
+menus,menu_devil_present,M7,ported (M7c)
+menus,menu_devilreverse_present,M7,ported (M7c)
+menus,menu_tower_present,M7,ported (M7c)
+menus,menu_towerreverse_present,M7,ported (M7c)
+menus,menu_star_present,M7,ported (M7c)
+menus,menu_starreverse_present,M7,ported (M7c)
+menus,menu_moon_present,M7,ported (M7c)
+menus,menu_moonreverse_present,M7,ported (M7c)
+menus,menu_sun_present,M7,ported (M7c)
+menus,menu_sunreverse_present,M7,ported (M7c)
+menus,menu_aeon_present,M7,ported (M7c)
+menus,menu_aeonreverse_present,M7,ported (M7c)
+menus,menu_universe_present,M7,ported (M7c)
+menus,menu_universereverse_present,M7,ported (M7c)
+menus,menu_tarot_reader3,M7,ported (M7c)
+menus,menu_fool_future,M7,ported (M7c)
+menus,menu_foolreverse_future,M7,ported (M7c)
+menus,menu_magician_future,M7,ported (M7c)
+menus,menu_magicianreverse_future,M7,ported (M7c)
+menus,menu_highpriestess_future,M7,ported (M7c)
+menus,menu_highpriestessreverse_future,M7,ported (M7c)
+menus,menu_empress_future,M7,ported (M7c)
+menus,menu_empressreverse_future,M7,ported (M7c)
+menus,menu_emperor_future,M7,ported (M7c)
+menus,menu_emperorreverse_future,M7,ported (M7c)
+menus,menu_heirophant_future,M7,ported (M7c)
+menus,menu_heirophantreverse_future,M7,ported (M7c)
+menus,menu_lovers_future,M7,ported (M7c)
+menus,menu_loversreverse_future,M7,ported (M7c)
+menus,menu_chariot_future,M7,ported (M7c)
+menus,menu_chariotreverse_future,M7,ported (M7c)
+menus,menu_adjustment_future,M7,ported (M7c)
+menus,menu_adjustmentreverse_future,M7,ported (M7c)
+menus,menu_hermit_future,M7,ported (M7c)
+menus,menu_hermitreverse_future,M7,ported (M7c)
+menus,menu_wheeloffortune_future,M7,ported (M7c)
+menus,menu_wheeloffortunereverse_future,M7,ported (M7c)
+menus,menu_passion_future,M7,ported (M7c)
+menus,menu_passionreverse_future,M7,ported (M7c)
+menus,menu_hangedman_future,M7,ported (M7c)
+menus,menu_hangedmanreverse_future,M7,ported (M7c)
+menus,menu_death_future,M7,ported (M7c)
+menus,menu_deathreverse_future,M7,ported (M7c)
+menus,menu_art_future,M7,ported (M7c)
+menus,menu_artreverse_future,M7,ported (M7c)
+menus,menu_devil_future,M7,ported (M7c)
+menus,menu_devilreverse_future,M7,ported (M7c)
+menus,menu_tower_future,M7,ported (M7c)
+menus,menu_towerreverse_future,M7,ported (M7c)
+menus,menu_star_future,M7,ported (M7c)
+menus,menu_starreverse_future,M7,ported (M7c)
+menus,menu_moon_future,M7,ported (M7c)
+menus,menu_moonreverse_future,M7,ported (M7c)
+menus,menu_sun_future,M7,ported (M7c)
+menus,menu_sunreverse_future,M7,ported (M7c)
+menus,menu_aeon_future,M7,ported (M7c)
+menus,menu_aeonreverse_future,M7,ported (M7c)
+menus,menu_universe_future,M7,ported (M7c)
+menus,menu_universereverse_future,M7,ported (M7c)
+menus,menu_village_action_heartbearer,M7,ported (M7c)
+menus,menu_make_heartbearer,M7,ported (M7c)
+menus,menu_heartbearer_first_success,M7,ported (M7c)
+menus,menu_heartbearer_first_failure,M7,ported (M7c)
+menus,menu_heartbearer_second_success,M7,ported (M7c)
+menus,menu_heartbearer_second_failure,M7,ported (M7c)
+menus,menu_village_action_meatpies,M7,ported (M7c)
+menus,menu_village_action_venisonpie,M7,ported (M7c)
+menus,menu_village_action_rawfishpie,M7,ported (M7c)
+menus,menu_village_action_smokedfishpie,M7,ported (M7c)
+menus,menu_village_action_driedmeatpie,M7,ported (M7c)
+menus,menu_village_action_beefpie,M7,ported (M7c)
+menus,menu_village_action_porkpie,M7,ported (M7c)
+menus,menu_village_action_chickenpie,M7,ported (M7c)
+menus,menu_village_action_sausagepie,M7,ported (M7c)
+menus,menu_village_action_fleshpie,M7,ported (M7c)
+menus,menu_village_action_smeltblood0,M7,ported (M7c)
+menus,menu_village_action_smeltblood1,M7,ported (M7c)
+menus,menu_village_action_smeltblood2,M7,ported (M7c)
+menus,menu_village_action_smeltblood3,M7,ported (M7c)
+menus,menu_village_action_smeltblood4,M7,ported (M7c)
+menus,menu_village_action_smeltblood5,M7,ported (M7c)
+menus,menu_village_action_bloodsword_continue,M7,ported (M7c)
+menus,menu_village_action_smeltblood_continue,M7,ported (M7c)
+menus,menu_village_action_smeltblood_continue_five,M7,ported (M7c)
+menus,menu_village_action_smeltblood_continue_ten,M7,ported (M7c)
+menus,menu_village_action_smeltblood_continue_twenty,M7,ported (M7c)
+menus,menu_village_action_read_farmersalmanac,M7,ported (M7c)
+menus,menu_village_action_farmersalmanac_gather,M7,ported (M7c)
+menus,menu_village_action_millingflour,M7,ported (M7c)
+menus,menu_village_action_millingflour_continue,M7,ported (M7c)
+menus,menu_village_action_cheesemaking,M7,ported (M7c)
+menus,menu_village_action_cheesemaking_continue,M7,ported (M7c)
+menus,menu_village_action_churningbutter,M7,ported (M7c)
+menus,menu_village_action_churningbutter_continue,M7,ported (M7c)
+menus,menu_village_action_breadmaking,M7,ported (M7c)
+menus,menu_village_action_breadmaking_continue,M7,ported (M7c)
+menus,menu_village_action_breadmaking_continue_baker,M7,ported (M7c)
+menus,menu_village_action_dryingmeat,M7,ported (M7c)
+menus,menu_village_action_dryingmeat_continue,M7,ported (M7c)
+menus,menu_village_action_dryingvenison_continue,M7,ported (M7c)
+menus,menu_village_action_dryingflesh_continue,M7,ported (M7c)
+menus,menu_village_action_sausagemaking,M7,ported (M7c)
+menus,menu_village_action_sausagemaking_continue,M7,ported (M7c)
+menus,menu_village_action_sausagemakingchicken_continue,M7,ported (M7c)
+menus,menu_village_action_sausagemakingflesh_continue,M7,ported (M7c)
+menus,menu_village_action_alemaking,M7,ported (M7c)
+menus,menu_village_action_alemaking_continue,M7,ported (M7c)
+menus,menu_village_action_alemaking_continue_bottler,M7,ported (M7c)
+menus,menu_village_action_winemaking,M7,ported (M7c)
+menus,menu_village_action_winemaking_continue,M7,ported (M7c)
+menus,menu_village_action_winemaking_continue_bottler,M7,ported (M7c)
+menus,menu_village_action_processing,M7,ported (M7c)
+menus,menu_village_action_processing_continue,M7,ported (M7c)
+menus,menu_village_action_processing_continue_five,M7,ported (M7c)
+menus,menu_village_action_processing_continue_butcher,M7,ported (M7c)
+menus,menu_village_action_processing_continue_butcher_five,M7,ported (M7c)
+menus,menu_village_action_processing_horse_continue,M7,ported (M7c)
+menus,menu_village_action_processing_horse_continue_five,M7,ported (M7c)
+menus,menu_village_action_processing_horse_continue_butcher,M7,ported (M7c)
+menus,menu_village_action_processing_horse_continue_butcher_five,M7,ported (M7c)
+menus,menu_village_action_spicemaking,M7,ported (M7c)
+menus,menu_village_action_spicemaking_continue,M7,ported (M7c)
+menus,menu_village_action_spicemaking_continue_five,M7,ported (M7c)
+menus,menu_village_action_nog,M7,ported (M7c)
+menus,menu_village_action_nog_continue,M7,ported (M7c)
+menus,menu_village_action_nog_continue_five,M7,ported (M7c)
+menus,menu_village_action_nog_continue_bottler,M7,ported (M7c)
+menus,menu_village_action_nog_continue_bottler_five,M7,ported (M7c)
+menus,menu_village_action_glogg,M7,ported (M7c)
+menus,menu_village_action_glogg_continue,M7,ported (M7c)
+menus,menu_village_action_glogg_continue_five,M7,ported (M7c)
+menus,menu_village_action_glogg_continue_bottler,M7,ported (M7c)
+menus,menu_village_action_glogg_continue_bottler_five,M7,ported (M7c)
+menus,menu_village_action_bloodpudding,M7,ported (M7c)
+menus,menu_village_action_bloodpudding_continue,M7,ported (M7c)
+menus,menu_village_action_bloodpudding_continue_five,M7,ported (M7c)
+menus,menu_village_action_bloodpudding_continue_baker,M7,ported (M7c)
+menus,menu_village_action_bloodpudding_continue_baker_five,M7,ported (M7c)
+menus,menu_village_action_read_craftsmansalmanac,M7,ported (M7c)
+menus,menu_village_action_craftsmansalmanac_gather,M7,ported (M7c)
+menus,menu_village_action_candlemaking,M7,ported (M7c)
+menus,menu_village_action_candlemaking_continue,M7,ported (M7c)
+menus,menu_village_action_candlemaking_continue_chandler,M7,ported (M7c)
+menus,menu_village_action_firingpottery,M7,ported (M7c)
+menus,menu_village_action_firingpottery_continue,M7,ported (M7c)
+menus,menu_village_action_weavinglinen,M7,ported (M7c)
+menus,menu_village_action_weavinglinen_continue,M7,ported (M7c)
+menus,menu_village_action_weavinglinen_continue_tailor,M7,ported (M7c)
+menus,menu_village_action_spinningvelvet,M7,ported (M7c)
+menus,menu_village_action_spinningvelvet_continue,M7,ported (M7c)
+menus,menu_village_action_spinningvelvet_continue_tailor,M7,ported (M7c)
+menus,menu_village_action_toolmaking,M7,ported (M7c)
+menus,menu_village_action_toolmaking_continue,M7,ported (M7c)
+menus,menu_village_action_trapmaking,M7,ported (M7c)
+menus,menu_village_action_trapmaking_continue,M7,ported (M7c)
+menus,menu_village_action_sicklemaking,M7,ported (M7c)
+menus,menu_village_action_sicklemaking_continue,M7,ported (M7c)
+menus,menu_village_action_hayforkmaking,M7,ported (M7c)
+menus,menu_village_action_hayforkmaking_continue,M7,ported (M7c)
+menus,menu_village_action_spadeshovelmaking,M7,ported (M7c)
+menus,menu_village_action_spadeshovelmaking_continue,M7,ported (M7c)
+menus,menu_village_action_grainscythemaking,M7,ported (M7c)
+menus,menu_village_action_grainscythemaking_continue,M7,ported (M7c)
+menus,menu_village_action_meatgrindermaking,M7,ported (M7c)
+menus,menu_village_action_meatgrindermaking_continue,M7,ported (M7c)
+menus,menu_village_action_fishing,M7,ported (M7c)
+menus,menu_village_action_fishing_gather,M7,ported (M7c)
+menus,menu_village_action_smokingfish,M7,ported (M7c)
+menus,menu_village_action_smokingfish_continue,M7,ported (M7c)
+menus,menu_village_action_smokingfish_continue_five,M7,ported (M7c)
+menus,menu_village_action_smokingfish_continue_ten_steppe_child,M7,ported (M7c)
+menus,menu_whaledone,M7,ported (M7c)
+menus,menu_camp_action_meditation,M7,ported (M7c)
+menus,menu_camp_action_read_manoutoftimepartone,M7,ported (M7c)
+menus,menu_camp_action_manoutoftime_gather,M7,ported (M7c)
+menus,menu_camp_action_manoutoftime_ect,M7,ported (M7c)
+menus,menu_village_action_ectmaking_continue,M7,ported (M7c)
+menus,menu_camp_action_read_malleuspartone,M7,ported (M7c)
+menus,menu_camp_action_malleus_gather,M7,ported (M7c)
+menus,menu_camp_action_slayerhat,M7,ported (M7c)
+menus,menu_camp_action_slayerhatmaking_continue,M7,ported (M7c)
+menus,menu_camp_action_slayerarmor,M7,ported (M7c)
+menus,menu_camp_action_slayerarmormaking_continue,M7,ported (M7c)
+menus,menu_camp_action_slayergloves,M7,ported (M7c)
+menus,menu_camp_action_slayerglovesmaking_continue,M7,ported (M7c)
+menus,menu_camp_action_slayerboots,M7,ported (M7c)
+menus,menu_camp_action_slayerbootsmaking_continue,M7,ported (M7c)
+menus,menu_camp_action_slayercrossbow,M7,ported (M7c)
+menus,menu_camp_action_slayercrossbowmaking_continue,M7,ported (M7c)
+menus,menu_camp_action_slayersilverdarts,M7,ported (M7c)
+menus,menu_camp_action_slayersilverdartsmaking_continue,M7,ported (M7c)
+menus,menu_camp_action_slayersaltdarts,M7,ported (M7c)
+menus,menu_camp_action_slayersaltdartsmaking_continue,M7,ported (M7c)
+menus,menu_camp_action_munitions,M7,ported (M7c)
+menus,menu_camp_action_munitionsmaking_continue,M7,ported (M7c)
+menus,menu_camp_action_distilling,M7,ported (M7c)
+menus,menu_camp_action_distilling_continue,M7,ported (M7c)
+menus,menu_camp_action_read_oldcookbookpartone,M7,ported (M7c)
+menus,menu_camp_action_read_oldcookbookparttwo,M7,ported (M7c)
+menus,menu_camp_action_read_oldcookbookpartthree,M7,ported (M7c)
+menus,menu_camp_action_oldcookbook_gather,M7,ported (M7c)
+menus,menu_camp_action_throwingknives,M7,ported (M7c)
+menus,menu_camp_action_throwingknivesmaking_continue,M7,ported (M7c)
+menus,menu_camp_action_javelin,M7,ported (M7c)
+menus,menu_camp_action_javelinmaking_continue,M7,ported (M7c)
+menus,menu_camp_action_throwingaxes,M7,ported (M7c)
+menus,menu_camp_action_throwingaxesmaking_continue,M7,ported (M7c)
+menus,menu_camp_action_arrows,M7,ported (M7c)
+menus,menu_camp_action_arrowsmaking_continue,M7,ported (M7c)
+menus,menu_camp_action_arrowsmaking_continue_fletcher,M7,ported (M7c)
+menus,menu_camp_action_huntingbow,M7,ported (M7c)
+menus,menu_camp_action_huntingbowmaking_continue,M7,ported (M7c)
+menus,menu_camp_action_bolts,M7,ported (M7c)
+menus,menu_camp_action_boltsmaking_continue,M7,ported (M7c)
+menus,menu_camp_action_huntingcrossbow,M7,ported (M7c)
+menus,menu_camp_action_huntingcrossbowmaking_continue,M7,ported (M7c)
+menus,menu_camp_action_cartridges,M7,ported (M7c)
+menus,menu_camp_action_cartridgesmaking_continue,M7,ported (M7c)
+menus,menu_camp_action_flintlockpistol,M7,ported (M7c)
+menus,menu_camp_action_flintlockpistolmaking_continue,M7,ported (M7c)
+menus,menu_camp_action_woodenshield,M7,ported (M7c)
+menus,menu_camp_action_woodenshieldmaking_continue,M7,ported (M7c)
+menus,menu_camp_action_furcoveredshield,M7,ported (M7c)
+menus,menu_camp_action_furcoveredshieldmaking_continue,M7,ported (M7c)
+menus,menu_camp_action_steelshield,M7,ported (M7c)
+menus,menu_camp_action_steelshieldmaking_continue,M7,ported (M7c)
+menus,menu_camp_action_knife,M7,ported (M7c)
+menus,menu_camp_action_knifemaking_continue,M7,ported (M7c)
+menus,menu_camp_action_club,M7,ported (M7c)
+menus,menu_camp_action_clubmaking_continue,M7,ported (M7c)
+menus,menu_camp_action_wingedmace,M7,ported (M7c)
+menus,menu_camp_action_wingedmacemaking_continue,M7,ported (M7c)
+menus,menu_camp_action_hatchet,M7,ported (M7c)
+menus,menu_camp_action_hatchetmaking_continue,M7,ported (M7c)
+menus,menu_camp_action_falchion,M7,ported (M7c)
+menus,menu_camp_action_falchionmaking_continue,M7,ported (M7c)
+menus,menu_camp_action_maul,M7,ported (M7c)
+menus,menu_camp_action_maulmaking_continue,M7,ported (M7c)
+menus,menu_camp_action_axe,M7,ported (M7c)
+menus,menu_camp_action_axemaking_continue,M7,ported (M7c)
+menus,menu_camp_action_bastardsword,M7,ported (M7c)
+menus,menu_camp_action_bastardswordmaking_continue,M7,ported (M7c)
+menus,menu_camp_action_staff,M7,ported (M7c)
+menus,menu_camp_action_staffmaking_continue,M7,ported (M7c)
+menus,menu_camp_action_quarterstaff,M7,ported (M7c)
+menus,menu_camp_action_quarterstaffmaking_continue,M7,ported (M7c)
+menus,menu_camp_action_shortenedspear,M7,ported (M7c)
+menus,menu_camp_action_shortenedspearmaking_continue,M7,ported (M7c)
+menus,menu_camp_action_spear,M7,ported (M7c)
+menus,menu_camp_action_spearmaking_continue,M7,ported (M7c)
+menus,menu_camp_action_glaive,M7,ported (M7c)
+menus,menu_camp_action_glaivemaking_continue,M7,ported (M7c)
+menus,menu_camp_action_headcloth,M7,ported (M7c)
+menus,menu_camp_action_headclothmaking_continue,M7,ported (M7c)
+menus,menu_camp_action_felthat,M7,ported (M7c)
+menus,menu_camp_action_felthatmaking_continue,M7,ported (M7c)
+menus,menu_camp_action_furhat,M7,ported (M7c)
+menus,menu_camp_action_furhatmaking_continue,M7,ported (M7c)
+menus,menu_camp_action_leathercap,M7,ported (M7c)
+menus,menu_camp_action_leathercapmaking_continue,M7,ported (M7c)
+menus,menu_camp_action_shirt,M7,ported (M7c)
+menus,menu_camp_action_shirtmaking_continue,M7,ported (M7c)
+menus,menu_camp_action_rawhidecoat,M7,ported (M7c)
+menus,menu_camp_action_rawhidecoatmaking_continue,M7,ported (M7c)
+menus,menu_camp_action_furcoat,M7,ported (M7c)
+menus,menu_camp_action_furcoatmaking_continue,M7,ported (M7c)
+menus,menu_camp_action_leatherjerkin,M7,ported (M7c)
+menus,menu_camp_action_leatherjerkinmaking_continue,M7,ported (M7c)
+menus,menu_camp_action_wrappingboots,M7,ported (M7c)
+menus,menu_camp_action_wrappingbootsmaking_continue,M7,ported (M7c)
+menus,menu_camp_action_hideboots,M7,ported (M7c)
+menus,menu_camp_action_hidebootsmaking_continue,M7,ported (M7c)
+menus,menu_camp_action_nomadboots,M7,ported (M7c)
+menus,menu_camp_action_nomadbootsmaking_continue,M7,ported (M7c)
+menus,menu_camp_action_leatherboots,M7,ported (M7c)
+menus,menu_camp_action_leatherbootsmaking_continue,M7,ported (M7c)
+menus,menu_camp_action_leathergloves,M7,ported (M7c)
+menus,menu_camp_action_leatherglovesmaking_continue,M7,ported (M7c)
+menus,menu_camp_action_woodlore,M7,ported (M7c)
+menus,menu_camp_action_woodlore_ghost,M7,ported (M7c)
+menus,menu_camp_action_woodlore_gather,M7,ported (M7c)
+menus,menu_camp_action_practiceshield,M7,ported (M7c)
+menus,menu_camp_action_practiceshieldmaking_continue,M7,ported (M7c)
+menus,menu_camp_action_ghostwoodshieldmaking_continue,M7,ported (M7c)
+menus,menu_camp_action_practicesword,M7,ported (M7c)
+menus,menu_camp_action_practiceswordmaking_continue,M7,ported (M7c)
+menus,menu_camp_action_ghostwoodswordmaking_continue,M7,ported (M7c)
+menus,menu_camp_action_heavypracticesword,M7,ported (M7c)
+menus,menu_camp_action_heavypracticeswordmaking_continue,M7,ported (M7c)
+menus,menu_camp_action_heavyghostwoodswordmaking_continue,M7,ported (M7c)
+menus,menu_camp_action_practiceaxe,M7,ported (M7c)
+menus,menu_camp_action_practiceaxemaking_continue,M7,ported (M7c)
+menus,menu_camp_action_ghostwoodaxemaking_continue,M7,ported (M7c)
+menus,menu_camp_action_practicestaff,M7,ported (M7c)
+menus,menu_camp_action_practicestaffmaking_continue,M7,ported (M7c)
+menus,menu_camp_action_ghostwoodstaffmaking_continue,M7,ported (M7c)
+menus,menu_camp_action_practicelance,M7,ported (M7c)
+menus,menu_camp_action_practicelancemaking_continue,M7,ported (M7c)
+menus,menu_camp_action_ghostwoodlancemaking_continue,M7,ported (M7c)
+menus,menu_camp_action_practicejavelin,M7,ported (M7c)
+menus,menu_camp_action_practicejavelinmaking_continue,M7,ported (M7c)
+menus,menu_camp_action_ghostwoodjavelinmaking_continue,M7,ported (M7c)
+menus,menu_camp_action_practicearrows,M7,ported (M7c)
+menus,menu_camp_action_practicearrowmaking_continue,M7,ported (M7c)
+menus,menu_camp_action_practicearrowmaking_continue_fletcher,M7,ported (M7c)
+menus,menu_camp_action_ghostwoodarrowmaking_continue,M7,ported (M7c)
+menus,menu_camp_action_ghostwoodarrowmaking_continue_fletcher,M7,ported (M7c)
+menus,menu_camp_action_practicebow,M7,ported (M7c)
+menus,menu_camp_action_practicebowmaking_continue,M7,ported (M7c)
+menus,menu_camp_action_ghostwoodbowmaking_continue,M7,ported (M7c)
+menus,menu_camp_action_practicebolts,M7,ported (M7c)
+menus,menu_camp_action_practiceboltmaking_continue,M7,ported (M7c)
+menus,menu_camp_action_ghostwoodboltmaking_continue,M7,ported (M7c)
+menus,menu_camp_action_practicecrossbow,M7,ported (M7c)
+menus,menu_camp_action_practicecrossbowmaking_continue,M7,ported (M7c)
+menus,menu_camp_action_ghostwoodcrossbowmaking_continue,M7,ported (M7c)
+menus,menu_thirteen_start,M7,ported (M7c)
+menus,menu_thirteen13goodfortune,M7,ported (M7c)
+menus,menu_thirteenloadeddicecaught,M7,ported (M7c)
+menus,menu_thirteen13youlose,M7,ported (M7c)
+menus,menu_thirteen14win,M7,ported (M7c)
+menus,menu_thirteen14push,M7,ported (M7c)
+menus,menu_thirteen15win,M7,ported (M7c)
+menus,menu_thirteen15push,M7,ported (M7c)
+menus,menu_thirteen16win,M7,ported (M7c)
+menus,menu_thirteen16push,M7,ported (M7c)
+menus,menu_thirteen17win,M7,ported (M7c)
+menus,menu_thirteen17push,M7,ported (M7c)
+menus,menu_thirteen18win,M7,ported (M7c)
+menus,menu_thirteen18push,M7,ported (M7c)
+menus,menu_notepersephone,M7,ported (M7c)
+menus,menu_notemallows,M7,ported (M7c)
+menus,menu_necropolis,M7,ported (M7c)
+menus,menu_ramundead,M7,ported (M7c)
+menus,menu_poppet1,M7,ported (M7c)
+menus,menu_poppet2,M7,ported (M7c)
+menus,menu_poppet3,M7,ported (M7c)
+menus,menu_poppet4,M7,ported (M7c)
+menus,menu_poppet5,M7,ported (M7c)
+menus,menu_wheat_to_gold,M7,ported (M7c)
+menus,menu_camp_action_wheat_to_gold_continue,M7,ported (M7c)
+menus,menu_camp_action_wheat_to_gold_continue_five,M7,ported (M7c)
+menus,menu_make_adamas,M7,ported (M7c)
+menus,menu_make_adamas_continue,M7,ported (M7c)
+menus,menu_make_sappercharges,M7,ported (M7c)
+menus,menu_make_sappercharges_continue,M7,ported (M7c)
+menus,menu_bulletchooser,M7,ported (M7c)
+menus,menu_cardchooser,M7,ported (M7c)
+menus,menu_cardchooser2,M7,ported (M7c)
+menus,menu_AceOfClubs,M7,ported (M7c)
+menus,menu_TwoOfClubs,M7,ported (M7c)
+menus,menu_ThreeOfClubs,M7,ported (M7c)
+menus,menu_FourOfClubs,M7,ported (M7c)
+menus,menu_FiveOfClubs,M7,ported (M7c)
+menus,menu_SixOfClubs,M7,ported (M7c)
+menus,menu_SevenOfClubs,M7,ported (M7c)
+menus,menu_EightOfClubs,M7,ported (M7c)
+menus,menu_NineOfClubs,M7,ported (M7c)
+menus,menu_TenOfClubs,M7,ported (M7c)
+menus,menu_JackOfClubs,M7,ported (M7c)
+menus,menu_QueenOfClubs,M7,ported (M7c)
+menus,menu_KingOfClubs,M7,ported (M7c)
+menus,menu_AceOfHearts,M7,ported (M7c)
+menus,menu_TwoOfHearts,M7,ported (M7c)
+menus,menu_ThreeOfHearts,M7,ported (M7c)
+menus,menu_FourOfHearts,M7,ported (M7c)
+menus,menu_FiveOfHearts,M7,ported (M7c)
+menus,menu_SixOfHearts,M7,ported (M7c)
+menus,menu_SevenOfHearts,M7,ported (M7c)
+menus,menu_EightOfHearts,M7,ported (M7c)
+menus,menu_NineOfHearts,M7,ported (M7c)
+menus,menu_TenOfHearts,M7,ported (M7c)
+menus,menu_JackOfHearts,M7,ported (M7c)
+menus,menu_QueenOfHearts,M7,ported (M7c)
+menus,menu_KingOfHearts,M7,ported (M7c)
+menus,menu_AceOfDiamonds,M7,ported (M7c)
+menus,menu_TwoOfDiamonds,M7,ported (M7c)
+menus,menu_ThreeOfDiamonds,M7,ported (M7c)
+menus,menu_FourOfDiamonds,M7,ported (M7c)
+menus,menu_FiveOfDiamonds,M7,ported (M7c)
+menus,menu_SixOfDiamonds,M7,ported (M7c)
+menus,menu_SevenOfDiamonds,M7,ported (M7c)
+menus,menu_EightOfDiamonds,M7,ported (M7c)
+menus,menu_NineOfDiamonds,M7,ported (M7c)
+menus,menu_TenOfDiamonds,M7,ported (M7c)
+menus,menu_JackOfDiamonds,M7,ported (M7c)
+menus,menu_QueenOfDiamonds,M7,ported (M7c)
+menus,menu_KingOfDiamonds,M7,ported (M7c)
+menus,menu_AceOfSpades,M7,ported (M7c)
+menus,menu_TwoOfSpades,M7,ported (M7c)
+menus,menu_ThreeOfSpades,M7,ported (M7c)
+menus,menu_FourOfSpades,M7,ported (M7c)
+menus,menu_FiveOfSpades,M7,ported (M7c)
+menus,menu_SixOfSpades,M7,ported (M7c)
+menus,menu_SevenOfSpades,M7,ported (M7c)
+menus,menu_JokerColor,M7,ported (M7c)
+menus,menu_JokerMono,M7,ported (M7c)
+menus,menu_EndCard,M7,ported (M7c)
+menus,menu_WinCard,M7,ported (M7c)
+menus,menu_SoulWin,M7,ported (M7c)
+menus,menu_SoulLoss,M7,ported (M7c)
+menus,menu_StoneWinBoth,M7,ported (M7c)
+menus,menu_StoneLossMeph,M7,ported (M7c)
+menus,menu_StoneWinMeph,M7,ported (M7c)
+menus,menu_StoneLossPlayer,M7,ported (M7c)
+menus,menu_cubenumbers1,M7,ported (M7c)
+menus,menu_madnessnightmare,M7,ported (M7c)
+menus,menu_fairyrealm,M7,ported (M7c)
+menus,menu_whalebelly,M7,ported (M7c)
+menus,menu_spirit_center_dull,M7,ported (M7c)
+menus,menu_spirit_center_glowing,M7,ported (M7c)
+menus,menu_spirit_center_bright,M7,ported (M7c)
+menus,menu_spirit_center_found,M7,ported (M7c)
+menus,menu_spirit_center_mist,M7,ported (M7c)
+menus,menu_spirit_center_orbs,M7,ported (M7c)
+menus,menu_spirit_center_figure,M7,ported (M7c)
+menus,menu_spirit_center_contact,M7,ported (M7c)
+menus,menu_fallen_travel,M7,ported (M7c)
+menus,menu_fallen_culture1,M7,ported (M7c)
+menus,menu_fallen_culture2,M7,ported (M7c)
+menus,menu_fallen_culture3,M7,ported (M7c)
+menus,menu_fallen_culture4,M7,ported (M7c)
+menus,menu_fallen_culture5,M7,ported (M7c)
+menus,menu_fallen_close,M7,ported (M7c)
+menus,menu_fallen_found,M7,ported (M7c)
+menus,menu_heavy_metal_dull,M7,ported (M7c)
+menus,menu_heavy_metal_glowing,M7,ported (M7c)
+menus,menu_heavy_metal_bright,M7,ported (M7c)
+menus,menu_heavy_metal_found,M7,ported (M7c)
+menus,menu_defeated_graeae,M7,ported (M7c)
+menus,menu_defeated_izanagi,M7,ported (M7c)
+menus,menu_pothinusdead,M7,ported (M7c)
+menus,menu_revoltnow,M7,ported (M7c)
+menus,menu_pothinus_sell_prisoners,M7,ported (M7c)
+menus,menu_stalking,M7,ported (M7c)
+menus,menu_stalknow,M7,ported (M7c)
+menus,menu_stalking_killtwo,M7,ported (M7c)
+menus,menu_stalking_killone,M7,ported (M7c)
+menus,menu_stalking_miss,M7,ported (M7c)
+menus,menu_stalking_attacked,M7,ported (M7c)
+menus,menu_hunting,M7,ported (M7c)
+menus,menu_huntnow,M7,ported (M7c)
+menus,menu_hunting_killtwo,M7,ported (M7c)
+menus,menu_hunting_killone,M7,ported (M7c)
+menus,menu_hunting_miss,M7,ported (M7c)
+menus,menu_hunting_attacked,M7,ported (M7c)
+menus,menu_robinwin,M7,ported (M7c)
+menus,menu_robinrushghost,M7,ported (M7c)
+menus,menu_robinrush,M7,ported (M7c)
+menus,menu_alandistract,M7,ported (M7c)
+menus,menu_playerdistract2,M7,ported (M7c)
+menus,menu_playerdistract,M7,ported (M7c)
+menus,menu_boatsuccess,M7,ported (M7c)
+menus,menu_boatcapsize,M7,ported (M7c)
+menus,menu_boatcircesaves,M7,ported (M7c)
+menus,menu_sascredits,M7,ported (M7c)
+menus,menu_start_incarceration1,M7,ported (M7c)
+menus,menu_start_incarceration2,M7,ported (M7c)
+menus,menu_start_incarceration3,M7,ported (M7c)
+menus,menu_start_incarceration4,M7,ported (M7c)
+menus,menu_incarceration_mining,M7,ported (M7c)
+menus,menu_incarceration_escape,M7,ported (M7c)
+menus,menu_incarceration_almost,M7,ported (M7c)
+menus,menu_incarceration_there,M7,ported (M7c)
+menus,menu_make_looters,M7,ported (M7c)
+menus,menu_convictexecution1,M7,ported (M7c)
+menus,menu_convictexecution2,M7,ported (M7c)
+menus,menu_convictexecution3,M7,ported (M7c)
+menus,menu_convictexecution4,M7,ported (M7c)
+menus,menu_convictexecution5,M7,ported (M7c)
+menus,menu_convictexecution6,M7,ported (M7c)
 meshes,mesh_cerberuspic,M3,ported (M3)
 meshes,mesh_zeusfire,M3,ported (M3)
 meshes,mesh_medusamesh,M3,ported (M3)
@@ -1474,24 +1474,24 @@ meshes,mesh_ss_escbg,M3,ported (M3)
 meshes,mesh_pic_mb_warrior_2,M3,ported (M3)
 meshes,mesh_pic_mb_warrior_3,M3,ported (M3)
 meshes,mesh_pic_horse_archers,M3,ported (M3)
-mission_templates,mst_barter_town,M7,pending
-mission_templates,mst_nightmare_realm_solid_and_shade,M7,pending
-mission_templates,mst_fairy_realm_solid_and_shade,M7,pending
-mission_templates,mst_homestead_solid_and_shade,M7,pending
-mission_templates,mst_ivory_temple_solid_and_shade,M7,pending
-mission_templates,mst_graeae_duel_solid_and_shade,M7,pending
-mission_templates,mst_izanagi_duel_solid_and_shade,M7,pending
-mission_templates,mst_arena_duel_solid_and_shade,M7,pending
-mission_templates,mst_arena_duel_solid_and_shade_bleak,M7,pending
-mission_templates,mst_whalebelly,M7,pending
-mission_templates,mst_thomas,M7,pending
-mission_templates,mst_usherwood_solid_and_shade,M7,pending
-mission_templates,mst_nomar_solid_and_shade,M7,pending
-mission_templates,mst_sneak_caught_graverobbing_fight,M7,pending
-mission_templates,mst_arena_melee_fight_necropolis,M7,pending
-mission_templates,mst_custom_battle,M7,pending
-mission_templates,mst_custom_battle_siege,M7,pending
-mission_templates,mst_custom_battle_5,M7,pending
+mission_templates,mst_barter_town,M7,ported (M7b)
+mission_templates,mst_nightmare_realm_solid_and_shade,M7,ported (M7b)
+mission_templates,mst_fairy_realm_solid_and_shade,M7,ported (M7b)
+mission_templates,mst_homestead_solid_and_shade,M7,ported (M7b)
+mission_templates,mst_ivory_temple_solid_and_shade,M7,ported (M7b)
+mission_templates,mst_graeae_duel_solid_and_shade,M7,ported (M7b)
+mission_templates,mst_izanagi_duel_solid_and_shade,M7,ported (M7b)
+mission_templates,mst_arena_duel_solid_and_shade,M7,ported (M7b)
+mission_templates,mst_arena_duel_solid_and_shade_bleak,M7,ported (M7b)
+mission_templates,mst_whalebelly,M7,ported (M7b)
+mission_templates,mst_thomas,M7,ported (M7b)
+mission_templates,mst_usherwood_solid_and_shade,M7,ported (M7b)
+mission_templates,mst_nomar_solid_and_shade,M7,ported (M7b)
+mission_templates,mst_sneak_caught_graverobbing_fight,M7,ported (M7b)
+mission_templates,mst_arena_melee_fight_necropolis,M7,ported (M7b)
+mission_templates,mst_custom_battle,M7,ported (M7b)
+mission_templates,mst_custom_battle_siege,M7,ported (M7b)
+mission_templates,mst_custom_battle_5,M7,ported (M7b)
 music,track_cant_find_this2,M3,ported (M3)
 music,track_mount_and_blade_title_screen2,M3,ported (M3)
 music,track_ambushed_by_neutral2,M3,ported (M3)
@@ -1667,9 +1667,9 @@ scenes,scn_homestead,M5,ported (M5)
 scenes,scn_interior_homestead,M5,ported (M5)
 scenes,scn_ivory_temple,M5,ported (M5)
 scripts,script_center_change_trade_good_production,SKIP (1.011 AI/diplomacy/family/economy; use Lab),skipped
-scripts,script_get_random_quest,M7,pending
-scripts,script_cf_get_random_kingdom_hero_as_lover,M7,pending
-scripts,script_create_fac_6_hero_party,M7,pending
+scripts,script_get_random_quest,M7,ported (M7a)
+scripts,script_cf_get_random_kingdom_hero_as_lover,M7,ported (M7a)
+scripts,script_create_fac_6_hero_party,M7,ported (M7a)
 scripts,script_decide_kingdom_party_ais,SKIP (1.011 AI/diplomacy/family/economy; use Lab),skipped
 scripts,script_party_decide_next_ai_state_under_command,SKIP (1.011 AI/diplomacy/family/economy; use Lab),skipped
 scripts,script_kingdom_hero_decide_next_ai_state_follow_or_not,SKIP (1.011 AI/diplomacy/family/economy; use Lab),skipped
@@ -1682,8 +1682,8 @@ scripts,script_troop_count_number_of_enemy_troops,SKIP (1.011 AI/diplomacy/famil
 scripts,script_write_family_relation_as_s3s_s2_to_s4,SKIP (1.011 AI/diplomacy/family/economy; use Lab),skipped
 scripts,script_complete_family_relations,SKIP (1.011 AI/diplomacy/family/economy; use Lab),skipped
 scripts,script_activate_deactivate_player_faction,SKIP (1.011 AI/diplomacy/family/economy; use Lab),skipped
-scripts,script_update_tavern_travelers,M7,pending
-scripts,script_update_tavern_minstels,M7,pending
+scripts,script_update_tavern_travelers,M7,ported (M7a)
+scripts,script_update_tavern_minstels,M7,ported (M7a)
 scripts,script_store_average_center_value_per_faction,SKIP (1.011 AI/diplomacy/family/economy; use Lab),skipped
 scripts,script_find_rival_from_faction,SKIP (1.011 AI/diplomacy/family/economy; use Lab),skipped
 scripts,script_cf_player_kingdom_has_vassals,SKIP (1.011 AI/diplomacy/family/economy; use Lab),skipped
@@ -2623,82 +2623,82 @@ troops,trp_bonus_chest_24,M4,ported (M4)
 troops,trp_bonus_chest_25,M4,ported (M4)
 troops,trp_bonus_chest_26,M4,ported (M4)
 troops,trp_bonus_chest_27,M4,ported (M4)
-menus_extended,menu_start_game_1,M7d merge,pending
-menus_extended,menu_start_game_3,M7d merge,pending
-menus_extended,menu_start_character_1,M7d merge,pending
-menus_extended,menu_start_character_2,M7d merge,pending
-menus_extended,menu_start_character_3,M7d merge,pending
-menus_extended,menu_start_character_4,M7d merge,pending
-menus_extended,menu_choose_skill,M7d merge,pending
-menus_extended,menu_camp,M7d merge,pending
-menus_extended,menu_camp_action,M7d merge,pending
-menus_extended,menu_simple_encounter,M7d merge,pending
-menus_extended,menu_four_ways_inn,M7d merge,pending
-menus_extended,menu_village,M7d merge,pending
-menus_extended,menu_town,M7d merge,pending
-menus_extended,menu_captivity_castle_taken_prisoner,M7d merge,pending
-mission_trigger,common_sns_inventory_always_available,M7c insert,pending
-mission_trigger,common_sns_drop_khans_fist,M7c insert,pending
-mission_trigger,common_sns_check_casanova_harlot_death,M7c insert,pending
-mission_trigger,common_sns_drop_hades_robe,M7c insert,pending
-mission_trigger,common_sns_drop_infinity_stone,M7c insert,pending
-mission_trigger,common_sns_drop_imhotep_dagger,M7c insert,pending
-mission_trigger,common_sns_check_poseidon_death,M7c insert,pending
-mission_trigger,common_sns_check_silver_present,M7c insert,pending
-mission_trigger,common_sns_check_salt_present,M7c insert,pending
-mission_trigger,common_sns_check_reagent_materials,M7c insert,pending
-mission_trigger,common_sns_terrormask_check,M7c insert,pending
-mission_trigger,common_sns_blindness_rattle_tick,M7c insert,pending
-mission_trigger,common_sns_hero_fallen_dark_fate,M7c insert,pending
-mission_trigger,common_sns_init_madness_whispers,M7c insert,pending
-mission_trigger,common_sns_init_blindness_overlay,M7c insert,pending
-mission_trigger,common_sns_key_z_evileye_izanagi,M7c insert,pending
-mission_trigger,common_sns_init_scene_hurricane_and_hiraeth,M7c insert,pending
-mission_trigger,common_sns_sphinx_riddle_check,M7c insert,pending
-mission_trigger,common_sns_bard_key_7_burning_village,M7c insert,pending
-mission_trigger,common_sns_bard_key_8_cold_hearth,M7c insert,pending
-mission_trigger,common_sns_bard_key_9_siege_dhorak,M7c insert,pending
-mission_trigger,common_sns_bard_key_0_wedding_hades,M7c insert,pending
-mission_trigger,common_sns_bard_key_b_dirge_necropolis,M7c insert,pending
-mission_trigger,common_sns_bard_key_v_crossbones_dance,M7c insert,pending
-mission_trigger,common_sns_bard_key_v_lamia_weeping,M7c insert,pending
-mission_trigger,common_sns_bard_key_n_hymn_mephistopheles,M7c insert,pending
-mission_trigger,common_sns_bard_key_m_siren_song,M7c insert,pending
-mission_trigger,common_sns_bard_key_comma_izanagi_interlude,M7c insert,pending
-mission_trigger,common_sns_bard_key_period_shiner,M7c insert,pending
-mission_trigger,common_sns_bard_key_period_smitty,M7c insert,pending
-mission_trigger,common_sns_bard_key_period_hiraeth,M7c insert,pending
-mission_trigger,common_sns_bard_key_period_redemption,M7c insert,pending
-mission_trigger,common_sns_bard_key_x_moon_tooth,M7c insert,pending
-mission_trigger,common_sns_init_companions_in_scene,M7c insert,pending
-mission_trigger,common_sns_key_6_loaded_dice,M7c insert,pending
-mission_trigger,common_sns_key_minus_coin_toss,M7c insert,pending
-mission_trigger,common_sns_key_f3_warcry,M7c insert,pending
-mission_trigger,common_sns_hide_great_artificer,M7c insert,pending
-mission_trigger,common_sns_hide_graeae,M7c insert,pending
-mission_trigger,common_sns_cauldron_trident,M7c insert,pending
-mission_trigger,common_sns_cauldron_summon_succubus,M7c insert,pending
-mission_trigger,common_sns_cauldron_summon_incubus,M7c insert,pending
-mission_trigger,common_sns_kraken_coursers,M7c insert,pending
-mission_trigger,common_sns_cauldron_marshmallows,M7c insert,pending
-mission_trigger,common_sns_init_mopsus_site,M7c insert,pending
-mission_trigger,common_sns_hide_necropolis_npc,M7c insert,pending
-mission_trigger,common_sns_cauldron_crystal,M7c insert,pending
-mission_trigger,common_sns_cauldron_persephone_lyre,M7c insert,pending
-mission_trigger,common_sns_cauldron_preserving_ointment,M7c insert,pending
-mission_trigger,common_sns_hide_mephistopheles,M7c insert,pending
-mission_trigger,common_sns_cauldron_awaken_imhotep,M7c insert,pending
-mission_trigger,common_sns_init_robin_marian_sites,M7c insert,pending
-mission_trigger,common_sns_check_galatea_departure,M7c insert,pending
-mission_trigger,common_sns_check_sacrifice_site,M7c insert,pending
-mission_trigger,common_sns_hp_hud_arm_on_start,M7c insert,pending
-mission_trigger,common_sns_hp_hud_arm_on_wield,M7c insert,pending
-mission_trigger,common_sns_hp_hud_start_presentation,M7c insert,pending
-mission_trigger,common_sns_hp_hud_track_anchor,M7c insert,pending
-mission_trigger,common_sns_tab_cannot_wake_up,M7c insert,pending
-mission_trigger,common_sns_hp_hud_always_on,M7c insert,pending
-mission_trigger,common_sns_duel_hero_fallen_death,M7c insert,pending
-mission_trigger,common_sns_tab_cannot_leave_consq,M7c insert,pending
-mission_trigger,common_sns_nightmare_hero_fallen_death,M7c insert,pending
-mission_trigger,common_sns_usherwood_hero_fallen_wake,M7c insert,pending
-mission_trigger,common_sns_tab_cannot_leave_cond,M7c insert,pending
+menus_extended,menu_start_game_1,M7d merge,ported (M7c)
+menus_extended,menu_start_game_3,M7d merge,ported (M7c)
+menus_extended,menu_start_character_1,M7d merge,ported (M7c)
+menus_extended,menu_start_character_2,M7d merge,ported (M7c)
+menus_extended,menu_start_character_3,M7d merge,ported (M7c)
+menus_extended,menu_start_character_4,M7d merge,ported (M7c)
+menus_extended,menu_choose_skill,M7d merge,ported (M7c)
+menus_extended,menu_camp,M7d merge,ported (M7c)
+menus_extended,menu_camp_action,M7d merge,ported (M7c)
+menus_extended,menu_simple_encounter,M7d merge,ported (M7c)
+menus_extended,menu_four_ways_inn,M7d merge,ported (M7c)
+menus_extended,menu_village,M7d merge,ported (M7c)
+menus_extended,menu_town,M7d merge,ported (M7c)
+menus_extended,menu_captivity_castle_taken_prisoner,M7d merge,ported (M7c)
+mission_trigger,common_sns_inventory_always_available,M7c insert,ported (M3)
+mission_trigger,common_sns_drop_khans_fist,M7c insert,ported (M3)
+mission_trigger,common_sns_check_casanova_harlot_death,M7c insert,ported (M3)
+mission_trigger,common_sns_drop_hades_robe,M7c insert,ported (M3)
+mission_trigger,common_sns_drop_infinity_stone,M7c insert,ported (M3)
+mission_trigger,common_sns_drop_imhotep_dagger,M7c insert,ported (M3)
+mission_trigger,common_sns_check_poseidon_death,M7c insert,ported (M3)
+mission_trigger,common_sns_check_silver_present,M7c insert,ported (M3)
+mission_trigger,common_sns_check_salt_present,M7c insert,ported (M3)
+mission_trigger,common_sns_check_reagent_materials,M7c insert,ported (M3)
+mission_trigger,common_sns_terrormask_check,M7c insert,ported (M3)
+mission_trigger,common_sns_blindness_rattle_tick,M7c insert,ported (M3)
+mission_trigger,common_sns_hero_fallen_dark_fate,M7c insert,ported (M3)
+mission_trigger,common_sns_init_madness_whispers,M7c insert,ported (M3)
+mission_trigger,common_sns_init_blindness_overlay,M7c insert,ported (M3)
+mission_trigger,common_sns_key_z_evileye_izanagi,M7c insert,ported (M3)
+mission_trigger,common_sns_init_scene_hurricane_and_hiraeth,M7c insert,ported (M3)
+mission_trigger,common_sns_sphinx_riddle_check,M7c insert,ported (M3)
+mission_trigger,common_sns_bard_key_7_burning_village,M7c insert,ported (M3)
+mission_trigger,common_sns_bard_key_8_cold_hearth,M7c insert,ported (M3)
+mission_trigger,common_sns_bard_key_9_siege_dhorak,M7c insert,ported (M3)
+mission_trigger,common_sns_bard_key_0_wedding_hades,M7c insert,ported (M3)
+mission_trigger,common_sns_bard_key_b_dirge_necropolis,M7c insert,ported (M3)
+mission_trigger,common_sns_bard_key_v_crossbones_dance,M7c insert,ported (M3)
+mission_trigger,common_sns_bard_key_v_lamia_weeping,M7c insert,ported (M3)
+mission_trigger,common_sns_bard_key_n_hymn_mephistopheles,M7c insert,ported (M3)
+mission_trigger,common_sns_bard_key_m_siren_song,M7c insert,ported (M3)
+mission_trigger,common_sns_bard_key_comma_izanagi_interlude,M7c insert,ported (M3)
+mission_trigger,common_sns_bard_key_period_shiner,M7c insert,ported (M3)
+mission_trigger,common_sns_bard_key_period_smitty,M7c insert,ported (M3)
+mission_trigger,common_sns_bard_key_period_hiraeth,M7c insert,ported (M3)
+mission_trigger,common_sns_bard_key_period_redemption,M7c insert,ported (M3)
+mission_trigger,common_sns_bard_key_x_moon_tooth,M7c insert,ported (M3)
+mission_trigger,common_sns_init_companions_in_scene,M7c insert,ported (M3)
+mission_trigger,common_sns_key_6_loaded_dice,M7c insert,ported (M3)
+mission_trigger,common_sns_key_minus_coin_toss,M7c insert,ported (M3)
+mission_trigger,common_sns_key_f3_warcry,M7c insert,ported (M3)
+mission_trigger,common_sns_hide_great_artificer,M7c insert,ported (M3)
+mission_trigger,common_sns_hide_graeae,M7c insert,ported (M3)
+mission_trigger,common_sns_cauldron_trident,M7c insert,ported (M3)
+mission_trigger,common_sns_cauldron_summon_succubus,M7c insert,ported (M3)
+mission_trigger,common_sns_cauldron_summon_incubus,M7c insert,ported (M3)
+mission_trigger,common_sns_kraken_coursers,M7c insert,ported (M3)
+mission_trigger,common_sns_cauldron_marshmallows,M7c insert,ported (M3)
+mission_trigger,common_sns_init_mopsus_site,M7c insert,ported (M3)
+mission_trigger,common_sns_hide_necropolis_npc,M7c insert,ported (M3)
+mission_trigger,common_sns_cauldron_crystal,M7c insert,ported (M3)
+mission_trigger,common_sns_cauldron_persephone_lyre,M7c insert,ported (M3)
+mission_trigger,common_sns_cauldron_preserving_ointment,M7c insert,ported (M3)
+mission_trigger,common_sns_hide_mephistopheles,M7c insert,ported (M3)
+mission_trigger,common_sns_cauldron_awaken_imhotep,M7c insert,ported (M3)
+mission_trigger,common_sns_init_robin_marian_sites,M7c insert,ported (M3)
+mission_trigger,common_sns_check_galatea_departure,M7c insert,ported (M3)
+mission_trigger,common_sns_check_sacrifice_site,M7c insert,ported (M3)
+mission_trigger,common_sns_hp_hud_arm_on_start,M7c insert,ported (M3)
+mission_trigger,common_sns_hp_hud_arm_on_wield,M7c insert,ported (M3)
+mission_trigger,common_sns_hp_hud_start_presentation,M7c insert,ported (M3)
+mission_trigger,common_sns_hp_hud_track_anchor,M7c insert,ported (M3)
+mission_trigger,common_sns_tab_cannot_wake_up,M7c insert,ported (M3)
+mission_trigger,common_sns_hp_hud_always_on,M7c insert,ported (M3)
+mission_trigger,common_sns_duel_hero_fallen_death,M7c insert,ported (M3)
+mission_trigger,common_sns_tab_cannot_leave_consq,M7c insert,ported (M3)
+mission_trigger,common_sns_nightmare_hero_fallen_death,M7c insert,ported (M3)
+mission_trigger,common_sns_usherwood_hero_fallen_wake,M7c insert,ported (M3)
+mission_trigger,common_sns_tab_cannot_leave_cond,M7c insert,ported (M3)
