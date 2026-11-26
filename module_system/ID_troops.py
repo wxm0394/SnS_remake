@@ -1326,4 +1326,5 @@ trp_knight_2_2_daughter = 1324
 trp_knight_3_2_daughter = 1325
 trp_knight_4_2_daughter = 1326
 trp_knight_5_2_daughter = 1327
-trp_formations_temp = 1328
+trp_comanche_ghost_raider = 1328
+trp_formations_temp = 1329
