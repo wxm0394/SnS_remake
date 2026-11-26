@@ -115,3 +115,5 @@ psys_k1_air_rifle_mist = 113
 psys_soh_mg_fire = 114
 psys_soh_mg_smoke = 115
 psys_musket_smoke = 116
+psys_vodka_glass_shatter = 117
+psys_vodka_alcohol_splash = 118

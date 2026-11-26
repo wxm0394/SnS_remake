@@ -324,5 +324,6 @@ snd_corporeal_male_yell = 322
 snd_corporeal_male_victory = 323
 snd_corporeal_female_hit = 324
 snd_corporeal_female_die = 325
+snd_vodka_glass_shatter = 326
 
 

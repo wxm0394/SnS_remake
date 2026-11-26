@@ -374,4 +374,5 @@ sounds = [
  ("corporeal_female_hit", 112, ['corporeal_female_hit.ogg']),
  ("corporeal_female_die", 160, ['corporeal_female_die.ogg']),
  # === END SNS SOUNDS ===
+ ("vodka_glass_shatter", sf_priority_9|sf_vol_10, ['Shatter.ogg', 'vaeg_glass_break_1.wav', 'vaeg_glass_break_2.wav', 'vaeg_glass_break_3.ogg']),
 ]

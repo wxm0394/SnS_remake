@@ -466,9 +466,25 @@ tld_tactics_triggers = [
           (try_end),
 
           # LOS aim & firing discipline (supports bow, thrown, carbine musket, pistol!)
+          # Right-hand Cowboy Cavalry (`khergit_horseman` & `khergit_lancer`) MUST shoot to the RIGHT side (`:aim_local_x >= -80`), with a strict LEFT-side blind spot!
           (assign, ":speed_limit", 1000),
           (assign, ":weapon_type", -1),
+          (assign, ":in_left_blind_spot", 0),
           (try_begin),
+            (this_or_next | eq, ":troop_id", "trp_khergit_horseman"),
+            (eq, ":troop_id", "trp_khergit_lancer"),
+            (position_transform_position_to_local, pos59, pos50, pos54),
+            (position_get_x, ":aim_local_x", pos59),
+            (position_get_y, ":aim_local_y", pos59),
+            (this_or_next | lt, ":aim_local_x", -80),
+            (lt, ":aim_local_y", -300),
+            (assign, ":in_left_blind_spot", 1),
+          (try_end),
+          (try_begin),
+            (eq, ":in_left_blind_spot", 1),
+            (agent_set_attack_action, ":agent_no", -2, 1),
+            (agent_set_defend_action, ":agent_no", 3, 1),
+          (else_try),
             (agent_get_wielded_item, ":weapon_hold", ":agent_no", 0),
             (gt, ":weapon_hold", 0),
             (item_get_type, ":weapon_type", ":weapon_hold"),
@@ -519,7 +535,10 @@ tld_tactics_triggers = [
           (agent_set_speed_limit, ":agent_no", ":speed_limit"),
 
           # TLD Circle-Strafing Evasion & Map-Boundary Curve-In
+          # When right-hand Cowboy Cavalry fall into their left-side blind spot (`:in_left_blind_spot == 1`),
+          # release scripted left-orbit kiting so they break off and wheel/charge in like K1/K2 cavalry!
           (try_begin),
+            (eq, ":in_left_blind_spot", 0),
             (store_random_in_range, ":chance", 0, 10),
             (try_begin),
               (eq, ":weapon_type", itp_type_thrown),

@@ -188,14 +188,14 @@ KHERGIT_WEST_ITEMS = [
    [(ti_on_weapon_attack, [(play_sound, "snd_rifle_shot_006"), (position_move_x, pos1, -12), (position_move_y, pos1, 75), (particle_system_burst, "psys_rifle_smoke", pos1, 12), (position_move_y, pos1, -15), (particle_system_burst, "psys_muzzle_flash", pos1, 1)])]],
 
   ["kherg_winchester_carbine", "[KHERG/WEST] Winchester M1873 Saddle Carbine", [("wf_winchester_carbine", 0), ("wf_winchester_carbine_inv", ixmesh_inventory)],
-   itp_type_musket|itp_merchandise|itp_primary|itp_two_handed|itp_bonus_against_shield, itcf_shoot_musket|itcf_reload_musket|itcf_carry_crossbow_back, 1480,
+   itp_type_musket|itp_merchandise|itp_primary|itp_bonus_against_shield, itcf_shoot_pistol|itcf_reload_musket|itcf_carry_crossbow_back, 1480,
    weight(3.8)|abundance(70)|difficulty(0)|spd_rtng(60)|shoot_speed(190)|max_ammo(13)|thrust_damage(46, pierce)|accuracy(88), imodbits_crossbow,
-   [(ti_on_weapon_attack, [(play_sound, "snd_rifle_shot_006"), (position_move_x, pos1, -12), (position_move_y, pos1, 125), (particle_system_burst, "psys_rifle_smoke", pos1, 12), (position_move_y, pos1, -30), (particle_system_burst, "psys_muzzle_flash", pos1, 1)])]],
+   [(ti_on_weapon_attack, [(play_sound, "snd_rifle_shot_006"), (position_move_x, pos1, 26), (position_move_y, pos1, 95), (particle_system_burst, "psys_rifle_smoke", pos1, 12), (position_move_y, pos1, -20), (particle_system_burst, "psys_muzzle_flash", pos1, 1)])]],
 
   ["kherg_spencer_carbine", "[KHERG/WEST] Spencer 7-Shot Repeating Carbine", [("wf_spencer_b", 0), ("wf_spencer_b_inv", ixmesh_inventory)],
-   itp_type_musket|itp_merchandise|itp_primary|itp_two_handed|itp_bonus_against_shield, itcf_shoot_musket|itcf_reload_musket|itcf_carry_crossbow_back, 1540,
+   itp_type_musket|itp_merchandise|itp_primary|itp_bonus_against_shield, itcf_shoot_pistol|itcf_reload_musket|itcf_carry_crossbow_back, 1540,
    weight(3.8)|abundance(70)|difficulty(0)|spd_rtng(56)|shoot_speed(195)|max_ammo(7)|thrust_damage(50, pierce)|accuracy(90), imodbits_crossbow,
-   [(ti_on_weapon_attack, [(play_sound, "snd_rifle_shot_030"), (position_move_x, pos1, -15), (position_move_y, pos1, 105), (particle_system_burst, "psys_rifle_smoke", pos1, 12), (position_move_y, pos1, -30), (particle_system_burst, "psys_muzzle_flash", pos1, 1)])]],
+   [(ti_on_weapon_attack, [(play_sound, "snd_rifle_shot_030"), (position_move_x, pos1, 26), (position_move_y, pos1, 85), (particle_system_burst, "psys_rifle_smoke", pos1, 12), (position_move_y, pos1, -20), (particle_system_burst, "psys_muzzle_flash", pos1, 1)])]],
 
   ["kherg_henry_rifle", "[KHERG/WEST] Henry M1860 Brass-Frame Repeater", [("wf_henry_a", 0), ("wf_henry_a_inv", ixmesh_inventory)],
    itp_type_musket|itp_merchandise|itp_primary|itp_two_handed|itp_cant_use_on_horseback|itp_bonus_against_shield, itcf_shoot_musket|itcf_reload_musket|itcf_carry_crossbow_back, 1950,
@@ -218,14 +218,14 @@ KHERGIT_WEST_ITEMS = [
    [(ti_on_weapon_attack, [(play_sound, "snd_rifle_shot_003"), (position_move_x, pos1, -10), (position_move_y, pos1, 135), (particle_system_burst, "psys_rifle_smoke", pos1, 14), (position_move_y, pos1, -30), (particle_system_burst, "psys_muzzle_flash", pos1, 2)])]],
 
   ["kherg_shotgun8", "[KHERG/WEST] Double Eight-Gauge Coach Shotgun", [("wf_shotgun8", 0), ("wf_shotgun8_inv", ixmesh_inventory)],
-   itp_type_musket|itp_merchandise|itp_primary|itp_two_handed|itp_bonus_against_shield|itp_can_penetrate_shield, itcf_shoot_musket|itcf_reload_musket|itcf_carry_crossbow_back, 2450,
+   itp_type_musket|itp_merchandise|itp_primary|itp_bonus_against_shield|itp_can_penetrate_shield, itcf_shoot_pistol|itcf_reload_musket|itcf_carry_crossbow_back, 2450,
    weight(4.5)|abundance(45)|difficulty(0)|spd_rtng(58)|shoot_speed(175)|max_ammo(2)|thrust_damage(58, pierce)|accuracy(76), imodbits_crossbow,
-   [(ti_on_weapon_attack, [(play_sound, "snd_bw_shotgun_fire"), (position_move_x, pos1, -12), (position_move_y, pos1, 120), (particle_system_burst, "psys_rifle_sparks", pos1, 14), (particle_system_burst, "psys_pistol_smoke", pos1, 22), (position_move_y, pos1, -25), (particle_system_burst, "psys_muzzle_flash", pos1, 2)])]],
+   [(ti_on_weapon_attack, [(play_sound, "snd_bw_shotgun_fire"), (position_move_x, pos1, 26), (position_move_y, pos1, 92), (particle_system_burst, "psys_rifle_sparks", pos1, 14), (particle_system_burst, "psys_pistol_smoke", pos1, 22), (position_move_y, pos1, -20), (particle_system_burst, "psys_muzzle_flash", pos1, 2)])]],
 
   ["kherg_m1897_shotgun", "[KHERG/WEST] Marshal Winchester M1897 Trench Shotgun", [("inns_be_winchester_m1897", 0), ("inns_be_winchester_m1897_inv", ixmesh_inventory)],
-   itp_type_musket|itp_merchandise|itp_primary|itp_two_handed|itp_bonus_against_shield|itp_can_penetrate_shield, itcf_shoot_musket|itcf_reload_musket|itcf_carry_crossbow_back, 2750,
+   itp_type_musket|itp_merchandise|itp_primary|itp_bonus_against_shield|itp_can_penetrate_shield, itcf_shoot_pistol|itcf_reload_musket|itcf_carry_crossbow_back, 2750,
    weight(3.9)|abundance(40)|difficulty(0)|spd_rtng(62)|shoot_speed(175)|max_ammo(6)|thrust_damage(52, pierce)|accuracy(78), imodbits_crossbow,
-   [(ti_on_weapon_attack, [(play_sound, "snd_bw_shotgun_fire"), (position_move_x, pos1, -10), (position_move_y, pos1, 95), (particle_system_burst, "psys_rifle_sparks", pos1, 12), (particle_system_burst, "psys_pistol_smoke", pos1, 20), (position_move_y, pos1, -20), (particle_system_burst, "psys_muzzle_flash", pos1, 2)])]],
+   [(ti_on_weapon_attack, [(play_sound, "snd_bw_shotgun_fire"), (position_move_x, pos1, 26), (position_move_y, pos1, 84), (particle_system_burst, "psys_rifle_sparks", pos1, 12), (particle_system_burst, "psys_pistol_smoke", pos1, 20), (position_move_y, pos1, -18), (particle_system_burst, "psys_muzzle_flash", pos1, 2)])]],
 
   ["kherg_handcannon_shotgun", "[KHERG/WEST] Frontier Sapper Handcannon", [("inns_bw_shotgun_handcannon", 0)],
    itp_type_pistol|itp_merchandise|itp_primary|itp_bonus_against_shield, itcf_shoot_pistol|itcf_reload_pistol|itcf_carry_revolver_right, 1650,
