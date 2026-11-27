@@ -3580,4 +3580,18 @@ scene_props.extend([
   ("dac_castle8_market_box_1", 0, "market_box_1", "bo_market_box_1", []),
   ("dac_castle8_market_box_rectangular", 0, "market_box_rectangular", "bo_market_box_rectangular", []),
   ("dac_castle8_market_chests", 0, "market_chests", "bo_market_chests", []),
+  # TLD AI performance & siege control spheres
+  ("ai_fadeout_sphere", sokf_invisible, "barrier_2m", "0", []),
+  ("ai_melee_on_off_var1", sokf_invisible, "barrier_2m", "0", []),
+  # Steampunk HD Pack showcase & industrial scene props
+  ("sp_airship02", 0, "sp_hd_airship02", "0", []),
+  ("sp_vintage_satchel", 0, "sp_hd_vintage_satchel", "0", []),
+  ("sp_industrial_gear_16", 0, "sp_hd_gear_16", "0", []),
+  ("sp_gothic_clockwork_wall", 0, "sp_hd_gothic_clock_wall", "0", []),
+  ("sp_plague_doctor_stand", 0, "sp_hd_doc_plague_stand", "0", []),
+  ("sp_zodiac_pocket_watch", 0, "sp_hd_zodiac_watch_prop", "0", []),
+  # AVFX 1257AD Physical Decapitation tumbling heads (rigid-body manifold physics bo_avfx_head_dynamic)
+  ("avfx_head_dynamic_male", sokf_dynamic_physics, "avfx_cut_off_head_male", "bo_avfx_head_dynamic", []),
+  ("avfx_head_dynamic_female", sokf_dynamic_physics, "avfx_cut_off_head_female", "bo_avfx_head_dynamic", []),
+  ("avfx_skeleton_head_dynamic", sokf_dynamic_physics, "skeleton_head", "bo_avfx_head_dynamic", []),
 ])

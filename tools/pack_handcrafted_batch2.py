@@ -42,6 +42,7 @@ ART_DIR = pathlib.Path("/home/wxm/.gemini/antigravity/brain/bd205a2a-4507-45aa-b
 
 sys.path.insert(0, "/home/wxm/Downloads")
 import blender_warband_sco as bws
+from hd_gear_helper import build_hd_gear_cluster_raw
 
 sys.path.insert(0, str(LAB_DIR / "tools"))
 from pack_acw_ports import build_brf, pack_tag, scan_brf_file
@@ -375,7 +376,23 @@ def build_all():
             multi_bone_fn=lambda x, y, z: [(0, 1.0)],
         )
     )
-    print("Packed K2 Half-Diesel Cataphract Warhorse (.0 crimson_honor_guard_horse + .1 BW mech_2 hull + .2 v1 diesel box & twin spiked wheels)")
+    # .3: Real HD gear_16 cast-bronze drive hub cogwheels (outer face of twin rear tractor wheels + diesel engine flank transmission gears!)
+    mesh_entries.append(
+        build_hd_gear_cluster_raw(
+            "k2_vaeg_half_diesel_warhorse.3",
+            "sp_hd_gear_16_mat_skin",
+            [
+                (-0.55, -1.00, 0.51, 0.36, 0.065,  0.0),
+                ( 0.55, -1.00, 0.51, 0.36, 0.065, 11.2),
+                (-0.41, -0.60, 1.24, 0.16, 0.052,  5.6),
+                ( 0.41, -0.60, 1.24, 0.16, 0.052, 16.8),
+                (-0.41, -1.24, 1.22, 0.14, 0.050,  0.0),
+                ( 0.41, -1.24, 1.22, 0.14, 0.050, 11.2),
+            ],
+            rigid_bone_idx=0,
+        )
+    )
+    print("Packed K2 Half-Diesel Cataphract Warhorse (.0 crimson_honor_guard_horse + .1 BW mech_2 + .2 diesel chassis + .3 HD gear_16 bronze cogwheels!)")
 
     # 3. Clean static Gentleman's Cane-Sword meshes (ZERO floating scabbard, ZERO scabbard anim frames!):
     #    - k5_cane_sheathed_clean (.0 black cane shaft + .1 Frame-0 silver handle -> solid coaxial walking cane!)
@@ -491,6 +508,7 @@ from mathutils import Vector
 
 sys.path.insert(0, "/home/wxm/Downloads")
 import blender_warband_sco as bws
+from hd_gear_helper import build_hd_gear_cluster_raw
 
 LAB = "{LAB_DIR}"
 

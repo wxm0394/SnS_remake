@@ -3405,3 +3405,4 @@ itm_bn_caravan_boots = 3403
 itm_bn_villager_wraps = 3404
 itm_bn_assassin_boots = 3405
 itm_bn_farmer_shoes = 3406
+itm_avfx_invisible_head = 3407

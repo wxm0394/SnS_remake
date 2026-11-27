@@ -90,16 +90,16 @@ reset_team_stats_end   = slot_team_d0_type
 
 minimum_ranged_ammo = 3	#below this not considered ranged type troop
 
-#Formation tweaks
-formation_minimum_spacing	= 67	#historical shieldwall was spaced about 47cm, the width of a man's shoulders. Here we loosen for ease of troop movement.
+#Formation tweaks (VC shieldwall parameters)
+formation_minimum_spacing	= 47	#VC historical shieldwall spacing (47cm, shoulder-to-shoulder)
 formation_minimum_spacing_horse_length	= 300
 formation_minimum_spacing_horse_width	= 200
 formation_start_spread_out	= 2	#extra 50cm spacings for ease of movement for new formations
-formation_min_foot_troops	= 12	#minimum to make foot formation
+formation_min_foot_troops	= 13	#VC minimum to make foot formation
 formation_min_cavalry_troops	= 5	#minimum to make cavalry wedge
 formation_native_ai_use_formation = 1
 formation_delay_for_spawn	= .4	#used for M&B 1.011 implementation
-formation_reequip	= 0	#DISABLED: prevents Motomataru noswing swap from unequipping modded weapons (> itm_items_end)
+formation_reequip	= 1	#VC enabled: auto-equips shield + 1H in front ranks & long polearms in rear ranks (noswing swap is safely stubbed out)
 formation_reform_interval	= 2 #seconds
 formation_rethink_for_formations_only	= 0
 AI_charge_distance	= 2000
@@ -160,6 +160,37 @@ slot_agent_tld_spear           = 61
 slot_agent_tld_mounted_ranged  = 62
 slot_agent_tld_ha_state        = 63
 slot_agent_tld_breakout_until  = 64
+
+# TLD Single-Soldier Combat AI & Morale isolated agent slots (65..78)
+slot_agent_tick_check_time     = 65
+slot_agent_period_reset_time   = 66
+slot_agent_aim_overridden      = 67
+slot_agent_horse_agent         = 68
+slot_agent_rider_agent         = 69
+slot_agent_is_free_of_pathing  = 70
+slot_agent_hp_shield           = 71
+slot_agent_hp_shield_active    = 72
+slot_agent_hp_shield_status    = 73
+slot_agent_morale_modifier     = 74
+slot_agent_flee_chance         = 75
+slot_agent_routed              = 76
+slot_agent_is_running_away     = 77
+slot_agent_target_entry_point  = 78
+
+# TLD Skirmish order isolated team slots (330..338 for divisions 0..8)
+slot_team_skirmish_d0          = 330
+
+# TLD Morale & Cohesion System constants
+tld_morale_rout_enemies        = 45
+tld_morale_rout_allies         = -45
+tld_morale_formation_bonus     = 10
+tld_morale_leader_bonus        = 15
+tld_morale_constant            = 1
+base_morale                    = 25
+leadership_bonus               = 3
+max_coherence                  = 100
+base_check                     = 25
+agent_check                    = 5
 
 slot_item_alternate            = 90	#table between swing/noswing versions of same weapon
 

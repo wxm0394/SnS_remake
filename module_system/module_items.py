@@ -282,7 +282,7 @@ items = [
   ["gunpowder", "Gunpowder", [("aidenn_good_gunpowder", 0)], itp_merchandise|itp_type_goods, 0, 500, weight(40)|abundance(50), imodbits_none],
   ["tobacco", "Tobacco", [("aidenn_good_tobacco", 0)], itp_merchandise|itp_type_goods, 0, 400, weight(25)|abundance(60), imodbits_none],
   ["baleen", "Baleen", [("aidenn_good_baleen", 0)], itp_merchandise|itp_type_goods, 0, 600, weight(20)|abundance(40), imodbits_none],
-  ["clockwork_parts", "Clockwork Parts", [("aidenn_good_clockwork_parts", 0)], itp_merchandise|itp_type_goods, 0, 900, weight(20)|abundance(35), imodbits_none],
+  ["clockwork_parts", "Clockwork Parts", [("sp_hd_zodiac_watch_item", 0)], itp_merchandise|itp_type_goods, 0, 900, weight(20)|abundance(35), imodbits_none],
   ["paper", "Paper", [("aidenn_good_paper", 0)], itp_merchandise|itp_type_goods, 0, 180, weight(20)|abundance(80), imodbits_none],
 
 
@@ -1480,4 +1480,8 @@ items = [
   ["bn_farmer_shoes", "[CIV] Field-Hand Coarse Work Trousers", [("ve_clothes_adventurer_male_trousers1", 0)],
    itp_type_foot_armor|itp_attach_armature, 0, 40,
    weight(1.0)|abundance(70)|leg_armor(6), imodbits_cloth],
+  # AVFX 1257AD Physical Decapitation headless marker (itp_unique + 0 abundance -> NEVER drops in battle loot!)
+  ["avfx_invisible_head", "Headless", [("invalid_item", 0)],
+   itp_type_head_armor|itp_covers_head|itp_unique, 0, 0,
+   weight(0.0)|abundance(0)|head_armor(0), imodbits_none],
 ]

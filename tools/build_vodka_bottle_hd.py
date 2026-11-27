@@ -118,30 +118,30 @@ def build_vodka_textures():
     Clean cylindrical UV mapping (y=0 top cap -> y=512 bottom base, x=0..512 full 360 deg wrap):
       - y in [0..56]:    Brushed gold/aluminum foil screw cap
       - y in [56..98]:   Crimson foil neck tax-seal collar with gold trim
-      - y in [98..224]:  Sleek glossy dark emerald vodka glass neck & shoulder
+      - y in [98..224]:  Rich amber-brown glass neck & shoulder (translucent-feel warm glass highlights)
       - y in [224..410]: Vintage cream/crimson/gold paper label on front + glass wrap on back
-      - y in [410..512]: Thick heavy dark emerald glass base
+      - y in [410..512]: Thick heavy dark amber-brown glass base
     """
     W, H = 512, 512
-    diff = Image.new("RGB", (W, H), (30, 58, 42))
-    spec = Image.new("RGB", (W, H), (185, 200, 190))
+    diff = Image.new("RGB", (W, H), (108, 62, 24))
+    spec = Image.new("RGB", (W, H), (195, 190, 178))
     dd = ImageDraw.Draw(diff)
     sd = ImageDraw.Draw(spec)
 
-    # 1. Smooth 360-degree glass reflection bands across full bottle
+    # 1. Smooth 360-degree amber-brown glass reflection bands across full bottle
     for x in range(W):
         phase = math.sin((x / float(W)) * math.pi * 4.0)
-        hl = max(0, int(phase * 36))
-        col = (min(255, 32 + hl), min(255, 64 + hl + 8), min(255, 46 + hl))
+        hl = max(0, int(phase * 44))
+        col = (min(255, 108 + hl + 10), min(255, 62 + int(hl * 0.75)), min(255, 24 + int(hl * 0.4)))
         dd.line([(x, 96), (x, H)], fill=col)
-        scol = min(255, 175 + hl * 2)
-        sd.line([(x, 96), (x, H)], fill=(scol, scol, scol))
+        scol = min(255, 180 + hl * 2)
+        sd.line([(x, 96), (x, H)], fill=(scol, int(scol * 0.96), int(scol * 0.88)))
 
-    # Thick darker glass base (bottom 15%)
-    dd.rectangle([0, 442, W, H], fill=(18, 36, 26))
-    # Bright shoulder glass catchlight ring
-    dd.rectangle([0, 148, W, 178], fill=(54, 92, 70))
-    sd.rectangle([0, 130, W, 195], fill=(242, 250, 245))
+    # Thick darker amber-brown glass base (bottom 15%)
+    dd.rectangle([0, 442, W, H], fill=(56, 30, 12))
+    # Bright warm amber shoulder glass catchlight ring
+    dd.rectangle([0, 148, W, 178], fill=(154, 94, 40))
+    sd.rectangle([0, 130, W, 195], fill=(245, 238, 220))
 
     # 2. Front vintage Russian/Carpathian paper label (x=56..336, y=236..412) + small back stamp (x=376..472, y=274..374)
     dd.rectangle([56, 236, 336, 412], fill=(235, 226, 204), outline=(146, 24, 20), width=5)
@@ -202,13 +202,13 @@ def build_brfs(geom_json):
     mat_buf += pack_str("vaeg_vodka_bottle_mat")
     mat_buf += struct.pack("<I", 0)
     mat_buf += pack_str("specular_shader")
-    mat_buf += pack_str("vaeg_vodka_bottle")
+    mat_buf += pack_str("vaeg_vodka_bottle.dds")
     mat_buf += pack_str("none")
     mat_buf += pack_str("none")
     mat_buf += pack_str("none")
-    mat_buf += pack_str("vaeg_vodka_bottle_s")
-    # spec_r, spec_g, spec_b, spec_coeff (glossy glass highlight!)
-    mat_buf += struct.pack("<4f", 1.25, 1.30, 1.25, 22.0)
+    mat_buf += pack_str("vaeg_vodka_bottle_s.dds")
+    # Warband BRF order: (spec_coef, spec_r, spec_g, spec_b) — warm neutral glass specular, ZERO purple/blue spike!
+    mat_buf += struct.pack("<4f", 16.0, 1.15, 1.08, 0.92)
     mat_buf += pack_str("end")
     open(os.path.join(RES, "vaeg_vodka_bottle_mat.brf"), "wb").write(mat_buf)
 

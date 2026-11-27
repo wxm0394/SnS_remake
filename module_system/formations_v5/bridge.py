@@ -35,6 +35,7 @@ def merge_scripts(orig_scripts):
     from formations_v5.formations_scripts_wb import scripts_rename
     from formations_v5.formAI_scripts_wb import formAI_scripts
     from formations_v5.tld_tactics_wb import tld_tactics_scripts
+    from formations_v5.tld_morale_wb import tld_morale_scripts
 
     # 1. Rename native battle_tactic_init_aux / apply_aux so Formations wrapper can delegate
     for i, sc in enumerate(orig_scripts):
@@ -44,29 +45,30 @@ def merge_scripts(orig_scripts):
             orig_scripts[i] = ("orig_battle_tactic_apply_aux", sc[1])
         elif sc[0] == "team_give_order_from_order_panel":
             ops = list(sc[1])
-            ops.insert(0, (call_script, "script_player_order_formations", ":order"))
-            # Wait: :order is stored at top of script; append right at end (matching BAF D_SEARCH_FROM_BOTTOM 0)!
-            ops = list(sc[1])
             ops.append((call_script, "script_player_order_formations", ":order"))
             orig_scripts[i] = (sc[0], ops)
         elif sc[0] == "game_start":
             ops = list(sc[1])
             ops.append((assign, "$first_time", 0))
+            ops.append((assign, "$tld_option_morale", 1))
+            ops.append((assign, "$field_ai_archer_aim", 1))
+            ops.append((assign, "$field_ai_lord", 1))
+            ops.append((assign, "$batching_check_period", 1000))
             orig_scripts[i] = (sc[0], ops)
         elif sc[0] == "decide_run_away_or_not":
-            ops = []
-            for op in sc[1]:
-                if isinstance(op, tuple) and len(op) >= 2 and op[0] == agent_start_running_away:
-                    ops.append((agent_clear_scripted_mode, op[1]))
-                ops.append(op)
-            orig_scripts[i] = (sc[0], ops)
+            # Hand over battlefield routing completely to TLD Morale & Cohesion system (prevents double-routing conflicts)
+            orig_scripts[i] = (sc[0], [
+                (store_script_param, ":unused_agent", 1),
+                (store_script_param, ":unused_time", 2),
+            ])
         elif sc[0] in ("select_battle_tactic", "battle_tactic_init", "battle_tactic_apply"):
-            # FormAI v5 replaces native dumb battle_tactic scripts cleanly (leaves morale untouched!)
+            # FormAI v5 replaces native dumb battle_tactic scripts cleanly
             orig_scripts[i] = (sc[0], [])
 
     _merge_unique(orig_scripts, scripts_rename)
     _merge_unique(orig_scripts, formAI_scripts)
     _merge_unique(orig_scripts, tld_tactics_scripts)
+    _merge_unique(orig_scripts, tld_morale_scripts)
 
 
 def merge_mission_templates(orig_mission_templates):
@@ -81,6 +83,7 @@ def merge_mission_templates(orig_mission_templates):
     )
     from formations_v5.formAI_mission_templates_wb import AI_triggers
     from formations_v5.tld_tactics_wb import tld_tactics_triggers
+    from formations_v5.tld_morale_wb import tld_morale_triggers
 
     ai_mt_names = {"lead_charge", "quick_battle_battle", "test_battle_01"}
     for idx, mt in enumerate(orig_mission_templates):
@@ -113,5 +116,6 @@ def merge_mission_templates(orig_mission_templates):
         if mt_name in ai_mt_names:
             new_trigs.extend(AI_triggers)
             new_trigs.extend(tld_tactics_triggers)
+            new_trigs.extend(tld_morale_triggers)
 
         orig_mission_templates[idx] = (mt[0], mt[1], mt[2], mt[3], mt[4], new_trigs)

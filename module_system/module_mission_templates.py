@@ -686,13 +686,9 @@ common_enforce_swadia_lowtier_kits = (
       (agent_equip_item, ":agent_no", "itm_k1_inq_steam_chainsaw_halberd"),
       (agent_set_wielded_item, ":agent_no", "itm_k1_inq_steam_chainsaw_halberd"),
     (else_try),
-      # K1 T5 Solomon Holy-Fire Purifier Inquisitor: force-guarantee ammo + Holy-Phosphorus Flamethrower + Plague-Beak Gauntlets!
+      # K1 T5 Solomon Holy-Fire Purifier Inquisitor: force-guarantee ammo + Holy-Phosphorus Flamethrower (keeps full-face steel helm, NO beak clipping!)
       (eq, ":troop_no", "trp_swadian_sergeant"),
       (agent_set_division, ":agent_no", grc_infantry),
-      (try_begin),
-        (neg|agent_has_item_equipped, ":agent_no", "itm_k1_inq_plague_beak_gauntlets"),
-        (agent_equip_item, ":agent_no", "itm_k1_inq_plague_beak_gauntlets"),
-      (try_end),
       (try_begin),
         (neg|agent_has_item_equipped, ":agent_no", "itm_k1_inq_holy_phosphorus_ammo"),
         (agent_equip_item, ":agent_no", "itm_k1_inq_holy_phosphorus_ammo"),
@@ -703,12 +699,8 @@ common_enforce_swadia_lowtier_kits = (
       (try_end),
       (agent_set_wielded_item, ":agent_no", "itm_k1_inq_holy_phosphorus_flamer"),
     (else_try),
-      # K1 T3-R Inquisition Salt-Bolt Crossbowman: ensure Plague-Beak Gauntlets + Sulfur Censer Bomb
+      # K1 T3-R Inquisition Salt-Bolt Crossbowman: ensure Sulfur Censer Bomb
       (eq, ":troop_no", "trp_swadian_skirmisher"),
-      (try_begin),
-        (neg|agent_has_item_equipped, ":agent_no", "itm_k1_inq_plague_beak_gauntlets"),
-        (agent_equip_item, ":agent_no", "itm_k1_inq_plague_beak_gauntlets"),
-      (try_end),
       (try_begin),
         (neg|agent_has_item_equipped, ":agent_no", "itm_k1_inq_sulfur_censer_bomb"),
         (agent_equip_item, ":agent_no", "itm_k1_inq_sulfur_censer_bomb"),
@@ -1641,7 +1633,7 @@ common_chemical_gas_clouds_tick = (
     # Ensure gas-mask item slots are initialized and cloud ring buffer cleared at mission start
     (try_begin),
       (this_or_next|le, ":now", 2),
-      (neg|item_slot_ge, "itm_k1_inq_plague_beak_gauntlets", slot_item_gas_mask_protection, 1),
+      (neg|item_slot_ge, "itm_k1_plague_doctor_hat_a", slot_item_gas_mask_protection, 1),
       (call_script, "script_init_gas_mask_item_slots"),
       (try_begin),
         (le, ":now", 2),
@@ -1674,22 +1666,7 @@ common_chemical_gas_clouds_tick = (
       (store_add, ":s_a", ":base", 5),
       (troop_get_slot, ":shooter", "trp_temp_array_c", ":s_a"),
 
-      # Emit persistent 4m smoke cloud particles
-      (try_begin),
-        (eq, ":gas_type", 1),
-        (particle_system_burst, "psys_k2_lime_sulfur_cloud", pos1, 22),
-      (else_try),
-        (eq, ":gas_type", 2),
-        (particle_system_burst, "psys_k4_naval_stinkpot_cloud", pos1, 22),
-      (else_try),
-        (eq, ":gas_type", 3),
-        (particle_system_burst, "psys_k5_tear_gas_cloud", pos1, 22),
-      (else_try),
-        (eq, ":gas_type", 4),
-        (particle_system_burst, "psys_k5_chlorine_gas_cloud", pos1, 24),
-      (else_try),
-        (particle_system_burst, "psys_inq_sulfur_cloud", pos1, 20),
-      (try_end),
+      # Visual cloud emission moved to smooth 0.35s common_chemical_gas_visual_tick (damage cadence stays 1.0s)
 
       # Check all agents within 400 cm (4 meters)
       (try_for_agents, ":tgt"),
@@ -1700,10 +1677,10 @@ common_chemical_gas_clouds_tick = (
         (call_script, "script_agent_has_gas_mask_protection", ":tgt"),
         (assign, ":prot", reg0),
         (try_begin),
-          # Unmasked living horse: takes light damage from toxic smoke (immune to tear gas)
+          # Unmasked living horse: takes light damage from toxic smoke (immune to tear gas; scaled to 65%)
           (eq, ":prot", 2),
           (neq, ":gas_type", 3),
-          (store_random_in_range, ":h_dmg", 3, 6),
+          (store_random_in_range, ":h_dmg", 2, 4),
           (try_begin),
             (ge, ":shooter", 0),
             (agent_is_active, ":shooter"),
@@ -1717,6 +1694,22 @@ common_chemical_gas_clouds_tick = (
         (else_try),
           # Unmasked living human (Undead and gas-masked troops have :prot == 1 and are completely immune!)
           (eq, ":prot", 0),
+          # Optimization #4: Poisoned/choking victim visual mist at head/chest (gas-masked troops stay visually clean!)
+          (copy_position, pos3, pos2),
+          (position_move_z, pos3, 135),
+          (try_begin),
+            (eq, ":gas_type", 3),
+            (particle_system_burst, "psys_gas_leak", pos3, 6),
+          (else_try),
+            (eq, ":gas_type", 2),
+            (particle_system_burst, "psys_avfx_wotw_burning_smoke", pos3, 4),
+          (else_try),
+            (eq, ":gas_type", 5),
+            (particle_system_burst, "psys_avfx_wsc_arrow_fire_sparks", pos3, 4),
+            (particle_system_burst, "psys_avfx_wotw_poison_smoke_small", pos3, 4),
+          (else_try),
+            (particle_system_burst, "psys_avfx_wotw_poison_smoke_small", pos3, 6),
+          (try_end),
           (try_begin),
             # K5 Police Tear-Gas (gas_type == 3): 0 HP damage, reduces movement speed & accuracy, recovers 5s after leaving smoke
             (eq, ":gas_type", 3),
@@ -1725,21 +1718,21 @@ common_chemical_gas_clouds_tick = (
             (store_add, ":rec_t", ":now", 5),
             (agent_set_slot, ":tgt", slot_agent_tear_gas_recover_time, ":rec_t"),
           (else_try),
-            # Toxic / Fumigation Smoke (K2 Lime-Sulfur=1, K4 Naval Stinkpot=2, K5 Chlorine Mine=4, K1 Sulfur Censer=5)
+            # Toxic / Fumigation Smoke (K2 Lime-Sulfur=1, K4 Naval Stinkpot=2, K5 Chlorine Mine=4, K1 Sulfur Censer=5; scaled to 65%)
             (try_begin),
               (eq, ":gas_type", 1),
-              (store_random_in_range, ":g_dmg", 7, 12),
+              (store_random_in_range, ":g_dmg", 5, 8),
               (assign, ":wpn_id", "itm_inns_bw_grenade_miasma"),
             (else_try),
               (eq, ":gas_type", 2),
-              (store_random_in_range, ":g_dmg", 8, 13),
+              (store_random_in_range, ":g_dmg", 5, 9),
               (assign, ":wpn_id", "itm_inns_bw_grenade_molotov"),
             (else_try),
               (eq, ":gas_type", 4),
-              (store_random_in_range, ":g_dmg", 10, 16),
+              (store_random_in_range, ":g_dmg", 6, 11),
               (assign, ":wpn_id", "itm_k5_arkham_acoustic_grenade"),
             (else_try),
-              (store_random_in_range, ":g_dmg", 6, 11),
+              (store_random_in_range, ":g_dmg", 4, 7),
               (assign, ":wpn_id", "itm_k1_inq_sulfur_censer_bomb"),
             (try_end),
             (try_begin),
@@ -1774,6 +1767,81 @@ common_chemical_gas_clouds_tick = (
       (agent_set_speed_modifier, ":ag", 100),
       (agent_set_accuracy_modifier, ":ag", 100),
       (agent_set_slot, ":ag", slot_agent_tear_gas_recover_time, 0),
+    (try_end),
+  ])
+
+# Smooth 0.35s Continuous Visual Gas Rendering (Ground-Hugging Layer + Center Jet + 2s Dissipation Telegraph)
+# Uses authentic scavenged WotW + WSC particle systems; zero damage logic (1.0s damage cadence untouched).
+common_chemical_gas_visual_tick = (
+  0.35, 0, 0, [],
+  [
+    (set_fixed_point_multiplier, 100),
+    (store_mission_timer_a, ":now"),
+    (try_for_range, ":i", 0, 8),
+      (store_mul, ":base", ":i", 6),
+      (val_add, ":base", 200),
+      (troop_get_slot, ":expire", "trp_temp_array_c", ":base"),
+      (gt, ":expire", ":now"),
+      (store_sub, ":rem_t", ":expire", ":now"),
+      (init_position, pos1),
+      (store_add, ":s_x", ":base", 1),
+      (troop_get_slot, ":px", "trp_temp_array_c", ":s_x"),
+      (position_set_x, pos1, ":px"),
+      (store_add, ":s_y", ":base", 2),
+      (troop_get_slot, ":py", "trp_temp_array_c", ":s_y"),
+      (position_set_y, pos1, ":py"),
+      (store_add, ":s_z", ":base", 3),
+      (troop_get_slot, ":pz", "trp_temp_array_c", ":s_z"),
+      (position_set_z, pos1, ":pz"),
+      (store_add, ":s_t", ":base", 4),
+      (troop_get_slot, ":gas_type", "trp_temp_array_c", ":s_t"),
+
+      # Last 2 seconds: halved intensity as clear dissipation telegraph
+      (try_begin),
+        (le, ":rem_t", 2),
+        (assign, ":c_main", 4),
+        (assign, ":c_low", 3),
+        (assign, ":c_jet", 2),
+      (else_try),
+        (assign, ":c_main", 8),
+        (assign, ":c_low", 6),
+        (assign, ":c_jet", 5),
+      (try_end),
+
+      (try_begin),
+        # gas_type 1: K2 Lime-Sulfur -> WSC yellow-green fungus cloud + WSC ground-hugging olive miasma + toxic spores
+        (eq, ":gas_type", 1),
+        (particle_system_burst, "psys_avfx_wsc_fungus_smoke_big", pos1, ":c_main"),
+        (particle_system_burst, "psys_avfx_wsc_nurgle_smoke", pos1, ":c_low"),
+        (particle_system_burst, "psys_avfx_wsc_nurgle_sparks", pos1, ":c_jet"),
+      (else_try),
+        # gas_type 2: K4 Naval Stinkpot -> WSC purple smog + WotW oily black smoke + brief ground flames (first 3s)
+        (eq, ":gas_type", 2),
+        (particle_system_burst, "psys_avfx_wsc_purple_smoke_big", pos1, ":c_main"),
+        (particle_system_burst, "psys_avfx_wotw_burning_smoke", pos1, ":c_low"),
+        (try_begin),
+          (ge, ":rem_t", 7),
+          (particle_system_burst, "psys_avfx_wsc_arrow_fire", pos1, 5),
+        (try_end),
+      (else_try),
+        # gas_type 3: K5 Police Tear Gas -> WSC crisp white fog + pressurized center steam/pan-smoke jet
+        (eq, ":gas_type", 3),
+        (particle_system_burst, "psys_avfx_wsc_white_smoke_big", pos1, ":c_main"),
+        (particle_system_burst, "psys_avfx_wsc_pan_smoke", pos1, ":c_low"),
+        (particle_system_burst, "psys_gas_leak", pos1, ":c_jet"),
+      (else_try),
+        # gas_type 4: K5 Chlorine Mine -> heavy ground-settled WotW poison cloud + WSC warpstone wall + olive blanket + acid sparks
+        (eq, ":gas_type", 4),
+        (particle_system_burst, "psys_avfx_wotw_poison_cloud", pos1, ":c_main"),
+        (particle_system_burst, "psys_avfx_wsc_warpstone_smoke_big", pos1, ":c_low"),
+        (particle_system_burst, "psys_avfx_wsc_nurgle_smoke", pos1, ":c_low"),
+        (particle_system_burst, "psys_avfx_wotw_poison_sparks", pos1, ":c_jet"),
+      (else_try),
+        # gas_type 5: K1 Toledo Sulfur Censer -> WSC brimstone yellow dust + sulfur cloud + glowing holy embers
+        (particle_system_burst, "psys_avfx_wsc_yellow_dust", pos1, ":c_main"),
+        (particle_system_burst, "psys_inq_sulfur_cloud", pos1, ":c_low"),
+        (particle_system_burst, "psys_avfx_wsc_arrow_fire_sparks", pos1, ":c_jet"),
+      (try_end),
     (try_end),
   ])
 
@@ -3409,6 +3477,64 @@ mission_templates = [
       [
         (call_script, "script_lab_apply_atmo_before_start"),
         (call_script, "script_change_banners_and_chest")
+      ]),
+
+      # K5 Capital (town_5 / Jelkala) Steampunk HD Showcase Props (airship02, VintageSatchel, gear_16, colock, DOCRender stand, saat2)
+      (ti_after_mission_start, 0, ti_once,
+      [
+        (store_current_scene, ":cur_scn"),
+        (eq, ":cur_scn", "scn_town_5_center"),
+      ],
+      [
+        (set_fixed_point_multiplier, 100),
+        (entry_point_get_position, pos40, 0),
+        # 1. Airship02 hovering overhead 32m ahead & 24m up
+        (copy_position, pos41, pos40),
+        (position_move_y, pos41, 3200),
+        (position_move_z, pos41, 2400),
+        (position_rotate_z, pos41, 35),
+        (set_spawn_position, pos41),
+        (spawn_scene_prop, "spr_sp_airship02"),
+        # 2. VintageLeatherSatchel right on ground 4.2m ahead, 1.8m right
+        (copy_position, pos41, pos40),
+        (position_move_y, pos41, 420),
+        (position_move_x, pos41, 180),
+        (position_set_z_to_ground_level, pos41),
+        (position_rotate_z, pos41, 165),
+        (set_spawn_position, pos41),
+        (spawn_scene_prop, "spr_sp_vintage_satchel"),
+        # 3. Zodiac Pocket Watch showcase 4.0m ahead, 0.8m right
+        (copy_position, pos41, pos40),
+        (position_move_y, pos41, 400),
+        (position_move_x, pos41, 80),
+        (position_set_z_to_ground_level, pos41),
+        (position_move_z, pos41, 8),
+        (set_spawn_position, pos41),
+        (spawn_scene_prop, "spr_sp_zodiac_pocket_watch"),
+        # 4. Plague Doctor Mask & Hat on Wooden Stand 4.6m ahead, 1.8m left
+        (copy_position, pos41, pos40),
+        (position_move_y, pos41, 460),
+        (position_move_x, pos41, -180),
+        (position_set_z_to_ground_level, pos41),
+        (position_rotate_z, pos41, 160),
+        (set_spawn_position, pos41),
+        (spawn_scene_prop, "spr_sp_plague_doctor_stand"),
+        # 5. Industrial Heavy Bronze Gear 16 6.8m ahead, 3.4m left
+        (copy_position, pos41, pos40),
+        (position_move_y, pos41, 680),
+        (position_move_x, pos41, -340),
+        (position_set_z_to_ground_level, pos41),
+        (position_rotate_z, pos41, 20),
+        (set_spawn_position, pos41),
+        (spawn_scene_prop, "spr_sp_industrial_gear_16"),
+        # 6. Monumental Gothic Clockwork Wall 9.0m ahead, 3.8m right
+        (copy_position, pos41, pos40),
+        (position_move_y, pos41, 900),
+        (position_move_x, pos41, 380),
+        (position_set_z_to_ground_level, pos41),
+        (position_rotate_z, pos41, 165),
+        (set_spawn_position, pos41),
+        (spawn_scene_prop, "spr_sp_gothic_clockwork_wall"),
       ]),
         
       (ti_inventory_key_pressed, 0, 0,
@@ -17639,6 +17765,64 @@ mission_templates = [
         (call_script, "script_lab_apply_atmo_before_start"),
         (call_script, "script_change_banners_and_chest")
       ]),
+
+      # K5 Capital (town_5 / Jelkala) Steampunk HD Showcase Props (airship02, VintageSatchel, gear_16, colock, DOCRender stand, saat2)
+      (ti_after_mission_start, 0, ti_once,
+      [
+        (store_current_scene, ":cur_scn"),
+        (eq, ":cur_scn", "scn_town_5_center"),
+      ],
+      [
+        (set_fixed_point_multiplier, 100),
+        (entry_point_get_position, pos40, 0),
+        # 1. Airship02 hovering overhead 32m ahead & 24m up
+        (copy_position, pos41, pos40),
+        (position_move_y, pos41, 3200),
+        (position_move_z, pos41, 2400),
+        (position_rotate_z, pos41, 35),
+        (set_spawn_position, pos41),
+        (spawn_scene_prop, "spr_sp_airship02"),
+        # 2. VintageLeatherSatchel right on ground 4.2m ahead, 1.8m right
+        (copy_position, pos41, pos40),
+        (position_move_y, pos41, 420),
+        (position_move_x, pos41, 180),
+        (position_set_z_to_ground_level, pos41),
+        (position_rotate_z, pos41, 165),
+        (set_spawn_position, pos41),
+        (spawn_scene_prop, "spr_sp_vintage_satchel"),
+        # 3. Zodiac Pocket Watch showcase 4.0m ahead, 0.8m right
+        (copy_position, pos41, pos40),
+        (position_move_y, pos41, 400),
+        (position_move_x, pos41, 80),
+        (position_set_z_to_ground_level, pos41),
+        (position_move_z, pos41, 8),
+        (set_spawn_position, pos41),
+        (spawn_scene_prop, "spr_sp_zodiac_pocket_watch"),
+        # 4. Plague Doctor Mask & Hat on Wooden Stand 4.6m ahead, 1.8m left
+        (copy_position, pos41, pos40),
+        (position_move_y, pos41, 460),
+        (position_move_x, pos41, -180),
+        (position_set_z_to_ground_level, pos41),
+        (position_rotate_z, pos41, 160),
+        (set_spawn_position, pos41),
+        (spawn_scene_prop, "spr_sp_plague_doctor_stand"),
+        # 5. Industrial Heavy Bronze Gear 16 6.8m ahead, 3.4m left
+        (copy_position, pos41, pos40),
+        (position_move_y, pos41, 680),
+        (position_move_x, pos41, -340),
+        (position_set_z_to_ground_level, pos41),
+        (position_rotate_z, pos41, 20),
+        (set_spawn_position, pos41),
+        (spawn_scene_prop, "spr_sp_industrial_gear_16"),
+        # 6. Monumental Gothic Clockwork Wall 9.0m ahead, 3.8m right
+        (copy_position, pos41, pos40),
+        (position_move_y, pos41, 900),
+        (position_move_x, pos41, 380),
+        (position_set_z_to_ground_level, pos41),
+        (position_rotate_z, pos41, 165),
+        (set_spawn_position, pos41),
+        (spawn_scene_prop, "spr_sp_gothic_clockwork_wall"),
+      ]),
         
       (1, 4, ti_once,
        [                  
@@ -18293,3 +18477,19 @@ _fv5_merge_mts(mission_templates)
 from sns_mission_templates import apply_sns_mission_templates
 apply_sns_mission_templates(mission_templates, globals())
 # END SNS_MISSION_TEMPLATES_IMPORT
+
+# === CONTINENT-WIDE UNIFIED CHEMICAL GAS CLOUD TRIGGER INJECTION ===
+_GAS_SKIP_PREFIXES = ("multiplayer_", "tutorial_")
+_GAS_SKIP_EXACT = {"camera_test", "ai_training", "conversation_encounter", "meeting_merchant", "wedding"}
+for _mt in mission_templates:
+  _mt_name = _mt[0]
+  if _mt_name in _GAS_SKIP_EXACT or _mt_name.startswith(_GAS_SKIP_PREFIXES):
+    continue
+  if common_chemical_gas_clouds_tick not in _mt[5]:
+    _mt[5].append(common_chemical_gas_clouds_tick)
+  if common_chemical_gas_visual_tick not in _mt[5]:
+    _mt[5].append(common_chemical_gas_visual_tick)
+
+# === AVFX 4-PACK COMBAT AUDIO / VFX / GORE / DECAPITATION / SUBJECTIVE DEATH-CAM ===
+from avfx_combat_overhaul import merge_avfx_mission_templates as _avfx_merge_mts
+_avfx_merge_mts(mission_templates)

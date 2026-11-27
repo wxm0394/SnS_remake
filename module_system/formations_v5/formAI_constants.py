@@ -1,16 +1,16 @@
 # Formations AI v5 by Motomataru
 # rel. 02/12/2016
 
-#AI variables
-AI_long_range	= 13000	#do not put over 130m if you want archers to always fire
+#AI variables (VC shieldwall-tuned parameters)
+AI_long_range	= 8000	#VC shieldwall/firearm engagement range (80m)
 AI_firing_distance	= AI_long_range // 2
 AI_for_kingdoms_only	= 1
 Percentage_Cav_For_New_Dest	= 40
 Hold_Point	= 100	#archer hold if outnumbered
 Advance_More_Point	= 100 - Hold_Point * 100 // (Hold_Point + 100)	#advance 'cause expect other side is holding
-AI_Max_Reinforcements	= 2	#maximum number of reinforcement stages in a battle
+AI_Max_Reinforcements	= 1000000	#VC unlimited reinforcement stages in battle (Far_Away)
 AI_Replace_Dead_Player	= 1
-AI_Poor_Troop_Level	= 12	#average level of troops under which a division may lose discipline
+AI_Poor_Troop_Level	= 24	#VC discipline threshold (average troop level under which a division may break formation)
 
 #positions used in a script, named for convenience
 Nearest_Enemy_Troop_Pos	= 48	#pos48	used only by infantry AI

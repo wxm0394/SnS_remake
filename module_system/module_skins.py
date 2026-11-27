@@ -211,7 +211,7 @@ skins = [
     [("Corporeal", 0xffffffff, ["hair_blonde"])],
     [(voice_die,"snd_corporeal_male_die"),(voice_hit,"snd_corporeal_male_hit"),(voice_grunt,"snd_corporeal_male_grunt"),(voice_grunt_long,"snd_corporeal_male_grunt_long"),(voice_yell,"snd_corporeal_male_yell"),(voice_victory,"snd_corporeal_male_victory")],
     "skel_human", 1.0,
-    psys_game_blood,psys_game_blood_2,
+    psys_avfx_skeleton_blood,psys_avfx_undead_ichor,
   ),
 
   (
@@ -225,7 +225,7 @@ skins = [
     [("Corporeal", 0xffffffff, ["hair_blonde"])],
     [(voice_die,"snd_corporeal_female_die"),(voice_hit,"snd_corporeal_female_hit")],
     "skel_human", 1.0,
-    psys_game_blood,psys_game_blood_2,
+    psys_avfx_skeleton_blood,psys_avfx_undead_ichor,
   ),
 
   (
@@ -237,9 +237,9 @@ skins = [
     ["hair_blonde"],
     ["beard_blonde"],
     [("DiamondHands", 0xffffffff, ["hair_blonde"])],
-    [],
+    [(voice_die,"snd_avfx_ghost_die"),(voice_hit,"snd_avfx_ghost_hit"),(voice_yell,"snd_avfx_ghost_att")],
     "skel_human", 1.0,
-    psys_game_blood,psys_game_blood_2,
+    psys_avfx_ghost_mist,psys_avfx_darkness,
   ),
 
   (
@@ -251,9 +251,9 @@ skins = [
     ["hair_blonde"],
     ["beard_blonde"],
     [("DiamondHands", 0xffffffff, ["hair_blonde"])],
-    [],
+    [(voice_die,"snd_avfx_ghost_die"),(voice_hit,"snd_avfx_ghost_hit"),(voice_yell,"snd_avfx_ghost_att")],
     "skel_human", 1.0,
-    psys_game_blood,psys_game_blood_2,
+    psys_avfx_ghost_mist,psys_avfx_darkness,
   ),
 # === END SOLID AND SHADE UNDEAD SKINS ===
 ]

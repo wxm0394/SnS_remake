@@ -27,6 +27,7 @@ from PIL import Image, ImageDraw
 
 sys.path.insert(0, "/home/wxm/Downloads")
 import blender_warband_sco as bws
+from hd_gear_helper import build_hd_gear_cluster_raw
 
 GAME_DIR = pathlib.Path("/home/wxm/GOG Games/Mount Blade Warband/game")
 MODS_DIR = GAME_DIR / "Modules"
@@ -591,6 +592,53 @@ def main():
     make_industrial_atlas_dds(TEX_DIR / "step1_crimson_diesel_atlas.dds", mode="crimson_diesel")
     make_industrial_atlas_dds(TEX_DIR / "step1_clockwork_west_atlas.dds", mode="brass_iron")
 
+    # K2 Armored-Train Weathered Industrial Grey Exhaust Pipe texture & Weathered Iron-Rust HD Gear texture
+    def make_k2_pipe_grey_dds(dst_path: pathlib.Path):
+        W, H = 512, 512
+        im = Image.new("RGB", (W, H), (118, 122, 126))
+        px = im.load()
+        for y in range(H):
+            v = y / float(H)  # v=0 bottom, v=1 top exhaust lip (or mapped via band=0..1)
+            # Subtle brushed steel streaks + gentle soot darkening near upper lip
+            soot = max(0.0, (v - 0.65) / 0.35) * 28.0
+            for x in range(W):
+                n = ((x * 37 + y * 91) ^ (x * 13 - y * 29)) & 31
+                d = (n - 16) * 0.65
+                seam = -14.0 if (y in (128, 129, 256, 257, 384, 385)) else 0.0
+                grain = math.sin(x * 0.22) * 5.0
+                base = 122.0 + d + grain + seam - soot
+                r = int(max(45, min(195, base + 2)))
+                g = int(max(45, min(195, base + 3)))
+                b = int(max(48, min(200, base + 6)))
+                px[x, y] = (r, g, b)
+        save_dds(im, dst_path)
+
+    def make_k2_diesel_gear_rust_dds(dst_path: pathlib.Path):
+        # Derive K2 weathered armored-train dark steel-grey + subtle oxidized rust gear from sp_hd_gear_16.dds
+        src_dds = TEX_DIR / "sp_hd_gear_16.dds"
+        tmp_p = str(dst_path) + ".src.png"
+        subprocess.run(["convert", str(src_dds), tmp_p], check=True)
+        im = Image.open(tmp_p).convert("RGB")
+        os.remove(tmp_p)
+        px = im.load()
+        W, H = im.size
+        for y in range(H):
+            for x in range(W):
+                r, g, b = px[x, y]
+                lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255.0
+                # Shift yellow-bronze -> dark battleship grey-iron (RGB ~ 42..118) with subtle rust warmth
+                n = ((x * 29 + y * 67) ^ (x * 11 + y * 19)) & 31
+                rust = 0.22 if n > 23 else 0.0
+                base = 0.10 + (lum ** 1.15) * 0.34
+                nr = int(max(18, min(165, (base * 1.00 * (1.0 - rust) + 0.34 * rust) * 255.0)))
+                ng = int(max(18, min(165, (base * 0.96 * (1.0 - rust) + 0.20 * rust) * 255.0)))
+                nb = int(max(18, min(165, (base * 0.92 * (1.0 - rust) + 0.13 * rust) * 255.0)))
+                px[x, y] = (nr, ng, nb)
+        save_dds(im, dst_path)
+
+    make_k2_pipe_grey_dds(TEX_DIR / "k2_diesel_pipe_grey.dds")
+    make_k2_diesel_gear_rust_dds(TEX_DIR / "k2_diesel_gear_rust.dds")
+
     wov_tex = MODS_DIR / "World of Vasnar/Textures"
     pc_tex = MODS_DIR / "Paradigm Chronomancer/Textures"
     awoiaf_tex = MODS_DIR / "A World of Ice and Fire/Textures"
@@ -661,6 +709,12 @@ def main():
             tex_entries.append((tn, make_tex_raw(tn + ".dds")))
         mat_entries.append((tn, make_mat_raw(tn, 0, "specular_shader_skin", base_tex)))
 
+    # Matte WWI Russian Armored-Train grey exhaust pipe & weathered iron-rust HD gear materials (shared with K2 half-diesel horse!)
+    tex_entries.append(("k2_diesel_pipe_grey", make_tex_raw("k2_diesel_pipe_grey.dds")))
+    mat_entries.append(("k2_diesel_pipe_grey_mat_skin", make_mat_raw("k2_diesel_pipe_grey_mat_skin", 0, "standart_shader_skin_nobump_nospec", "k2_diesel_pipe_grey", spec_coef=4.0, sr=0.14, sg=0.14, sb=0.15)))
+    tex_entries.append(("k2_diesel_gear_rust", make_tex_raw("k2_diesel_gear_rust.dds")))
+    mat_entries.append(("k2_diesel_gear_mat_skin", make_mat_raw("k2_diesel_gear_mat_skin", 0, "standart_shader_skin_nobump_nospec", "k2_diesel_gear_rust", spec_coef=3.0, sr=0.12, sg=0.11, sb=0.10)))
+
     print("2. Building Punk Overhaul 3D kitbashed meshes...")
 
     sc_bw_mech = scan_brf_file(str(MODS_DIR / "Barbed Wire/Resource/a.mechs.brf"), store_raw=True)
@@ -682,11 +736,9 @@ def main():
         ),
     ))
     gb = GeoBuilder()
-    # Add exposed hydraulic pistons on front & rear legs + shoulder/hip spur gears + rear twin-stack steam boiler!
+    # Add exposed hydraulic pistons on front & rear legs + rear twin-stack steam boiler (crude gears replaced by HD gear_16 in .2!)
     for sx in (-1.0, 1.0):
-        gb.add_gear_x(sx * 0.34, 0.46, 1.22, 0.11, 0.15, 0.045, teeth=12, band=1)
         gb.add_hydraulic_piston((sx * 0.32, 0.46, 1.18), (sx * 0.26, 0.50, 0.52), r_outer=0.042)
-        gb.add_gear_x(sx * 0.36, -0.48, 1.26, 0.12, 0.165, 0.045, teeth=14, band=1)
         gb.add_hydraulic_piston((sx * 0.34, 0.38, 1.24), (sx * 0.35, -0.48, 1.26), r_outer=0.046)
         gb.add_hydraulic_piston((sx * 0.34, -0.52, 1.20), (sx * 0.26, -0.74, 0.52), r_outer=0.042)
         # Tall brass steam smokestacks
@@ -695,6 +747,20 @@ def main():
     gb.add_cylinder((-0.30, -0.56, 1.54), (0.30, -0.56, 1.54), 0.16, 0.16, segs=16, band=2)
     gb.add_cylinder((0.0, -0.70, 1.54), (0.0, -0.76, 1.54), 0.09, 0.09, segs=12, band=3)
     mesh_entries.append(("k1_inq_steam_courser_t4.1", gb.to_raw_mesh("k1_inq_steam_courser_t4.1", "step1_holy_steam_atlas_skin", rigid_bone_idx=1)))
+    mesh_entries.append((
+        "k1_inq_steam_courser_t4.2",
+        build_hd_gear_cluster_raw(
+            "k1_inq_steam_courser_t4.2",
+            "sp_hd_gear_16_mat_skin",
+            [
+                (-0.390,  0.46, 1.22, 0.165, 0.048,  0.0),
+                ( 0.390,  0.46, 1.22, 0.165, 0.048, 11.2),
+                (-0.405, -0.48, 1.26, 0.180, 0.050,  5.6),
+                ( 0.405, -0.48, 1.26, 0.180, 0.050, 16.8),
+            ],
+            rigid_bone_idx=1,
+        ),
+    ))
 
     # A2. k1_inq_solomon_steam_destrier_t5: Heavy Crusade Barding + Barbed Wire `mech_2` Rear Steam-Engine Hull + Exposed Pistons & 4 Organ-Pipe Stacks!
     sc_wov_ch = scan_brf_file(str(MODS_DIR / "World of Vasnar/Resource/Innistrad_Church.brf"), store_raw=True)
@@ -713,9 +779,7 @@ def main():
 
     gb = GeoBuilder()
     for sx in (-1.0, 1.0):
-        # Exposed external hydraulic pistons & massive brass gears outside the armor barding
-        gb.add_gear_x(sx * 0.44, 0.38, 1.24, 0.13, 0.18, 0.05, teeth=14, band=1)
-        gb.add_gear_x(sx * 0.44, -0.48, 1.26, 0.15, 0.21, 0.05, teeth=16, band=1)
+        # Exposed external hydraulic pistons outside armor barding (crude gears replaced by HD gear_16 in .3!)
         gb.add_hydraulic_piston((sx * 0.43, 0.38, 1.24), (sx * 0.43, -0.48, 1.26), r_outer=0.055)
         gb.add_hydraulic_piston((sx * 0.32, 0.48, 1.08), (sx * 0.26, 0.52, 0.44), r_outer=0.045)
         gb.add_hydraulic_piston((sx * 0.32, -0.58, 1.08), (sx * 0.26, -0.74, 0.44), r_outer=0.045)
@@ -723,8 +787,22 @@ def main():
         gb.add_cylinder((sx * 0.18, -0.62, 1.62), (sx * 0.22, -0.76, 2.26), 0.045, 0.058, segs=12, band=1)
         gb.add_cylinder((sx * 0.28, -0.74, 1.54), (sx * 0.32, -0.88, 2.12), 0.038, 0.048, segs=12, band=2)
     mesh_entries.append(("k1_inq_solomon_steam_destrier_t5.2", gb.to_raw_mesh("k1_inq_solomon_steam_destrier_t5.2", "step1_holy_steam_atlas_skin", rigid_bone_idx=1)))
+    mesh_entries.append((
+        "k1_inq_solomon_steam_destrier_t5.3",
+        build_hd_gear_cluster_raw(
+            "k1_inq_solomon_steam_destrier_t5.3",
+            "sp_hd_gear_16_mat_skin",
+            [
+                (-0.44,  0.38, 1.24, 0.195, 0.060,  0.0),
+                ( 0.44,  0.38, 1.24, 0.195, 0.060, 11.2),
+                (-0.44, -0.48, 1.26, 0.225, 0.062,  5.6),
+                ( 0.44, -0.48, 1.26, 0.225, 0.062, 16.8),
+            ],
+            rigid_bone_idx=1,
+        ),
+    ))
 
-    # A3. k1_inq_steam_chainsaw_halberd (Chunky Exposed Steam Engine + Flywheel Gears + Exhaust Stack + Serrated Chainsaw Blade)
+    # A3. k1_inq_steam_chainsaw_halberd (Chunky Exposed Steam Engine + HD gear_16 Flywheel Gears + Exhaust Stack + Serrated Chainsaw Blade)
     sc_k5 = scan_brf_file(str(RES_DIR / "k5_inquisition_gear_geo.brf"), store_raw=True)
     ms_inns, _, _ = bws.parse_brf(str(RES_DIR / "innsmouth_gear_geo.brf"), wanted={"inns_pc_necro_chain_saw2"})
     mesh_entries.append((
@@ -737,15 +815,24 @@ def main():
     ))
     gb = GeoBuilder()
     gb.append_parsed_mesh(ms_inns["inns_pc_necro_chain_saw2"], sx=0.88, sy=0.82, sz=1.10, dx=0.05, dy=1.18, dz=0.0, force_band=2)
-    # Chunky exposed single-cylinder steam engine block, glowing firebox, big flywheel gear & mini exhaust funnel on the pole!
     gb.add_box(-0.075, 0.045, 0.42, 0.86, -0.055, 0.055, band=0)
     gb.add_cylinder((-0.055, 0.46, 0.0), (-0.055, 0.82, 0.0), 0.062, 0.062, segs=14, band=1)
     gb.add_cylinder((-0.055, 0.56, 0.0), (-0.055, 0.72, 0.0), 0.066, 0.066, segs=12, band=3, cap=False)
-    gb.add_gear_x(0.055, 0.96, 0.0, 0.085, 0.125, 0.042, teeth=14, band=1)
-    gb.add_gear_x(-0.055, 0.84, 0.0, 0.065, 0.095, 0.038, teeth=10, band=1)
     gb.add_hydraulic_piston((-0.055, 0.64, 0.04), (0.04, 0.96, 0.04), r_outer=0.028)
     gb.add_cylinder((-0.06, 0.52, 0.03), (-0.16, 0.46, 0.08), 0.024, 0.034, segs=10, band=1)
     mesh_entries.append(("k1_inq_steam_chainsaw_halberd.1", gb.to_raw_mesh("k1_inq_steam_chainsaw_halberd.1", "step1_holy_steam_atlas")))
+    mesh_entries.append((
+        "k1_inq_steam_chainsaw_halberd.2",
+        build_hd_gear_cluster_raw(
+            "k1_inq_steam_chainsaw_halberd.2",
+            "sp_hd_gear_16_mat",
+            [
+                ( 0.055, 0.96, 0.0, 0.130, 0.044,  0.0),
+                (-0.055, 0.84, 0.0, 0.100, 0.040, 11.2),
+            ],
+            rigid_bone_idx=None,
+        ),
+    ))
 
     # A4. k1_inq_holy_phosphorus_flamer
     sc_wov_alc = scan_brf_file(str(MODS_DIR / "World of Vasnar/Resource/Innistrad_Alchemist.brf"), store_raw=True)
@@ -1110,14 +1197,29 @@ def main():
             "bw_sp_ash_flamethrower",
         ),
     ))
+    # .2: Horizontal diesel drum & rear gauge cap (matte dark cast-iron + rusted iron, NO bright neon orange!)
     gb = GeoBuilder()
     gb.add_cylinder((-0.20, -0.24, 1.34), (0.20, -0.24, 1.34), 0.105, 0.105, segs=16, band=2)
-    gb.add_gear_x(0.22, -0.24, 1.34, 0.10, 0.14, 0.04, teeth=12, band=1)
-    gb.add_gear_x(-0.22, -0.24, 1.34, 0.08, 0.115, 0.04, teeth=10, band=1)
-    gb.add_cylinder((-0.15, -0.26, 1.48), (-0.15, -0.30, 1.78), 0.032, 0.040, segs=10, band=0)
-    gb.add_cylinder((0.15, -0.26, 1.48), (0.15, -0.30, 1.78), 0.032, 0.040, segs=10, band=0)
-    gb.add_cylinder((0.0, -0.32, 1.34), (0.0, -0.36, 1.34), 0.062, 0.062, segs=12, band=3)
+    gb.add_cylinder((0.0, -0.32, 1.34), (0.0, -0.36, 1.34), 0.062, 0.062, segs=12, band=0)
     mesh_entries.append(("k2_vaeg_diesel_generator_armor.2", gb.to_raw_mesh("k2_vaeg_diesel_generator_armor.2", "step1_crimson_diesel_atlas_skin", rigid_bone_idx=7)))
+    # .3: Twin tall vertical exhaust pipes behind cavalry diesel tank backpack -> clean matte industrial steel GREY!
+    gb_pipe = GeoBuilder()
+    gb_pipe.add_cylinder((-0.15, -0.26, 1.48), (-0.15, -0.30, 1.78), 0.032, 0.040, segs=12, band=0)
+    gb_pipe.add_cylinder((0.15, -0.26, 1.48), (0.15, -0.30, 1.78), 0.032, 0.040, segs=12, band=0)
+    mesh_entries.append(("k2_vaeg_diesel_generator_armor.3", gb_pipe.to_raw_mesh("k2_vaeg_diesel_generator_armor.3", "k2_diesel_pipe_grey_mat_skin", rigid_bone_idx=7)))
+    # .4: Twin HD gear_16 side flywheels in weathered Russian armored-train dark iron-steel (NO bright yellow!)
+    mesh_entries.append((
+        "k2_vaeg_diesel_generator_armor.4",
+        build_hd_gear_cluster_raw(
+            "k2_vaeg_diesel_generator_armor.4",
+            "k2_diesel_gear_mat_skin",
+            [
+                ( 0.22, -0.24, 1.34, 0.145, 0.045,  0.0),
+                (-0.22, -0.24, 1.34, 0.120, 0.045, 11.2),
+            ],
+            rigid_bone_idx=7,
+        ),
+    ))
 
     build_brf(
         str(RES_DIR / "step1_kitbash_mat.brf"),

@@ -13936,7 +13936,7 @@ presentations = [
       ]),
    ]),
   # === BEGIN SNS PRESENTATIONS (blindness, hp_hud, game_escape) ===
-  ("blindness", prsntf_read_only, mesh_cerberuspic, [
+  ("blindness", prsntf_read_only, 0, [
     (ti_on_presentation_load, [
       (set_fixed_point_multiplier, 1000),
       (create_mesh_overlay, reg1, "mesh_blindness"),
@@ -13950,7 +13950,7 @@ presentations = [
     ]),
   ]),
 
-  ("hp_hud", prsntf_read_only, mesh_cerberuspic, [
+  ("hp_hud", prsntf_read_only, 0, [
     (ti_on_presentation_load, [
       (set_fixed_point_multiplier, 1000),
       (create_mesh_overlay, "$g_hp_hud_pframe", "mesh_hud_hp_frame"),
@@ -14038,7 +14038,7 @@ presentations = [
     ]),
   ]),
 
-  ("game_escape", prsntf_read_only, mesh_cerberuspic, [
+  ("game_escape", prsntf_read_only, 0, [
     (ti_on_presentation_load, [
       (set_fixed_point_multiplier, 1000),
       (presentation_set_duration, 999999),

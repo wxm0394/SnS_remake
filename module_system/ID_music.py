@@ -86,5 +86,10 @@ track_escape = 84
 track_victorious_evil = 85
 track_victorious_neutral_1 = 86
 track_wedding = 87
+track_k6_undead_fight_1 = 88
+track_k6_undead_fight_2 = 89
+track_k6_undead_fight_3 = 90
+track_k6_undead_ambush = 91
+track_k6_undead_siege = 92
 
 

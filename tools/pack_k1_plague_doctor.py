@@ -535,7 +535,7 @@ def main():
         mesh_raws.append(bytes(rec))
         print(f"  Packed Mesh {new_name:32s} -> {new_mat}")
 
-    # Pack Glove-Slot K1 Plague Beak Mask + Gauntlets (_L, _R, _Lx)
+    # Pack plain K1 Inquisition Quarantine Leather Gauntlets (_L, _R only; NO _Lx head attachment so full-face helms never clip)
     hands = extract_hand_meshes_from_innsmouth()
     for suf, src_key in [("_L", "inns_be_gasmask_german_L"), ("_R", "inns_be_gasmask_german_R")]:
         mflags, mat, tail = hands[src_key]
@@ -547,11 +547,6 @@ def main():
         rec.extend(tail)
         mesh_raws.append(bytes(rec))
         print(f"  Packed Hand Mesh {mname:27s} -> {mat}")
-
-    beak_skin_mat = ensure_mat("hats_11_white", is_rigged=True, has_tan=False)
-    lx_rec = pack_beak_mask_lx_record("k1_inq_plague_beak_gauntlet_Lx", beak_skin_mat, beak_geom)
-    mesh_raws.append(lx_rec)
-    print(f"  Packed Head-Rigged Glove-Slot Beak Mask k1_inq_plague_beak_gauntlet_Lx -> {beak_skin_mat}")
 
     # Pack Burker's Chloroform Rag texture, material, and mesh
     for tname in ("burker_chloroform_rag.dds", "burker_chloroform_rag_s.dds"):

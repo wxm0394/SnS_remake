@@ -223,11 +223,14 @@ KHERGIT_WEST_ITEMS = [
    [(ti_on_weapon_attack, [(play_sound, "snd_bw_shotgun_fire"), (position_move_x, pos1, -12), (position_move_y, pos1, 120), (particle_system_burst, "psys_rifle_sparks", pos1, 14), (particle_system_burst, "psys_pistol_smoke", pos1, 22), (position_move_y, pos1, -25), (particle_system_burst, "psys_muzzle_flash", pos1, 2)])]],
 
   ["kherg_m1897_shotgun", "[KHERG/WEST] Marshal Winchester M1897 Trench Shotgun", [("inns_be_winchester_m1897", 0), ("inns_be_winchester_m1897_inv", ixmesh_inventory)],
-   itp_type_musket|itp_merchandise|itp_primary|itp_two_handed|itp_bonus_against_shield|itp_can_penetrate_shield, itcf_shoot_musket|itcf_reload_musket|itcf_carry_crossbow_back, 2750,
-   weight(3.9)|abundance(40)|difficulty(0)|spd_rtng(62)|shoot_speed(175)|max_ammo(6)|thrust_damage(52, pierce)|accuracy(78), imodbits_crossbow,
-   [(ti_on_weapon_attack, [(play_sound, "snd_bw_shotgun_fire"), (position_move_x, pos1, -10), (position_move_y, pos1, 95), (particle_system_burst, "psys_rifle_sparks", pos1, 12), (particle_system_burst, "psys_pistol_smoke", pos1, 20), (position_move_y, pos1, -20), (particle_system_burst, "psys_muzzle_flash", pos1, 2)])]],
+   itp_type_musket|itp_merchandise|itp_primary|itp_two_handed|itp_bonus_against_shield|itp_can_penetrate_shield|itp_no_blur, itcf_shoot_musket|itcf_reload_musket|itcf_carry_crossbow_back, 2750,
+   weight(3.9)|abundance(40)|difficulty(0)|hit_points(70)|spd_rtng(62)|shoot_speed(34)|weapon_length(82)|max_ammo(6)|thrust_damage(12, pierce)|accuracy(65), imodbits_crossbow,
+   [(ti_on_weapon_attack, [
+     (store_trigger_param_1, ":attacker"),
+     (call_script, "script_trench_shotgun_cone_blast", ":attacker", "itm_kherg_m1897_shotgun"),
+   ])]],
 
-  ["kherg_handcannon_shotgun", "[KHERG/WEST] Frontier Sapper Handcannon", [("inns_bw_shotgun_handcannon", 0)],
+  ["kherg_handcannon_shotgun", "[KHERG/WEST] Frontier Sapper Handcannon", [("sp_hd_saw_shotgun_pistol", 0)],
    itp_type_pistol|itp_merchandise|itp_primary|itp_bonus_against_shield, itcf_shoot_pistol|itcf_reload_pistol|itcf_carry_revolver_right, 1650,
    weight(3.2)|abundance(45)|difficulty(0)|spd_rtng(60)|shoot_speed(155)|max_ammo(2)|thrust_damage(41, pierce)|accuracy(72), imodbits_crossbow,
    [(ti_on_weapon_attack, [(play_sound, "snd_bw_sawnoff_fire"), (position_move_x, pos1, 25), (position_move_y, pos1, 44), (particle_system_burst, "psys_pistol_smoke", pos1, 24), (particle_system_burst, "psys_muzzle_flash", pos1, 2)])]],

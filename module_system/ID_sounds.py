@@ -325,5 +325,18 @@ snd_corporeal_male_victory = 323
 snd_corporeal_female_hit = 324
 snd_corporeal_female_die = 325
 snd_vodka_glass_shatter = 326
+snd_avfx_bullet_flesh = 327
+snd_avfx_bullet_ric = 328
+snd_avfx_arrow_flesh = 329
+snd_avfx_metal_clang_heavy = 330
+snd_avfx_demon_att = 331
+snd_avfx_bone_crunch = 332
+snd_avfx_demon_hit = 333
+snd_avfx_demon_die = 334
+snd_avfx_ghost_hit = 335
+snd_avfx_ghost_die = 336
+snd_avfx_ghost_att = 337
+snd_avfx_holy_smite = 338
+snd_avfx_decap_slice = 339
 
 
