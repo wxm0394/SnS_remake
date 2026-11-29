@@ -753,7 +753,6 @@ sns_tactics_3_sanity_and_holy_aura_tick = (2.0, 0, 0, [], [
 sns_tactics_4_5_on_agent_hit = (ti_on_agent_hit, 0, 0, [], [
     (set_fixed_point_multiplier, 100),
     (store_trigger_param_1, ":victim_agent"),
-    (store_trigger_param_2, ":attacker_agent"),
     (store_trigger_param_3, ":raw_damage"),
     (assign, ":weapon_item", reg0),
     (agent_is_human, ":victim_agent"),

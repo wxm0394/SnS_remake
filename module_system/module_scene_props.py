@@ -3598,3 +3598,29 @@ scene_props.extend([
 
 from continent_scene_props import CONTINENT_SCENE_PROPS
 scene_props.extend(CONTINENT_SCENE_PROPS)
+
+# ==============================================================================
+# Mount SnS v2 Occult Tactical Brazier Light Trigger onto Scene Props
+# ==============================================================================
+from header_triggers import ti_on_scene_prop_init as _ti_on_scene_prop_init
+from sns_tactics_occult_remapped import build_flare_scene_prop_trigger as _build_flare_sp_trig
+
+_SNS_FLARE_SCENE_PROPS = {
+    "brazier_with_fire",
+}
+
+for _idx, _sp in enumerate(scene_props):
+    if _sp[0] in _SNS_FLARE_SCENE_PROPS:
+        _trigs = list(_sp[4]) if len(_sp) > 4 and isinstance(_sp[4], list) else []
+        _flare_trig = _build_flare_sp_trig()
+        _merged = False
+        for _ti, _t in enumerate(_trigs):
+            if isinstance(_t, tuple) and len(_t) >= 2 and _t[0] == _ti_on_scene_prop_init:
+                _trigs[_ti] = (_t[0], list(_t[1]) + list(_flare_trig[1]))
+                _merged = True
+                break
+        if not _merged:
+            _trigs.append(_flare_trig)
+        _new_sp = list(_sp)
+        _new_sp[4] = _trigs
+        scene_props[_idx] = tuple(_new_sp)
