@@ -3595,3 +3595,6 @@ scene_props.extend([
   ("avfx_head_dynamic_female", sokf_dynamic_physics, "avfx_cut_off_head_female", "bo_avfx_head_dynamic", []),
   ("avfx_skeleton_head_dynamic", sokf_dynamic_physics, "skeleton_head", "bo_avfx_head_dynamic", []),
 ])
+
+from continent_scene_props import CONTINENT_SCENE_PROPS
+scene_props.extend(CONTINENT_SCENE_PROPS)

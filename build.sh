@@ -66,4 +66,6 @@ echo "=== Deploying Burgundian castle_13 Fortress -> castle_26 Senuzgda (3 .sco)
 python3 "$LAB_DIR/tools/inject_burgundian_castle_13_to_26.py"
 echo "=== Deploying Burgundian castle_8 Fortress -> castle_25 Ryibelet (3 .sco) ==="
 python3 "$LAB_DIR/tools/inject_burgundian_castle_8.py"
+echo "=== Deploying Continent City & Fortress Scenes (Stage A+B+C: 163 .sco) ==="
+python3 "$LAB_DIR/tools/inject_continent_scenes.py"
 echo "=== Build & SCO transforms complete ==="

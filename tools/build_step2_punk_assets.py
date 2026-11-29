@@ -982,12 +982,8 @@ def main():
         gb.add_cylinder((lx, -0.25, 1.52), (lx, -0.25, 1.68), 0.025, 0.018, segs=10, band=1)
         gb.add_cylinder((lx, -0.25, 1.56), (lx, -0.25, 1.63), 0.042, 0.042, segs=12, band=2)
     gb.add_cylinder((-0.095, -0.25, 1.65), (0.095, -0.25, 1.65), 0.015, 0.015, segs=8, band=1)
-    gb.add_cylinder((0.0, 0.0, 1.72), (0.0, 0.0, 1.84), 0.125, 0.115, segs=16, band=0)
-    gb.add_cylinder((0.0, 0.0, 1.71), (0.0, 0.0, 1.73), 0.175, 0.175, segs=16, band=0)
-    for gx in (-0.048, 0.048):
-        gb.add_cylinder((gx, 0.10, 1.67), (gx, 0.145, 1.67), 0.034, 0.032, segs=14, band=1)
-        gb.add_cylinder((gx, 0.142, 1.67), (gx, 0.150, 1.67), 0.026, 0.026, segs=14, band=3)
-    mesh_entries.append(("k5_arkham_galvanic_scholar_coat.3", gb.to_raw_mesh("k5_arkham_galvanic_scholar_coat.3", "step1_tesla_blue_atlas_skin", rigid_bone_idx=7)))
+    # Built-in hat & goggles permanently removed; rear Leyden battery uses matte Napoleonic French Uniform Blue
+    mesh_entries.append(("k5_arkham_galvanic_scholar_coat.3", gb.to_raw_mesh("k5_arkham_galvanic_scholar_coat.3", "step1_galvanic_pack_frblue_skin", rigid_bone_idx=7)))
 
     gb_gog = GeoBuilder()
     ms_gog, _, _ = bws.parse_brf(str(RES_DIR / "bw_steampunk_gear_geo.brf"), wanted={"bw_sp_goggles_1"})

@@ -2048,3 +2048,15 @@ slot_troop_custom_battle_enemy_deaths = 194
 
 globals().update({f"slot_array_index_{_i}": _i for _i in list(range(25)) + [100]})
 globals().update({f"slot_banner_bg_color_{_i}": _i for _i in range(135)})
+
+# === v2 Goth Occult Tactical AI Slots (90-99) ===
+slot_tactics_sanity              = 90  # 0..100 (100 = calm, <40 = trembling aim, <15 = panic rout)
+slot_tactics_flare               = 91  # Harpoon/electro-net immobilization timer
+slot_tactics_overdrive           = 92  # 0 = ready, >0 = overdrive active, <0 = steam venting cooldown
+slot_tactics_regen_locked        = 93  # 1 = regeneration locked by silver / fire wound
+slot_tactics_illuminated         = 94  # 1 = exposed by flare light or <8m from player
+slot_tactics_volley_boost        = 95  # 0 = normal, 1 = active volley boost, -1 = staggered reload hold
+slot_tactics_volley_rank         = 96  # 0 = front rank, 1 = rear rank (odd/even staggered fire)
+slot_tactics_sanity_routed       = 97  # 1 = currently fleeing specifically due to Sanity collapse
+slot_tactics_volley_state        = 98  # 0 = normal, 1 = active volley boost, -1 = staggered reload hold
+slot_tactics_stealth_active      = 99  # 1 = night shadow stealth active

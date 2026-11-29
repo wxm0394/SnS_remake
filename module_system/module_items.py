@@ -1485,3 +1485,6 @@ items = [
    itp_type_head_armor|itp_covers_head|itp_unique, 0, 0,
    weight(0.0)|abundance(0)|head_armor(0), imodbits_none],
 ]
+
+from continent_scene_items import CONTINENT_SCENE_ITEMS
+items.extend(CONTINENT_SCENE_ITEMS)

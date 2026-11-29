@@ -113,7 +113,7 @@ def pack_k1_be_adv_female():
             for t in (diff, diff2, bump, env, spec):
                 if t and t != "none" and t != "overall_specular":
                     tex_names.add(t)
-            out_mats.append(patch_mat_name_and_shader(raw, mat_map[it["name"]], "specular_shader_skin_bump_high"))
+            out_mats.append(patch_mat_name_and_shader(raw, mat_map[it["name"]], "standart_shader_skin_bump_nospec_high"))
 
     # 3. Copy DDS textures & build BRF texture records
     be_tex_lookup = {f.lower(): f for f in os.listdir(be_tex_dir)}
