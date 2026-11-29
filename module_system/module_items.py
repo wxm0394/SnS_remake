@@ -1492,41 +1492,41 @@ items.extend(CONTINENT_SCENE_ITEMS)
 # ==============================================================================
 # Mount SnS v2 Occult Tactical Flare & Smoke Triggers onto Projectiles & Grenades
 # ==============================================================================
-from sns_tactics_occult_remapped import build_flare_or_smoke_item_trigger as _build_flare_or_smoke_trig
+# from sns_tactics_occult_remapped import build_flare_or_smoke_item_trigger as _build_flare_or_smoke_trig
 
-_SNS_FLARE_ITEMS = {
-    "dartgun": "spr_brazier_with_fire",
-    "throwing_daggers": "spr_brazier_with_fire",
-    "inns_bw_grenade_molotov": "spr_brazier_with_fire",
-    "inns_pc_kanone_napalm_boltbomb": "spr_brazier_with_fire",
-}
-_SNS_SMOKE_ITEMS = {
-    "jarid",
-    "javelin",
-    "inns_bw_grenade_smoke",
-}
+# _SNS_FLARE_ITEMS = {
+#     "dartgun": "spr_brazier_with_fire",
+#     "throwing_daggers": "spr_brazier_with_fire",
+#     "inns_bw_grenade_molotov": "spr_brazier_with_fire",
+#     "inns_pc_kanone_napalm_boltbomb": "spr_brazier_with_fire",
+# }
+# _SNS_SMOKE_ITEMS = {
+#     "jarid",
+#     "javelin",
+#     "inns_bw_grenade_smoke",
+# }
 
-for _idx, _itm in enumerate(items):
-    _itm_id = _itm[0]
-    if _itm_id in _SNS_FLARE_ITEMS:
-        _trigs = list(_itm[8]) if len(_itm) > 8 and isinstance(_itm[8], list) else []
-        _trigs.append(_build_flare_or_smoke_trig(is_flare=1, flare_prop_id=_SNS_FLARE_ITEMS[_itm_id]))
-        _new_itm = list(_itm)
-        if len(_new_itm) > 8:
-            _new_itm[8] = _trigs
-        else:
-            while len(_new_itm) < 8:
-                _new_itm.append([])
-            _new_itm.append(_trigs)
-        items[_idx] = _new_itm
-    elif _itm_id in _SNS_SMOKE_ITEMS:
-        _trigs = list(_itm[8]) if len(_itm) > 8 and isinstance(_itm[8], list) else []
-        _trigs.append(_build_flare_or_smoke_trig(is_flare=0))
-        _new_itm = list(_itm)
-        if len(_new_itm) > 8:
-            _new_itm[8] = _trigs
-        else:
-            while len(_new_itm) < 8:
-                _new_itm.append([])
-            _new_itm.append(_trigs)
-        items[_idx] = _new_itm
+# for _idx, _itm in enumerate(items):
+#     _itm_id = _itm[0]
+#     if _itm_id in _SNS_FLARE_ITEMS:
+#         _trigs = list(_itm[8]) if len(_itm) > 8 and isinstance(_itm[8], list) else []
+#         _trigs.append(_build_flare_or_smoke_trig(is_flare=1, flare_prop_id=_SNS_FLARE_ITEMS[_itm_id]))
+#         _new_itm = list(_itm)
+#         if len(_new_itm) > 8:
+#             _new_itm[8] = _trigs
+#         else:
+#             while len(_new_itm) < 8:
+#                 _new_itm.append([])
+#             _new_itm.append(_trigs)
+#         items[_idx] = _new_itm
+#     elif _itm_id in _SNS_SMOKE_ITEMS:
+#         _trigs = list(_itm[8]) if len(_itm) > 8 and isinstance(_itm[8], list) else []
+#         _trigs.append(_build_flare_or_smoke_trig(is_flare=0))
+#         _new_itm = list(_itm)
+#         if len(_new_itm) > 8:
+#             _new_itm[8] = _trigs
+#         else:
+#             while len(_new_itm) < 8:
+#                 _new_itm.append([])
+#             _new_itm.append(_trigs)
+#         items[_idx] = _new_itm

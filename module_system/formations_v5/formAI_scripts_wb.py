@@ -1060,11 +1060,13 @@ formAI_scripts = [
           (this_or_next|eq, ":ai_faction", "fac_kingdom_6"),  # K6 Undead/Monsters always F1+F3 charge
           (neg|is_between, ":ai_faction", kingdoms_begin, kingdoms_end),  # Bandits/Deserters/Neutrals always F1+F3 charge
           
-          (call_script, "script_formation_end", ":ai_team", grc_everyone),
-          (team_get_movement_order, reg0, ":ai_team", grc_everyone),
-          (try_begin),
-            (neq, reg0, mordr_charge),
-            (team_give_order, ":ai_team", grc_everyone, mordr_charge),
+          (try_for_range, ":division", 0, 9),
+            (call_script, "script_formation_end", ":ai_team", ":division"),
+            (team_get_movement_order, reg0, ":ai_team", ":division"),
+            (try_begin),
+              (neq, reg0, mordr_charge),
+              (team_give_order, ":ai_team", ":division", mordr_charge),
+            (try_end),
           (try_end),
           
         #uses tactics
