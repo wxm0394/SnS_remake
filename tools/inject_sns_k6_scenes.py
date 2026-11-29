@@ -16,7 +16,7 @@ GAME_DIR = "/home/wxm/GOG Games/Mount Blade Warband/game"
 LAB_DIR = os.path.join(GAME_DIR, "Modules", "SnS_remake")
 SNS_SCO_DIR = os.path.join(GAME_DIR, "Modules", "SolidAndShadeWB", "SceneObj")
 LAB_SCO_DIR = os.path.join(LAB_DIR, "SceneObj")
-MS_ORIG_DIR = "/home/wxm/SnS_ModuleSystem"
+MS_ORIG_DIR = "/home/wxm/SnS_ModuleSystem/ID"
 
 sys.path.insert(0, os.path.join(LAB_DIR, "tools"))
 from inject_srml_stronghold_props import load_id_map, parse_sco, write_sco

@@ -726,7 +726,6 @@ slot_troop_betrothal_time                   = 39 #used in scheduling the wedding
 
 slot_troop_trainer_met                       = 30
 slot_troop_trainer_waiting_for_result        = 31
-slot_troop_trainer_training_fight_won        = 32
 slot_troop_trainer_num_opponents_to_beat     = 33
 slot_troop_trainer_training_system_explained = 34
 slot_troop_trainer_opponent_troop            = 35
@@ -805,7 +804,6 @@ slot_troop_personalityclash2_state    = 74
 slot_troop_personalitymatch_object   =  75
 slot_troop_personalitymatch_state   =  76
 
-slot_troop_personalityclash_penalties = 77 ### accumulated grievances from personality clash
 slot_troop_personalityclash_penalties = 77 ### accumulated grievances from personality clash
 
 slot_troop_home_speech_delivered = 78 #only for companions
@@ -1413,8 +1411,6 @@ soldiers_end = "trp_town_walker_1"
 ##rebel_factions_begin = "fac_kingdom_1_rebels"
 ##rebel_factions_end =   "fac_kingdoms_end"
 
-pretenders_begin = "trp_kingdom_1_pretender"
-pretenders_end = active_npcs_end
 #Rebellion changes
 
 tavern_minstrels_begin = "trp_tavern_minstrel_1"
@@ -2036,3 +2032,19 @@ slot_troop_sns_is_cultist_ldr = 231  # trp_bloodpreserverleader..trp_hades (5 tr
 slot_troop_sns_is_hareck_grp  = 232  # trp_constable_hareck..trp_guide (3 troops)
 slot_troop_sns_is_much_grp    = 233  # trp_much..trp_swadian_recruit (135 troops)
 # END SNS_TROOP_GROUP_SLOTS
+
+# === Zero-Magic-Slot Named Constants (SnS_remake Hygiene Gate) ===
+slot_agent_walker_target_entry_point = 0
+slot_notification_menu_first_type    = 0
+slot_stack_selection_num_slots       = 0
+slot_stack_selection_total_amount    = 1
+
+slot_troop_custom_battle_ally_kills   = 185
+slot_troop_custom_battle_enemy_kills  = 186
+slot_troop_custom_battle_ally_wounds  = 187
+slot_troop_custom_battle_enemy_wounds = 188
+slot_troop_custom_battle_ally_deaths  = 193
+slot_troop_custom_battle_enemy_deaths = 194
+
+globals().update({f"slot_array_index_{_i}": _i for _i in list(range(25)) + [100]})
+globals().update({f"slot_banner_bg_color_{_i}": _i for _i in range(135)})

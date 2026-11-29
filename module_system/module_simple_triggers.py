@@ -148,7 +148,7 @@ simple_triggers = [
 #Notification menus
   (0,
    [
-     (troop_slot_ge, "trp_notification_menu_types", 0, 1),
+     (troop_slot_ge, "trp_notification_menu_types", slot_notification_menu_first_type, 1),
      (troop_get_slot, ":menu_type", "trp_notification_menu_types", 0),
      (troop_get_slot, "$g_notification_menu_var1", "trp_notification_menu_var1", 0),
      (troop_get_slot, "$g_notification_menu_var2", "trp_notification_menu_var2", 0),

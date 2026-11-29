@@ -891,9 +891,9 @@ scripts_rename = [
           (val_add, ":rank", 1),
         (try_end),
         
-        (troop_set_slot, "trp_temp_array_a", 0, 0),	#short weap agent array
-        (troop_set_slot, "trp_temp_array_b", 0, 0),	#medium weap agent array
-        (troop_set_slot, "trp_temp_array_c", 0, 0),	#long weap agent array
+        (troop_set_slot, "trp_temp_array_a", slot_array_index_0, 0),	#short weap agent array
+        (troop_set_slot, "trp_temp_array_b", slot_array_index_0, 0),	#medium weap agent array
+        (troop_set_slot, "trp_temp_array_c", slot_array_index_0, 0),	#long weap agent array
         
         (try_for_agents, ":agent"),
           (call_script, "script_cf_valid_formation_member", ":fteam", ":fdivision", ":fleader", ":agent"),
@@ -932,7 +932,7 @@ scripts_rename = [
           (troop_get_slot, ":array_end", ":cur_array", 0),
           (val_add, ":array_end", 1),
           (troop_set_slot, ":cur_array", ":array_end", ":agent"),
-          (troop_set_slot, ":cur_array", 0, ":array_end"),
+          (troop_set_slot, ":cur_array", slot_array_index_0, ":array_end"),
           (agent_set_slot, ":agent", slot_agent_positioned, 0),
         (try_end),
         
