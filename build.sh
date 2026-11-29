@@ -6,50 +6,7 @@ MS_DIR="$LAB_DIR/module_system"
 
 cd "$MS_DIR"
 echo "=== Bootstrapping ID headers & Compiling SnS_remake Module System (Python 3) ==="
-python3 - <<'PY'
-from process_common import convert_to_identifier
-from module_items import items
-with open("./ID_items.py", "w", encoding="utf-8") as f:
-    for idx, itm in enumerate(items):
-        f.write(f"itm_{convert_to_identifier(itm[0])} = {idx}\n")
-from module_troops import troops
-with open("./ID_troops.py", "w", encoding="utf-8") as f:
-    for idx, trp in enumerate(troops):
-        f.write(f"trp_{convert_to_identifier(trp[0])} = {idx}\n")
-PY
-for script in \
-  process_init.py \
-  process_global_variables.py \
-  process_strings.py \
-  process_skills.py \
-  process_music.py \
-  process_animations.py \
-  process_meshes.py \
-  process_sounds.py \
-  process_particle_sys.py \
-  process_skins.py \
-  process_map_icons.py \
-  process_factions.py \
-  process_items.py \
-  process_scenes.py \
-  process_troops.py \
-  process_scene_props.py \
-  process_tableau_materials.py \
-  process_presentations.py \
-  process_party_tmps.py \
-  process_parties.py \
-  process_quests.py \
-  process_info_pages.py \
-  process_scripts.py \
-  process_mission_tmps.py \
-  process_game_menus.py \
-  process_simple_triggers.py \
-  process_dialogs.py \
-  process_global_variables_unused.py \
-  process_postfx.py
-do
-  python3 "$script"
-done
+python3 -B process_all.py
 
 rm -rf *.pyc __pycache__
 echo "=== Transforming SRML strongholds & showcase .sco ==="
