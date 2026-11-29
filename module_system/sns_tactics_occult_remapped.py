@@ -75,12 +75,15 @@ SLOT_TEAM_ALIVE_ANCHOR_BASE         = 534  # 534..537 (count of currently living
 SLOT_TEAM_ANCHOR_AGENT_BASE         = 538  # 538..541 (agent_no of a living anchor for 45m distance check)
 SLOT_TEAM_RAISE_TROOP_BASE          = 542  # 542..545 (troop_id to raise for this team's school)
 
-# 16-Corpse Ring Buffer (550..615)
+# 16-Corpse Ring Buffer (550..615, 660..691)
 SLOT_CORPSE_RING_CURSOR             = 550
 SLOT_CORPSE_X_BASE                  = 552  # 552..567
 SLOT_CORPSE_Y_BASE                  = 568  # 568..583
 SLOT_CORPSE_Z_BASE                  = 584  # 584..599
 SLOT_CORPSE_USED_BASE               = 600  # 600..615
+SLOT_CORPSE_TROOP_BASE              = 660  # 660..675 (Target undead troop_id determined by dead human's faction & tier)
+SLOT_CORPSE_SCHOOL_BASE             = 676  # 676..691 (1=Traditional K1/K5, 2=Burned K3, 3=Preserved K2, 4=Putrid K4)
+SLOT_CORPSE_KILLER_TEAM_BASE        = 692  # 692..707 (team_no of killer agent if killed by enemy team, else -1)
 
 # O(N * K) Aura & Frontline Sample Buffers (620..655)
 SLOT_DREAD_SRC_BASE                 = 620  # 620..631 (up to 12 Dread source agent IDs)
@@ -467,17 +470,77 @@ sns_tactics_1_4_5_unified_1s_tick = (1.0, 0, 0, [], [
 
 
 # ==============================================================================
-# SYSTEM 2: "Per-Team Necromancer Anchor Tracking & 45m Ground-Snapped Corpse Raising"
+# SYSTEM 2: "K6 Homeland-Specific Corpse-to-Undead Conversion & Per-Team Necromancer Anchor"
+# - K1 Inquisition + K5 Academy corpses -> Traditional Undead (trp_undead1..3)
+# - K3 Western Cowboy corpses           -> Burned Undead (trp_burned1..3)
+# - K2 White-Guard corpses              -> Preserved Undead (trp_preserved1..3)
+# - K4 Whaling Guild corpses            -> Putrid Undead (trp_putrid1..3)
+# Works seamlessly in both Campaign Battles and Custom Battle (test_battle_01 / custom_battle)!
 # ==============================================================================
 sns_tactics_2_record_corpse_on_death = (ti_on_agent_killed_or_wounded, 0, 0, [], [
     (set_fixed_point_multiplier, 100),
     (store_trigger_param_1, ":dead_agent"),
+    (store_trigger_param_2, ":killer_agent"),
     (agent_is_human, ":dead_agent"),
     (agent_get_troop_id, ":dead_troop", ":dead_agent"),
-    # Exclude all undead, demon, construct, and occult boss troops (trp_hades..trp_swadian_recruit)
+    (troop_get_type, ":skin_type", ":dead_troop"),
+    # Only living human corpses (skin_type 0=male, 1=female; exclude undead skin_type >= 2 and K6 monsters)
+    (lt, ":skin_type", 2),
+    (store_troop_faction, ":dead_fac", ":dead_troop"),
+    (neq, ":dead_fac", "fac_kingdom_6"),
     (neg|is_between, ":dead_troop", trp_hades, trp_swadian_recruit),
     (neq, ":dead_troop", trp_necro_walker),
     (neq, ":dead_troop", trp_irongolembleak_walker),
+
+    # Determine dead human's level tier (0 = Tier 1 Zombie, 1 = Tier 2 Revenant, 2 = Tier 3 Horror)
+    (store_character_level, ":dead_lvl", ":dead_troop"),
+    (assign, ":tier_offset", 0),
+    (try_begin),
+        (ge, ":dead_lvl", 24),
+        (assign, ":tier_offset", 2),
+    (else_try),
+        (ge, ":dead_lvl", 16),
+        (assign, ":tier_offset", 1),
+    (try_end),
+
+    # Map dead human's faction / troop origin to the 4 Undead Infantry Schools:
+    # School 1 (K1 Inquisition & K5 Academy -> trp_undead1..3)
+    # School 2 (K3 Cowboy Gang              -> trp_burned1..3)
+    # School 3 (K2 Tsar White-Guard         -> trp_preserved1..3)
+    # School 4 (K4 Whaling Guild            -> trp_putrid1..3)
+    (assign, ":corpse_school", 1),
+    (assign, ":base_undead", trp_undead1),
+    (try_begin),
+        (this_or_next|eq, ":dead_fac", "fac_kingdom_3"),
+        (this_or_next|is_between, ":dead_troop", "trp_khergit_tribesman", "trp_nord_recruit"),
+        (this_or_next|eq, ":dead_troop", "trp_kingdom_3_lord"),
+        (this_or_next|eq, ":dead_troop", "trp_kingdom_3_pretender"),
+        (is_between, ":dead_troop", "trp_knight_3_1", "trp_knight_4_1"),
+        (assign, ":corpse_school", 2),
+        (assign, ":base_undead", trp_burned1),
+    (else_try),
+        (this_or_next|eq, ":dead_fac", "fac_kingdom_2"),
+        (this_or_next|is_between, ":dead_troop", "trp_vaegir_recruit", "trp_khergit_tribesman"),
+        (this_or_next|eq, ":dead_troop", "trp_kingdom_2_lord"),
+        (this_or_next|eq, ":dead_troop", "trp_kingdom_2_pretender"),
+        (is_between, ":dead_troop", "trp_knight_2_1", "trp_knight_3_1"),
+        (assign, ":corpse_school", 3),
+        (assign, ":base_undead", trp_preserved1),
+    (else_try),
+        (this_or_next|eq, ":dead_fac", "fac_kingdom_4"),
+        (this_or_next|is_between, ":dead_troop", "trp_nord_recruit", "trp_rhodok_tribesman"),
+        (this_or_next|eq, ":dead_troop", "trp_kingdom_4_lord"),
+        (this_or_next|eq, ":dead_troop", "trp_kingdom_4_pretender"),
+        (is_between, ":dead_troop", "trp_knight_4_1", "trp_knight_5_1"),
+        (assign, ":corpse_school", 4),
+        (assign, ":base_undead", trp_putrid1),
+    (else_try),
+        # K1 Inquisition & K5 Academy (plus neutral human mercenaries/bandits) -> Traditional Undead
+        (assign, ":corpse_school", 1),
+        (assign, ":base_undead", trp_undead1),
+    (try_end),
+    (store_add, ":target_undead_troop", ":base_undead", ":tier_offset"),
+
     (agent_get_position, pos1, ":dead_agent"),
     (position_get_x, ":cx", pos1),
     (position_get_y, ":cy", pos1),
@@ -487,28 +550,43 @@ sns_tactics_2_record_corpse_on_death = (ti_on_agent_killed_or_wounded, 0, 0, [],
     (store_add, ":sy", SLOT_CORPSE_Y_BASE, ":cursor"),
     (store_add, ":sz", SLOT_CORPSE_Z_BASE, ":cursor"),
     (store_add, ":su", SLOT_CORPSE_USED_BASE, ":cursor"),
+    (assign, ":k_team", -1),
+    (try_begin),
+        (ge, ":killer_agent", 0),
+        (agent_is_active, ":killer_agent"),
+        (agent_get_team, ":k_team", ":killer_agent"),
+    (try_end),
+    (store_add, ":st", SLOT_CORPSE_TROOP_BASE, ":cursor"),
+    (store_add, ":ss", SLOT_CORPSE_SCHOOL_BASE, ":cursor"),
+    (store_add, ":sk", SLOT_CORPSE_KILLER_TEAM_BASE, ":cursor"),
     (troop_set_slot, "trp_temp_array_a", ":sx", ":cx"),
     (troop_set_slot, "trp_temp_array_a", ":sy", ":cy"),
     (troop_set_slot, "trp_temp_array_a", ":sz", ":cz"),
     (troop_set_slot, "trp_temp_array_a", ":su", 0),
+    (troop_set_slot, "trp_temp_array_a", ":st", ":target_undead_troop"),
+    (troop_set_slot, "trp_temp_array_a", ":ss", ":corpse_school"),
+    (troop_set_slot, "trp_temp_array_a", ":sk", ":k_team"),
     (val_add, ":cursor", 1),
     (val_mod, ":cursor", 16),
     (troop_set_slot, "trp_temp_array_a", SLOT_CORPSE_RING_CURSOR, ":cursor"),
 ])
 
-sns_tactics_2_necro_raise_and_anchor_check = (3.0, 0, 0, [], [
+sns_tactics_2_necro_raise_and_anchor_check = (2.5, 0, 0, [], [
     (set_fixed_point_multiplier, 100),
     (get_player_agent_no, ":player_agent"),
     (assign, ":total_alive_agents", 0),
 
-    # Reset per-team alive anchor counts for Teams 0..3
+    # Reset per-team alive anchor counts & conduit agents for Teams 0..3
     (try_for_range, ":t", 0, 4),
         (store_add, ":sa", SLOT_TEAM_ALIVE_ANCHOR_BASE, ":t"),
         (store_add, ":ag", SLOT_TEAM_ANCHOR_AGENT_BASE, ":t"),
+        (store_add, ":rt", SLOT_TEAM_RAISE_TROOP_BASE, ":t"),
         (troop_set_slot, "trp_temp_array_a", ":sa", 0),
         (troop_set_slot, "trp_temp_array_a", ":ag", -1),
+        (troop_set_slot, "trp_temp_array_a", ":rt", 0),
     (try_end),
 
+    # First pass: scan all living agents to detect K6 Necromancer Anchors AND K6 Undead Army Conduits
     (try_for_agents, ":cur_agent"),
         (agent_is_alive, ":cur_agent"),
         (val_add, ":total_alive_agents", 1),
@@ -516,8 +594,15 @@ sns_tactics_2_necro_raise_and_anchor_check = (3.0, 0, 0, [], [
         (agent_get_team, ":a_team", ":cur_agent"),
         (is_between, ":a_team", 0, 4),
         (agent_get_troop_id, ":troop_id", ":cur_agent"),
+        (store_troop_faction, ":t_fac", ":troop_id"),
+
+        # A. Check if this agent is a Master Necromancer Anchor (Cult Leaders, K6 Monarch/Lords, Demilich, Hades)
+        (assign, ":is_master_anchor", 0),
         (try_begin),
-            (this_or_next|eq, ":cur_agent", ":player_agent"),  # Player acts as anchor for player's own team
+            (this_or_next|eq, ":troop_id", "trp_kingdom_6_lord"),
+            (this_or_next|eq, ":troop_id", "trp_kingdom_6_pretender"),
+            (this_or_next|is_between, ":troop_id", "trp_knight_6_1", "trp_kingdom_1_pretender"),
+            (this_or_next|eq, ":troop_id", "trp_acolyteleader"),
             (this_or_next|eq, ":troop_id", trp_necromancerleader),
             (this_or_next|eq, ":troop_id", trp_fleshburnerleader),
             (this_or_next|eq, ":troop_id", trp_plaguedoctorleader),
@@ -526,35 +611,67 @@ sns_tactics_2_necro_raise_and_anchor_check = (3.0, 0, 0, [], [
             (this_or_next|eq, ":troop_id", trp_shadowlordleader),
             (this_or_next|eq, ":troop_id", trp_demilich),
             (eq, ":troop_id", trp_hades),
+            (assign, ":is_master_anchor", 1),
+        (try_end),
+
+        # B. Check if this agent is a K6 Undead soldier / Horror / Abomination (allows Custom Battle K6 squads to convert corpses!)
+        (assign, ":is_k6_undead", 0),
+        (try_begin),
+            (this_or_next|eq, ":t_fac", "fac_kingdom_6"),
+            (is_between, ":troop_id", trp_undead1, "trp_sarranid_recruit"),
+            (assign, ":is_k6_undead", 1),
+        (try_end),
+
+        (try_begin),
+            (eq, ":is_master_anchor", 1),
             (store_add, ":sh", SLOT_TEAM_HAD_ANCHOR_BASE, ":a_team"),
             (store_add, ":sa", SLOT_TEAM_ALIVE_ANCHOR_BASE, ":a_team"),
             (store_add, ":ag", SLOT_TEAM_ANCHOR_AGENT_BASE, ":a_team"),
-            (store_add, ":rt", SLOT_TEAM_RAISE_TROOP_BASE, ":a_team"),
             (troop_set_slot, "trp_temp_array_a", ":sh", 1),
             (troop_get_slot, ":cnt", "trp_temp_array_a", ":sa"),
             (val_add, ":cnt", 1),
             (troop_set_slot, "trp_temp_array_a", ":sa", ":cnt"),
-            # Prefer non-player specialist necromancer for active corpse-raising school if present
+            (troop_set_slot, "trp_temp_array_a", ":ag", ":cur_agent"),
+        (else_try),
+            (eq, ":is_k6_undead", 1),
+            # Mark team as having K6 undead presence (in Custom Battle, pure K6 undead squads also convert human corpses!)
+            (store_add, ":rt", SLOT_TEAM_RAISE_TROOP_BASE, ":a_team"),
+            (troop_set_slot, "trp_temp_array_a", ":rt", 1),
+            (store_add, ":ag", SLOT_TEAM_ANCHOR_AGENT_BASE, ":a_team"),
+            (troop_get_slot, ":cur_anchor", "trp_temp_array_a", ":ag"),
             (try_begin),
-                (neq, ":cur_agent", ":player_agent"),
+                (lt, ":cur_anchor", 0),
                 (troop_set_slot, "trp_temp_array_a", ":ag", ":cur_agent"),
-                (try_begin),
-                    (eq, ":troop_id", trp_fleshburnerleader),
-                    (troop_set_slot, "trp_temp_array_a", ":rt", trp_burned1),
-                (else_try),
-                    (eq, ":troop_id", trp_plaguedoctorleader),
-                    (troop_set_slot, "trp_temp_array_a", ":rt", trp_putrid1),
-                (else_try),
-                    (eq, ":troop_id", trp_bloodpreserverleader),
-                    (troop_set_slot, "trp_temp_array_a", ":rt", trp_preserved1),
-                (else_try),
-                    (troop_set_slot, "trp_temp_array_a", ":rt", trp_undead1),
-                (try_end),
             (try_end),
         (try_end),
     (try_end),
 
-    # 2A. Per-team Corpse Raising (within 45m of living specialist anchor, capped at <350 total agents)
+    # If the player is alive on a team that fields K6 undead (or player has necromancy in campaign),
+    # the player also protects their team from anchor-decapitation backlash and acts as a conduit!
+    (try_begin),
+        (ge, ":player_agent", 0),
+        (agent_is_alive, ":player_agent"),
+        (agent_get_team, ":p_team", ":player_agent"),
+        (is_between, ":p_team", 0, 4),
+        (store_add, ":rt", SLOT_TEAM_RAISE_TROOP_BASE, ":p_team"),
+        (store_add, ":sh", SLOT_TEAM_HAD_ANCHOR_BASE, ":p_team"),
+        (try_begin),
+            (this_or_next|troop_slot_eq, "trp_temp_array_a", ":rt", 1),
+            (troop_slot_eq, "trp_temp_array_a", ":sh", 1),
+            (store_add, ":sa", SLOT_TEAM_ALIVE_ANCHOR_BASE, ":p_team"),
+            (troop_get_slot, ":cnt", "trp_temp_array_a", ":sa"),
+            (val_add, ":cnt", 1),
+            (troop_set_slot, "trp_temp_array_a", ":sa", ":cnt"),
+            (store_add, ":ag", SLOT_TEAM_ANCHOR_AGENT_BASE, ":p_team"),
+            (troop_get_slot, ":cur_anchor", "trp_temp_array_a", ":ag"),
+            (try_begin),
+                (lt, ":cur_anchor", 0),
+                (troop_set_slot, "trp_temp_array_a", ":ag", ":player_agent"),
+            (try_end),
+        (try_end),
+    (try_end),
+
+    # 2A. Per-team Homeland-Specific Corpse Conversion (within 55m of living K6 Anchor/Conduit, capped at <350 agents)
     (try_begin),
         (lt, ":total_alive_agents", 350),
         (try_for_range, ":t", 0, 4),
@@ -563,8 +680,6 @@ sns_tactics_2_necro_raise_and_anchor_check = (3.0, 0, 0, [], [
             (ge, ":anchor_agent", 0),
             (agent_is_alive, ":anchor_agent"),
             (agent_get_position, pos3, ":anchor_agent"),
-            (store_add, ":rt", SLOT_TEAM_RAISE_TROOP_BASE, ":t"),
-            (troop_get_slot, ":raise_troop", "trp_temp_array_a", ":rt"),
             (assign, ":raised_one", 0),
             (try_for_range, ":idx", 0, 16),
                 (eq, ":raised_one", 0),
@@ -573,28 +688,75 @@ sns_tactics_2_necro_raise_and_anchor_check = (3.0, 0, 0, [], [
                 (store_add, ":sx", SLOT_CORPSE_X_BASE, ":idx"),
                 (store_add, ":sy", SLOT_CORPSE_Y_BASE, ":idx"),
                 (store_add, ":sz", SLOT_CORPSE_Z_BASE, ":idx"),
+                (store_add, ":st", SLOT_CORPSE_TROOP_BASE, ":idx"),
+                (store_add, ":ss", SLOT_CORPSE_SCHOOL_BASE, ":idx"),
+                (store_add, ":sk", SLOT_CORPSE_KILLER_TEAM_BASE, ":idx"),
                 (troop_get_slot, ":cx", "trp_temp_array_a", ":sx"),
                 (troop_get_slot, ":cy", "trp_temp_array_a", ":sy"),
                 (troop_get_slot, ":cz", "trp_temp_array_a", ":sz"),
+                (troop_get_slot, ":raise_troop", "trp_temp_array_a", ":st"),
+                (troop_get_slot, ":corpse_school", "trp_temp_array_a", ":ss"),
+                (troop_get_slot, ":k_team", "trp_temp_array_a", ":sk"),
+                (try_begin),
+                    (le, ":raise_troop", 0),
+                    (assign, ":raise_troop", trp_undead1),
+                (try_end),
                 (init_position, pos2),
                 (position_set_x, pos2, ":cx"),
                 (position_set_y, pos2, ":cy"),
                 (position_set_z, pos2, ":cz"),
                 (get_sq_distance_between_positions, ":sq_d", pos3, pos2),
-                (lt, ":sq_d", 20250000),  # Within 45m (4500^2 = 20,250,000) of the Necromancer
+                # Convert if killed directly by this K6 team OR within 55m of this K6 team's anchor
+                (this_or_next|eq, ":k_team", ":t"),
+                (lt, ":sq_d", 30250000),
                 (troop_set_slot, "trp_temp_array_a", ":su", 1),
                 (position_set_z_to_ground_level, pos2),
-                (particle_system_burst, "psys_torch_smoke", pos2, 40),
+
+                # Distinct school particle & sound effects based on fallen human's homeland
+                (try_begin),
+                    (eq, ":corpse_school", 2),  # K3 Cowboy -> Burned Undead
+                    (particle_system_burst, "psys_torch_fire", pos2, 35),
+                    (particle_system_burst, "psys_torch_smoke", pos2, 40),
+                (else_try),
+                    (eq, ":corpse_school", 3),  # K2 White-Guard -> Preserved Undead
+                    (particle_system_burst, "psys_game_blood_2", pos2, 35),
+                    (particle_system_burst, "psys_torch_smoke", pos2, 30),
+                (else_try),
+                    (eq, ":corpse_school", 4),  # K4 Whaling Guild -> Putrid Undead
+                    (particle_system_burst, "psys_game_blood", pos2, 30),
+                    (particle_system_burst, "psys_torch_smoke", pos2, 45),
+                (else_try),
+                    # K1 Inquisition / K5 Academy -> Traditional Undead
+                    (particle_system_burst, "psys_torch_smoke", pos2, 45),
+                (try_end),
+
                 (set_spawn_position, pos2),
                 (spawn_agent, ":raise_troop"),
-                (agent_set_team, reg0, ":t"),
+                (assign, ":new_undead", reg0),
+                (agent_set_team, ":new_undead", ":t"),
+                (agent_set_division, ":new_undead", grc_infantry),
+                (agent_clear_scripted_mode, ":new_undead"),
+                (agent_force_rethink, ":new_undead"),
                 (play_sound_at_position, "snd_gong", pos2),
                 (assign, ":raised_one", 1),
+
                 (troop_get_slot, ":msg_cd", "trp_temp_array_a", SLOT_MSG_COOLDOWN_TIMER),
                 (try_begin),
                     (le, ":msg_cd", 0),
-                    (display_message, "@A fallen corpse spasms and rises under dark necromancy!"),
-                    (troop_set_slot, "trp_temp_array_a", SLOT_MSG_COOLDOWN_TIMER, 8),
+                    (str_store_troop_name, s1, ":raise_troop"),
+                    (try_begin),
+                        (eq, ":corpse_school", 2),
+                        (display_message, "@【焦尸复苏】战死的西部牛仔尸骸燃起冥火，转化为【{s1}】加入亡灵军团！", 0xFFFF8844),
+                    (else_try),
+                        (eq, ":corpse_school", 3),
+                        (display_message, "@【防腐尸变】战死的沙皇白军尸骸血管凝固暴起，转化为【{s1}】加入亡灵军团！", 0xFFCC66FF),
+                    (else_try),
+                        (eq, ":corpse_school", 4),
+                        (display_message, "@【尸毒畸变】战死的捕鲸工会水手尸骸肿胀爆裂，转化为【{s1}】加入亡灵军团！", 0xFF88DD66),
+                    (else_try),
+                        (display_message, "@【死灵转化】战死的审判庭/学院派士兵尸骸抽搐站起，转化为【{s1}】加入亡灵军团！", 0xFF88CCFF),
+                    (try_end),
+                    (troop_set_slot, "trp_temp_array_a", SLOT_MSG_COOLDOWN_TIMER, 5),
                 (try_end),
             (try_end),
         (try_end),
