@@ -1,21 +1,21 @@
 # -*- coding: utf-8 -*-
 """
-Solid & Shade — Six Signature Occult & Steampunk Tactical Systems (`sns_tactics_occult.py`)
-===========================================================================================
-Production v2 (All 5 P0 & 5 P1 Engine Fixes Applied):
-- P0-1: Uses authentic Warband 1.171 opcodes from `headers/header_operations.py` (`store_trigger_param_3 = 2073`).
-- P0-2: Zero-recursion `ti_on_agent_hit` via `(set_trigger_result, ":final_dmg")` (works at 100% full HP).
-- P0-3: Per-team (`0..3`) Necromancer Anchor tracking + `trp_player` anchor protection + 45m corpse raise radius,
-        ground-level Z snap (`position_set_z_to_ground_level`), and 350 active-agent cap.
-- P0-4: System 3 reduced from O(N^2) to O(N * K) (K <= 12) using `get_sq_distance_between_positions`;
-        System 6 staggered to 1.7s, filtering only ranged troops against <= 8 sampled frontline enemies.
-- P0-5: Explicit `(set_fixed_point_multiplier, 100)` before every coordinate read/write/distance check.
-- P1-1: Unified Modifier Compositor at the end of the 1.0s tick prevents speed/accuracy/reload overwrites.
-- P1-2: `slot_tactics_sanity_routed` isolates sanity panic from normal morale routing; dread capped at -10/tick.
-- P1-3: 4-slot flare ring buffer (slots 510..529) saving `reg0` (`prop_instance_id`) and hiding expired props at z=-10000;
-        stealth units emit subtle dark smoke and auto-reveal within 8m of the player.
-- P1-4: Slayer silver offhand swap checks `teams_are_enemies` and current wielded item to never interrupt attacks.
-- P1-5: Moved all array slots on `trp_temp_array_a` to high range `500..660` + 8s broadcast message cooldown.
+Solid & Shade — Six Signature Occult & Steampunk Tactical Systems (`sns_tactics_occult_remapped.py`)
+====================================================================================================
+Custom-Battle Edition (1000-Agent Performance Optimized + K6 Homeland-Specific Corpse Conversion):
+- Mounted ONLY on Custom Battle templates (`test_battle_01`, `quick_battle_*`, `custom_battle*`);
+  Single-Player Campaign templates remain 100% untouched.
+- K6 Homeland Corpse Conversion (Locked to Tier-1 Base Undead Infantry + Original Corpse Cleanup):
+  * K1 Inquisition & K5 Academy corpses -> `trp_undead1` (普通亡魂)
+  * K3 Western Cowboy Gang corpses      -> `trp_burned1` (焚化亡魂)
+  * K2 Tsar White-Guard corpses         -> `trp_preserved1` (抗腐亡魂)
+  * K4 Whaling Guild corpses            -> `trp_putrid1` (腐烂亡魂)
+- Cleans up original dead corpse (`z = -10000` + `agent_fade_out`), reserves top-of-file VFX particle
+  slots (`SNS_CORPSE_VFX_*`), and uses eerie undead groans & bone-crunch sounds instead of `snd_gong`.
+- 1000-Man Battle Performance Optimizations:
+  * System 6 strictly filters ranged weapon types (`item_get_type`) and uses O(1) `agent_ai_get_cached_enemy`.
+  * Unified 1.5s tick short-circuits unmodified normal troops so `agent_set_*_modifier` is only called
+    when an agent has an active tactical modifier or transitions back to normal.
 """
 
 from header_common import *
@@ -35,25 +35,36 @@ if "store_trigger_param_3" not in globals():
 if store_trigger_param_3 not in lhs_operations:
     lhs_operations.append(store_trigger_param_3)
 
+# ==============================================================================
+# [用户可替换槽位] K6 四大死灵步兵尸变粒子特效与恐怖音效槽位（找到心仪特效后直接改字符串即可）
+# ==============================================================================
+SNS_CORPSE_VFX_TRADITIONAL = "psys_torch_smoke"              # K1审判庭 / K5学院派 -> 普通亡魂 (trp_undead1)
+SNS_CORPSE_VFX_BURNED      = "psys_torch_fire"               # K3牛仔帮 -> 焚化亡魂 (trp_burned1)
+SNS_CORPSE_VFX_PRESERVED   = "psys_game_blood_2"             # K2沙皇白军 -> 抗腐亡魂 (trp_preserved1)
+SNS_CORPSE_VFX_PUTRID      = "psys_game_blood"               # K4捕鲸工会 -> 腐烂亡魂 (trp_putrid1)
+SNS_CORPSE_VFX_SHROUD      = "psys_torch_smoke"              # 尸变遮罩底烟（掩盖原尸体消失瞬间）
+SNS_CORPSE_RISE_SOUND_1    = "snd_corporeal_male_grunt_long" # 亡灵尸变低沉恐怖嘶吼（替代升级锣声 snd_gong）
+SNS_CORPSE_RISE_SOUND_2    = "snd_avfx_bone_crunch"          # 尸骸骨骼扭曲折断爬起声
+
 # ------------------------------------------------------------------------------
-# Dedicated Agent Slots (Non-colliding range 60..70)
+# Dedicated Agent Slots (Non-colliding range 90..99)
 # ------------------------------------------------------------------------------
 slot_tactics_sanity               = 90  # 0..100 (100 = calm, <40 = trembling aim, <15 = panic rout)
-slot_tactics_flare               = 91  # Seconds remaining of harpoon / electro-net immobilization
-slot_tactics_overdrive           = 92  # 0 = ready, >0 = overdrive active, <0 = steam venting cooldown
-slot_tactics_regen_locked        = 93  # 1 = regeneration locked by silver / fire wound
-slot_tactics_illuminated         = 94  # 1 = exposed by flare light or <8m from player
-slot_tactics_volley_boost        = 95  # 1 = inside dense black-powder smoke cloud
+slot_tactics_flare                = 91  # Seconds remaining of harpoon / electro-net immobilization
+slot_tactics_overdrive            = 92  # 0 = ready, >0 = overdrive active, <0 = steam venting cooldown
+slot_tactics_regen_locked         = 93  # 1 = regeneration locked by silver / fire wound
+slot_tactics_illuminated          = 94  # 1 = exposed by flare light or <8m from player
+slot_tactics_volley_boost         = 95  # 1 = inside dense black-powder smoke cloud
 slot_tactics_volley_rank          = 96  # 0 = front rank, 1 = rear rank (odd/even staggered fire)
-slot_tactics_sanity_routed       = 97  # 1 = currently fleeing specifically due to Sanity collapse
+slot_tactics_sanity_routed        = 97  # 1 = currently fleeing specifically due to Sanity collapse
 slot_tactics_volley_state         = 98  # 0 = normal, 1 = active volley boost, -1 = staggered reload hold
-slot_tactics_stealth_active      = 99  # 1 = night shadow stealth active
+slot_tactics_stealth_active       = 99  # 1 = night shadow stealth active, 2 = has active non-100 modifier
 
 # Berserk third faction team index for unbound abominations (Teams 0..3 hostile to Team 4)
 SNS_TEAM_BERSERK_UNBOUND            = 4
 
 # ------------------------------------------------------------------------------
-# High-Range Array Slots on `trp_temp_array_a` (500..660, zero collision with native 0..250)
+# High-Range Array Slots on `trp_temp_array_a` (500..725, zero collision with native 0..250)
 # ------------------------------------------------------------------------------
 SLOT_FLARE_RING_CURSOR              = 500  # 0..3 (4 concurrent flares supported)
 SLOT_MSG_COOLDOWN_TIMER             = 501  # Seconds remaining before next tactical broadcast message
@@ -72,23 +83,23 @@ SLOT_FLARE_PROP_BASE                = 526  # 526..529 (stores spawned prop_insta
 # Per-Team Necromancer Anchor Tracking (Teams 0..3)
 SLOT_TEAM_HAD_ANCHOR_BASE           = 530  # 530..533 (1 if team ever fielded a Necromancer/Player anchor)
 SLOT_TEAM_ALIVE_ANCHOR_BASE         = 534  # 534..537 (count of currently living anchors on team)
-SLOT_TEAM_ANCHOR_AGENT_BASE         = 538  # 538..541 (agent_no of a living anchor for 45m distance check)
-SLOT_TEAM_RAISE_TROOP_BASE          = 542  # 542..545 (troop_id to raise for this team's school)
+SLOT_TEAM_ANCHOR_AGENT_BASE         = 538  # 538..541 (agent_no of a living anchor for 55m distance check)
+SLOT_TEAM_RAISE_TROOP_BASE          = 542  # 542..545 (1 if team has K6 undead presence)
 
-# 16-Corpse Ring Buffer (550..615, 660..691)
+# 16-Corpse Ring Buffer (550..615, 660..723)
 SLOT_CORPSE_RING_CURSOR             = 550
 SLOT_CORPSE_X_BASE                  = 552  # 552..567
 SLOT_CORPSE_Y_BASE                  = 568  # 568..583
 SLOT_CORPSE_Z_BASE                  = 584  # 584..599
 SLOT_CORPSE_USED_BASE               = 600  # 600..615
-SLOT_CORPSE_TROOP_BASE              = 660  # 660..675 (Target undead troop_id determined by dead human's faction & tier)
+SLOT_CORPSE_TROOP_BASE              = 660  # 660..675 (Base Tier-1 undead troop_id by dead human's homeland)
 SLOT_CORPSE_SCHOOL_BASE             = 676  # 676..691 (1=Traditional K1/K5, 2=Burned K3, 3=Preserved K2, 4=Putrid K4)
 SLOT_CORPSE_KILLER_TEAM_BASE        = 692  # 692..707 (team_no of killer agent if killed by enemy team, else -1)
+SLOT_CORPSE_AGENT_BASE              = 708  # 708..723 (original dead_agent ID so we can sink/fade out the corpse)
 
-# O(N * K) Aura & Frontline Sample Buffers (620..655)
+# O(N * K) Aura Buffers (620..643)
 SLOT_DREAD_SRC_BASE                 = 620  # 620..631 (up to 12 Dread source agent IDs)
 SLOT_HOLY_SRC_BASE                  = 632  # 632..643 (up to 12 Holy Sanctuary source agent IDs)
-SLOT_ENEMY_SAMPLE_BASE              = 644  # 644..651 (up to 8 frontline sample agent IDs for System 6)
 
 
 # ==============================================================================
@@ -110,7 +121,6 @@ def build_flare_or_smoke_item_trigger(is_flare: int = 1, flare_prop_id: str = "s
             (position_get_y, ":fy", pos1),
             (position_get_z, ":fz", pos1),
             (troop_get_slot, ":f_cur", "trp_temp_array_a", SLOT_FLARE_RING_CURSOR),
-            # If overwriting an still-active flare slot, hide its old prop underground first
             (store_add, ":s_old_prop", SLOT_FLARE_PROP_BASE, ":f_cur"),
             (troop_get_slot, ":old_prop_id", "trp_temp_array_a", ":s_old_prop"),
             (try_begin),
@@ -134,30 +144,28 @@ def build_flare_or_smoke_item_trigger(is_flare: int = 1, flare_prop_id: str = "s
             (troop_get_slot, ":msg_cd", "trp_temp_array_a", SLOT_MSG_COOLDOWN_TIMER),
             (try_begin),
                 (le, ":msg_cd", 0),
-                (display_message, "@A sanctified flare ignites, piercing the gloom!"),
+                (display_message, "@Flare ignited! Shadow stalkers within 18m are exposed!"),
                 (troop_set_slot, "trp_temp_array_a", SLOT_MSG_COOLDOWN_TIMER, 8),
             (try_end),
         ])
     return (ti_on_missile_hit, [
         (set_fixed_point_multiplier, 100),
-        (particle_system_burst, "psys_pistol_smoke", pos1, 120),
+        (particle_system_burst, "psys_pistol_smoke", pos1, 60),
         (position_get_x, ":sx", pos1),
         (position_get_y, ":sy", pos1),
         (position_get_z, ":sz", pos1),
         (troop_set_slot, "trp_temp_array_a", SLOT_SMOKE_X, ":sx"),
         (troop_set_slot, "trp_temp_array_a", SLOT_SMOKE_Y, ":sy"),
         (troop_set_slot, "trp_temp_array_a", SLOT_SMOKE_Z, ":sz"),
-        (troop_set_slot, "trp_temp_array_a", SLOT_SMOKE_TIMER, 18),
+        (troop_set_slot, "trp_temp_array_a", SLOT_SMOKE_TIMER, 15),
     ])
 
 
-def build_flare_scene_prop_trigger(red: int = 480, green: int = 360, blue: int = 140):
-    """Attach to flare/brazier scene prop in `module_scene_props.py`."""
+def build_flare_scene_prop_trigger():
+    """Attach to `spr_brazier_with_fire` in `module_scene_props.py`."""
     return (ti_on_init_scene_prop, [
-        (set_position_delta, 0, 0, 85),
-        (set_current_color, red, green, blue),
-        (add_point_light_to_entity, 25, 40),
-        (particle_system_add_new, "psys_torch_fire"),
+        (set_current_color, 255, 195, 110),
+        (add_point_light, 15, 30),
     ])
 
 
@@ -176,13 +184,14 @@ sns_tactics_1_init_fog_and_teams = (ti_before_mission_start, 0, 0, [], [
         (troop_set_slot, "trp_temp_array_a", ":sp", -1),
         (troop_set_slot, "trp_temp_array_a", ":sh", 0),
         (troop_set_slot, "trp_temp_array_a", ":sa", 0),
-        # Bidirectional hostility between Teams 0..3 and Team 4 (Berserk Unbound)
         (team_set_relation, SNS_TEAM_BERSERK_UNBOUND, ":i", -1),
         (team_set_relation, ":i", SNS_TEAM_BERSERK_UNBOUND, -1),
     (try_end),
     (try_for_range, ":idx", 0, 16),
         (store_add, ":used_slot", SLOT_CORPSE_USED_BASE, ":idx"),
+        (store_add, ":ag_slot", SLOT_CORPSE_AGENT_BASE, ":idx"),
         (troop_set_slot, "trp_temp_array_a", ":used_slot", 1),
+        (troop_set_slot, "trp_temp_array_a", ":ag_slot", -1),
     (try_end),
     (try_begin),
         (is_currently_night),
@@ -192,9 +201,9 @@ sns_tactics_1_init_fog_and_teams = (ti_before_mission_start, 0, 0, [], [
 
 
 # ==============================================================================
-# UNIFIED 1.0s TICK: Flares, Smoke, Pin Recovery, Overdrive, Silver Swap & Modifier Compositor
+# UNIFIED 1.5s TICK (1000-Agent Optimized: Short-Circuits Unmodified Regular Soldiers)
 # ==============================================================================
-sns_tactics_1_4_5_unified_1s_tick = (1.0, 0, 0, [], [
+sns_tactics_1_4_5_unified_1s_tick = (1.5, 0, 0, [], [
     (set_fixed_point_multiplier, 100),
     (get_player_agent_no, ":player_agent"),
 
@@ -217,7 +226,6 @@ sns_tactics_1_4_5_unified_1s_tick = (1.0, 0, 0, [], [
             (troop_set_slot, "trp_temp_array_a", ":st", ":ft"),
             (try_begin),
                 (eq, ":ft", 0),
-                # Move extinguished flare prop underground
                 (store_add, ":sp", SLOT_FLARE_PROP_BASE, ":i"),
                 (troop_get_slot, ":prop_id", "trp_temp_array_a", ":sp"),
                 (try_begin),
@@ -259,7 +267,6 @@ sns_tactics_1_4_5_unified_1s_tick = (1.0, 0, 0, [], [
         (agent_is_alive, ":cur_agent"),
         (agent_is_human, ":cur_agent"),
         (agent_get_troop_id, ":troop_id", ":cur_agent"),
-        (agent_get_position, pos1, ":cur_agent"),
 
         # 1A. Shadow / Ghost / Vampire Night Stealth vs 4-Flare / 8m Player Proximity Reveal
         (try_begin),
@@ -268,8 +275,8 @@ sns_tactics_1_4_5_unified_1s_tick = (1.0, 0, 0, [], [
             (this_or_next|eq, ":troop_id", trp_shadowwarrior),
             (this_or_next|eq, ":troop_id", trp_grue),
             (eq, ":troop_id", trp_vampire),
+            (agent_get_position, pos1, ":cur_agent"),
             (assign, ":revealed", 0),
-            # Check within 8m (sq_dist < 640000) of living player so melee isn't invisible
             (try_begin),
                 (ge, ":player_agent", 0),
                 (agent_is_alive, ":player_agent"),
@@ -278,7 +285,6 @@ sns_tactics_1_4_5_unified_1s_tick = (1.0, 0, 0, [], [
                 (lt, ":sq_p", 640000),
                 (assign, ":revealed", 1),
             (try_end),
-            # Check within 18m (sq_dist < 3240000) of any active flare in the 4-slot ring
             (try_begin),
                 (eq, ":revealed", 0),
                 (eq, ":any_flare_active", 1),
@@ -306,7 +312,7 @@ sns_tactics_1_4_5_unified_1s_tick = (1.0, 0, 0, [], [
                 (eq, ":revealed", 1),
                 (agent_set_visibility, ":cur_agent", 1),
                 (agent_set_slot, ":cur_agent", slot_tactics_illuminated, 1),
-                (agent_set_slot, ":cur_agent", slot_tactics_stealth_active, 0),
+                (agent_set_slot, ":cur_agent", slot_tactics_stealth_active, 1),
             (else_try),
                 (is_currently_night),
                 (agent_set_visibility, ":cur_agent", 0),
@@ -314,16 +320,16 @@ sns_tactics_1_4_5_unified_1s_tick = (1.0, 0, 0, [], [
                 (agent_set_slot, ":cur_agent", slot_tactics_illuminated, 0),
                 (agent_set_slot, ":cur_agent", slot_tactics_stealth_active, 1),
             (else_try),
-                # Daytime normal visibility reset (P1-1 fix)
                 (agent_set_visibility, ":cur_agent", 1),
                 (agent_set_slot, ":cur_agent", slot_tactics_illuminated, 0),
                 (agent_set_slot, ":cur_agent", slot_tactics_stealth_active, 0),
             (try_end),
         (try_end),
 
-        # 1B. Black-Powder Smoke Blindness Flag (within 12m -> sq_dist < 1440000)
+        # 1B. Black-Powder Smoke Blindness Flag (only reads position when a smoke cloud is active!)
         (try_begin),
             (gt, ":smoke_timer", 0),
+            (agent_get_position, pos1, ":cur_agent"),
             (get_sq_distance_between_positions, ":sq_smoke", pos1, pos11),
             (lt, ":sq_smoke", 1440000),
             (agent_set_slot, ":cur_agent", slot_tactics_volley_boost, 1),
@@ -356,6 +362,7 @@ sns_tactics_1_4_5_unified_1s_tick = (1.0, 0, 0, [], [
             (else_try),
                 (eq, ":od_state", 1),
                 (agent_set_damage_modifier, ":cur_agent", 80),
+                (agent_get_position, pos1, ":cur_agent"),
                 (particle_system_burst, "psys_pistol_smoke", pos1, 50),
                 (agent_set_slot, ":cur_agent", slot_tactics_overdrive, -4),
             (else_try),
@@ -378,34 +385,30 @@ sns_tactics_1_4_5_unified_1s_tick = (1.0, 0, 0, [], [
             (agent_set_hit_points, ":cur_agent", ":hp", 0),
         (try_end),
 
-        # 5D. Slayer Smart Silver Offhand Auto-Swap (P1-4 fix: checks wielded item & teams_are_enemies)
+        # 5D. Slayer Smart Silver Offhand Auto-Swap (uses O(1) cached enemy instead of O(N) try_for_agents!)
         (try_begin),
             (eq, ":troop_id", trp_slayer),
             (agent_has_item_equipped, ":cur_agent", itm_silverbowie),
             (agent_get_wielded_item, ":wielded", ":cur_agent", 0),
             (neq, ":wielded", itm_silverbowie),
-            (agent_get_team, ":my_team", ":cur_agent"),
-            (assign, ":swapped", 0),
-            (try_for_agents, ":foe"),
-                (eq, ":swapped", 0),
-                (agent_is_alive, ":foe"),
-                (agent_is_human, ":foe"),
-                (agent_get_team, ":foe_team", ":foe"),
-                (teams_are_enemies, ":my_team", ":foe_team"),
-                (agent_get_troop_id, ":foe_troop", ":foe"),
-                (this_or_next|eq, ":foe_troop", trp_werewolf),
-                (this_or_next|eq, ":foe_troop", trp_vampire),
-                (eq, ":foe_troop", trp_shadowwarrior),
-                (agent_get_position, pos2, ":foe"),
-                (get_sq_distance_between_positions, ":sq_d", pos1, pos2),
-                (lt, ":sq_d", 360000),  # 6m -> 600^2 = 360000
-                (agent_set_wielded_item, ":cur_agent", itm_silverbowie),
-                (assign, ":swapped", 1),
-            (try_end),
+            (agent_ai_get_cached_enemy, ":foe", ":cur_agent", 0),
+            (ge, ":foe", 0),
+            (agent_is_active, ":foe"),
+            (agent_is_alive, ":foe"),
+            (agent_is_human, ":foe"),
+            (agent_get_troop_id, ":foe_troop", ":foe"),
+            (this_or_next|eq, ":foe_troop", trp_werewolf),
+            (this_or_next|eq, ":foe_troop", trp_vampire),
+            (eq, ":foe_troop", trp_shadowwarrior),
+            (agent_get_position, pos1, ":cur_agent"),
+            (agent_get_position, pos2, ":foe"),
+            (get_sq_distance_between_positions, ":sq_d", pos1, pos2),
+            (lt, ":sq_d", 360000),
+            (agent_set_wielded_item, ":cur_agent", itm_silverbowie),
         (try_end),
 
         # ======================================================================
-        # P1-1 UNIFIED MODIFIER COMPOSITOR (Single point of truth for Speed, Accuracy, Reload)
+        # DIRTY-CHECKED MODIFIER COMPOSITOR (Skips engine calls for normal 100% soldiers!)
         # ======================================================================
         (agent_get_slot, ":pin_t", ":cur_agent", slot_tactics_flare),
         (agent_get_slot, ":od_s", ":cur_agent", slot_tactics_overdrive),
@@ -415,67 +418,77 @@ sns_tactics_1_4_5_unified_1s_tick = (1.0, 0, 0, [], [
         (agent_get_slot, ":sanity", ":cur_agent", slot_tactics_sanity),
         (agent_get_slot, ":v_state", ":cur_agent", slot_tactics_volley_state),
 
-        # 1. Compose Speed Modifier (Priority: Harpoon Pin 15% > Overdrive 160%/45% > Stealth 125% > Illuminated 90% > 100%)
-        (assign, ":final_speed", 100),
         (try_begin),
-            (gt, ":pin_t", 0),
-            (assign, ":final_speed", 15),
-        (else_try),
-            (gt, ":od_s", 0),
-            (assign, ":final_speed", 160),
-        (else_try),
-            (lt, ":od_s", 0),
-            (assign, ":final_speed", 45),
-        (else_try),
-            (eq, ":stealth", 1),
-            (assign, ":final_speed", 125),
-        (else_try),
-            (eq, ":illum", 1),
-            (assign, ":final_speed", 90),
-        (try_end),
-        (agent_set_speed_modifier, ":cur_agent", ":final_speed"),
+            (this_or_next|gt, ":pin_t", 0),
+            (this_or_next|neq, ":od_s", 0),
+            (this_or_next|gt, ":illum", 0),
+            (this_or_next|gt, ":stealth", 0),
+            (this_or_next|gt, ":smoke_b", 0),
+            (this_or_next|lt, ":sanity", 40),
+            (neq, ":v_state", 0),
 
-        # 2. Compose Accuracy & Ranged Damage (Priority: Smoke Blind 20% > Low Sanity 25% > Volley Boost 120% > 100%)
-        (assign, ":final_acc", 100),
-        (assign, ":final_rdmg", 100),
-        (try_begin),
-            (eq, ":smoke_b", 1),
-            (assign, ":final_acc", 20),
-            (assign, ":final_rdmg", 50),
-        (else_try),
-            (lt, ":sanity", 40),
-            (assign, ":final_acc", 25),
-        (else_try),
-            (eq, ":v_state", 1),
-            (assign, ":final_acc", 120),
-        (try_end),
-        (agent_set_accuracy_modifier, ":cur_agent", ":final_acc"),
-        (agent_set_ranged_damage_modifier, ":cur_agent", ":final_rdmg"),
+            # 1. Compose Speed Modifier
+            (assign, ":final_speed", 100),
+            (try_begin),
+                (gt, ":pin_t", 0),
+                (assign, ":final_speed", 15),
+            (else_try),
+                (gt, ":od_s", 0),
+                (assign, ":final_speed", 160),
+            (else_try),
+                (lt, ":od_s", 0),
+                (assign, ":final_speed", 45),
+            (else_try),
+                (eq, ":stealth", 1),
+                (eq, ":illum", 0),
+                (assign, ":final_speed", 125),
+            (else_try),
+                (eq, ":illum", 1),
+                (assign, ":final_speed", 90),
+            (try_end),
+            (agent_set_speed_modifier, ":cur_agent", ":final_speed"),
 
-        # 3. Compose Reload Speed (Priority: Low Sanity 60% > Volley Hold 40% > Volley Active 135% > 100%)
-        (assign, ":final_reload", 100),
-        (try_begin),
-            (lt, ":sanity", 40),
-            (assign, ":final_reload", 60),
-        (else_try),
-            (eq, ":v_state", -1),
-            (assign, ":final_reload", 40),
-        (else_try),
-            (eq, ":v_state", 1),
-            (assign, ":final_reload", 135),
+            # 2. Compose Accuracy & Ranged Damage
+            (assign, ":final_acc", 100),
+            (assign, ":final_rdmg", 100),
+            (try_begin),
+                (eq, ":smoke_b", 1),
+                (assign, ":final_acc", 20),
+                (assign, ":final_rdmg", 50),
+            (else_try),
+                (lt, ":sanity", 40),
+                (assign, ":final_acc", 25),
+            (else_try),
+                (eq, ":v_state", 1),
+                (assign, ":final_acc", 120),
+            (try_end),
+            (agent_set_accuracy_modifier, ":cur_agent", ":final_acc"),
+            (agent_set_ranged_damage_modifier, ":cur_agent", ":final_rdmg"),
+
+            # 3. Compose Reload Speed
+            (assign, ":final_reload", 100),
+            (try_begin),
+                (lt, ":sanity", 40),
+                (assign, ":final_reload", 60),
+            (else_try),
+                (eq, ":v_state", -1),
+                (assign, ":final_reload", 40),
+            (else_try),
+                (eq, ":v_state", 1),
+                (assign, ":final_reload", 135),
+            (try_end),
+            (agent_set_reload_speed_modifier, ":cur_agent", ":final_reload"),
         (try_end),
-        (agent_set_reload_speed_modifier, ":cur_agent", ":final_reload"),
     (try_end),
 ])
 
 
 # ==============================================================================
-# SYSTEM 2: "K6 Homeland-Specific Corpse-to-Undead Conversion & Per-Team Necromancer Anchor"
-# - K1 Inquisition + K5 Academy corpses -> Traditional Undead (trp_undead1..3)
-# - K3 Western Cowboy corpses           -> Burned Undead (trp_burned1..3)
-# - K2 White-Guard corpses              -> Preserved Undead (trp_preserved1..3)
-# - K4 Whaling Guild corpses            -> Putrid Undead (trp_putrid1..3)
-# Works seamlessly in both Campaign Battles and Custom Battle (test_battle_01 / custom_battle)!
+# SYSTEM 2: "K6 Homeland-Specific Corpse-to-Undead Conversion (Base Tier-1 + Corpse Cleanup)"
+# - K1 Inquisition + K5 Academy corpses -> trp_undead1 (普通亡魂)
+# - K3 Western Cowboy corpses           -> trp_burned1 (焚化亡魂)
+# - K2 White-Guard corpses              -> trp_preserved1 (抗腐亡魂)
+# - K4 Whaling Guild corpses            -> trp_putrid1 (腐烂亡魂)
 # ==============================================================================
 sns_tactics_2_record_corpse_on_death = (ti_on_agent_killed_or_wounded, 0, 0, [], [
     (set_fixed_point_multiplier, 100),
@@ -492,24 +505,13 @@ sns_tactics_2_record_corpse_on_death = (ti_on_agent_killed_or_wounded, 0, 0, [],
     (neq, ":dead_troop", trp_necro_walker),
     (neq, ":dead_troop", trp_irongolembleak_walker),
 
-    # Determine dead human's level tier (0 = Tier 1 Zombie, 1 = Tier 2 Revenant, 2 = Tier 3 Horror)
-    (store_character_level, ":dead_lvl", ":dead_troop"),
-    (assign, ":tier_offset", 0),
-    (try_begin),
-        (ge, ":dead_lvl", 24),
-        (assign, ":tier_offset", 2),
-    (else_try),
-        (ge, ":dead_lvl", 16),
-        (assign, ":tier_offset", 1),
-    (try_end),
-
-    # Map dead human's faction / troop origin to the 4 Undead Infantry Schools:
-    # School 1 (K1 Inquisition & K5 Academy -> trp_undead1..3)
-    # School 2 (K3 Cowboy Gang              -> trp_burned1..3)
-    # School 3 (K2 Tsar White-Guard         -> trp_preserved1..3)
-    # School 4 (K4 Whaling Guild            -> trp_putrid1..3)
+    # Map dead human's faction / troop origin strictly to the 4 Base Tier-1 Undead Infantry Troops:
+    # School 1 (K1 Inquisition & K5 Academy -> trp_undead1)
+    # School 2 (K3 Cowboy Gang              -> trp_burned1)
+    # School 3 (K2 Tsar White-Guard         -> trp_preserved1)
+    # School 4 (K4 Whaling Guild            -> trp_putrid1)
     (assign, ":corpse_school", 1),
-    (assign, ":base_undead", trp_undead1),
+    (assign, ":target_undead_troop", trp_undead1),
     (try_begin),
         (this_or_next|eq, ":dead_fac", "fac_kingdom_3"),
         (this_or_next|is_between, ":dead_troop", "trp_khergit_tribesman", "trp_nord_recruit"),
@@ -517,7 +519,7 @@ sns_tactics_2_record_corpse_on_death = (ti_on_agent_killed_or_wounded, 0, 0, [],
         (this_or_next|eq, ":dead_troop", "trp_kingdom_3_pretender"),
         (is_between, ":dead_troop", "trp_knight_3_1", "trp_knight_4_1"),
         (assign, ":corpse_school", 2),
-        (assign, ":base_undead", trp_burned1),
+        (assign, ":target_undead_troop", trp_burned1),
     (else_try),
         (this_or_next|eq, ":dead_fac", "fac_kingdom_2"),
         (this_or_next|is_between, ":dead_troop", "trp_vaegir_recruit", "trp_khergit_tribesman"),
@@ -525,7 +527,7 @@ sns_tactics_2_record_corpse_on_death = (ti_on_agent_killed_or_wounded, 0, 0, [],
         (this_or_next|eq, ":dead_troop", "trp_kingdom_2_pretender"),
         (is_between, ":dead_troop", "trp_knight_2_1", "trp_knight_3_1"),
         (assign, ":corpse_school", 3),
-        (assign, ":base_undead", trp_preserved1),
+        (assign, ":target_undead_troop", trp_preserved1),
     (else_try),
         (this_or_next|eq, ":dead_fac", "fac_kingdom_4"),
         (this_or_next|is_between, ":dead_troop", "trp_nord_recruit", "trp_rhodok_tribesman"),
@@ -533,32 +535,33 @@ sns_tactics_2_record_corpse_on_death = (ti_on_agent_killed_or_wounded, 0, 0, [],
         (this_or_next|eq, ":dead_troop", "trp_kingdom_4_pretender"),
         (is_between, ":dead_troop", "trp_knight_4_1", "trp_knight_5_1"),
         (assign, ":corpse_school", 4),
-        (assign, ":base_undead", trp_putrid1),
+        (assign, ":target_undead_troop", trp_putrid1),
     (else_try),
-        # K1 Inquisition & K5 Academy (plus neutral human mercenaries/bandits) -> Traditional Undead
+        # K1 Inquisition & K5 Academy (plus neutral human mercenaries/bandits) -> Traditional Undead (trp_undead1)
         (assign, ":corpse_school", 1),
-        (assign, ":base_undead", trp_undead1),
+        (assign, ":target_undead_troop", trp_undead1),
     (try_end),
-    (store_add, ":target_undead_troop", ":base_undead", ":tier_offset"),
 
     (agent_get_position, pos1, ":dead_agent"),
     (position_get_x, ":cx", pos1),
     (position_get_y, ":cy", pos1),
     (position_get_z, ":cz", pos1),
-    (troop_get_slot, ":cursor", "trp_temp_array_a", SLOT_CORPSE_RING_CURSOR),
-    (store_add, ":sx", SLOT_CORPSE_X_BASE, ":cursor"),
-    (store_add, ":sy", SLOT_CORPSE_Y_BASE, ":cursor"),
-    (store_add, ":sz", SLOT_CORPSE_Z_BASE, ":cursor"),
-    (store_add, ":su", SLOT_CORPSE_USED_BASE, ":cursor"),
     (assign, ":k_team", -1),
     (try_begin),
         (ge, ":killer_agent", 0),
         (agent_is_active, ":killer_agent"),
         (agent_get_team, ":k_team", ":killer_agent"),
     (try_end),
+
+    (troop_get_slot, ":cursor", "trp_temp_array_a", SLOT_CORPSE_RING_CURSOR),
+    (store_add, ":sx", SLOT_CORPSE_X_BASE, ":cursor"),
+    (store_add, ":sy", SLOT_CORPSE_Y_BASE, ":cursor"),
+    (store_add, ":sz", SLOT_CORPSE_Z_BASE, ":cursor"),
+    (store_add, ":su", SLOT_CORPSE_USED_BASE, ":cursor"),
     (store_add, ":st", SLOT_CORPSE_TROOP_BASE, ":cursor"),
     (store_add, ":ss", SLOT_CORPSE_SCHOOL_BASE, ":cursor"),
     (store_add, ":sk", SLOT_CORPSE_KILLER_TEAM_BASE, ":cursor"),
+    (store_add, ":sa", SLOT_CORPSE_AGENT_BASE, ":cursor"),
     (troop_set_slot, "trp_temp_array_a", ":sx", ":cx"),
     (troop_set_slot, "trp_temp_array_a", ":sy", ":cy"),
     (troop_set_slot, "trp_temp_array_a", ":sz", ":cz"),
@@ -566,6 +569,7 @@ sns_tactics_2_record_corpse_on_death = (ti_on_agent_killed_or_wounded, 0, 0, [],
     (troop_set_slot, "trp_temp_array_a", ":st", ":target_undead_troop"),
     (troop_set_slot, "trp_temp_array_a", ":ss", ":corpse_school"),
     (troop_set_slot, "trp_temp_array_a", ":sk", ":k_team"),
+    (troop_set_slot, "trp_temp_array_a", ":sa", ":dead_agent"),
     (val_add, ":cursor", 1),
     (val_mod, ":cursor", 16),
     (troop_set_slot, "trp_temp_array_a", SLOT_CORPSE_RING_CURSOR, ":cursor"),
@@ -614,7 +618,7 @@ sns_tactics_2_necro_raise_and_anchor_check = (2.5, 0, 0, [], [
             (assign, ":is_master_anchor", 1),
         (try_end),
 
-        # B. Check if this agent is a K6 Undead soldier / Horror / Abomination (allows Custom Battle K6 squads to convert corpses!)
+        # B. Check if this agent is a K6 Undead soldier / Horror / Abomination
         (assign, ":is_k6_undead", 0),
         (try_begin),
             (this_or_next|eq, ":t_fac", "fac_kingdom_6"),
@@ -634,7 +638,6 @@ sns_tactics_2_necro_raise_and_anchor_check = (2.5, 0, 0, [], [
             (troop_set_slot, "trp_temp_array_a", ":ag", ":cur_agent"),
         (else_try),
             (eq, ":is_k6_undead", 1),
-            # Mark team as having K6 undead presence (in Custom Battle, pure K6 undead squads also convert human corpses!)
             (store_add, ":rt", SLOT_TEAM_RAISE_TROOP_BASE, ":a_team"),
             (troop_set_slot, "trp_temp_array_a", ":rt", 1),
             (store_add, ":ag", SLOT_TEAM_ANCHOR_AGENT_BASE, ":a_team"),
@@ -646,8 +649,6 @@ sns_tactics_2_necro_raise_and_anchor_check = (2.5, 0, 0, [], [
         (try_end),
     (try_end),
 
-    # If the player is alive on a team that fields K6 undead (or player has necromancy in campaign),
-    # the player also protects their team from anchor-decapitation backlash and acts as a conduit!
     (try_begin),
         (ge, ":player_agent", 0),
         (agent_is_alive, ":player_agent"),
@@ -671,7 +672,7 @@ sns_tactics_2_necro_raise_and_anchor_check = (2.5, 0, 0, [], [
         (try_end),
     (try_end),
 
-    # 2A. Per-team Homeland-Specific Corpse Conversion (within 55m of living K6 Anchor/Conduit, capped at <350 agents)
+    # 2A. Per-team Homeland-Specific Corpse Conversion + Ground Corpse Cleanup
     (try_begin),
         (lt, ":total_alive_agents", 350),
         (try_for_range, ":t", 0, 4),
@@ -691,12 +692,14 @@ sns_tactics_2_necro_raise_and_anchor_check = (2.5, 0, 0, [], [
                 (store_add, ":st", SLOT_CORPSE_TROOP_BASE, ":idx"),
                 (store_add, ":ss", SLOT_CORPSE_SCHOOL_BASE, ":idx"),
                 (store_add, ":sk", SLOT_CORPSE_KILLER_TEAM_BASE, ":idx"),
+                (store_add, ":sa_dead", SLOT_CORPSE_AGENT_BASE, ":idx"),
                 (troop_get_slot, ":cx", "trp_temp_array_a", ":sx"),
                 (troop_get_slot, ":cy", "trp_temp_array_a", ":sy"),
                 (troop_get_slot, ":cz", "trp_temp_array_a", ":sz"),
                 (troop_get_slot, ":raise_troop", "trp_temp_array_a", ":st"),
                 (troop_get_slot, ":corpse_school", "trp_temp_array_a", ":ss"),
                 (troop_get_slot, ":k_team", "trp_temp_array_a", ":sk"),
+                (troop_get_slot, ":dead_agent_id", "trp_temp_array_a", ":sa_dead"),
                 (try_begin),
                     (le, ":raise_troop", 0),
                     (assign, ":raise_troop", trp_undead1),
@@ -710,26 +713,39 @@ sns_tactics_2_necro_raise_and_anchor_check = (2.5, 0, 0, [], [
                 (this_or_next|eq, ":k_team", ":t"),
                 (lt, ":sq_d", 30250000),
                 (troop_set_slot, "trp_temp_array_a", ":su", 1),
-                (position_set_z_to_ground_level, pos2),
+                (troop_set_slot, "trp_temp_array_a", ":sa_dead", -1),
 
-                # Distinct school particle & sound effects based on fallen human's homeland
+                # 1. Clean up original corpse on the ground (sink to z=-10000 + fade out) so no duplicate body remains!
                 (try_begin),
-                    (eq, ":corpse_school", 2),  # K3 Cowboy -> Burned Undead
-                    (particle_system_burst, "psys_torch_fire", pos2, 35),
-                    (particle_system_burst, "psys_torch_smoke", pos2, 40),
-                (else_try),
-                    (eq, ":corpse_school", 3),  # K2 White-Guard -> Preserved Undead
-                    (particle_system_burst, "psys_game_blood_2", pos2, 35),
-                    (particle_system_burst, "psys_torch_smoke", pos2, 30),
-                (else_try),
-                    (eq, ":corpse_school", 4),  # K4 Whaling Guild -> Putrid Undead
-                    (particle_system_burst, "psys_game_blood", pos2, 30),
-                    (particle_system_burst, "psys_torch_smoke", pos2, 45),
-                (else_try),
-                    # K1 Inquisition / K5 Academy -> Traditional Undead
-                    (particle_system_burst, "psys_torch_smoke", pos2, 45),
+                    (ge, ":dead_agent_id", 0),
+                    (agent_is_active, ":dead_agent_id"),
+                    (init_position, pos12),
+                    (position_set_x, pos12, ":cx"),
+                    (position_set_y, pos12, ":cy"),
+                    (position_set_z, pos12, -10000),
+                    (agent_set_position, ":dead_agent_id", pos12),
+                    (agent_fade_out, ":dead_agent_id"),
                 (try_end),
 
+                (position_set_z_to_ground_level, pos2),
+
+                # 2. Trigger configurable school particle VFX slots (SNS_CORPSE_VFX_*)
+                (particle_system_burst, SNS_CORPSE_VFX_SHROUD, pos2, 35),
+                (try_begin),
+                    (eq, ":corpse_school", 2),  # K3 Cowboy -> Burned Undead (trp_burned1)
+                    (particle_system_burst, SNS_CORPSE_VFX_BURNED, pos2, 35),
+                (else_try),
+                    (eq, ":corpse_school", 3),  # K2 White-Guard -> Preserved Undead (trp_preserved1)
+                    (particle_system_burst, SNS_CORPSE_VFX_PRESERVED, pos2, 35),
+                (else_try),
+                    (eq, ":corpse_school", 4),  # K4 Whaling Guild -> Putrid Undead (trp_putrid1)
+                    (particle_system_burst, SNS_CORPSE_VFX_PUTRID, pos2, 35),
+                (else_try),
+                    # K1 Inquisition / K5 Academy -> Traditional Undead (trp_undead1)
+                    (particle_system_burst, SNS_CORPSE_VFX_TRADITIONAL, pos2, 35),
+                (try_end),
+
+                # 3. Spawn converted Tier-1 Undead Soldier & play eerie undead groan + bone crunch sound
                 (set_spawn_position, pos2),
                 (spawn_agent, ":raise_troop"),
                 (assign, ":new_undead", reg0),
@@ -737,7 +753,8 @@ sns_tactics_2_necro_raise_and_anchor_check = (2.5, 0, 0, [], [
                 (agent_set_division, ":new_undead", grc_infantry),
                 (agent_clear_scripted_mode, ":new_undead"),
                 (agent_force_rethink, ":new_undead"),
-                (play_sound_at_position, "snd_gong", pos2),
+                (play_sound_at_position, SNS_CORPSE_RISE_SOUND_1, pos2),
+                (play_sound_at_position, SNS_CORPSE_RISE_SOUND_2, pos2),
                 (assign, ":raised_one", 1),
 
                 (troop_get_slot, ":msg_cd", "trp_temp_array_a", SLOT_MSG_COOLDOWN_TIMER),
@@ -800,7 +817,7 @@ sns_tactics_2_necro_raise_and_anchor_check = (2.5, 0, 0, [], [
 
 
 # ==============================================================================
-# SYSTEM 3: "O(N * K) Sanity Contamination vs Holy Sanctuary Aura"
+# SYSTEM 3: "O(N * K) Sanity Contamination vs Holy Sanctuary Aura (2.5s Tick)"
 # ==============================================================================
 sns_tactics_3_init_sanity = (ti_on_agent_spawn, 0, 0, [], [
     (store_trigger_param_1, ":agent_no"),
@@ -818,13 +835,12 @@ sns_tactics_3_init_sanity = (ti_on_agent_spawn, 0, 0, [], [
     (agent_set_slot, ":agent_no", slot_tactics_volley_rank, ":rank_parity"),
 ])
 
-sns_tactics_3_sanity_and_holy_aura_tick = (2.0, 0, 0, [], [
+sns_tactics_3_sanity_and_holy_aura_tick = (2.5, 0, 0, [], [
     (set_fixed_point_multiplier, 100),
     (get_player_agent_no, ":player_agent"),
     (assign, ":dread_cnt", 0),
     (assign, ":holy_cnt", 0),
 
-    # Pass 1: O(N) collection of up to 12 Dread sources and 12 Holy Sanctuary sources
     (try_for_agents, ":a"),
         (agent_is_alive, ":a"),
         (agent_is_human, ":a"),
@@ -851,7 +867,6 @@ sns_tactics_3_sanity_and_holy_aura_tick = (2.0, 0, 0, [], [
         (try_end),
     (try_end),
 
-    # Pass 2: O(N * K) scan over living mortal soldiers (excluding player and undead)
     (try_begin),
         (gt, ":dread_cnt", 0),
         (try_for_agents, ":cur_agent"),
@@ -864,16 +879,15 @@ sns_tactics_3_sanity_and_holy_aura_tick = (2.0, 0, 0, [], [
             (agent_get_team, ":my_team", ":cur_agent"),
             (agent_get_slot, ":sanity", ":cur_agent", slot_tactics_sanity),
 
-            (assign, ":dread_delta", 4),  # Baseline +4 natural sanity recovery when out of dread range
+            (assign, ":dread_delta", 4),
             (try_for_range, ":i", 0, ":dread_cnt"),
                 (store_add, ":s", SLOT_DREAD_SRC_BASE, ":i"),
                 (troop_get_slot, ":d_agent", "trp_temp_array_a", ":s"),
                 (agent_get_position, pos2, ":d_agent"),
                 (get_sq_distance_between_positions, ":sq_d", pos1, pos2),
-                (lt, ":sq_d", 1000000),  # Within 10m (1000^2)
+                (lt, ":sq_d", 1000000),
                 (val_sub, ":dread_delta", 10),
             (try_end),
-            # Cap maximum dread drain per 2s tick to -10 (P1-2 fix)
             (val_max, ":dread_delta", -10),
 
             (try_for_range, ":j", 0, ":holy_cnt"),
@@ -883,7 +897,7 @@ sns_tactics_3_sanity_and_holy_aura_tick = (2.0, 0, 0, [], [
                 (eq, ":h_team", ":my_team"),
                 (agent_get_position, pos2, ":h_agent"),
                 (get_sq_distance_between_positions, ":sq_h", pos1, pos2),
-                (lt, ":sq_h", 1440000),  # Within 12m (1200^2)
+                (lt, ":sq_h", 1440000),
                 (val_add, ":dread_delta", 12),
             (try_end),
 
@@ -892,7 +906,6 @@ sns_tactics_3_sanity_and_holy_aura_tick = (2.0, 0, 0, [], [
             (val_min, ":sanity", 100),
             (agent_set_slot, ":cur_agent", slot_tactics_sanity, ":sanity"),
 
-            # Only rout/unrout via slot_tactics_sanity_routed so normal morale routing is preserved (P1-2 fix)
             (try_begin),
                 (lt, ":sanity", 15),
                 (agent_slot_eq, ":cur_agent", slot_tactics_sanity_routed, 0),
@@ -920,7 +933,7 @@ sns_tactics_4_5_on_agent_hit = (ti_on_agent_hit, 0, 0, [], [
     (agent_is_human, ":victim_agent"),
     (agent_get_troop_id, ":victim_troop", ":victim_agent"),
 
-    # 4A. Whaler Harpoon / Throwing Spear / Crossbow Pinning (sets slot only; compositor applies 15% speed)
+    # 4A. Whaler Harpoon / Throwing Spear / Crossbow Pinning
     (try_begin),
         (this_or_next|eq, ":victim_troop", trp_abomination),
         (this_or_next|eq, ":victim_troop", trp_abominationburned),
@@ -932,6 +945,9 @@ sns_tactics_4_5_on_agent_hit = (ti_on_agent_hit, 0, 0, [], [
         (eq, ":victim_troop", trp_vampire),
         (gt, ":weapon_item", 0),
         (this_or_next|eq, ":weapon_item", itm_jarid),
+        (this_or_next|eq, ":weapon_item", "itm_lab_harpoon_throwing"),
+        (this_or_next|eq, ":weapon_item", "itm_lab_mini_harpoon_gun"),
+        (this_or_next|eq, ":weapon_item", "itm_lab_harpoon_bolts"),
         (this_or_next|eq, ":weapon_item", itm_javelin),
         (this_or_next|eq, ":weapon_item", itm_throwing_daggers),
         (this_or_next|eq, ":weapon_item", itm_sniper_crossbow),
@@ -947,7 +963,7 @@ sns_tactics_4_5_on_agent_hit = (ti_on_agent_hit, 0, 0, [], [
         (try_end),
     (try_end),
 
-    # 5A. Zero-Recursion Occult Material Weakness & Ethereal Mitigation via set_trigger_result (P0-2 fix)
+    # 5A. Zero-Recursion Occult Material Weakness & Ethereal Mitigation via set_trigger_result
     (try_begin),
         (gt, ":raw_damage", 0),
         (this_or_next|eq, ":victim_troop", trp_brollachan),
@@ -974,13 +990,11 @@ sns_tactics_4_5_on_agent_hit = (ti_on_agent_hit, 0, 0, [], [
         (try_end),
         (try_begin),
             (eq, ":is_occult_weapon", 1),
-            # Sanctified Silver / Ghostwood deals +50% damage (raw * 3 / 2, min 1)
             (store_mul, ":final_dmg", ":raw_damage", 3),
             (val_div, ":final_dmg", 2),
             (val_max, ":final_dmg", 1),
             (set_trigger_result, ":final_dmg"),
         (else_try),
-            # Normal iron weapon deals only 25% damage (75% reduction, clamped to >= 1)
             (store_div, ":final_dmg", ":raw_damage", 4),
             (val_max, ":final_dmg", 1),
             (set_trigger_result, ":final_dmg"),
@@ -1003,65 +1017,55 @@ sns_tactics_4_5_on_agent_hit = (ti_on_agent_hit, 0, 0, [], [
 
 
 # ==============================================================================
-# SYSTEM 6: "Staggered 1.7s Ranged Volley Control (O(N * 8) Frontline Sampled)"
+# SYSTEM 6: "Staggered 2.0s Ranged Volley Control (Strictly Ranged-Only + O(1) Cached Enemy)"
 # ==============================================================================
-sns_tactics_6_staggered_volley_tick = (1.7, 0, 0, [], [
+sns_tactics_6_staggered_volley_tick = (2.0, 0, 0, [], [
     (set_fixed_point_multiplier, 100),
     (get_player_agent_no, ":player_agent"),
     (store_mission_timer_a, ":mission_sec"),
     (store_div, ":phase_window", ":mission_sec", 2),
     (store_mod, ":active_volley_rank", ":phase_window", 2),
 
-    # Pass 1: O(N) sample up to 8 living combatant agents into SLOT_ENEMY_SAMPLE_BASE..+7
-    (assign, ":sample_cnt", 0),
-    (try_for_agents, ":a"),
-        (lt, ":sample_cnt", 8),
-        (agent_is_alive, ":a"),
-        (agent_is_human, ":a"),
-        (store_add, ":s", SLOT_ENEMY_SAMPLE_BASE, ":sample_cnt"),
-        (troop_set_slot, "trp_temp_array_a", ":s", ":a"),
-        (val_add, ":sample_cnt", 1),
-    (try_end),
-
-    # Pass 2: Filter ONLY AI agents currently wielding a ranged weapon (skip player, undead, melee infantry)
+    # Filter ONLY AI agents currently wielding a ranged weapon (musket, pistol, crossbow, bow)
     (try_for_agents, ":cur_agent"),
         (agent_is_alive, ":cur_agent"),
         (agent_is_human, ":cur_agent"),
         (neq, ":cur_agent", ":player_agent"),
         (agent_get_wielded_item, ":wielded", ":cur_agent", 0),
         (gt, ":wielded", 0),
-        (agent_get_position, pos1, ":cur_agent"),
-        (agent_get_team, ":my_team", ":cur_agent"),
+        (item_get_type, ":wtype", ":wielded"),
+        (this_or_next|eq, ":wtype", itp_type_musket),
+        (this_or_next|eq, ":wtype", itp_type_pistol),
+        (this_or_next|eq, ":wtype", itp_type_crossbow),
+        (eq, ":wtype", itp_type_bow),
 
-        (assign, ":min_sq_dist", 999999999),
-        (try_for_range, ":i", 0, ":sample_cnt"),
-            (store_add, ":s", SLOT_ENEMY_SAMPLE_BASE, ":i"),
-            (troop_get_slot, ":enemy", "trp_temp_array_a", ":s"),
-            (agent_get_team, ":e_team", ":enemy"),
-            (teams_are_enemies, ":my_team", ":e_team"),
-            (agent_get_position, pos2, ":enemy"),
-            (get_sq_distance_between_positions, ":sq_d", pos1, pos2),
-            (lt, ":sq_d", ":min_sq_dist"),
-            (assign, ":min_sq_dist", ":sq_d"),
-        (try_end),
-
+        (agent_ai_get_cached_enemy, ":enemy", ":cur_agent", 0),
         (try_begin),
-            (lt, ":min_sq_dist", 490000),  # <7m (700^2) redline breach -> force melee
-            (agent_ai_set_always_attack_in_melee, ":cur_agent", 1),
-            (agent_set_slot, ":cur_agent", slot_tactics_volley_state, 0),
-        (else_try),
-            (lt, ":min_sq_dist", 20250000),  # 7m..45m (4500^2) volley kill-zone
-            (agent_ai_set_always_attack_in_melee, ":cur_agent", 0),
-            (agent_get_slot, ":my_rank", ":cur_agent", slot_tactics_volley_rank),
+            (ge, ":enemy", 0),
+            (agent_is_active, ":enemy"),
+            (agent_is_alive, ":enemy"),
+            (agent_get_position, pos1, ":cur_agent"),
+            (agent_get_position, pos2, ":enemy"),
+            (get_sq_distance_between_positions, ":min_sq_dist", pos1, pos2),
             (try_begin),
-                (eq, ":my_rank", ":active_volley_rank"),
-                (agent_set_slot, ":cur_agent", slot_tactics_volley_state, 1),
+                (lt, ":min_sq_dist", 490000),  # <7m (700^2) redline breach -> force melee
+                (agent_ai_set_always_attack_in_melee, ":cur_agent", 1),
+                (agent_set_slot, ":cur_agent", slot_tactics_volley_state, 0),
             (else_try),
-                (agent_set_slot, ":cur_agent", slot_tactics_volley_state, -1),
+                (lt, ":min_sq_dist", 20250000),  # 7m..45m (4500^2) volley kill-zone
+                (agent_ai_set_always_attack_in_melee, ":cur_agent", 0),
+                (agent_get_slot, ":my_rank", ":cur_agent", slot_tactics_volley_rank),
+                (try_begin),
+                    (eq, ":my_rank", ":active_volley_rank"),
+                    (agent_set_slot, ":cur_agent", slot_tactics_volley_state, 1),
+                (else_try),
+                    (agent_set_slot, ":cur_agent", slot_tactics_volley_state, -1),
+                (try_end),
+            (else_try),
+                (agent_ai_set_always_attack_in_melee, ":cur_agent", 0),
+                (agent_set_slot, ":cur_agent", slot_tactics_volley_state, 0),
             (try_end),
         (else_try),
-            # >45m: reset melee override & volley state
-            (agent_ai_set_always_attack_in_melee, ":cur_agent", 0),
             (agent_set_slot, ":cur_agent", slot_tactics_volley_state, 0),
         (try_end),
     (try_end),

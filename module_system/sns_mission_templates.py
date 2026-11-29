@@ -4790,21 +4790,11 @@ def apply_sns_mission_templates(mission_templates, lab_ns):
   ),
   ]
 
-  # 0. Battle & Siege templates that receive v2 Goth Occult Tactical AI (excludes peaceful town_default / town_center / village_center)
+  # 0. Mount v2 Goth Occult Tactical AI & K6 Corpse Conversion ONLY in Custom Battle templates (not in Single-Player Campaign)
   _OCCULT_BATTLE_MTS = (
-    "lead_charge",
-    "village_attack_bandits",
-    "village_raid",
-    "besiege_inner_battle_castle",
-    "besiege_inner_battle_town_center",
-    "castle_attack_walls_defenders_sally",
-    "castle_attack_walls_belfry",
-    "castle_attack_walls_ladder",
-    "bandits_at_night",
-    "arena_melee_fight",
+    "test_battle_01",
     "quick_battle_battle",
     "quick_battle_siege",
-    "test_battle_01",
     "custom_battle",
     "custom_battle_5",
     "custom_battle_siege",

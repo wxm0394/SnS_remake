@@ -122,7 +122,7 @@ tld_tactics_scripts = [
         (assign, ":has_ai", 1),
       (else_try),
         (store_character_level, ":lvl", ":troop_id"),
-        (ge, ":lvl", 12),
+        (ge, ":lvl", 22),
         (assign, ":has_ai", 1),
       (try_end),
       (eq, ":has_ai", 1),
@@ -840,51 +840,6 @@ tld_tactics_triggers = [
             (neq, ":combat", 7),
             (agent_set_wielded_item, ":agent", ":spear"),
           (try_end),
-
-        (else_try),
-          # --- D. GENERAL FOOT INFANTRY TACTICAL AI: CQB Blade Lock, Shield-Up Advance & Wounded Guard ---
-          (agent_get_horse, ":my_horse", ":agent"),
-          (le, ":my_horse", 0),
-          (agent_ai_get_cached_enemy, ":enemy", ":agent", 0),
-          (ge, ":enemy", 0),
-          (agent_is_active, ":enemy"),
-          (agent_is_alive, ":enemy"),
-          (agent_is_human, ":enemy"),
-          (agent_get_position, pos1, ":agent"),
-          (agent_get_position, pos2, ":enemy"),
-          (get_distance_between_positions, ":dist", pos1, pos2),
-          (agent_get_wielded_item, ":wielded", ":agent", 0),
-          (agent_get_wielded_item, ":shield", ":agent", 1),
-          (try_begin),
-            # 1. Enemy closed within <4.5m while infantryman still holds a thrown/ranged weapon -> force melee weapon!
-            (lt, ":dist", 450),
-            (gt, ":wielded", 0),
-            (item_get_type, ":wtype", ":wielded"),
-            (this_or_next | eq, ":wtype", itp_type_thrown),
-            (this_or_next | eq, ":wtype", itp_type_bow),
-            (this_or_next | eq, ":wtype", itp_type_crossbow),
-            (eq, ":wtype", itp_type_musket),
-            (assign, ":inc2h", 1),
-            (try_begin),
-              (gt, ":shield", 0),
-              (assign, ":inc2h", 0),
-            (try_end),
-            (call_script, "script_tld_weapon_use_backup_weapon", ":agent", ":inc2h"),
-          (else_try),
-            # 2. Shielded infantry advancing between 6m..42m -> raise shield against incoming gunfire/arrows!
-            (gt, ":shield", 0),
-            (is_between, ":dist", 600, 4200),
-            (agent_get_attack_action, ":atk_act", ":agent"),
-            (eq, ":atk_act", 0),
-            (agent_set_defend_action, ":agent", 0, 1),
-          (else_try),
-            # 3. Critically wounded frontliner (<28% HP) in melee (<3.5m) with shield -> prioritize defensive block
-            (gt, ":shield", 0),
-            (lt, ":dist", 350),
-            (store_agent_hit_points, ":hp_pct", ":agent", 0),
-            (lt, ":hp_pct", 28),
-            (agent_set_defend_action, ":agent", 0, 1),
-          (try_end),
         (try_end),
       (try_end),
   ]),
@@ -1173,7 +1128,7 @@ tld_tactics_triggers = [
   ]),
 
   # 4. tld_archer_aim_fix: Batched Marksman Bone-Aiming Fix (extended for Bows, Crossbows, Muskets & Pistols!)
-  (0, 0, 0, [(eq, "$field_ai_archer_aim", 1)], [
+  (0.1, 0, 0, [(eq, "$field_ai_archer_aim", 1)], [
       (store_mission_timer_a_msec, ":batch_time"),
       (try_for_agents, ":agent1"),
         (agent_is_active, ":agent1"),
@@ -1235,7 +1190,7 @@ tld_tactics_triggers = [
   ]),
 
   # 5. tld_archer_aim_fix_on_release
-  (0, 0, 0, [(eq, "$field_ai_archer_aim", 1)], [
+  (0.1, 0, 0, [(eq, "$field_ai_archer_aim", 1)], [
       (store_mission_timer_a_msec, ":batch_time"),
       (try_for_agents, ":agent1"),
         (agent_is_active, ":agent1"),
@@ -1438,7 +1393,7 @@ tld_tactics_triggers = [
   ]),
 
   # 8. tld_melee_ai: Batched Directional Parry, Riposte & Deadzone Stab Control
-  (0, 0, 0, [(eq, "$field_ai_lord", 1)], [
+  (0.1, 0, 0, [(eq, "$field_ai_lord", 1)], [
       (store_mission_timer_a_msec, ":batch_time"),
       (try_for_agents, ":agent1"),
         (agent_is_human, ":agent1"),
@@ -1524,9 +1479,7 @@ tld_tactics_triggers = [
         (agent_get_horse, ":horse", ":agent1"),
         (le, ":horse", 0),
         (agent_get_troop_id, ":lord", ":agent1"),
-        (store_character_level, ":fw_lvl", ":lord"),
         (this_or_next | troop_is_hero, ":lord"),
-        (this_or_next | ge, ":fw_lvl", 18),
         (is_between, ":lord", "trp_necromancerleader", "trp_constable_hareck"),
 
         (try_begin),
