@@ -116,8 +116,8 @@ def merge_mission_templates(orig_mission_templates):
         if mt_name in ai_mt_names:
             new_trigs.extend(AI_triggers)
             new_trigs.extend(tld_tactics_triggers)
-            # Freeze morale & routing in Custom Battle (test_battle_01 / quick_battle_battle) so 0 troops flee
-            if mt_name == "lead_charge":
-                new_trigs.extend(tld_morale_triggers)
+            new_trigs.extend(tld_morale_triggers)
+        elif mt_name == "quick_battle_siege":
+            new_trigs.extend(tld_morale_triggers)
 
         orig_mission_templates[idx] = (mt[0], mt[1], mt[2], mt[3], mt[4], new_trigs)
