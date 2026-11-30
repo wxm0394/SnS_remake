@@ -2123,8 +2123,14 @@ common_k3_gelin_full_auto = (
           (le, ":prop_slot", 0),
           (set_spawn_position, pos56),
           (spawn_scene_prop, "spr_k3_gelin_tripod"),
-          (store_add, ":prop_slot", reg0, 1),
-          (agent_set_slot, ":ag", slot_agent_gelin_tripod_prop, ":prop_slot"),
+          (scene_prop_get_num_instances, ":num_tp", "spr_k3_gelin_tripod"),
+          (try_begin),
+            (gt, ":num_tp", 0),
+            (store_sub, ":last_tp", ":num_tp", 1),
+            (scene_prop_get_instance, ":tp_inst", "spr_k3_gelin_tripod", ":last_tp"),
+            (store_add, ":prop_slot", ":tp_inst", 1),
+            (agent_set_slot, ":ag", slot_agent_gelin_tripod_prop, ":prop_slot"),
+          (try_end),
         (else_try),
           (store_sub, ":prop_id", ":prop_slot", 1),
           (prop_instance_set_position, ":prop_id", pos56),
@@ -9941,13 +9947,40 @@ mission_templates = [
       common_punk_piledriver_hit_fx,
       common_k3_brass_steed_death_extinguish,
 
-      (0, 0, ti_once,
+      (ti_before_mission_start, 0, 0, [],
        [
          (assign, "$defender_team", 0),
          (assign, "$attacker_team", 1),
          (assign, "$defender_team_2", 2),
          (assign, "$attacker_team_2", 3),
-         ], []),
+         (call_script, "script_destiny_cb_siege_autocorrect_ep10"),
+       ]),
+
+      # Fix scn_quick_battle_7 (idx 17) entry point team ownership: in scn_quick_battle_7.sco,
+      # EP 0..10 are outside attackers (Team 1) and EP 11..23, 40..47 are inside/wall defenders (Team 0)!
+      (ti_on_agent_spawn, 0, 0, [(eq, "$g_test_battle_scene_idx", 17)],
+       [
+         (store_trigger_param_1, ":ag"),
+         (agent_is_human, ":ag"),
+         (get_player_agent_no, ":p_ag"),
+         (try_begin),
+           (eq, ":ag", ":p_ag"),
+           (try_begin),
+             (eq, "$g_test_battle_spectator_mode", 1),
+             (agent_set_team, ":ag", 2),
+           (else_try),
+             (agent_set_team, ":ag", "$g_cb_ally_team"),
+           (try_end),
+         (else_try),
+           (agent_get_entry_no, ":ep", ":ag"),
+           (try_begin),
+             (is_between, ":ep", 0, 11),
+             (agent_set_team, ":ag", 1),
+           (else_try),
+             (agent_set_team, ":ag", 0),
+           (try_end),
+         (try_end),
+       ]),
 
       lab_atmo_before_start,
       lab_atmo_after_start,
@@ -9966,7 +9999,7 @@ mission_templates = [
       common_siege_assign_men_to_belfry,
       common_siege_ai_trigger_init_2,
 
-      # Siege Relations, Attacker/Defender Role & Spectator Mode Init
+      # Siege Relations, Attacker/Defender Role, Defender Battlement Deployment & Spectator Mode Init
       (0, 0, ti_once, [],
        [
          (assign, "$g_battle_result", 0),
@@ -9990,8 +10023,23 @@ mission_templates = [
              (ge, ":p_agent", 0),
              (agent_set_team, ":p_agent", "$g_cb_ally_team"),
            (try_end),
-           (display_message, "@【自定义攻城战】战斗开始！倒下后战斗将继续至一方全灭。按 F9 查看实时人数，按 Tab 随时结算。", 0xFFFFDD66),
+           (display_message, "@【自定义攻城战】战斗开始！守军远程已驻防城头 EP40-46、近战固守突破口 EP10。按 F9 查看实时人数，按 Tab 随时结算。", 0xFFFFDD66),
          (try_end),
+       ]),
+
+      # Deploy Siege Defenders onto Battlements (EP 40..46) & Breach Hold Point (EP 10) at t=0.2s
+      (0.2, 0, ti_once, [],
+       [
+         (call_script, "script_destiny_cb_siege_deploy_defenders", 0),
+         (set_show_messages, 0),
+         (team_give_order, 1, grc_everyone, mordr_charge),
+         (set_show_messages, 1),
+       ]),
+
+      # Periodically guide defender archers to battlement archer positions when out of combat
+      (2.0, 0, 0, [],
+       [
+         (call_script, "script_siege_move_archers_to_archer_positions"),
        ]),
 
       # Keep spectator safe in siege

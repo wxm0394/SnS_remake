@@ -301,17 +301,22 @@ avfx_on_agent_killed_decap = (
                 (le, ":dist_cm", 2800),
 
                 (set_spawn_position, pos1),
+                (assign, ":head_prop_type", "spr_avfx_skeleton_head_dynamic"),
                 (try_begin),
                     (eq, ":v_skin", 0),
-                    (spawn_scene_prop, "spr_avfx_head_dynamic_male"),
+                    (assign, ":head_prop_type", "spr_avfx_head_dynamic_male"),
                 (else_try),
                     (eq, ":v_skin", 1),
-                    (spawn_scene_prop, "spr_avfx_head_dynamic_female"),
-                (else_try),
-                    # Corporeal Undead/Skeleton -> tumbling physical SKULL (never a fresh bloody human head!)
-                    (spawn_scene_prop, "spr_avfx_skeleton_head_dynamic"),
+                    (assign, ":head_prop_type", "spr_avfx_head_dynamic_female"),
                 (try_end),
-                (assign, ":head_prop", reg0),
+                (spawn_scene_prop, ":head_prop_type"),
+                (assign, ":head_prop", -1),
+                (scene_prop_get_num_instances, ":num_hp", ":head_prop_type"),
+                (try_begin),
+                    (gt, ":num_hp", 0),
+                    (store_sub, ":last_hp", ":num_hp", 1),
+                    (scene_prop_get_instance, ":head_prop", ":head_prop_type", ":last_hp"),
+                (try_end),
                 (val_add, "$g_avfx_decap_count", 1),
 
                 # Apply crisp physical knock-off impulse so the severed head arcs & rolls realistically!

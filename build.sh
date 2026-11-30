@@ -23,9 +23,11 @@ if [[ ! -f "$STAMP_FILE" ]] || [[ "$(cat "$STAMP_FILE" 2>/dev/null || true)" != 
     python3 "$LAB_DIR/tools/inject_burgundian_castle_13_to_26.py" || true
     python3 "$LAB_DIR/tools/inject_burgundian_castle_8.py" || true
     python3 "$LAB_DIR/tools/inject_continent_scenes.py" || true
+    python3 "$LAB_DIR/tools/audit_siege_sco.py" --all || true
     echo "$ID_HASH" > "$STAMP_FILE"
   fi
 else
-  echo "=== ID_scene_props & ID_items unchanged: Skipped redundant 450-.sco re-injection ==="
+  echo "=== ID_scene_props & ID_items unchanged: Auditing 18 Custom Battle & Siege .sco files ==="
+  python3 "$LAB_DIR/tools/audit_siege_sco.py" || true
 fi
 echo "=== Build & Performance Optimization complete ==="

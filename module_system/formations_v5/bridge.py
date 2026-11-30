@@ -85,39 +85,68 @@ def merge_mission_templates(orig_mission_templates):
     from formations_v5.tld_tactics_wb import tld_tactics_triggers
     from formations_v5.tld_morale_wb import tld_morale_triggers
 
+    # CRITICAL FIX: Only inject field-battle Formations v5 & Real Deployment into OPEN-FIELD templates!
+    # NEVER inject real_deployment, division_order_processing, or formations_triggers into siege templates
+    # (quick_battle_siege, castle_attack_walls_*, besiege_inner_battle_*), otherwise real_deployment and
+    # field wedge/rank formations pull castle defenders off the walls into the inner courtyard!
+    field_formations_mt_names = {
+        "lead_charge",
+        "quick_battle_battle",
+        "test_battle_01",
+        "village_attack_bandits",
+        "village_raid",
+        "bandit_lair",
+        "alley_fight",
+        "back_alley_kill_local_merchant",
+        "back_alley_revolt",
+        "sneak_caught_fight",
+        "lab_skirmish",
+    }
     ai_mt_names = {"lead_charge", "quick_battle_battle", "test_battle_01"}
+    siege_morale_mt_names = {
+        "quick_battle_siege",
+        "castle_attack_walls_defenders_sally",
+        "castle_attack_walls_belfry",
+        "castle_attack_walls_ladder",
+        "besiege_inner_battle_castle",
+        "besiege_inner_battle_town_center",
+    }
+
     for idx, mt in enumerate(orig_mission_templates):
         mt_name = mt[0]
         mt_flags = mt[1]
         if not (mt_flags & mtf_battle_mode):
             continue
         trigs = list(mt[5])
-        # Replace native prsnt_battle trigger with formations battle_panel_triggers where present
-        has_panel = False
-        new_trigs = []
-        for tr in trigs:
-            if isinstance(tr, tuple) and len(tr) == 5:
-                conseq = tr[4]
-                if any(isinstance(op, tuple) and len(op) >= 2 and op[0] == start_presentation and op[1] == "prsnt_battle" for op in conseq):
-                    new_conseq = [op for op in conseq if not (isinstance(op, tuple) and len(op) >= 2 and op[0] == start_presentation and op[1] == "prsnt_battle")]
-                    new_trigs.append((tr[0], tr[1], tr[2], tr[3], new_conseq))
-                    has_panel = True
-                    continue
-            new_trigs.append(tr)
-        if has_panel:
-            new_trigs.extend(battle_panel_triggers)
 
-        new_trigs.extend(utility_triggers)
-        new_trigs.extend(extended_battle_menu)
-        new_trigs.extend(common_division_data)
-        new_trigs.extend(division_order_processing)
-        new_trigs.extend(real_deployment)
-        new_trigs.extend(formations_triggers)
-        if mt_name in ai_mt_names:
-            new_trigs.extend(AI_triggers)
-            new_trigs.extend(tld_tactics_triggers)
-            new_trigs.extend(tld_morale_triggers)
-        elif mt_name == "quick_battle_siege":
-            new_trigs.extend(tld_morale_triggers)
+        if mt_name in field_formations_mt_names:
+            # Replace native prsnt_battle trigger with formations battle_panel_triggers where present
+            has_panel = False
+            new_trigs = []
+            for tr in trigs:
+                if isinstance(tr, tuple) and len(tr) == 5:
+                    conseq = tr[4]
+                    if any(isinstance(op, tuple) and len(op) >= 2 and op[0] == start_presentation and op[1] == "prsnt_battle" for op in conseq):
+                        new_conseq = [op for op in conseq if not (isinstance(op, tuple) and len(op) >= 2 and op[0] == start_presentation and op[1] == "prsnt_battle")]
+                        new_trigs.append((tr[0], tr[1], tr[2], tr[3], new_conseq))
+                        has_panel = True
+                        continue
+                new_trigs.append(tr)
+            if has_panel:
+                new_trigs.extend(battle_panel_triggers)
 
-        orig_mission_templates[idx] = (mt[0], mt[1], mt[2], mt[3], mt[4], new_trigs)
+            new_trigs.extend(utility_triggers)
+            new_trigs.extend(extended_battle_menu)
+            new_trigs.extend(common_division_data)
+            new_trigs.extend(division_order_processing)
+            new_trigs.extend(real_deployment)
+            new_trigs.extend(formations_triggers)
+            if mt_name in ai_mt_names:
+                new_trigs.extend(AI_triggers)
+                new_trigs.extend(tld_tactics_triggers)
+                new_trigs.extend(tld_morale_triggers)
+            orig_mission_templates[idx] = (mt[0], mt[1], mt[2], mt[3], mt[4], new_trigs)
+        elif mt_name in siege_morale_mt_names:
+            trigs.extend(utility_triggers)
+            trigs.extend(tld_morale_triggers)
+            orig_mission_templates[idx] = (mt[0], mt[1], mt[2], mt[3], mt[4], trigs)
