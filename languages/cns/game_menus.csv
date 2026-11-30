@@ -508,7 +508,7 @@ menu_lost_tavern_duel|{s11}
 menu_establish_court|要 将 {s4}建 为 你 的 都 城 需 要 重 新 翻 修 一 番 。 具 体 来 说 ， 你 需 要 一 套 工 具 以 及 一 卷 天 鹅 绒 。 也 许 还 需 要 花 点 时 间 来 让 你 的 一 些 部 下 重 新 部 署 一 下 这 里 。 你 要 继 续 … … 吗 ？ 
 mno_establish|将 {s4}建 为 你 的 都 城 
 menu_notification_relieved_as_marshal|{s4}想 要 通 知 你 不 再 需 要 你 继 续 … … 担 当 元 帅 之 职 了 。 不 过 ， 在 过 去 的 {reg4} 天 里 你 为 了 国 家 的 利 益 表 现 英 勇 ， 为 了 表 示 对 你 的 敬 意 ， {reg8?她 :他 } 赏 赐 给 你 {reg5}第 纳 尔 。 
-menu_custom_battle_end|战 斗 结 束 ！ {s1}^^【 我 方 汇 总 】 参 战 : {reg1} 人 ( 尸 变 +{reg2} )  |  存 活 : {reg3} 人  |  阵 亡 : {reg4} 人  |  总 杀 敌 : {reg7} ( 击 杀 {reg5} / 击 伤 {reg6} ){s38}^^【 敌 方 汇 总 】 参 战 : {reg8} 人 ( 尸 变 +{reg9} )  |  存 活 : {reg10} 人  |  阵 亡 : {reg11} 人  |  总 杀 敌 : {reg14} ( 击 杀 {reg12} / 击 伤 {reg13} ){s39}
+menu_custom_battle_end|战斗结束！{s1}^【我方兵力】参战: {reg1}人 (尸变+{reg2})  |  存活: {reg3}人  |  阵亡: {reg4}人{s38}^【敌方兵力】参战: {reg8}人 (尸变+{reg9})  |  存活: {reg10}人  |  阵亡: {reg11}人{s39}{s40}
 mno_cb_rematch_now|【 原 部 署 立 即 再 战 】（ 不 改 配 置 ， 直 接 重 开 一 局 ）
 mno_rematch|【 返 回 实 验 台 修 改 配 置 】（ 调 整 兵 种 / 人 数 / 七 大 系 统 / 天 气 / 地 图 ）
 mno_cb_quit_main|【 退 出 并 返 回 主 菜 单 】

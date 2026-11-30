@@ -247,30 +247,43 @@ def audit_and_repair_all_scos(lab_dir: pathlib.Path, audit_all: bool = False):
 
         # Siege Entry Point Audit & Repair for the 4 Custom Battle Siege scenes
         if sco_path.name in SIEGE_SCO_NAMES and ep_map:
+            # If sibling Native/SceneObj has the pristine original .sco, restore exact original EP positions from it
+            native_ref = native_sco_dir / sco_path.name
+            if native_ref.is_file():
+                try:
+                    _, _, _, nat_objs, _ = parse_sco_bytes(native_ref.read_bytes())
+                    nat_eps = {o[4]: o[2] for o in nat_objs if o[0] == 1}
+                    for ep_no, nat_em in nat_eps.items():
+                        if ep_no in ep_map and ep_map[ep_no][2] != nat_em:
+                            ep_map[ep_no][2] = nat_em
+                            repaired_siege_eps += 1
+                            changed = True
+                except Exception:
+                    pass
+
             wall_eps = [ep_map[i] for i in range(40, 48) if i in ep_map]
             if wall_eps:
-                # Find the highest/primary battlement archer positions
-                wall_coords = [get_origin(w[2]) for w in wall_eps]
-                avg_wx = sum(c[0] for c in wall_coords) / len(wall_coords)
-                avg_wy = sum(c[1] for c in wall_coords) / len(wall_coords)
-                max_wz = max(c[2] for c in wall_coords)
-                ref_wall_obj = max(wall_eps, key=lambda w: get_origin(w[2])[2])
+                # Use median wall walkway height (or EP 11 wall station), NEVER max(wall_eps) which can be an isolated watchtower roof!
+                wall_eps_sorted = sorted(wall_eps, key=lambda w: get_origin(w[2])[2])
+                ref_wall_obj = ep_map.get(11, wall_eps_sorted[len(wall_eps_sorted) // 2])
                 rx, ry, rz = get_origin(ref_wall_obj[2])
+                max_tower_obj = wall_eps_sorted[-1]
+                tx, ty, tz = get_origin(max_tower_obj[2])
 
                 if 10 in ep_map:
                     x10, y10, z10 = get_origin(ep_map[10][2])
-                    # If EP 10 is > 1.8m below the wall walkway height, lift/snap it to the wall walkway height!
-                    if (rz - z10) > 1.80:
+                    # If v6.4 accidentally snapped EP 10 onto the highest watchtower roof (tz > rz + 1.5m), restore EP 10 to main wall walkway (EP 11)!
+                    if abs(x10 - tx) < 0.05 and abs(y10 - ty) < 0.05 and abs(z10 - tz) < 0.05 and (tz - rz) > 1.50:
                         ep_map[10][2] = set_origin(ep_map[10][2], rx, ry, rz)
                         repaired_siege_eps += 1
                         changed = True
                 else:
-                    clean_objs.append(make_entry_point_obj(10, ref_wall_obj[2], avg_wx, avg_wy, max_wz))
+                    clean_objs.append(make_entry_point_obj(10, ref_wall_obj[2], rx, ry, rz))
                     repaired_siege_eps += 1
                     changed = True
 
-                # Ensure all 7 battlement archer entry points EP 40..46 exist
-                for ep_idx in range(40, 47):
+                # Ensure all 8 battlement archer entry points EP 40..47 exist
+                for ep_idx in range(40, 48):
                     if ep_idx not in ep_map:
                         offset_x = (ep_idx - 43) * 1.8
                         clean_objs.append(make_entry_point_obj(ep_idx, ref_wall_obj[2], rx + offset_x, ry, rz))

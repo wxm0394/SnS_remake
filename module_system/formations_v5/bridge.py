@@ -105,6 +105,7 @@ def merge_mission_templates(orig_mission_templates):
     ai_mt_names = {"lead_charge", "quick_battle_battle", "test_battle_01"}
     siege_morale_mt_names = {
         "quick_battle_siege",
+        "quick_battle_siege_offense",
         "castle_attack_walls_defenders_sally",
         "castle_attack_walls_belfry",
         "castle_attack_walls_ladder",

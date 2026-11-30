@@ -916,7 +916,7 @@ game_menus = [
 
   (
     "custom_battle_end", 0,
-    "战 斗 结 束 ！ {s1}^^【 我 方 汇 总 】 参 战 : {reg1} 人 ( 尸 变 +{reg2} )  |  存 活 : {reg3} 人  |  阵 亡 : {reg4} 人  |  总 杀 敌 : {reg7} ( 击 杀 {reg5} / 击 伤 {reg6} ){s38}^^【 敌 方 汇 总 】 参 战 : {reg8} 人 ( 尸 变 +{reg9} )  |  存 活 : {reg10} 人  |  阵 亡 : {reg11} 人  |  总 杀 敌 : {reg14} ( 击 杀 {reg12} / 击 伤 {reg13} ){s39}",
+    "战斗结束！{s1}^【我方兵力】参战: {reg1}人 (尸变+{reg2})  |  存活: {reg3}人  |  阵亡: {reg4}人{s38}^【敌方兵力】参战: {reg8}人 (尸变+{reg9})  |  存活: {reg10}人  |  阵亡: {reg11}人{s39}{s40}",
     "none",
     [(music_set_situation, 0),
      (assign, "$g_cb_in_game_menu", 1),

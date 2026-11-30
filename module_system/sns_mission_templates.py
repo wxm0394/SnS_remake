@@ -3118,6 +3118,7 @@ def apply_sns_mission_templates(mission_templates, lab_ns):
     "test_battle_01",
     "quick_battle_battle",
     "quick_battle_siege",
+    "quick_battle_siege_offense",
     "custom_battle",
     "custom_battle_5",
     "custom_battle_siege",
