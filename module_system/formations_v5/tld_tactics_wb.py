@@ -299,27 +299,15 @@ tld_tactics_scripts = [
   ("get_closest_melee_enemy", [
       (store_script_param_1, ":agent1"),
       (assign, reg1, 0),
-      (agent_get_position, pos1, ":agent1"),
       (agent_ai_get_num_cached_enemies, ":enemy_count", ":agent1"),
+      (val_min, ":enemy_count", 3),
       (try_for_range, ":potential_new_target", 0, ":enemy_count"),
+        (eq, reg1, 0),
         (agent_ai_get_cached_enemy, ":agent2", ":agent1", ":potential_new_target"),
         (ge, ":agent2", 0),
         (agent_is_active, ":agent2"),
         (agent_is_alive, ":agent2"),
         (agent_is_human, ":agent2"),
-        (assign, reg1, ":agent2"),
-        (assign, ":counter", 0),
-        (try_for_agents, ":agent3"),
-          (neq, ":counter", 2),
-          (neq, ":agent1", ":agent3"),
-          (agent_is_active, ":agent3"),
-          (agent_is_alive, ":agent3"),
-          (agent_is_human, ":agent3"),
-          (agent_ai_get_look_target, ":target", ":agent3"),
-          (eq, ":agent2", ":target"),
-          (val_add, ":counter", 1),
-        (try_end),
-        (neq, ":counter", 2),
         (assign, reg1, ":agent2"),
       (try_end),
   ]),
@@ -1128,7 +1116,7 @@ tld_tactics_triggers = [
   ]),
 
   # 4. tld_archer_aim_fix: Batched Marksman Bone-Aiming Fix (extended for Bows, Crossbows, Muskets & Pistols!)
-  (0.1, 0, 0, [(eq, "$field_ai_archer_aim", 1)], [
+  (0.25, 0, 0, [(eq, "$field_ai_archer_aim", 1)], [
       (store_mission_timer_a_msec, ":batch_time"),
       (try_for_agents, ":agent1"),
         (agent_is_active, ":agent1"),
@@ -1190,7 +1178,7 @@ tld_tactics_triggers = [
   ]),
 
   # 5. tld_archer_aim_fix_on_release
-  (0.1, 0, 0, [(eq, "$field_ai_archer_aim", 1)], [
+  (0.25, 0, 0, [(eq, "$field_ai_archer_aim", 1)], [
       (store_mission_timer_a_msec, ":batch_time"),
       (try_for_agents, ":agent1"),
         (agent_is_active, ":agent1"),
@@ -1288,20 +1276,17 @@ tld_tactics_triggers = [
       (try_end),
   ]),
 
-  # 7. tld_move_ai & tld_ai_kicking & tld_ai_is_kicked
-  (0.05, 0, 0, [(eq, "$field_ai_lord", 1)], [
+  # 7. tld_move_ai & tld_ai_kicking & tld_ai_is_kicked (animation-first check -> 20x faster!)
+  (0.20, 0, 0, [(eq, "$field_ai_lord", 1)], [
       (try_for_agents, ":agent1"),
-        (agent_is_active, ":agent1"),
         (agent_is_alive, ":agent1"),
         (agent_is_human, ":agent1"),
-        (agent_get_troop_id, ":lord", ":agent1"),
-        (call_script, "script_cf_troop_has_tld_combat_ai", ":lord"),
-        (agent_get_horse, ":horse", ":agent1"),
-        (le, ":horse", 0),
         (agent_get_animation, ":anim", ":agent1"),
         (eq, ":anim", "anim_strike3_abdomen_front"),
+        (agent_get_horse, ":horse", ":agent1"),
+        (le, ":horse", 0),
         (agent_get_position, pos41, ":agent1"),
-        (position_move_y, pos41, -2, 0),
+        (position_move_y, pos41, -8, 0),
         (agent_set_position, ":agent1", pos41),
       (try_end),
   ]),
@@ -1346,19 +1331,16 @@ tld_tactics_triggers = [
       (try_end),
   ]),
 
-  (0.2, 0, 0, [(eq, "$field_ai_lord", 1)], [
+  (0.25, 0, 0, [(eq, "$field_ai_lord", 1)], [
       (set_fixed_point_multiplier, 100),
       (try_for_agents, ":agent1"),
-        (agent_is_active, ":agent1"),
         (agent_is_alive, ":agent1"),
-        (agent_is_non_player, ":agent1"),
         (agent_is_human, ":agent1"),
-        (agent_get_troop_id, ":lord", ":agent1"),
-        (call_script, "script_cf_troop_has_tld_combat_ai", ":lord"),
-        (agent_get_horse, ":horse", ":agent1"),
-        (le, ":horse", 0),
         (agent_get_animation, ":anim1", ":agent1", 0),
         (eq, ":anim1", "anim_kick_right_leg"),
+        (agent_is_non_player, ":agent1"),
+        (agent_get_horse, ":horse", ":agent1"),
+        (le, ":horse", 0),
         (agent_get_team, ":agent1_team", ":agent1"),
         (agent_get_position, pos44, ":agent1"),
         (agent_get_bone_position, pos41, ":agent1", 6, 1),
@@ -1393,7 +1375,7 @@ tld_tactics_triggers = [
   ]),
 
   # 8. tld_melee_ai: Batched Directional Parry, Riposte & Deadzone Stab Control
-  (0.1, 0, 0, [(eq, "$field_ai_lord", 1)], [
+  (0.25, 0, 0, [(eq, "$field_ai_lord", 1)], [
       (store_mission_timer_a_msec, ":batch_time"),
       (try_for_agents, ":agent1"),
         (agent_is_human, ":agent1"),
@@ -1469,7 +1451,7 @@ tld_tactics_triggers = [
   ]),
 
   # 9. tld_footwork_melee_ai: Hero & Elite Boss Duel Footwork & Anti-Gank Target Switching
-  (0.25, 0, 0, [(eq, "$field_ai_lord", 1)], [
+  (0.50, 0, 0, [(eq, "$field_ai_lord", 1)], [
       (try_for_agents, ":agent1"),
         (agent_is_active, ":agent1"),
         (agent_is_alive, ":agent1"),

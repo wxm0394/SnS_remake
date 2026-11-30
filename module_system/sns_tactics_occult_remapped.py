@@ -5,19 +5,6 @@ Solid & Shade — Seven Configurable Occult & Steampunk Tactical Systems (`sns_t
 Custom-Battle Sandbox Edition (1000-Agent Performance Optimized + Individual System Switches):
 - Strictly mounted ONLY on Custom Battle templates (`test_battle_01`, `quick_battle_*`, `custom_battle*`);
   Single-Player Campaign templates remain 100% untouched.
-- Individual Custom Battle System Toggles:
-  1. `$g_cb_sys1_night_stealth`   (0=Off, 1=On): Night Shadow Stealth, Black-Powder Smoke & 4-Flare Reveal
-  2. `$g_cb_sys2_corpse_mode`     (0=Off, 1=Small[1/wave,25m,180cap], 2=Med[2/wave,55m,320cap], 3=Large[5/wave,all,450cap]):
-     K6 Homeland-Specific Corpse-to-Undead Conversion (Base Tier-1 Undead Infantry + Corpse Cleanup)
-     * K1 Inquisition & K5 Academy corpses -> `trp_undead1` (普通亡魂)
-     * K3 Western Cowboy Gang corpses      -> `trp_burned1` (焚化亡魂)
-     * K2 Tsar White-Guard corpses         -> `trp_preserved1` (抗腐亡魂)
-     * K4 Whaling Guild corpses            -> `trp_putrid1` (腐烂亡魂)
-  3. `$g_cb_sys3_anchor_backlash` (0=Off, 1=On): Necromancer Anchor Decapitation Backlash (safe HP/speed backlash, no Team-4 switch)
-  4. `$g_cb_sys4_sanity_aura`     (0=Off, 1=On): Dread Sanity Drain & Holy Sanctuary Aura (strictly excludes K6 undead & same-team dread)
-  5. `$g_cb_sys5_steam_harpoon`   (0=Off, 1=On): Steam/Blood Engine Overdrive Cycle & Whaler Harpoon Pinning
-  6. `$g_cb_sys6_silver_slayer`   (0=Off, 1=On): Silver/Ghostwood Weakness, Regen Lock & Slayer Silver Bowie Auto-Swap
-  7. `$g_cb_sys7_ranged_volley`   (0=Off, 1=On): Ranged Odd/Even Rank Staggered Volley & <7m Melee Anti-Charge
 """
 
 from header_common import *
@@ -295,7 +282,6 @@ sns_tactics_1_4_5_unified_1s_tick = (1.5, 0, 0, [], [
     (set_fixed_point_multiplier, 100),
     (get_player_agent_no, ":player_agent"),
 
-    # Decrement broadcast message cooldown
     (troop_get_slot, ":msg_cd", "trp_temp_array_a", SLOT_MSG_COOLDOWN_TIMER),
     (try_begin),
         (gt, ":msg_cd", 0),
@@ -303,7 +289,6 @@ sns_tactics_1_4_5_unified_1s_tick = (1.5, 0, 0, [], [
         (troop_set_slot, "trp_temp_array_a", SLOT_MSG_COOLDOWN_TIMER, ":msg_cd"),
     (try_end),
 
-    # Update 4-slot flare ring buffer & clean up expired scene props
     (assign, ":any_flare_active", 0),
     (try_for_range, ":i", 0, 4),
         (store_add, ":st", SLOT_FLARE_TIMER_BASE, ":i"),
@@ -329,7 +314,6 @@ sns_tactics_1_4_5_unified_1s_tick = (1.5, 0, 0, [], [
         (try_end),
     (try_end),
 
-    # Update smoke cloud timer
     (troop_get_slot, ":smoke_timer", "trp_temp_array_a", SLOT_SMOKE_TIMER),
     (try_begin),
         (gt, ":smoke_timer", 0),
@@ -356,9 +340,7 @@ sns_tactics_1_4_5_unified_1s_tick = (1.5, 0, 0, [], [
         (agent_is_human, ":cur_agent"),
         (agent_get_troop_id, ":troop_id", ":cur_agent"),
 
-        # ------------------------------------------------------------------
         # SYSTEM 1 ($g_cb_sys1_night_stealth): Shadow Night Stealth & Smoke
-        # ------------------------------------------------------------------
         (try_begin),
             (this_or_next|eq, ":troop_id", trp_brollachan),
             (this_or_next|eq, ":troop_id", trp_homunculus),
@@ -435,9 +417,7 @@ sns_tactics_1_4_5_unified_1s_tick = (1.5, 0, 0, [], [
             (agent_set_slot, ":cur_agent", slot_tactics_volley_boost, 0),
         (try_end),
 
-        # ------------------------------------------------------------------
         # SYSTEM 5 ($g_cb_sys5_steam_harpoon): Harpoon Pin & Steam Overdrive
-        # ------------------------------------------------------------------
         (agent_get_slot, ":pin_timer", ":cur_agent", slot_tactics_flare),
         (try_begin),
             (gt, ":pin_timer", 0),
@@ -472,9 +452,7 @@ sns_tactics_1_4_5_unified_1s_tick = (1.5, 0, 0, [], [
             (try_end),
         (try_end),
 
-        # ------------------------------------------------------------------
         # SYSTEM 6 ($g_cb_sys6_silver_slayer): Monster Regen & Slayer Bowie Swap
-        # ------------------------------------------------------------------
         (try_begin),
             (eq, "$g_cb_sys6_silver_slayer", 1),
             (this_or_next|eq, ":troop_id", trp_vampire),
@@ -510,9 +488,7 @@ sns_tactics_1_4_5_unified_1s_tick = (1.5, 0, 0, [], [
             (agent_set_wielded_item, ":cur_agent", itm_silverbowie),
         (try_end),
 
-        # ==================================================================
-        # DIRTY-CHECKED MODIFIER COMPOSITOR (Only updates modified soldiers)
-        # ==================================================================
+        # DIRTY-CHECKED MODIFIER COMPOSITOR
         (agent_get_slot, ":pin_t", ":cur_agent", slot_tactics_flare),
         (agent_get_slot, ":od_s", ":cur_agent", slot_tactics_overdrive),
         (agent_get_slot, ":illum", ":cur_agent", slot_tactics_illuminated),
@@ -584,8 +560,7 @@ sns_tactics_1_4_5_unified_1s_tick = (1.5, 0, 0, [], [
 
 
 # ==============================================================================
-# SYSTEM 2 ($g_cb_sys2_corpse_mode: 0=Off, 1=Small, 2=Med, 3=Large)
-# & SYSTEM 3 ($g_cb_sys3_anchor_backlash: 0=Off, 1=On)
+# SYSTEM 2 ($g_cb_sys2_corpse_mode) & SYSTEM 3 ($g_cb_sys3_anchor_backlash)
 # ==============================================================================
 sns_tactics_2_record_corpse_on_death = (ti_on_agent_killed_or_wounded, 0, 0, [
     (gt, "$g_cb_sys2_corpse_mode", 0),
@@ -596,7 +571,6 @@ sns_tactics_2_record_corpse_on_death = (ti_on_agent_killed_or_wounded, 0, 0, [
     (agent_is_human, ":dead_agent"),
     (agent_get_troop_id, ":dead_troop", ":dead_agent"),
     (troop_get_type, ":skin_type", ":dead_troop"),
-    # Strictly living human corpses only (skin_type 0=male, 1=female; exclude all undead/monster skins >= 2)
     (lt, ":skin_type", 2),
     (store_troop_faction, ":dead_fac", ":dead_troop"),
     (neq, ":dead_fac", "fac_kingdom_6"),
@@ -606,11 +580,6 @@ sns_tactics_2_record_corpse_on_death = (ti_on_agent_killed_or_wounded, 0, 0, [
     (neq, ":dead_troop", trp_necro_walker),
     (neq, ":dead_troop", trp_irongolembleak_walker),
 
-    # Map dead human's faction / troop origin strictly to the 4 Base Tier-1 Undead Infantry Troops:
-    # School 1 (K1 Inquisition & K5 Academy -> trp_undead1)
-    # School 2 (K3 Cowboy Gang              -> trp_burned1)
-    # School 3 (K2 Tsar White-Guard         -> trp_preserved1)
-    # School 4 (K4 Whaling Guild            -> trp_putrid1)
     (assign, ":corpse_school", 1),
     (assign, ":target_undead_troop", trp_undead1),
     (try_begin),
@@ -691,7 +660,6 @@ sns_tactics_2_necro_raise_and_anchor_check = (2.5, 0, 0, [
         (troop_set_slot, "trp_temp_array_a", ":rt", 0),
     (try_end),
 
-    # Scan living agents to detect K6 Master Anchors and K6 Undead Army Conduits
     (try_for_agents, ":cur_agent"),
         (agent_is_alive, ":cur_agent"),
         (val_add, ":total_alive_agents", 1),
@@ -753,15 +721,15 @@ sns_tactics_2_necro_raise_and_anchor_check = (2.5, 0, 0, [
     (try_begin),
         (gt, "$g_cb_sys2_corpse_mode", 0),
         (assign, ":max_per_pulse", 2),
-        (assign, ":max_sq_dist", 30250000),  # 55m^2 in cm^2
+        (assign, ":max_sq_dist", 30250000),
         (assign, ":max_alive_cap", 320),
         (try_begin),
-            (eq, "$g_cb_sys2_corpse_mode", 1),  # 小规模 (1具/波, 25m, 180上限)
+            (eq, "$g_cb_sys2_corpse_mode", 1),
             (assign, ":max_per_pulse", 1),
             (assign, ":max_sq_dist", 6250000),
             (assign, ":max_alive_cap", 180),
         (else_try),
-            (eq, "$g_cb_sys2_corpse_mode", 3),  # 大规模亡灵潮 (5具/波, 全图, 450上限)
+            (eq, "$g_cb_sys2_corpse_mode", 3),
             (assign, ":max_per_pulse", 5),
             (assign, ":max_sq_dist", 900000000),
             (assign, ":max_alive_cap", 450),
@@ -807,7 +775,7 @@ sns_tactics_2_necro_raise_and_anchor_check = (2.5, 0, 0, [
                 (troop_set_slot, "trp_temp_array_a", ":su", 1),
                 (troop_set_slot, "trp_temp_array_a", ":sa_dead", -1),
 
-                # 1. Clean up original corpse on the ground (sink to z=-10000 + fade out)
+                # 1. Clean up original corpse on the ground
                 (try_begin),
                     (ge, ":dead_agent_id", 0),
                     (agent_is_active, ":dead_agent_id"),
@@ -821,7 +789,7 @@ sns_tactics_2_necro_raise_and_anchor_check = (2.5, 0, 0, [
 
                 (position_set_z_to_ground_level, pos2),
 
-                # 2. Trigger configurable school particle VFX slots (SNS_CORPSE_VFX_*)
+                # 2. Trigger configurable school particle VFX slots
                 (particle_system_burst, SNS_CORPSE_VFX_SHROUD, pos2, 35),
                 (try_begin),
                     (eq, ":corpse_school", 2),
@@ -881,7 +849,7 @@ sns_tactics_2_necro_raise_and_anchor_check = (2.5, 0, 0, [
         (try_end),
     (try_end),
 
-    # 2B. SYSTEM 3 ($g_cb_sys3_anchor_backlash): Anchor Decapitation Backlash (No Team-4 bug!)
+    # 2B. SYSTEM 3 ($g_cb_sys3_anchor_backlash): Anchor Decapitation Backlash
     (try_begin),
         (eq, "$g_cb_sys3_anchor_backlash", 1),
         (try_for_agents, ":cur_agent"),
@@ -923,7 +891,6 @@ sns_tactics_2_necro_raise_and_anchor_check = (2.5, 0, 0, [
 
 # ==============================================================================
 # SYSTEM 4 ($g_cb_sys4_sanity_aura): Dread Sanity Contamination vs Holy Aura
-# (Fixed: strictly excludes K6 faction, skin_type >= 2, and same-team Dread units)
 # ==============================================================================
 sns_tactics_3_sanity_and_holy_aura_tick = (2.5, 0, 0, [
     (eq, "$g_cb_sys4_sanity_aura", 1),
@@ -967,7 +934,6 @@ sns_tactics_3_sanity_and_holy_aura_tick = (2.5, 0, 0, [
             (neq, ":cur_agent", ":player_agent"),
             (agent_get_troop_id, ":troop_id", ":cur_agent"),
             (troop_get_type, ":skin_type", ":troop_id"),
-            # Strictly living human soldiers only (exclude all undead/monster skins >= 2 and K6 troops)
             (lt, ":skin_type", 2),
             (store_troop_faction, ":fac", ":troop_id"),
             (neq, ":fac", "fac_kingdom_6"),
@@ -984,7 +950,7 @@ sns_tactics_3_sanity_and_holy_aura_tick = (2.5, 0, 0, [
                 (store_add, ":s", SLOT_DREAD_SRC_BASE, ":i"),
                 (troop_get_slot, ":d_agent", "trp_temp_array_a", ":s"),
                 (agent_get_team, ":d_team", ":d_agent"),
-                (neq, ":d_team", ":my_team"),  # Only enemy Dread horrors drain Sanity!
+                (neq, ":d_team", ":my_team"),
                 (agent_get_position, pos2, ":d_agent"),
                 (get_sq_distance_between_positions, ":sq_d", pos1, pos2),
                 (lt, ":sq_d", 1000000),
@@ -1038,7 +1004,7 @@ sns_tactics_4_5_on_agent_hit = (ti_on_agent_hit, 0, 0, [
     (agent_is_human, ":victim_agent"),
     (agent_get_troop_id, ":victim_troop", ":victim_agent"),
 
-    # 5A. Whaler Harpoon / Throwing Spear / Crossbow Pinning ($g_cb_sys5_steam_harpoon)
+    # 5A. Whaler Harpoon Pinning
     (try_begin),
         (eq, "$g_cb_sys5_steam_harpoon", 1),
         (this_or_next|eq, ":victim_troop", trp_abomination),
@@ -1069,7 +1035,7 @@ sns_tactics_4_5_on_agent_hit = (ti_on_agent_hit, 0, 0, [
         (try_end),
     (try_end),
 
-    # 6A. Occult Silver/Ghostwood Weakness & Ethereal Mitigation ($g_cb_sys6_silver_slayer)
+    # 6A. Occult Silver/Ghostwood Weakness & Ethereal Mitigation
     (try_begin),
         (eq, "$g_cb_sys6_silver_slayer", 1),
         (gt, ":raw_damage", 0),
@@ -1108,7 +1074,7 @@ sns_tactics_4_5_on_agent_hit = (ti_on_agent_hit, 0, 0, [
         (try_end),
     (try_end),
 
-    # 6B. Silver locks Vampire, Werewolf & Abomination regeneration ($g_cb_sys6_silver_slayer)
+    # 6B. Silver locks Vampire, Werewolf & Abomination regeneration
     (try_begin),
         (eq, "$g_cb_sys6_silver_slayer", 1),
         (this_or_next|eq, ":victim_troop", trp_vampire),
@@ -1157,11 +1123,11 @@ sns_tactics_6_staggered_volley_tick = (2.0, 0, 0, [
             (agent_get_position, pos2, ":enemy"),
             (get_sq_distance_between_positions, ":min_sq_dist", pos1, pos2),
             (try_begin),
-                (lt, ":min_sq_dist", 490000),  # <7m redline breach -> force melee
+                (lt, ":min_sq_dist", 490000),
                 (agent_ai_set_always_attack_in_melee, ":cur_agent", 1),
                 (agent_set_slot, ":cur_agent", slot_tactics_volley_state, 0),
             (else_try),
-                (lt, ":min_sq_dist", 20250000),  # 7m..45m volley kill-zone
+                (lt, ":min_sq_dist", 20250000),
                 (agent_ai_set_always_attack_in_melee, ":cur_agent", 0),
                 (agent_get_slot, ":my_rank", ":cur_agent", slot_tactics_volley_rank),
                 (try_begin),

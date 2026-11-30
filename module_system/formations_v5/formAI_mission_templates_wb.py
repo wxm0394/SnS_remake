@@ -106,7 +106,11 @@ AI_triggers = [
       (try_end),
       
       (set_fixed_point_multiplier, 100),
-      (call_script, "script_store_battlegroup_data"),
+      (try_begin),
+        (this_or_next|lt, "$fplayer_agent_no", 0),
+        (main_hero_fallen),
+        (call_script, "script_store_battlegroup_data"),
+      (try_end),
       
       (try_begin),	#reassess ranged position when fighting starts
         (ge, "$battle_phase", BP_Fight),	#we have to do it this way because BP_Fight may be set in ways other than casualties
@@ -120,7 +124,7 @@ AI_triggers = [
         (store_mul, ":five_sec_modulus", 5, Reform_Trigger_Modulus),
         (val_div, ":five_sec_modulus", formation_reform_interval),
         (store_mod, reg0, "$ranged_clock", ":five_sec_modulus"),
-        # (eq, reg0, 0),	#MOTO uncomment this line if archers too fidgety
+        (eq, reg0, 0),	#MOTO uncomment this line if archers too fidgety
         
         #reassess archer position
         (call_script, "script_field_tactics", 1),

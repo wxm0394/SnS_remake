@@ -85,7 +85,7 @@ tableaus = [
     (cur_tableau_add_tableau_mesh, "tableau_troop_profile_alpha_mask", ":troop_no", pos1, 0, 0),
     ]),
 
-  ("game_party_window", 0, "tableau_with_transparency", 1024, 1024, 0, 0, 300, 300,
+  ("game_party_window", 0, "tableau_with_transparency", 512, 512, 0, 0, 300, 300,
    [
        (store_script_param, ":troop_no", 1),
        (cur_tableau_set_background_color, 0xFF888888),
@@ -461,7 +461,7 @@ tableaus = [
        (cur_tableau_set_camera_parameters, 0, 200, 200, 0, 100000),
        ]),
 
-  ("troop_note_alpha_mask", 0, "mat_troop_portrait_mask", 1024, 1024, 0, 0, 400, 400,
+  ("troop_note_alpha_mask", 0, "mat_troop_portrait_mask", 512, 512, 0, 0, 400, 400,
    [
        (store_script_param, ":troop_no", 1),
        (cur_tableau_set_background_color, 0x00888888),
@@ -470,7 +470,7 @@ tableaus = [
        (call_script, "script_add_troop_to_cur_tableau", ":troop_no"),
        ]),
 
-  ("troop_note_color", 0, "mat_troop_portrait_color", 1024, 1024, 0, 0, 400, 400,
+  ("troop_note_color", 0, "mat_troop_portrait_color", 512, 512, 0, 0, 400, 400,
    [
        (store_script_param, ":troop_no", 1),
        (cur_tableau_set_background_color, 0xFFC6BB94),
@@ -530,7 +530,7 @@ tableaus = [
        ]),
 
 
-  ("troop_party_alpha_mask", 0, "mat_troop_portrait_mask", 1024, 1024, 0, 0, 400, 400,
+  ("troop_party_alpha_mask", 0, "mat_troop_portrait_mask", 512, 512, 0, 0, 400, 400,
    [
        (store_script_param, ":troop_no", 1),
        (cur_tableau_set_background_color, 0x00888888),
@@ -539,7 +539,7 @@ tableaus = [
        (call_script, "script_add_troop_to_cur_tableau_for_party", ":troop_no"),
        ]),
 
-  ("troop_party_color", 0, "mat_troop_portrait_color", 1024, 1024, 0, 0, 400, 400,
+  ("troop_party_color", 0, "mat_troop_portrait_color", 512, 512, 0, 0, 400, 400,
    [
        (store_script_param, ":troop_no", 1),
        (cur_tableau_set_background_color, 0xFFBE9C72),
@@ -547,7 +547,7 @@ tableaus = [
        (call_script, "script_add_troop_to_cur_tableau_for_party", ":troop_no"),
        ]),
 
-  ("troop_note_mesh", 0, "tableau_with_transparency", 1024, 1024, 0, 0, 350, 350,
+  ("troop_note_mesh", 0, "tableau_with_transparency", 512, 512, 0, 0, 350, 350,
    [
        (store_script_param, ":troop_no", 1),
        (cur_tableau_set_background_color, 0xFF888888),
@@ -566,7 +566,7 @@ tableaus = [
        (cur_tableau_add_mesh, "mesh_portrait_blend_out", pos1, 0, 0),
        ]),
 
-  ("center_note_mesh", 0, "tableau_with_transparency", 1024, 1024, 0, 0, 200, 200,
+  ("center_note_mesh", 0, "tableau_with_transparency", 512, 512, 0, 0, 200, 200,
    [
        (store_script_param, ":center_no", 1),
        (set_fixed_point_multiplier, 100),

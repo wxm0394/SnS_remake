@@ -2010,7 +2010,7 @@ scene_props = [
   ("panel_door_a",0,"house_door_a","bo_house_door_a", []),
   ("panel_door_b",0,"house_door_b","bo_house_door_a", []),
   ("smoke_stain",0,"soot_a","0", []),
-  ("brazier_with_fire",0,"brazier","bo_brazier",    [
+  ("brazier_with_fire", sokf_moveable,"brazier","bo_brazier",    [
    (ti_on_scene_prop_init,
     [
         (set_position_delta,0,0,85),
@@ -3460,7 +3460,7 @@ scene_props = [
 # === BEGIN SNS SCENE PROPS ===
 ] + SNS_SCENE_PROPS + [
 # === END SNS SCENE PROPS ===
-  ("k3_gelin_tripod", 0, "k3_gelin_tripod_ground", "0", []),
+  ("k3_gelin_tripod", sokf_moveable, "k3_gelin_tripod_ground", "0", []),
 ]
 
 # === K1 HERRERIAN RECOLORED ARCHITECTURE PROPS (auto-cloned from k1_herrerian_manifest.json) ===
@@ -3602,25 +3602,25 @@ scene_props.extend(CONTINENT_SCENE_PROPS)
 # ==============================================================================
 # Mount SnS v2 Occult Tactical Brazier Light Trigger onto Scene Props
 # ==============================================================================
-# from header_triggers import ti_on_scene_prop_init as _ti_on_scene_prop_init
-# from sns_tactics_occult_remapped import build_flare_scene_prop_trigger as _build_flare_sp_trig
+from header_triggers import ti_on_scene_prop_init as _ti_on_scene_prop_init
+from sns_tactics_occult_remapped import build_flare_scene_prop_trigger as _build_flare_sp_trig
 
-# _SNS_FLARE_SCENE_PROPS = {
-#     "brazier_with_fire",
-# }
+_SNS_FLARE_SCENE_PROPS = {
+    "brazier_with_fire",
+}
 
-# for _idx, _sp in enumerate(scene_props):
-#     if _sp[0] in _SNS_FLARE_SCENE_PROPS:
-#         _trigs = list(_sp[4]) if len(_sp) > 4 and isinstance(_sp[4], list) else []
-#         _flare_trig = _build_flare_sp_trig()
-#         _merged = False
-#         for _ti, _t in enumerate(_trigs):
-#             if isinstance(_t, tuple) and len(_t) >= 2 and _t[0] == _ti_on_scene_prop_init:
-#                 _trigs[_ti] = (_t[0], list(_t[1]) + list(_flare_trig[1]))
-#                 _merged = True
-#                 break
-#         if not _merged:
-#             _trigs.append(_flare_trig)
-#         _new_sp = list(_sp)
-#         _new_sp[4] = _trigs
-#         scene_props[_idx] = tuple(_new_sp)
+for _idx, _sp in enumerate(scene_props):
+    if _sp[0] in _SNS_FLARE_SCENE_PROPS:
+        _trigs = list(_sp[4]) if len(_sp) > 4 and isinstance(_sp[4], list) else []
+        _flare_trig = _build_flare_sp_trig()
+        _merged = False
+        for _ti, _t in enumerate(_trigs):
+            if isinstance(_t, tuple) and len(_t) >= 2 and _t[0] == _ti_on_scene_prop_init:
+                _trigs[_ti] = (_t[0], list(_t[1]) + list(_flare_trig[1]))
+                _merged = True
+                break
+        if not _merged:
+            _trigs.append(_flare_trig)
+        _new_sp = list(_sp)
+        _new_sp[4] = _trigs
+        scene_props[_idx] = tuple(_new_sp)
