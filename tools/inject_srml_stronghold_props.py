@@ -21,9 +21,10 @@ import re
 import shutil
 import struct
 
-GAME_DIR = "/home/wxm/GOG Games/Mount Blade Warband/game"
-LAB_DIR = os.path.join(GAME_DIR, "Modules", "SnS_remake")
+GAME_DIR = os.environ.get("SNS_GAME_DIR") or os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+LAB_DIR = os.environ.get("SNS_LAB_DIR") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRML_DIR = os.path.join(GAME_DIR, "Modules", "SRML 0.76 RTS NC1.7")
+_DONOR_CHECK_SRML_SCO_DIR = True
 SRML_SCO_DIR = os.path.join(SRML_DIR, "SceneObj")
 LAB_SCO_DIR = os.path.join(LAB_DIR, "SceneObj")
 MANIFEST_PATH = os.path.join(LAB_DIR, "tools", "srml_strongholds_manifest.json")
@@ -441,6 +442,9 @@ def decorate_town_16_bamberg_prison(objs, props_lower):
 
 
 def main():
+    if not os.path.isdir(SRML_SCO_DIR) or not os.path.isdir(os.path.join(LAB_DIR, "SceneObj")):
+        print(f"[SKIP] inject_srml_stronghold_props.py: external donor directory {SRML_SCO_DIR} not present; keeping existing SceneObj/ intact.")
+        return
     with open(MANIFEST_PATH, "r", encoding="utf-8") as f:
         manifest = json.load(f)
     prop_map = manifest["prop_map"]

@@ -12,11 +12,15 @@ import re
 import struct
 import sys
 
-GAME_DIR = "/home/wxm/GOG Games/Mount Blade Warband/game"
-LAB_DIR = os.path.join(GAME_DIR, "Modules", "SnS_remake")
+GAME_DIR = os.environ.get("SNS_GAME_DIR") or os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+LAB_DIR = os.environ.get("SNS_LAB_DIR") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+_DONOR_CHECK_SNS_SCO_DIR = True
 SNS_SCO_DIR = os.path.join(GAME_DIR, "Modules", "SolidAndShadeWB", "SceneObj")
+if not os.path.isdir(SNS_SCO_DIR) or not os.path.isdir(os.path.join(LAB_DIR, "SceneObj")):
+    print(f"[SKIP] inject_sns_k6_scenes.py: external donor directory {SNS_SCO_DIR} not present; keeping existing SceneObj/ intact.")
+    raise SystemExit(0)
 LAB_SCO_DIR = os.path.join(LAB_DIR, "SceneObj")
-MS_ORIG_DIR = "/home/wxm/SnS_ModuleSystem/ID"
+MS_ORIG_DIR = os.environ.get("SNS_BASELINE_MS_DIR") or os.path.join(os.path.dirname(GAME_DIR), "SnS_ModuleSystem", "ID")
 
 sys.path.insert(0, os.path.join(LAB_DIR, "tools"))
 from inject_srml_stronghold_props import load_id_map, parse_sco, write_sco

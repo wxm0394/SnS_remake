@@ -14,9 +14,10 @@ import os
 import re
 import struct
 
-GAME_DIR = "/home/wxm/GOG Games/Mount Blade Warband/game"
-LAB_DIR = os.path.join(GAME_DIR, "Modules", "SnS_remake")
+GAME_DIR = os.environ.get("SNS_GAME_DIR") or os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+LAB_DIR = os.environ.get("SNS_LAB_DIR") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BW_DIR = os.path.join(GAME_DIR, "Modules", "Barbed Wire")
+_DONOR_CHECK_BW_SCO_DIR = True
 BW_SCO_DIR = os.path.join(BW_DIR, "SceneObj")
 LAB_SCO_DIR = os.path.join(LAB_DIR, "SceneObj")
 MANIFEST_PATH = os.path.join(LAB_DIR, "tools", "bw_strongholds_manifest.json")
@@ -96,6 +97,9 @@ def write_sco(path, magic, ver, objs, tail):
 
 
 def main():
+    if not os.path.isdir(BW_SCO_DIR) or not os.path.isdir(os.path.join(LAB_DIR, "SceneObj")):
+        print(f"[SKIP] inject_bw_scene_props.py: external donor directory {BW_SCO_DIR} not present; keeping existing SceneObj/ intact.")
+        return
     with open(MANIFEST_PATH, "r", encoding="utf-8") as f:
         manifest = json.load(f)
     scenes = manifest["scenes"]

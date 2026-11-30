@@ -1,0 +1,2569 @@
+{
+  "current_era": "1888-1912",
+  "total_items_audited": 3499,
+  "total_troops_audited": 1330,
+  "item_era_breakdown": {
+    "Era_A_15th_16th_Heritage_Alchemy_Inquisition": 515,
+    "Era_B_1888_1912_Gaslight_Industrial_Poe": 1240,
+    "Era_C_Calradia_Legacy_Pending_Replacement": 1744
+  },
+  "technology_tier_breakdown": {
+    "冷兵器": 2179,
+    "化学": 63,
+    "秘术器物": 77,
+    "工业机械": 1158,
+    "电气": 22
+  },
+  "factions": {
+    "K1_Inquisition": {
+      "name": "K1 所罗门圣银审判庭 (Solomon Inquisition)",
+      "default_origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "历史遗留",
+      "technology_tier": "化学",
+      "worldbuilding_role": "古老传统"
+    },
+    "K2_WhiteGuard": {
+      "name": "K2 沙皇白卫军 (Tsar White-Guard)",
+      "default_origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用"
+    },
+    "K3_Western": {
+      "name": "K3 西部发条牛仔帮 (Clockwork Frontier)",
+      "default_origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用"
+    },
+    "K4_Whalers": {
+      "name": "K4 印斯茅斯捕鲸工会 (Innsmouth Whaler Guild)",
+      "default_origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用"
+    },
+    "K5_Academy": {
+      "name": "K5 密斯卡托尼克学院联邦 (Miskatonic & Arkham Academy)",
+      "default_origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "电气",
+      "worldbuilding_role": "调查"
+    },
+    "K6_Veil": {
+      "name": "K6 冥府死灵军团 (Underworld Veil & Necropolis)",
+      "default_origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "神秘来源",
+      "technology_tier": "秘术器物",
+      "worldbuilding_role": "禁忌仪式"
+    }
+  },
+  "registered_item_samples": {
+    "itm_tutorial_crossbow": {
+      "id": "tutorial_crossbow",
+      "name": "Crossbow",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "历史遗留",
+      "technology_tier": "冷兵器",
+      "worldbuilding_role": "古老传统",
+      "faction": "Neutral"
+    },
+    "itm_practice_crossbow": {
+      "id": "practice_crossbow",
+      "name": "Practice Crossbow",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "历史遗留",
+      "technology_tier": "冷兵器",
+      "worldbuilding_role": "古老传统",
+      "faction": "Neutral"
+    },
+    "itm_book_tactics": {
+      "id": "book_tactics",
+      "name": "De Re Militari",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "历史遗留",
+      "technology_tier": "冷兵器",
+      "worldbuilding_role": "古老传统",
+      "faction": "Neutral"
+    },
+    "itm_book_persuasion": {
+      "id": "book_persuasion",
+      "name": "Rhetorica ad Herennium",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "历史遗留",
+      "technology_tier": "冷兵器",
+      "worldbuilding_role": "古老传统",
+      "faction": "Neutral"
+    },
+    "itm_book_leadership": {
+      "id": "book_leadership",
+      "name": "The Life of Alixenus the Great",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "历史遗留",
+      "technology_tier": "冷兵器",
+      "worldbuilding_role": "古老传统",
+      "faction": "Neutral"
+    },
+    "itm_book_intelligence": {
+      "id": "book_intelligence",
+      "name": "Essays on Logic",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "历史遗留",
+      "technology_tier": "冷兵器",
+      "worldbuilding_role": "古老传统",
+      "faction": "Neutral"
+    },
+    "itm_book_trade": {
+      "id": "book_trade",
+      "name": "A Treatise on the Value of Things",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "历史遗留",
+      "technology_tier": "冷兵器",
+      "worldbuilding_role": "古老传统",
+      "faction": "Neutral"
+    },
+    "itm_book_weapon_mastery": {
+      "id": "book_weapon_mastery",
+      "name": "On the Art of Fighting with Swords",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "历史遗留",
+      "technology_tier": "冷兵器",
+      "worldbuilding_role": "古老传统",
+      "faction": "Neutral"
+    },
+    "itm_book_engineering": {
+      "id": "book_engineering",
+      "name": "Method of Mechanical Theorems",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "历史遗留",
+      "technology_tier": "冷兵器",
+      "worldbuilding_role": "古老传统",
+      "faction": "Neutral"
+    },
+    "itm_book_wound_treatment_reference": {
+      "id": "book_wound_treatment_reference",
+      "name": "The Book of Healing",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "历史遗留",
+      "technology_tier": "冷兵器",
+      "worldbuilding_role": "古老传统",
+      "faction": "Neutral"
+    },
+    "itm_book_training_reference": {
+      "id": "book_training_reference",
+      "name": "Manual of Arms",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "历史遗留",
+      "technology_tier": "冷兵器",
+      "worldbuilding_role": "古老传统",
+      "faction": "Neutral"
+    },
+    "itm_book_surgery_reference": {
+      "id": "book_surgery_reference",
+      "name": "The Great Book of Surgery",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "历史遗留",
+      "technology_tier": "冷兵器",
+      "worldbuilding_role": "古老传统",
+      "faction": "Neutral"
+    },
+    "itm_bones": {
+      "id": "bones",
+      "name": "Bones",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "历史遗留",
+      "technology_tier": "冷兵器",
+      "worldbuilding_role": "古老传统",
+      "faction": "Neutral"
+    },
+    "itm_blood": {
+      "id": "blood",
+      "name": "Blood",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "历史遗留",
+      "technology_tier": "冷兵器",
+      "worldbuilding_role": "古老传统",
+      "faction": "Neutral"
+    },
+    "itm_bonebread": {
+      "id": "bonebread",
+      "name": "Bread of the Dead",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "历史遗留",
+      "technology_tier": "冷兵器",
+      "worldbuilding_role": "古老传统",
+      "faction": "Neutral"
+    },
+    "itm_vblood": {
+      "id": "vblood",
+      "name": "Vampire Blood",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "历史遗留",
+      "technology_tier": "冷兵器",
+      "worldbuilding_role": "古老传统",
+      "faction": "Neutral"
+    },
+    "itm_wblood": {
+      "id": "wblood",
+      "name": "Werewolf Blood",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "历史遗留",
+      "technology_tier": "冷兵器",
+      "worldbuilding_role": "古老传统",
+      "faction": "Neutral"
+    },
+    "itm_bloodwine": {
+      "id": "bloodwine",
+      "name": "Bloodwine",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "历史遗留",
+      "technology_tier": "冷兵器",
+      "worldbuilding_role": "古老传统",
+      "faction": "Neutral"
+    },
+    "itm_bloodpudding": {
+      "id": "bloodpudding",
+      "name": "Blood Pudding",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "历史遗留",
+      "technology_tier": "冷兵器",
+      "worldbuilding_role": "古老传统",
+      "faction": "Neutral"
+    },
+    "itm_silver": {
+      "id": "silver",
+      "name": "Silver",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "历史遗留",
+      "technology_tier": "冷兵器",
+      "worldbuilding_role": "古老传统",
+      "faction": "Neutral"
+    },
+    "itm_sulphur": {
+      "id": "sulphur",
+      "name": "Sulfuric Acid",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "化学",
+      "worldbuilding_role": "军用",
+      "faction": "Neutral"
+    },
+    "itm_formaldehyde": {
+      "id": "formaldehyde",
+      "name": "Formaldehyde",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "化学",
+      "worldbuilding_role": "军用",
+      "faction": "Neutral"
+    },
+    "itm_ghostwood": {
+      "id": "ghostwood",
+      "name": "Ghostwood",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "神秘来源",
+      "technology_tier": "秘术器物",
+      "worldbuilding_role": "禁忌仪式",
+      "faction": "K6_Veil"
+    },
+    "itm_clockwork_parts": {
+      "id": "clockwork_parts",
+      "name": "Clockwork Parts",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "Neutral"
+    },
+    "itm_sarranid_boots_c": {
+      "id": "sarranid_boots_c",
+      "name": "Plated Boots",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "历史遗留",
+      "technology_tier": "冷兵器",
+      "worldbuilding_role": "古老传统",
+      "faction": "Neutral"
+    },
+    "itm_coat_of_plates": {
+      "id": "coat_of_plates",
+      "name": "Coat of Plates",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "历史遗留",
+      "technology_tier": "冷兵器",
+      "worldbuilding_role": "古老传统",
+      "faction": "Neutral"
+    },
+    "itm_coat_of_plates_red": {
+      "id": "coat_of_plates_red",
+      "name": "Coat of Plates",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "历史遗留",
+      "technology_tier": "冷兵器",
+      "worldbuilding_role": "古老传统",
+      "faction": "Neutral"
+    },
+    "itm_plate_armor": {
+      "id": "plate_armor",
+      "name": "Plate Armor",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "历史遗留",
+      "technology_tier": "冷兵器",
+      "worldbuilding_role": "古老传统",
+      "faction": "Neutral"
+    },
+    "itm_skullcap": {
+      "id": "skullcap",
+      "name": "Skullcap",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "历史遗留",
+      "technology_tier": "冷兵器",
+      "worldbuilding_role": "古老传统",
+      "faction": "Neutral"
+    },
+    "itm_bascinet": {
+      "id": "bascinet",
+      "name": "Bascinet",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "历史遗留",
+      "technology_tier": "冷兵器",
+      "worldbuilding_role": "古老传统",
+      "faction": "Neutral"
+    },
+    "itm_bascinet_2": {
+      "id": "bascinet_2",
+      "name": "Bascinet with Aventail",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "历史遗留",
+      "technology_tier": "冷兵器",
+      "worldbuilding_role": "古老传统",
+      "faction": "Neutral"
+    },
+    "itm_bascinet_3": {
+      "id": "bascinet_3",
+      "name": "Bascinet with Nose Guard",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "历史遗留",
+      "technology_tier": "冷兵器",
+      "worldbuilding_role": "古老传统",
+      "faction": "Neutral"
+    },
+    "itm_plate_covered_round_shield": {
+      "id": "plate_covered_round_shield",
+      "name": "Plate Covered Round Shield",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "历史遗留",
+      "technology_tier": "冷兵器",
+      "worldbuilding_role": "古老传统",
+      "faction": "Neutral"
+    },
+    "itm_hunting_crossbow": {
+      "id": "hunting_crossbow",
+      "name": "Hunting Crossbow",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "历史遗留",
+      "technology_tier": "冷兵器",
+      "worldbuilding_role": "古老传统",
+      "faction": "Neutral"
+    },
+    "itm_light_crossbow": {
+      "id": "light_crossbow",
+      "name": "Light Crossbow",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "历史遗留",
+      "technology_tier": "冷兵器",
+      "worldbuilding_role": "古老传统",
+      "faction": "Neutral"
+    },
+    "itm_crossbow": {
+      "id": "crossbow",
+      "name": "Crossbow",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "历史遗留",
+      "technology_tier": "冷兵器",
+      "worldbuilding_role": "古老传统",
+      "faction": "Neutral"
+    },
+    "itm_heavy_crossbow": {
+      "id": "heavy_crossbow",
+      "name": "Heavy Crossbow",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "历史遗留",
+      "technology_tier": "冷兵器",
+      "worldbuilding_role": "古老传统",
+      "faction": "Neutral"
+    },
+    "itm_sniper_crossbow": {
+      "id": "sniper_crossbow",
+      "name": "Siege Crossbow",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "历史遗留",
+      "technology_tier": "冷兵器",
+      "worldbuilding_role": "古老传统",
+      "faction": "Neutral"
+    },
+    "itm_flintlock_pistol": {
+      "id": "flintlock_pistol",
+      "name": "Flintlock Pistol",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "Neutral"
+    },
+    "itm_mail_and_plate": {
+      "id": "mail_and_plate",
+      "name": "Mail and Plate",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "历史遗留",
+      "technology_tier": "冷兵器",
+      "worldbuilding_role": "古老传统",
+      "faction": "Neutral"
+    },
+    "itm_light_mail_and_plate": {
+      "id": "light_mail_and_plate",
+      "name": "Light Mail and Plate",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "历史遗留",
+      "technology_tier": "冷兵器",
+      "worldbuilding_role": "古老传统",
+      "faction": "Neutral"
+    },
+    "itm_plate_boots": {
+      "id": "plate_boots",
+      "name": "Plate Boots",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "历史遗留",
+      "technology_tier": "冷兵器",
+      "worldbuilding_role": "古老传统",
+      "faction": "Neutral"
+    },
+    "itm_blood_drain_throwing_knives": {
+      "id": "blood_drain_throwing_knives",
+      "name": "Blood Drain Throwing Knives",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "历史遗留",
+      "technology_tier": "冷兵器",
+      "worldbuilding_role": "古老传统",
+      "faction": "Neutral"
+    },
+    "itm_test_harpoon": {
+      "id": "test_harpoon",
+      "name": "[LAB/PC] Innsmouth Heavy Harpoon (Melee)",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_lab_harpoon_throwing": {
+      "id": "lab_harpoon_throwing",
+      "name": "[LAB/PC] Whaler Throwing Harpoons",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_lab_mini_harpoon_gun": {
+      "id": "lab_mini_harpoon_gun",
+      "name": "[LAB/PC] Miniature Pneumatic Harpoon Gun",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_lab_harpoon_bolts": {
+      "id": "lab_harpoon_bolts",
+      "name": "[LAB/PC] Barbed Harpoon Cartridges",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_pc_cb_knight_trident_melee": {
+      "id": "inns_pc_cb_knight_trident_melee",
+      "name": "[INNS/PC] Crimson Shark Melee War Trident",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_pc_cb_knight_trident_throwing": {
+      "id": "inns_pc_cb_knight_trident_throwing",
+      "name": "[INNS/PC] Crimson Shark Throwing War Trident",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_pc_tdo_paladin_trident": {
+      "id": "inns_pc_tdo_paladin_trident",
+      "name": "[INNS/PC] Dimension Tao Master Trident",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_pc_cb_diplomat_cutlass": {
+      "id": "inns_pc_cb_diplomat_cutlass",
+      "name": "[INNS/PC] Crimson Sea Viper Cutlass",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_pc_cb_paladin_cutlass": {
+      "id": "inns_pc_cb_paladin_cutlass",
+      "name": "[INNS/PC] Crimson Kraken Cutlass",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_pc_cb_knight_cutlass": {
+      "id": "inns_pc_cb_knight_cutlass",
+      "name": "[INNS/PC] Crimson Shark Cutlass",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_pc_cb_sergeant_cutlass": {
+      "id": "inns_pc_cb_sergeant_cutlass",
+      "name": "[INNS/PC] Crimson Piranha Cutlass",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_pc_corsair_horandor": {
+      "id": "inns_pc_corsair_horandor",
+      "name": "[INNS/PC] Corsair Horandor Sabre",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_pc_corsair_pike": {
+      "id": "inns_pc_corsair_pike",
+      "name": "[INNS/PC] Corsair Pike",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_pc_corsair_dagger": {
+      "id": "inns_pc_corsair_dagger",
+      "name": "[INNS/PC] Corsair Dagger",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_pc_corsair_throwing_daggers": {
+      "id": "inns_pc_corsair_throwing_daggers",
+      "name": "[INNS/PC] Corsair Throwing Daggers",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_pc_cb_paladin_shield": {
+      "id": "inns_pc_cb_paladin_shield",
+      "name": "[INNS/PC] Crimson Kraken Shield",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_pc_cb_sergeant_shield": {
+      "id": "inns_pc_cb_sergeant_shield",
+      "name": "[INNS/PC] Crimson Piranha Shield",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_pc_cb_knight_shield": {
+      "id": "inns_pc_cb_knight_shield",
+      "name": "[INNS/PC] Crimson Shark Shield",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_pc_double_shotgun": {
+      "id": "inns_pc_double_shotgun",
+      "name": "[INNS/PC] Sawed-Off Shotgun",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_pc_blunderbus": {
+      "id": "inns_pc_blunderbus",
+      "name": "[INNS/PC] Blunderbus",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_pc_legendary_blunderbus": {
+      "id": "inns_pc_legendary_blunderbus",
+      "name": "[INNS/PC] Masterpierce Pentashot Blunderbus",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_pc_lb_golem_cannon": {
+      "id": "inns_pc_lb_golem_cannon",
+      "name": "[INNS/PC] Golem Engineers Cannon",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_pc_lb_golem_cannon_ball": {
+      "id": "inns_pc_lb_golem_cannon_ball",
+      "name": "[INNS/PC] Golem Engineers Cannonball",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_pc_kanone_napalm_boltbomb": {
+      "id": "inns_pc_kanone_napalm_boltbomb",
+      "name": "[INNS/PC] Kanone Mini Napalm Ammo",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_pc_flamethrower": {
+      "id": "inns_pc_flamethrower",
+      "name": "[INNS/PC] Particle Canister C-12v",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_pc_flamethrower_experimental": {
+      "id": "inns_pc_flamethrower_experimental",
+      "name": "[INNS/PC] Short Range Particle Thrower",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_pc_corsair_eyepatch": {
+      "id": "inns_pc_corsair_eyepatch",
+      "name": "[INNS/PC] Corsair Eyepatch",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_pc_corsair_eyepatch_skull": {
+      "id": "inns_pc_corsair_eyepatch_skull",
+      "name": "[INNS/PC] Corsair Skull Eyepatch",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_pc_corsair_bosun": {
+      "id": "inns_pc_corsair_bosun",
+      "name": "[INNS/PC] Corsair Lieutenant Hat",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_pc_corsair_hat": {
+      "id": "inns_pc_corsair_hat",
+      "name": "[INNS/PC] Corsair Ensign Hat",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_pc_corsair_officer_hat": {
+      "id": "inns_pc_corsair_officer_hat",
+      "name": "[INNS/PC] Corsair Commander Hat",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_pc_corsair_captain_hat": {
+      "id": "inns_pc_corsair_captain_hat",
+      "name": "[INNS/PC] Corsair Captain Mask",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_pc_corsair_armor_midshipman": {
+      "id": "inns_pc_corsair_armor_midshipman",
+      "name": "[INNS/PC] Corsair Midshipman Armor",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_pc_corsair_armor_ensign": {
+      "id": "inns_pc_corsair_armor_ensign",
+      "name": "[INNS/PC] Corsair Ensign Armor",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_pc_corsair_armor_lieutenant": {
+      "id": "inns_pc_corsair_armor_lieutenant",
+      "name": "[INNS/PC] Corsair Lieutenant Armor",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_pc_corsair_armor_commander": {
+      "id": "inns_pc_corsair_armor_commander",
+      "name": "[INNS/PC] Corsair Commander Armor",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_pc_corsair_scale_greaves": {
+      "id": "inns_pc_corsair_scale_greaves",
+      "name": "[INNS/PC] Corsair Scale Greaves",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_pc_corsair_lamellar_greaves": {
+      "id": "inns_pc_corsair_lamellar_greaves",
+      "name": "[INNS/PC] Corsair Lamellar Boots",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_pc_corsair_gloves": {
+      "id": "inns_pc_corsair_gloves",
+      "name": "[INNS/PC] Corsair Gloves",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_pc_mlk_div_armor_vangard": {
+      "id": "inns_pc_mlk_div_armor_vangard",
+      "name": "[INNS/PC] Morlok Vanguard Suit",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_pc_mlk_div_armor_hv_vangard": {
+      "id": "inns_pc_mlk_div_armor_hv_vangard",
+      "name": "[INNS/PC] Morlok Heavy Vanguard Suit",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_pc_mlk_div_helm_div": {
+      "id": "inns_pc_mlk_div_helm_div",
+      "name": "[INNS/PC] Armored Morlok Helm",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_pc_mlk_div_helm_horned": {
+      "id": "inns_pc_mlk_div_helm_horned",
+      "name": "[INNS/PC] Morlok Vanguard Helm",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_pc_mlk_diving_boots": {
+      "id": "inns_pc_mlk_diving_boots",
+      "name": "[INNS/PC] Morlok Diving Boots",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_pc_mlk_pyro_suit_male": {
+      "id": "inns_pc_mlk_pyro_suit_male",
+      "name": "[INNS/PC] Morlok Advanced Pyro Suit",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_pc_mlk_pyro_suit_female": {
+      "id": "inns_pc_mlk_pyro_suit_female",
+      "name": "[INNS/PC] Morlok Light Leather Female",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_pc_mlk_gasmask": {
+      "id": "inns_pc_mlk_gasmask",
+      "name": "[INNS/PC] Dirty Morlok Gasmask",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "化学",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_pc_mlk_gasmask_black": {
+      "id": "inns_pc_mlk_gasmask_black",
+      "name": "[INNS/PC] Black Morlok Gasmask",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "化学",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_pc_mlk_gasmask_adv": {
+      "id": "inns_pc_mlk_gasmask_adv",
+      "name": "[INNS/PC] Advanced Morlok Gasmask",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "化学",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_pc_mlk_mdrn_gasmask": {
+      "id": "inns_pc_mlk_mdrn_gasmask",
+      "name": "[INNS/PC] Morlok Goggles and Gasmask",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "化学",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_pc_mlk_mdrn_gasmask_b": {
+      "id": "inns_pc_mlk_mdrn_gasmask_b",
+      "name": "[INNS/PC] Morlok Military Gasmask",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "化学",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_pc_hexer_mask": {
+      "id": "inns_pc_hexer_mask",
+      "name": "[INNS/PC] Hexer VOID Mask",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_pc_mlk_pyro_off": {
+      "id": "inns_pc_mlk_pyro_off",
+      "name": "[INNS/PC] Morlok Ancient Danskard",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_pc_mlk_pyro_off1": {
+      "id": "inns_pc_mlk_pyro_off1",
+      "name": "[INNS/PC] Morlok Worker Head Mask",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_pc_mlk_pyro_off2": {
+      "id": "inns_pc_mlk_pyro_off2",
+      "name": "[INNS/PC] Morlok Head Mask",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_pc_mlk_pyro_off3": {
+      "id": "inns_pc_mlk_pyro_off3",
+      "name": "[INNS/PC] Morlok Scav Head Hat",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_pc_mlk_pyro_off4": {
+      "id": "inns_pc_mlk_pyro_off4",
+      "name": "[INNS/PC] Morlok Scav Head Scarf",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_pc_mlk_helmet_skull": {
+      "id": "inns_pc_mlk_helmet_skull",
+      "name": "[INNS/PC] Morlok Rust Helm",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_pc_mlk_hat_scarf": {
+      "id": "inns_pc_mlk_hat_scarf",
+      "name": "[INNS/PC] Morlok Gentleman Bandit",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_pc_mlk_hat_scarf_bck": {
+      "id": "inns_pc_mlk_hat_scarf_bck",
+      "name": "[INNS/PC] Morlok Gentleman Bandit Black",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_pc_mlk_hat_scarf_gry": {
+      "id": "inns_pc_mlk_hat_scarf_gry",
+      "name": "[INNS/PC] Morlok Gentleman Bandit Grey",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_pc_mlk_coat": {
+      "id": "inns_pc_mlk_coat",
+      "name": "[INNS/PC] Morlok Coat",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_pc_mlk_coat_gr": {
+      "id": "inns_pc_mlk_coat_gr",
+      "name": "[INNS/PC] Morlok Coat Gray",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_pc_mlk_trench": {
+      "id": "inns_pc_mlk_trench",
+      "name": "[INNS/PC] Morlok Trench",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_pc_mlk_trench_br": {
+      "id": "inns_pc_mlk_trench_br",
+      "name": "[INNS/PC] Morlok Plains Camo Coat",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_pc_mlk_coat_br": {
+      "id": "inns_pc_mlk_coat_br",
+      "name": "[INNS/PC] VIP Heavypolycamo i-Coat",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_pc_mlk_leather_uniform": {
+      "id": "inns_pc_mlk_leather_uniform",
+      "name": "[INNS/PC] Soldier Uniform",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_pc_mlk_leather_uniform_br": {
+      "id": "inns_pc_mlk_leather_uniform_br",
+      "name": "[INNS/PC] Soldier Uniform Brown",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_pc_mlk_leather_uniform_re": {
+      "id": "inns_pc_mlk_leather_uniform_re",
+      "name": "[INNS/PC] Sergeant Uniform",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_pc_mlk_pyro_assassin": {
+      "id": "inns_pc_mlk_pyro_assassin",
+      "name": "[INNS/PC] Morlok Pyro Robe",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_pc_mlk_pyro_aristocracy": {
+      "id": "inns_pc_mlk_pyro_aristocracy",
+      "name": "[INNS/PC] Morlok Aristocracy Robe",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_pc_zona_engineer_field_armor": {
+      "id": "inns_pc_zona_engineer_field_armor",
+      "name": "[INNS/PC] Zona Engineer Field Armor",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_pc_zona_engineer_overalls": {
+      "id": "inns_pc_zona_engineer_overalls",
+      "name": "[INNS/PC] Zona Engineer Overalls",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_pc_zona_engineer_combat_helmet": {
+      "id": "inns_pc_zona_engineer_combat_helmet",
+      "name": "[INNS/PC] Zona Engineer Combat Helmet",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_pc_zona_engineer_chief_helmet": {
+      "id": "inns_pc_zona_engineer_chief_helmet",
+      "name": "[INNS/PC] Zona Engineer Chief Helmet",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_pc_zona_engineer_boots": {
+      "id": "inns_pc_zona_engineer_boots",
+      "name": "[INNS/PC] Zona Engineer Boots",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_pc_zona_engineer_h_boots": {
+      "id": "inns_pc_zona_engineer_h_boots",
+      "name": "[INNS/PC] Zona Engineer Heavy Duty Boots",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_pc_zona_engineer_gauntlet": {
+      "id": "inns_pc_zona_engineer_gauntlet",
+      "name": "[INNS/PC] Zona Engineer Gauntlets",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_pc_zona_engineer_h_gauntlet": {
+      "id": "inns_pc_zona_engineer_h_gauntlet",
+      "name": "[INNS/PC] Zona Engineer Heavy Duty Gauntlets",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_pc_lb_engineers_gauntlets": {
+      "id": "inns_pc_lb_engineers_gauntlets",
+      "name": "[INNS/PC] Longbeard Engineers Gauntlets",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_pc_lb_engineers_gauntlets_heavy": {
+      "id": "inns_pc_lb_engineers_gauntlets_heavy",
+      "name": "[INNS/PC] Longbeard Engineers Bio-Engineering Gauntlets",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_pc_gibson_spanner": {
+      "id": "inns_pc_gibson_spanner",
+      "name": "[INNS/PC] Max Gibson's Monkeywrench",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_pc_necro_chain_saw1": {
+      "id": "inns_pc_necro_chain_saw1",
+      "name": "[INNS/PC] Necro Long Saw Blade",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_pc_necro_chain_saw2": {
+      "id": "inns_pc_necro_chain_saw2",
+      "name": "[INNS/PC] Necro Wide Chainsaw",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_pc_grappling_hook": {
+      "id": "inns_pc_grappling_hook",
+      "name": "[INNS/PC] Grappling Hook",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_pc_e_tools": {
+      "id": "inns_pc_e_tools",
+      "name": "[INNS/PC] Engineer Tools",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_pc_industrial_blueprints": {
+      "id": "inns_pc_industrial_blueprints",
+      "name": "[INNS/PC] Industrial Blueprints",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_pc_fluid_pyre_industrial": {
+      "id": "inns_pc_fluid_pyre_industrial",
+      "name": "[INNS/PC] Industrial Liquid Pyre",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_pc_pyro_powder": {
+      "id": "inns_pc_pyro_powder",
+      "name": "[INNS/PC] Pyro Powder",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_pc_pyre_nitrate": {
+      "id": "inns_pc_pyre_nitrate",
+      "name": "[INNS/PC] Pyro Nitrate",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_bw_spanner_alt": {
+      "id": "inns_bw_spanner_alt",
+      "name": "[INNS/BW] Combination Wrench",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_bw_wrench": {
+      "id": "inns_bw_wrench",
+      "name": "[INNS/BW] Wrench",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_bw_monkeywrench": {
+      "id": "inns_bw_monkeywrench",
+      "name": "[INNS/BW] Steel Pipe Wrench",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_bw_crowbar": {
+      "id": "inns_bw_crowbar",
+      "name": "[INNS/BW] Crowbar",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_bw_hand_saw": {
+      "id": "inns_bw_hand_saw",
+      "name": "[INNS/BW] Hand Saw",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_bw_butchering_knife": {
+      "id": "inns_bw_butchering_knife",
+      "name": "[INNS/BW] Butchering Knife",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_bw_trench_knife": {
+      "id": "inns_bw_trench_knife",
+      "name": "[INNS/BW] Trench Knife",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_bw_trench_knife_1": {
+      "id": "inns_bw_trench_knife_1",
+      "name": "[INNS/BW] Trench Knife",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_bw_cleaver": {
+      "id": "inns_bw_cleaver",
+      "name": "[INNS/BW] Cleaver",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_bw_iron_pipe": {
+      "id": "inns_bw_iron_pipe",
+      "name": "[INNS/BW] Pipe",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_bw_lead_pipe": {
+      "id": "inns_bw_lead_pipe",
+      "name": "[INNS/BW] Lead Pipe",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_bw_makeshift_pipe": {
+      "id": "inns_bw_makeshift_pipe",
+      "name": "[INNS/BW] Makeshift Pipe",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_bw_pickaxe": {
+      "id": "inns_bw_pickaxe",
+      "name": "[INNS/BW] Pickaxe",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_bw_shovel_short": {
+      "id": "inns_bw_shovel_short",
+      "name": "[INNS/BW] Short Shovel",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_bw_shovel": {
+      "id": "inns_bw_shovel",
+      "name": "[INNS/BW] Shovel",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_bw_flashlight": {
+      "id": "inns_bw_flashlight",
+      "name": "[INNS/BW] Lantern",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_bw_brassknuckles": {
+      "id": "inns_bw_brassknuckles",
+      "name": "[INNS/BW] Brass Knuckles",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_bw_vitzland_sawnoff": {
+      "id": "inns_bw_vitzland_sawnoff",
+      "name": "[INNS/BW] Vitzland Sawnoff Triplebarrel Shotgun",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_bw_shotgun_sawnoff": {
+      "id": "inns_bw_shotgun_sawnoff",
+      "name": "[INNS/BW] Sawnoff Doublebarrel Shotgun",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_bw_shotgun_handcannon": {
+      "id": "inns_bw_shotgun_handcannon",
+      "name": "[INNS/BW] Makeshift Trench Gun",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_bw_shotgun_old": {
+      "id": "inns_bw_shotgun_old",
+      "name": "[INNS/BW] Trench Gun",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_bw_shotgun_short_old": {
+      "id": "inns_bw_shotgun_short_old",
+      "name": "[INNS/BW] Short Trench Gun",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_bw_double_barrel_shotgun": {
+      "id": "inns_bw_double_barrel_shotgun",
+      "name": "[INNS/BW] Double Barrel Shotgun",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_bw_double_barrel_shotgun_short": {
+      "id": "inns_bw_double_barrel_shotgun_short",
+      "name": "[INNS/BW] Short Double Barrel Shotgun",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_bw_entenaii_shotgun": {
+      "id": "inns_bw_entenaii_shotgun",
+      "name": "[INNS/BW] Entenaii Empire Trench Gun",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_bw_dominion_shotgun": {
+      "id": "inns_bw_dominion_shotgun",
+      "name": "[INNS/BW] Entenaii Dominion Trench Gun",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_bw_buckshot_ammo": {
+      "id": "inns_bw_buckshot_ammo",
+      "name": "[INNS/BW] Recycled Shotgun Buckshot Rounds",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_bw_slug_ammo": {
+      "id": "inns_bw_slug_ammo",
+      "name": "[INNS/BW] Recycled Shotgun Slug Rounds",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_bw_flameshot_ammo": {
+      "id": "inns_bw_flameshot_ammo",
+      "name": "[INNS/BW] Recycled Shotgun Incendiary Buckshot Rounds",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_bw_flamethrower": {
+      "id": "inns_bw_flamethrower",
+      "name": "[INNS/BW] Flamethrower",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_bw_flamethrower_vitzland": {
+      "id": "inns_bw_flamethrower_vitzland",
+      "name": "[INNS/BW] Flamelauncher",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_bw_flamethrower_vitzland_pistol": {
+      "id": "inns_bw_flamethrower_vitzland_pistol",
+      "name": "[INNS/BW] Pistol Flamelauncher",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_bw_flamethrower_union": {
+      "id": "inns_bw_flamethrower_union",
+      "name": "[INNS/BW] Flamethrower",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_bw_flamethrower_backpack": {
+      "id": "inns_bw_flamethrower_backpack",
+      "name": "[INNS/BW] Flamethrower Backpack",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_bw_flamethrower_backpack_union": {
+      "id": "inns_bw_flamethrower_backpack_union",
+      "name": "[INNS/BW] Union Flamethrower Backpack",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_bw_flameammo": {
+      "id": "inns_bw_flameammo",
+      "name": "[INNS/BW] Flamethrower Fuel",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_bw_flameammo_burst": {
+      "id": "inns_bw_flameammo_burst",
+      "name": "[INNS/BW] Flameburst Cartridges",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_bw_grenade_molotov": {
+      "id": "inns_bw_grenade_molotov",
+      "name": "[K4/INNS] Blackport Naval Stinkpot",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_bw_grenade_miasma": {
+      "id": "inns_bw_grenade_miasma",
+      "name": "[K2/VAEG] Lime-Sulfur Fumigation Canister",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_bw_grenade_smoke": {
+      "id": "inns_bw_grenade_smoke",
+      "name": "[K5/ARKHAM] Paris-Pattern Police Lachrymator Grenade",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_bw_gas_mask_ww": {
+      "id": "inns_bw_gas_mask_ww",
+      "name": "[INNS/BW] Gas Mask",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "化学",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_bw_gas_mask_ww_e": {
+      "id": "inns_bw_gas_mask_ww_e",
+      "name": "[INNS/BW] Gas Mask with Vision Upgrade",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "化学",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_bw_gas_mask_ca_90": {
+      "id": "inns_bw_gas_mask_ca_90",
+      "name": "[INNS/BW] Vitzland Gas Mask",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "化学",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_bw_gas_mask_brown_01": {
+      "id": "inns_bw_gas_mask_brown_01",
+      "name": "[INNS/BW] Union Gas Mask",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "化学",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_bw_hood_brown_gasmask": {
+      "id": "inns_bw_hood_brown_gasmask",
+      "name": "[INNS/BW] Hood with Brown Gasmask",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "化学",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_bw_hood_with_xm17": {
+      "id": "inns_bw_hood_with_xm17",
+      "name": "[INNS/BW] Hood with M17 Gasmask",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "化学",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_bw_welder_mask": {
+      "id": "inns_bw_welder_mask",
+      "name": "[INNS/BW] Welder Mask",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_bw_welder_mask_ms": {
+      "id": "inns_bw_welder_mask_ms",
+      "name": "[INNS/BW] Makeshift Welder Mask",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_bw_vitzland_helmet_gasmask": {
+      "id": "inns_bw_vitzland_helmet_gasmask",
+      "name": "[INNS/BW] Vitzland Infantry Helmet With Gasmask",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "化学",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_bw_vitzland_salet_1_gasmask": {
+      "id": "inns_bw_vitzland_salet_1_gasmask",
+      "name": "[INNS/BW] Vitzland Salet With Gasmask",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "化学",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_bw_vitzland_salet_3_gasmask": {
+      "id": "inns_bw_vitzland_salet_3_gasmask",
+      "name": "[INNS/BW] Vitzland Salet With Gasmask",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "化学",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_bw_upgrade_goggle": {
+      "id": "inns_bw_upgrade_goggle",
+      "name": "[INNS/BW] Googles",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_bw_upgrade_iron_mask_1": {
+      "id": "inns_bw_upgrade_iron_mask_1",
+      "name": "[INNS/BW] Iron Mask",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_bw_upgrade_iron_mask_2": {
+      "id": "inns_bw_upgrade_iron_mask_2",
+      "name": "[INNS/BW] Iron Mask",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_bw_upgrade_iron_mask_3": {
+      "id": "inns_bw_upgrade_iron_mask_3",
+      "name": "[INNS/BW] Iron Mask",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_bw_fisher": {
+      "id": "inns_bw_fisher",
+      "name": "[INNS/BW] Crafter Suit",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_bw_fisher_2": {
+      "id": "inns_bw_fisher_2",
+      "name": "[INNS/BW] Crafter Suit",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_bw_fisher_3": {
+      "id": "inns_bw_fisher_3",
+      "name": "[INNS/BW] Crafter Suit",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_bw_mechanic": {
+      "id": "inns_bw_mechanic",
+      "name": "[INNS/BW] Mechanic suit",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_bw_mechanic_blue": {
+      "id": "inns_bw_mechanic_blue",
+      "name": "[INNS/BW] Mechanic suit",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_bw_mechanic_brown": {
+      "id": "inns_bw_mechanic_brown",
+      "name": "[INNS/BW] Mechanic suit",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_bw_mechanic_green": {
+      "id": "inns_bw_mechanic_green",
+      "name": "[INNS/BW] Mechanic suit",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_bw_sloppy_trench_coat": {
+      "id": "inns_bw_sloppy_trench_coat",
+      "name": "[INNS/BW] Trench Coat",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_bw_tavern_apron": {
+      "id": "inns_bw_tavern_apron",
+      "name": "[INNS/BW] Shirt with Apron",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_bw_gasoline": {
+      "id": "inns_bw_gasoline",
+      "name": "[INNS/BW] Fuel Cans",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "化学",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_bw_empty_oil_barrels": {
+      "id": "inns_bw_empty_oil_barrels",
+      "name": "[INNS/BW] Empty Barrel",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_bw_miasma_essence": {
+      "id": "inns_bw_miasma_essence",
+      "name": "[INNS/BW] Misama Essence",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_bw_car_parts": {
+      "id": "inns_bw_car_parts",
+      "name": "[INNS/BW] Mechanical parts",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_bw_fishing": {
+      "id": "inns_bw_fishing",
+      "name": "[INNS/BW] Fishing Equipment",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_bw_canned_fish": {
+      "id": "inns_bw_canned_fish",
+      "name": "[INNS/BW] Canned Fish",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_be_sidearm_colt_m1851_navy": {
+      "id": "inns_be_sidearm_colt_m1851_navy",
+      "name": "[INNS/BE] Colt M1851 Navy",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_be_sidearm_savage_revolver": {
+      "id": "inns_be_sidearm_savage_revolver",
+      "name": "[INNS/BE] Savage M1861 Navy",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_be_sidearm_pepperbox1": {
+      "id": "inns_be_sidearm_pepperbox1",
+      "name": "[INNS/BE] Pepper-box Revolver",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_be_sidearm_pepperbox2": {
+      "id": "inns_be_sidearm_pepperbox2",
+      "name": "[INNS/BE] Pepper-box Pistol",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_be_sidearm_gasser": {
+      "id": "inns_be_sidearm_gasser",
+      "name": "[INNS/BE] Gasser M1870",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "化学",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_be_sidearm_rastgasser": {
+      "id": "inns_be_sidearm_rastgasser",
+      "name": "[INNS/BE] Rast & Gasser M1898",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "化学",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_be_sidearm_colt_dragoon": {
+      "id": "inns_be_sidearm_colt_dragoon",
+      "name": "[INNS/BE] Colt Dragoon",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_be_sidearm_remington1": {
+      "id": "inns_be_sidearm_remington1",
+      "name": "[INNS/BE] Remington Model 1858",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_be_rifle_winchester_lee": {
+      "id": "inns_be_rifle_winchester_lee",
+      "name": "[INNS/BE] M1895 Lee Navy Rifle",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_be_shotgun_winchester_m1897": {
+      "id": "inns_be_shotgun_winchester_m1897",
+      "name": "[INNS/BE] Winchester M1897",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_be_ammo_pistol": {
+      "id": "inns_be_ammo_pistol",
+      "name": "[INNS/BE] Ammunition of Pistol Caliber",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_be_pru_torso_infantry9": {
+      "id": "inns_be_pru_torso_infantry9",
+      "name": "[INNS/BE] German Greatcoat",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_be_civilian_hat1": {
+      "id": "inns_be_civilian_hat1",
+      "name": "[INNS/BE] Wide-brimmed Hat",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_be_civilian_hat2": {
+      "id": "inns_be_civilian_hat2",
+      "name": "[INNS/BE] Wide-brimmed Hat",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_be_civilian_hat3": {
+      "id": "inns_be_civilian_hat3",
+      "name": "[INNS/BE] Top Hat",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_be_civilian_hat4": {
+      "id": "inns_be_civilian_hat4",
+      "name": "[INNS/BE] Bowler Hat",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_be_gasmask_russian": {
+      "id": "inns_be_gasmask_russian",
+      "name": "[INNS/BE] Zelinsky-Kummant Gas Mask",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "化学",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_be_gasmask_german": {
+      "id": "inns_be_gasmask_german",
+      "name": "[INNS/BE] Leather Gas Mask",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "化学",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_be_gasmask_british": {
+      "id": "inns_be_gasmask_british",
+      "name": "[INNS/BE] Small Box Respirator",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "化学",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_be_gasmask_french": {
+      "id": "inns_be_gasmask_french",
+      "name": "[INNS/BE] M2 Gas Mask",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "化学",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_be_gasmask_imrovised1": {
+      "id": "inns_be_gasmask_imrovised1",
+      "name": "[INNS/BE] Improvised Face Bandage",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "化学",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_inns_be_gasmask_imrovised2": {
+      "id": "inns_be_gasmask_imrovised2",
+      "name": "[INNS/BE] Improvised Face Bandage",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "化学",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers"
+    },
+    "itm_gothic_hv_vampire_armor": {
+      "id": "gothic_hv_vampire_armor",
+      "name": "[GOTHIC HUNTER/VAMPIRE] Vampire Plate Armour",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "历史遗留",
+      "technology_tier": "冷兵器",
+      "worldbuilding_role": "古老传统",
+      "faction": "K1_Inquisition"
+    },
+    "itm_gothic_hv_vampire_armour": {
+      "id": "gothic_hv_vampire_armour",
+      "name": "[GOTHIC HUNTER/VAMPIRE] Vampire Armour",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "历史遗留",
+      "technology_tier": "冷兵器",
+      "worldbuilding_role": "古老传统",
+      "faction": "K1_Inquisition"
+    },
+    "itm_gothic_hv_vampire_suit": {
+      "id": "gothic_hv_vampire_suit",
+      "name": "[GOTHIC HUNTER/VAMPIRE] Vampire Evening Suit",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "历史遗留",
+      "technology_tier": "冷兵器",
+      "worldbuilding_role": "古老传统",
+      "faction": "K1_Inquisition"
+    },
+    "itm_gothic_hv_vampire_suit1": {
+      "id": "gothic_hv_vampire_suit1",
+      "name": "[GOTHIC HUNTER/VAMPIRE] Vampire Evening Suit1",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "历史遗留",
+      "technology_tier": "冷兵器",
+      "worldbuilding_role": "古老传统",
+      "faction": "K1_Inquisition"
+    },
+    "itm_gothic_hv_vampire_medium_armour": {
+      "id": "gothic_hv_vampire_medium_armour",
+      "name": "[GOTHIC HUNTER/VAMPIRE] Vampire Battle Armour",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "历史遗留",
+      "technology_tier": "冷兵器",
+      "worldbuilding_role": "古老传统",
+      "faction": "K1_Inquisition"
+    },
+    "itm_gothic_hv_vampire_plate_armour": {
+      "id": "gothic_hv_vampire_plate_armour",
+      "name": "[GOTHIC HUNTER/VAMPIRE] Vampire Full Plate Armour",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "历史遗留",
+      "technology_tier": "冷兵器",
+      "worldbuilding_role": "古老传统",
+      "faction": "K1_Inquisition"
+    },
+    "itm_gothic_hv_vampire_plate_armour_red": {
+      "id": "gothic_hv_vampire_plate_armour_red",
+      "name": "[GOTHIC HUNTER/VAMPIRE] Armour of Blood",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "历史遗留",
+      "technology_tier": "冷兵器",
+      "worldbuilding_role": "古老传统",
+      "faction": "K1_Inquisition"
+    },
+    "itm_gothic_hv_vampire_plate_armour_gold": {
+      "id": "gothic_hv_vampire_plate_armour_gold",
+      "name": "[GOTHIC HUNTER/VAMPIRE] Vampire Full Plate Armour",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "历史遗留",
+      "technology_tier": "冷兵器",
+      "worldbuilding_role": "古老传统",
+      "faction": "K1_Inquisition"
+    },
+    "itm_gothic_hv_vampire_plate_armour_black": {
+      "id": "gothic_hv_vampire_plate_armour_black",
+      "name": "[GOTHIC HUNTER/VAMPIRE] Vampire Full Plate Armour",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "历史遗留",
+      "technology_tier": "冷兵器",
+      "worldbuilding_role": "古老传统",
+      "faction": "K1_Inquisition"
+    },
+    "itm_gothic_hv_vampire_plate_armour_carstein": {
+      "id": "gothic_hv_vampire_plate_armour_carstein",
+      "name": "[GOTHIC HUNTER/VAMPIRE] Von Carstein Plate Armour",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "历史遗留",
+      "technology_tier": "冷兵器",
+      "worldbuilding_role": "古老传统",
+      "faction": "K1_Inquisition"
+    },
+    "itm_gothic_hv_vampire_evening_armour": {
+      "id": "gothic_hv_vampire_evening_armour",
+      "name": "[GOTHIC HUNTER/VAMPIRE] Vampire Evening Armour",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "历史遗留",
+      "technology_tier": "冷兵器",
+      "worldbuilding_role": "古老传统",
+      "faction": "K1_Inquisition"
+    },
+    "itm_gothic_hv_vampire_evening_armour2": {
+      "id": "gothic_hv_vampire_evening_armour2",
+      "name": "[GOTHIC HUNTER/VAMPIRE] Vampire Evening Armour",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "历史遗留",
+      "technology_tier": "冷兵器",
+      "worldbuilding_role": "古老传统",
+      "faction": "K1_Inquisition"
+    },
+    "itm_gothic_hv_vampire_evening_armour3": {
+      "id": "gothic_hv_vampire_evening_armour3",
+      "name": "[GOTHIC HUNTER/VAMPIRE] Vampire Evening Armour",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "历史遗留",
+      "technology_tier": "冷兵器",
+      "worldbuilding_role": "古老传统",
+      "faction": "K1_Inquisition"
+    },
+    "itm_gothic_hv_vampire_evening_armour4": {
+      "id": "gothic_hv_vampire_evening_armour4",
+      "name": "[GOTHIC HUNTER/VAMPIRE] Female Vampire Evening Armour",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "历史遗留",
+      "technology_tier": "冷兵器",
+      "worldbuilding_role": "古老传统",
+      "faction": "K1_Inquisition"
+    },
+    "itm_gothic_hv_vampire_evening_armour5": {
+      "id": "gothic_hv_vampire_evening_armour5",
+      "name": "[GOTHIC HUNTER/VAMPIRE] Female Vampire Evening Armour",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "历史遗留",
+      "technology_tier": "冷兵器",
+      "worldbuilding_role": "古老传统",
+      "faction": "K1_Inquisition"
+    },
+    "itm_gothic_hv_vampire_evening_armour6": {
+      "id": "gothic_hv_vampire_evening_armour6",
+      "name": "[GOTHIC HUNTER/VAMPIRE] Female Vampire Evening Armour",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "历史遗留",
+      "technology_tier": "冷兵器",
+      "worldbuilding_role": "古老传统",
+      "faction": "K1_Inquisition"
+    },
+    "itm_gothic_hv_vampire_lord_hat": {
+      "id": "gothic_hv_vampire_lord_hat",
+      "name": "[GOTHIC HUNTER/VAMPIRE] Vampire Evening Hat",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "历史遗留",
+      "technology_tier": "冷兵器",
+      "worldbuilding_role": "古老传统",
+      "faction": "K1_Inquisition"
+    },
+    "itm_gothic_hv_vampire_lord_hat1": {
+      "id": "gothic_hv_vampire_lord_hat1",
+      "name": "[GOTHIC HUNTER/VAMPIRE] Vampire Evening Hat1",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "历史遗留",
+      "technology_tier": "冷兵器",
+      "worldbuilding_role": "古老传统",
+      "faction": "K1_Inquisition"
+    },
+    "itm_gothic_hv_vampire_lord_helm": {
+      "id": "gothic_hv_vampire_lord_helm",
+      "name": "[GOTHIC HUNTER/VAMPIRE] Vampire Helm",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "历史遗留",
+      "technology_tier": "冷兵器",
+      "worldbuilding_role": "古老传统",
+      "faction": "K1_Inquisition"
+    },
+    "itm_gothic_hv_vampire_lord_helm_gold": {
+      "id": "gothic_hv_vampire_lord_helm_gold",
+      "name": "[GOTHIC HUNTER/VAMPIRE] Vampire Helm",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "历史遗留",
+      "technology_tier": "冷兵器",
+      "worldbuilding_role": "古老传统",
+      "faction": "K1_Inquisition"
+    },
+    "itm_gothic_hv_vampire_lord_helm_red": {
+      "id": "gothic_hv_vampire_lord_helm_red",
+      "name": "[GOTHIC HUNTER/VAMPIRE] Vampire Helm",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "历史遗留",
+      "technology_tier": "冷兵器",
+      "worldbuilding_role": "古老传统",
+      "faction": "K1_Inquisition"
+    },
+    "itm_gothic_hv_vampire_lord_helm_black": {
+      "id": "gothic_hv_vampire_lord_helm_black",
+      "name": "[GOTHIC HUNTER/VAMPIRE] Vampire Helm",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "历史遗留",
+      "technology_tier": "冷兵器",
+      "worldbuilding_role": "古老传统",
+      "faction": "K1_Inquisition"
+    },
+    "itm_gothic_hv_vampire_shoes": {
+      "id": "gothic_hv_vampire_shoes",
+      "name": "[GOTHIC HUNTER/VAMPIRE] Vampire Shoes",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "历史遗留",
+      "technology_tier": "冷兵器",
+      "worldbuilding_role": "古老传统",
+      "faction": "K1_Inquisition"
+    },
+    "itm_gothic_hv_vampire_gauntlets": {
+      "id": "gothic_hv_vampire_gauntlets",
+      "name": "[GOTHIC HUNTER/VAMPIRE] Vampire Gauntlets",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "历史遗留",
+      "technology_tier": "冷兵器",
+      "worldbuilding_role": "古老传统",
+      "faction": "K1_Inquisition"
+    },
+    "itm_gothic_hv_vampire_gloves": {
+      "id": "gothic_hv_vampire_gloves",
+      "name": "[GOTHIC HUNTER/VAMPIRE] Vampire Gloves",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "历史遗留",
+      "technology_tier": "冷兵器",
+      "worldbuilding_role": "古老传统",
+      "faction": "K1_Inquisition"
+    }
+  }
+}

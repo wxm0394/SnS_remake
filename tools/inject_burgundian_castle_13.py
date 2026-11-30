@@ -14,12 +14,16 @@ compiled Lab ID_scene_props.py & ID_items.py indices.
 import os
 import sys
 
-GAME_DIR = "/home/wxm/GOG Games/Mount Blade Warband/game"
-LAB_DIR = os.path.join(GAME_DIR, "Modules", "SnS_remake")
+GAME_DIR = os.environ.get("SNS_GAME_DIR") or os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+LAB_DIR = os.environ.get("SNS_LAB_DIR") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DOAC_DIR = os.path.join(GAME_DIR, "Modules", "[TEST] Deeds of Arms and Chivalry 21 March.7z")
 
 LAB_SCO_DIR = os.path.join(LAB_DIR, "SceneObj")
+_DONOR_CHECK_DOAC_SCO_DIR = True
 DOAC_SCO_DIR = os.path.join(DOAC_DIR, "SceneObj")
+if not os.path.isdir(DOAC_SCO_DIR) or not os.path.isdir(os.path.join(LAB_DIR, "SceneObj")):
+    print(f"[SKIP] inject_burgundian_castle_13.py: external donor directory {DOAC_SCO_DIR} not present; keeping existing SceneObj/ intact.")
+    raise SystemExit(0)
 
 sys.path.insert(0, os.path.join(LAB_DIR, "tools"))
 from inject_srml_stronghold_props import load_id_map, parse_sco, write_sco

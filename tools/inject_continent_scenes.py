@@ -30,8 +30,8 @@ import shutil
 import struct
 import sys
 
-GAME_DIR = "/home/wxm/GOG Games/Mount Blade Warband/game"
-LAB_DIR = os.path.join(GAME_DIR, "Modules", "SnS_remake")
+GAME_DIR = os.environ.get("SNS_GAME_DIR") or os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+LAB_DIR = os.environ.get("SNS_LAB_DIR") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LAB_SCO_DIR = os.path.join(LAB_DIR, "SceneObj")
 ARCHIVE_DIR = os.path.join(LAB_DIR, "SceneObj_Archive")
 MANIFEST_PATH = os.path.join(LAB_DIR, "tools", "continent_scenes_manifest.json")
@@ -195,7 +195,14 @@ def deploy_stage_a(stage_a, props_lower, items_lower):
 
 
 def deploy_pack(pack_name, pack, props_lower, items_lower):
-    src_sco_dir = os.path.join(pack["source_dir"], "SceneObj")
+    raw_src_dir = pack["source_dir"]
+    mod_basename = os.path.basename(raw_src_dir.rstrip("/"))
+    cand_dir = os.path.join(GAME_DIR, "Modules", mod_basename)
+    resolved_src_dir = cand_dir if os.path.isdir(cand_dir) else raw_src_dir
+    src_sco_dir = os.path.join(resolved_src_dir, "SceneObj")
+    if not os.path.isdir(src_sco_dir):
+        print(f"  [SKIP] [{pack_name}] external donor directory {src_sco_dir} not present; keeping existing SceneObj/ intact.")
+        return 0
     prop_map = pack["prop_map"]
     item_map = pack["item_map"]
     sco_pairs = pack["sco_pairs"]
@@ -251,6 +258,9 @@ def deploy_pack(pack_name, pack, props_lower, items_lower):
 
 
 def main():
+    if not os.path.isdir(LAB_SCO_DIR):
+        print(f"[SKIP] inject_continent_scenes.py: {LAB_SCO_DIR} not present; skipping.")
+        return
     with open(MANIFEST_PATH, "r", encoding="utf-8") as f:
         manifest = json.load(f)
 

@@ -15,9 +15,10 @@ import os
 import re
 import struct
 
-GAME_DIR = "/home/wxm/GOG Games/Mount Blade Warband/game"
-LAB_DIR = os.path.join(GAME_DIR, "Modules", "SnS_remake")
+GAME_DIR = os.environ.get("SNS_GAME_DIR") or os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+LAB_DIR = os.environ.get("SNS_LAB_DIR") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WSC_DIR = os.path.join(GAME_DIR, "Modules", "WSC_mistletoe")
+_DONOR_CHECK_WSC_SCO_DIR = True
 WSC_SCO_DIR = os.path.join(WSC_DIR, "SceneObj")
 LAB_SCO_DIR = os.path.join(LAB_DIR, "SceneObj")
 MANIFEST_PATH = os.path.join(LAB_DIR, "tools", "wsc_strongholds_manifest.json")
@@ -446,6 +447,9 @@ def apply_bamberg_landmarks(dst_fn, objs, props_lower):
 
 
 def main():
+    if not os.path.isdir(WSC_SCO_DIR) or not os.path.isdir(os.path.join(LAB_DIR, "SceneObj")):
+        print(f"[SKIP] inject_wsc_stronghold_props.py: external donor directory {WSC_SCO_DIR} not present; keeping existing SceneObj/ intact.")
+        return
     with open(MANIFEST_PATH, "r", encoding="utf-8") as f:
         manifest = json.load(f)
     town_map = manifest["town_map"]

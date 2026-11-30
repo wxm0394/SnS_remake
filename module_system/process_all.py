@@ -96,6 +96,8 @@ def main() -> None:
                 module_animations.animations[idx][0] = name
             _FIND_OBJ_CACHE.pop((id(module_animations.animations), len(module_animations.animations)), None)
 
+    from assembly.compile_modules import verify_and_assemble
+    verify_and_assemble(MS_DIR)
     dt = time.perf_counter() - t0
     print(f"=== SnS_remake Single-Process Build Complete in {dt:.2f}s ===")
 
