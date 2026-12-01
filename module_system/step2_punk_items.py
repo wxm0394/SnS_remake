@@ -318,9 +318,9 @@ STEP2_PUNK_OVERHAUL_ITEMS = [
    itp_type_one_handed_wpn|itp_merchandise|itp_primary, itc_dagger,
    480, weight(0.5)|abundance(40)|difficulty(0)|spd_rtng(106)|weapon_length(42)|swing_damage(16, blunt)|thrust_damage(18, blunt), imodbits_none],
 
-  ["k1_inq_plague_beak_gauntlets", "[K1/INQ] Solomon Inquisition Leather Gloves", [("k1_inq_plague_beak_gauntlet_L", 0)],
-   itp_type_hand_armor|itp_merchandise, 0, 520,
-   weight(0.75)|abundance(50)|difficulty(0)|body_armor(8), imodbits_armor],
+  ["k1_inq_plague_beak_gauntlets", "[K1/INQ] Solomon Inquisition Hooded-Beak Gas Gauntlets", [("k1_inq_plague_beak_gauntlet_L", 0)],
+   itp_type_hand_armor|itp_merchandise|itp_covers_beard, 0, 1180,
+   weight(1.25)|abundance(45)|difficulty(0)|body_armor(10), imodbits_armor],
 
   ["k1_plague_doctor_hat_a", "[K1/INQ] 17th-Century Solomon Quarantine Physician Hat & Beak", [("sp_hd_doc_plague_hat", 0)],
    itp_type_head_armor|itp_merchandise|itp_covers_head|itp_covers_hair|itp_covers_beard, 0, 920,
@@ -341,4 +341,17 @@ STEP2_PUNK_OVERHAUL_ITEMS = [
   ["k1_plague_doctor_robe_brown", "[K1/INQ] 17th-Century Brown Waxed Lazaretto Physician Cassock", [("k1_plague_doctor_robe_brown", 0)],
    itp_type_body_armor|itp_merchandise|itp_covers_legs, 0, 1780,
    weight(6.0)|abundance(35)|difficulty(0)|body_armor(36)|leg_armor(15), imodbits_cloth],
+
+  # === K1 T5 ORNATE STEAMPUNK CAVALRY SET (FROM BRAVE NEW WORLD) ===
+  ["k1_inq_gilded_steam_juggernaut", "[K1/INQ] Solomon Gilded Brass-Plate Steam Juggernaut Harness", [("k1_bnw_gr_jugger", 0)],
+   itp_type_body_armor|itp_merchandise|itp_covers_legs, 0, 5800,
+   weight(24.0)|abundance(25)|difficulty(10)|body_armor(62)|leg_armor(24), imodbits_armor],
+
+  ["k1_inq_gilded_conq_mask_helm", "[K1/INQ] Toledo Gilded-Crest Inquisition Visor Morion", [("k1_bnw_gc_conq_mask", 0)],
+   itp_type_head_armor|itp_merchandise|itp_covers_head, 0, 2450,
+   weight(3.0)|abundance(30)|difficulty(8)|head_armor(52), imodbits_armor],
+
+  ["k1_inq_goggle_visor_helm", "[K1/INQ] Solomon Brass-Goggled Steam-Visor Greathelm", [("k1_bnw_gr_grenadier_3", 0)],
+   itp_type_head_armor|itp_merchandise|itp_covers_head, 0, 2380,
+   weight(2.8)|abundance(30)|difficulty(8)|head_armor(51), imodbits_armor],
 ]

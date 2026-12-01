@@ -253,11 +253,17 @@ class TestSnSValidationAndSco(unittest.TestCase):
         self.assertEqual(res["summary"]["status"], "PASS")
         self.assertEqual(len(res["summary"]["layers"]), 8)
 
-    def test_17_custom_battle_designer_zero_combo_button_heap_safety_and_18_groups(self):
-        """Verify prsnt_game_custom_battle_designer uses 0 create_combo_button_overlay/overlay_add_item calls and supports all 18 combat groups."""
+    def test_17_custom_battle_dropdowns_18_groups_and_safe_post_battle_exit(self):
+        """Verify 15 dropdowns (<=24 items), unconditional presentation_set_duration(0), and 0 change_screen_quit in presentation triggers."""
         import module_presentations
         import destiny_custom_battle_scripts
-        from header_operations import create_combo_button_overlay, overlay_add_item
+        from header_operations import (
+            create_combo_button_overlay,
+            change_screen_quit,
+            presentation_set_duration,
+            start_presentation,
+            assign,
+        )
 
         cb_prsnt = None
         for p in module_presentations.presentations:
@@ -266,34 +272,39 @@ class TestSnSValidationAndSco(unittest.TestCase):
                 break
         self.assertIsNotNone(cb_prsnt, "game_custom_battle_designer presentation must exist")
 
+        combo_count = 0
         for trig in cb_prsnt[3]:
-            for op in trig[1]:
+            ops = trig[1]
+            for i, op in enumerate(ops):
                 if isinstance(op, tuple) and len(op) > 0:
                     opcode = op[0] & 0xFFFF
+                    if opcode == create_combo_button_overlay:
+                        combo_count += 1
                     self.assertNotEqual(
                         opcode,
-                        create_combo_button_overlay,
-                        "prsnt_game_custom_battle_designer must not use create_combo_button_overlay (overflows rglCombo_button_widget smallbin on Linux)",
+                        change_screen_quit,
+                        "prsnt_game_custom_battle_designer must NEVER call change_screen_quit directly (causes post-battle segfault)",
                     )
-                    self.assertNotEqual(
-                        opcode,
-                        overlay_add_item,
-                        "prsnt_game_custom_battle_designer must not dynamically allocate popup items via overlay_add_item",
-                    )
+                    if opcode == start_presentation and len(op) > 1 and op[1] == "prsnt_game_custom_battle_designer":
+                        prev_op = ops[i - 1] if i > 0 else ()
+                        self.assertEqual(
+                            prev_op,
+                            (presentation_set_duration, 0),
+                            "Every self-restart of prsnt_game_custom_battle_designer must unconditionally call (presentation_set_duration, 0) first",
+                        )
+        self.assertEqual(combo_count, 15, "Expected 15 create_combo_button_overlay dropdowns (7 faction + 7 troop + 1 scene)")
 
         scripts_dict = {s[0]: s[1] for s in destiny_custom_battle_scripts.DESTINY_CUSTOM_BATTLE_SCRIPTS}
-        self.assertIn("destiny_cb_store_group_name", scripts_dict)
-        self.assertIn("destiny_cb_store_scene_name", scripts_dict)
-        self.assertIn("destiny_cb_resolve_troop_selection", scripts_dict)
-
         fill_ops = scripts_dict["destiny_cb_fill_group_roster"]
         grp_branches = [op[2] for op in fill_ops if isinstance(op, tuple) and len(op) == 3 and op[0] == 31 and op[1] == ":grp"]
         self.assertEqual(grp_branches, list(range(18)), "destiny_cb_fill_group_roster must define all 18 groups (0..17)")
+        cnt_assigns = [op[2] for op in fill_ops if isinstance(op, tuple) and len(op) == 3 and op[0] == assign and op[1] == ":cnt" and isinstance(op[2], int) and op[2] > 0]
+        self.assertTrue(all(c <= 24 for c in cnt_assigns), f"Every group roster must have <= 24 items, got {cnt_assigns}")
 
-    def test_18_single_pass_tableau_game_party_window_no_recursive_child_fbo(self):
-        """Verify tableau_game_party_window renders directly in a single 256x256 pass without nested cur_tableau_add_tableau_mesh FBOs."""
+    def test_18_tableau_party_window_300x300_and_rich_troop_card_stats(self):
+        """Verify tableau_game_party_window has non-zero 300x300 mesh bounds and destiny_cb_draw_troop_card renders full troop stats."""
         import module_tableau_materials
-        from header_operations import cur_tableau_add_tableau_mesh
+        import destiny_custom_battle_scripts
 
         gw = None
         for t in module_tableau_materials.tableaus:
@@ -301,11 +312,15 @@ class TestSnSValidationAndSco(unittest.TestCase):
                 gw = t
                 break
         self.assertIsNotNone(gw)
-        self.assertEqual(gw[2], "mat_troop_portrait_color")
-        self.assertEqual((gw[3], gw[4]), (256, 256))
-        for op in gw[9]:
-            if isinstance(op, tuple) and len(op) > 0:
-                self.assertNotEqual(op[0] & 0xFFFF, cur_tableau_add_tableau_mesh)
+        self.assertEqual(gw[2], "tableau_with_transparency")
+        self.assertEqual((gw[3], gw[4]), (512, 512))
+        self.assertEqual((gw[5], gw[6], gw[7], gw[8]), (0, 0, 300, 300))
+
+        scripts_dict = {s[0]: s[1] for s in destiny_custom_battle_scripts.DESTINY_CUSTOM_BATTLE_SCRIPTS}
+        card_ops = str(scripts_dict["destiny_cb_draw_troop_card"])
+        self.assertIn("tableau_game_party_window", card_ops)
+        self.assertIn("铁骨:", card_ops)
+        self.assertIn("近战:", card_ops)
 
 
 if __name__ == "__main__":

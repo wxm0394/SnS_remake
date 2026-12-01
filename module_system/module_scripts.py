@@ -52306,10 +52306,12 @@ scripts = [
 
   # === MIASMA & CHEMICAL WARFARE: GAS-MASK PROTECTION & CLOUD REGISTRY SCRIPTS ===
   ("init_gas_mask_item_slots", [
-    # K1 17th-Century Plague Doctor Full-Hooded Beak Masks (head-slot only, zero helmet/face clipping)
+    # K1 17th-Century Plague Doctor Full-Hooded Beak Masks & Fused Glove-Slot Hood-Beak Gauntlets
     (item_set_slot, "itm_k1_plague_doctor_hat_a", slot_item_gas_mask_protection, 1),
     (item_set_slot, "itm_k1_plague_doctor_hat_b", slot_item_gas_mask_protection, 1),
     (item_set_slot, "itm_k1_plague_doctor_hat_c", slot_item_gas_mask_protection, 1),
+    (item_set_slot, "itm_k1_inq_plague_beak_gauntlets", slot_item_gas_mask_protection, 1),
+    (item_set_slot, "itm_k1_inq_goggle_visor_helm", slot_item_gas_mask_protection, 1),
     # K2 / K4 / K5 / Bandit Head-Slot & Glove-Slot Gas Masks and Face Bandages
     (item_set_slot, "itm_inns_pc_mlk_gasmask", slot_item_gas_mask_protection, 1),
     (item_set_slot, "itm_inns_pc_mlk_gasmask_black", slot_item_gas_mask_protection, 1),

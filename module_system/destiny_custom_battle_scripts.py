@@ -2,6 +2,7 @@
 from header_common import *
 from header_operations import *
 from header_troops import *
+from header_skills import *
 from header_presentations import *
 from header_mission_templates import *
 from module_constants import *
@@ -654,11 +655,11 @@ DESTINY_CUSTOM_BATTLE_SCRIPTS = [
 
     (store_mul, ":tableau_param", ":troop_no", 2),
     (create_mesh_overlay_with_tableau_material, reg0, -1, "tableau_game_party_window", ":tableau_param"),
-    (position_set_x, pos1, 580),
-    (position_set_y, pos1, 580),
+    (position_set_x, pos1, 520),
+    (position_set_y, pos1, 520),
     (overlay_set_size, reg0, pos1),
     (store_add, ":mesh_x", ":base_x", 39),
-    (store_add, ":mesh_y", ":base_y", 18),
+    (store_add, ":mesh_y", ":base_y", 22),
     (position_set_x, pos1, ":mesh_x"),
     (position_set_y, pos1, ":mesh_y"),
     (overlay_set_position, reg0, pos1),
@@ -666,21 +667,57 @@ DESTINY_CUSTOM_BATTLE_SCRIPTS = [
     (store_character_level, reg1, ":troop_no"),
     (store_skill_level, ":if_lvl", "skl_ironflesh", ":troop_no"),
     (store_attribute_level, ":str_lvl", ":troop_no", ca_strength),
+    (store_attribute_level, ":agi_lvl", ":troop_no", ca_agility),
     (store_mul, ":hp", ":if_lvl", 2),
     (val_add, ":hp", ":str_lvl"),
     (val_add, ":hp", 35),
     (assign, reg2, ":hp"),
+    (assign, reg3, ":str_lvl"),
+    (assign, reg4, ":agi_lvl"),
     (str_store_troop_name, s0, ":troop_no"),
 
     (store_add, ":text_x", ":base_x", 92),
-    (store_sub, ":text_y", ":base_y", 32),
-    (create_text_overlay, reg0, "@{s0}^Lv:{reg1}  HP:{reg2}", tf_center_justify),
+    (store_sub, ":text_y1", ":base_y", 24),
+    (create_text_overlay, reg0, "@{s0}^Lv:{reg1} HP:{reg2} 力:{reg3}/敏:{reg4}", tf_center_justify),
     (overlay_set_color, reg0, 0xFF1A120B),
-    (position_set_x, pos1, 680),
-    (position_set_y, pos1, 680),
+    (position_set_x, pos1, 640),
+    (position_set_y, pos1, 640),
     (overlay_set_size, reg0, pos1),
     (position_set_x, pos1, ":text_x"),
-    (position_set_y, pos1, ":text_y"),
+    (position_set_y, pos1, ":text_y1"),
+    (overlay_set_position, reg0, pos1),
+
+    (assign, reg5, ":if_lvl"),
+    (store_skill_level, reg6, "skl_power_strike", ":troop_no"),
+    (store_skill_level, reg7, "skl_athletics", ":troop_no"),
+    (store_skill_level, reg8, "skl_riding", ":troop_no"),
+
+    (store_proficiency_level, ":p_1h", ":troop_no", wpt_one_handed_weapon),
+    (store_proficiency_level, ":p_2h", ":troop_no", wpt_two_handed_weapon),
+    (store_proficiency_level, ":p_pole", ":troop_no", wpt_polearm),
+    (assign, ":melee_max", ":p_1h"),
+    (val_max, ":melee_max", ":p_2h"),
+    (val_max, ":melee_max", ":p_pole"),
+    (assign, reg9, ":melee_max"),
+
+    (store_proficiency_level, ":p_arch", ":troop_no", wpt_archery),
+    (store_proficiency_level, ":p_xbow", ":troop_no", wpt_crossbow),
+    (store_proficiency_level, ":p_thrw", ":troop_no", wpt_throwing),
+    (store_proficiency_level, ":p_fire", ":troop_no", wpt_firearm),
+    (assign, ":ranged_max", ":p_arch"),
+    (val_max, ":ranged_max", ":p_xbow"),
+    (val_max, ":ranged_max", ":p_thrw"),
+    (val_max, ":ranged_max", ":p_fire"),
+    (assign, reg10, ":ranged_max"),
+
+    (store_sub, ":text_y2", ":base_y", 64),
+    (create_text_overlay, reg0, "@铁骨:{reg5} 强击:{reg6} 跑:{reg7} 骑:{reg8}^近战:{reg9} 远程:{reg10}", tf_center_justify),
+    (overlay_set_color, reg0, 0xFF3A2818),
+    (position_set_x, pos1, 580),
+    (position_set_y, pos1, 580),
+    (overlay_set_size, reg0, pos1),
+    (position_set_x, pos1, ":text_x"),
+    (position_set_y, pos1, ":text_y2"),
     (overlay_set_position, reg0, pos1),
    ]),
 
@@ -1100,7 +1137,7 @@ DESTINY_CUSTOM_BATTLE_SCRIPTS = [
     (store_add, reg14, reg12, reg13),
 
     # 2. Underline Divider + Unified Coupled Kill/Wound Report in s40
-    (str_store_string, s40, "@^________________________________________________________^【我方总杀敌: {reg7} (击杀{reg5}/击伤{reg6})】 {s41}^【敌方总杀敌: {reg14} (击杀{reg12}/击伤{reg13})】 {s42}"),
+    (str_store_string, s40, "@^--------------------------------------------------------^【我方总杀敌: {reg7} (击杀{reg5}/击伤{reg6})】 {s41}^【敌方总杀敌: {reg14} (击杀{reg12}/击伤{reg13})】 {s42}"),
    ]),
 
   # script_destiny_cb_get_safe_spawn_count

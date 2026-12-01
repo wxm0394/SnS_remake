@@ -106,6 +106,27 @@ EXPLICIT_ITEM_REGISTRY: Dict[str, dict] = {
         "worldbuilding_role": "医疗",
         "faction": "K1_Inquisition",
     },
+    "k1_inq_gilded_steam_juggernaut": {
+        "origin_era": "B",
+        "provenance": "当代制造",
+        "technology_tier": "工业机械",
+        "worldbuilding_role": "军用",
+        "faction": "K1_Inquisition",
+    },
+    "k1_inq_gilded_conq_mask_helm": {
+        "origin_era": "A",
+        "provenance": "历史遗留",
+        "technology_tier": "工业机械",
+        "worldbuilding_role": "军用",
+        "faction": "K1_Inquisition",
+    },
+    "k1_inq_goggle_visor_helm": {
+        "origin_era": "B",
+        "provenance": "当代制造",
+        "technology_tier": "工业机械",
+        "worldbuilding_role": "军用",
+        "faction": "K1_Inquisition",
+    },
     "book_plaguedoctor": {
         "origin_era": "A",
         "provenance": "历史遗留",
