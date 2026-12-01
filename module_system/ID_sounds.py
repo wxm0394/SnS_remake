@@ -338,5 +338,8 @@ snd_avfx_ghost_die = 336
 snd_avfx_ghost_att = 337
 snd_avfx_holy_smite = 338
 snd_avfx_decap_slice = 339
+snd_sns_corpse_demon_roar = 340
+snd_app_bullet_hit_ground = 341
+snd_app_shell_explosion = 342
 
 

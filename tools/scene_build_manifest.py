@@ -77,6 +77,7 @@ def run_scene_pipeline(
     force: bool = False,
     dry_run: bool = False,
     audit_all: bool = False,
+    mode: str = "auto",
 ) -> dict:
     manifest_path = lab_dir / "tools" / "scene_build_manifest.json"
     reports_dir = lab_dir / "build" / "reports"
@@ -86,6 +87,9 @@ def run_scene_pipeline(
     current_hashes = compute_source_fingerprints(lab_dir)
     sco_dir = lab_dir / "SceneObj"
     has_sceneobj = sco_dir.is_dir()
+    effective_mode = (mode or os.environ.get("SNS_BUILD_MODE", "auto")).strip().lower()
+    if effective_mode == "auto":
+        effective_mode = "full-build" if has_sceneobj else "source-only"
 
     prev_manifest = {}
     if manifest_path.is_file():
@@ -99,19 +103,20 @@ def run_scene_pipeline(
         k for k, v in current_hashes.items() if prev_hashes.get(k) != v
     ]
 
-    if not has_sceneobj:
+    if effective_mode == "source-only" or not has_sceneobj:
         summary = {
             "check": "scene_build_manifest",
             "status": "SKIP",
+            "mode": effective_mode,
             "checked": len(current_hashes),
             "failed": 0,
             "skipped": len(SCENE_INJECTOR_PIPELINE),
             "changed_inputs": changed_inputs,
             "source_fingerprints": current_hashes,
-            "note": "SceneObj/ not present in source-only environment",
+            "note": "SceneObj/ skipped in source-only mode",
         }
         report_path.write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-        print("[SceneManifest] status=SKIP (SceneObj/ not present in source-only checkout)", flush=True)
+        print(f"[SceneManifest] status=SKIP (mode={effective_mode})", flush=True)
         return summary
 
     if not force and not changed_inputs and prev_manifest.get("last_result") == "PASS":
@@ -199,11 +204,12 @@ def main():
     parser.add_argument("--force", action="store_true", help="Force full scene re-injection regardless of manifest hashes")
     parser.add_argument("--dry-run", action="store_true", help="Run in dry-run mode without modifying .sco files or manifest")
     parser.add_argument("--all", action="store_true", help="Pass --all to audit_siege_sco.py to audit all SceneObj/*.sco files")
+    parser.add_argument("--mode", choices=("auto", "source-only", "full-build"), default="auto", help="Execution mode (auto, source-only, full-build)")
     args = parser.parse_args()
 
     lab = detect_lab_dir()
     try:
-        run_scene_pipeline(lab, force=args.force, dry_run=args.dry_run, audit_all=args.all)
+        run_scene_pipeline(lab, force=args.force, dry_run=args.dry_run, audit_all=args.all, mode=args.mode)
     except Exception as exc:
         print(f"SCENE MANIFEST ERROR: {exc}", file=sys.stderr, flush=True)
         raise SystemExit(1)

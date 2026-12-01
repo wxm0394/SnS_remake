@@ -3599,6 +3599,17 @@ scene_props.extend([
 from continent_scene_props import CONTINENT_SCENE_PROPS
 scene_props.extend(CONTINENT_SCENE_PROPS)
 
+# K6 Corpse-Conversion persistent 1815-style green ground flame marker (recycled via 12-slot pool)
+scene_props.append(
+    ("sns_corpse_green_flame_marker", 0, "0", "0",
+     [
+       (ti_on_scene_prop_init,
+        [
+          (particle_system_add_new, "psys_sns_corpse_green_flame"),
+        ]),
+     ]),
+)
+
 # ==============================================================================
 # Mount SnS v2 Occult Tactical Brazier Light Trigger onto Scene Props
 # ==============================================================================

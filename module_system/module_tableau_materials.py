@@ -85,22 +85,17 @@ tableaus = [
     (cur_tableau_add_tableau_mesh, "tableau_troop_profile_alpha_mask", ":troop_no", pos1, 0, 0),
     ]),
 
+  # Single-pass non-nested transparent portrait (prevents Linux/NVIDIA recursive tableau_manager_callback_Imp
+  # FBO heap corruption "corrupted double-linked list" in multi-card screens like Troop Tree & Custom Battle,
+  # while clearing FBO alpha to 0x00 via tableau_with_transparency so no opaque beige rectangle appears).
+  # IMPORTANT: keep bounds (0, 0, 300, 300) and pass :troop_no unmodified (script_add_troop_to_cur_tableau_for_party
+  # already strips the hide_weapons bit via val_div 2).
   ("game_party_window", 0, "tableau_with_transparency", 512, 512, 0, 0, 300, 300,
    [
        (store_script_param, ":troop_no", 1),
-       (cur_tableau_set_background_color, 0xFF888888),
-       (cur_tableau_set_ambient_light, 10,11,15),
-       (set_fixed_point_multiplier, 100),
-       (cur_tableau_set_camera_parameters, 0, 40, 40, 0, 100000),
-
-       (init_position, pos1),
-       (position_set_z, pos1, 100),
-       (position_set_x, pos1, -20),
-       (position_set_y, pos1, -20),
-       (cur_tableau_add_tableau_mesh, "tableau_troop_party_color", ":troop_no", pos1, 0, 0),
-       (position_set_z, pos1, 200),
-       (cur_tableau_add_tableau_mesh, "tableau_troop_party_alpha_mask", ":troop_no", pos1, 0, 0),
-       (position_set_z, pos1, 300),
+       (cur_tableau_set_background_color, 0x00C6BB94),
+       (cur_tableau_set_ambient_light, 10, 11, 15),
+       (call_script, "script_add_troop_to_cur_tableau_for_party", ":troop_no"),
        ]),
 
   ("game_troop_label_banner", 0, "tableau_with_transparency", 256, 256, -128, 0, 128, 256,

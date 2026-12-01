@@ -254,14 +254,17 @@ class TestSnSValidationAndSco(unittest.TestCase):
         self.assertEqual(len(res["summary"]["layers"]), 8)
 
     def test_17_custom_battle_dropdowns_18_groups_and_safe_post_battle_exit(self):
-        """Verify 15 dropdowns (<=24 items), unconditional presentation_set_duration(0), and 0 change_screen_quit in presentation triggers."""
+        """Verify 15 dropdowns (<=24 items), guarded self-restart when inside game_menu (prevents post-battle summary flicker), mnf_disable_all_keys on custom_battle_end, and 0 change_screen_quit in presentation triggers."""
         import module_presentations
+        import module_game_menus
         import destiny_custom_battle_scripts
+        from header_game_menus import mnf_disable_all_keys
         from header_operations import (
             create_combo_button_overlay,
             change_screen_quit,
             presentation_set_duration,
             start_presentation,
+            try_end,
             assign,
         )
 
@@ -287,12 +290,16 @@ class TestSnSValidationAndSco(unittest.TestCase):
                     )
                     if opcode == start_presentation and len(op) > 1 and op[1] == "prsnt_game_custom_battle_designer":
                         prev_op = ops[i - 1] if i > 0 else ()
-                        self.assertEqual(
+                        self.assertIn(
                             prev_op,
-                            (presentation_set_duration, 0),
-                            "Every self-restart of prsnt_game_custom_battle_designer must unconditionally call (presentation_set_duration, 0) first",
+                            (try_end, (try_end,)),
+                            "Every self-restart of prsnt_game_custom_battle_designer must guard (presentation_set_duration, 0) with (eq, '$g_cb_in_game_menu', 0) so hotkeys/clicks do not re-expose mnu_custom_battle_end",
                         )
         self.assertEqual(combo_count, 15, "Expected 15 create_combo_button_overlay dropdowns (7 faction + 7 troop + 1 scene)")
+
+        end_menu = next((m for m in module_game_menus.game_menus if m[0] == "custom_battle_end"), None)
+        self.assertIsNotNone(end_menu)
+        self.assertTrue(end_menu[1] & mnf_disable_all_keys, "mnu_custom_battle_end must set mnf_disable_all_keys")
 
         scripts_dict = {s[0]: s[1] for s in destiny_custom_battle_scripts.DESTINY_CUSTOM_BATTLE_SCRIPTS}
         fill_ops = scripts_dict["destiny_cb_fill_group_roster"]
@@ -302,9 +309,10 @@ class TestSnSValidationAndSco(unittest.TestCase):
         self.assertTrue(all(c <= 24 for c in cnt_assigns), f"Every group roster must have <= 24 items, got {cnt_assigns}")
 
     def test_18_tableau_party_window_300x300_and_rich_troop_card_stats(self):
-        """Verify tableau_game_party_window has non-zero 300x300 mesh bounds and destiny_cb_draw_troop_card renders full troop stats."""
+        """Verify tableau_game_party_window is single-pass transparent (no nested FBO crash, no beige box), keeps 300x300 bounds, does not double-divide troop_no, and destiny_cb_draw_troop_card renders full troop stats."""
         import module_tableau_materials
         import destiny_custom_battle_scripts
+        from header_operations import cur_tableau_add_tableau_mesh, val_div
 
         gw = None
         for t in module_tableau_materials.tableaus:
@@ -315,12 +323,36 @@ class TestSnSValidationAndSco(unittest.TestCase):
         self.assertEqual(gw[2], "tableau_with_transparency")
         self.assertEqual((gw[3], gw[4]), (512, 512))
         self.assertEqual((gw[5], gw[6], gw[7], gw[8]), (0, 0, 300, 300))
+        opcodes = [op[0] & 0xFFFF for op in gw[9] if isinstance(op, tuple) and len(op) > 0]
+        self.assertNotIn(
+            cur_tableau_add_tableau_mesh,
+            opcodes,
+            "tableau_game_party_window must stay single-pass (nested cur_tableau_add_tableau_mesh triggers glibc corrupted double-linked list in Linux directx_thread)",
+        )
+        self.assertNotIn(
+            val_div,
+            opcodes,
+            "tableau_game_party_window must pass :troop_no unmodified (script_add_troop_to_cur_tableau_for_party already does val_div 2)",
+        )
 
         scripts_dict = {s[0]: s[1] for s in destiny_custom_battle_scripts.DESTINY_CUSTOM_BATTLE_SCRIPTS}
         card_ops = str(scripts_dict["destiny_cb_draw_troop_card"])
         self.assertIn("tableau_game_party_window", card_ops)
         self.assertIn("铁骨:", card_ops)
         self.assertIn("近战:", card_ops)
+
+    def test_19_module_ini_linux_memory_flags_and_engine_guard_specs(self):
+        """Ensure module.ini never flips Linux heap-corruption flags back to 1, and all 6 engine binary patch specs stay intact."""
+        import verify_and_patch_engine as eg
+
+        ini_errors = eg.check_module_ini(REPO_ROOT / "module.ini")
+        self.assertEqual(ini_errors, [], f"Unsafe module.ini flags: {ini_errors}")
+        self.assertEqual(len(eg.ENGINE_PATCHES), 6)
+        patch_0xe26388 = next(
+            (p for p in eg.ENGINE_PATCHES if p["file_off"] == 0xA26388), None
+        )
+        self.assertIsNotNone(patch_0xe26388)
+        self.assertEqual(patch_0xe26388["patched_hex"], "bf002000009090")
 
 
 if __name__ == "__main__":

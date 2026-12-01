@@ -3996,3 +3996,4 @@ spr_chimney_stack3 = 3994
 spr_train_rail_short = 3995
 spr_train_rail_long = 3996
 spr_salt_mine_shop_smoke = 3997
+spr_sns_corpse_green_flame_marker = 3998

@@ -1519,6 +1519,7 @@ for _idx, _itm in enumerate(items):
                 _new_itm.append([])
             _new_itm.append(_trigs)
         items[_idx] = _new_itm
+
     elif _itm_id in _SNS_SMOKE_ITEMS:
         _trigs = list(_itm[8]) if len(_itm) > 8 and isinstance(_itm[8], list) else []
         _trigs.append(_build_flare_or_smoke_trig(is_flare=0))
@@ -1530,3 +1531,12 @@ for _idx, _itm in enumerate(items):
                 _new_itm.append([])
             _new_itm.append(_trigs)
         items[_idx] = _new_itm
+
+# ==============================================================================
+# Mount 18th Appenninica Firearm/Grenade VFX, Option-B Reload Speeds,
+# Muzzle vs Breech Reload Separation, and Civil-War Mounted Rifle Ban
+# ==============================================================================
+from systems.military.firearm_vfx_and_reloads import (
+    apply_firearm_vfx_reloads_and_horse_ban as _apply_firearm_vfx_reloads,
+)
+_apply_firearm_vfx_reloads(items)

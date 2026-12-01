@@ -1,0 +1,13 @@
+# SnS_remake Project Guardrails (Read by Cursor & AI Assistants)
+
+## HARD RED LINES — NEVER VIOLATE
+1. **NEVER overwrite, replace, restore, or `cp` over `../../mb_warband_linux`** (the Linux native engine binary).
+   - It carries 6 mandatory x86-64 patches (most critically `0xe26388` `matWorldArray` `0x700 -> 0x2000` heap-overflow fix).
+   - After any sync/edit, verify with: `python3 tools/verify_and_patch_engine.py --check`
+   - If ever drifted, heal ONLY via: `python3 tools/verify_and_patch_engine.py --apply`
+2. **NEVER set `reduce_texture_loader_memory_usage = 1` or `use_texture_degration_cache = 1` in `module.ini`.**
+   - Both MUST remain `0` on Linux native Warband to prevent `directx_thread` / `smallbin` heap corruption.
+3. **NEVER bypass `bash build.sh` or `pytest -q tests`.**
+   - All Python edits under `module_system/` must pass `bash build.sh`, `pytest -q tests`, and `SNS_BUILD_MODE=source-only python3 -B module_system/process_all.py`.
+4. **Do NOT fabricate or exaggerate validation/classifier metrics in `README.md` or docstrings.**
+   - Keep `README.md` strictly synchronized with `build/reports/validation_summary.json` and `tests/test_sns_validation_and_sco.py`.

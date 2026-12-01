@@ -36,3 +36,4 @@ jobs:
         run: |
           python3 -B module_system/process_all.py
           python3 tools/scene_build_manifest.py --mode=source-only
+          python3 tools/verify_and_patch_engine.py --check --game-dir /nonexistent_ci_game_dir

@@ -24,6 +24,7 @@ TEMP_ARRAY_A_PARTITIONS = {
     "dread_and_holy_aura_sources":      (620, 659),
     "corpse_conversion_ring_buffer_b":  (660, 729),
     "custom_battle_scoreboard_stats":   (730, 795),
+    "corpse_green_flame_pool":          (800, 839),
 }
 
 # Dedicated Agent Slots (89..99)
@@ -66,3 +67,7 @@ SLOT_CORPSE_TROOP_BASE            = 660
 SLOT_CORPSE_SCHOOL_BASE           = 676
 SLOT_CORPSE_KILLER_TEAM_BASE      = 692
 SLOT_CORPSE_AGENT_BASE            = 708
+SLOT_CORPSE_FLAME_CURSOR          = 800
+SLOT_CORPSE_ROAR_COOLDOWN         = 801
+SLOT_CORPSE_FLAME_PROP_BASE       = 804
+SLOT_CORPSE_FLAME_TIMER_BASE      = 816

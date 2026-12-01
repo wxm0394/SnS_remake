@@ -2,11 +2,11 @@
 
 ## 1. Modular Architecture (`module_system/`)
 - **`core/`**:
-  - `shared_constants.py`: Unified non-overlapping slot partitions (`AGENT_SLOT_PARTITIONS` covering slots `0..99` and `TEMP_ARRAY_A_PARTITIONS` covering slots `0..795`).
+  - `shared_constants.py`: Unified non-overlapping slot partitions (`AGENT_SLOT_PARTITIONS` covering slots `0..99` and `TEMP_ARRAY_A_PARTITIONS` covering slots `0..839`).
   - `global_variables.py`: Categorized global variable declarations for Custom Battle, 7 Occult Systems, Siege AI, and AVFX.
   - `initialization.py`: Campaign bootstrap & troop-group initialization scripts (`sns_game_start_init_groups`, `sns_game_start_hook`, `sns_initialize_npcs`, `sns_spawn_bandits`).
-  - `provenance_registry.py`: 3-Layer Worldbuilding Era (`Era A`, `Era B`, `Era C`) & Technology Provenance classifier (`EXPLICIT`, `INFERRED`, `UNRESOLVED`) across all 3,499 items and 1,330 troops.
-  - `validation.py`: Zero-warning 8-layer static, semantic, and resource validator across all 9 core tables and all 10 operation carriers.
+  - `provenance_registry.py`: Heuristic 3-tier Era (`Era A`, `Era B`, `Era C`) & Technology Provenance telemetry classifier (`EXPLICIT`, `INFERRED`, `UNRESOLVED`) across all 3,502 items and 1,330 troops (non-blocking audit report).
+  - `validation.py`: Static build validator covering duplicate IDs (9 core tables), string symbol refs, static slot partition overlap, opcode arity/LHS syntax, case-sensitive `Resource/*.brf` presence (full-build only), provenance telemetry, report output, and non-zero exit gate.
 - **`systems/`**:
   - `systems/occult/`:
     - `necromancy/`: Four-School Homeland & Regional Bandit Corpse Conversion (`trp_undead1`, `trp_burned1`, `trp_preserved1`, `trp_putrid1`) and Master Anchor Backlash (`mission_templates.py`, `scripts.py`, `triggers.py`, `dialogs.py`).
@@ -37,7 +37,11 @@ pytest -v tests/test_sns_validation_and_sco.py
 python3 tools/audit_siege_sco.py --all --dry-run
 ```
 
-## v6.8.1 Linux Custom Battle Heap-Corruption Fix & Git Index Cleanup
-- **Zero-Combo Custom Battle Designer (`prsnt_game_custom_battle_designer`)**: Eliminated all 15 `create_combo_button_overlay` widgets (which overflowed Warband's `rglCombo_button_widget` 12-item popup buffer when populated with 18 groups / 18 maps / 24 troops, causing `free(): chunks in smallbin corrupted` and `malloc.c:4241 (_int_malloc)` crashes on Linux) and replaced them with zero-allocation `<` / `[当前名称]` `create_game_button_overlay` buttons.
-- **Single-Pass `256x256` Portrait FBO (`tableau_game_party_window`)**: Eliminated 2-level nested child FBO rendering (`tableau_troop_party_color` + `tableau_troop_party_alpha_mask`), reducing FBO allocations on Custom Battle open by 89%.
-- **18 Full Combat Groups (`0..17`)**: Split Group 7 (`@SnS 教 团 领`, 17 troops) and Group 13 (`@SnS 人 偶 师`, 6 poppetmasters), keeping Regional Bandits, Mercenaries, Manhunters, and Six-Kingdom Lords in Groups `14..17`.
+## v6.9 Linux Engine 0-Day Guard, Custom Battle UX & Firearm VFX/Reload Overhaul
+- **Linux Engine Binary Protection (`tools/verify_and_patch_engine.py`, `launch_sns_remake.sh`)**: Guards all 6 mandatory x86-64 binary patches on `mb_warband_linux` — critically `0xe26388` (`matWorldArray` `0x700 -> 0x2000`, fixing Warband's Linux 0-day `free(): chunks in smallbin corrupted` heap overflow) — plus enforces `reduce_texture_loader_memory_usage = 0` and `use_texture_degration_cache = 0` in `module.ini` on every `build.sh` and `pytest` run.
+- **UI & Custom Battle Fixes**:
+  - Single-pass transparent `tableau_game_party_window` (`512x512`, `300x300` bounds) eliminates opaque beige troop-card backgrounds without nested FBO crashes.
+  - Item Viewer (`prsnt_item_viewer`) upgraded to `create_combo_button_overlay` category dropdowns.
+  - Custom Battle (`prsnt_game_custom_battle_designer`) keeps all 15 dropdowns (`<=24` items each), scales rosters proportionally into a 760-slot safe budget when total troops >350, and guards `mnu_custom_battle_end` with `mnf_disable_all_keys` + `$g_cb_in_game_menu == 0`.
+- **K6 Corpse Conversion Fel-Green Upgrade**: Banishes converted corpses and spawns a recycled 12-slot 1815 green-flame ground marker (5s) with 3-layer fel-green VFX and throttled pure demon roar (`sns_corpse_demon_roar`).
+- **Firearm VFX, Reloads & Mounted Rifle Ban (`systems/military/firearm_vfx_and_reloads.py`)**: Migrated `18th Appenninica` muzzle/impact/grenade VFX to 202 regular firearms, 39 bullet/cartridge ammo items, and 7 cowboy grenades (preserving flamethrowers, shotguns, air rifles, gatlings/MGs, and Tesla/arc/harpoon specials untouched); ported `La_Triple_Alianza` / `Between Empires` reload animations with era-tiered speeds; removed all rifles from cavalry inventories (carbines/pistols only).

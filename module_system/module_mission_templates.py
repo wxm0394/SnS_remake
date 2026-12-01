@@ -2062,6 +2062,10 @@ common_punk_piledriver_hit_fx = (
 # - Player: Hold Left Mouse Button while aiming/firing itm_k3_gelin_gatling -> continuous synced full-auto!
 # - AI Marshals: Each trigger pull unleashes a 5-round rapid full-auto burst!
 # - Synchronized per-round crisp HMG audio + +25% denser smoke/sparks/flash + auto-deployed tripod!
+import module_items as _sns_loaded_items_for_muzzle  # populates MUZZLELOADER_ITEM_IDS
+from systems.military.firearm_vfx_and_reloads import build_muzzleloader_ramrod_trigger as _build_muzzle_trig
+common_muzzleloader_ramrod_reload = _build_muzzle_trig()
+
 common_k3_gelin_full_auto = (
   0.18, 0, 0, [],
   [
@@ -4170,6 +4174,7 @@ mission_templates = [
       common_k5_cane_sword_toggle,
       common_chemical_gas_clouds_tick,
       common_k3_gelin_full_auto,
+      common_muzzleloader_ramrod_reload,
       common_punk_piledriver_hit_fx,
       common_k3_brass_steed_death_extinguish,
 
@@ -4256,6 +4261,7 @@ mission_templates = [
       common_k5_cane_sword_toggle,
       common_chemical_gas_clouds_tick,
       common_k3_gelin_full_auto,
+      common_muzzleloader_ramrod_reload,
       common_punk_piledriver_hit_fx,
       common_k3_brass_steed_death_extinguish,
 		 
@@ -4451,6 +4457,7 @@ mission_templates = [
       common_k5_cane_sword_toggle,
       common_chemical_gas_clouds_tick,
       common_k3_gelin_full_auto,
+      common_muzzleloader_ramrod_reload,
       common_punk_piledriver_hit_fx,
       common_k3_brass_steed_death_extinguish,
 
@@ -4526,6 +4533,7 @@ mission_templates = [
       common_k5_cane_sword_toggle,
       common_chemical_gas_clouds_tick,
       common_k3_gelin_full_auto,
+      common_muzzleloader_ramrod_reload,
       common_punk_piledriver_hit_fx,
       common_k3_brass_steed_death_extinguish,
 
@@ -4798,6 +4806,7 @@ mission_templates = [
       common_k5_cane_sword_toggle,
       common_chemical_gas_clouds_tick,
       common_k3_gelin_full_auto,
+      common_muzzleloader_ramrod_reload,
       common_punk_piledriver_hit_fx,
       common_k3_brass_steed_death_extinguish,
 
@@ -4875,6 +4884,7 @@ mission_templates = [
       common_k5_cane_sword_toggle,
       common_chemical_gas_clouds_tick,
       common_k3_gelin_full_auto,
+      common_muzzleloader_ramrod_reload,
       common_punk_piledriver_hit_fx,
       common_k3_brass_steed_death_extinguish,
 
@@ -4960,6 +4970,7 @@ mission_templates = [
       common_k5_cane_sword_toggle,
       common_chemical_gas_clouds_tick,
       common_k3_gelin_full_auto,
+      common_muzzleloader_ramrod_reload,
       common_punk_piledriver_hit_fx,
       common_k3_brass_steed_death_extinguish,
 
@@ -5070,6 +5081,7 @@ mission_templates = [
       common_k5_cane_sword_toggle,
       common_chemical_gas_clouds_tick,
       common_k3_gelin_full_auto,
+      common_muzzleloader_ramrod_reload,
       common_punk_piledriver_hit_fx,
       common_k3_brass_steed_death_extinguish,
       common_siege_question_answered,
@@ -5163,6 +5175,7 @@ mission_templates = [
       common_k5_cane_sword_toggle,
       common_chemical_gas_clouds_tick,
       common_k3_gelin_full_auto,
+      common_muzzleloader_ramrod_reload,
       common_punk_piledriver_hit_fx,
       common_k3_brass_steed_death_extinguish,
       common_siege_question_answered,
@@ -9785,6 +9798,7 @@ mission_templates = [
       common_k5_cane_sword_toggle,
       common_chemical_gas_clouds_tick,
       common_k3_gelin_full_auto,
+      common_muzzleloader_ramrod_reload,
       common_punk_piledriver_hit_fx,
       common_k3_brass_steed_death_extinguish,
 
@@ -9949,6 +9963,7 @@ mission_templates = [
       common_k5_cane_sword_toggle,
       common_chemical_gas_clouds_tick,
       common_k3_gelin_full_auto,
+      common_muzzleloader_ramrod_reload,
       common_punk_piledriver_hit_fx,
       common_k3_brass_steed_death_extinguish,
 
@@ -10202,6 +10217,7 @@ mission_templates = [
       common_k5_cane_sword_toggle,
       common_chemical_gas_clouds_tick,
       common_k3_gelin_full_auto,
+      common_muzzleloader_ramrod_reload,
       common_punk_piledriver_hit_fx,
       common_k3_brass_steed_death_extinguish,
 
@@ -17358,6 +17374,7 @@ mission_templates = [
       common_k5_cane_sword_toggle,
       common_chemical_gas_clouds_tick,
       common_k3_gelin_full_auto,
+      common_muzzleloader_ramrod_reload,
       common_punk_piledriver_hit_fx,
       common_k3_brass_steed_death_extinguish,
     
@@ -17760,6 +17777,7 @@ mission_templates = [
       common_k5_cane_sword_toggle,
       common_chemical_gas_clouds_tick,
       common_k3_gelin_full_auto,
+      common_muzzleloader_ramrod_reload,
       common_punk_piledriver_hit_fx,
       common_k3_brass_steed_death_extinguish,
     
@@ -18124,6 +18142,7 @@ mission_templates = [
       common_k5_cane_sword_toggle,
       common_chemical_gas_clouds_tick,
       common_k3_gelin_full_auto,
+      common_muzzleloader_ramrod_reload,
       common_punk_piledriver_hit_fx,
       common_k3_brass_steed_death_extinguish,
     
@@ -18764,6 +18783,7 @@ mission_templates = [
       common_k5_cane_sword_toggle,
       common_chemical_gas_clouds_tick,
       common_k3_gelin_full_auto,
+      common_muzzleloader_ramrod_reload,
       common_punk_piledriver_hit_fx,
       common_k3_brass_steed_death_extinguish,
       common_battle_order_panel,
@@ -18844,6 +18864,7 @@ mission_templates = [
       common_k5_cane_sword_toggle,
       common_chemical_gas_clouds_tick,
       common_k3_gelin_full_auto,
+      common_muzzleloader_ramrod_reload,
       common_punk_piledriver_hit_fx,
       common_k3_brass_steed_death_extinguish,
       common_battle_order_panel,
@@ -18893,6 +18914,7 @@ mission_templates = [
       common_k5_cane_sword_toggle,
       common_chemical_gas_clouds_tick,
       common_k3_gelin_full_auto,
+      common_muzzleloader_ramrod_reload,
       common_punk_piledriver_hit_fx,
       common_k3_brass_steed_death_extinguish,
 

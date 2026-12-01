@@ -382,4 +382,14 @@ sounds = [
  ("avfx_holy_smite", sf_priority_9|sf_vol_9, ['avfx_holy_smite_01.ogg']),
  ("avfx_decap_slice", sf_priority_10|sf_vol_10, ['avfx_decap_slice_01.ogg', 'avfx_decap_slice_02.ogg']),
  # === END AVFX FINE-GRAINED COMBAT AUDIO OVERHAUL ===
+ # === BEGIN K6 CORPSE DEMON ROAR & 18TH APPENNINICA IMPACT/EXPLOSION SOUNDS ===
+ ("sns_corpse_demon_roar", sf_priority_10|sf_vol_10, [
+   'avfx_demon_yell_01.ogg', 'avfx_demon_yell_02.ogg', 'avfx_demon_yell_03.ogg',
+   'avfx_demon_yell_04.ogg', 'avfx_demon_yell_05.ogg',
+   'avfx_demon_att_01.ogg', 'avfx_demon_att_02.ogg', 'avfx_demon_att_04.ogg',
+   'WhaleGrowl1.ogg', 'WhaleGrowl2.ogg',
+ ]),
+ ("app_bullet_hit_ground", sf_priority_6|sf_vol_8, ['appenninica_bullet_hit_1.wav', 'appenninica_bullet_hit_2.wav']),
+ ("app_shell_explosion", sf_priority_10|sf_vol_10, ['appenninica_shell_exp_1.ogg', 'appenninica_shell_exp_2.ogg']),
+ # === END K6 CORPSE DEMON ROAR & 18TH APPENNINICA IMPACT/EXPLOSION SOUNDS ===
 ]

@@ -915,7 +915,7 @@ game_menus = [
 
 
   (
-    "custom_battle_end", 0,
+    "custom_battle_end", mnf_disable_all_keys,
     "战斗结束！{s1}^【我方兵力】参战: {reg1}人 (尸变+{reg2})  |  存活: {reg3}人  |  阵亡: {reg4}人{s38}^【敌方兵力】参战: {reg8}人 (尸变+{reg9})  |  存活: {reg10}人  |  阵亡: {reg11}人{s39}{s40}",
     "none",
     [(music_set_situation, 0),

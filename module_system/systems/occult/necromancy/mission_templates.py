@@ -29,15 +29,23 @@ from ID_items import *
 from ID_troops import *
 from ID_particle_systems import *
 from ID_sounds import *
+from core.shared_constants import (
+    SLOT_CORPSE_FLAME_CURSOR,
+    SLOT_CORPSE_ROAR_COOLDOWN,
+    SLOT_CORPSE_FLAME_PROP_BASE,
+    SLOT_CORPSE_FLAME_TIMER_BASE,
+)
 
-# Configurable K6 Corpse-School Particle VFX & Horror SFX Slots
-SNS_CORPSE_VFX_TRADITIONAL = "psys_torch_smoke"              # K1审判庭 / K5学院派 / 绿林山贼 -> 普通亡魂 (trp_undead1)
-SNS_CORPSE_VFX_BURNED      = "psys_torch_fire"               # K3牛仔帮 / 荒漠科曼奇马匪 -> 焚化亡魂 (trp_burned1)
-SNS_CORPSE_VFX_PRESERVED   = "psys_game_blood_2"             # K2沙皇白军 / 苔原逃兵 -> 抗腐亡魂 (trp_preserved1)
-SNS_CORPSE_VFX_PUTRID      = "psys_game_blood"               # K4捕鲸工会 / 沿海海寇 -> 腐烂亡魂 (trp_putrid1)
-SNS_CORPSE_VFX_SHROUD      = "psys_torch_smoke"              # 尸变遮罩底烟
-SNS_CORPSE_RISE_SOUND_1    = "snd_corporeal_male_grunt_long" # 亡灵尸变低沉恐怖嘶吼
-SNS_CORPSE_RISE_SOUND_2    = "snd_avfx_bone_crunch"          # 尸骸骨骼扭曲折断爬起声
+# Configurable K6 Corpse-School Particle VFX & Horror SFX Slots (Fel-Green Burst + 1815 Ground Flame + Demon Roar)
+SNS_CORPSE_VFX_TRADITIONAL = "psys_sns_corpse_fel_pillar"   # 邪能绿冲天光柱
+SNS_CORPSE_VFX_BURNED      = "psys_sns_corpse_fel_pillar"   # 邪能绿冲天光柱
+SNS_CORPSE_VFX_PRESERVED   = "psys_sns_corpse_fel_pillar"   # 邪能绿冲天光柱
+SNS_CORPSE_VFX_PUTRID      = "psys_sns_corpse_fel_pillar"   # 邪能绿冲天光柱
+SNS_CORPSE_VFX_SHROUD      = "psys_sns_corpse_fel_miasma"   # 低空墨绿尸毒瘴烟（遮罩原尸消失）
+SNS_CORPSE_VFX_SPARKS      = "psys_sns_corpse_fel_sparks"   # 邪能绿爆裂火星
+SNS_CORPSE_VFX_FLAME       = "psys_sns_corpse_green_flame"  # 1815 绿色灯火火苗爆发
+SNS_CORPSE_RISE_SOUND_1    = "snd_sns_corpse_demon_roar"    # 纯恶魔咆哮/深渊低吼（无英文台词）
+SNS_CORPSE_RISE_SOUND_2    = "snd_avfx_bone_crunch"         # 尸骸骨骼扭曲折断爬起声
 
 # Agent Slots Used by Necromancy & Anchor Backlash
 slot_agent_cb_squad_id     = 89
@@ -167,6 +175,30 @@ sns_tactics_2_necro_raise_and_anchor_check = (2.5, 0, 0, [
     (set_fixed_point_multiplier, 100),
     (assign, ":total_alive_agents", 0),
 
+    # 0. Tick down & recycle expired 1815-style green ground flame props (12-slot ring pool, ~5.0s lifetime)
+    (troop_get_slot, ":roar_cd", "trp_temp_array_a", SLOT_CORPSE_ROAR_COOLDOWN),
+    (try_begin),
+        (gt, ":roar_cd", 0),
+        (val_sub, ":roar_cd", 1),
+        (troop_set_slot, "trp_temp_array_a", SLOT_CORPSE_ROAR_COOLDOWN, ":roar_cd"),
+    (try_end),
+    (try_for_range, ":fi", 0, 12),
+        (store_add, ":st_f", SLOT_CORPSE_FLAME_TIMER_BASE, ":fi"),
+        (troop_get_slot, ":ft", "trp_temp_array_a", ":st_f"),
+        (gt, ":ft", 0),
+        (val_sub, ":ft", 1),
+        (troop_set_slot, "trp_temp_array_a", ":st_f", ":ft"),
+        (try_begin),
+            (le, ":ft", 0),
+            (store_add, ":sp_f", SLOT_CORPSE_FLAME_PROP_BASE, ":fi"),
+            (troop_get_slot, ":f_prop", "trp_temp_array_a", ":sp_f"),
+            (ge, ":f_prop", 0),
+            (init_position, pos13),
+            (position_set_z, pos13, -10000),
+            (prop_instance_set_position, ":f_prop", pos13),
+        (try_end),
+    (try_end),
+
     (try_for_range, ":t", 0, 4),
         (store_add, ":sa", SLOT_TEAM_ALIVE_ANCHOR_BASE, ":t"),
         (store_add, ":ag", SLOT_TEAM_ANCHOR_AGENT_BASE, ":t"),
@@ -291,10 +323,11 @@ sns_tactics_2_necro_raise_and_anchor_check = (2.5, 0, 0, [
                 (troop_set_slot, "trp_temp_array_a", ":su", 1),
                 (troop_set_slot, "trp_temp_array_a", ":sa_dead", -1),
 
-                # 1. Clean up original corpse on the ground
+                # 1. Clean up original corpse on the ground (instant hide + banish underground + fade out)
                 (try_begin),
                     (ge, ":dead_agent_id", 0),
                     (agent_is_active, ":dead_agent_id"),
+                    (agent_set_visibility, ":dead_agent_id", 0),
                     (init_position, pos12),
                     (position_set_x, pos12, ":cx"),
                     (position_set_y, pos12, ":cy"),
@@ -305,19 +338,49 @@ sns_tactics_2_necro_raise_and_anchor_check = (2.5, 0, 0, [
 
                 (position_set_z_to_ground_level, pos2),
 
-                # 2. Trigger configurable school particle VFX slots
-                (particle_system_burst, SNS_CORPSE_VFX_SHROUD, pos2, 35),
+                # 1B. Replace vanished corpse with persistent 1815-style burning green flame (4~6s lifetime, 12-slot recycled pool)
+                (copy_position, pos14, pos2),
+                (position_move_z, pos14, 12),
+                (troop_get_slot, ":f_cur", "trp_temp_array_a", SLOT_CORPSE_FLAME_CURSOR),
+                (val_mod, ":f_cur", 12),
+                (store_add, ":sp_f", SLOT_CORPSE_FLAME_PROP_BASE, ":f_cur"),
+                (store_add, ":st_f", SLOT_CORPSE_FLAME_TIMER_BASE, ":f_cur"),
+                (troop_get_slot, ":flame_prop", "trp_temp_array_a", ":sp_f"),
+                (try_begin),
+                    (ge, ":flame_prop", 0),
+                    (prop_instance_set_position, ":flame_prop", pos14),
+                (else_try),
+                    (set_spawn_position, pos14),
+                    (spawn_scene_prop, "spr_sns_corpse_green_flame_marker"),
+                    (scene_prop_get_num_instances, ":num_fl", "spr_sns_corpse_green_flame_marker"),
+                    (assign, ":flame_prop", -1),
+                    (try_begin),
+                        (gt, ":num_fl", 0),
+                        (store_sub, ":last_fl", ":num_fl", 1),
+                        (scene_prop_get_instance, ":flame_prop", "spr_sns_corpse_green_flame_marker", ":last_fl"),
+                    (try_end),
+                    (troop_set_slot, "trp_temp_array_a", ":sp_f", ":flame_prop"),
+                (try_end),
+                (troop_set_slot, "trp_temp_array_a", ":st_f", 2),
+                (val_add, ":f_cur", 1),
+                (val_mod, ":f_cur", 12),
+                (troop_set_slot, "trp_temp_array_a", SLOT_CORPSE_FLAME_CURSOR, ":f_cur"),
+
+                # 2. Trigger high-visibility 3-layer fel-green necromantic burst (miasma + rising pillar + sparks + green flame)
+                (particle_system_burst, SNS_CORPSE_VFX_SHROUD, pos2, 40),
+                (particle_system_burst, SNS_CORPSE_VFX_FLAME, pos14, 35),
+                (particle_system_burst, SNS_CORPSE_VFX_SPARKS, pos14, 45),
                 (try_begin),
                     (eq, ":corpse_school", 2),
-                    (particle_system_burst, SNS_CORPSE_VFX_BURNED, pos2, 35),
+                    (particle_system_burst, SNS_CORPSE_VFX_BURNED, pos14, 55),
                 (else_try),
                     (eq, ":corpse_school", 3),
-                    (particle_system_burst, SNS_CORPSE_VFX_PRESERVED, pos2, 35),
+                    (particle_system_burst, SNS_CORPSE_VFX_PRESERVED, pos14, 55),
                 (else_try),
                     (eq, ":corpse_school", 4),
-                    (particle_system_burst, SNS_CORPSE_VFX_PUTRID, pos2, 35),
+                    (particle_system_burst, SNS_CORPSE_VFX_PUTRID, pos14, 55),
                 (else_try),
-                    (particle_system_burst, SNS_CORPSE_VFX_TRADITIONAL, pos2, 35),
+                    (particle_system_burst, SNS_CORPSE_VFX_TRADITIONAL, pos14, 55),
                 (try_end),
 
                 # 3. Spawn converted Tier-1 Undead Soldier & tag squad_id (4=AllyConverted, 8=EnemyConverted)
@@ -339,7 +402,12 @@ sns_tactics_2_necro_raise_and_anchor_check = (2.5, 0, 0, [
                 (agent_stop_running_away, ":new_undead"),
                 (agent_clear_scripted_mode, ":new_undead"),
                 (agent_force_rethink, ":new_undead"),
-                (play_sound_at_position, SNS_CORPSE_RISE_SOUND_1, pos2),
+                (troop_get_slot, ":roar_cd", "trp_temp_array_a", SLOT_CORPSE_ROAR_COOLDOWN),
+                (try_begin),
+                    (le, ":roar_cd", 0),
+                    (play_sound_at_position, SNS_CORPSE_RISE_SOUND_1, pos2),
+                    (troop_set_slot, "trp_temp_array_a", SLOT_CORPSE_ROAR_COOLDOWN, 1),
+                (try_end),
                 (play_sound_at_position, SNS_CORPSE_RISE_SOUND_2, pos2),
                 (val_add, ":raised_count", 1),
 
