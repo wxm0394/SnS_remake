@@ -8,6 +8,7 @@ and atmospheric weather controls.
 
 SNS_CORE_GLOBALS = {
     # Custom Battle 7 Occult System Toggles
+    "$g_cb_enable_troop_tableau": 0,
     "$g_cb_sys1_night_stealth": 1,
     "$g_cb_sys2_corpse_mode": 2,
     "$g_cb_sys3_anchor_backlash": 0,

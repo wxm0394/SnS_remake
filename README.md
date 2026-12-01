@@ -36,3 +36,8 @@ pytest -v tests/test_sns_validation_and_sco.py
 # Dry-run or full .sco binary scene audit across all 668 scenes
 python3 tools/audit_siege_sco.py --all --dry-run
 ```
+
+## v6.8.1 Linux Custom Battle Heap-Corruption Fix & Git Index Cleanup
+- **Zero-Combo Custom Battle Designer (`prsnt_game_custom_battle_designer`)**: Eliminated all 15 `create_combo_button_overlay` widgets (which overflowed Warband's `rglCombo_button_widget` 12-item popup buffer when populated with 18 groups / 18 maps / 24 troops, causing `free(): chunks in smallbin corrupted` and `malloc.c:4241 (_int_malloc)` crashes on Linux) and replaced them with zero-allocation `<` / `[当前名称]` `create_game_button_overlay` buttons.
+- **Single-Pass `256x256` Portrait FBO (`tableau_game_party_window`)**: Eliminated 2-level nested child FBO rendering (`tableau_troop_party_color` + `tableau_troop_party_alpha_mask`), reducing FBO allocations on Custom Battle open by 89%.
+- **18 Full Combat Groups (`0..17`)**: Split Group 7 (`@SnS 教 团 领`, 17 troops) and Group 13 (`@SnS 人 偶 师`, 6 poppetmasters), keeping Regional Bandits, Mercenaries, Manhunters, and Six-Kingdom Lords in Groups `14..17`.

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 import importlib
+import os
 import runpy
 import sys
 import time
@@ -8,6 +9,7 @@ from pathlib import Path
 
 MS_DIR = Path(__file__).resolve().parent
 sys.path.insert(0, str(MS_DIR))
+os.chdir(str(MS_DIR))
 
 import header_common
 from process_common import convert_to_identifier
@@ -69,6 +71,10 @@ def main() -> None:
     with open(MS_DIR / "ID_items.py", "w", encoding="utf-8") as f:
         for idx, itm in enumerate(items):
             f.write(f"itm_{convert_to_identifier(itm[0])} = {idx}\n")
+    if "ID_items" in sys.modules:
+        importlib.reload(sys.modules["ID_items"])
+    if "module_troops" in sys.modules:
+        importlib.reload(sys.modules["module_troops"])
     from module_troops import troops
     with open(MS_DIR / "ID_troops.py", "w", encoding="utf-8") as f:
         for idx, trp in enumerate(troops):
