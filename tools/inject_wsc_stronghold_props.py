@@ -15,8 +15,7 @@ import os
 import re
 import struct
 
-GAME_DIR = os.environ.get("SNS_GAME_DIR") or os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
-LAB_DIR = os.environ.get("SNS_LAB_DIR") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+from _path_config import LAB_DIR_PATH, GAME_DIR_PATH, MS_ORIG_DIR, LAB_DIR, GAME_DIR
 WSC_DIR = os.path.join(GAME_DIR, "Modules", "WSC_mistletoe")
 _DONOR_CHECK_WSC_SCO_DIR = True
 WSC_SCO_DIR = os.path.join(WSC_DIR, "SceneObj")

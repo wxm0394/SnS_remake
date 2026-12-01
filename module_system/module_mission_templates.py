@@ -18995,27 +18995,11 @@ mission_templates = [
 
 ]
 
-# === FORMATIONS AI V5 MISSION TEMPLATES ===
-from formations_v5.bridge import merge_mission_templates as _fv5_merge_mts
-_fv5_merge_mts(mission_templates)
-
-# BEGIN SNS_MISSION_TEMPLATES_IMPORT (M7b)
-from sns_mission_templates import apply_sns_mission_templates
-apply_sns_mission_templates(mission_templates, globals())
-# END SNS_MISSION_TEMPLATES_IMPORT
-
-# === CONTINENT-WIDE UNIFIED CHEMICAL GAS CLOUD TRIGGER INJECTION ===
-_GAS_SKIP_PREFIXES = ("multiplayer_", "tutorial_")
-_GAS_SKIP_EXACT = {"camera_test", "ai_training", "conversation_encounter", "meeting_merchant", "wedding"}
-for _mt in mission_templates:
-  _mt_name = _mt[0]
-  if _mt_name in _GAS_SKIP_EXACT or _mt_name.startswith(_GAS_SKIP_PREFIXES):
-    continue
-  if common_chemical_gas_clouds_tick not in _mt[5]:
-    _mt[5].append(common_chemical_gas_clouds_tick)
-  if common_chemical_gas_visual_tick not in _mt[5]:
-    _mt[5].append(common_chemical_gas_visual_tick)
-
-# === AVFX 4-PACK COMBAT AUDIO / VFX / GORE / DECAPITATION / SUBJECTIVE DEATH-CAM ===
-from avfx_combat_overhaul import merge_avfx_mission_templates as _avfx_merge_mts
-_avfx_merge_mts(mission_templates)
+# === UNIFIED MODULAR SUBSYSTEM MISSION-TEMPLATE ASSEMBLY (`assembly/compile_modules.py`) ===
+from assembly.compile_modules import assemble_modular_mission_templates as _assemble_modular_mts
+_assemble_modular_mts(
+    mission_templates,
+    globals(),
+    gas_clouds_tick=common_chemical_gas_clouds_tick,
+    gas_visual_tick=common_chemical_gas_visual_tick,
+)

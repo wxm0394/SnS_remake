@@ -12,12 +12,9 @@ import os
 import shutil
 import struct
 
-LAB_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+from _path_config import LAB_DIR_PATH, GAME_DIR_PATH, MS_ORIG_DIR, LAB_DIR, GAME_DIR
 SCENE_DIR = os.path.join(LAB_DIR, "SceneObj")
-ACW_SCENE_DIR = (
-    "/home/wxm/GOG Games/Mount Blade Warband/game/Modules/"
-    "The American Civil War Mod Revived/SceneObj"
-)
+ACW_SCENE_DIR = os.path.join(GAME_DIR, "Modules", "The American Civil War Mod Revived", "SceneObj")
 MANIFEST_PATH = os.path.join(LAB_DIR, "tools", "acw_ports_manifest.json")
 ID_PROPS_PATH = os.path.join(LAB_DIR, "module_system", "ID_scene_props.py")
 ID_ITEMS_PATH = os.path.join(LAB_DIR, "module_system", "ID_items.py")

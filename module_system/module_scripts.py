@@ -52780,17 +52780,6 @@ scripts = [
   ]),
 ]
 
-from destiny_custom_battle_scripts import DESTINY_CUSTOM_BATTLE_SCRIPTS
-scripts.extend(DESTINY_CUSTOM_BATTLE_SCRIPTS)
-
-# === FORMATIONS AI V5 SCRIPTS ===
-from formations_v5.bridge import merge_scripts as _fv5_merge_scripts
-_fv5_merge_scripts(scripts)
-
-# BEGIN SNS_SCRIPTS_IMPORT (M7a)
-from sns_scripts import sns_scripts
-scripts += sns_scripts
-# END SNS_SCRIPTS_IMPORT
-
-from sns_mt_helper_scripts import SNS_MT_HELPER_SCRIPTS
-scripts.extend(SNS_MT_HELPER_SCRIPTS)
+# === UNIFIED MODULAR SUBSYSTEM SCRIPT ASSEMBLY (`assembly/compile_modules.py`) ===
+from assembly.compile_modules import assemble_modular_scripts as _assemble_modular_scripts
+_assemble_modular_scripts(scripts)

@@ -5,7 +5,7 @@ Append SRML missing and alias scene props to SnS scene_props.txt
 import json
 import os
 
-LAB_DIR = os.environ.get("SNS_LAB_DIR") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+from _path_config import LAB_DIR_PATH, GAME_DIR_PATH, MS_ORIG_DIR, LAB_DIR, GAME_DIR
 MANIFEST_PATH = os.path.join(LAB_DIR, "tools", "srml_strongholds_manifest.json")
 SCENE_PROPS_PATH = os.path.join(LAB_DIR, "scene_props.txt")
 

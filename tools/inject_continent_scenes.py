@@ -30,8 +30,7 @@ import shutil
 import struct
 import sys
 
-GAME_DIR = os.environ.get("SNS_GAME_DIR") or os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
-LAB_DIR = os.environ.get("SNS_LAB_DIR") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+from _path_config import LAB_DIR_PATH, GAME_DIR_PATH, MS_ORIG_DIR, LAB_DIR, GAME_DIR
 LAB_SCO_DIR = os.path.join(LAB_DIR, "SceneObj")
 ARCHIVE_DIR = os.path.join(LAB_DIR, "SceneObj_Archive")
 MANIFEST_PATH = os.path.join(LAB_DIR, "tools", "continent_scenes_manifest.json")

@@ -14,8 +14,7 @@ compiled Lab ID_scene_props.py & ID_items.py indices.
 import os
 import sys
 
-GAME_DIR = os.environ.get("SNS_GAME_DIR") or os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
-LAB_DIR = os.environ.get("SNS_LAB_DIR") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+from _path_config import LAB_DIR_PATH, GAME_DIR_PATH, MS_ORIG_DIR, LAB_DIR, GAME_DIR
 KX_DIR = os.path.join(GAME_DIR, "Modules", "kangxi_v0.35")
 
 LAB_SCO_DIR = os.path.join(LAB_DIR, "SceneObj")

@@ -14,6 +14,7 @@ AGENT_SLOT_PARTITIONS = {
     "native_siege_and_tutorial": (0, 25),
     "formations_v5_core":        (26, 73),
     "tld_morale_and_cohesion":   (74, 78),
+    "avfx_combat_and_decapitation": (81, 84),
     "formations_armor_cache":    (85, 85),
     "k3_gelin_tripod_instance":  (88, 88),
     "sns_occult_tactics_v6":     (89, 99),

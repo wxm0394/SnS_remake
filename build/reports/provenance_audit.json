@@ -1,0 +1,6039 @@
+{
+  "check": "provenance_audit",
+  "status": "PASS",
+  "git_commit_sha": "b6b5653",
+  "current_era": "1888-1912",
+  "checked": 4829,
+  "failed": 0,
+  "skipped": 0,
+  "warnings": 0,
+  "errors": [],
+  "total_items_audited": 3499,
+  "total_troops_audited": 1330,
+  "item_era_breakdown": {
+    "Era_A_15th_16th_Heritage_Alchemy_Inquisition": 830,
+    "Era_B_1888_1912_Gaslight_Industrial_Poe": 1266,
+    "Era_C_Calradia_Legacy_Pending_Replacement": 1403
+  },
+  "item_confidence_breakdown": {
+    "EXPLICIT": 4,
+    "INFERRED": 2077,
+    "UNRESOLVED": 1418
+  },
+  "troop_era_breakdown": {
+    "Era_A_15th_16th_Heritage_Alchemy_Inquisition": 253,
+    "Era_B_1888_1912_Gaslight_Industrial_Poe": 606,
+    "Era_C_Calradia_Legacy_Pending_Replacement": 471
+  },
+  "troop_confidence_breakdown": {
+    "EXPLICIT": 45,
+    "INFERRED": 814,
+    "UNRESOLVED": 471
+  },
+  "technology_tier_breakdown": {
+    "冷兵器": 1718,
+    "化学": 54,
+    "秘术器物": 506,
+    "工业机械": 1199,
+    "电气": 22
+  },
+  "troop_technology_tier_breakdown": {
+    "工业机械": 531,
+    "冷兵器": 494,
+    "化学": 10,
+    "电气": 67,
+    "秘术器物": 228
+  },
+  "factions": {
+    "K1_Inquisition": {
+      "name": "K1 所罗门圣银审判庭 (Solomon Inquisition)",
+      "default_origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "历史遗留",
+      "technology_tier": "化学",
+      "worldbuilding_role": "古老传统"
+    },
+    "K2_WhiteGuard": {
+      "name": "K2 沙皇白卫军 (Tsar White-Guard)",
+      "default_origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用"
+    },
+    "K3_Western": {
+      "name": "K3 西部发条牛仔帮 (Clockwork Frontier)",
+      "default_origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用"
+    },
+    "K4_Whalers": {
+      "name": "K4 印斯茅斯捕鲸工会 (Innsmouth Whaler Guild)",
+      "default_origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用"
+    },
+    "K5_Academy": {
+      "name": "K5 密斯卡托尼克学院联邦 (Miskatonic & Arkham Academy)",
+      "default_origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "电气",
+      "worldbuilding_role": "调查"
+    },
+    "K6_Veil": {
+      "name": "K6 冥府死灵军团 (Underworld Veil & Necropolis)",
+      "default_origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "神秘来源",
+      "technology_tier": "秘术器物",
+      "worldbuilding_role": "禁忌仪式"
+    }
+  },
+  "unresolved_review_queue": {
+    "unresolved_item_count": 1418,
+    "unresolved_troop_count": 471,
+    "item_samples": [
+      {
+        "id": "itm_no_item",
+        "name": "INVALID ITEM",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_LEGACY_CALRADIA"
+      },
+      {
+        "id": "itm_tutorial_spear",
+        "name": "Spear",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_LEGACY_CALRADIA"
+      },
+      {
+        "id": "itm_tutorial_club",
+        "name": "Club",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_LEGACY_CALRADIA"
+      },
+      {
+        "id": "itm_tutorial_battle_axe",
+        "name": "Battle Axe",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_LEGACY_CALRADIA"
+      },
+      {
+        "id": "itm_tutorial_arrows",
+        "name": "Arrows",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_LEGACY_CALRADIA"
+      },
+      {
+        "id": "itm_tutorial_bolts",
+        "name": "Bolts",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_LEGACY_CALRADIA"
+      },
+      {
+        "id": "itm_tutorial_short_bow",
+        "name": "Short Bow",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_LEGACY_CALRADIA"
+      },
+      {
+        "id": "itm_tutorial_throwing_daggers",
+        "name": "Throwing Daggers",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_LEGACY_CALRADIA"
+      },
+      {
+        "id": "itm_tutorial_saddle_horse",
+        "name": "Saddle Horse",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_LEGACY_CALRADIA"
+      },
+      {
+        "id": "itm_tutorial_shield",
+        "name": "Kite Shield",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_LEGACY_CALRADIA"
+      },
+      {
+        "id": "itm_tutorial_staff_no_attack",
+        "name": "Staff",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_LEGACY_CALRADIA"
+      },
+      {
+        "id": "itm_tutorial_staff",
+        "name": "Staff",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_LEGACY_CALRADIA"
+      },
+      {
+        "id": "itm_tutorial_sword",
+        "name": "Sword",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_LEGACY_CALRADIA"
+      },
+      {
+        "id": "itm_tutorial_axe",
+        "name": "Axe",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_LEGACY_CALRADIA"
+      },
+      {
+        "id": "itm_tutorial_dagger",
+        "name": "Dagger",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_LEGACY_CALRADIA"
+      },
+      {
+        "id": "itm_horse_meat",
+        "name": "Horse Meat",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_LEGACY_CALRADIA"
+      },
+      {
+        "id": "itm_practice_sword",
+        "name": "Practice Sword",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_LEGACY_CALRADIA"
+      },
+      {
+        "id": "itm_heavy_practice_sword",
+        "name": "Heavy Practice Sword",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_LEGACY_CALRADIA"
+      },
+      {
+        "id": "itm_practice_dagger",
+        "name": "Practice Dagger",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_LEGACY_CALRADIA"
+      },
+      {
+        "id": "itm_practice_axe",
+        "name": "Practice Axe",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_LEGACY_CALRADIA"
+      },
+      {
+        "id": "itm_arena_axe",
+        "name": "Axe",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_LEGACY_CALRADIA"
+      },
+      {
+        "id": "itm_arena_sword",
+        "name": "Sword",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_LEGACY_CALRADIA"
+      },
+      {
+        "id": "itm_arena_sword_two_handed",
+        "name": "Two Handed Sword",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_LEGACY_CALRADIA"
+      },
+      {
+        "id": "itm_arena_lance",
+        "name": "Lance",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_LEGACY_CALRADIA"
+      },
+      {
+        "id": "itm_practice_staff",
+        "name": "Practice Staff",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_LEGACY_CALRADIA"
+      },
+      {
+        "id": "itm_practice_lance",
+        "name": "Practice Lance",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_LEGACY_CALRADIA"
+      },
+      {
+        "id": "itm_practice_shield",
+        "name": "Practice Shield",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_LEGACY_CALRADIA"
+      },
+      {
+        "id": "itm_practice_bow",
+        "name": "Practice Bow",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_LEGACY_CALRADIA"
+      },
+      {
+        "id": "itm_practice_javelin",
+        "name": "Practice Javelins",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_LEGACY_CALRADIA"
+      },
+      {
+        "id": "itm_practice_javelin_melee",
+        "name": "practice_javelin_melee",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_LEGACY_CALRADIA"
+      },
+      {
+        "id": "itm_practice_throwing_daggers",
+        "name": "Throwing Daggers",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_LEGACY_CALRADIA"
+      },
+      {
+        "id": "itm_practice_throwing_daggers_100_amount",
+        "name": "Throwing Daggers",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_LEGACY_CALRADIA"
+      },
+      {
+        "id": "itm_practice_horse",
+        "name": "Practice Horse",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_LEGACY_CALRADIA"
+      },
+      {
+        "id": "itm_practice_arrows",
+        "name": "Practice Arrows",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_LEGACY_CALRADIA"
+      },
+      {
+        "id": "itm_practice_bolts",
+        "name": "Practice Bolts",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_LEGACY_CALRADIA"
+      },
+      {
+        "id": "itm_practice_arrows_10_amount",
+        "name": "Practice Arrows",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_LEGACY_CALRADIA"
+      },
+      {
+        "id": "itm_practice_arrows_100_amount",
+        "name": "Practice Arrows",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_LEGACY_CALRADIA"
+      },
+      {
+        "id": "itm_practice_bolts_9_amount",
+        "name": "Practice Bolts",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_LEGACY_CALRADIA"
+      },
+      {
+        "id": "itm_practice_boots",
+        "name": "Practice Boots",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_LEGACY_CALRADIA"
+      },
+      {
+        "id": "itm_red_tourney_armor",
+        "name": "Red Tourney Armor",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_LEGACY_CALRADIA"
+      },
+      {
+        "id": "itm_blue_tourney_armor",
+        "name": "Blue Tourney Armor",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_LEGACY_CALRADIA"
+      },
+      {
+        "id": "itm_green_tourney_armor",
+        "name": "Green Tourney Armor",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_LEGACY_CALRADIA"
+      },
+      {
+        "id": "itm_gold_tourney_armor",
+        "name": "Gold Tourney Armor",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_LEGACY_CALRADIA"
+      },
+      {
+        "id": "itm_red_tourney_helmet",
+        "name": "Red Tourney Helmet",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_LEGACY_CALRADIA"
+      },
+      {
+        "id": "itm_blue_tourney_helmet",
+        "name": "Blue Tourney Helmet",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_LEGACY_CALRADIA"
+      },
+      {
+        "id": "itm_green_tourney_helmet",
+        "name": "Green Tourney Helmet",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_LEGACY_CALRADIA"
+      },
+      {
+        "id": "itm_gold_tourney_helmet",
+        "name": "Gold Tourney Helmet",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_LEGACY_CALRADIA"
+      },
+      {
+        "id": "itm_arena_shield_red",
+        "name": "Shield",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_LEGACY_CALRADIA"
+      },
+      {
+        "id": "itm_arena_shield_blue",
+        "name": "Shield",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_LEGACY_CALRADIA"
+      },
+      {
+        "id": "itm_arena_shield_green",
+        "name": "Shield",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_LEGACY_CALRADIA"
+      },
+      {
+        "id": "itm_arena_shield_yellow",
+        "name": "Shield",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_LEGACY_CALRADIA"
+      },
+      {
+        "id": "itm_arena_armor_white",
+        "name": "Arena Armor White",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_LEGACY_CALRADIA"
+      },
+      {
+        "id": "itm_arena_armor_red",
+        "name": "Arena Armor Red",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_LEGACY_CALRADIA"
+      },
+      {
+        "id": "itm_arena_armor_blue",
+        "name": "Arena Armor Blue",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_LEGACY_CALRADIA"
+      },
+      {
+        "id": "itm_arena_armor_green",
+        "name": "Arena Armor Green",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_LEGACY_CALRADIA"
+      },
+      {
+        "id": "itm_arena_armor_yellow",
+        "name": "Arena Armor Yellow",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_LEGACY_CALRADIA"
+      },
+      {
+        "id": "itm_arena_tunic_white",
+        "name": "Arena Tunic White ",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_LEGACY_CALRADIA"
+      },
+      {
+        "id": "itm_arena_tunic_red",
+        "name": "Arena Tunic Red",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_LEGACY_CALRADIA"
+      },
+      {
+        "id": "itm_arena_tunic_blue",
+        "name": "Arena Tunic Blue",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_LEGACY_CALRADIA"
+      },
+      {
+        "id": "itm_arena_tunic_green",
+        "name": "Arena Tunic Green",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_LEGACY_CALRADIA"
+      },
+      {
+        "id": "itm_arena_tunic_yellow",
+        "name": "Arena Tunic Yellow",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_LEGACY_CALRADIA"
+      },
+      {
+        "id": "itm_arena_helmet_red",
+        "name": "Arena Helmet Red",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_LEGACY_CALRADIA"
+      },
+      {
+        "id": "itm_arena_helmet_blue",
+        "name": "Arena Helmet Blue",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_LEGACY_CALRADIA"
+      },
+      {
+        "id": "itm_arena_helmet_green",
+        "name": "Arena Helmet Green",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_LEGACY_CALRADIA"
+      },
+      {
+        "id": "itm_arena_helmet_yellow",
+        "name": "Arena Helmet Yellow",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_LEGACY_CALRADIA"
+      },
+      {
+        "id": "itm_steppe_helmet_white",
+        "name": "Steppe Helmet White",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_LEGACY_CALRADIA"
+      },
+      {
+        "id": "itm_steppe_helmet_red",
+        "name": "Steppe Helmet Red",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_LEGACY_CALRADIA"
+      },
+      {
+        "id": "itm_steppe_helmet_blue",
+        "name": "Steppe Helmet Blue",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_LEGACY_CALRADIA"
+      },
+      {
+        "id": "itm_steppe_helmet_green",
+        "name": "Steppe Helmet Green",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_LEGACY_CALRADIA"
+      },
+      {
+        "id": "itm_steppe_helmet_yellow",
+        "name": "Steppe Helmet Yellow",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_LEGACY_CALRADIA"
+      },
+      {
+        "id": "itm_tourney_helm_white",
+        "name": "Tourney Helm White",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_LEGACY_CALRADIA"
+      },
+      {
+        "id": "itm_tourney_helm_red",
+        "name": "Tourney Helm Red",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_LEGACY_CALRADIA"
+      },
+      {
+        "id": "itm_tourney_helm_blue",
+        "name": "Tourney Helm Blue",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_LEGACY_CALRADIA"
+      },
+      {
+        "id": "itm_tourney_helm_green",
+        "name": "Tourney Helm Green",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_LEGACY_CALRADIA"
+      },
+      {
+        "id": "itm_tourney_helm_yellow",
+        "name": "Tourney Helm Yellow",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_LEGACY_CALRADIA"
+      },
+      {
+        "id": "itm_arena_turban_red",
+        "name": "Arena Turban",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_LEGACY_CALRADIA"
+      },
+      {
+        "id": "itm_arena_turban_blue",
+        "name": "Arena Turban",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_LEGACY_CALRADIA"
+      },
+      {
+        "id": "itm_arena_turban_green",
+        "name": "Arena Turban",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_LEGACY_CALRADIA"
+      },
+      {
+        "id": "itm_arena_turban_yellow",
+        "name": "Arena Turban",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_LEGACY_CALRADIA"
+      },
+      {
+        "id": "itm_smoked_fish",
+        "name": "Smoked Fish",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_LEGACY_CALRADIA"
+      },
+      {
+        "id": "itm_dried_meat",
+        "name": "Dried Meat",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_LEGACY_CALRADIA"
+      },
+      {
+        "id": "itm_cattle_meat",
+        "name": "Beef",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_LEGACY_CALRADIA"
+      },
+      {
+        "id": "itm_pork",
+        "name": "Pork",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_LEGACY_CALRADIA"
+      },
+      {
+        "id": "itm_bread",
+        "name": "Bread",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_LEGACY_CALRADIA"
+      },
+      {
+        "id": "itm_apples",
+        "name": "Apples",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_LEGACY_CALRADIA"
+      },
+      {
+        "id": "itm_cheese",
+        "name": "Cheese",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_LEGACY_CALRADIA"
+      },
+      {
+        "id": "itm_chicken",
+        "name": "Chicken",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_LEGACY_CALRADIA"
+      },
+      {
+        "id": "itm_honey",
+        "name": "Honey",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_LEGACY_CALRADIA"
+      },
+      {
+        "id": "itm_sausages",
+        "name": "Sausages",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_LEGACY_CALRADIA"
+      },
+      {
+        "id": "itm_cabbages",
+        "name": "Cabbages",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_LEGACY_CALRADIA"
+      },
+      {
+        "id": "itm_butter",
+        "name": "Butter",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_LEGACY_CALRADIA"
+      },
+      {
+        "id": "itm_eggs",
+        "name": "Eggs",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_LEGACY_CALRADIA"
+      },
+      {
+        "id": "itm_raw_fish",
+        "name": "Raw Fish",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_LEGACY_CALRADIA"
+      },
+      {
+        "id": "itm_milk",
+        "name": "Milk",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_LEGACY_CALRADIA"
+      },
+      {
+        "id": "itm_mulberries",
+        "name": "Mulberries",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_LEGACY_CALRADIA"
+      },
+      {
+        "id": "itm_grapes",
+        "name": "Grapes",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_LEGACY_CALRADIA"
+      },
+      {
+        "id": "itm_entrails",
+        "name": "Entrails",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_LEGACY_CALRADIA"
+      },
+      {
+        "id": "itm_corpse",
+        "name": "Human Corpse",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_LEGACY_CALRADIA"
+      },
+      {
+        "id": "itm_horsecorpse",
+        "name": "Horse Corpse",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_LEGACY_CALRADIA"
+      },
+      {
+        "id": "itm_skin",
+        "name": "Skin",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_LEGACY_CALRADIA"
+      }
+    ],
+    "troop_samples": [
+      {
+        "id": "trp_multiplayer_profile_troop_male",
+        "name": "multiplayer_profile_troop_male",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_TROOP_LOADOUT"
+      },
+      {
+        "id": "trp_multiplayer_profile_troop_female",
+        "name": "multiplayer_profile_troop_female",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_TROOP_LOADOUT"
+      },
+      {
+        "id": "trp_temp_troop",
+        "name": "Temp Troop",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_TROOP_LOADOUT"
+      },
+      {
+        "id": "trp_find_item_cheat",
+        "name": "find_item_cheat",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_TROOP_LOADOUT"
+      },
+      {
+        "id": "trp_random_town_sequence",
+        "name": "Random Town Sequence",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_TROOP_LOADOUT"
+      },
+      {
+        "id": "trp_tournament_participants",
+        "name": "Tournament Participants",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_TROOP_LOADOUT"
+      },
+      {
+        "id": "trp_tutorial_maceman",
+        "name": "Maceman",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_TROOP_LOADOUT"
+      },
+      {
+        "id": "trp_tutorial_archer",
+        "name": "Archer",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_TROOP_LOADOUT"
+      },
+      {
+        "id": "trp_tutorial_swordsman",
+        "name": "Swordsman",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_TROOP_LOADOUT"
+      },
+      {
+        "id": "trp_novice_fighter",
+        "name": "Novice Fighter",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_TROOP_LOADOUT"
+      },
+      {
+        "id": "trp_regular_fighter",
+        "name": "Regular Fighter",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_TROOP_LOADOUT"
+      },
+      {
+        "id": "trp_veteran_fighter",
+        "name": "Veteran Fighter",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_TROOP_LOADOUT"
+      },
+      {
+        "id": "trp_champion_fighter",
+        "name": "Champion Fighter",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_TROOP_LOADOUT"
+      },
+      {
+        "id": "trp_arena_training_fighter_1",
+        "name": "Novice Fighter",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_TROOP_LOADOUT"
+      },
+      {
+        "id": "trp_arena_training_fighter_2",
+        "name": "Novice Fighter",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_TROOP_LOADOUT"
+      },
+      {
+        "id": "trp_arena_training_fighter_3",
+        "name": "Regular Fighter",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_TROOP_LOADOUT"
+      },
+      {
+        "id": "trp_arena_training_fighter_4",
+        "name": "Regular Fighter",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_TROOP_LOADOUT"
+      },
+      {
+        "id": "trp_arena_training_fighter_5",
+        "name": "Regular Fighter",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_TROOP_LOADOUT"
+      },
+      {
+        "id": "trp_arena_training_fighter_6",
+        "name": "Veteran Fighter",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_TROOP_LOADOUT"
+      },
+      {
+        "id": "trp_arena_training_fighter_7",
+        "name": "Veteran Fighter",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_TROOP_LOADOUT"
+      },
+      {
+        "id": "trp_arena_training_fighter_8",
+        "name": "Veteran Fighter",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_TROOP_LOADOUT"
+      },
+      {
+        "id": "trp_arena_training_fighter_9",
+        "name": "Champion Fighter",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_TROOP_LOADOUT"
+      },
+      {
+        "id": "trp_arena_training_fighter_10",
+        "name": "Champion Fighter",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_TROOP_LOADOUT"
+      },
+      {
+        "id": "trp_cattle",
+        "name": "Cattle",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_TROOP_LOADOUT"
+      },
+      {
+        "id": "trp_mercenaries_end",
+        "name": "mercenaries_end",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_TROOP_LOADOUT"
+      },
+      {
+        "id": "trp_sword_sister",
+        "name": "Sister of the Lantern",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_TROOP_LOADOUT"
+      },
+      {
+        "id": "trp_kidnapped_girl",
+        "name": "Kidnapped Girl",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_TROOP_LOADOUT"
+      },
+      {
+        "id": "trp_town_walker_1",
+        "name": "Townsman",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_TROOP_LOADOUT"
+      },
+      {
+        "id": "trp_village_walker_1",
+        "name": "Villager",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_TROOP_LOADOUT"
+      },
+      {
+        "id": "trp_village_walker_2",
+        "name": "Villager",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_TROOP_LOADOUT"
+      },
+      {
+        "id": "trp_spy_walker_1",
+        "name": "Townsman",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_TROOP_LOADOUT"
+      },
+      {
+        "id": "trp_tournament_master",
+        "name": "Tournament Master",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_TROOP_LOADOUT"
+      },
+      {
+        "id": "trp_trainer",
+        "name": "Trainer",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_TROOP_LOADOUT"
+      },
+      {
+        "id": "trp_Ramun_the_slave_trader",
+        "name": "Ramun, the slave trader",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_TROOP_LOADOUT"
+      },
+      {
+        "id": "trp_guide",
+        "name": "Quick Jimmy",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_TROOP_LOADOUT"
+      },
+      {
+        "id": "trp_Xerina",
+        "name": "Xerina",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_TROOP_LOADOUT"
+      },
+      {
+        "id": "trp_Dranton",
+        "name": "Dranton",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_TROOP_LOADOUT"
+      },
+      {
+        "id": "trp_Kradus",
+        "name": "Kradus",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_TROOP_LOADOUT"
+      },
+      {
+        "id": "trp_tutorial_trainer",
+        "name": "Training Ground Master",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_TROOP_LOADOUT"
+      },
+      {
+        "id": "trp_tutorial_student_1",
+        "name": "{!}tutorial_student_1",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_TROOP_LOADOUT"
+      },
+      {
+        "id": "trp_tutorial_student_2",
+        "name": "{!}tutorial_student_2",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_TROOP_LOADOUT"
+      },
+      {
+        "id": "trp_tutorial_student_3",
+        "name": "{!}tutorial_student_3",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_TROOP_LOADOUT"
+      },
+      {
+        "id": "trp_tutorial_student_4",
+        "name": "{!}tutorial_student_4",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_TROOP_LOADOUT"
+      },
+      {
+        "id": "trp_Galeas",
+        "name": "Galeas",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_TROOP_LOADOUT"
+      },
+      {
+        "id": "trp_farmer_from_bandit_village",
+        "name": "Farmer",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_TROOP_LOADOUT"
+      },
+      {
+        "id": "trp_trainer_1",
+        "name": "Trainer",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_TROOP_LOADOUT"
+      },
+      {
+        "id": "trp_trainer_2",
+        "name": "Trainer",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_TROOP_LOADOUT"
+      },
+      {
+        "id": "trp_trainer_3",
+        "name": "Trainer",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_TROOP_LOADOUT"
+      },
+      {
+        "id": "trp_trainer_4",
+        "name": "Trainer",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_TROOP_LOADOUT"
+      },
+      {
+        "id": "trp_trainer_5",
+        "name": "Trainer",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_TROOP_LOADOUT"
+      },
+      {
+        "id": "trp_ransom_broker_2",
+        "name": "Ransom_Broker",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_TROOP_LOADOUT"
+      },
+      {
+        "id": "trp_ransom_broker_3",
+        "name": "Ransom_Broker",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_TROOP_LOADOUT"
+      },
+      {
+        "id": "trp_ransom_broker_4",
+        "name": "Ransom_Broker",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_TROOP_LOADOUT"
+      },
+      {
+        "id": "trp_ransom_broker_5",
+        "name": "Ransom_Broker",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_TROOP_LOADOUT"
+      },
+      {
+        "id": "trp_ransom_broker_6",
+        "name": "Ransom_Broker",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_TROOP_LOADOUT"
+      },
+      {
+        "id": "trp_ransom_broker_7",
+        "name": "Ransom_Broker",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_TROOP_LOADOUT"
+      },
+      {
+        "id": "trp_ransom_broker_8",
+        "name": "Ransom_Broker",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_TROOP_LOADOUT"
+      },
+      {
+        "id": "trp_ransom_broker_9",
+        "name": "Ransom_Broker",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_TROOP_LOADOUT"
+      },
+      {
+        "id": "trp_ransom_broker_10",
+        "name": "Ransom_Broker",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_TROOP_LOADOUT"
+      },
+      {
+        "id": "trp_tavern_traveler_1",
+        "name": "Traveller",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_TROOP_LOADOUT"
+      },
+      {
+        "id": "trp_tavern_traveler_2",
+        "name": "Traveller",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_TROOP_LOADOUT"
+      },
+      {
+        "id": "trp_tavern_traveler_3",
+        "name": "Traveller",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_TROOP_LOADOUT"
+      },
+      {
+        "id": "trp_tavern_traveler_4",
+        "name": "Traveller",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_TROOP_LOADOUT"
+      },
+      {
+        "id": "trp_tavern_traveler_5",
+        "name": "Traveller",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_TROOP_LOADOUT"
+      },
+      {
+        "id": "trp_tavern_traveler_6",
+        "name": "Traveller",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_TROOP_LOADOUT"
+      },
+      {
+        "id": "trp_tavern_traveler_7",
+        "name": "Traveller",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_TROOP_LOADOUT"
+      },
+      {
+        "id": "trp_tavern_traveler_8",
+        "name": "Traveller",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_TROOP_LOADOUT"
+      },
+      {
+        "id": "trp_tavern_traveler_9",
+        "name": "Traveller",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_TROOP_LOADOUT"
+      },
+      {
+        "id": "trp_tavern_traveler_10",
+        "name": "Traveller",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_TROOP_LOADOUT"
+      },
+      {
+        "id": "trp_tavern_bookseller_1",
+        "name": "Book_Merchant",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_TROOP_LOADOUT"
+      },
+      {
+        "id": "trp_tavern_bookseller_2",
+        "name": "Book_Merchant",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_TROOP_LOADOUT"
+      },
+      {
+        "id": "trp_tavern_minstrel_1",
+        "name": "Wandering Minstrel",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_TROOP_LOADOUT"
+      },
+      {
+        "id": "trp_tavern_minstrel_2",
+        "name": "Wandering Bard",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_TROOP_LOADOUT"
+      },
+      {
+        "id": "trp_tavern_minstrel_3",
+        "name": "Wandering Ashik",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_TROOP_LOADOUT"
+      },
+      {
+        "id": "trp_tavern_minstrel_4",
+        "name": "Wandering Skald",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_TROOP_LOADOUT"
+      },
+      {
+        "id": "trp_tavern_minstrel_5",
+        "name": "Wandering Troubadour",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_TROOP_LOADOUT"
+      },
+      {
+        "id": "trp_kingdom_heroes_including_player_begin",
+        "name": "kingdom_heroes_including_player_begin",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_TROOP_LOADOUT"
+      },
+      {
+        "id": "trp_npc1",
+        "name": "Borcha",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_TROOP_LOADOUT"
+      },
+      {
+        "id": "trp_npc2",
+        "name": "Marnid",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_TROOP_LOADOUT"
+      },
+      {
+        "id": "trp_npc3",
+        "name": "Ymira",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_TROOP_LOADOUT"
+      },
+      {
+        "id": "trp_npc4",
+        "name": "Rolf",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_TROOP_LOADOUT"
+      },
+      {
+        "id": "trp_npc5",
+        "name": "Baheshtur",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_TROOP_LOADOUT"
+      },
+      {
+        "id": "trp_npc6",
+        "name": "Firentis",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_TROOP_LOADOUT"
+      },
+      {
+        "id": "trp_npc7",
+        "name": "Deshavi",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_TROOP_LOADOUT"
+      },
+      {
+        "id": "trp_npc8",
+        "name": "Matheld",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_TROOP_LOADOUT"
+      },
+      {
+        "id": "trp_npc9",
+        "name": "Alayen",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_TROOP_LOADOUT"
+      },
+      {
+        "id": "trp_npc10",
+        "name": "Bunduk",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_TROOP_LOADOUT"
+      },
+      {
+        "id": "trp_npc11",
+        "name": "Katrin",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_TROOP_LOADOUT"
+      },
+      {
+        "id": "trp_npc12",
+        "name": "Jeremus",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_TROOP_LOADOUT"
+      },
+      {
+        "id": "trp_npc13",
+        "name": "Nizar",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_TROOP_LOADOUT"
+      },
+      {
+        "id": "trp_npc14",
+        "name": "Lezalit",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_TROOP_LOADOUT"
+      },
+      {
+        "id": "trp_npc15",
+        "name": "Artimenner",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_TROOP_LOADOUT"
+      },
+      {
+        "id": "trp_npc16",
+        "name": "Klethi",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_TROOP_LOADOUT"
+      },
+      {
+        "id": "trp_npc19",
+        "name": "Oak",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_TROOP_LOADOUT"
+      },
+      {
+        "id": "trp_npc20",
+        "name": "Ash",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_TROOP_LOADOUT"
+      },
+      {
+        "id": "trp_npc21",
+        "name": "Thorn",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_TROOP_LOADOUT"
+      },
+      {
+        "id": "trp_npc31",
+        "name": "Smitty",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_TROOP_LOADOUT"
+      },
+      {
+        "id": "trp_knight_6_9",
+        "name": "Cocytus, God of the River of Tears",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_TROOP_LOADOUT"
+      },
+      {
+        "id": "trp_knight_6_11",
+        "name": "Acheron, God of the River of Pain",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_TROOP_LOADOUT"
+      },
+      {
+        "id": "trp_knight_6_13",
+        "name": "Melinoe, Whisperer",
+        "origin_era": "C",
+        "reason": "UNRESOLVED_TROOP_LOADOUT"
+      }
+    ]
+  },
+  "registered_item_samples": {
+    "itm_tutorial_crossbow": {
+      "id": "tutorial_crossbow",
+      "name": "Crossbow",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "历史遗留",
+      "technology_tier": "冷兵器",
+      "worldbuilding_role": "古老传统",
+      "faction": "Neutral",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "KEYWORD_ERA_A(crossbow)"
+    },
+    "itm_practice_crossbow": {
+      "id": "practice_crossbow",
+      "name": "Practice Crossbow",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "历史遗留",
+      "technology_tier": "冷兵器",
+      "worldbuilding_role": "古老传统",
+      "faction": "Neutral",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "KEYWORD_ERA_A(crossbow)"
+    },
+    "itm_book_tactics": {
+      "id": "book_tactics",
+      "name": "De Re Militari",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "历史遗留",
+      "technology_tier": "冷兵器",
+      "worldbuilding_role": "古老传统",
+      "faction": "Neutral",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_A"
+    },
+    "itm_book_persuasion": {
+      "id": "book_persuasion",
+      "name": "Rhetorica ad Herennium",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "历史遗留",
+      "technology_tier": "冷兵器",
+      "worldbuilding_role": "古老传统",
+      "faction": "Neutral",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_A"
+    },
+    "itm_book_leadership": {
+      "id": "book_leadership",
+      "name": "The Life of Alixenus the Great",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "历史遗留",
+      "technology_tier": "冷兵器",
+      "worldbuilding_role": "古老传统",
+      "faction": "Neutral",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_A"
+    },
+    "itm_book_intelligence": {
+      "id": "book_intelligence",
+      "name": "Essays on Logic",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "历史遗留",
+      "technology_tier": "冷兵器",
+      "worldbuilding_role": "古老传统",
+      "faction": "Neutral",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_A"
+    },
+    "itm_book_trade": {
+      "id": "book_trade",
+      "name": "A Treatise on the Value of Things",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "历史遗留",
+      "technology_tier": "冷兵器",
+      "worldbuilding_role": "古老传统",
+      "faction": "Neutral",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_A"
+    },
+    "itm_book_weapon_mastery": {
+      "id": "book_weapon_mastery",
+      "name": "On the Art of Fighting with Swords",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "历史遗留",
+      "technology_tier": "冷兵器",
+      "worldbuilding_role": "古老传统",
+      "faction": "Neutral",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_A"
+    },
+    "itm_book_engineering": {
+      "id": "book_engineering",
+      "name": "Method of Mechanical Theorems",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "历史遗留",
+      "technology_tier": "冷兵器",
+      "worldbuilding_role": "古老传统",
+      "faction": "Neutral",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_A"
+    },
+    "itm_book_wound_treatment_reference": {
+      "id": "book_wound_treatment_reference",
+      "name": "The Book of Healing",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "历史遗留",
+      "technology_tier": "冷兵器",
+      "worldbuilding_role": "古老传统",
+      "faction": "Neutral",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_A"
+    },
+    "itm_book_training_reference": {
+      "id": "book_training_reference",
+      "name": "Manual of Arms",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "历史遗留",
+      "technology_tier": "冷兵器",
+      "worldbuilding_role": "古老传统",
+      "faction": "Neutral",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_A"
+    },
+    "itm_book_surgery_reference": {
+      "id": "book_surgery_reference",
+      "name": "The Great Book of Surgery",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "历史遗留",
+      "technology_tier": "冷兵器",
+      "worldbuilding_role": "古老传统",
+      "faction": "Neutral",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_A"
+    },
+    "itm_bones": {
+      "id": "bones",
+      "name": "Bones",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "历史遗留",
+      "technology_tier": "冷兵器",
+      "worldbuilding_role": "古老传统",
+      "faction": "Neutral",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "KEYWORD_ERA_A(bone)"
+    },
+    "itm_blood": {
+      "id": "blood",
+      "name": "Blood",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "历史遗留",
+      "technology_tier": "冷兵器",
+      "worldbuilding_role": "古老传统",
+      "faction": "Neutral",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "KEYWORD_ERA_A(blood)"
+    },
+    "itm_bonebread": {
+      "id": "bonebread",
+      "name": "Bread of the Dead",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "历史遗留",
+      "technology_tier": "冷兵器",
+      "worldbuilding_role": "古老传统",
+      "faction": "Neutral",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "KEYWORD_ERA_A(bone)"
+    },
+    "itm_vblood": {
+      "id": "vblood",
+      "name": "Vampire Blood",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "历史遗留",
+      "technology_tier": "冷兵器",
+      "worldbuilding_role": "古老传统",
+      "faction": "Neutral",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "KEYWORD_ERA_A(blood)"
+    },
+    "itm_wblood": {
+      "id": "wblood",
+      "name": "Werewolf Blood",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "历史遗留",
+      "technology_tier": "冷兵器",
+      "worldbuilding_role": "古老传统",
+      "faction": "Neutral",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "KEYWORD_ERA_A(blood)"
+    },
+    "itm_bloodwine": {
+      "id": "bloodwine",
+      "name": "Bloodwine",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "历史遗留",
+      "technology_tier": "冷兵器",
+      "worldbuilding_role": "古老传统",
+      "faction": "Neutral",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "KEYWORD_ERA_A(blood)"
+    },
+    "itm_bloodpudding": {
+      "id": "bloodpudding",
+      "name": "Blood Pudding",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "历史遗留",
+      "technology_tier": "冷兵器",
+      "worldbuilding_role": "古老传统",
+      "faction": "Neutral",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "KEYWORD_ERA_A(blood)"
+    },
+    "itm_silver": {
+      "id": "silver",
+      "name": "Silver",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "历史遗留",
+      "technology_tier": "冷兵器",
+      "worldbuilding_role": "古老传统",
+      "faction": "Neutral",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "KEYWORD_ERA_A(silver)"
+    },
+    "itm_sulphur": {
+      "id": "sulphur",
+      "name": "Sulfuric Acid",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "化学",
+      "worldbuilding_role": "军用",
+      "faction": "Neutral",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "KEYWORD_ERA_B(sulfuric)"
+    },
+    "itm_formaldehyde": {
+      "id": "formaldehyde",
+      "name": "Formaldehyde",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "化学",
+      "worldbuilding_role": "医疗",
+      "faction": "K5_Academy",
+      "worldbuilding_confidence": "EXPLICIT",
+      "classification_source": "EXPLICIT_REGISTRY"
+    },
+    "itm_ghostwood": {
+      "id": "ghostwood",
+      "name": "Ghostwood",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "神秘来源",
+      "technology_tier": "秘术器物",
+      "worldbuilding_role": "禁忌仪式",
+      "faction": "K6_Veil",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "KEYWORD_ERA_A(ghostwood)"
+    },
+    "itm_clockwork_parts": {
+      "id": "clockwork_parts",
+      "name": "Clockwork Parts",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "Neutral",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "KEYWORD_ERA_B(clockwork)"
+    },
+    "itm_cartridges": {
+      "id": "cartridges",
+      "name": "Cartridges",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "Neutral",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "KEYWORD_ERA_B(cartridge)"
+    },
+    "itm_sarranid_boots_c": {
+      "id": "sarranid_boots_c",
+      "name": "Plated Boots",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "神秘来源",
+      "technology_tier": "秘术器物",
+      "worldbuilding_role": "禁忌仪式",
+      "faction": "K6_Veil",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "KEYWORD_ERA_A(plate)"
+    },
+    "itm_rawhide_coat": {
+      "id": "rawhide_coat",
+      "name": "Rawhide Coat",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "Neutral",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "KEYWORD_ERA_B(coat)"
+    },
+    "itm_fur_coat": {
+      "id": "fur_coat",
+      "name": "Fur Coat",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "Neutral",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "KEYWORD_ERA_B(coat)"
+    },
+    "itm_coat": {
+      "id": "coat",
+      "name": "Coat",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "Neutral",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "KEYWORD_ERA_B(coat)"
+    },
+    "itm_leather_coat": {
+      "id": "leather_coat",
+      "name": "Leather Coat",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "Neutral",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "KEYWORD_ERA_B(coat)"
+    },
+    "itm_mail_coat": {
+      "id": "mail_coat",
+      "name": "Coat of Mail",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "Neutral",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "KEYWORD_ERA_B(coat)"
+    },
+    "itm_long_mail_coat": {
+      "id": "long_mail_coat",
+      "name": "Long Coat of Mail",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "Neutral",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "KEYWORD_ERA_B(coat)"
+    },
+    "itm_hide_coat": {
+      "id": "hide_coat",
+      "name": "Hide Coat",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "Neutral",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "KEYWORD_ERA_B(coat)"
+    },
+    "itm_thick_coat": {
+      "id": "thick_coat",
+      "name": "Thick Coat",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "Neutral",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "KEYWORD_ERA_B(coat)"
+    },
+    "itm_coat_with_cape": {
+      "id": "coat_with_cape",
+      "name": "Coat with Cape",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "Neutral",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "KEYWORD_ERA_B(coat)"
+    },
+    "itm_wool_coat": {
+      "id": "wool_coat",
+      "name": "Wool Coat",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "Neutral",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "KEYWORD_ERA_B(coat)"
+    },
+    "itm_studded_leather_coat": {
+      "id": "studded_leather_coat",
+      "name": "Studded Leather Coat",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "Neutral",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "KEYWORD_ERA_B(coat)"
+    },
+    "itm_mail_with_surcoat": {
+      "id": "mail_with_surcoat",
+      "name": "Mail with Surcoat",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "Neutral",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "KEYWORD_ERA_B(coat)"
+    },
+    "itm_surcoat_over_mail": {
+      "id": "surcoat_over_mail",
+      "name": "Surcoat over Mail",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "Neutral",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "KEYWORD_ERA_B(coat)"
+    },
+    "itm_coat_of_plates": {
+      "id": "coat_of_plates",
+      "name": "Coat of Plates",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "Neutral",
+      "worldbuilding_confidence": "UNRESOLVED",
+      "classification_source": "CONFLICT_A(plate)_VS_B(coat)"
+    },
+    "itm_coat_of_plates_red": {
+      "id": "coat_of_plates_red",
+      "name": "Coat of Plates",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "Neutral",
+      "worldbuilding_confidence": "UNRESOLVED",
+      "classification_source": "CONFLICT_A(plate)_VS_B(coat)"
+    },
+    "itm_plate_armor": {
+      "id": "plate_armor",
+      "name": "Plate Armor",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "历史遗留",
+      "technology_tier": "冷兵器",
+      "worldbuilding_role": "古老传统",
+      "faction": "Neutral",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "KEYWORD_ERA_A(plate)"
+    },
+    "itm_pelt_coat": {
+      "id": "pelt_coat",
+      "name": "Pelt Coat",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "Neutral",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "KEYWORD_ERA_B(coat)"
+    },
+    "itm_heraldic_mail_with_surcoat": {
+      "id": "heraldic_mail_with_surcoat",
+      "name": "Heraldic Mail with Surcoat",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "Neutral",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "KEYWORD_ERA_B(coat)"
+    },
+    "itm_skullcap": {
+      "id": "skullcap",
+      "name": "Skullcap",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "历史遗留",
+      "technology_tier": "冷兵器",
+      "worldbuilding_role": "古老传统",
+      "faction": "Neutral",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "KEYWORD_ERA_A(skull)"
+    },
+    "itm_bascinet": {
+      "id": "bascinet",
+      "name": "Bascinet",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "历史遗留",
+      "technology_tier": "冷兵器",
+      "worldbuilding_role": "古老传统",
+      "faction": "Neutral",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "KEYWORD_ERA_A(bascinet)"
+    },
+    "itm_bascinet_2": {
+      "id": "bascinet_2",
+      "name": "Bascinet with Aventail",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "历史遗留",
+      "technology_tier": "冷兵器",
+      "worldbuilding_role": "古老传统",
+      "faction": "Neutral",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "KEYWORD_ERA_A(bascinet)"
+    },
+    "itm_bascinet_3": {
+      "id": "bascinet_3",
+      "name": "Bascinet with Nose Guard",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "历史遗留",
+      "technology_tier": "冷兵器",
+      "worldbuilding_role": "古老传统",
+      "faction": "Neutral",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "KEYWORD_ERA_A(bascinet)"
+    },
+    "itm_plate_covered_round_shield": {
+      "id": "plate_covered_round_shield",
+      "name": "Plate Covered Round Shield",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "历史遗留",
+      "technology_tier": "冷兵器",
+      "worldbuilding_role": "古老传统",
+      "faction": "Neutral",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "KEYWORD_ERA_A(plate)"
+    },
+    "itm_hunting_crossbow": {
+      "id": "hunting_crossbow",
+      "name": "Hunting Crossbow",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "历史遗留",
+      "technology_tier": "冷兵器",
+      "worldbuilding_role": "古老传统",
+      "faction": "Neutral",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "KEYWORD_ERA_A(crossbow)"
+    },
+    "itm_light_crossbow": {
+      "id": "light_crossbow",
+      "name": "Light Crossbow",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "历史遗留",
+      "technology_tier": "冷兵器",
+      "worldbuilding_role": "古老传统",
+      "faction": "Neutral",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "KEYWORD_ERA_A(crossbow)"
+    },
+    "itm_crossbow": {
+      "id": "crossbow",
+      "name": "Crossbow",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "历史遗留",
+      "technology_tier": "冷兵器",
+      "worldbuilding_role": "古老传统",
+      "faction": "Neutral",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "KEYWORD_ERA_A(crossbow)"
+    },
+    "itm_heavy_crossbow": {
+      "id": "heavy_crossbow",
+      "name": "Heavy Crossbow",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "历史遗留",
+      "technology_tier": "冷兵器",
+      "worldbuilding_role": "古老传统",
+      "faction": "Neutral",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "KEYWORD_ERA_A(crossbow)"
+    },
+    "itm_sniper_crossbow": {
+      "id": "sniper_crossbow",
+      "name": "Siege Crossbow",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "历史遗留",
+      "technology_tier": "冷兵器",
+      "worldbuilding_role": "古老传统",
+      "faction": "Neutral",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "KEYWORD_ERA_A(crossbow)"
+    },
+    "itm_flintlock_pistol": {
+      "id": "flintlock_pistol",
+      "name": "Flintlock Pistol",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "Neutral",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "KEYWORD_ERA_B(pistol)"
+    },
+    "itm_mail_and_plate": {
+      "id": "mail_and_plate",
+      "name": "Mail and Plate",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "历史遗留",
+      "technology_tier": "冷兵器",
+      "worldbuilding_role": "古老传统",
+      "faction": "Neutral",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "KEYWORD_ERA_A(plate)"
+    },
+    "itm_light_mail_and_plate": {
+      "id": "light_mail_and_plate",
+      "name": "Light Mail and Plate",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "历史遗留",
+      "technology_tier": "冷兵器",
+      "worldbuilding_role": "古老传统",
+      "faction": "Neutral",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "KEYWORD_ERA_A(plate)"
+    },
+    "itm_plate_boots": {
+      "id": "plate_boots",
+      "name": "Plate Boots",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "历史遗留",
+      "technology_tier": "冷兵器",
+      "worldbuilding_role": "古老传统",
+      "faction": "Neutral",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "KEYWORD_ERA_A(plate)"
+    },
+    "itm_heraldic_mail_with_surcoat_for_tableau": {
+      "id": "heraldic_mail_with_surcoat_for_tableau",
+      "name": "{!}Heraldic Mail with Surcoat",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "Neutral",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "KEYWORD_ERA_B(coat)"
+    },
+    "itm_blood_drain_throwing_knives": {
+      "id": "blood_drain_throwing_knives",
+      "name": "Blood Drain Throwing Knives",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "历史遗留",
+      "technology_tier": "冷兵器",
+      "worldbuilding_role": "古老传统",
+      "faction": "Neutral",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "KEYWORD_ERA_A(blood)"
+    },
+    "itm_test_harpoon": {
+      "id": "test_harpoon",
+      "name": "[LAB/PC] Innsmouth Heavy Harpoon (Melee)",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "KEYWORD_ERA_B(harpoon)"
+    },
+    "itm_lab_harpoon_throwing": {
+      "id": "lab_harpoon_throwing",
+      "name": "[LAB/PC] Whaler Throwing Harpoons",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "KEYWORD_ERA_B(harpoon)"
+    },
+    "itm_lab_mini_harpoon_gun": {
+      "id": "lab_mini_harpoon_gun",
+      "name": "[LAB/PC] Miniature Pneumatic Harpoon Gun",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "KEYWORD_ERA_B(harpoon)"
+    },
+    "itm_lab_harpoon_bolts": {
+      "id": "lab_harpoon_bolts",
+      "name": "[LAB/PC] Barbed Harpoon Cartridges",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "KEYWORD_ERA_B(harpoon)"
+    },
+    "itm_inns_pc_cb_knight_trident_melee": {
+      "id": "inns_pc_cb_knight_trident_melee",
+      "name": "[INNS/PC] Crimson Shark Melee War Trident",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_pc_cb_knight_trident_throwing": {
+      "id": "inns_pc_cb_knight_trident_throwing",
+      "name": "[INNS/PC] Crimson Shark Throwing War Trident",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_pc_tdo_paladin_trident": {
+      "id": "inns_pc_tdo_paladin_trident",
+      "name": "[INNS/PC] Dimension Tao Master Trident",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_pc_cb_diplomat_cutlass": {
+      "id": "inns_pc_cb_diplomat_cutlass",
+      "name": "[INNS/PC] Crimson Sea Viper Cutlass",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_pc_cb_paladin_cutlass": {
+      "id": "inns_pc_cb_paladin_cutlass",
+      "name": "[INNS/PC] Crimson Kraken Cutlass",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_pc_cb_knight_cutlass": {
+      "id": "inns_pc_cb_knight_cutlass",
+      "name": "[INNS/PC] Crimson Shark Cutlass",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_pc_cb_sergeant_cutlass": {
+      "id": "inns_pc_cb_sergeant_cutlass",
+      "name": "[INNS/PC] Crimson Piranha Cutlass",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_pc_corsair_horandor": {
+      "id": "inns_pc_corsair_horandor",
+      "name": "[INNS/PC] Corsair Horandor Sabre",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_pc_corsair_pike": {
+      "id": "inns_pc_corsair_pike",
+      "name": "[INNS/PC] Corsair Pike",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_pc_corsair_dagger": {
+      "id": "inns_pc_corsair_dagger",
+      "name": "[INNS/PC] Corsair Dagger",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_pc_corsair_throwing_daggers": {
+      "id": "inns_pc_corsair_throwing_daggers",
+      "name": "[INNS/PC] Corsair Throwing Daggers",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_pc_cb_paladin_shield": {
+      "id": "inns_pc_cb_paladin_shield",
+      "name": "[INNS/PC] Crimson Kraken Shield",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_pc_cb_sergeant_shield": {
+      "id": "inns_pc_cb_sergeant_shield",
+      "name": "[INNS/PC] Crimson Piranha Shield",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_pc_cb_knight_shield": {
+      "id": "inns_pc_cb_knight_shield",
+      "name": "[INNS/PC] Crimson Shark Shield",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_pc_double_shotgun": {
+      "id": "inns_pc_double_shotgun",
+      "name": "[INNS/PC] Sawed-Off Shotgun",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_pc_blunderbus": {
+      "id": "inns_pc_blunderbus",
+      "name": "[INNS/PC] Blunderbus",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_pc_legendary_blunderbus": {
+      "id": "inns_pc_legendary_blunderbus",
+      "name": "[INNS/PC] Masterpierce Pentashot Blunderbus",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_pc_lb_golem_cannon": {
+      "id": "inns_pc_lb_golem_cannon",
+      "name": "[INNS/PC] Golem Engineers Cannon",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_pc_lb_golem_cannon_ball": {
+      "id": "inns_pc_lb_golem_cannon_ball",
+      "name": "[INNS/PC] Golem Engineers Cannonball",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_pc_kanone_napalm_boltbomb": {
+      "id": "inns_pc_kanone_napalm_boltbomb",
+      "name": "[INNS/PC] Kanone Mini Napalm Ammo",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_pc_flamethrower": {
+      "id": "inns_pc_flamethrower",
+      "name": "[INNS/PC] Particle Canister C-12v",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_pc_flamethrower_experimental": {
+      "id": "inns_pc_flamethrower_experimental",
+      "name": "[INNS/PC] Short Range Particle Thrower",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_pc_corsair_eyepatch": {
+      "id": "inns_pc_corsair_eyepatch",
+      "name": "[INNS/PC] Corsair Eyepatch",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_pc_corsair_eyepatch_skull": {
+      "id": "inns_pc_corsair_eyepatch_skull",
+      "name": "[INNS/PC] Corsair Skull Eyepatch",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_pc_corsair_bosun": {
+      "id": "inns_pc_corsair_bosun",
+      "name": "[INNS/PC] Corsair Lieutenant Hat",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_pc_corsair_hat": {
+      "id": "inns_pc_corsair_hat",
+      "name": "[INNS/PC] Corsair Ensign Hat",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_pc_corsair_officer_hat": {
+      "id": "inns_pc_corsair_officer_hat",
+      "name": "[INNS/PC] Corsair Commander Hat",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_pc_corsair_captain_hat": {
+      "id": "inns_pc_corsair_captain_hat",
+      "name": "[INNS/PC] Corsair Captain Mask",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_pc_corsair_armor_midshipman": {
+      "id": "inns_pc_corsair_armor_midshipman",
+      "name": "[INNS/PC] Corsair Midshipman Armor",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_pc_corsair_armor_ensign": {
+      "id": "inns_pc_corsair_armor_ensign",
+      "name": "[INNS/PC] Corsair Ensign Armor",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_pc_corsair_armor_lieutenant": {
+      "id": "inns_pc_corsair_armor_lieutenant",
+      "name": "[INNS/PC] Corsair Lieutenant Armor",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_pc_corsair_armor_commander": {
+      "id": "inns_pc_corsair_armor_commander",
+      "name": "[INNS/PC] Corsair Commander Armor",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_pc_corsair_scale_greaves": {
+      "id": "inns_pc_corsair_scale_greaves",
+      "name": "[INNS/PC] Corsair Scale Greaves",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_pc_corsair_lamellar_greaves": {
+      "id": "inns_pc_corsair_lamellar_greaves",
+      "name": "[INNS/PC] Corsair Lamellar Boots",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_pc_corsair_gloves": {
+      "id": "inns_pc_corsair_gloves",
+      "name": "[INNS/PC] Corsair Gloves",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_pc_mlk_div_armor_vangard": {
+      "id": "inns_pc_mlk_div_armor_vangard",
+      "name": "[INNS/PC] Morlok Vanguard Suit",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_pc_mlk_div_armor_hv_vangard": {
+      "id": "inns_pc_mlk_div_armor_hv_vangard",
+      "name": "[INNS/PC] Morlok Heavy Vanguard Suit",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_pc_mlk_div_helm_div": {
+      "id": "inns_pc_mlk_div_helm_div",
+      "name": "[INNS/PC] Armored Morlok Helm",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_pc_mlk_div_helm_horned": {
+      "id": "inns_pc_mlk_div_helm_horned",
+      "name": "[INNS/PC] Morlok Vanguard Helm",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_pc_mlk_diving_boots": {
+      "id": "inns_pc_mlk_diving_boots",
+      "name": "[INNS/PC] Morlok Diving Boots",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_pc_mlk_pyro_suit_male": {
+      "id": "inns_pc_mlk_pyro_suit_male",
+      "name": "[INNS/PC] Morlok Advanced Pyro Suit",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_pc_mlk_pyro_suit_female": {
+      "id": "inns_pc_mlk_pyro_suit_female",
+      "name": "[INNS/PC] Morlok Light Leather Female",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_pc_mlk_gasmask": {
+      "id": "inns_pc_mlk_gasmask",
+      "name": "[INNS/PC] Dirty Morlok Gasmask",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "化学",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_pc_mlk_gasmask_black": {
+      "id": "inns_pc_mlk_gasmask_black",
+      "name": "[INNS/PC] Black Morlok Gasmask",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "化学",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_pc_mlk_gasmask_adv": {
+      "id": "inns_pc_mlk_gasmask_adv",
+      "name": "[INNS/PC] Advanced Morlok Gasmask",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "化学",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_pc_mlk_mdrn_gasmask": {
+      "id": "inns_pc_mlk_mdrn_gasmask",
+      "name": "[INNS/PC] Morlok Goggles and Gasmask",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "化学",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_pc_mlk_mdrn_gasmask_b": {
+      "id": "inns_pc_mlk_mdrn_gasmask_b",
+      "name": "[INNS/PC] Morlok Military Gasmask",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "化学",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_pc_hexer_mask": {
+      "id": "inns_pc_hexer_mask",
+      "name": "[INNS/PC] Hexer VOID Mask",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_pc_mlk_pyro_off": {
+      "id": "inns_pc_mlk_pyro_off",
+      "name": "[INNS/PC] Morlok Ancient Danskard",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_pc_mlk_pyro_off1": {
+      "id": "inns_pc_mlk_pyro_off1",
+      "name": "[INNS/PC] Morlok Worker Head Mask",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_pc_mlk_pyro_off2": {
+      "id": "inns_pc_mlk_pyro_off2",
+      "name": "[INNS/PC] Morlok Head Mask",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_pc_mlk_pyro_off3": {
+      "id": "inns_pc_mlk_pyro_off3",
+      "name": "[INNS/PC] Morlok Scav Head Hat",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_pc_mlk_pyro_off4": {
+      "id": "inns_pc_mlk_pyro_off4",
+      "name": "[INNS/PC] Morlok Scav Head Scarf",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_pc_mlk_helmet_skull": {
+      "id": "inns_pc_mlk_helmet_skull",
+      "name": "[INNS/PC] Morlok Rust Helm",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_pc_mlk_hat_scarf": {
+      "id": "inns_pc_mlk_hat_scarf",
+      "name": "[INNS/PC] Morlok Gentleman Bandit",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_pc_mlk_hat_scarf_bck": {
+      "id": "inns_pc_mlk_hat_scarf_bck",
+      "name": "[INNS/PC] Morlok Gentleman Bandit Black",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_pc_mlk_hat_scarf_gry": {
+      "id": "inns_pc_mlk_hat_scarf_gry",
+      "name": "[INNS/PC] Morlok Gentleman Bandit Grey",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_pc_mlk_coat": {
+      "id": "inns_pc_mlk_coat",
+      "name": "[INNS/PC] Morlok Coat",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_pc_mlk_coat_gr": {
+      "id": "inns_pc_mlk_coat_gr",
+      "name": "[INNS/PC] Morlok Coat Gray",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_pc_mlk_trench": {
+      "id": "inns_pc_mlk_trench",
+      "name": "[INNS/PC] Morlok Trench",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_pc_mlk_trench_br": {
+      "id": "inns_pc_mlk_trench_br",
+      "name": "[INNS/PC] Morlok Plains Camo Coat",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_pc_mlk_coat_br": {
+      "id": "inns_pc_mlk_coat_br",
+      "name": "[INNS/PC] VIP Heavypolycamo i-Coat",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_pc_mlk_leather_uniform": {
+      "id": "inns_pc_mlk_leather_uniform",
+      "name": "[INNS/PC] Soldier Uniform",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_pc_mlk_leather_uniform_br": {
+      "id": "inns_pc_mlk_leather_uniform_br",
+      "name": "[INNS/PC] Soldier Uniform Brown",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_pc_mlk_leather_uniform_re": {
+      "id": "inns_pc_mlk_leather_uniform_re",
+      "name": "[INNS/PC] Sergeant Uniform",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_pc_mlk_pyro_assassin": {
+      "id": "inns_pc_mlk_pyro_assassin",
+      "name": "[INNS/PC] Morlok Pyro Robe",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_pc_mlk_pyro_aristocracy": {
+      "id": "inns_pc_mlk_pyro_aristocracy",
+      "name": "[INNS/PC] Morlok Aristocracy Robe",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_pc_zona_engineer_field_armor": {
+      "id": "inns_pc_zona_engineer_field_armor",
+      "name": "[INNS/PC] Zona Engineer Field Armor",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_pc_zona_engineer_overalls": {
+      "id": "inns_pc_zona_engineer_overalls",
+      "name": "[INNS/PC] Zona Engineer Overalls",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_pc_zona_engineer_combat_helmet": {
+      "id": "inns_pc_zona_engineer_combat_helmet",
+      "name": "[INNS/PC] Zona Engineer Combat Helmet",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_pc_zona_engineer_chief_helmet": {
+      "id": "inns_pc_zona_engineer_chief_helmet",
+      "name": "[INNS/PC] Zona Engineer Chief Helmet",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_pc_zona_engineer_boots": {
+      "id": "inns_pc_zona_engineer_boots",
+      "name": "[INNS/PC] Zona Engineer Boots",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_pc_zona_engineer_h_boots": {
+      "id": "inns_pc_zona_engineer_h_boots",
+      "name": "[INNS/PC] Zona Engineer Heavy Duty Boots",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_pc_zona_engineer_gauntlet": {
+      "id": "inns_pc_zona_engineer_gauntlet",
+      "name": "[INNS/PC] Zona Engineer Gauntlets",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_pc_zona_engineer_h_gauntlet": {
+      "id": "inns_pc_zona_engineer_h_gauntlet",
+      "name": "[INNS/PC] Zona Engineer Heavy Duty Gauntlets",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_pc_lb_engineers_gauntlets": {
+      "id": "inns_pc_lb_engineers_gauntlets",
+      "name": "[INNS/PC] Longbeard Engineers Gauntlets",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_pc_lb_engineers_gauntlets_heavy": {
+      "id": "inns_pc_lb_engineers_gauntlets_heavy",
+      "name": "[INNS/PC] Longbeard Engineers Bio-Engineering Gauntlets",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_pc_gibson_spanner": {
+      "id": "inns_pc_gibson_spanner",
+      "name": "[INNS/PC] Max Gibson's Monkeywrench",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_pc_necro_chain_saw1": {
+      "id": "inns_pc_necro_chain_saw1",
+      "name": "[INNS/PC] Necro Long Saw Blade",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_pc_necro_chain_saw2": {
+      "id": "inns_pc_necro_chain_saw2",
+      "name": "[INNS/PC] Necro Wide Chainsaw",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_pc_grappling_hook": {
+      "id": "inns_pc_grappling_hook",
+      "name": "[INNS/PC] Grappling Hook",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_pc_e_tools": {
+      "id": "inns_pc_e_tools",
+      "name": "[INNS/PC] Engineer Tools",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_pc_industrial_blueprints": {
+      "id": "inns_pc_industrial_blueprints",
+      "name": "[INNS/PC] Industrial Blueprints",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_pc_fluid_pyre_industrial": {
+      "id": "inns_pc_fluid_pyre_industrial",
+      "name": "[INNS/PC] Industrial Liquid Pyre",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_pc_pyro_powder": {
+      "id": "inns_pc_pyro_powder",
+      "name": "[INNS/PC] Pyro Powder",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_pc_pyre_nitrate": {
+      "id": "inns_pc_pyre_nitrate",
+      "name": "[INNS/PC] Pyro Nitrate",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_bw_spanner_alt": {
+      "id": "inns_bw_spanner_alt",
+      "name": "[INNS/BW] Combination Wrench",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_bw_wrench": {
+      "id": "inns_bw_wrench",
+      "name": "[INNS/BW] Wrench",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_bw_monkeywrench": {
+      "id": "inns_bw_monkeywrench",
+      "name": "[INNS/BW] Steel Pipe Wrench",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_bw_crowbar": {
+      "id": "inns_bw_crowbar",
+      "name": "[INNS/BW] Crowbar",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_bw_hand_saw": {
+      "id": "inns_bw_hand_saw",
+      "name": "[INNS/BW] Hand Saw",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_bw_butchering_knife": {
+      "id": "inns_bw_butchering_knife",
+      "name": "[INNS/BW] Butchering Knife",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_bw_trench_knife": {
+      "id": "inns_bw_trench_knife",
+      "name": "[INNS/BW] Trench Knife",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_bw_trench_knife_1": {
+      "id": "inns_bw_trench_knife_1",
+      "name": "[INNS/BW] Trench Knife",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_bw_cleaver": {
+      "id": "inns_bw_cleaver",
+      "name": "[INNS/BW] Cleaver",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_bw_iron_pipe": {
+      "id": "inns_bw_iron_pipe",
+      "name": "[INNS/BW] Pipe",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_bw_lead_pipe": {
+      "id": "inns_bw_lead_pipe",
+      "name": "[INNS/BW] Lead Pipe",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_bw_makeshift_pipe": {
+      "id": "inns_bw_makeshift_pipe",
+      "name": "[INNS/BW] Makeshift Pipe",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_bw_pickaxe": {
+      "id": "inns_bw_pickaxe",
+      "name": "[INNS/BW] Pickaxe",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_bw_shovel_short": {
+      "id": "inns_bw_shovel_short",
+      "name": "[INNS/BW] Short Shovel",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_bw_shovel": {
+      "id": "inns_bw_shovel",
+      "name": "[INNS/BW] Shovel",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_bw_flashlight": {
+      "id": "inns_bw_flashlight",
+      "name": "[INNS/BW] Lantern",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_bw_brassknuckles": {
+      "id": "inns_bw_brassknuckles",
+      "name": "[INNS/BW] Brass Knuckles",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_bw_vitzland_sawnoff": {
+      "id": "inns_bw_vitzland_sawnoff",
+      "name": "[INNS/BW] Vitzland Sawnoff Triplebarrel Shotgun",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_bw_shotgun_sawnoff": {
+      "id": "inns_bw_shotgun_sawnoff",
+      "name": "[INNS/BW] Sawnoff Doublebarrel Shotgun",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_bw_shotgun_handcannon": {
+      "id": "inns_bw_shotgun_handcannon",
+      "name": "[INNS/BW] Makeshift Trench Gun",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_bw_shotgun_old": {
+      "id": "inns_bw_shotgun_old",
+      "name": "[INNS/BW] Trench Gun",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_bw_shotgun_short_old": {
+      "id": "inns_bw_shotgun_short_old",
+      "name": "[INNS/BW] Short Trench Gun",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_bw_double_barrel_shotgun": {
+      "id": "inns_bw_double_barrel_shotgun",
+      "name": "[INNS/BW] Double Barrel Shotgun",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_bw_double_barrel_shotgun_short": {
+      "id": "inns_bw_double_barrel_shotgun_short",
+      "name": "[INNS/BW] Short Double Barrel Shotgun",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_bw_entenaii_shotgun": {
+      "id": "inns_bw_entenaii_shotgun",
+      "name": "[INNS/BW] Entenaii Empire Trench Gun",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_bw_dominion_shotgun": {
+      "id": "inns_bw_dominion_shotgun",
+      "name": "[INNS/BW] Entenaii Dominion Trench Gun",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_bw_buckshot_ammo": {
+      "id": "inns_bw_buckshot_ammo",
+      "name": "[INNS/BW] Recycled Shotgun Buckshot Rounds",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_bw_slug_ammo": {
+      "id": "inns_bw_slug_ammo",
+      "name": "[INNS/BW] Recycled Shotgun Slug Rounds",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_bw_flameshot_ammo": {
+      "id": "inns_bw_flameshot_ammo",
+      "name": "[INNS/BW] Recycled Shotgun Incendiary Buckshot Rounds",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_bw_flamethrower": {
+      "id": "inns_bw_flamethrower",
+      "name": "[INNS/BW] Flamethrower",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_bw_flamethrower_vitzland": {
+      "id": "inns_bw_flamethrower_vitzland",
+      "name": "[INNS/BW] Flamelauncher",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_bw_flamethrower_vitzland_pistol": {
+      "id": "inns_bw_flamethrower_vitzland_pistol",
+      "name": "[INNS/BW] Pistol Flamelauncher",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_bw_flamethrower_union": {
+      "id": "inns_bw_flamethrower_union",
+      "name": "[INNS/BW] Flamethrower",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_bw_flamethrower_backpack": {
+      "id": "inns_bw_flamethrower_backpack",
+      "name": "[INNS/BW] Flamethrower Backpack",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_bw_flamethrower_backpack_union": {
+      "id": "inns_bw_flamethrower_backpack_union",
+      "name": "[INNS/BW] Union Flamethrower Backpack",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_bw_flameammo": {
+      "id": "inns_bw_flameammo",
+      "name": "[INNS/BW] Flamethrower Fuel",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_bw_flameammo_burst": {
+      "id": "inns_bw_flameammo_burst",
+      "name": "[INNS/BW] Flameburst Cartridges",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_bw_grenade_molotov": {
+      "id": "inns_bw_grenade_molotov",
+      "name": "[K4/INNS] Blackport Naval Stinkpot",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_bw_grenade_miasma": {
+      "id": "inns_bw_grenade_miasma",
+      "name": "[K2/VAEG] Lime-Sulfur Fumigation Canister",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_bw_grenade_smoke": {
+      "id": "inns_bw_grenade_smoke",
+      "name": "[K5/ARKHAM] Paris-Pattern Police Lachrymator Grenade",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_bw_gas_mask_ww": {
+      "id": "inns_bw_gas_mask_ww",
+      "name": "[INNS/BW] Gas Mask",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "化学",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_bw_gas_mask_ww_e": {
+      "id": "inns_bw_gas_mask_ww_e",
+      "name": "[INNS/BW] Gas Mask with Vision Upgrade",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "化学",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_bw_gas_mask_ca_90": {
+      "id": "inns_bw_gas_mask_ca_90",
+      "name": "[INNS/BW] Vitzland Gas Mask",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "化学",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_bw_gas_mask_brown_01": {
+      "id": "inns_bw_gas_mask_brown_01",
+      "name": "[INNS/BW] Union Gas Mask",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "化学",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_bw_hood_brown_gasmask": {
+      "id": "inns_bw_hood_brown_gasmask",
+      "name": "[INNS/BW] Hood with Brown Gasmask",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "化学",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_bw_hood_with_xm17": {
+      "id": "inns_bw_hood_with_xm17",
+      "name": "[INNS/BW] Hood with M17 Gasmask",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "化学",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_bw_welder_mask": {
+      "id": "inns_bw_welder_mask",
+      "name": "[INNS/BW] Welder Mask",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_bw_welder_mask_ms": {
+      "id": "inns_bw_welder_mask_ms",
+      "name": "[INNS/BW] Makeshift Welder Mask",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_bw_vitzland_helmet_gasmask": {
+      "id": "inns_bw_vitzland_helmet_gasmask",
+      "name": "[INNS/BW] Vitzland Infantry Helmet With Gasmask",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "化学",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    },
+    "itm_inns_bw_vitzland_salet_1_gasmask": {
+      "id": "inns_bw_vitzland_salet_1_gasmask",
+      "name": "[INNS/BW] Vitzland Salet With Gasmask",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "化学",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "ID_PREFIX_ERA_B"
+    }
+  },
+  "registered_troop_samples": {
+    "trp_player": {
+      "id": "player",
+      "name": "Player",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "Neutral",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "INVENTORY_ERA_B(6_items)",
+      "equipped_era_item_counts": {
+        "A": 0,
+        "B": 6,
+        "C": 3
+      }
+    },
+    "trp_farmer": {
+      "id": "farmer",
+      "name": "Tenant Farmer",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "Neutral",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "INVENTORY_ERA_B(2_items)",
+      "equipped_era_item_counts": {
+        "A": 0,
+        "B": 2,
+        "C": 2
+      }
+    },
+    "trp_townsman": {
+      "id": "townsman",
+      "name": "Gaslight Labourer",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "Neutral",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "INVENTORY_ERA_B(3_items)",
+      "equipped_era_item_counts": {
+        "A": 0,
+        "B": 3,
+        "C": 1
+      }
+    },
+    "trp_watchman": {
+      "id": "watchman",
+      "name": "Night Watchman",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "Neutral",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "INVENTORY_ERA_B(4_items)",
+      "equipped_era_item_counts": {
+        "A": 1,
+        "B": 4,
+        "C": 1
+      }
+    },
+    "trp_caravan_guard": {
+      "id": "caravan_guard",
+      "name": "Stagecoach Guard",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "Neutral",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "INVENTORY_ERA_B(3_items)",
+      "equipped_era_item_counts": {
+        "A": 0,
+        "B": 3,
+        "C": 4
+      }
+    },
+    "trp_mercenary_swordsman": {
+      "id": "mercenary_swordsman",
+      "name": "Landsknecht",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "Neutral",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "INVENTORY_ERA_B(2_items)",
+      "equipped_era_item_counts": {
+        "A": 1,
+        "B": 2,
+        "C": 2
+      }
+    },
+    "trp_hired_blade": {
+      "id": "hired_blade",
+      "name": "Doppelsoldner",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "Neutral",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "INVENTORY_ERA_B(2_items)",
+      "equipped_era_item_counts": {
+        "A": 2,
+        "B": 2,
+        "C": 3
+      }
+    },
+    "trp_mercenary_crossbowman": {
+      "id": "mercenary_crossbowman",
+      "name": "Guild Crossbowman",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "Neutral",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "INVENTORY_ERA_B(3_items)",
+      "equipped_era_item_counts": {
+        "A": 0,
+        "B": 3,
+        "C": 5
+      }
+    },
+    "trp_mercenary_horseman": {
+      "id": "mercenary_horseman",
+      "name": "Reiter",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "Neutral",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "INVENTORY_ERA_B(1_items)",
+      "equipped_era_item_counts": {
+        "A": 3,
+        "B": 1,
+        "C": 3
+      }
+    },
+    "trp_mercenary_cavalry": {
+      "id": "mercenary_cavalry",
+      "name": "Black Reiter",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "Neutral",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "INVENTORY_ERA_B(2_items)",
+      "equipped_era_item_counts": {
+        "A": 5,
+        "B": 2,
+        "C": 2
+      }
+    },
+    "trp_swadian_recruit": {
+      "id": "swadian_recruit",
+      "name": "Puritan Nitre-Mine Ascetic",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "历史遗留",
+      "technology_tier": "冷兵器",
+      "worldbuilding_role": "古老传统",
+      "faction": "K1_Inquisition",
+      "worldbuilding_confidence": "EXPLICIT",
+      "classification_source": "EXPLICIT_TROOP_REGISTRY"
+    },
+    "trp_swadian_militia": {
+      "id": "swadian_militia",
+      "name": "Salem Pike Watchman",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "历史遗留",
+      "technology_tier": "化学",
+      "worldbuilding_role": "古老传统",
+      "faction": "K1_Inquisition",
+      "worldbuilding_confidence": "EXPLICIT",
+      "classification_source": "EXPLICIT_TROOP_REGISTRY"
+    },
+    "trp_swadian_footman": {
+      "id": "swadian_footman",
+      "name": "Blackwood Abbey Discipline Halberdier",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "历史遗留",
+      "technology_tier": "冷兵器",
+      "worldbuilding_role": "古老传统",
+      "faction": "K1_Inquisition",
+      "worldbuilding_confidence": "EXPLICIT",
+      "classification_source": "EXPLICIT_TROOP_REGISTRY"
+    },
+    "trp_swadian_infantry": {
+      "id": "swadian_infantry",
+      "name": "Nitre-Mine Chainsaw Heavy Protector",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "历史遗留",
+      "technology_tier": "冷兵器",
+      "worldbuilding_role": "古老传统",
+      "faction": "K1_Inquisition",
+      "worldbuilding_confidence": "EXPLICIT",
+      "classification_source": "EXPLICIT_TROOP_REGISTRY"
+    },
+    "trp_swadian_sergeant": {
+      "id": "swadian_sergeant",
+      "name": "Solomon Holy-Fire Purifier Inquisitor",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "历史遗留",
+      "technology_tier": "冷兵器",
+      "worldbuilding_role": "古老传统",
+      "faction": "K1_Inquisition",
+      "worldbuilding_confidence": "EXPLICIT",
+      "classification_source": "EXPLICIT_TROOP_REGISTRY"
+    },
+    "trp_swadian_skirmisher": {
+      "id": "swadian_skirmisher",
+      "name": "Inquisition Salt-Bolt Crossbowman",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K1_Inquisition",
+      "worldbuilding_confidence": "EXPLICIT",
+      "classification_source": "EXPLICIT_TROOP_REGISTRY"
+    },
+    "trp_swadian_crossbowman": {
+      "id": "swadian_crossbowman",
+      "name": "Salem Saint-Silver Witch-Hunter Rifleman",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K1_Inquisition",
+      "worldbuilding_confidence": "EXPLICIT",
+      "classification_source": "EXPLICIT_TROOP_REGISTRY"
+    },
+    "trp_swadian_sharpshooter": {
+      "id": "swadian_sharpshooter",
+      "name": "Solomon Starlight Grand Inquisitor Arbalest",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K1_Inquisition",
+      "worldbuilding_confidence": "EXPLICIT",
+      "classification_source": "EXPLICIT_TROOP_REGISTRY"
+    },
+    "trp_swadian_man_at_arms": {
+      "id": "swadian_man_at_arms",
+      "name": "Saint-Silver Cross Steam-Cavalryman",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "历史遗留",
+      "technology_tier": "冷兵器",
+      "worldbuilding_role": "古老传统",
+      "faction": "K1_Inquisition",
+      "worldbuilding_confidence": "EXPLICIT",
+      "classification_source": "EXPLICIT_TROOP_REGISTRY"
+    },
+    "trp_swadian_knight": {
+      "id": "swadian_knight",
+      "name": "Solomon Purifier Steam-Boiler Templar Knight",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "历史遗留",
+      "technology_tier": "冷兵器",
+      "worldbuilding_role": "古老传统",
+      "faction": "K1_Inquisition",
+      "worldbuilding_confidence": "EXPLICIT",
+      "classification_source": "EXPLICIT_TROOP_REGISTRY"
+    },
+    "trp_swadian_messenger": {
+      "id": "swadian_messenger",
+      "name": "Inquisition Lazaretto Plague Physician",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "历史遗留",
+      "technology_tier": "化学",
+      "worldbuilding_role": "古老传统",
+      "faction": "K1_Inquisition",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "TROOP_KEYWORD_ERA_A(plague)",
+      "equipped_era_item_counts": {
+        "A": 7,
+        "B": 0,
+        "C": 1
+      }
+    },
+    "trp_swadian_deserter": {
+      "id": "swadian_deserter",
+      "name": "Apostate Inquisition Deserter",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "电气",
+      "worldbuilding_role": "军用",
+      "faction": "K1_Inquisition",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "INVENTORY_ERA_B(5_items)",
+      "equipped_era_item_counts": {
+        "A": 3,
+        "B": 5,
+        "C": 1
+      }
+    },
+    "trp_swadian_prison_guard": {
+      "id": "swadian_prison_guard",
+      "name": "Salem Pit & Pendulum Jailer",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K1_Inquisition",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "INVENTORY_ERA_B(6_items)",
+      "equipped_era_item_counts": {
+        "A": 2,
+        "B": 6,
+        "C": 0
+      }
+    },
+    "trp_swadian_castle_guard": {
+      "id": "swadian_castle_guard",
+      "name": "High Citadel Inquisitor Guard",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K1_Inquisition",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "INVENTORY_ERA_B(5_items)",
+      "equipped_era_item_counts": {
+        "A": 4,
+        "B": 5,
+        "C": 0
+      }
+    },
+    "trp_vaegir_recruit": {
+      "id": "vaegir_recruit",
+      "name": "Tundra Serf Conscript",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K2_WhiteGuard",
+      "worldbuilding_confidence": "EXPLICIT",
+      "classification_source": "EXPLICIT_TROOP_REGISTRY"
+    },
+    "trp_vaegir_footman": {
+      "id": "vaegir_footman",
+      "name": "White-Guard Railway Militia",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K2_WhiteGuard",
+      "worldbuilding_confidence": "EXPLICIT",
+      "classification_source": "EXPLICIT_TROOP_REGISTRY"
+    },
+    "trp_vaegir_skirmisher": {
+      "id": "vaegir_skirmisher",
+      "name": "Siberian Snow Jaeger",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K2_WhiteGuard",
+      "worldbuilding_confidence": "EXPLICIT",
+      "classification_source": "EXPLICIT_TROOP_REGISTRY"
+    },
+    "trp_vaegir_archer": {
+      "id": "vaegir_archer",
+      "name": "White-Guard Line Sharpshooter",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K2_WhiteGuard",
+      "worldbuilding_confidence": "EXPLICIT",
+      "classification_source": "EXPLICIT_TROOP_REGISTRY"
+    },
+    "trp_vaegir_marksman": {
+      "id": "vaegir_marksman",
+      "name": "Carpathian Frost-Marksman",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K2_WhiteGuard",
+      "worldbuilding_confidence": "EXPLICIT",
+      "classification_source": "EXPLICIT_TROOP_REGISTRY"
+    },
+    "trp_vaegir_veteran": {
+      "id": "vaegir_veteran",
+      "name": "Markov Shock-Infantry",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K2_WhiteGuard",
+      "worldbuilding_confidence": "EXPLICIT",
+      "classification_source": "EXPLICIT_TROOP_REGISTRY"
+    },
+    "trp_vaegir_infantry": {
+      "id": "vaegir_infantry",
+      "name": "Carpathian Ironclad Breacher",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K2_WhiteGuard",
+      "worldbuilding_confidence": "EXPLICIT",
+      "classification_source": "EXPLICIT_TROOP_REGISTRY"
+    },
+    "trp_vaegir_guard": {
+      "id": "vaegir_guard",
+      "name": "Red-Death Furnace Immortal",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K2_WhiteGuard",
+      "worldbuilding_confidence": "EXPLICIT",
+      "classification_source": "EXPLICIT_TROOP_REGISTRY"
+    },
+    "trp_vaegir_horseman": {
+      "id": "vaegir_horseman",
+      "name": "Cossack Papakha Dragoon",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K2_WhiteGuard",
+      "worldbuilding_confidence": "EXPLICIT",
+      "classification_source": "EXPLICIT_TROOP_REGISTRY"
+    },
+    "trp_vaegir_knight": {
+      "id": "vaegir_knight",
+      "name": "Metzengerstein Half-Diesel Iron Chevalier",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K2_WhiteGuard",
+      "worldbuilding_confidence": "EXPLICIT",
+      "classification_source": "EXPLICIT_TROOP_REGISTRY"
+    },
+    "trp_vaegir_messenger": {
+      "id": "vaegir_messenger",
+      "name": "Vaegir Messenger",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K2_WhiteGuard",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "INVENTORY_ERA_B(7_items)",
+      "equipped_era_item_counts": {
+        "A": 0,
+        "B": 7,
+        "C": 0
+      }
+    },
+    "trp_vaegir_deserter": {
+      "id": "vaegir_deserter",
+      "name": "Vaegir Deserter",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K2_WhiteGuard",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "INVENTORY_ERA_B(8_items)",
+      "equipped_era_item_counts": {
+        "A": 0,
+        "B": 8,
+        "C": 2
+      }
+    },
+    "trp_vaegir_prison_guard": {
+      "id": "vaegir_prison_guard",
+      "name": "Prison Guard",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "电气",
+      "worldbuilding_role": "军用",
+      "faction": "K2_WhiteGuard",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "INVENTORY_ERA_B(10_items)",
+      "equipped_era_item_counts": {
+        "A": 0,
+        "B": 10,
+        "C": 0
+      }
+    },
+    "trp_vaegir_castle_guard": {
+      "id": "vaegir_castle_guard",
+      "name": "Castle Guard",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K2_WhiteGuard",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "INVENTORY_ERA_B(7_items)",
+      "equipped_era_item_counts": {
+        "A": 2,
+        "B": 7,
+        "C": 0
+      }
+    },
+    "trp_khergit_tribesman": {
+      "id": "khergit_tribesman",
+      "name": "Redrock Prospector",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K3_Western",
+      "worldbuilding_confidence": "EXPLICIT",
+      "classification_source": "EXPLICIT_TROOP_REGISTRY"
+    },
+    "trp_khergit_skirmisher": {
+      "id": "khergit_skirmisher",
+      "name": "Badlands Outrider",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K3_Western",
+      "worldbuilding_confidence": "EXPLICIT",
+      "classification_source": "EXPLICIT_TROOP_REGISTRY"
+    },
+    "trp_khergit_horseman": {
+      "id": "khergit_horseman",
+      "name": "Tomb-Claim Brass Clockwork Rider",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K3_Western",
+      "worldbuilding_confidence": "EXPLICIT",
+      "classification_source": "EXPLICIT_TROOP_REGISTRY"
+    },
+    "trp_khergit_horse_archer": {
+      "id": "khergit_horse_archer",
+      "name": "Sharps Buffalo Heavy Marksman",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K3_Western",
+      "worldbuilding_confidence": "EXPLICIT",
+      "classification_source": "EXPLICIT_TROOP_REGISTRY"
+    },
+    "trp_khergit_veteran_horse_archer": {
+      "id": "khergit_veteran_horse_archer",
+      "name": "Ghost-Town Marshal",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K3_Western",
+      "worldbuilding_confidence": "EXPLICIT",
+      "classification_source": "EXPLICIT_TROOP_REGISTRY"
+    },
+    "trp_khergit_lancer": {
+      "id": "khergit_lancer",
+      "name": "Tombstone Copper-Furnace Clockwork Cavalry",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K3_Western",
+      "worldbuilding_confidence": "EXPLICIT",
+      "classification_source": "EXPLICIT_TROOP_REGISTRY"
+    },
+    "trp_khergit_messenger": {
+      "id": "khergit_messenger",
+      "name": "Khergit Messenger",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K3_Western",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "INVENTORY_ERA_B(6_items)",
+      "equipped_era_item_counts": {
+        "A": 0,
+        "B": 6,
+        "C": 2
+      }
+    },
+    "trp_khergit_deserter": {
+      "id": "khergit_deserter",
+      "name": "Weird-West Deserter",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K3_Western",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "INVENTORY_ERA_B(8_items)",
+      "equipped_era_item_counts": {
+        "A": 0,
+        "B": 8,
+        "C": 2
+      }
+    },
+    "trp_khergit_prison_guard": {
+      "id": "khergit_prison_guard",
+      "name": "Marshal Jailer",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K3_Western",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "INVENTORY_ERA_B(8_items)",
+      "equipped_era_item_counts": {
+        "A": 1,
+        "B": 8,
+        "C": 1
+      }
+    },
+    "trp_khergit_castle_guard": {
+      "id": "khergit_castle_guard",
+      "name": "Tombstone Bastion Marshal",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K3_Western",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "INVENTORY_ERA_B(8_items)",
+      "equipped_era_item_counts": {
+        "A": 2,
+        "B": 8,
+        "C": 1
+      }
+    },
+    "trp_nord_recruit": {
+      "id": "nord_recruit",
+      "name": "Blackport Dock-Hauler",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "EXPLICIT",
+      "classification_source": "EXPLICIT_TROOP_REGISTRY"
+    },
+    "trp_nord_footman": {
+      "id": "nord_footman",
+      "name": "Rubber-Apron Flenser",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "EXPLICIT",
+      "classification_source": "EXPLICIT_TROOP_REGISTRY"
+    },
+    "trp_nord_trained_footman": {
+      "id": "nord_trained_footman",
+      "name": "Innsmouth Oilskin Seaman",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "EXPLICIT",
+      "classification_source": "EXPLICIT_TROOP_REGISTRY"
+    },
+    "trp_nord_warrior": {
+      "id": "nord_warrior",
+      "name": "Grampus Icebreaker Boarder",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "EXPLICIT",
+      "classification_source": "EXPLICIT_TROOP_REGISTRY"
+    },
+    "trp_nord_veteran": {
+      "id": "nord_veteran",
+      "name": "Dunwall Hydro-Pressure Guard",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "EXPLICIT",
+      "classification_source": "EXPLICIT_TROOP_REGISTRY"
+    },
+    "trp_nord_champion": {
+      "id": "nord_champion",
+      "name": "Abyssal Brass Diving Titan",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "EXPLICIT",
+      "classification_source": "EXPLICIT_TROOP_REGISTRY"
+    },
+    "trp_nord_huntsman": {
+      "id": "nord_huntsman",
+      "name": "Blackreef Deck Harpooner",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "EXPLICIT",
+      "classification_source": "EXPLICIT_TROOP_REGISTRY"
+    },
+    "trp_nord_archer": {
+      "id": "nord_archer",
+      "name": "Fog-Deck Harpoon-Arbalest",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "EXPLICIT",
+      "classification_source": "EXPLICIT_TROOP_REGISTRY"
+    },
+    "trp_nord_veteran_archer": {
+      "id": "nord_veteran_archer",
+      "name": "Heavy Whaling Harpoon-Gunner",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "EXPLICIT",
+      "classification_source": "EXPLICIT_TROOP_REGISTRY"
+    },
+    "trp_nord_messenger": {
+      "id": "nord_messenger",
+      "name": "Nord Messenger",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "INVENTORY_ERA_B(6_items)",
+      "equipped_era_item_counts": {
+        "A": 0,
+        "B": 6,
+        "C": 0
+      }
+    },
+    "trp_nord_deserter": {
+      "id": "nord_deserter",
+      "name": "Blackport Mutineer",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "INVENTORY_ERA_B(9_items)",
+      "equipped_era_item_counts": {
+        "A": 0,
+        "B": 9,
+        "C": 0
+      }
+    },
+    "trp_nord_prison_guard": {
+      "id": "nord_prison_guard",
+      "name": "Blackport Bilge Jailer",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "INVENTORY_ERA_B(6_items)",
+      "equipped_era_item_counts": {
+        "A": 1,
+        "B": 6,
+        "C": 0
+      }
+    },
+    "trp_nord_castle_guard": {
+      "id": "nord_castle_guard",
+      "name": "Abyssal Bastion Titan",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K4_Whalers",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "INVENTORY_ERA_B(7_items)",
+      "equipped_era_item_counts": {
+        "A": 0,
+        "B": 7,
+        "C": 0
+      }
+    },
+    "trp_rhodok_tribesman": {
+      "id": "rhodok_tribesman",
+      "name": "Gaslight Slum Auxiliary",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "电气",
+      "worldbuilding_role": "调查",
+      "faction": "K5_Academy",
+      "worldbuilding_confidence": "EXPLICIT",
+      "classification_source": "EXPLICIT_TROOP_REGISTRY"
+    },
+    "trp_rhodok_spearman": {
+      "id": "rhodok_spearman",
+      "name": "Arkham Gaslight Patrol Constable",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "电气",
+      "worldbuilding_role": "调查",
+      "faction": "K5_Academy",
+      "worldbuilding_confidence": "EXPLICIT",
+      "classification_source": "EXPLICIT_TROOP_REGISTRY"
+    },
+    "trp_rhodok_trained_spearman": {
+      "id": "rhodok_trained_spearman",
+      "name": "Tarr Asylum Containment Warden",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "电气",
+      "worldbuilding_role": "调查",
+      "faction": "K5_Academy",
+      "worldbuilding_confidence": "EXPLICIT",
+      "classification_source": "EXPLICIT_TROOP_REGISTRY"
+    },
+    "trp_rhodok_veteran_spearman": {
+      "id": "rhodok_veteran_spearman",
+      "name": "Miskatonic Acoustic Field Scholar",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "电气",
+      "worldbuilding_role": "调查",
+      "faction": "K5_Academy",
+      "worldbuilding_confidence": "EXPLICIT",
+      "classification_source": "EXPLICIT_TROOP_REGISTRY"
+    },
+    "trp_rhodok_sergeant": {
+      "id": "rhodok_sergeant",
+      "name": "Special-Branch Galvanic Chief Inspector",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "电气",
+      "worldbuilding_role": "调查",
+      "faction": "K5_Academy",
+      "worldbuilding_confidence": "EXPLICIT",
+      "classification_source": "EXPLICIT_TROOP_REGISTRY"
+    },
+    "trp_rhodok_crossbowman": {
+      "id": "rhodok_crossbowman",
+      "name": "Baltimore Pinkerton Anomaly Sleuth",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "电气",
+      "worldbuilding_role": "调查",
+      "faction": "K5_Academy",
+      "worldbuilding_confidence": "EXPLICIT",
+      "classification_source": "EXPLICIT_TROOP_REGISTRY"
+    },
+    "trp_rhodok_trained_crossbowman": {
+      "id": "rhodok_trained_crossbowman",
+      "name": "Gaslight Collegium Silver-Shot Investigator",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "电气",
+      "worldbuilding_role": "调查",
+      "faction": "K5_Academy",
+      "worldbuilding_confidence": "EXPLICIT",
+      "classification_source": "EXPLICIT_TROOP_REGISTRY"
+    },
+    "trp_rhodok_veteran_crossbowman": {
+      "id": "rhodok_veteran_crossbowman",
+      "name": "Miskatonic Galvanic Arc Marksman",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "电气",
+      "worldbuilding_role": "调查",
+      "faction": "K5_Academy",
+      "worldbuilding_confidence": "EXPLICIT",
+      "classification_source": "EXPLICIT_TROOP_REGISTRY"
+    },
+    "trp_rhodok_sharpshooter": {
+      "id": "rhodok_sharpshooter",
+      "name": "Cobalt-Arc Tesla Experimental Fusilier",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "电气",
+      "worldbuilding_role": "调查",
+      "faction": "K5_Academy",
+      "worldbuilding_confidence": "EXPLICIT",
+      "classification_source": "EXPLICIT_TROOP_REGISTRY"
+    },
+    "trp_rhodok_messenger": {
+      "id": "rhodok_messenger",
+      "name": "Rhodok Messenger",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "电气",
+      "worldbuilding_role": "调查",
+      "faction": "K5_Academy",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "INVENTORY_ERA_B(7_items)",
+      "equipped_era_item_counts": {
+        "A": 1,
+        "B": 7,
+        "C": 0
+      }
+    },
+    "trp_rhodok_deserter": {
+      "id": "rhodok_deserter",
+      "name": "Rogue Pinkerton Investigator",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "电气",
+      "worldbuilding_role": "调查",
+      "faction": "K5_Academy",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "INVENTORY_ERA_B(7_items)",
+      "equipped_era_item_counts": {
+        "A": 0,
+        "B": 7,
+        "C": 1
+      }
+    },
+    "trp_rhodok_prison_guard": {
+      "id": "rhodok_prison_guard",
+      "name": "Tarr Asylum High-Security Warden",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "电气",
+      "worldbuilding_role": "调查",
+      "faction": "K5_Academy",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "INVENTORY_ERA_B(10_items)",
+      "equipped_era_item_counts": {
+        "A": 0,
+        "B": 10,
+        "C": 1
+      }
+    },
+    "trp_rhodok_castle_guard": {
+      "id": "rhodok_castle_guard",
+      "name": "Miskatonic Special-Branch Guard",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "电气",
+      "worldbuilding_role": "调查",
+      "faction": "K5_Academy",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "INVENTORY_ERA_B(12_items)",
+      "equipped_era_item_counts": {
+        "A": 0,
+        "B": 12,
+        "C": 0
+      }
+    },
+    "trp_sarranid_recruit": {
+      "id": "sarranid_recruit",
+      "name": "Filth",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K6_Veil",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "INVENTORY_ERA_B(2_items)",
+      "equipped_era_item_counts": {
+        "A": 3,
+        "B": 2,
+        "C": 1
+      }
+    },
+    "trp_sarranid_footman": {
+      "id": "sarranid_footman",
+      "name": "Zombie",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "神秘来源",
+      "technology_tier": "秘术器物",
+      "worldbuilding_role": "禁忌仪式",
+      "faction": "K6_Veil",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "FACTION_AND_INVENTORY_ERA_A(K6_Veil)",
+      "equipped_era_item_counts": {
+        "A": 6,
+        "B": 0,
+        "C": 5
+      }
+    },
+    "trp_sarranid_veteran_footman": {
+      "id": "sarranid_veteran_footman",
+      "name": "Revenant",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "神秘来源",
+      "technology_tier": "秘术器物",
+      "worldbuilding_role": "禁忌仪式",
+      "faction": "K6_Veil",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "FACTION_AND_INVENTORY_ERA_A(K6_Veil)",
+      "equipped_era_item_counts": {
+        "A": 5,
+        "B": 0,
+        "C": 9
+      }
+    },
+    "trp_sarranid_infantry": {
+      "id": "sarranid_infantry",
+      "name": "Horror",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "神秘来源",
+      "technology_tier": "秘术器物",
+      "worldbuilding_role": "禁忌仪式",
+      "faction": "K6_Veil",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "FACTION_AND_INVENTORY_ERA_A(K6_Veil)",
+      "equipped_era_item_counts": {
+        "A": 6,
+        "B": 0,
+        "C": 4
+      }
+    },
+    "trp_sarranid_guard": {
+      "id": "sarranid_guard",
+      "name": "Abomination",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "神秘来源",
+      "technology_tier": "秘术器物",
+      "worldbuilding_role": "禁忌仪式",
+      "faction": "K6_Veil",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "TROOP_KEYWORD_ERA_A(abomination)",
+      "equipped_era_item_counts": {
+        "A": 8,
+        "B": 0,
+        "C": 0
+      }
+    },
+    "trp_sarranid_skirmisher": {
+      "id": "sarranid_skirmisher",
+      "name": "Burned Revenant",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "神秘来源",
+      "technology_tier": "秘术器物",
+      "worldbuilding_role": "禁忌仪式",
+      "faction": "K6_Veil",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "TROOP_KEYWORD_ERA_A(burned)",
+      "equipped_era_item_counts": {
+        "A": 5,
+        "B": 0,
+        "C": 9
+      }
+    },
+    "trp_sarranid_archer": {
+      "id": "sarranid_archer",
+      "name": "Putrid Revenant",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "神秘来源",
+      "technology_tier": "秘术器物",
+      "worldbuilding_role": "禁忌仪式",
+      "faction": "K6_Veil",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "TROOP_KEYWORD_ERA_A(putrid)",
+      "equipped_era_item_counts": {
+        "A": 5,
+        "B": 0,
+        "C": 9
+      }
+    },
+    "trp_sarranid_master_archer": {
+      "id": "sarranid_master_archer",
+      "name": "Preserved Revenant",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "神秘来源",
+      "technology_tier": "秘术器物",
+      "worldbuilding_role": "禁忌仪式",
+      "faction": "K6_Veil",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "TROOP_KEYWORD_ERA_A(preserved)",
+      "equipped_era_item_counts": {
+        "A": 5,
+        "B": 0,
+        "C": 9
+      }
+    },
+    "trp_sarranid_horseman": {
+      "id": "sarranid_horseman",
+      "name": "Shadow Knight",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "神秘来源",
+      "technology_tier": "秘术器物",
+      "worldbuilding_role": "禁忌仪式",
+      "faction": "K6_Veil",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "INVENTORY_ERA_A(7_items)",
+      "equipped_era_item_counts": {
+        "A": 7,
+        "B": 0,
+        "C": 0
+      }
+    },
+    "trp_sarranid_mamluke": {
+      "id": "sarranid_mamluke",
+      "name": "Royal Guard",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "神秘来源",
+      "technology_tier": "秘术器物",
+      "worldbuilding_role": "禁忌仪式",
+      "faction": "K6_Veil",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "INVENTORY_ERA_A(2_items)",
+      "equipped_era_item_counts": {
+        "A": 2,
+        "B": 0,
+        "C": 0
+      }
+    },
+    "trp_sarranid_messenger": {
+      "id": "sarranid_messenger",
+      "name": "Burned Horror",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "神秘来源",
+      "technology_tier": "秘术器物",
+      "worldbuilding_role": "禁忌仪式",
+      "faction": "K6_Veil",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "TROOP_KEYWORD_ERA_A(burned)",
+      "equipped_era_item_counts": {
+        "A": 6,
+        "B": 0,
+        "C": 4
+      }
+    },
+    "trp_sarranid_deserter": {
+      "id": "sarranid_deserter",
+      "name": "Acolyte",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "神秘来源",
+      "technology_tier": "秘术器物",
+      "worldbuilding_role": "禁忌仪式",
+      "faction": "K6_Veil",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "TROOP_KEYWORD_ERA_A(acolyte)",
+      "equipped_era_item_counts": {
+        "A": 11,
+        "B": 0,
+        "C": 3
+      }
+    },
+    "trp_sarranid_prison_guard": {
+      "id": "sarranid_prison_guard",
+      "name": "Prison Guard",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "神秘来源",
+      "technology_tier": "秘术器物",
+      "worldbuilding_role": "禁忌仪式",
+      "faction": "K6_Veil",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "INVENTORY_ERA_A(6_items)",
+      "equipped_era_item_counts": {
+        "A": 6,
+        "B": 0,
+        "C": 0
+      }
+    },
+    "trp_sarranid_castle_guard": {
+      "id": "sarranid_castle_guard",
+      "name": "Castle Guard",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "神秘来源",
+      "technology_tier": "秘术器物",
+      "worldbuilding_role": "禁忌仪式",
+      "faction": "K6_Veil",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "INVENTORY_ERA_A(8_items)",
+      "equipped_era_item_counts": {
+        "A": 8,
+        "B": 0,
+        "C": 0
+      }
+    },
+    "trp_looter": {
+      "id": "looter",
+      "name": "Grave Robber",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "Neutral",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "INVENTORY_ERA_B(2_items)",
+      "equipped_era_item_counts": {
+        "A": 4,
+        "B": 2,
+        "C": 1
+      }
+    },
+    "trp_bandit": {
+      "id": "bandit",
+      "name": "Footpad",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "Neutral",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "INVENTORY_ERA_B(3_items)",
+      "equipped_era_item_counts": {
+        "A": 1,
+        "B": 3,
+        "C": 4
+      }
+    },
+    "trp_brigand": {
+      "id": "brigand",
+      "name": "Highwayman",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "Neutral",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "INVENTORY_ERA_B(6_items)",
+      "equipped_era_item_counts": {
+        "A": 0,
+        "B": 6,
+        "C": 4
+      }
+    },
+    "trp_mountain_bandit": {
+      "id": "mountain_bandit",
+      "name": "Catacomb Cutthroat",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "Neutral",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "INVENTORY_ERA_B(8_items)",
+      "equipped_era_item_counts": {
+        "A": 1,
+        "B": 8,
+        "C": 0
+      }
+    },
+    "trp_forest_bandit": {
+      "id": "forest_bandit",
+      "name": "Pit-Mine Brigand",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "Neutral",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "INVENTORY_ERA_B(3_items)",
+      "equipped_era_item_counts": {
+        "A": 3,
+        "B": 3,
+        "C": 2
+      }
+    },
+    "trp_sea_raider": {
+      "id": "sea_raider",
+      "name": "Wrecker",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "Neutral",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "INVENTORY_ERA_B(9_items)",
+      "equipped_era_item_counts": {
+        "A": 0,
+        "B": 9,
+        "C": 2
+      }
+    },
+    "trp_steppe_bandit": {
+      "id": "steppe_bandit",
+      "name": "Comanche Ghost-Dance Outrider",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "Neutral",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "INVENTORY_ERA_B(11_items)",
+      "equipped_era_item_counts": {
+        "A": 0,
+        "B": 11,
+        "C": 3
+      }
+    },
+    "trp_taiga_bandit": {
+      "id": "taiga_bandit",
+      "name": "Siberian Deserter",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "化学",
+      "worldbuilding_role": "军用",
+      "faction": "Neutral",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "INVENTORY_ERA_B(7_items)",
+      "equipped_era_item_counts": {
+        "A": 0,
+        "B": 7,
+        "C": 2
+      }
+    },
+    "trp_desert_bandit": {
+      "id": "desert_bandit",
+      "name": "Crypt-Robber Outrider",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "Neutral",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "INVENTORY_ERA_B(4_items)",
+      "equipped_era_item_counts": {
+        "A": 2,
+        "B": 4,
+        "C": 2
+      }
+    },
+    "trp_black_khergit_horseman": {
+      "id": "black_khergit_horseman",
+      "name": "Red Mask Raider",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K3_Western",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "INVENTORY_ERA_B(8_items)",
+      "equipped_era_item_counts": {
+        "A": 0,
+        "B": 8,
+        "C": 2
+      }
+    },
+    "trp_manhunter": {
+      "id": "manhunter",
+      "name": "Sack-'em-Up Man",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "Neutral",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "INVENTORY_ERA_B(3_items)",
+      "equipped_era_item_counts": {
+        "A": 2,
+        "B": 3,
+        "C": 1
+      }
+    },
+    "trp_slave_driver": {
+      "id": "slave_driver",
+      "name": "Body Snatcher",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "Neutral",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "INVENTORY_ERA_B(1_items)",
+      "equipped_era_item_counts": {
+        "A": 3,
+        "B": 1,
+        "C": 2
+      }
+    },
+    "trp_slave_hunter": {
+      "id": "slave_hunter",
+      "name": "Resurrection Man",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "Neutral",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "INVENTORY_ERA_B(5_items)",
+      "equipped_era_item_counts": {
+        "A": 0,
+        "B": 5,
+        "C": 2
+      }
+    },
+    "trp_slave_crusher": {
+      "id": "slave_crusher",
+      "name": "Burker",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "化学",
+      "worldbuilding_role": "军用",
+      "faction": "Neutral",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "INVENTORY_ERA_B(4_items)",
+      "equipped_era_item_counts": {
+        "A": 2,
+        "B": 4,
+        "C": 2
+      }
+    },
+    "trp_slaver_chief": {
+      "id": "slaver_chief",
+      "name": "Anatomy Broker",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "Neutral",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "INVENTORY_ERA_B(5_items)",
+      "equipped_era_item_counts": {
+        "A": 0,
+        "B": 5,
+        "C": 2
+      }
+    },
+    "trp_follower_woman": {
+      "id": "follower_woman",
+      "name": "Camp Laundress",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "Neutral",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "INVENTORY_ERA_B(3_items)",
+      "equipped_era_item_counts": {
+        "A": 1,
+        "B": 3,
+        "C": 0
+      }
+    },
+    "trp_hunter_woman": {
+      "id": "hunter_woman",
+      "name": "Huntress",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "Neutral",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "INVENTORY_ERA_B(3_items)",
+      "equipped_era_item_counts": {
+        "A": 1,
+        "B": 3,
+        "C": 2
+      }
+    },
+    "trp_fighter_woman": {
+      "id": "fighter_woman",
+      "name": "Sutler's Guard",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "Neutral",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "INVENTORY_ERA_B(3_items)",
+      "equipped_era_item_counts": {
+        "A": 1,
+        "B": 3,
+        "C": 2
+      }
+    },
+    "trp_refugee": {
+      "id": "refugee",
+      "name": "Plague Refugee",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "Neutral",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "INVENTORY_ERA_B(1_items)",
+      "equipped_era_item_counts": {
+        "A": 1,
+        "B": 1,
+        "C": 1
+      }
+    },
+    "trp_peasant_woman": {
+      "id": "peasant_woman",
+      "name": "Mill Girl",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "Neutral",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "INVENTORY_ERA_B(2_items)",
+      "equipped_era_item_counts": {
+        "A": 2,
+        "B": 2,
+        "C": 0
+      }
+    },
+    "trp_caravan_master": {
+      "id": "caravan_master",
+      "name": "Caravan Master",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "Neutral",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "INVENTORY_ERA_B(2_items)",
+      "equipped_era_item_counts": {
+        "A": 0,
+        "B": 2,
+        "C": 3
+      }
+    },
+    "trp_town_walker_2": {
+      "id": "town_walker_2",
+      "name": "Townswoman",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "历史遗留",
+      "technology_tier": "冷兵器",
+      "worldbuilding_role": "古老传统",
+      "faction": "Neutral",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "INVENTORY_ERA_A(2_items)",
+      "equipped_era_item_counts": {
+        "A": 2,
+        "B": 0,
+        "C": 0
+      }
+    },
+    "trp_khergit_townsman": {
+      "id": "khergit_townsman",
+      "name": "Townsman",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K3_Western",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "INVENTORY_ERA_B(3_items)",
+      "equipped_era_item_counts": {
+        "A": 0,
+        "B": 3,
+        "C": 3
+      }
+    },
+    "trp_khergit_townswoman": {
+      "id": "khergit_townswoman",
+      "name": "Townswoman",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K3_Western",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "INVENTORY_ERA_B(5_items)",
+      "equipped_era_item_counts": {
+        "A": 0,
+        "B": 5,
+        "C": 0
+      }
+    },
+    "trp_sarranid_townsman": {
+      "id": "sarranid_townsman",
+      "name": "Filth",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "K6_Veil",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "INVENTORY_ERA_B(2_items)",
+      "equipped_era_item_counts": {
+        "A": 2,
+        "B": 2,
+        "C": 1
+      }
+    },
+    "trp_sarranid_townswoman": {
+      "id": "sarranid_townswoman",
+      "name": "Iron Soldier",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "神秘来源",
+      "technology_tier": "秘术器物",
+      "worldbuilding_role": "禁忌仪式",
+      "faction": "K6_Veil",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "INVENTORY_ERA_A(8_items)",
+      "equipped_era_item_counts": {
+        "A": 8,
+        "B": 0,
+        "C": 0
+      }
+    },
+    "trp_spy_walker_2": {
+      "id": "spy_walker_2",
+      "name": "Townswoman",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "历史遗留",
+      "technology_tier": "冷兵器",
+      "worldbuilding_role": "古老传统",
+      "faction": "Neutral",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "INVENTORY_ERA_A(2_items)",
+      "equipped_era_item_counts": {
+        "A": 2,
+        "B": 0,
+        "C": 0
+      }
+    },
+    "trp_Constable_Hareck": {
+      "id": "Constable_Hareck",
+      "name": "Constable Hareck",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "Neutral",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "TROOP_KEYWORD_ERA_B(constable)",
+      "equipped_era_item_counts": {
+        "A": 0,
+        "B": 0,
+        "C": 2
+      }
+    },
+    "trp_ransom_broker_1": {
+      "id": "ransom_broker_1",
+      "name": "Ransom_Broker",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "Neutral",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "INVENTORY_ERA_B(2_items)",
+      "equipped_era_item_counts": {
+        "A": 0,
+        "B": 2,
+        "C": 2
+      }
+    },
+    "trp_npc17": {
+      "id": "npc17",
+      "name": "Stheno",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "神秘来源",
+      "technology_tier": "秘术器物",
+      "worldbuilding_role": "禁忌仪式",
+      "faction": "Neutral",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "INVENTORY_ERA_A(6_items)",
+      "equipped_era_item_counts": {
+        "A": 6,
+        "B": 0,
+        "C": 0
+      }
+    },
+    "trp_npc18": {
+      "id": "npc18",
+      "name": "Fortunato",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "神秘来源",
+      "technology_tier": "秘术器物",
+      "worldbuilding_role": "禁忌仪式",
+      "faction": "Neutral",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "INVENTORY_ERA_A(6_items)",
+      "equipped_era_item_counts": {
+        "A": 6,
+        "B": 0,
+        "C": 0
+      }
+    },
+    "trp_npc22": {
+      "id": "npc22",
+      "name": "Lamia",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "神秘来源",
+      "technology_tier": "秘术器物",
+      "worldbuilding_role": "禁忌仪式",
+      "faction": "Neutral",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "INVENTORY_ERA_A(5_items)",
+      "equipped_era_item_counts": {
+        "A": 5,
+        "B": 0,
+        "C": 0
+      }
+    },
+    "trp_npc23": {
+      "id": "npc23",
+      "name": "Crossbones",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "神秘来源",
+      "technology_tier": "秘术器物",
+      "worldbuilding_role": "禁忌仪式",
+      "faction": "Neutral",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "TROOP_KEYWORD_ERA_A(bone)",
+      "equipped_era_item_counts": {
+        "A": 6,
+        "B": 0,
+        "C": 0
+      }
+    },
+    "trp_npc24": {
+      "id": "npc24",
+      "name": "The Undying Sword of Vlad Dracula",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "神秘来源",
+      "technology_tier": "秘术器物",
+      "worldbuilding_role": "禁忌仪式",
+      "faction": "Neutral",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "INVENTORY_ERA_A(1_items)",
+      "equipped_era_item_counts": {
+        "A": 1,
+        "B": 0,
+        "C": 0
+      }
+    },
+    "trp_npc25": {
+      "id": "npc25",
+      "name": "Dupin",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "Neutral",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "INVENTORY_ERA_B(2_items)",
+      "equipped_era_item_counts": {
+        "A": 2,
+        "B": 2,
+        "C": 2
+      }
+    },
+    "trp_npc26": {
+      "id": "npc26",
+      "name": "Rasputin",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "神秘来源",
+      "technology_tier": "秘术器物",
+      "worldbuilding_role": "禁忌仪式",
+      "faction": "Neutral",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "INVENTORY_ERA_A(3_items)",
+      "equipped_era_item_counts": {
+        "A": 3,
+        "B": 0,
+        "C": 0
+      }
+    },
+    "trp_npc27": {
+      "id": "npc27",
+      "name": "The Raven",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "神秘来源",
+      "technology_tier": "秘术器物",
+      "worldbuilding_role": "禁忌仪式",
+      "faction": "Neutral",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "INVENTORY_ERA_A(2_items)",
+      "equipped_era_item_counts": {
+        "A": 2,
+        "B": 0,
+        "C": 0
+      }
+    },
+    "trp_npc28": {
+      "id": "npc28",
+      "name": "The Relentless Hunter",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "神秘来源",
+      "technology_tier": "秘术器物",
+      "worldbuilding_role": "禁忌仪式",
+      "faction": "Neutral",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "INVENTORY_ERA_A(2_items)",
+      "equipped_era_item_counts": {
+        "A": 2,
+        "B": 0,
+        "C": 0
+      }
+    },
+    "trp_npc29": {
+      "id": "npc29",
+      "name": "The Behemoth Worm",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "神秘来源",
+      "technology_tier": "秘术器物",
+      "worldbuilding_role": "禁忌仪式",
+      "faction": "Neutral",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "INVENTORY_ERA_A(2_items)",
+      "equipped_era_item_counts": {
+        "A": 2,
+        "B": 0,
+        "C": 0
+      }
+    },
+    "trp_npc30": {
+      "id": "npc30",
+      "name": "Poe",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "神秘来源",
+      "technology_tier": "秘术器物",
+      "worldbuilding_role": "禁忌仪式",
+      "faction": "Neutral",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "INVENTORY_ERA_A(5_items)",
+      "equipped_era_item_counts": {
+        "A": 5,
+        "B": 0,
+        "C": 0
+      }
+    },
+    "trp_npc32": {
+      "id": "npc32",
+      "name": "Shiner",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "Neutral",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "INVENTORY_ERA_B(2_items)",
+      "equipped_era_item_counts": {
+        "A": 2,
+        "B": 2,
+        "C": 3
+      }
+    },
+    "trp_npc33": {
+      "id": "npc33",
+      "name": "Ishtar",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "神秘来源",
+      "technology_tier": "秘术器物",
+      "worldbuilding_role": "禁忌仪式",
+      "faction": "Neutral",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "INVENTORY_ERA_A(2_items)",
+      "equipped_era_item_counts": {
+        "A": 2,
+        "B": 0,
+        "C": 0
+      }
+    },
+    "trp_npc34": {
+      "id": "npc34",
+      "name": "The Easterner",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "神秘来源",
+      "technology_tier": "秘术器物",
+      "worldbuilding_role": "禁忌仪式",
+      "faction": "Neutral",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "INVENTORY_ERA_A(5_items)",
+      "equipped_era_item_counts": {
+        "A": 5,
+        "B": 0,
+        "C": 0
+      }
+    },
+    "trp_kingdom_1_lord": {
+      "id": "kingdom_1_lord",
+      "name": "King Harlaus",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "Neutral",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "INVENTORY_ERA_B(8_items)",
+      "equipped_era_item_counts": {
+        "A": 6,
+        "B": 8,
+        "C": 1
+      }
+    },
+    "trp_kingdom_2_lord": {
+      "id": "kingdom_2_lord",
+      "name": "King Yaroglek",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "Neutral",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "INVENTORY_ERA_B(12_items)",
+      "equipped_era_item_counts": {
+        "A": 0,
+        "B": 12,
+        "C": 2
+      }
+    },
+    "trp_kingdom_3_lord": {
+      "id": "kingdom_3_lord",
+      "name": "Sanjar Khan",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "Neutral",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "INVENTORY_ERA_B(13_items)",
+      "equipped_era_item_counts": {
+        "A": 0,
+        "B": 13,
+        "C": 0
+      }
+    },
+    "trp_kingdom_4_lord": {
+      "id": "kingdom_4_lord",
+      "name": "King Ragnar",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "Neutral",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "INVENTORY_ERA_B(11_items)",
+      "equipped_era_item_counts": {
+        "A": 0,
+        "B": 11,
+        "C": 0
+      }
+    },
+    "trp_kingdom_5_lord": {
+      "id": "kingdom_5_lord",
+      "name": "King Graveth",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "电气",
+      "worldbuilding_role": "军用",
+      "faction": "Neutral",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "INVENTORY_ERA_B(12_items)",
+      "equipped_era_item_counts": {
+        "A": 1,
+        "B": 12,
+        "C": 1
+      }
+    },
+    "trp_kingdom_6_lord": {
+      "id": "kingdom_6_lord",
+      "name": "Typhon, Father of All Monsters",
+      "origin_era": "A",
+      "current_era": "1888-1912",
+      "provenance": "神秘来源",
+      "technology_tier": "秘术器物",
+      "worldbuilding_role": "禁忌仪式",
+      "faction": "Neutral",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "INVENTORY_ERA_A(5_items)",
+      "equipped_era_item_counts": {
+        "A": 5,
+        "B": 0,
+        "C": 0
+      }
+    },
+    "trp_knight_1_1": {
+      "id": "knight_1_1",
+      "name": "Count Klargus",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "Neutral",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "INVENTORY_ERA_B(8_items)",
+      "equipped_era_item_counts": {
+        "A": 6,
+        "B": 8,
+        "C": 1
+      }
+    },
+    "trp_knight_1_2": {
+      "id": "knight_1_2",
+      "name": "Count Delinard",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "Neutral",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "INVENTORY_ERA_B(8_items)",
+      "equipped_era_item_counts": {
+        "A": 5,
+        "B": 8,
+        "C": 2
+      }
+    },
+    "trp_knight_1_3": {
+      "id": "knight_1_3",
+      "name": "Count Haringoth",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "Neutral",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "INVENTORY_ERA_B(8_items)",
+      "equipped_era_item_counts": {
+        "A": 5,
+        "B": 8,
+        "C": 2
+      }
+    },
+    "trp_knight_1_4": {
+      "id": "knight_1_4",
+      "name": "Count Clais",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "Neutral",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "INVENTORY_ERA_B(8_items)",
+      "equipped_era_item_counts": {
+        "A": 5,
+        "B": 8,
+        "C": 2
+      }
+    },
+    "trp_knight_1_5": {
+      "id": "knight_1_5",
+      "name": "Count Deglan",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "Neutral",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "INVENTORY_ERA_B(8_items)",
+      "equipped_era_item_counts": {
+        "A": 5,
+        "B": 8,
+        "C": 2
+      }
+    },
+    "trp_knight_1_6": {
+      "id": "knight_1_6",
+      "name": "Count Tredian",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "Neutral",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "INVENTORY_ERA_B(9_items)",
+      "equipped_era_item_counts": {
+        "A": 5,
+        "B": 9,
+        "C": 1
+      }
+    },
+    "trp_knight_1_7": {
+      "id": "knight_1_7",
+      "name": "Count Grainwad",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "Neutral",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "INVENTORY_ERA_B(7_items)",
+      "equipped_era_item_counts": {
+        "A": 4,
+        "B": 7,
+        "C": 4
+      }
+    },
+    "trp_knight_1_8": {
+      "id": "knight_1_8",
+      "name": "Count Ryis",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "Neutral",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "INVENTORY_ERA_B(8_items)",
+      "equipped_era_item_counts": {
+        "A": 5,
+        "B": 8,
+        "C": 2
+      }
+    },
+    "trp_knight_1_9": {
+      "id": "knight_1_9",
+      "name": "Count Plais",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "Neutral",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "INVENTORY_ERA_B(8_items)",
+      "equipped_era_item_counts": {
+        "A": 4,
+        "B": 8,
+        "C": 3
+      }
+    },
+    "trp_knight_1_10": {
+      "id": "knight_1_10",
+      "name": "Count Mirchaud",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "Neutral",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "INVENTORY_ERA_B(9_items)",
+      "equipped_era_item_counts": {
+        "A": 4,
+        "B": 9,
+        "C": 2
+      }
+    },
+    "trp_knight_1_11": {
+      "id": "knight_1_11",
+      "name": "Count Stamar",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "Neutral",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "INVENTORY_ERA_B(10_items)",
+      "equipped_era_item_counts": {
+        "A": 4,
+        "B": 10,
+        "C": 1
+      }
+    },
+    "trp_knight_1_12": {
+      "id": "knight_1_12",
+      "name": "Count Meltor",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "Neutral",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "INVENTORY_ERA_B(8_items)",
+      "equipped_era_item_counts": {
+        "A": 3,
+        "B": 8,
+        "C": 4
+      }
+    },
+    "trp_knight_1_13": {
+      "id": "knight_1_13",
+      "name": "Count Beranz",
+      "origin_era": "B",
+      "current_era": "1888-1912",
+      "provenance": "当代制造",
+      "technology_tier": "工业机械",
+      "worldbuilding_role": "军用",
+      "faction": "Neutral",
+      "worldbuilding_confidence": "INFERRED",
+      "classification_source": "INVENTORY_ERA_B(10_items)",
+      "equipped_era_item_counts": {
+        "A": 4,
+        "B": 10,
+        "C": 1
+      }
+    }
+  }
+}
