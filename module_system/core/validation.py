@@ -1,39 +1,56 @@
 # -*- coding: utf-8 -*-
 """
-SnS_remake 8-Layer Static, Semantic & Resource Build Verification System
-=========================================================================
+SnS_remake 5-Layer Static, Semantic & Asset Build Validation System
+===================================================================
 Executed automatically by `process_all.py` and `build.sh`, producing unified
-JSON audit reports in `build/reports/` with ZERO warning-suppression lists:
-  1. Layer 1 — ID Conflict & Baseline Preservation Audit across all 9 core module tables
-     (`items`, `troops`, `scripts`, `scenes`, `scene_props`, `mission_templates`,
-      `game_menus`, `quests`, `parties`) and `tools/baseline_sns_id/ID_*.py`.
-  2. Layer 2 — Recursive Cross-Reference Integrity Audit across all 10 operation
-     carriers (`scripts`, `mission_templates`, `game_menus`, `dialogs`,
-     `triggers`, `simple_triggers`, `presentations`, `tableau_materials`,
-     `items` triggers, `scene_props` triggers) plus troop inventories and party stacks.
-  3. Layer 3 — Slot Partition Overlap, `module_constants.py` `slot_agent_*` Coverage,
-     & Actual Code Slot-Usage Audit (`build/reports/slot_audit.json`).
-  4. Layer 4 — Opcode Rule-Table & Parameter Arity/Type/LHS Validation across all
-     10 operation carriers (~208,000 operations).
-  5. Layer 5 — Strict BRF Resource & Case-Sensitive Filename Check
-     (`module.ini` vs `Resource/*.brf` -> `build/reports/resource_audit.json`).
-  6. Layer 6 — Three-Layer Worldbuilding Era & Technology Provenance Audit
-     (Explicit Registry -> Pattern Classification -> Unresolved Review across
-      both `items` AND `troops` -> `build/reports/provenance_audit.json`).
-  7. Layer 7 — Build Report Artifact Generation & Unified Status Schema
-     (`PASS` | `FAIL` | `WARN` | `SKIP` | `NOT_RUN` in `build/reports/`).
-  8. Layer 8 — Strict Non-Zero Exit Enforcement on Any `FAIL` Check.
+JSON audit reports in `build/reports/` and aborting the build (`SystemExit(1)`)
+on any validation failure:
+
+  1. Layer 1 — Table ID Uniqueness & Baseline Preservation:
+     Duplicate ID checks across 17 core module tables (`items`, `troops`,
+     `scripts`, `scenes`, `scene_props`, `mission_templates`, `game_menus`,
+     `quests`, `parties`, `sounds`, `particle_systems`, `animations`,
+     `presentations`, `meshes`, `tableau_materials`, `factions`,
+     `party_templates`) + baseline symbol preservation against
+     `tools/baseline_sns_id/ID_*.py`.
+  2. Layer 2 — Cross-Module String Symbol Reference Audit:
+     Scans all 10 operation carriers plus troop inventories and party stacks
+     for dangling prefixed symbol strings (`itm_*`, `trp_*`, `script_*`, etc.).
+  3. Layer 3 — Static Slot Partition Isolation:
+     Checks non-overlapping `AGENT_SLOT_PARTITIONS` / `TEMP_ARRAY_A_PARTITIONS`,
+     `module_constants.py` `slot_agent_*` coverage, and literal-int slot usage.
+     (Note: dynamically computed slot indices in local variables are outside
+     static scope.)
+  4. Layer 4 — Opcode Syntax, Control-Flow Balance & Semantic Argument Typing:
+     - Opcode existence & arity from `header_operations.py` (1,046+ rules).
+     - LHS destination validation: strings must start with `:` or `$`; numeric
+       destinations on register-LHS opcodes must carry the Warband register bit
+       (`reg0..reg65`, bit 56), catching bare integers like `(assign, 999, 1)`.
+     - Control-flow block balance (`try_begin` / `try_for_*` / `else_try` /
+       `try_end`) across all ~24,600 operation blocks.
+     - Semantic argument-slot prefix typing for 60+ high-frequency opcodes
+       (e.g. catches passing `trp_*` into an `itm_*` slot or `qst_*` into
+       `troop_get_slot` / `party_get_slot`).
+  5. Layer 5 — Full-Build Asset & Resource Integrity (`full-build` only;
+     explicitly `SKIP` in `source-only` CI checkouts):
+     - Exact case-sensitive `load_mod_resource` -> `Resource/*.brf` existence.
+     - Full binary BRF parsing across loaded `Resource/*.brf`, `CommonRes/*.brf`,
+       and Warband auto-loaded `core_ui_meshes.brf` / `core_pictures.brf`,
+       reverse-validating every 3D mesh name referenced by `module_items`,
+       `module_particle_systems`, `module_scene_props`, and `module_meshes`.
+     - Exact case-sensitive audio file existence for every sound in
+       `module_sounds.py` against `<Mod>/Sounds/` and `<Game>/Sounds/`.
 """
 
 import json
 import os
 import pathlib
 import re
+import struct
 import sys
-from typing import Dict, List, Set, Tuple
+from typing import Dict, Iterable, List, Optional, Set, Tuple
 
 from core.shared_constants import AGENT_SLOT_PARTITIONS, TEMP_ARRAY_A_PARTITIONS
-from core.provenance_registry import audit_all_items_and_troops
 
 # M&B 1.011 -> Warband 1.171 refactored script name mappings for baseline ID_scripts.py preservation check
 BASELINE_SCRIPT_RENAMES: Dict[str, str] = {
@@ -117,7 +134,121 @@ ENGINE_ARITY_OVERRIDES: Dict[int, Tuple[int, int]] = {
     2159: (1, 2),  # store_num_regular_prisoners (dest, [party_id=p_main_party])
     2273: (0, 1),  # is_currently_night ([0])
     1968: (2, 3),  # particle_system_emit (par_sys_id, value_num_particles, [value_period])
+    1907: (0, 1),  # finish_mission ([delay_in_seconds])
+    2051: (0, 1),  # change_screen_equip_other ([troop_id])
 }
+
+# Control-flow opcodes (Warband header_operations.py)
+CONTROL_OPEN_OPS: Dict[int, str] = {
+    4:  "try_begin",
+    6:  "try_for_range",
+    7:  "try_for_range_backwards",
+    11: "try_for_parties",
+    12: "try_for_agents",
+    16: "try_for_prop_instances",
+    17: "try_for_players",
+}
+CONTROL_ELSE_OP = 5   # else_try
+CONTROL_END_OP = 3    # try_end
+
+# Warband register encoding: reg0..reg65 have opmask_register (1 << 56) set.
+# Position-register destination opcodes take raw pos0..pos63 (small ints 0..63), not reg0..reg65.
+WARBAND_REGISTER_MASK = 1 << 56
+POSITION_LHS_OPS: Set[int] = {946, 1850, 1851, 1852, 1863}
+
+# Known Warband prefixed table symbols for semantic argument-slot type checking.
+KNOWN_SYMBOL_PREFIXES: Tuple[str, ...] = (
+    "tableau_", "script_", "prsnt_", "track_", "psys_", "mesh_", "anim_",
+    "icon_", "imod_", "fac_", "itm_", "trp_", "scn_", "spr_", "mnu_",
+    "qst_", "str_", "snd_", "skl_", "pt_", "mt_", "ip_", "p_",
+)
+
+# High-frequency opcodes -> {1-based tuple index: tuple of allowed symbol prefixes}
+TYPED_OPCODE_ARG_PREFIXES: Dict[int, Dict[int, Tuple[str, ...]]] = {
+    1:    {1: ("script_",)},                      # call_script
+    151:  {1: ("trp_",), 2: ("itm_",)},           # troop_has_item_equipped
+    200:  {1: ("qst_",)},                         # check_quest_active
+    201:  {1: ("qst_",)},                         # check_quest_finished
+    500:  {1: ("trp_",)},                         # troop_set_slot
+    501:  {1: ("p_",)},                           # party_set_slot
+    502:  {1: ("fac_",)},                         # faction_set_slot
+    503:  {1: ("scn_",)},                         # scene_set_slot
+    504:  {1: ("pt_",)},                          # party_template_set_slot
+    506:  {1: ("qst_",)},                         # quest_set_slot
+    507:  {1: ("itm_",)},                         # item_set_slot
+    520:  {2: ("trp_",)},                         # troop_get_slot
+    521:  {2: ("p_",)},                           # party_get_slot
+    522:  {2: ("fac_",)},                         # faction_get_slot
+    523:  {2: ("scn_",)},                         # scene_get_slot
+    524:  {2: ("pt_",)},                          # party_template_get_slot
+    526:  {2: ("qst_",)},                         # quest_get_slot
+    527:  {2: ("itm_",)},                         # item_get_slot
+    540:  {1: ("trp_",)},                         # troop_slot_eq
+    541:  {1: ("p_",)},                           # party_slot_eq
+    542:  {1: ("fac_",)},                         # faction_slot_eq
+    543:  {1: ("scn_",)},                         # scene_slot_eq
+    544:  {1: ("pt_",)},                          # party_template_slot_eq
+    546:  {1: ("qst_",)},                         # quest_slot_eq
+    547:  {1: ("itm_",)},                         # item_slot_eq
+    560:  {1: ("trp_",)},                         # troop_slot_ge
+    561:  {1: ("p_",)},                           # party_slot_ge
+    562:  {1: ("fac_",)},                         # faction_slot_ge
+    563:  {1: ("scn_",)},                         # scene_slot_ge
+    564:  {1: ("pt_",)},                          # party_template_slot_ge
+    566:  {1: ("qst_",)},                         # quest_slot_ge
+    567:  {1: ("itm_",)},                         # item_slot_ge
+    599:  {1: ("snd_",)},                         # play_sound_at_position
+    600:  {1: ("snd_",)},                         # play_sound
+    900:  {1: ("prsnt_",)},                       # start_presentation
+    911:  {2: ("mesh_",)},                        # create_mesh_overlay
+    939:  {2: ("mesh_",), 3: ("tableau_",)},      # create_mesh_overlay_with_tableau_material
+    1100: {1: ("p_",), 2: ("pt_",)},              # spawn_around_party
+    1263: {2: ("trp_",)},                         # set_visitor
+    1265: {2: ("trp_",)},                         # add_visitors_to_current_scene
+    1280: {1: ("qst_",)},                         # start_quest
+    1281: {1: ("qst_",)},                         # complete_quest
+    1283: {1: ("qst_",)},                         # fail_quest
+    1284: {1: ("qst_",)},                         # cancel_quest
+    1505: {1: ("trp_",), 2: ("fac_",)},           # troop_set_faction
+    1529: {1: ("trp_",)},                         # troop_equip_items
+    1530: {1: ("trp_",), 2: ("itm_",)},           # troop_add_item
+    1531: {1: ("trp_",), 2: ("itm_",)},           # troop_remove_item
+    1534: {1: ("trp_",), 2: ("itm_",)},           # troop_add_items
+    1535: {1: ("trp_",), 2: ("itm_",)},           # troop_remove_items
+    1610: {1: ("p_",), 2: ("trp_",)},             # party_add_members
+    1611: {1: ("p_",), 2: ("trp_",)},             # party_add_prisoners
+    1612: {1: ("p_",), 2: ("trp_",)},             # party_add_leader
+    1615: {1: ("p_",), 2: ("trp_",)},             # party_remove_members
+    1675: {1: ("p_",), 2: ("pt_",)},              # party_add_template
+    1729: {2: ("itm_",)},                         # agent_has_item_equipped
+    1740: {2: ("anim_",)},                        # agent_set_animation
+    1741: {2: ("anim_",)},                        # agent_set_stand_animation
+    1742: {2: ("anim_",)},                        # agent_set_walk_forward_animation
+    1747: {2: ("itm_",)},                         # agent_set_wielded_item
+    1750: {2: ("snd_",)},                         # agent_play_sound
+    1774: {2: ("itm_",)},                         # agent_unequip_item
+    1779: {2: ("itm_",)},                         # agent_equip_item
+    1810: {2: ("spr_",)},                         # scene_prop_get_num_instances
+    1811: {2: ("spr_",)},                         # scene_prop_get_instance
+    1910: {1: ("scn_",)},                         # jump_to_scene
+    1911: {1: ("mt_",)},                          # set_jump_mission
+    1965: {1: ("psys_",)},                        # particle_system_add_new
+    1968: {1: ("psys_",)},                        # particle_system_emit
+    1969: {1: ("psys_",)},                        # particle_system_burst
+    1971: {1: ("itm_",)},                         # spawn_item
+    1972: {1: ("trp_",)},                         # spawn_agent
+    1974: {1: ("spr_",)},                         # spawn_scene_prop
+    1985: {1: ("mesh_",)},                        # cur_tableau_add_mesh
+    1995: {1: ("trp_",)},                         # cur_tableau_add_troop
+    1996: {1: ("itm_",)},                         # cur_tableau_add_horse
+    2060: {1: ("mnu_",)},                         # jump_to_menu
+}
+
+# Warband auto-loaded core CommonRes BRFs that are always available regardless of module.ini
+WARBAND_IMPLICIT_CORE_BRFS: Tuple[str, ...] = (
+    "core_ui_meshes",
+    "core_pictures",
+)
 
 
 def make_check_result(
@@ -156,108 +287,469 @@ def make_check_result(
     return res
 
 
-def build_opcode_rule_table(ms_dir: pathlib.Path) -> Tuple[Dict[int, dict], Dict[int, Tuple[int, int, List[str]]], Set[int]]:
+def build_opcode_rule_table(
+    ms_dir: pathlib.Path,
+) -> Tuple[Dict[int, dict], Dict[int, Tuple[int, int, List[str]]], Set[int]]:
     hop_path = ms_dir / "header_operations.py"
-    hop_lines = hop_path.read_text(encoding="utf-8", errors="replace").splitlines()
-    op_defs: Dict[int, dict] = {}
-    decl_re = re.compile(r"^([a-zA-Z_][a-zA-Z0-9_]*)\s*=\s*(\d+)\s*(?:#(.*))?$")
+    text = hop_path.read_text(encoding="utf-8", errors="ignore")
+    lines = text.splitlines()
 
-    last_op = None
-    for i, line in enumerate(hop_lines):
-        s = line.strip()
-        m = decl_re.match(s)
+    op_defs: Dict[int, dict] = {}
+    lhs_set: Set[int] = set()
+    for i, line in enumerate(lines):
+        m = re.match(r"^\s*([a-zA-Z_][a-zA-Z0-9_]*)\s*=\s*(\d+)\s*(?:#(.*))?$", line)
         if m and i < 1430:
-            name, code, comment = m.group(1), int(m.group(2)), m.group(3) or ""
-            op_defs[code] = {"name": name, "code": code, "comments": [comment]}
-            last_op = code
-        elif s.startswith("#") and last_op is not None and i < 1430:
-            op_defs[last_op]["comments"].append(s[1:])
-        elif not s:
-            last_op = None
+            name, code, comment = m.group(1), int(m.group(2)), (m.group(3) or "")
+            if code not in op_defs:
+                op_defs[code] = {"name": name, "code": code, "comments": [comment]}
+            else:
+                op_defs[code]["comments"].append(comment)
+            if i + 1 < len(lines) and lines[i + 1].lstrip().startswith("#"):
+                op_defs[code]["comments"].append(lines[i + 1].lstrip()[1:])
+
+    m_lhs = re.search(r"lhs_operations\s*=\s*\[(.*?)\]", text, re.S)
+    if m_lhs:
+        name_to_code = {v["name"]: k for k, v in op_defs.items()}
+        for tok in re.findall(r"[a-zA-Z_][a-zA-Z0-9_]*", m_lhs.group(1)):
+            if tok in name_to_code:
+                lhs_set.add(name_to_code[tok])
 
     sig_rules: Dict[int, Tuple[int, int, List[str]]] = {}
     for code, info in op_defs.items():
         name = info["name"]
         joined = " ".join(info["comments"])
-        m = re.search(r"\(\s*" + re.escape(name) + r"\b([^)]*)\)", joined)
+        m = re.search(r"\(\s*" + re.escape(name) + r"\s*(?:,([^)]*))?\)", joined)
         if not m:
-            m = re.search(r"\(\s*[a-zA-Z0-9_]+\s*((?:,[^)]*)?)\)", joined)
+            m = re.search(r"\(\s*[a-zA-Z_][a-zA-Z0-9_]*\s*(?:,([^)]*))?\)", joined)
         if m:
-            arg_str = m.group(1).strip()
-            if not arg_str or arg_str == ",":
+            raw_args = (m.group(1) or "").strip()
+            if not raw_args:
                 sig_rules[code] = (0, 0, [])
             else:
-                parts = [p.strip() for p in arg_str.lstrip(",").split(",") if p.strip()]
-                if name in ("call_script",):
+                parts = [p.strip() for p in raw_args.split(",") if p.strip()]
+                if name == "call_script":
                     sig_rules[code] = (1, 16, parts)
                 else:
-                    req = sum(
+                    lo = sum(
                         1
                         for p in parts
                         if not (p.startswith("[") or p.endswith("]") or "optional" in p.lower())
                     )
-                    total = len(parts)
-                    sig_rules[code] = (req, max(total, req), parts)
+                    hi = max(len(parts), lo)
+                    sig_rules[code] = (lo, hi, parts)
+        if code in ENGINE_ARITY_OVERRIDES:
+            ov_lo, ov_hi = ENGINE_ARITY_OVERRIDES[code]
+            parts = sig_rules[code][2] if code in sig_rules else []
+            sig_rules[code] = (ov_lo, ov_hi, parts)
 
-    for code, (lo, hi) in ENGINE_ARITY_OVERRIDES.items():
-        if code in sig_rules:
-            sig_rules[code] = (lo, hi, sig_rules[code][2])
-
+    if str(ms_dir) not in sys.path:
+        sys.path.insert(0, str(ms_dir))
     from header_operations import lhs_operations, global_lhs_operations
     lhs_set = set(lhs_operations) | set(global_lhs_operations)
     return op_defs, sig_rules, lhs_set
 
 
-def _check_no_overlapping_ranges(partition_map: dict, label: str, errors: list):
-    ranges = sorted([(lo, hi, name) for name, (lo, hi) in partition_map.items()])
-    for i in range(len(ranges) - 1):
-        lo1, hi1, n1 = ranges[i]
-        lo2, hi2, n2 = ranges[i + 1]
-        if hi1 >= lo2:
-            errors.append(f"[Slot Overlap] {label}: '{n1}' ({lo1}..{hi1}) overlaps '{n2}' ({lo2}..{hi2})")
-
-
 def _load_id_set_from_file(id_path: pathlib.Path) -> Set[str]:
     if not id_path.is_file():
         return set()
-    pat = re.compile(r"^([A-Za-z0-9_]+)\s*=\s*(\d+)")
     out: Set[str] = set()
     for line in id_path.read_text(encoding="utf-8", errors="ignore").splitlines():
-        m = pat.match(line.strip())
+        m = re.match(r"^\s*([A-Za-z_][A-Za-z0-9_]*)\s*=\s*\d+", line)
         if m:
             out.add(m.group(1).lower())
     return out
 
 
-def check_table_id_conflicts(table_name: str, table: list, errors: List[str], prefix: str = "") -> Set[str]:
+def check_table_id_conflicts(
+    table_name: str,
+    entries: list,
+    errors: List[str],
+    prefix: str = "",
+) -> Set[str]:
     seen: Dict[str, int] = {}
-    prefixed_ids: Set[str] = set()
-    for idx, entry in enumerate(table):
-        eid = str(entry[0]).lower()
-        if eid in seen:
-            errors.append(f"[ID Conflict] Duplicate ID '{entry[0]}' in module_{table_name} at indices {seen[eid]} and {idx}")
+    out: Set[str] = set()
+    for idx, entry in enumerate(entries):
+        if not isinstance(entry, (list, tuple)) or not entry:
+            continue
+        raw_id = str(entry[0]).strip()
+        key = raw_id.lower()
+        if key in seen:
+            errors.append(
+                f"[Duplicate ID] {table_name}: '{raw_id}' duplicated at index {idx} (first at {seen[key]})"
+            )
         else:
-            seen[eid] = idx
-        if prefix:
-            prefixed_ids.add(f"{prefix}{eid}")
+            seen[key] = idx
+            out.add(f"{prefix}{key}" if prefix else key)
             if prefix == "qst_":
-                prefixed_ids.add(f"qsttag_{eid}")
-    return prefixed_ids
+                out.add(f"qsttag_{key}")
+    return out
 
 
-def run_build_validations(ms_dir: pathlib.Path, build_mode: str = None) -> dict:
+def _check_no_overlapping_ranges(
+    partitions: Dict[str, Tuple[int, int]],
+    label: str,
+    errors: List[str],
+) -> None:
+    items = sorted(partitions.items(), key=lambda kv: (kv[1][0], kv[1][1]))
+    for i in range(len(items)):
+        name_a, (lo_a, hi_a) = items[i]
+        if lo_a > hi_a:
+            errors.append(f"[Invalid Slot Range] {label}.{name_a}: ({lo_a}, {hi_a})")
+        for j in range(i + 1, len(items)):
+            name_b, (lo_b, hi_b) = items[j]
+            if lo_b <= hi_a:
+                errors.append(
+                    f"[Slot Overlap] {label}: '{name_a}' ({lo_a}..{hi_a}) overlaps '{name_b}' ({lo_b}..{hi_b})"
+                )
+
+
+def _read_brf_str(data: bytes, off: int) -> Tuple[str, int]:
+    if off + 4 > len(data):
+        raise ValueError(f"Truncated BRF string length at offset {off}")
+    ln = struct.unpack_from("<I", data, off)[0]
+    off += 4
+    if ln > 4096 or off + ln > len(data):
+        raise ValueError(f"Invalid BRF string length {ln} at offset {off - 4}")
+    return data[off : off + ln].decode("latin1", errors="replace"), off + ln
+
+
+def _skip_brf_body_part(data: bytes, off: int) -> int:
+    ptype, off = _read_brf_str(data, off)
+    if ptype == "manifold":
+        n_pos = struct.unpack_from("<I", data, off)[0]
+        off += 4 + n_pos * 12
+        n_faces = struct.unpack_from("<I", data, off)[0]
+        off += 4
+        for _ in range(n_faces):
+            off += 8
+            nv = struct.unpack_from("<I", data, off)[0]
+            off += 4 + nv * 4
+    elif ptype == "capsule":
+        off += 32
+    elif ptype == "sphere":
+        off += 20
+    elif ptype == "face":
+        n_pos = struct.unpack_from("<I", data, off)[0]
+        off += 4 + n_pos * 12 + 4
+    else:
+        raise ValueError(f"Unknown BRF body part type {ptype!r}")
+    return off
+
+
+def parse_brf_mesh_names(path: pathlib.Path) -> Set[str]:
+    """Parse a binary Warband `.brf` file and return all mesh names (including base names before `.`)."""
+    data = path.read_bytes()
+    off = 0
+    meshes: Set[str] = set()
+    while off + 4 <= len(data):
+        sec, off = _read_brf_str(data, off)
+        if sec == "end":
+            break
+        if sec == "rfver ":
+            off += 4
+            continue
+        cnt = struct.unpack_from("<I", data, off)[0]
+        off += 4
+        for _ in range(cnt):
+            if sec == "texture":
+                _, off = _read_brf_str(data, off)
+                off += 4
+            elif sec == "material":
+                _, off = _read_brf_str(data, off)
+                off += 4
+                for _k in range(6):
+                    _, off = _read_brf_str(data, off)
+                off += 16
+            elif sec == "mesh":
+                name, off = _read_brf_str(data, off)
+                flags = struct.unpack_from("<I", data, off)[0]
+                off += 4
+                _, off = _read_brf_str(data, off)
+                n_pos = struct.unpack_from("<I", data, off)[0]
+                off += 4 + n_pos * 12
+                n_rig = struct.unpack_from("<I", data, off)[0]
+                off += 4
+                for _r in range(n_rig):
+                    _, rcnt = struct.unpack_from("<II", data, off)
+                    off += 8 + rcnt * 8
+                n_fr = struct.unpack_from("<I", data, off)[0]
+                off += 4
+                for _f in range(n_fr):
+                    off += 4
+                    nfp = struct.unpack_from("<I", data, off)[0]
+                    off += 4 + nfp * 12
+                    nfn = struct.unpack_from("<I", data, off)[0]
+                    off += 4 + nfn * 12
+                n_vtx = struct.unpack_from("<I", data, off)[0]
+                off += 4
+                tbits = flags & 0x30000
+                vstride = 41 if tbits == 0x30000 else (28 if tbits == 0x20000 else 36)
+                off += n_vtx * vstride
+                n_faces = struct.unpack_from("<I", data, off)[0]
+                off += 4 + n_faces * 12
+                meshes.add(name)
+                if "." in name:
+                    meshes.add(name.split(".", 1)[0])
+            elif sec == "skeleton":
+                _, off = _read_brf_str(data, off)
+                nb = struct.unpack_from("<I", data, off)[0]
+                off += 4
+                for _b in range(nb):
+                    off += 4
+                    _, off = _read_brf_str(data, off)
+                    off += 52
+            elif sec == "skeleton_anim":
+                _, off = _read_brf_str(data, off)
+                nb = struct.unpack_from("<I", data, off)[0]
+                off += 4
+                for _b in range(nb):
+                    nk = struct.unpack_from("<I", data, off)[0]
+                    off += 4 + nk * 20
+                nt = struct.unpack_from("<I", data, off)[0]
+                off += 4 + nt * 16
+            elif sec == "body":
+                _, off = _read_brf_str(data, off)
+                tag, off2 = _read_brf_str(data, off)
+                if tag == "composite":
+                    off = off2
+                    np = struct.unpack_from("<I", data, off)[0]
+                    off += 4
+                    for _p in range(np):
+                        off = _skip_brf_body_part(data, off)
+                else:
+                    off = _skip_brf_body_part(data, off)
+            elif sec == "shader":
+                _, off = _read_brf_str(data, off)
+                off += 8
+                _, off = _read_brf_str(data, off)
+                _, off = _read_brf_str(data, off)
+                n_opt = struct.unpack_from("<I", data, off)[0]
+                off += 4 + n_opt * 12
+            else:
+                raise ValueError(f"Unknown BRF section {sec!r} at offset {off}")
+    return meshes
+
+
+def check_mesh_references_against_set(
+    label: str,
+    owner_mesh_pairs: Iterable[Tuple[str, str]],
+    available_meshes: Set[str],
+    errors: List[str],
+) -> int:
+    """Validate `(owner_id, mesh_name)` pairs against loaded BRF meshes."""
+    lower_map = {m.lower(): m for m in available_meshes}
+    checked = 0
+    for owner, mname in owner_mesh_pairs:
+        if not isinstance(mname, str):
+            continue
+        if not mname or mname in ("0", "none", "invalid_item"):
+            continue
+        checked += 1
+        if mname not in available_meshes:
+            if mname.lower() in lower_map:
+                errors.append(
+                    f"[Case-Sensitive Mesh Mismatch] {label} '{owner}' references mesh '{mname}', "
+                    f"but BRF defines '{lower_map[mname.lower()]}'"
+                )
+            else:
+                errors.append(
+                    f"[Missing BRF Mesh] {label} '{owner}' references mesh '{mname}' not found in any loaded BRF"
+                )
+    return checked
+
+
+def check_sound_files_against_dirs(
+    sounds: list,
+    sound_dirs: Iterable[pathlib.Path],
+    errors: List[str],
+) -> int:
+    """Validate every audio file in `module_sounds` exists (case-sensitively) in `sound_dirs`."""
+    exact_files: Set[str] = set()
+    for d in sound_dirs:
+        if d.is_dir():
+            for p in d.iterdir():
+                if p.is_file():
+                    exact_files.add(p.name)
+    lower_map = {fn.lower(): fn for fn in exact_files}
+
+    checked = 0
+    for row in sounds:
+        if not isinstance(row, (list, tuple)) or len(row) < 3:
+            continue
+        sid = row[0]
+        file_list = row[2]
+        if not isinstance(file_list, (list, tuple)):
+            continue
+        for entry in file_list:
+            fn = entry[0] if isinstance(entry, (list, tuple)) and entry else entry
+            if not isinstance(fn, str) or not fn:
+                continue
+            checked += 1
+            if fn not in exact_files:
+                if fn.lower() in lower_map:
+                    errors.append(
+                        f"[Case-Sensitive Sound Mismatch] snd_{sid} references '{fn}', "
+                        f"but disk has '{lower_map[fn.lower()]}'"
+                    )
+                else:
+                    errors.append(
+                        f"[Missing Sound File] snd_{sid} references '{fn}' not found in Sounds/"
+                    )
+    return checked
+
+
+def check_operation_block(
+    ops: list,
+    ctx: str,
+    op_defs: Dict[int, dict],
+    sig_rules: Dict[int, Tuple[int, int, List[str]]],
+    lhs_set: Set[int],
+    op_errors: List[str],
+    check_symbol_cb=None,
+    agent_slots_used: Optional[Dict[int, Set[str]]] = None,
+    temp_a_slots_used: Optional[Dict[int, Set[str]]] = None,
+    trp_temp_array_a_int: Optional[int] = None,
+) -> int:
+    """Validate one Warband operation block for opcode arity, LHS validity, control-flow balance, and semantic arg prefixes."""
+    if not isinstance(ops, (list, tuple)):
+        return 0
+
+    AGENT_SLOT_OPS = {505: 2, 525: 3, 545: 2, 565: 2}
+    TROOP_SLOT_OPS = {500: (1, 2), 520: (2, 3), 540: (1, 2), 560: (1, 2)}
+
+    checked = 0
+    cf_stack: List[Tuple[int, int, str]] = []
+
+    for op_idx, op in enumerate(ops):
+        if isinstance(op, int):
+            op = (op,)
+        if not isinstance(op, (list, tuple)) or not op:
+            continue
+        raw_op = op[0]
+        if not isinstance(raw_op, int):
+            op_errors.append(f"[Invalid Opcode] {ctx} op #{op_idx}: non-int opcode {raw_op!r}")
+            continue
+        checked += 1
+        base_op = raw_op & 0xFFFF
+        nargs = len(op) - 1
+
+        # 0) Control-flow block balance (`try_begin` / `try_for_*` / `else_try` / `try_end`)
+        if base_op in CONTROL_OPEN_OPS:
+            cf_stack.append((op_idx, base_op, CONTROL_OPEN_OPS[base_op]))
+        elif base_op == CONTROL_ELSE_OP:
+            if not cf_stack:
+                op_errors.append(
+                    f"[Orphan else_try] {ctx} op #{op_idx}: else_try without matching try_begin/try_for_*"
+                )
+        elif base_op == CONTROL_END_OP:
+            if not cf_stack:
+                op_errors.append(
+                    f"[Extra try_end] {ctx} op #{op_idx}: try_end without matching try_begin/try_for_*"
+                )
+            else:
+                cf_stack.pop()
+
+        # 1) Opcode existence & arity
+        if base_op not in op_defs:
+            op_errors.append(f"[Unknown Opcode] {ctx} op #{op_idx}: opcode {base_op} not in header_operations.py")
+        elif base_op in sig_rules:
+            lo, hi, parts = sig_rules[base_op]
+            if not (lo <= nargs <= hi):
+                op_name = op_defs[base_op]["name"]
+                op_errors.append(
+                    f"[Opcode Arity Error] {ctx} op #{op_idx} '{op_name}' ({base_op}): "
+                    f"got {nargs} arg(s), rule expects {lo}..{hi} ({', '.join(parts)})"
+                )
+
+        # 2) Operand Python type & cross-table symbol ref
+        for a_idx, arg in enumerate(op[1:], 1):
+            if isinstance(arg, tuple) and len(arg) == 1 and isinstance(arg[0], int):
+                arg = arg[0]
+            if not isinstance(arg, (int, str)):
+                op_errors.append(
+                    f"[Invalid Operand Type] {ctx} op #{op_idx} arg #{a_idx}: invalid type {type(arg).__name__} ({arg})"
+                )
+            if check_symbol_cb is not None:
+                check_symbol_cb(arg, ctx)
+
+        # 3) LHS destination check (strings must start with ':'/'$'; register-LHS ints must carry reg bit 56)
+        if base_op in lhs_set and nargs >= 1:
+            dest = op[1]
+            op_name = op_defs[base_op]["name"] if base_op in op_defs else str(base_op)
+            if isinstance(dest, str) and not dest.startswith((":", "$")):
+                op_errors.append(
+                    f"[Invalid LHS Destination] {ctx} op #{op_idx} ({op_name}): "
+                    f"destination '{dest}' must be a local (':var'), global ('$var'), or register"
+                )
+            elif (
+                isinstance(dest, int)
+                and base_op not in POSITION_LHS_OPS
+                and not (2320 <= base_op <= 2349)
+                and not (dest & WARBAND_REGISTER_MASK)
+            ):
+                op_errors.append(
+                    f"[Invalid LHS Register] {ctx} op #{op_idx} ({op_name}): "
+                    f"bare integer destination {dest} is not a Warband register (use reg0..reg65, ':var', or '$var')"
+                )
+
+        # 4) Semantic argument-slot prefix type checking (high-frequency typed opcodes)
+        arg_type_rules = TYPED_OPCODE_ARG_PREFIXES.get(base_op)
+        if arg_type_rules:
+            op_name = op_defs[base_op]["name"] if base_op in op_defs else str(base_op)
+            for pos, allowed_prefixes in arg_type_rules.items():
+                if pos < len(op) and isinstance(op[pos], str):
+                    val = op[pos]
+                    if val.startswith((":", "$", "@")):
+                        continue
+                    if any(val.startswith(p) for p in KNOWN_SYMBOL_PREFIXES) and not any(
+                        val.startswith(a) for a in allowed_prefixes
+                    ):
+                        op_errors.append(
+                            f"[Arg Type Mismatch] {ctx} op #{op_idx} '{op_name}' arg #{pos}: "
+                            f"got '{val}', expected prefix {'/'.join(allowed_prefixes)}"
+                        )
+
+        # 5) Static slot usage extraction
+        if agent_slots_used is not None and base_op in AGENT_SLOT_OPS:
+            sidx = AGENT_SLOT_OPS[base_op]
+            if len(op) > sidx and isinstance(op[sidx], int) and op[sidx] < (1 << 50):
+                agent_slots_used.setdefault(op[sidx], set()).add(ctx)
+        elif temp_a_slots_used is not None and base_op in TROOP_SLOT_OPS:
+            tidx, sidx = TROOP_SLOT_OPS[base_op]
+            if len(op) > max(tidx, sidx):
+                trp_arg = op[tidx]
+                slot_no = op[sidx]
+                is_temp_a = trp_arg == "trp_temp_array_a" or (
+                    trp_temp_array_a_int is not None and trp_arg == trp_temp_array_a_int
+                )
+                if is_temp_a and isinstance(slot_no, int) and slot_no < (1 << 50):
+                    temp_a_slots_used.setdefault(slot_no, set()).add(ctx)
+
+    for open_idx, _, open_name in cf_stack:
+        op_errors.append(
+            f"[Unclosed Control Block] {ctx} op #{open_idx}: '{open_name}' is never closed by try_end"
+        )
+
+    return checked
+
+
+def run_build_validations(ms_dir: pathlib.Path, build_mode: str = "auto") -> dict:
+    """Run all 5 hard validation layers and emit structured JSON reports to `build/reports/`."""
+    ms_dir = pathlib.Path(ms_dir).resolve()
     lab_dir = ms_dir.parent
+    game_dir = pathlib.Path(os.environ.get("SNS_GAME_DIR", str(lab_dir.parent.parent))).resolve()
     reports_dir = lab_dir / "build" / "reports"
     reports_dir.mkdir(parents=True, exist_ok=True)
 
-    # Auto-detect source-only vs full-build mode
-    if build_mode is None:
-        env_mode = os.environ.get("SNS_BUILD_MODE", "").strip().lower()
+    env_mode = os.environ.get("SNS_BUILD_MODE", "").strip().lower()
+    if build_mode == "auto":
         if env_mode in ("source-only", "full-build"):
             build_mode = env_mode
         else:
-            has_binary_dirs = (lab_dir / "Resource").is_dir() and (lab_dir / "SceneObj").is_dir()
-            build_mode = "full-build" if has_binary_dirs else "source-only"
+            build_mode = "full-build" if (lab_dir / "Resource").is_dir() else "source-only"
+
+    if str(ms_dir) not in sys.path:
+        sys.path.insert(0, str(ms_dir))
 
     from module_items import items
     from module_troops import troops
@@ -290,7 +782,7 @@ def run_build_validations(ms_dir: pathlib.Path, build_mode: str = None) -> dict:
     layer_results: List[dict] = []
 
     # ==========================================================================
-    # LAYER 1: ID Conflict & Baseline Preservation Audit across all 9 Core Tables
+    # LAYER 1: Table ID Uniqueness (17 Tables) & Baseline Preservation
     # ==========================================================================
     id_errors: List[str] = []
     id_warnings: List[str] = []
@@ -298,7 +790,7 @@ def run_build_validations(ms_dir: pathlib.Path, build_mode: str = None) -> dict:
     baseline_checked = 0
     baseline_dir = lab_dir / "tools" / "baseline_sns_id"
 
-    core_tables = (
+    baseline_tables = (
         ("items", items, "itm_", "ID_items.py"),
         ("troops", troops, "trp_", "ID_troops.py"),
         ("scripts", scripts, "script_", "ID_scripts.py"),
@@ -309,7 +801,7 @@ def run_build_validations(ms_dir: pathlib.Path, build_mode: str = None) -> dict:
         ("quests", quests, "qst_", "ID_quests.py"),
         ("parties", parties, "p_", "ID_parties.py"),
     )
-    for table_name, table, pfx, base_fn in core_tables:
+    for table_name, table, pfx, base_fn in baseline_tables:
         id_checked += len(table)
         cur_prefixed = check_table_id_conflicts(table_name, table, id_errors, prefix=pfx)
         base_set = _load_id_set_from_file(baseline_dir / base_fn)
@@ -321,20 +813,37 @@ def run_build_validations(ms_dir: pathlib.Path, build_mode: str = None) -> dict:
                     f"[Missing Baseline ID] Baseline symbol '{b_sym}' from {base_fn} is missing in module_{table_name}"
                 )
 
+    extra_dup_tables = (
+        ("sounds", sounds, "snd_"),
+        ("particle_systems", particle_systems, "psys_"),
+        ("animations", animations, "anim_"),
+        ("presentations", presentations, "prsnt_"),
+        ("meshes", meshes, "mesh_"),
+        ("tableau_materials", tableaus, "tableau_"),
+        ("factions", factions, "fac_"),
+        ("party_templates", party_templates, "pt_"),
+    )
+    for table_name, table, pfx in extra_dup_tables:
+        id_checked += len(table)
+        check_table_id_conflicts(table_name, table, id_errors, prefix=pfx)
+
     l1_res = make_check_result(
-        "layer1_id_conflict_detection",
+        "layer1_table_id_uniqueness_and_baseline",
         checked=id_checked + baseline_checked,
         errors=id_errors,
         warnings=id_warnings,
-        extra={"module_entries_checked": id_checked, "baseline_symbols_checked": baseline_checked},
+        extra={
+            "tables_checked": len(baseline_tables) + len(extra_dup_tables),
+            "module_entries_checked": id_checked,
+            "baseline_symbols_checked": baseline_checked,
+        },
     )
     layer_results.append(l1_res)
     all_errors.extend(id_errors)
     all_warnings.extend(id_warnings)
 
     # ==========================================================================
-    # LAYER 2: Cross-Module Reference Integrity Check (All 10 Operation Carriers
-    #          + Troop Inventories + Party Stacks)
+    # LAYER 2: Cross-Module String Symbol Reference Audit (10 Carriers + Inv/Parties)
     # ==========================================================================
     ref_errors: List[str] = []
     ref_warnings: List[str] = []
@@ -375,171 +884,118 @@ def run_build_validations(ms_dir: pathlib.Path, build_mode: str = None) -> dict:
                 ref_checked += 1
                 ref_counts_by_prefix[pfx] += 1
                 if low not in ref_tables[pfx]:
-                    ref_errors.append(f"[Broken Reference] '{arg}' in {ctx} not found in {pfx[:-1]} table")
-                break
+                    ref_errors.append(
+                        f"[Broken Reference] '{arg}' in {ctx} not found in {pfx[:-1]} table"
+                    )
+                return
 
-    max_item_idx = len(items) - 1
-    max_troop_idx = len(troops) - 1
+    num_items = len(items)
+    num_troops = len(troops)
     for trp in troops:
-        inv = trp[7] if len(trp) > 7 and isinstance(trp[7], (list, tuple)) else []
-        for itm_entry in inv:
-            ref_checked += 1
-            if isinstance(itm_entry, int):
-                base_itm = itm_entry & 0xFFFF
-                if not (0 <= base_itm <= max_item_idx):
-                    ref_errors.append(f"[Broken Inventory Item ID] trp_{trp[0]} has out-of-range item index {base_itm}")
-            elif isinstance(itm_entry, str):
-                check_symbol_ref(itm_entry if itm_entry.startswith("itm_") else f"itm_{itm_entry}", f"trp_{trp[0]}:inventory")
+        if len(trp) > 7 and isinstance(trp[7], list):
+            for itm_ref in trp[7]:
+                raw_itm = itm_ref[0] if isinstance(itm_ref, tuple) else itm_ref
+                if isinstance(raw_itm, int):
+                    ref_checked += 1
+                    idx = raw_itm & 0xFFFF
+                    if idx < 0 or idx >= num_items:
+                        ref_errors.append(f"[Broken Inventory Item] trp_{trp[0]} has out-of-range item index {idx}")
+                elif isinstance(raw_itm, str):
+                    check_symbol_ref(raw_itm, f"trp_{trp[0]}:inventory")
 
     for pty in parties:
-        stacks = pty[10] if len(pty) > 10 and isinstance(pty[10], (list, tuple)) else []
-        for stk in stacks:
-            if isinstance(stk, (list, tuple)) and len(stk) >= 1:
-                ref_checked += 1
-                t_ref = stk[0]
-                if isinstance(t_ref, int) and not (0 <= t_ref <= max_troop_idx):
-                    ref_errors.append(f"[Broken Party Stack Troop ID] p_{pty[0]} has out-of-range troop index {t_ref}")
-                elif isinstance(t_ref, str):
-                    check_symbol_ref(t_ref if t_ref.startswith("trp_") else f"trp_{t_ref}", f"p_{pty[0]}:stacks")
+        if len(pty) > 9 and isinstance(pty[9], list):
+            for stack in pty[9]:
+                if isinstance(stack, tuple) and stack:
+                    t_ref = stack[0]
+                    if isinstance(t_ref, int):
+                        ref_checked += 1
+                        if t_ref < 0 or t_ref >= num_troops:
+                            ref_errors.append(f"[Broken Party Stack] p_{pty[0]} has out-of-range troop index {t_ref}")
+                    elif isinstance(t_ref, str):
+                        check_symbol_ref(t_ref, f"p_{pty[0]}:stacks")
 
     # ==========================================================================
-    # LAYER 3 & LAYER 4: Slot Usage Audit & Opcode Rule-Table Validation
-    #                    Across All 10 Operation Carriers (Recursive Traversal)
+    # LAYER 3 + LAYER 4: Slot Isolation + Opcode Syntax / Control-Flow / Typing
     # ==========================================================================
     slot_errors: List[str] = []
     slot_warnings: List[str] = []
     _check_no_overlapping_ranges(AGENT_SLOT_PARTITIONS, "Agent Slots", slot_errors)
     _check_no_overlapping_ranges(TEMP_ARRAY_A_PARTITIONS, "trp_temp_array_a Slots", slot_errors)
 
-    # Also verify all slot_agent_* constants in module_constants.py fall inside AGENT_SLOT_PARTITIONS
     constant_agent_slots: Dict[str, int] = {}
     unregistered_constant_agent_slots: List[str] = []
-    for k, v in sorted(vars(module_constants).items()):
-        if k.startswith("slot_agent_") and isinstance(v, int):
-            constant_agent_slots[k] = v
-            if not any(lo <= v <= hi for lo, hi in AGENT_SLOT_PARTITIONS.values()):
-                unregistered_constant_agent_slots.append(f"{k}={v}")
-                slot_errors.append(
-                    f"[Unregistered Agent Slot Constant] module_constants.{k} = {v} is outside AGENT_SLOT_PARTITIONS"
-                )
-
-    AGENT_SLOT_OPS = {505: 2, 525: 3, 545: 2, 565: 2}
-    TROOP_SLOT_OPS = {500: (1, 2), 520: (2, 3), 540: (1, 2), 560: (1, 2)}
-    agent_slots_used: Dict[int, Set[str]] = {}
-    temp_a_slots_used: Dict[int, Set[str]] = {}
+    for attr_name in dir(module_constants):
+        if attr_name.startswith("slot_agent_"):
+            val = getattr(module_constants, attr_name)
+            if isinstance(val, int) and val >= 0:
+                constant_agent_slots[attr_name] = val
+                in_part = any(lo <= val <= hi for lo, hi in AGENT_SLOT_PARTITIONS.values())
+                if not in_part:
+                    unregistered_constant_agent_slots.append(f"{attr_name}={val}")
+                    slot_errors.append(
+                        f"[Unregistered Agent Slot Constant] module_constants.{attr_name} = {val} is outside AGENT_SLOT_PARTITIONS"
+                    )
 
     op_defs, sig_rules, lhs_set = build_opcode_rule_table(ms_dir)
     op_errors: List[str] = []
     op_warnings: List[str] = []
     total_ops_checked = 0
+    total_blocks_checked = 0
+    agent_slots_used: Dict[int, Set[str]] = {}
+    temp_a_slots_used: Dict[int, Set[str]] = {}
 
-    def scan_operation_block(block, ctx: str):
-        nonlocal total_ops_checked
-        if not isinstance(block, (list, tuple)):
-            op_errors.append(f"[Invalid Operation Block] {ctx} is not a list/tuple")
-            return
-        for op_idx, op in enumerate(block):
-            # Recursively descend into nested operation sub-blocks if present
-            if isinstance(op, (list, tuple)) and len(op) > 0 and isinstance(op[0], (list, tuple)):
-                scan_operation_block(op, f"{ctx}:sub_{op_idx}")
-                continue
-            if not isinstance(op, (tuple, list)):
-                if isinstance(op, int):
-                    total_ops_checked += 1
-                    base_op = op & 0xFFFF
-                    if base_op not in op_defs:
-                        op_errors.append(f"[Unknown Opcode] {ctx} op #{op_idx}: raw opcode {base_op}")
-                else:
-                    op_errors.append(f"[Malformed Operation] {ctx} op #{op_idx}: {op}")
-                continue
-            if len(op) == 0 or not isinstance(op[0], int):
-                op_errors.append(f"[Malformed Operation] {ctx} op #{op_idx}: {op}")
-                continue
+    def scan_block(ops, ctx: str):
+        nonlocal total_ops_checked, total_blocks_checked
+        total_blocks_checked += 1
+        total_ops_checked += check_operation_block(
+            ops=ops,
+            ctx=ctx,
+            op_defs=op_defs,
+            sig_rules=sig_rules,
+            lhs_set=lhs_set,
+            op_errors=op_errors,
+            check_symbol_cb=check_symbol_ref,
+            agent_slots_used=agent_slots_used,
+            temp_a_slots_used=temp_a_slots_used,
+            trp_temp_array_a_int=trp_temp_array_a,
+        )
 
-            total_ops_checked += 1
-            raw_opcode = op[0]
-            base_op = raw_opcode & 0xFFFF
-            nargs = len(op) - 1
-
-            # 1) Strict Opcode existence & parameter arity check (zero warning whitelist)
-            if base_op not in op_defs:
-                op_errors.append(f"[Unknown Opcode] {ctx} op #{op_idx}: opcode {base_op} not in header_operations.py")
-            elif base_op in sig_rules:
-                lo, hi, parts = sig_rules[base_op]
-                if not (lo <= nargs <= hi):
-                    op_name = op_defs[base_op]["name"]
-                    op_errors.append(
-                        f"[Opcode Arity Error] {ctx} op #{op_idx} '{op_name}' ({base_op}): "
-                        f"got {nargs} arg(s), rule expects {lo}..{hi} ({', '.join(parts)})"
-                    )
-
-            # 2) Parameter type & LHS destination check
-            for a_idx, arg in enumerate(op[1:], 1):
-                if isinstance(arg, tuple) and len(arg) == 1 and isinstance(arg[0], int):
-                    arg = arg[0]
-                if not isinstance(arg, (int, str)):
-                    op_errors.append(
-                        f"[Invalid Operand Type] {ctx} op #{op_idx} arg #{a_idx}: invalid type {type(arg).__name__} ({arg})"
-                    )
-                check_symbol_ref(arg, ctx)
-
-            if base_op in lhs_set and nargs >= 1:
-                dest = op[1]
-                if isinstance(dest, str) and not dest.startswith((":", "$")):
-                    op_errors.append(
-                        f"[Invalid LHS Destination] {ctx} op #{op_idx} ({op_defs[base_op]['name']}): "
-                        f"destination '{dest}' must be a local (':var'), global ('$var'), or register"
-                    )
-
-            # 3) Actual Slot usage extraction
-            if base_op in AGENT_SLOT_OPS:
-                sidx = AGENT_SLOT_OPS[base_op]
-                if len(op) > sidx and isinstance(op[sidx], int) and op[sidx] < (1 << 50):
-                    agent_slots_used.setdefault(op[sidx], set()).add(ctx)
-            elif base_op in TROOP_SLOT_OPS:
-                tidx, sidx = TROOP_SLOT_OPS[base_op]
-                if len(op) > max(tidx, sidx):
-                    trp_arg = op[tidx]
-                    slot_no = op[sidx]
-                    if trp_arg in ("trp_temp_array_a", trp_temp_array_a) and isinstance(slot_no, int) and slot_no < (1 << 50):
-                        temp_a_slots_used.setdefault(slot_no, set()).add(ctx)
-
-    # Recursively scan all 10 operation carriers (including item triggers & scene_prop triggers)
     for sname, sbody in scripts:
-        scan_operation_block(sbody, f"script_{sname}")
+        scan_block(sbody, f"script_{sname}")
     for mt in mission_templates:
         for tidx, trig in enumerate(mt[5]):
             if isinstance(trig, tuple) and len(trig) >= 5:
-                scan_operation_block(trig[3], f"mt_{mt[0]}:trig_{tidx}:cond")
-                scan_operation_block(trig[4], f"mt_{mt[0]}:trig_{tidx}:body")
+                scan_block(trig[3], f"mt_{mt[0]}:trig_{tidx}:cond")
+                scan_block(trig[4], f"mt_{mt[0]}:trig_{tidx}:body")
     for gm in game_menus:
-        scan_operation_block(gm[4], f"menu_{gm[0]}:body")
+        scan_block(gm[4], f"menu_{gm[0]}:body")
         for opt in gm[5]:
-            scan_operation_block(opt[1], f"menu_{gm[0]}:{opt[0]}:cond")
-            scan_operation_block(opt[3], f"menu_{gm[0]}:{opt[0]}:conseq")
+            scan_block(opt[1], f"menu_{gm[0]}:{opt[0]}:cond")
+            scan_block(opt[3], f"menu_{gm[0]}:{opt[0]}:conseq")
     for dlg in dialogs:
-        scan_operation_block(dlg[2], f"dialog:{dlg[1]}:cond")
-        scan_operation_block(dlg[5], f"dialog:{dlg[1]}:conseq")
+        scan_block(dlg[2], f"dialog:{dlg[1]}:cond")
+        scan_block(dlg[5], f"dialog:{dlg[1]}:conseq")
     for tidx, t in enumerate(triggers):
-        scan_operation_block(t[3], f"trigger_{tidx}:cond")
-        scan_operation_block(t[4], f"trigger_{tidx}:body")
+        scan_block(t[3], f"trigger_{tidx}:cond")
+        scan_block(t[4], f"trigger_{tidx}:body")
     for stidx, st in enumerate(simple_triggers):
-        scan_operation_block(st[1], f"simple_trigger_{stidx}:body")
+        scan_block(st[1], f"simple_trigger_{stidx}:body")
     for pr in presentations:
         for tidx, tr in enumerate(pr[3]):
-            scan_operation_block(tr[1], f"prsnt_{pr[0]}:trig_{tidx}")
+            scan_block(tr[1], f"prsnt_{pr[0]}:trig_{tidx}")
     for tb in tableaus:
-        scan_operation_block(tb[9], f"tableau_{tb[0]}")
+        scan_block(tb[9], f"tableau_{tb[0]}")
     for itm in items:
         if len(itm) > 8 and isinstance(itm[8], (list, tuple)):
             for tidx, tr in enumerate(itm[8]):
                 if isinstance(tr, (list, tuple)) and len(tr) >= 2 and isinstance(tr[1], (list, tuple)):
-                    scan_operation_block(tr[1], f"item_{itm[0]}:trig_{tidx}")
+                    scan_block(tr[1], f"item_{itm[0]}:trig_{tidx}")
     for spr in scene_props:
         if len(spr) > 4 and isinstance(spr[4], (list, tuple)):
             for tidx, tr in enumerate(spr[4]):
                 if isinstance(tr, (list, tuple)) and len(tr) >= 2 and isinstance(tr[1], (list, tuple)):
-                    scan_operation_block(tr[1], f"spr_{spr[0]}:trig_{tidx}")
+                    scan_block(tr[1], f"spr_{spr[0]}:trig_{tidx}")
 
     l2_res = make_check_result(
         "layer2_cross_module_reference_audit",
@@ -557,8 +1013,7 @@ def run_build_validations(ms_dir: pathlib.Path, build_mode: str = None) -> dict:
 
     unregistered_agent_slots: List[int] = []
     for s_no, callers in sorted(agent_slots_used.items()):
-        in_part = any(lo <= s_no <= hi for lo, hi in AGENT_SLOT_PARTITIONS.values())
-        if not in_part:
+        if not any(lo <= s_no <= hi for lo, hi in AGENT_SLOT_PARTITIONS.values()):
             unregistered_agent_slots.append(s_no)
             slot_errors.append(
                 f"[Unregistered Agent Slot] Agent slot {s_no} used in {sorted(callers)[:3]} is outside AGENT_SLOT_PARTITIONS"
@@ -566,8 +1021,7 @@ def run_build_validations(ms_dir: pathlib.Path, build_mode: str = None) -> dict:
 
     unregistered_temp_a_slots: List[int] = []
     for s_no, callers in sorted(temp_a_slots_used.items()):
-        in_part = any(lo <= s_no <= hi for lo, hi in TEMP_ARRAY_A_PARTITIONS.values())
-        if not in_part:
+        if not any(lo <= s_no <= hi for lo, hi in TEMP_ARRAY_A_PARTITIONS.values()):
             unregistered_temp_a_slots.append(s_no)
             slot_errors.append(
                 f"[Unregistered trp_temp_array_a Slot] Slot {s_no} used in {sorted(callers)[:3]} is outside TEMP_ARRAY_A_PARTITIONS"
@@ -581,7 +1035,7 @@ def run_build_validations(ms_dir: pathlib.Path, build_mode: str = None) -> dict:
         + len(temp_a_slots_used)
     )
     l3_res = make_check_result(
-        "layer3_slot_partition_and_code_usage_audit",
+        "layer3_static_slot_partition_audit",
         checked=slot_checked_count,
         errors=slot_errors,
         warnings=slot_warnings,
@@ -602,63 +1056,155 @@ def run_build_validations(ms_dir: pathlib.Path, build_mode: str = None) -> dict:
     all_warnings.extend(slot_warnings)
 
     l4_res = make_check_result(
-        "layer4_opcode_parameter_rule_validation",
+        "layer4_opcode_control_flow_and_typing",
         checked=total_ops_checked,
         errors=op_errors,
         warnings=op_warnings,
-        extra={"total_opcodes_in_rule_table": len(sig_rules), "carriers_scanned": 10},
+        extra={
+            "total_opcodes_in_rule_table": len(sig_rules),
+            "typed_opcodes_enforced": len(TYPED_OPCODE_ARG_PREFIXES),
+            "blocks_balance_checked": total_blocks_checked,
+            "carriers_scanned": 10,
+        },
     )
     layer_results.append(l4_res)
     all_errors.extend(op_errors)
     all_warnings.extend(op_warnings)
 
     # ==========================================================================
-    # LAYER 5: Strict BRF Resource & Case-Sensitive Filename Check
+    # LAYER 5: Full-Build BRF Mesh & Audio File Integrity
     # ==========================================================================
     res_errors: List[str] = []
     res_warnings: List[str] = []
-    res_checked = 0
+    brf_files_checked = 0
+    brf_files_parsed = 0
+    meshes_checked = 0
+    sounds_checked = 0
     res_skipped = 0
+
     res_dir = lab_dir / "Resource"
+    common_res_dir = game_dir / "CommonRes"
+    mod_sounds_dir = lab_dir / "Sounds"
+    game_sounds_dir = game_dir / "Sounds"
     ini_path = lab_dir / "module.ini"
 
     if not ini_path.is_file():
         res_errors.append("[Missing module.ini] module.ini not found in repository root")
     else:
-        mod_resources = []
-        for line in ini_path.read_text(encoding="utf-8", errors="ignore").splitlines():
-            s = line.strip()
-            if s.startswith("load_mod_resource") and "=" in s:
-                mod_resources.append(s.split("=", 1)[1].strip())
+        ini_text = ini_path.read_text(encoding="utf-8", errors="ignore")
+        mod_resources = re.findall(r"(?m)^\s*load_mod_resource\s*=\s*(\S+)", ini_text)
+        common_resources = re.findall(r"(?m)^\s*load_resource\s*=\s*(\S+)", ini_text)
 
-        if res_dir.is_dir():
-            actual_brfs = {p.name for p in res_dir.iterdir() if p.is_file() and p.suffix.lower() == ".brf"}
-            actual_brfs_lower = {n.lower(): n for n in actual_brfs}
-            for brf_stem in mod_resources:
-                res_checked += 1
-                brf_file = f"{brf_stem}.brf"
-                if brf_file not in actual_brfs:
-                    if brf_file.lower() in actual_brfs_lower:
-                        res_errors.append(
-                            f"[Case-Sensitive BRF Mismatch] module.ini requests '{brf_file}', "
-                            f"but Resource/ has '{actual_brfs_lower[brf_file.lower()]}'"
-                        )
-                    else:
-                        res_errors.append(
-                            f"[Missing BRF Resource] module.ini references '{brf_file}' which is missing from Resource/"
-                        )
-        elif build_mode == "full-build":
-            res_errors.append("[Missing Resource Directory] full-build mode requires Resource/ directory to exist")
+        if build_mode == "source-only":
+            res_skipped = len(mod_resources) + len(sounds)
         else:
-            res_skipped = len(mod_resources)
+            # 5a) Exact case-sensitive Resource/*.brf presence
+            if not res_dir.is_dir():
+                res_errors.append("[Missing Resource Directory] full-build mode requires Resource/ directory")
+            else:
+                actual_brfs = {p.name for p in res_dir.iterdir() if p.is_file() and p.suffix.lower() == ".brf"}
+                actual_brfs_lower = {n.lower(): n for n in actual_brfs}
+                loaded_meshes: Set[str] = set()
+
+                for brf_stem in mod_resources:
+                    brf_files_checked += 1
+                    brf_file = f"{brf_stem}.brf"
+                    if brf_file not in actual_brfs:
+                        if brf_file.lower() in actual_brfs_lower:
+                            res_errors.append(
+                                f"[Case-Sensitive BRF Mismatch] module.ini requests '{brf_file}', "
+                                f"but Resource/ has '{actual_brfs_lower[brf_file.lower()]}'"
+                            )
+                        else:
+                            res_errors.append(
+                                f"[Missing BRF Resource] module.ini references '{brf_file}' missing from Resource/"
+                            )
+                    else:
+                        try:
+                            loaded_meshes |= parse_brf_mesh_names(res_dir / brf_file)
+                            brf_files_parsed += 1
+                        except Exception as exc:
+                            res_errors.append(f"[Corrupt BRF] Resource/{brf_file}: {exc}")
+
+                # 5b) Parse CommonRes/*.brf + implicit core BRFs, then reverse-validate all mesh names
+                if common_res_dir.is_dir():
+                    common_list = list(common_resources) + [
+                        c for c in WARBAND_IMPLICIT_CORE_BRFS if c not in common_resources
+                    ]
+                    for brf_stem in common_list:
+                        brf_path = common_res_dir / f"{brf_stem}.brf"
+                        if brf_path.is_file():
+                            try:
+                                loaded_meshes |= parse_brf_mesh_names(brf_path)
+                                brf_files_parsed += 1
+                            except Exception as exc:
+                                res_errors.append(f"[Corrupt CommonRes BRF] {brf_path.name}: {exc}")
+
+                    item_mesh_pairs = [
+                        (it[0], m[0])
+                        for it in items
+                        if isinstance(it, (list, tuple)) and len(it) > 2 and isinstance(it[2], list)
+                        for m in it[2]
+                        if isinstance(m, (list, tuple)) and m and isinstance(m[0], str)
+                    ]
+                    psys_mesh_pairs = [
+                        (ps[0], ps[2])
+                        for ps in particle_systems
+                        if isinstance(ps, (list, tuple)) and len(ps) > 2 and isinstance(ps[2], str)
+                    ]
+                    spr_mesh_pairs = [
+                        (sp[0], sp[2])
+                        for sp in scene_props
+                        if isinstance(sp, (list, tuple)) and len(sp) > 2 and isinstance(sp[2], str)
+                    ]
+                    mm_mesh_pairs = [
+                        (mm[0], mm[2])
+                        for mm in meshes
+                        if isinstance(mm, (list, tuple)) and len(mm) > 2 and isinstance(mm[2], str)
+                    ]
+                    meshes_checked += check_mesh_references_against_set("module_items", item_mesh_pairs, loaded_meshes, res_errors)
+                    meshes_checked += check_mesh_references_against_set("module_particle_systems", psys_mesh_pairs, loaded_meshes, res_errors)
+                    meshes_checked += check_mesh_references_against_set("module_scene_props", spr_mesh_pairs, loaded_meshes, res_errors)
+                    meshes_checked += check_mesh_references_against_set("module_meshes", mm_mesh_pairs, loaded_meshes, res_errors)
+                else:
+                    res_skipped += len(items) + len(particle_systems) + len(scene_props) + len(meshes)
+
+            # 5c) Case-sensitive audio file existence in <Mod>/Sounds + <Game>/Sounds
+            # Note: `process_sounds.py` mutates `module_sounds.sounds` in-place (replacing filenames
+            # with integer indices) when run earlier in `process_all.py`. If already mutated,
+            # evaluate `module_sounds.py` in a fresh namespace to inspect the real audio filenames.
+            if mod_sounds_dir.is_dir() or game_sounds_dir.is_dir():
+                sounds_for_check = sounds
+                has_str_samples = any(
+                    isinstance(
+                        (e[0] if isinstance(e, (list, tuple)) and e else e), str
+                    )
+                    for row in sounds
+                    if isinstance(row, (list, tuple)) and len(row) >= 3 and isinstance(row[2], (list, tuple))
+                    for e in row[2]
+                )
+                if not has_str_samples and (ms_dir / "module_sounds.py").is_file():
+                    import runpy
+                    sounds_for_check = runpy.run_path(str(ms_dir / "module_sounds.py")).get("sounds", [])
+                sounds_checked = check_sound_files_against_dirs(
+                    sounds_for_check, (mod_sounds_dir, game_sounds_dir), res_errors
+                )
+            else:
+                res_skipped += len(sounds)
 
     l5_res = make_check_result(
-        "layer5_brf_resource_and_case_audit",
-        checked=res_checked,
+        "layer5_brf_mesh_and_audio_asset_audit",
+        checked=brf_files_checked + meshes_checked + sounds_checked,
         errors=res_errors,
         warnings=res_warnings,
         skipped=res_skipped,
-        extra={"build_mode": build_mode},
+        extra={
+            "build_mode": build_mode,
+            "brf_files_checked": brf_files_checked,
+            "brf_files_parsed": brf_files_parsed,
+            "mesh_references_verified": meshes_checked,
+            "sound_files_verified": sounds_checked,
+        },
     )
     (reports_dir / "resource_audit.json").write_text(
         json.dumps(l5_res, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
@@ -667,63 +1213,9 @@ def run_build_validations(ms_dir: pathlib.Path, build_mode: str = None) -> dict:
     all_errors.extend(res_errors)
     all_warnings.extend(res_warnings)
 
-    # ==========================================================================
-    # LAYER 6: Three-Layer Era A/B/C & Technology Provenance Audit (Items + Troops)
-    # ==========================================================================
-    prov_report_path = reports_dir / "provenance_audit.json"
-    prov = audit_all_items_and_troops(items, troops, export_path=prov_report_path)
-    eb_itm = prov["item_era_breakdown"]
-    eb_trp = prov["troop_era_breakdown"]
-    layer_results.append(
-        make_check_result(
-            "layer6_worldbuilding_provenance_audit",
-            checked=prov["checked"],
-            errors=[],
-            warnings=[],
-            extra={
-                "item_era_breakdown": eb_itm,
-                "troop_era_breakdown": eb_trp,
-                "item_confidence_breakdown": prov["item_confidence_breakdown"],
-                "troop_confidence_breakdown": prov["troop_confidence_breakdown"],
-            },
-        )
-    )
-
-    # ==========================================================================
-    # LAYER 7: Build Reports & Unified Summary Manifest (`build/reports/validation_summary.json`)
-    # ==========================================================================
     overall_status = "FAIL" if all_errors else ("WARN" if all_warnings else "PASS")
-    l7_res = make_check_result(
-        "layer7_build_reports_and_schema_manifest",
-        checked=5,
-        errors=[],
-        warnings=[],
-        extra={
-            "reports_directory": str(reports_dir.relative_to(lab_dir)),
-            "generated_reports": [
-                "build/reports/provenance_audit.json",
-                "build/reports/reference_audit.json",
-                "build/reports/slot_audit.json",
-                "build/reports/resource_audit.json",
-                "build/reports/validation_summary.json",
-            ],
-        },
-    )
-    layer_results.append(l7_res)
-
-    # ==========================================================================
-    # LAYER 8: Strict Non-Zero Exit Gate
-    # ==========================================================================
-    l8_res = make_check_result(
-        "layer8_nonzero_exit_gate",
-        checked=len(layer_results) + 1,
-        errors=all_errors,
-        warnings=[],
-    )
-    layer_results.append(l8_res)
-
     summary_manifest = {
-        "check": "sns_8_layer_build_validation",
+        "check": "sns_5_layer_build_validation",
         "status": overall_status,
         "build_mode": build_mode,
         "checked": sum(r["checked"] for r in layer_results),
@@ -743,14 +1235,10 @@ def run_build_validations(ms_dir: pathlib.Path, build_mode: str = None) -> dict:
         raise SystemExit(1)
 
     print(
-        f"[Validation] All 8 integrity checks {overall_status} [mode={build_mode}] "
-        f"(0 errors, {len(all_warnings)} warnings) | "
-        f"Items (A={eb_itm['Era_A_15th_16th_Heritage_Alchemy_Inquisition']}, "
-        f"B={eb_itm['Era_B_1888_1912_Gaslight_Industrial_Poe']}, "
-        f"C={eb_itm['Era_C_Calradia_Legacy_Pending_Replacement']}) | "
-        f"Troops (A={eb_trp['Era_A_15th_16th_Heritage_Alchemy_Inquisition']}, "
-        f"B={eb_trp['Era_B_1888_1912_Gaslight_Industrial_Poe']}, "
-        f"C={eb_trp['Era_C_Calradia_Legacy_Pending_Replacement']})",
+        f"[Validation] All 5 hard checks {overall_status} [mode={build_mode}] "
+        f"(0 errors, {len(all_warnings)} warnings | "
+        f"ops={total_ops_checked}, blocks={total_blocks_checked}, "
+        f"brfs={brf_files_parsed}, meshes={meshes_checked}, sounds={sounds_checked})",
         flush=True,
     )
-    return {"errors": all_errors, "warnings": all_warnings, "provenance": prov, "summary": summary_manifest}
+    return {"errors": all_errors, "warnings": all_warnings, "summary": summary_manifest}

@@ -916,6 +916,7 @@ ECONOMY_GOODS_SCRIPTS = [('sns_game_get_item_extra_text',
    (60, '@Phoenix Fire'),
    (2075, 14540083),
    3,
+   3,
    3])]
 
 ECONOMY_GOODS_SCRIPT_BY_NAME = {s[0]: s for s in ECONOMY_GOODS_SCRIPTS}

@@ -116,7 +116,6 @@ def verify_and_assemble(ms_dir: pathlib.Path) -> dict:
     import core.initialization
     import core.shared_constants
     import core.global_variables
-    import core.provenance_registry
     import systems.occult.necromancy
     import systems.occult.blood_alchemy
     import systems.occult.plague

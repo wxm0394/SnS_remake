@@ -4670,6 +4670,7 @@ sns_triggers = [
         (main_party_has_troop, "trp_npc34"),
         (remove_member_from_party, "trp_npc34", "p_main_party"),
       (try_end),
+    (try_end),
   ]),
 
   # SnS trigger #148

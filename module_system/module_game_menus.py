@@ -4809,7 +4809,7 @@ game_menus = [
 
                   (party_stack_get_size, ":stack_size", "p_main_party", ":stack_no"),
                   (party_stack_get_num_wounded, ":num_wounded", "p_main_party", ":stack_no"),
-                  (troop_get_slot, ":num_routed", "p_main_party", slot_troop_player_routed_agents),
+                  (troop_get_slot, ":num_routed", ":stack_troop", slot_troop_player_routed_agents),
                                     
                   (assign, ":continue", 0),                  
                   (try_begin),

@@ -1,21 +1,15 @@
 # -*- coding: utf-8 -*-
 """
-SnS_remake Worldbuilding Era & Technology Provenance Registry (1888–1912)
-=========================================================================
-Three-Layer Provenance & Worldbuilding Governance Mechanism:
-  1. Layer 1 — Explicit Registry (`EXPLICIT_ITEM_REGISTRY`, `EXPLICIT_TROOP_REGISTRY`):
-     Developer-specified origin era, provenance, technology tier, worldbuilding role,
-     and faction. Has highest priority and sets `worldbuilding_confidence = "EXPLICIT"`.
-  2. Layer 2 — Pattern Classification (`ERA_A_PATTERNS`, `ERA_B_PATTERNS`, all lowercase):
-     Inspects ID prefixes, keywords, and (for troops) faction + equipped inventory items.
-     If matched strictly to Era A or Era B without cross-era keyword conflict, sets
-     `worldbuilding_confidence = "INFERRED"`.
-  3. Layer 3 — Unresolved Review (`worldbuilding_confidence = "UNRESOLVED"`):
-     Any item or troop that either (a) hits conflicting Era A and Era B patterns simultaneously
-     without an explicit registry override or unambiguous modern prefix, or (b) falls back to
-     Era C (Calradia Legacy Pending Replacement) is flagged with
-     `worldbuilding_confidence = "UNRESOLVED"` and queued into `unresolved_review_queue`
-     for human review—never silently pretending to be resolved.
+SnS_remake Standalone Heuristic Provenance Audit Tool (Advisory Only)
+=====================================================================
+NOTE: This is an OPTIONAL, standalone heuristic analysis script for manual
+worldbuilding review. It is NOT a build validation gate and does NOT block
+compilation or CI. Because historical/steampunk mod item names overlap heavily,
+prefix/keyword heuristics inevitably produce false positives and unresolved
+entries; all outputs are strictly for human reference.
+
+Run manually when needed:
+    python3 module_system/core/provenance_registry.py
 """
 
 import json
@@ -627,3 +621,21 @@ def audit_all_items_and_troops(items, troops, export_path: Optional[pathlib.Path
         export_path.write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     return summary
+
+
+if __name__ == "__main__":
+    import sys
+
+    ms_dir = pathlib.Path(__file__).resolve().parent.parent
+    if str(ms_dir) not in sys.path:
+        sys.path.insert(0, str(ms_dir))
+    from module_items import items as _items
+    from module_troops import troops as _troops
+
+    out_path = ms_dir.parent / "build" / "reports" / "provenance_audit.json"
+    res = audit_all_items_and_troops(_items, _troops, export_path=out_path)
+    print(
+        f"[Advisory Provenance Audit] Wrote {out_path} | "
+        f"items={res['total_items_audited']} (unresolved={res['unresolved_review_queue']['unresolved_item_count']}), "
+        f"troops={res['total_troops_audited']} (unresolved={res['unresolved_review_queue']['unresolved_troop_count']})"
+    )

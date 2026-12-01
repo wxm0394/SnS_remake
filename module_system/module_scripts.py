@@ -24074,7 +24074,7 @@ scripts = [
        (try_begin),
          (check_quest_active, "qst_follow_army"),
          (assign, ":one_active", 1),
-		 (troop_get_slot, ":army_quest_giver_troop", "qst_follow_army", slot_quest_giver_troop),
+		 (quest_get_slot, ":army_quest_giver_troop", "qst_follow_army", slot_quest_giver_troop),
          (call_script, "script_end_quest", "qst_follow_army"),
        (try_end),
        (eq, ":one_active", 1),

@@ -5716,6 +5716,7 @@ SNS_APPEND_OPTIONS = {
     (else_try),
       (jump_to_menu, "mnu_player_enters_underworld"),
       (finish_mission),
+    (try_end),
     ], "The Underworld."),
     ("village_farmersalmanac_blind", [
     (this_or_next|eq, "$background_answer_4", cb4_blind),

@@ -30,7 +30,7 @@ jobs:
         run: |
           python -m pytest -q tests
 
-      - name: Module Build & 8-Layer Source Validation (source-only mode)
+      - name: Module Build & 5-Layer Source Validation (source-only mode)
         env:
           SNS_BUILD_MODE: source-only
         run: |

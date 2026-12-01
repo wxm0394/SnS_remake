@@ -2546,6 +2546,7 @@ sns_menus_06 = [
       (jump_to_scene, "scn_nightmarerealm"),
       (change_screen_mission),
       (play_sound, "snd_Portal"),
+    (try_end),
     ]),
     ("cubefour", [
     ], "Square", [
@@ -3671,6 +3672,7 @@ sns_menus_06 = [
       (else_try),
         (jump_to_menu, "mnu_stalking_miss"),
       (try_end),
+    (try_end),
     ]),
     ("stalknow_leave", [
     ], "Sneak away...", [
@@ -3911,6 +3913,7 @@ sns_menus_06 = [
       (else_try),
         (jump_to_menu, "mnu_hunting_miss"),
       (try_end),
+    (try_end),
     ]),
     ("huntnow_leave", [
     ], "Sneak away...", [

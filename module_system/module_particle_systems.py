@@ -1174,7 +1174,7 @@ particle_systems = [
      0.0,
     ),
     # === BEGIN IMPORTED WEAPON PARTICLES ===
-    ("muzzle_flash", psf_billboard_2d|psf_global_emit_dir|psf_always_emit, "prt_mesh_dust_2",
+    ("muzzle_flash", psf_billboard_2d|psf_global_emit_dir|psf_always_emit, "prt_mesh_dust_1",
      30, 0.05, 0.0, 0.0, 0.0, 0.0,
      (0.0, 1.0), (0.05, 0.8),
      (0.0, 1.0), (0.05, 1.0),

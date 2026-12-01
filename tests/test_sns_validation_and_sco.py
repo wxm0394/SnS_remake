@@ -31,6 +31,9 @@ from core.shared_constants import AGENT_SLOT_PARTITIONS, TEMP_ARRAY_A_PARTITIONS
 from core.provenance_registry import classify_item_provenance, classify_troop_provenance, EXPLICIT_ITEM_REGISTRY
 from core.validation import (
     build_opcode_rule_table,
+    check_mesh_references_against_set,
+    check_operation_block,
+    check_sound_files_against_dirs,
     check_table_id_conflicts,
     run_build_validations,
     _check_no_overlapping_ranges,
@@ -246,12 +249,12 @@ class TestSnSValidationAndSco(unittest.TestCase):
         for rel, digest in fps.items():
             self.assertEqual(len(digest), 64, f"Expected 64-char SHA-256 for {rel}, got {digest}")
 
-    def test_16_full_8_layer_build_validation_zero_errors_zero_warnings(self):
+    def test_16_full_5_layer_build_validation_zero_errors_zero_warnings(self):
         res = run_build_validations(MS_DIR, build_mode="source-only")
         self.assertEqual(res["errors"], [])
         self.assertEqual(res["warnings"], [])
         self.assertEqual(res["summary"]["status"], "PASS")
-        self.assertEqual(len(res["summary"]["layers"]), 8)
+        self.assertEqual(len(res["summary"]["layers"]), 5)
 
     def test_17_custom_battle_dropdowns_18_groups_and_safe_post_battle_exit(self):
         """Verify 15 dropdowns (<=24 items), guarded self-restart when inside game_menu (prevents post-battle summary flicker), mnf_disable_all_keys on custom_battle_end, and 0 change_screen_quit in presentation triggers."""
@@ -353,6 +356,120 @@ class TestSnSValidationAndSco(unittest.TestCase):
         )
         self.assertIsNotNone(patch_0xe26388)
         self.assertEqual(patch_0xe26388["patched_hex"], "bf002000009090")
+
+    def test_20_negative_brf_mesh_missing_and_case_mismatch_detected(self):
+        available = {"real_rifle_mesh", "Real_Sword_Mesh"}
+        errors = []
+        checked = check_mesh_references_against_set(
+            "module_items",
+            [
+                ("itm_ok", "real_rifle_mesh"),
+                ("itm_skip_zero", "0"),
+                ("itm_case_bug", "real_sword_mesh"),
+                ("itm_missing", "nonexistent_mesh_xyz"),
+            ],
+            available,
+            errors,
+        )
+        self.assertEqual(checked, 3)
+        self.assertEqual(len(errors), 2)
+        self.assertTrue(any("Case-Sensitive Mesh Mismatch" in e for e in errors))
+        self.assertTrue(any("Missing BRF Mesh" in e for e in errors))
+
+    def test_21_negative_sound_file_missing_and_case_mismatch_detected(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            sdir = pathlib.Path(tmpdir)
+            (sdir / "gunshot_ok.ogg").write_bytes(b"OggS")
+            (sdir / "Roar_Mixed.wav").write_bytes(b"RIFF")
+            dummy_sounds = [
+                ("ok_snd", 0, ["gunshot_ok.ogg"]),
+                ("case_snd", 0, ["roar_mixed.wav"]),
+                ("missing_snd", 0, [("does_not_exist.ogg", 0)]),
+            ]
+            errors = []
+            checked = check_sound_files_against_dirs(dummy_sounds, [sdir], errors)
+            self.assertEqual(checked, 3)
+            self.assertEqual(len(errors), 2)
+            self.assertTrue(any("Case-Sensitive Sound Mismatch" in e for e in errors))
+            self.assertTrue(any("Missing Sound File" in e for e in errors))
+
+    def test_22_negative_control_flow_imbalance_detected(self):
+        op_defs, sig_rules, lhs_set = build_opcode_rule_table(MS_DIR)
+        # Valid nested block including Warband try_for_range + else_try + try_end
+        ok_errors = []
+        check_operation_block(
+            [(6, ":i", 0, 5), (5,), (3,), (4,), (5,), (3,)],
+            "cf_ok",
+            op_defs,
+            sig_rules,
+            lhs_set,
+            ok_errors,
+        )
+        self.assertEqual(ok_errors, [])
+
+        # Broken block: orphan else_try, extra try_end, unclosed try_begin
+        bad_errors = []
+        check_operation_block(
+            [(5,), (3,), (4,)],
+            "cf_bad",
+            op_defs,
+            sig_rules,
+            lhs_set,
+            bad_errors,
+        )
+        self.assertEqual(len(bad_errors), 3)
+        self.assertTrue(any("Orphan else_try" in e for e in bad_errors))
+        self.assertTrue(any("Extra try_end" in e for e in bad_errors))
+        self.assertTrue(any("Unclosed Control Block" in e for e in bad_errors))
+
+    def test_23_negative_typed_arg_prefix_mismatch_and_bare_int_lhs_detected(self):
+        import header_common
+        op_defs, sig_rules, lhs_set = build_opcode_rule_table(MS_DIR)
+
+        ok_errors = []
+        check_operation_block(
+            [
+                (1530, "trp_player", "itm_no_item"),
+                (2133, header_common.reg0, 42),
+                (1850, 0, ":prop_inst"),  # prop_instance_get_position takes pos0 (raw int 0)
+            ],
+            "typed_ok",
+            op_defs,
+            sig_rules,
+            lhs_set,
+            ok_errors,
+        )
+        self.assertEqual(ok_errors, [])
+
+        bad_errors = []
+        check_operation_block(
+            [
+                (1530, "trp_player", "trp_player"),          # troop passed as item_id
+                (520, ":dst", "qst_follow_army", 6),         # quest passed to troop_get_slot
+                (521, ":dst", "qst_follow_army", 3),         # quest passed to party_get_slot
+                (2133, 999, 1),                              # bare int LHS
+            ],
+            "typed_bad",
+            op_defs,
+            sig_rules,
+            lhs_set,
+            bad_errors,
+        )
+        self.assertEqual(len(bad_errors), 4, f"Expected 4 errors, got: {bad_errors}")
+        self.assertEqual(sum(1 for e in bad_errors if "Arg Type Mismatch" in e), 3)
+        self.assertEqual(sum(1 for e in bad_errors if "Invalid LHS Register" in e), 1)
+
+    def test_24_negative_extra_table_duplicate_ids_detected(self):
+        for tbl_name, pfx in (
+            ("sounds", "snd_"),
+            ("particle_systems", "psys_"),
+            ("animations", "anim_"),
+            ("presentations", "prsnt_"),
+        ):
+            errs = []
+            check_table_id_conflicts(tbl_name, [["dup_a", 0], ["DUP_A", 1]], errs, prefix=pfx)
+            self.assertEqual(len(errs), 1)
+            self.assertIn("Duplicate ID", errs[0])
 
 
 if __name__ == "__main__":

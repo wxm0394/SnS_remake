@@ -5,8 +5,13 @@
   - `shared_constants.py`: Unified non-overlapping slot partitions (`AGENT_SLOT_PARTITIONS` covering slots `0..99` and `TEMP_ARRAY_A_PARTITIONS` covering slots `0..839`).
   - `global_variables.py`: Categorized global variable declarations for Custom Battle, 7 Occult Systems, Siege AI, and AVFX.
   - `initialization.py`: Campaign bootstrap & troop-group initialization scripts (`sns_game_start_init_groups`, `sns_game_start_hook`, `sns_initialize_npcs`, `sns_spawn_bandits`).
-  - `provenance_registry.py`: Heuristic 3-tier Era (`Era A`, `Era B`, `Era C`) & Technology Provenance telemetry classifier (`EXPLICIT`, `INFERRED`, `UNRESOLVED`) across all 3,502 items and 1,330 troops (non-blocking audit report).
-  - `validation.py`: Static build validator covering duplicate IDs (9 core tables), string symbol refs, static slot partition overlap, opcode arity/LHS syntax, case-sensitive `Resource/*.brf` presence (full-build only), provenance telemetry, report output, and non-zero exit gate.
+  - `validation.py`: 5-layer hard build validator (`SystemExit(1)` on any error):
+    1. **Layer 1**: Duplicate ID checks across 17 tables (`items`, `troops`, `scripts`, `scenes`, `scene_props`, `mission_templates`, `game_menus`, `quests`, `parties`, `sounds`, `particle_systems`, `animations`, `presentations`, `meshes`, `tableau_materials`, `factions`, `party_templates`) + baseline symbol preservation.
+    2. **Layer 2**: Cross-module prefixed symbol reference audit across all 10 operation carriers + troop inventories + party stacks.
+    3. **Layer 3**: Static slot partition isolation (`AGENT_SLOT_PARTITIONS` / `TEMP_ARRAY_A_PARTITIONS` + `slot_agent_*` constants + literal-int slots).
+    4. **Layer 4**: Opcode arity, LHS register/variable check (rejects bare integer LHS), `try_begin`/`try_for_*`/`else_try`/`try_end` control-flow block balance, and semantic argument-slot prefix type checking across 60+ high-frequency opcodes.
+    5. **Layer 5** (`full-build` only; `SKIP` in `source-only` CI): Case-sensitive `Resource/*.brf` check, full binary BRF mesh reverse-validation across `module_items`/`module_particle_systems`/`module_scene_props`/`module_meshes`, and case-sensitive audio file existence check for `module_sounds.py`.
+  - `provenance_registry.py` *(standalone advisory tool, not a build gate)*: Optional heuristic Era/Tech classification script (`python3 module_system/core/provenance_registry.py`); outputs are strictly for manual reference.
 - **`systems/`**:
   - `systems/occult/`:
     - `necromancy/`: Four-School Homeland & Regional Bandit Corpse Conversion (`trp_undead1`, `trp_burned1`, `trp_preserved1`, `trp_putrid1`) and Master Anchor Backlash (`mission_templates.py`, `scripts.py`, `triggers.py`, `dialogs.py`).
@@ -23,11 +28,11 @@
   - `systems/military/`:
     - `k1_inquisition.py` .. `k6_veil.py`: Six-faction military doctrines, court quests, K4 Whaler Steam Overdrive (`sns_tactics_1_4_5_unified_1s_tick`), K5 Galvanic Staggered Volley (`sns_tactics_6_staggered_volley_tick`), and K6 Flare/Smoke projectile triggers.
 - **`assembly/compile_modules.py`**:
-  - Coordinates modular script and mission-template assembly in canonical Warband `ID_*.py` order and runs the 8-layer `core.validation` gate.
+  - Coordinates modular script and mission-template assembly in canonical Warband `ID_*.py` order and runs the 5-layer `core.validation` gate.
 
 ## 2. Build & Verification Commands
 ```bash
-# Single-process compilation + 8-layer zero-warning validation + incremental scene manifest & .sco audit
+# Single-process compilation + 5-layer hard validation + scene manifest/.sco audit + Linux engine binary guard
 bash build.sh
 
 # Run the automated unit test suite
