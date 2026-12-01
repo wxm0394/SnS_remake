@@ -1,3 +1,4 @@
+from pathlib import Path
 #!/usr/bin/env python3
 """
 Pack K1 17th-Century Plague Doctor Beak Mask (glove-slot _L/_R/_Lx + full hat/hood/robe set from World of Vasnar)
@@ -16,10 +17,10 @@ import tempfile
 import numpy as np
 from PIL import Image, ImageDraw
 
-sys.path.insert(0, "/home/wxm/Downloads")
+sys.path.insert(0, str(Path.home() / "Downloads"))
 import blender_warband_sco as bws
 
-GAME_DIR = "/home/wxm/GOG Games/Mount Blade Warband/game"
+GAME_DIR = str(Path(__file__).resolve().parent.parent.parent.parent)
 MOD_DIR = os.path.join(GAME_DIR, "Modules", "SnS_remake")
 WOV_DIR = os.path.join(GAME_DIR, "Modules", "World of Vasnar")
 

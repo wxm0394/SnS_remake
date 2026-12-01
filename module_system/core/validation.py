@@ -3,29 +3,23 @@
 SnS_remake 8-Layer Static, Semantic & Resource Build Verification System
 =========================================================================
 Executed automatically by `process_all.py` and `build.sh`, producing unified
-JSON audit reports in `build/reports/`:
-  1. Layer 1 — ID Conflict Detection across all 9 core module tables
+JSON audit reports in `build/reports/` with ZERO warning-suppression lists:
+  1. Layer 1 — ID Conflict & Baseline Preservation Audit across all 9 core module tables
      (`items`, `troops`, `scripts`, `scenes`, `scene_props`, `mission_templates`,
-      `game_menus`, `quests`, `parties`).
-  2. Layer 2 — Recursive Cross-Reference Integrity Audit across all 8 operation
+      `game_menus`, `quests`, `parties`) and `tools/baseline_sns_id/ID_*.py`.
+  2. Layer 2 — Recursive Cross-Reference Integrity Audit across all 10 operation
      carriers (`scripts`, `mission_templates`, `game_menus`, `dialogs`,
-     `triggers`, `simple_triggers`, `presentations`, `tableau_materials`)
-     plus troop inventories, party stacks, and scene references (`build/reports/reference_audit.json`).
-  3. Layer 3 — Slot Partition Overlap & Actual Code Slot-Usage Audit
-     (`AGENT_SLOT_PARTITIONS`, `TEMP_ARRAY_A_PARTITIONS`, and recursive scan of
-      `agent_set_slot`/`agent_get_slot` & `troop_set_slot`/`troop_get_slot`
-      in actual code -> `build/reports/slot_audit.json`).
-  4. Layer 4 — Opcode Rule-Table & Parameter Arity/Type Validation
-     (parses `header_operations.py` into a 1,054-opcode rule table with min/max
-      parameter arity and LHS destination checks across all 164,574 operations).
+     `triggers`, `simple_triggers`, `presentations`, `tableau_materials`,
+     `items` triggers, `scene_props` triggers) plus troop inventories and party stacks.
+  3. Layer 3 — Slot Partition Overlap, `module_constants.py` `slot_agent_*` Coverage,
+     & Actual Code Slot-Usage Audit (`build/reports/slot_audit.json`).
+  4. Layer 4 — Opcode Rule-Table & Parameter Arity/Type/LHS Validation across all
+     10 operation carriers (~208,000 operations).
   5. Layer 5 — Strict BRF Resource & Case-Sensitive Filename Check
-     (`module.ini` vs `Resource/*.brf`; in `full-build` mode when `Resource/`
-      is present, missing BRFs or case mismatches are strict `FAIL` errors ->
-      `build/reports/resource_audit.json`).
+     (`module.ini` vs `Resource/*.brf` -> `build/reports/resource_audit.json`).
   6. Layer 6 — Three-Layer Worldbuilding Era & Technology Provenance Audit
      (Explicit Registry -> Pattern Classification -> Unresolved Review across
-      both `items` AND `troops` with `worldbuilding_confidence` ->
-      `build/reports/provenance_audit.json`).
+      both `items` AND `troops` -> `build/reports/provenance_audit.json`).
   7. Layer 7 — Build Report Artifact Generation & Unified Status Schema
      (`PASS` | `FAIL` | `WARN` | `SKIP` | `NOT_RUN` in `build/reports/`).
   8. Layer 8 — Strict Non-Zero Exit Enforcement on Any `FAIL` Check.
@@ -41,53 +35,26 @@ from typing import Dict, List, Set, Tuple
 from core.shared_constants import AGENT_SLOT_PARTITIONS, TEMP_ARRAY_A_PARTITIONS
 from core.provenance_registry import audit_all_items_and_troops
 
-# Known legacy duplicate IDs inherited from Native 1.171 / Solid & Shade baseline
-# (Logged as warnings in the ID report; any NEW duplicate ID fails the build immediately)
-KNOWN_BASELINE_DUPLICATE_IDS: Dict[str, Set[str]] = {
-    "items": {
-        "tutorial_sword", "tutorial_axe", "tutorial_spear", "tutorial_club",
-        "tutorial_battle_axe", "tutorial_arrows", "tutorial_bolts", "tutorial_short_bow",
-        "tutorial_crossbow", "tutorial_throwing_daggers", "tutorial_saddle_horse",
-        "tutorial_shield", "tutorial_staff_no_attack", "tutorial_staff",
-        "voulge", "deathmask", "vampire_armor", "vampire_sword",
-    },
-    "troops": {
-        "constable_hareck", "xerina", "dranton", "kradus", "ramun_the_slave_trader", "galeas",
-    },
-    "scene_props": {
-        "light_green", "catapult",
-    },
-}
-
-# Known Native 1.171 / SnS baseline omitted-trailing-zero or excess-arg operation quirks
-KNOWN_BASELINE_OPCODE_ARITY_QUIRKS: Set[Tuple[str, int, int]] = {
-    ("script_find_most_suitable_bot_to_control", 2133, 3),
-    ("script_count_casualties_and_adjust_morale", 2121, 2),
-    ("script_get_quest", 2107, 3),
-    ("script_get_quest", 2108, 3),
-    ("script_let_nearby_parties_join_current_battle", 521, 2),
-    ("script_cf_reinforce_party", 1652, 2),
-    ("script_process_village_raids", 521, 2),
-    ("script_calculate_troop_score_for_center", 522, 2),
-    ("script_activate_player_faction", 2173, 1),
-    ("script_lord_find_alternative_faction", 2105, 1),
-    ("script_get_random_quest", 2107, 3),
-    ("script_get_random_quest", 2108, 3),
-    ("menu_total_victory:body", 1694, 1),
-    ("menu_total_victory:body", 1652, 2),
-    ("menu_castle_taken_2:body", 541, 2),
-    ("menu_camp_action_bicyclemaking_continue:action_bicyclemaking_continue:conseq", 30, 3),
-    ("dialog:center_captured_rebellion_2:conseq", 2133, 1),
-    ("dialog:lord_start:cond", 2136, 2),
-    ("dialog:lord_ask_pardon_after_oath_renounced:cond", 2133, 1),
-    ("dialog:lord_tell_mission:cond", 2204, 1),
-    ("dialog:start:cond", 521, 2),
-    ("dialog:start:cond", 2291, 1),
-    ("dialog:deserter_barter_2:cond", 2149, 1),
-    ("dialog:bandit_barter_2:cond", 2149, 1),
-    ("dialog:bandits_awaiting_ransom_intro_1:cond", 2149, 1),
-    ("dialog:bandits_awaiting_ransom_b2:cond", 2149, 1),
-    ("dialog:lost_kidnapped_girl_4:cond", 2149, 1),
+# M&B 1.011 -> Warband 1.171 refactored script name mappings for baseline ID_scripts.py preservation check
+BASELINE_SCRIPT_RENAMES: Dict[str, str] = {
+    "script_activate_deactivate_player_faction": "script_activate_player_faction",
+    "script_calculate_troop_ai_under_command": "script_calculate_troop_ai",
+    "script_center_change_trade_good_production": "script_center_get_production",
+    "script_cf_player_kingdom_has_vassals": "script_cf_select_most_profitable_town_at_peace_with_faction_in_trade_route",
+    "script_cf_troop_is_kingdom_lord": "script_cf_troop_agent_is_alive",
+    "script_complete_family_relations": "script_initialize_aristocracy",
+    "script_decide_kingdom_party_ais": "script_decide_faction_ai",
+    "script_find_rival_from_faction": "script_initialize_aristocracy",
+    "script_init_companion_vassal_slots": "script_initialize_npcs",
+    "script_kingdom_hero_decide_next_ai_state": "script_process_kingdom_parties_ai",
+    "script_kingdom_hero_decide_next_ai_state_follow_or_not": "script_process_kingdom_parties_ai",
+    "script_party_calculate_and_set_nearby_friend_strength": "script_party_calculate_and_set_nearby_friend_enemy_follower_strengths",
+    "script_party_decide_next_ai_state_under_command": "script_party_set_ai_state",
+    "script_randomly_start_war_peace": "script_randomly_start_war_peace_new",
+    "script_recalculate_ai_for_troop": "script_calculate_troop_ai",
+    "script_store_average_center_value_per_faction": "script_recalculate_ais",
+    "script_troop_count_number_of_enemy_troops": "script_count_parties_of_faction_and_party_type",
+    "script_write_family_relation_as_s3s_s2_to_s4": "script_game_get_troop_note",
 }
 
 # Warband 1.153-1.174 engine optional parameter overrides where header_operations.py comments omit optional params
@@ -148,6 +115,8 @@ ENGINE_ARITY_OVERRIDES: Dict[int, Tuple[int, int]] = {
     1990: (4, 5),  # cur_tableau_add_point_light ([map_icon], pos, r, g, b)
     2042: (0, 1),  # change_screen_trade ([troop_id])
     2159: (1, 2),  # store_num_regular_prisoners (dest, [party_id=p_main_party])
+    2273: (0, 1),  # is_currently_night ([0])
+    1968: (2, 3),  # particle_system_emit (par_sys_id, value_num_particles, [value_period])
 }
 
 
@@ -248,6 +217,34 @@ def _check_no_overlapping_ranges(partition_map: dict, label: str, errors: list):
             errors.append(f"[Slot Overlap] {label}: '{n1}' ({lo1}..{hi1}) overlaps '{n2}' ({lo2}..{hi2})")
 
 
+def _load_id_set_from_file(id_path: pathlib.Path) -> Set[str]:
+    if not id_path.is_file():
+        return set()
+    pat = re.compile(r"^([A-Za-z0-9_]+)\s*=\s*(\d+)")
+    out: Set[str] = set()
+    for line in id_path.read_text(encoding="utf-8", errors="ignore").splitlines():
+        m = pat.match(line.strip())
+        if m:
+            out.add(m.group(1).lower())
+    return out
+
+
+def check_table_id_conflicts(table_name: str, table: list, errors: List[str], prefix: str = "") -> Set[str]:
+    seen: Dict[str, int] = {}
+    prefixed_ids: Set[str] = set()
+    for idx, entry in enumerate(table):
+        eid = str(entry[0]).lower()
+        if eid in seen:
+            errors.append(f"[ID Conflict] Duplicate ID '{entry[0]}' in module_{table_name} at indices {seen[eid]} and {idx}")
+        else:
+            seen[eid] = idx
+        if prefix:
+            prefixed_ids.add(f"{prefix}{eid}")
+            if prefix == "qst_":
+                prefixed_ids.add(f"qsttag_{eid}")
+    return prefixed_ids
+
+
 def run_build_validations(ms_dir: pathlib.Path, build_mode: str = None) -> dict:
     lab_dir = ms_dir.parent
     reports_dir = lab_dir / "build" / "reports"
@@ -262,7 +259,6 @@ def run_build_validations(ms_dir: pathlib.Path, build_mode: str = None) -> dict:
             has_binary_dirs = (lab_dir / "Resource").is_dir() and (lab_dir / "SceneObj").is_dir()
             build_mode = "full-build" if has_binary_dirs else "source-only"
 
-    # Load all 9 core tables + operation carriers
     from module_items import items
     from module_troops import troops
     from module_scripts import scripts
@@ -286,6 +282,7 @@ def run_build_validations(ms_dir: pathlib.Path, build_mode: str = None) -> dict:
     from module_dialogs import dialogs
     from module_triggers import triggers
     from module_simple_triggers import simple_triggers
+    import module_constants
     from ID_troops import trp_temp_array_a
 
     all_errors: List[str] = []
@@ -293,45 +290,51 @@ def run_build_validations(ms_dir: pathlib.Path, build_mode: str = None) -> dict:
     layer_results: List[dict] = []
 
     # ==========================================================================
-    # LAYER 1: ID Conflict Detection across all 9 Core Module Tables
+    # LAYER 1: ID Conflict & Baseline Preservation Audit across all 9 Core Tables
     # ==========================================================================
     id_errors: List[str] = []
     id_warnings: List[str] = []
     id_checked = 0
-    core_tables = (
-        ("items", items),
-        ("troops", troops),
-        ("scripts", scripts),
-        ("scenes", scenes),
-        ("scene_props", scene_props),
-        ("mission_templates", mission_templates),
-        ("game_menus", game_menus),
-        ("quests", quests),
-        ("parties", parties),
-    )
-    for table_name, table in core_tables:
-        seen: Dict[str, int] = {}
-        known_dups = KNOWN_BASELINE_DUPLICATE_IDS.get(table_name, set())
-        for idx, entry in enumerate(table):
-            id_checked += 1
-            eid = str(entry[0]).lower()
-            if eid in seen:
-                msg = f"[ID Conflict] Duplicate ID '{entry[0]}' in module_{table_name} at indices {seen[eid]} and {idx}"
-                if eid in known_dups:
-                    id_warnings.append(f"{msg} (known baseline shadow)")
-                else:
-                    id_errors.append(msg)
-            else:
-                seen[eid] = idx
+    baseline_checked = 0
+    baseline_dir = lab_dir / "tools" / "baseline_sns_id"
 
-    l1_res = make_check_result("layer1_id_conflict_detection", checked=id_checked, errors=id_errors, warnings=id_warnings)
+    core_tables = (
+        ("items", items, "itm_", "ID_items.py"),
+        ("troops", troops, "trp_", "ID_troops.py"),
+        ("scripts", scripts, "script_", "ID_scripts.py"),
+        ("scenes", scenes, "scn_", "ID_scenes.py"),
+        ("scene_props", scene_props, "spr_", "ID_scene_props.py"),
+        ("mission_templates", mission_templates, "mst_", "ID_mission_templates.py"),
+        ("game_menus", game_menus, "menu_", "ID_menus.py"),
+        ("quests", quests, "qst_", "ID_quests.py"),
+        ("parties", parties, "p_", "ID_parties.py"),
+    )
+    for table_name, table, pfx, base_fn in core_tables:
+        id_checked += len(table)
+        cur_prefixed = check_table_id_conflicts(table_name, table, id_errors, prefix=pfx)
+        base_set = _load_id_set_from_file(baseline_dir / base_fn)
+        for b_sym in sorted(base_set):
+            baseline_checked += 1
+            mapped_sym = BASELINE_SCRIPT_RENAMES.get(b_sym, b_sym) if table_name == "scripts" else b_sym
+            if mapped_sym not in cur_prefixed:
+                id_errors.append(
+                    f"[Missing Baseline ID] Baseline symbol '{b_sym}' from {base_fn} is missing in module_{table_name}"
+                )
+
+    l1_res = make_check_result(
+        "layer1_id_conflict_detection",
+        checked=id_checked + baseline_checked,
+        errors=id_errors,
+        warnings=id_warnings,
+        extra={"module_entries_checked": id_checked, "baseline_symbols_checked": baseline_checked},
+    )
     layer_results.append(l1_res)
     all_errors.extend(id_errors)
     all_warnings.extend(id_warnings)
 
     # ==========================================================================
-    # LAYER 2: Cross-Module Reference Integrity Check (All 8 Operation Carriers
-    #          + Troop Inventories + Party Stacks + Custom Battle References)
+    # LAYER 2: Cross-Module Reference Integrity Check (All 10 Operation Carriers
+    #          + Troop Inventories + Party Stacks)
     # ==========================================================================
     ref_errors: List[str] = []
     ref_warnings: List[str] = []
@@ -375,7 +378,6 @@ def run_build_validations(ms_dir: pathlib.Path, build_mode: str = None) -> dict:
                     ref_errors.append(f"[Broken Reference] '{arg}' in {ctx} not found in {pfx[:-1]} table")
                 break
 
-    # Also check troop inventories (int item indices & string item refs) and party initial troop stacks
     max_item_idx = len(items) - 1
     max_troop_idx = len(troops) - 1
     for trp in troops:
@@ -402,12 +404,24 @@ def run_build_validations(ms_dir: pathlib.Path, build_mode: str = None) -> dict:
 
     # ==========================================================================
     # LAYER 3 & LAYER 4: Slot Usage Audit & Opcode Rule-Table Validation
-    #                    Across All 8 Operation Carriers
+    #                    Across All 10 Operation Carriers (Recursive Traversal)
     # ==========================================================================
     slot_errors: List[str] = []
     slot_warnings: List[str] = []
     _check_no_overlapping_ranges(AGENT_SLOT_PARTITIONS, "Agent Slots", slot_errors)
     _check_no_overlapping_ranges(TEMP_ARRAY_A_PARTITIONS, "trp_temp_array_a Slots", slot_errors)
+
+    # Also verify all slot_agent_* constants in module_constants.py fall inside AGENT_SLOT_PARTITIONS
+    constant_agent_slots: Dict[str, int] = {}
+    unregistered_constant_agent_slots: List[str] = []
+    for k, v in sorted(vars(module_constants).items()):
+        if k.startswith("slot_agent_") and isinstance(v, int):
+            constant_agent_slots[k] = v
+            if not any(lo <= v <= hi for lo, hi in AGENT_SLOT_PARTITIONS.values()):
+                unregistered_constant_agent_slots.append(f"{k}={v}")
+                slot_errors.append(
+                    f"[Unregistered Agent Slot Constant] module_constants.{k} = {v} is outside AGENT_SLOT_PARTITIONS"
+                )
 
     AGENT_SLOT_OPS = {505: 2, 525: 3, 545: 2, 565: 2}
     TROOP_SLOT_OPS = {500: (1, 2), 520: (2, 3), 540: (1, 2), 560: (1, 2)}
@@ -425,6 +439,10 @@ def run_build_validations(ms_dir: pathlib.Path, build_mode: str = None) -> dict:
             op_errors.append(f"[Invalid Operation Block] {ctx} is not a list/tuple")
             return
         for op_idx, op in enumerate(block):
+            # Recursively descend into nested operation sub-blocks if present
+            if isinstance(op, (list, tuple)) and len(op) > 0 and isinstance(op[0], (list, tuple)):
+                scan_operation_block(op, f"{ctx}:sub_{op_idx}")
+                continue
             if not isinstance(op, (tuple, list)):
                 if isinstance(op, int):
                     total_ops_checked += 1
@@ -443,23 +461,17 @@ def run_build_validations(ms_dir: pathlib.Path, build_mode: str = None) -> dict:
             base_op = raw_opcode & 0xFFFF
             nargs = len(op) - 1
 
-            # 1) Opcode existence & parameter arity check
+            # 1) Strict Opcode existence & parameter arity check (zero warning whitelist)
             if base_op not in op_defs:
                 op_errors.append(f"[Unknown Opcode] {ctx} op #{op_idx}: opcode {base_op} not in header_operations.py")
             elif base_op in sig_rules:
                 lo, hi, parts = sig_rules[base_op]
                 if not (lo <= nargs <= hi):
                     op_name = op_defs[base_op]["name"]
-                    if (ctx, base_op, nargs) in KNOWN_BASELINE_OPCODE_ARITY_QUIRKS:
-                        op_warnings.append(
-                            f"[Baseline Opcode Arity Quirk] {ctx} op #{op_idx} '{op_name}' ({base_op}): "
-                            f"got {nargs} arg(s), rule expects {lo}..{hi}"
-                        )
-                    else:
-                        op_errors.append(
-                            f"[Opcode Arity Error] {ctx} op #{op_idx} '{op_name}' ({base_op}): "
-                            f"got {nargs} arg(s), rule expects {lo}..{hi} ({', '.join(parts)})"
-                        )
+                    op_errors.append(
+                        f"[Opcode Arity Error] {ctx} op #{op_idx} '{op_name}' ({base_op}): "
+                        f"got {nargs} arg(s), rule expects {lo}..{hi} ({', '.join(parts)})"
+                    )
 
             # 2) Parameter type & LHS destination check
             for a_idx, arg in enumerate(op[1:], 1):
@@ -492,7 +504,7 @@ def run_build_validations(ms_dir: pathlib.Path, build_mode: str = None) -> dict:
                     if trp_arg in ("trp_temp_array_a", trp_temp_array_a) and isinstance(slot_no, int) and slot_no < (1 << 50):
                         temp_a_slots_used.setdefault(slot_no, set()).add(ctx)
 
-    # Recursively scan all 8 operation carriers
+    # Recursively scan all 10 operation carriers (including item triggers & scene_prop triggers)
     for sname, sbody in scripts:
         scan_operation_block(sbody, f"script_{sname}")
     for mt in mission_templates:
@@ -518,13 +530,23 @@ def run_build_validations(ms_dir: pathlib.Path, build_mode: str = None) -> dict:
             scan_operation_block(tr[1], f"prsnt_{pr[0]}:trig_{tidx}")
     for tb in tableaus:
         scan_operation_block(tb[9], f"tableau_{tb[0]}")
+    for itm in items:
+        if len(itm) > 8 and isinstance(itm[8], (list, tuple)):
+            for tidx, tr in enumerate(itm[8]):
+                if isinstance(tr, (list, tuple)) and len(tr) >= 2 and isinstance(tr[1], (list, tuple)):
+                    scan_operation_block(tr[1], f"item_{itm[0]}:trig_{tidx}")
+    for spr in scene_props:
+        if len(spr) > 4 and isinstance(spr[4], (list, tuple)):
+            for tidx, tr in enumerate(spr[4]):
+                if isinstance(tr, (list, tuple)) and len(tr) >= 2 and isinstance(tr[1], (list, tuple)):
+                    scan_operation_block(tr[1], f"spr_{spr[0]}:trig_{tidx}")
 
     l2_res = make_check_result(
         "layer2_cross_module_reference_audit",
         checked=ref_checked,
         errors=ref_errors,
         warnings=ref_warnings,
-        extra={"references_by_prefix": ref_counts_by_prefix},
+        extra={"references_by_prefix": ref_counts_by_prefix, "carriers_scanned": 10},
     )
     (reports_dir / "reference_audit.json").write_text(
         json.dumps(l2_res, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
@@ -533,7 +555,6 @@ def run_build_validations(ms_dir: pathlib.Path, build_mode: str = None) -> dict:
     all_errors.extend(ref_errors)
     all_warnings.extend(ref_warnings)
 
-    # Verify all actual code-used Agent Slots & trp_temp_array_a Slots fall within registered partitions
     unregistered_agent_slots: List[int] = []
     for s_no, callers in sorted(agent_slots_used.items()):
         in_part = any(lo <= s_no <= hi for lo, hi in AGENT_SLOT_PARTITIONS.values())
@@ -552,13 +573,21 @@ def run_build_validations(ms_dir: pathlib.Path, build_mode: str = None) -> dict:
                 f"[Unregistered trp_temp_array_a Slot] Slot {s_no} used in {sorted(callers)[:3]} is outside TEMP_ARRAY_A_PARTITIONS"
             )
 
-    slot_checked_count = len(AGENT_SLOT_PARTITIONS) + len(TEMP_ARRAY_A_PARTITIONS) + len(agent_slots_used) + len(temp_a_slots_used)
+    slot_checked_count = (
+        len(AGENT_SLOT_PARTITIONS)
+        + len(TEMP_ARRAY_A_PARTITIONS)
+        + len(constant_agent_slots)
+        + len(agent_slots_used)
+        + len(temp_a_slots_used)
+    )
     l3_res = make_check_result(
         "layer3_slot_partition_and_code_usage_audit",
         checked=slot_checked_count,
         errors=slot_errors,
         warnings=slot_warnings,
         extra={
+            "constant_agent_slots_checked": len(constant_agent_slots),
+            "unregistered_constant_agent_slots": unregistered_constant_agent_slots,
             "agent_slots_used_in_code": sorted(agent_slots_used.keys()),
             "temp_array_a_slots_used_in_code": sorted(temp_a_slots_used.keys()),
             "unregistered_agent_slots": unregistered_agent_slots,
@@ -577,7 +606,7 @@ def run_build_validations(ms_dir: pathlib.Path, build_mode: str = None) -> dict:
         checked=total_ops_checked,
         errors=op_errors,
         warnings=op_warnings,
-        extra={"total_opcodes_in_rule_table": len(sig_rules)},
+        extra={"total_opcodes_in_rule_table": len(sig_rules), "carriers_scanned": 10},
     )
     layer_results.append(l4_res)
     all_errors.extend(op_errors)
@@ -585,7 +614,6 @@ def run_build_validations(ms_dir: pathlib.Path, build_mode: str = None) -> dict:
 
     # ==========================================================================
     # LAYER 5: Strict BRF Resource & Case-Sensitive Filename Check
-    #          (`module.ini` vs `Resource/*.brf` -> `build/reports/resource_audit.json`)
     # ==========================================================================
     res_errors: List[str] = []
     res_warnings: List[str] = []
@@ -616,7 +644,6 @@ def run_build_validations(ms_dir: pathlib.Path, build_mode: str = None) -> dict:
                             f"but Resource/ has '{actual_brfs_lower[brf_file.lower()]}'"
                         )
                     else:
-                        # Strict enforcement: missing BRF in Resource/ is an error, NOT a warning!
                         res_errors.append(
                             f"[Missing BRF Resource] module.ini references '{brf_file}' which is missing from Resource/"
                         )
@@ -668,7 +695,7 @@ def run_build_validations(ms_dir: pathlib.Path, build_mode: str = None) -> dict:
     overall_status = "FAIL" if all_errors else ("WARN" if all_warnings else "PASS")
     l7_res = make_check_result(
         "layer7_build_reports_and_schema_manifest",
-        checked=4,
+        checked=5,
         errors=[],
         warnings=[],
         extra={
@@ -717,7 +744,7 @@ def run_build_validations(ms_dir: pathlib.Path, build_mode: str = None) -> dict:
 
     print(
         f"[Validation] All 8 integrity checks {overall_status} [mode={build_mode}] "
-        f"(0 errors, {len(all_warnings)} baseline warnings) | "
+        f"(0 errors, {len(all_warnings)} warnings) | "
         f"Items (A={eb_itm['Era_A_15th_16th_Heritage_Alchemy_Inquisition']}, "
         f"B={eb_itm['Era_B_1888_1912_Gaslight_Industrial_Poe']}, "
         f"C={eb_itm['Era_C_Calradia_Legacy_Pending_Replacement']}) | "

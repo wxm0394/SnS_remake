@@ -1,3 +1,4 @@
+from pathlib import Path
 #!/usr/bin/env python3
 """
 Permanent fix for two regressed visual bugs in SnS_remake:
@@ -29,7 +30,7 @@ import sys
 import tempfile
 from PIL import Image, ImageDraw
 
-GAME_DIR = pathlib.Path("/home/wxm/GOG Games/Mount Blade Warband/game")
+GAME_DIR = pathlib.Path(str(Path(__file__).resolve().parent.parent.parent.parent))
 MOD_DIR = GAME_DIR / "Modules" / "SnS_remake"
 LAD_DIR = GAME_DIR / "Modules" / "V2.946完整安装解压Light and Darkness - Specials intaller0.127_2.946"
 RES_DIR = MOD_DIR / "Resource"

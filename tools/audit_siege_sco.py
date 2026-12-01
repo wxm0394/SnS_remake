@@ -8,24 +8,23 @@ Hardened .sco Binary Verification & Repair Pipeline:
      - Tracks `corrupt_files`, `parse_errors`, and `unverified_objects` explicitly.
      - Fails with exit code 1 if any `.sco` file is truncated (`len(raw) < 12`) or fails binary
        parsing/re-verification.
-  2. Unverified ID Detection (`UNVERIFIED`):
-     - If an object's symbolic name (`sname`) does not match `ID_scene_props.py` / `ID_items.py`
-       and is not mapped by an explicit alias rule (`EXPLICIT_RESOURCE_ALIAS_MAP`), even if its
-       numeric `sid` happens to fall within `0..max_id`, it is logged as `UNVERIFIED` in the
-       audit report rather than silently assumed valid.
+  2. Exact Symbol Lookup First + Explicit Legacy Alias Table (`EXPLICIT_RESOURCE_ALIAS_MAP`):
+     - Looks up `norm.lower()` directly in `ID_scene_props.py` / `ID_items.py` first so valid
+       props (such as `spr_portcullis`) are never shadowed by alias rules.
+     - Maps legacy M&B 0.808 / 1.011 placed-item and prop names via `EXPLICIT_RESOURCE_ALIAS_MAP`.
+     - Any remaining unmapped symbol is logged as `UNVERIFIED` in the audit report.
   3. Consistent 4-Case `EP 10` Siege Breach Hold-Point Repair Rule:
      - Case 1 (`EP 10` missing): auto-creates `EP 10` at the reference wall walkway (`EP 11` / median `EP 40..47`).
      - Case 2 (`EP 10` on inner courtyard ground, i.e. `z10 < rz - 1.8m`): snaps `EP 10` up to the wall walkway height `rz`.
      - Case 3 (`EP 10` erroneously snapped onto highest watchtower roof, i.e. `z10 > rz + 1.5m` and matching `max_tower`): restores `EP 10` to `(rx, ry, rz)`.
      - Case 4 (`EP 10` already at normal wall walkway height `rz - 1.8m <= z10 <= rz + 1.5m`): preserves original `(x10, y10, z10)` untouched.
-  4. Safe In-Memory Re-Parse Verification, `--dry-run`, & Atomic File Replacement:
+  4. Safe In-Memory Re-Parse Verification, `.bak` Backup, `--dry-run`, & Atomic File Replacement:
      - Repacks modified `.sco` bytes in memory, re-parses the new buffer, and verifies object
-       count, IDs, entry points, and trailing AI-mesh/ground-paint bytes before writing to a
-       `.sco.tmp` sibling and calling `os.replace()` atomically.
+       count, IDs, entry points, and trailing AI-mesh/ground-paint bytes before creating a `.bak`
+       backup, writing to a `.sco.tmp` sibling, and calling `os.replace()` atomically.
 """
 
 import argparse
-import hashlib
 import json
 import os
 import pathlib
@@ -33,7 +32,7 @@ import re
 import shutil
 import struct
 import sys
-from typing import Dict, List, Optional, Tuple
+from typing import Dict, List, Tuple
 
 
 def detect_lab_dir() -> pathlib.Path:
@@ -52,7 +51,19 @@ def detect_lab_dir() -> pathlib.Path:
 
 EXPLICIT_RESOURCE_ALIAS_MAP: Dict[str, str] = {
     "spr_catapult_destructible": "spr_catapult",
-    "spr_portcullis": "spr_gate_iron",
+    "itm_arming_sword": "itm_sword_medieval_a",
+    "itm_sword": "itm_sword_medieval_a",
+    "itm_broadsword": "itm_sword_medieval_b",
+    "itm_bastard_sword": "itm_bastard_sword_a",
+    "itm_khergit_sword": "itm_sword_khergit_1",
+    "itm_double_axe": "itm_battle_axe",
+    "itm_one_handed_war_axe": "itm_one_handed_war_axe_a",
+    "itm_battle_shield": "itm_tab_shield_heater_c",
+    "itm_round_shield": "itm_tab_shield_round_c",
+    "itm_shield_round_e": "itm_tab_shield_round_e",
+    "itm_kite_shield_": "itm_tab_shield_kite_b",
+    "itm_kite_shield": "itm_tab_shield_kite_b",
+    "itm_large_shield": "itm_tab_shield_kite_c",
 }
 
 
@@ -148,12 +159,13 @@ def verify_and_atomic_write_sco(
     clean_objs: list,
     tail: bytes,
     dry_run: bool = False,
+    create_backup: bool = True,
 ) -> bytes:
     """
     1. Generates new .sco binary buffer in memory.
     2. Re-parses the generated buffer in memory.
     3. Validates object count, IDs, entry points, and trailing AI-mesh/terrain structure.
-    4. If not dry_run, writes to temporary file and performs atomic os.replace().
+    4. If not dry_run, creates a `.bak` backup copy, writes to `.sco.tmp`, and performs atomic os.replace().
     """
     new_bytes = pack_sco_bytes(magic, ver, clean_objs, tail)
     rm, rver, rnobj, robjs, rtail = parse_sco_bytes(new_bytes)
@@ -168,8 +180,16 @@ def verify_and_atomic_write_sco(
 
     if not dry_run:
         tmp_path = sco_path.with_suffix(sco_path.suffix + ".tmp")
-        tmp_path.write_bytes(new_bytes)
-        os.replace(tmp_path, sco_path)
+        bak_path = sco_path.with_suffix(sco_path.suffix + ".bak")
+        try:
+            if create_backup and sco_path.is_file():
+                shutil.copy2(sco_path, bak_path)
+            tmp_path.write_bytes(new_bytes)
+            os.replace(tmp_path, sco_path)
+        except Exception:
+            if tmp_path.exists():
+                tmp_path.unlink(missing_ok=True)
+            raise
     return new_bytes
 
 
@@ -219,12 +239,10 @@ def repair_siege_entry_points_in_objs(objs: list) -> Tuple[list, int, str]:
         action = "CREATED_MISSING_EP10"
     else:
         x10, y10, z10 = get_origin(ep_map[10][2])
-        # Case 2: EP 10 is on the inner courtyard ground (> 1.8m below the wall walkway height rz)
         if z10 < rz - 1.80:
             ep_map[10][2] = set_origin(ep_map[10][2], rx, ry, rz)
             repairs += 1
             action = "REPAIRED_COURTYARD_GROUND_EP10"
-        # Case 3: EP 10 was erroneously placed on a high watchtower roof (> 1.5m above wall walkway)
         elif z10 > rz + 1.50 and (
             (abs(x10 - tx) < 0.25 and abs(y10 - ty) < 0.25 and abs(z10 - tz) < 0.25) or z10 > rz + 2.50
         ):
@@ -232,10 +250,8 @@ def repair_siege_entry_points_in_objs(objs: list) -> Tuple[list, int, str]:
             repairs += 1
             action = "REPAIRED_HIGH_TOWER_EP10"
         else:
-            # Case 4: EP 10 is already at normal wall walkway elevation -> preserve original position
             action = "PRESERVED_NORMAL"
 
-    # Ensure all 8 battlement archer entry points EP 40..47 exist
     for ep_idx in range(40, 48):
         if ep_idx not in ep_map:
             offset_x = (ep_idx - 43) * 1.8
@@ -302,7 +318,6 @@ def audit_and_repair_all_scos(
         print("[SCO Auditor] status=SKIP (SceneObj/ directory not present in source-only checkout)", flush=True)
         return res
 
-    # Copy any missing Native quick_battle .sco files if Native is sibling module
     native_sco_dir = lab_dir.parent / "Native" / "SceneObj"
     if not dry_run and native_sco_dir.is_dir():
         for sname in CUSTOM_BATTLE_18_SCENES:
@@ -346,8 +361,11 @@ def audit_and_repair_all_scos(
                 norm = sname.strip()
                 if not norm.lower().startswith("spr_"):
                     norm = "spr_" + norm
-                mapped_key = EXPLICIT_RESOURCE_ALIAS_MAP.get(norm.lower(), norm.lower())
-                hit = props_lower.get(mapped_key)
+                low_key = norm.lower()
+                # Check direct symbol match FIRST before consulting alias map
+                hit = props_lower.get(low_key)
+                if hit is None and low_key in EXPLICIT_RESOURCE_ALIAS_MAP:
+                    hit = props_lower.get(EXPLICIT_RESOURCE_ALIAS_MAP[low_key].lower())
                 if hit is not None:
                     true_name, true_idx = hit
                     expected_sname = true_name if ver > 3 else (true_name[4:] if true_name.startswith("spr_") else true_name)
@@ -380,8 +398,10 @@ def audit_and_repair_all_scos(
                 norm = sname.strip()
                 if not norm.lower().startswith("itm_"):
                     norm = "itm_" + norm
-                mapped_key = EXPLICIT_RESOURCE_ALIAS_MAP.get(norm.lower(), norm.lower())
-                hit = items_lower.get(mapped_key)
+                low_key = norm.lower()
+                hit = items_lower.get(low_key)
+                if hit is None and low_key in EXPLICIT_RESOURCE_ALIAS_MAP:
+                    hit = items_lower.get(EXPLICIT_RESOURCE_ALIAS_MAP[low_key].lower())
                 if hit is not None:
                     true_name, true_idx = hit
                     expected_sname = true_name if ver > 3 else (true_name[4:] if true_name.startswith("itm_") else true_name)
@@ -413,7 +433,6 @@ def audit_and_repair_all_scos(
             else:
                 clean_objs.append(obj)
 
-        # Siege Entry Point Audit & Repair for the 4 Custom Battle Siege scenes
         if sco_path.name in SIEGE_SCO_NAMES:
             native_ref = native_sco_dir / sco_path.name
             if native_ref.is_file():

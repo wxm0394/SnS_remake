@@ -1,3 +1,4 @@
+from pathlib import Path
 #!/usr/bin/env python3
 """
 Phase 1 (K3 Fac_Kingdom_3): Pack Weird-West & Ironclad Marshal assets for SnS_remake.
@@ -26,16 +27,16 @@ import tempfile
 import zipfile
 
 LAB_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-BW_ZIP = "/agent_data/download/Barbed_Wire.1.zip"
-M1860_DIR = "/home/wxm/GOG Games/Mount Blade Warband/game/Modules/1860s Old America 1.5"
-MVE_DIR = "/home/wxm/GOG Games/Mount Blade Warband/game/Modules/Victorian Era 0.7"
-MWOV_DIR = "/home/wxm/GOG Games/Mount Blade Warband/game/Modules/World of Vasnar"
+BW_ZIP = "${GAME_ROOT:-.}/download/Barbed_Wire.1.zip"
+M1860_DIR = str(Path(__file__).resolve().parent.parent.parent.parent) + "/Modules/1860s Old America 1.5"
+MVE_DIR = str(Path(__file__).resolve().parent.parent.parent.parent) + "/Modules/Victorian Era 0.7"
+MWOV_DIR = str(Path(__file__).resolve().parent.parent.parent.parent) + "/Modules/World of Vasnar"
 MS_DIR = os.path.join(LAB_DIR, "module_system")
 RES_DIR = os.path.join(LAB_DIR, "Resource")
 TEX_DIR = os.path.join(LAB_DIR, "Textures")
 
 sys.path.insert(0, os.path.join(LAB_DIR, "tools"))
-sys.path.insert(0, "/home/wxm/Downloads")
+sys.path.insert(0, str(Path.home() / "Downloads"))
 
 import pack_acw_ports as acw
 import pack_vaegir_whiteguard_gear as vwg

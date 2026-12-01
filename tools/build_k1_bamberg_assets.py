@@ -1,3 +1,4 @@
+from pathlib import Path
 #!/usr/bin/env python3
 """
 Build & pack K1 City 3: Bamberg (town_16 / 班贝格) dedicated landmarks:
@@ -28,7 +29,7 @@ import sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
-GAME_DIR = pathlib.Path("/home/wxm/GOG Games/Mount Blade Warband/game")
+GAME_DIR = pathlib.Path(str(Path(__file__).resolve().parent.parent.parent.parent))
 MODS_DIR = GAME_DIR / "Modules"
 LAB_DIR = MODS_DIR / "SnS_remake"
 RES_DIR = LAB_DIR / "Resource"

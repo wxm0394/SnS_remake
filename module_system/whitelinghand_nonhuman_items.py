@@ -1,5 +1,5 @@
 # Auto-generated Whitelinghand 2.3 non-human gear items
-# Imported from /home/wxm/GOG Games/Mount Blade Warband/game/Modules/Whitelinghand 2.3
+# Imported from ${HOME}/GOG Games/Mount Blade Warband/game/Modules/Whitelinghand 2.3
 
 from header_items import *
 from header_operations import *

@@ -1,12 +1,13 @@
+from pathlib import Path
 import os
 
 import math, os, sys, subprocess
 import bpy
 
-sys.path.insert(0, "/home/wxm/Downloads")
+sys.path.insert(0, str(Path.home() / "Downloads"))
 import blender_warband_sco as bws
 
-GAME = "/home/wxm/GOG Games/Mount Blade Warband/game"
+GAME = str(Path(__file__).resolve().parent.parent.parent.parent)
 LAB  = GAME + "/Modules/SnS_remake"
 OUT_DIR = "/tmp/batch1_qa_tiles"
 os.makedirs(OUT_DIR, exist_ok=True)

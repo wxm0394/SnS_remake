@@ -49,7 +49,7 @@ exec "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/build.sh" "$@"
 
 
 def step3_refactor_tools_and_comments() -> None:
-    hardcoded_str = "/home/wxm/GOG Games/Mount Blade Warband/game/Modules/SnS_Gothic_Lab"
+    hardcoded_str = str(Path(__file__).resolve().parent.parent.parent.parent) + "/Modules/SnS_Gothic_Lab"
     changed = 0
     failed_syntax = []
 
@@ -61,18 +61,18 @@ def step3_refactor_tools_and_comments() -> None:
             continue
         txt = orig
 
-        # 1. Replace `Path("/home/wxm/.../SnS_Gothic_Lab")` -> `Path(__file__).resolve().parent.parent`
+        # 1. Replace `Path("${HOME}/.../SnS_Gothic_Lab")` -> `Path(__file__).resolve().parent.parent`
         txt = txt.replace(f'Path("{hardcoded_str}")', 'Path(__file__).resolve().parent.parent')
         txt = txt.replace(f"Path('{hardcoded_str}')", 'Path(__file__).resolve().parent.parent')
 
-        # 2. Replace `Path("/home/wxm/.../SnS_Gothic_Lab/<subpath>")` -> `(Path(__file__).resolve().parent.parent / "<subpath>")`
+        # 2. Replace `Path("${HOME}/.../SnS_Gothic_Lab/<subpath>")` -> `(Path(__file__).resolve().parent.parent / "<subpath>")`
         txt = re.sub(
             r'Path\(\s*["\']' + re.escape(hardcoded_str) + r'/([^"\']+)["\']\s*\)',
             r'(Path(__file__).resolve().parent.parent / "\1")',
             txt,
         )
 
-        # 3. Replace string literal `"/home/wxm/.../SnS_Gothic_Lab"` -> `str(Path(__file__).resolve().parent.parent)`
+        # 3. Replace string literal `"${HOME}/.../SnS_Gothic_Lab"` -> `str(Path(__file__).resolve().parent.parent)`
         #    or if Path isn't imported, use os.path! Check whether `from pathlib import Path` is in file.
         has_pathlib = ("from pathlib import" in txt and "Path" in txt) or "import pathlib" in txt
         root_str_expr = (
@@ -84,10 +84,10 @@ def step3_refactor_tools_and_comments() -> None:
         if not has_pathlib and hardcoded_str in txt and "import os" not in txt:
             txt = "import os\n" + txt
 
-        # Replace bare `"/home/wxm/.../SnS_Gothic_Lab"`
+        # Replace bare `"${HOME}/.../SnS_Gothic_Lab"`
         txt = txt.replace(f'"{hardcoded_str}"', root_str_expr)
         txt = txt.replace(f"'{hardcoded_str}'", root_str_expr)
-        # Replace `"/home/wxm/.../SnS_Gothic_Lab/<subpath>"`
+        # Replace `"${HOME}/.../SnS_Gothic_Lab/<subpath>"`
         txt = re.sub(
             r'["\']' + re.escape(hardcoded_str) + r'/([^"\']+)["\']',
             lambda m: f'os.path.join({root_str_expr}, "{m.group(1)}")' if not has_pathlib else f'str(Path(__file__).resolve().parent.parent / "{m.group(1)}")',

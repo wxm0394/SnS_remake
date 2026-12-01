@@ -1,3 +1,4 @@
+from pathlib import Path
 #!/usr/bin/env python3
 """
 Aidenn v5.1 Polish & Asset Salvage Pipeline for SnS_remake:
@@ -21,7 +22,7 @@ import sys
 import wave
 from PIL import Image, ImageEnhance
 
-GAME_DIR = pathlib.Path("/home/wxm/GOG Games/Mount Blade Warband/game")
+GAME_DIR = pathlib.Path(str(Path(__file__).resolve().parent.parent.parent.parent))
 LAB_DIR = GAME_DIR / "Modules" / "SnS_remake"
 DAC_DIR = GAME_DIR / "Modules" / "[TEST] Deeds of Arms and Chivalry 21 March.7z"
 MS_DIR = LAB_DIR / "module_system"
@@ -31,7 +32,7 @@ TEX_DIR = LAB_DIR / "Textures"
 SOUNDS_DIR = LAB_DIR / "Sounds"
 CNS_DIR = LAB_DIR / "languages" / "cns"
 
-sys.path.insert(0, "/home/wxm/Downloads")
+sys.path.insert(0, str(Path.home() / "Downloads"))
 sys.path.insert(0, str(TOOLS_DIR))
 import blender_warband_sco as bws
 from pack_innsmouth_gear import build_brf, pack_tag, scan_brf_file

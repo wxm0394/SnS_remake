@@ -1,32 +1,38 @@
-# SnS_remake (Solid & Shade Remake for Mount & Blade: Warband 1.174)
+# SnS_remake — Solid & Shade Total Conversion (1888–1912 Gothic Industrial & Occult Overhaul)
 
-Linux-safe Warband 1.174 total conversion combining the complete **Solid & Shade** occult/necromancy campaign, storylines, special NPCs, rituals, hidden realms, and 80-track dark soundtrack with a six-faction Gothic-Industrial-Weird-West military, scene, and 92-commodity economy overhaul.
+## 1. Modular Architecture (`module_system/`)
+- **`core/`**:
+  - `shared_constants.py`: Unified non-overlapping slot partitions (`AGENT_SLOT_PARTITIONS` covering slots `0..99` and `TEMP_ARRAY_A_PARTITIONS` covering slots `0..795`).
+  - `global_variables.py`: Categorized global variable declarations for Custom Battle, 7 Occult Systems, Siege AI, and AVFX.
+  - `initialization.py`: Campaign bootstrap & troop-group initialization scripts (`sns_game_start_init_groups`, `sns_game_start_hook`, `sns_initialize_npcs`, `sns_spawn_bandits`).
+  - `provenance_registry.py`: 3-Layer Worldbuilding Era (`Era A`, `Era B`, `Era C`) & Technology Provenance classifier (`EXPLICIT`, `INFERRED`, `UNRESOLVED`) across all 3,499 items and 1,330 troops.
+  - `validation.py`: Zero-warning 8-layer static, semantic, and resource validator across all 9 core tables and all 10 operation carriers.
+- **`systems/`**:
+  - `systems/occult/`:
+    - `necromancy/`: Four-School Homeland & Regional Bandit Corpse Conversion (`trp_undead1`, `trp_burned1`, `trp_preserved1`, `trp_putrid1`) and Master Anchor Backlash (`mission_templates.py`, `scripts.py`, `triggers.py`, `dialogs.py`).
+    - `blood_alchemy.py`: Reagent checks (`sns_mt_check_reagent_materials`, `sns_mt_check_salt_present`, `sns_mt_check_silver_present`) and `sns_tactics_4_5_on_agent_hit` (Silver/Ghostwood damage amplification & Vampire/Werewolf/Abomination regeneration lock).
+    - `plague.py`: Agent Sanity initialization (`sns_tactics_3_init_sanity`) and Tiered, Casualty-Gated, Trickle-Rout Dread Sanity Aura (`sns_tactics_3_sanity_and_holy_aura_tick`).
+    - `rituals.py`: Dark Fate fallen-hero rituals, Cauldron summons, and hurricane/hiraeth atmosphere (`RITUAL_SCRIPTS`).
+  - `systems/ai/`:
+    - `formations.py`: Formations v5 field-battle bridge with strict siege isolation (`$g_siege_battle_active`).
+    - `morale.py`: Full 1,398-line Tiered, Casualty-Gated, Trickle-Rout Morale & Siege Defender AI (`tld_morale_scripts`, `tld_morale_triggers`).
+  - `systems/economy/`:
+    - `goods.py`: Industrial & occult item tooltip classifier (`sns_game_get_item_extra_text`).
+    - `trade.py`: Tavern travelers, minstrels, booksellers, and loot calculation (`ECONOMY_TRADE_SCRIPTS`).
+    - `production.py`: 1888–1912 calendar formatter and town walker overrides (`ECONOMY_PRODUCTION_SCRIPTS`).
+  - `systems/military/`:
+    - `k1_inquisition.py` .. `k6_veil.py`: Six-faction military doctrines, court quests, K4 Whaler Steam Overdrive (`sns_tactics_1_4_5_unified_1s_tick`), K5 Galvanic Staggered Volley (`sns_tactics_6_staggered_volley_tick`), and K6 Flare/Smoke projectile triggers.
+- **`assembly/compile_modules.py`**:
+  - Coordinates modular script and mission-template assembly in canonical Warband `ID_*.py` order and runs the 8-layer `core.validation` gate.
 
-## Key Features (`v2.0-sns-merged`)
-- **Complete Solid & Shade Campaign & Occult Systems (`SnS_ModuleSystem` `94ac77a` full port)**:
-  - Full occult character creation (omens, birthdays, gravedigger/executioner/butcher/mummer/blind/convict/futurist backgrounds), 8-moonphase calendar (Friday, Oct 13, 1313/1413), necromancy, blood alchemy, cauldron rituals, bard songs, familiars, masks, tarot/ouija, corpse decay, plague progression, and 1,140+ event/camp/occult menus.
-  - All 34 companions (`npc1..npc34`), 27 secret treasure chests (`bonus_chest_1..27`), 21 K6 Veil undead lords (`knight_6_1..21`), 15+ hidden realms & quests (Usherwood, Barter Town, Ivory Temple, Homestead/Hiraeth, Nightmare & Fairy Realms, Whalebelly, Graeae/Izanagi duels, Old Zendar, Four Ways Inn, Old Salt Mine), and 1,732 ported SnS dialogs.
-  - Full Option-A 80-track Solid & Shade soundtrack + 63 occult SFX + `prsnt_hp_hud`, `prsnt_blindness`, and `prsnt_game_escape`.
-  - Warband 1.174 strategic AI + `formations_v5` tactical AI (zero slot collisions) + K6 Veil hooks.
-- **Six-Faction Military Overhaul & Aidenn 92-Goods Economy**:
-  - **K1 (Inquisition / Steam-Arc)**: Girandoni M1780 Repeating Air Rifle (with pneumatic cylinder assembly), sonic/arc specialist troops, Fort Lasalle Napoleonic fortress with tethered observation balloons, Herrerian Toledo/Itras/Bamberg architecture.
-  - **K2 (Tsarist White-Guard / Armored Diesel)**: Half-Diesel armored mounts, 1812 Russian `ranets` knapsacks, flamethrower & siege units.
-  - **K3 (Weird-West Clockwork Marshals)**: Ghost-Town Marshal Brass Gatling Repeater, clockwork mounts, frontier towns & gunfighters.
-  - **K4 (Innsmouth Abyssal Whalers)**: Whaling Guild capital with flensed sperm whale dockyard centerpiece, harpoon/abyssal infantry.
-  - **K5 (Gothic Inquisition / Plague Order)**: Witch-hunter & inquisitorial troops, burning torches, flamethrowers, plague orders.
-  - **K6 (The Veil / Solid & Shade Undead)**: 21 undead lords, Necropolis (`town_19`), occult arenas, and all Solid & Shade undead/cultist factions.
-- **Automated Scene & `.sco` Pipelines**: SRML, WSC strongholds, Barbed Wire ports, Burgundian castles, and 86 Solid & Shade K6/Otherworld `.sco` scenes built cleanly via `build.sh`.
-
-## Build
+## 2. Build & Verification Commands
 ```bash
+# Single-process compilation + 8-layer zero-warning validation + incremental scene manifest & .sco audit
 bash build.sh
+
+# Run the automated unit test suite
+pytest -v tests/test_sns_validation_and_sco.py
+
+# Dry-run or full .sco binary scene audit across all 668 scenes
+python3 tools/audit_siege_sco.py --all --dry-run
 ```
-(`build_lab.sh` is retained as a forwarding alias to `build.sh`.)
-
-## Credits & Attribution
-- **Solid & Shade** original mod by **N0ught** (rebuilt module system baseline: `SnS_ModuleSystem`).
-- **Formations AI v5** by **Motomataru**.
-- External community assets integrated for K1–K5 military & scene overhauls (SRML, WSC, Barbed Wire, 1860s Old America, ACW Revived, TLD, PoP, 1812 Russian Campaign, Burgundian/Kangxi architecture).
-
-## Binary Assets
-Heavy binary folders (`Resource/`, `Textures/`, `SceneObj/`, `Sounds/`, `Music/`) are excluded from Git and verified locally with Linux exact-case & DDS mipmap safety audits.

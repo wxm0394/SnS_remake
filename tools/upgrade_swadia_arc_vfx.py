@@ -1,3 +1,4 @@
+from pathlib import Path
 #!/usr/bin/env python3
 """
 Upgrade Swadia (Gaslight Collegium & Electrical Syndicate) electric-arc VFX
@@ -16,17 +17,17 @@ import tempfile
 import numpy as np
 from PIL import Image, ImageDraw
 
-GAME_DIR = "/home/wxm/GOG Games/Mount Blade Warband/game"
+GAME_DIR = str(Path(__file__).resolve().parent.parent.parent.parent)
 LAB_DIR = os.path.join(GAME_DIR, "Modules", "SnS_remake")
-SMC_DIR = "/agent_data/GOG Games/Mount Blade Warband/game/Modules/Skilled Magic Calradia"
+SMC_DIR = str(Path(__file__).resolve().parent.parent.parent.parent) + "/Modules/Skilled Magic Calradia"
 TEX_DIR = os.path.join(LAB_DIR, "Textures")
 MAT_BRF = os.path.join(LAB_DIR, "Resource", "swadia_electro_mounts_mat.brf")
 GEO_BRF = os.path.join(LAB_DIR, "Resource", "swadia_electro_mounts_geo.brf")
 PSYS_PY = os.path.join(LAB_DIR, "module_system", "module_particle_systems.py")
 ITEMS_PY = os.path.join(LAB_DIR, "module_system", "swadia_electro_mounts_items.py")
-SCRATCH_PREVIEW = "/home/wxm/.gemini/antigravity/brain/bd205a2a-4507-45aa-b018-901a2066a38e/scratch/swadia_arc_vfx_preview.png"
+SCRATCH_PREVIEW = str(Path(__file__).resolve().parent.parent / "build" / "qa") + "/scratch/swadia_arc_vfx_preview.png"
 
-sys.path.insert(0, "/home/wxm/Downloads")
+sys.path.insert(0, str(Path.home() / "Downloads"))
 sys.path.insert(0, os.path.join(LAB_DIR, "tools"))
 import blender_warband_sco as bws
 from pack_acw_ports import build_brf, pack_tag, scan_brf_file

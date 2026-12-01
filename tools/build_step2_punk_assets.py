@@ -1,3 +1,4 @@
+from pathlib import Path
 #!/usr/bin/env python3
 """
 Step 1 (v2 Punk Overhaul):
@@ -25,11 +26,11 @@ import sys
 
 from PIL import Image, ImageDraw
 
-sys.path.insert(0, "/home/wxm/Downloads")
+sys.path.insert(0, str(Path.home() / "Downloads"))
 import blender_warband_sco as bws
 from hd_gear_helper import build_hd_gear_cluster_raw
 
-GAME_DIR = pathlib.Path("/home/wxm/GOG Games/Mount Blade Warband/game")
+GAME_DIR = pathlib.Path(str(Path(__file__).resolve().parent.parent.parent.parent))
 MODS_DIR = GAME_DIR / "Modules"
 LAB_DIR = MODS_DIR / "SnS_remake"
 RES_DIR = LAB_DIR / "Resource"

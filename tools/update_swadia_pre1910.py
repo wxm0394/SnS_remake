@@ -1,3 +1,4 @@
+from pathlib import Path
 #!/usr/bin/env python3
 """
 Replace post-1910 / sci-fi Swadia weapons & modern tactical gear with
@@ -18,11 +19,11 @@ import shutil
 import struct
 import sys
 
-GAME_DIR = "/agent_data/GOG Games/Mount Blade Warband/game"
+GAME_DIR = str(Path(__file__).resolve().parent.parent.parent.parent)
 LAB_DIR = os.path.join(GAME_DIR, "Modules", "SnS_remake")
 BW_DIR = os.path.join(GAME_DIR, "Modules", "Barbed Wire")
 
-sys.path.insert(0, "/home/wxm/Downloads")
+sys.path.insert(0, str(Path.home() / "Downloads"))
 sys.path.insert(0, os.path.join(LAB_DIR, "tools"))
 import blender_warband_sco as bws
 from pack_acw_ports import build_brf, pack_tag, scan_brf_file

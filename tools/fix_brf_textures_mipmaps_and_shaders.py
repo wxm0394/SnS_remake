@@ -18,11 +18,11 @@ import subprocess
 import sys
 from pathlib import Path
 
-GAME_DIR = Path("/agent_data/GOG Games/Mount Blade Warband/game")
+GAME_DIR = Path(str(Path(__file__).resolve().parent.parent.parent.parent))
 LAB_DIR = GAME_DIR / "Modules" / "SnS_remake"
 COMMON_RES = GAME_DIR / "CommonRes"
 
-sys.path.insert(0, "/home/wxm/Downloads")
+sys.path.insert(0, str(Path.home() / "Downloads"))
 sys.path.insert(0, str(LAB_DIR / "tools"))
 import blender_warband_sco as bws
 from pack_acw_ports import build_brf, pack_tag, scan_brf_file

@@ -1,7 +1,7 @@
 {
   "packs": {
     "w1866_towns": {
-      "source_dir": "/home/wxm/GOG Games/Mount Blade Warband/game/Modules/1866_for_Warband-master",
+      "source_dir": "../1866_for_Warband-master",
       "sco_pairs": [
         [
           "town_10_center",
@@ -906,7 +906,7 @@
       }
     },
     "rcw_gulyay": {
-      "source_dir": "/home/wxm/GOG Games/Mount Blade Warband/game/Modules/Civil War in Russia v0.26 by Newoh",
+      "source_dir": "../Civil War in Russia v0.26 by Newoh",
       "sco_pairs": [
         [
           "town_13_center",
@@ -1080,7 +1080,7 @@
       }
     },
     "bnw_strongholds": {
-      "source_dir": "/home/wxm/GOG Games/Mount Blade Warband/game/Modules/Brave New World",
+      "source_dir": "../Brave New World",
       "sco_pairs": [
         [
           "town_3_center",

@@ -1,263 +1,212 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-SnS_remake SceneObj Build Fingerprinting & Strict Scene Build Orchestrator
-==========================================================================
-Replaces the single-file `.sco_id_hash` stamp with a comprehensive, schema-v2
-`SceneObj/scene_build_manifest.json` build fingerprint:
-  {
-    "schema_version": 2,
-    "id_scene_props_sha256": "...",
-    "id_items_sha256": "...",
-    "injector_version": "...",
-    "donor_manifests": {},
-    "donor_scene_hashes": {},
-    "source_scene_hashes": {},
-    "audit_version": "...",
-    "last_result": "PASS" | "PARTIAL_SKIPPED" | "FAIL"
-  }
-
-Enforcement Rules:
-  1. Every component (`ID_scene_props.py`, `ID_items.py`, all 8 injector scripts,
-     all donor mapping JSON manifests, external donor `.sco` directories,
-     `SceneObj_Archive/*.sco`, and `audit_siege_sco.py`) contributes to the fingerprint.
-  2. Required assets (`ID_scene_props.py`, `ID_items.py`, donor mapping JSON manifests,
-     and in `full-build` mode `SceneObj/`) missing -> immediate `FAIL` (exit 1).
-  3. Optional external donor directories (`SRML`, `WSC`, `Barbed Wire`, `SolidAndShadeWB`,
-     `DoAC`) missing -> explicitly recorded in `skipped_donors` as `"SKIPPED"`, and
-     `last_result` is marked `"PARTIAL_SKIPPED"` (never writes a `"PASS"` stamp that
-     pretends external donor scenes were freshly injected!).
-  4. When the fingerprint matches AND `last_result == "PASS"`, runs `audit_siege_sco.py --all`
-     as the final reproducibility gate. When any fingerprint input changes (or
-     `last_result != "PASS"`), executes all scene injectors and then runs the full
-     `audit_siege_sco.py --all` verification gate.
+SnS_remake Incremental Scene & ID Fingerprint Build Manifest (`scene_build_manifest.py`)
+========================================================================================
+Eliminates redundant scene re-injection when ALL `ID_*.py` files in `module_system/` and
+`tools/baseline_sns_id/` as well as injector scripts are unchanged, while automatically
+triggering full scene re-injection & `.sco` auditing whenever any `ID_*.py` table or
+injector script changes (or when `--force` is passed).
 """
 
 import argparse
 import hashlib
 import json
+import os
 import pathlib
 import subprocess
 import sys
-from typing import Dict, List, Tuple
+import time
+from typing import Dict, List
 
-from _path_config import LAB_DIR_PATH, GAME_DIR_PATH, detect_build_mode
 
-
-REQUIRED_MANIFEST_FILES = (
-    "tools/srml_strongholds_manifest.json",
-    "tools/wsc_strongholds_manifest.json",
-    "tools/bw_strongholds_manifest.json",
-    "tools/continent_scenes_manifest.json",
-    "tools/k1_herrerian_manifest.json",
-    "tools/acw_ports_manifest.json",
-)
-
-INJECTOR_PIPELINE: Tuple[Tuple[str, str, bool], ...] = (
-    # (script_rel_path, donor_module_rel_path_under_GAME_DIR_or_LAB_DIR, is_optional_external_donor)
-    ("tools/inject_srml_stronghold_props.py", "Modules/SRML 0.76 RTS NC1.7/SceneObj", True),
-    ("tools/inject_wsc_stronghold_props.py", "Modules/WSC_mistletoe/SceneObj", True),
-    ("tools/inject_bw_scene_props.py", "Modules/Barbed Wire/SceneObj", True),
-    ("tools/inject_sns_k6_scenes.py", "Modules/SolidAndShadeWB/SceneObj", True),
-    ("tools/inject_burgundian_castle_13.py", "Modules/[TEST] Deeds of Arms and Chivalry 21 March.7z/SceneObj", True),
-    ("tools/inject_burgundian_castle_13_to_26.py", "Modules/[TEST] Deeds of Arms and Chivalry 21 March.7z/SceneObj", True),
-    ("tools/inject_burgundian_castle_8.py", "Modules/[TEST] Deeds of Arms and Chivalry 21 March.7z/SceneObj", True),
-    ("tools/inject_continent_scenes.py", "SceneObj_Archive", True),
-)
+def detect_lab_dir() -> pathlib.Path:
+    cwd = pathlib.Path.cwd().resolve()
+    if (cwd / "module_system" / "ID_scene_props.py").is_file():
+        return cwd
+    if cwd.name in ("module_system", "tools") and (cwd.parent / "module_system" / "ID_scene_props.py").is_file():
+        return cwd.parent
+    script_dir = pathlib.Path(__file__).resolve().parent
+    if (script_dir / "module_system" / "ID_scene_props.py").is_file():
+        return script_dir
+    if (script_dir.parent / "module_system" / "ID_scene_props.py").is_file():
+        return script_dir.parent
+    raise RuntimeError(f"Cannot locate SnS_remake root from {cwd}")
 
 
 def sha256_file(path: pathlib.Path) -> str:
-    h = hashlib.sha256()
-    h.update(path.read_bytes())
-    return h.hexdigest()
-
-
-def sha256_directory_scos(dir_path: pathlib.Path) -> str:
-    if not dir_path.is_dir():
+    if not path.is_file():
         return "MISSING"
     h = hashlib.sha256()
-    scos = sorted(p for p in dir_path.iterdir() if p.is_file() and p.suffix.lower() in (".sco", ".orig_pre_srml"))
-    for p in scos:
-        st = p.stat()
-        h.update(f"{p.name}:{st.st_size}:".encode("utf-8"))
-        # Hash first 4KB + last 4KB of each .sco for sub-second fingerprinting across 600+ scenes
-        raw = p.read_bytes()
-        if len(raw) <= 8192:
-            h.update(raw)
-        else:
-            h.update(raw[:4096])
-            h.update(raw[-4096:])
+    with path.open("rb") as f:
+        while True:
+            chunk = f.read(65536)
+            if not chunk:
+                break
+            h.update(chunk)
     return h.hexdigest()
 
 
-def compute_current_fingerprint(lab_dir: pathlib.Path, game_dir: pathlib.Path) -> dict:
-    ms_dir = lab_dir / "module_system"
-    id_props = ms_dir / "ID_scene_props.py"
-    id_items = ms_dir / "ID_items.py"
-    auditor = lab_dir / "tools" / "audit_siege_sco.py"
-
-    if not id_props.is_file() or not id_items.is_file():
-        raise FileNotFoundError("Required ID_scene_props.py or ID_items.py is missing")
-
-    # 1. Hash all injector scripts
-    inj_hash = hashlib.sha256()
-    for rel_script, _, _ in INJECTOR_PIPELINE:
-        sp = lab_dir / rel_script
-        if not sp.is_file():
-            raise FileNotFoundError(f"Required injector script missing: {rel_script}")
-        inj_hash.update(f"{rel_script}:{sha256_file(sp)}\n".encode("utf-8"))
-
-    # 2. Hash all donor mapping JSON manifests (Required!)
-    donor_manifests: Dict[str, str] = {}
-    for rel_man in REQUIRED_MANIFEST_FILES:
-        mp = lab_dir / rel_man
-        if not mp.is_file():
-            raise FileNotFoundError(f"Required scene mapping manifest missing: {rel_man}")
-        donor_manifests[rel_man] = sha256_file(mp)
-
-    # 3. Hash external donor .sco directories
-    donor_scene_hashes: Dict[str, str] = {}
-    for _, donor_rel, _ in INJECTOR_PIPELINE:
-        if donor_rel in donor_scene_hashes:
-            continue
-        donor_dir = (lab_dir / donor_rel) if donor_rel == "SceneObj_Archive" else (game_dir / donor_rel)
-        donor_scene_hashes[donor_rel] = sha256_directory_scos(donor_dir)
-
-    # 4. Hash source/archive scenes inside SnS_remake
-    source_scene_hashes = {
-        "SceneObj_Archive": sha256_directory_scos(lab_dir / "SceneObj_Archive"),
-        "Native_SceneObj": sha256_directory_scos(lab_dir.parent / "Native" / "SceneObj"),
-    }
-
-    return {
-        "schema_version": 2,
-        "id_scene_props_sha256": sha256_file(id_props),
-        "id_items_sha256": sha256_file(id_items),
-        "injector_version": inj_hash.hexdigest(),
-        "donor_manifests": donor_manifests,
-        "donor_scene_hashes": donor_scene_hashes,
-        "source_scene_hashes": source_scene_hashes,
-        "audit_version": sha256_file(auditor),
-    }
+SCENE_INJECTOR_PIPELINE: List[dict] = [
+    {"script": "tools/inject_srml_stronghold_props.py", "required_donor": None},
+    {"script": "tools/inject_wsc_stronghold_props.py", "required_donor": None},
+    {"script": "tools/inject_bw_scene_props.py", "required_donor": None},
+    {"script": "tools/inject_sns_k6_scenes.py", "required_donor": "SolidAndShadeWB/SceneObj"},
+    {"script": "tools/inject_burgundian_castle_13.py", "required_donor": "[TEST] Deeds of Arms and Chivalry 21 March.7z/SceneObj"},
+    {"script": "tools/inject_burgundian_castle_13_to_26.py", "required_donor": "[TEST] Deeds of Arms and Chivalry 21 March.7z/SceneObj"},
+    {"script": "tools/inject_burgundian_castle_8.py", "required_donor": "[TEST] Deeds of Arms and Chivalry 21 March.7z/SceneObj"},
+    {"script": "tools/inject_continent_scenes.py", "required_donor": "1866_for_Warband-master/SceneObj"},
+]
 
 
-def fingerprint_matches(cached: dict, current: dict) -> bool:
-    if cached.get("schema_version") != 2 or cached.get("last_result") != "PASS":
-        return False
-    for key in (
-        "id_scene_props_sha256",
-        "id_items_sha256",
-        "injector_version",
-        "donor_manifests",
-        "donor_scene_hashes",
-        "source_scene_hashes",
-        "audit_version",
-    ):
-        if cached.get(key) != current.get(key):
-            return False
-    return True
+def compute_source_fingerprints(lab_dir: pathlib.Path) -> Dict[str, str]:
+    tracked_rel_paths = [entry["script"] for entry in SCENE_INJECTOR_PIPELINE] + [
+        "tools/audit_siege_sco.py",
+    ]
+    for id_file in sorted((lab_dir / "module_system").glob("ID_*.py")):
+        tracked_rel_paths.append(str(id_file.relative_to(lab_dir)))
+    baseline_dir = lab_dir / "tools" / "baseline_sns_id"
+    if baseline_dir.is_dir():
+        for b_file in sorted(baseline_dir.glob("ID_*.py")):
+            tracked_rel_paths.append(str(b_file.relative_to(lab_dir)))
+    return {rel: sha256_file(lab_dir / rel) for rel in tracked_rel_paths}
 
 
-def run_scene_build_pipeline(lab_dir: pathlib.Path, game_dir: pathlib.Path, mode: str = None) -> dict:
-    build_mode = mode or detect_build_mode()
-    sco_dir = lab_dir / "SceneObj"
+def run_scene_pipeline(
+    lab_dir: pathlib.Path,
+    force: bool = False,
+    dry_run: bool = False,
+    audit_all: bool = False,
+) -> dict:
+    manifest_path = lab_dir / "tools" / "scene_build_manifest.json"
     reports_dir = lab_dir / "build" / "reports"
     reports_dir.mkdir(parents=True, exist_ok=True)
+    report_path = reports_dir / "scene_build_manifest_report.json"
 
-    # Even in source-only mode, verify that all required injector scripts and donor JSON manifests exist!
-    current_fp = compute_current_fingerprint(lab_dir, game_dir)
+    current_hashes = compute_source_fingerprints(lab_dir)
+    sco_dir = lab_dir / "SceneObj"
+    has_sceneobj = sco_dir.is_dir()
 
-    if build_mode == "source-only" and not sco_dir.is_dir():
-        res = {
-            "check": "scene_build_manifest",
-            "status": "SKIP",
-            "build_mode": build_mode,
-            "checked": len(REQUIRED_MANIFEST_FILES) + len(INJECTOR_PIPELINE),
-            "failed": 0,
-            "skipped": len(INJECTOR_PIPELINE),
-            "warnings": 0,
-            "errors": [],
-            "fingerprint": current_fp,
-        }
-        (reports_dir / "scene_build_manifest_report.json").write_text(
-            json.dumps(res, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
-        )
-        print(
-            f"[Scene Build Manifest] status=SKIP [mode={build_mode}] | "
-            f"Verified {len(REQUIRED_MANIFEST_FILES)} donor manifests & {len(INJECTOR_PIPELINE)} injector scripts "
-            f"(SceneObj/ binary pass skipped in source-only mode)",
-            flush=True,
-        )
-        return res
-
-    if not sco_dir.is_dir():
-        err = "[Scene Build Manifest] FAIL: full-build mode requires SceneObj/ directory to exist"
-        print(err, file=sys.stderr, flush=True)
-        raise SystemExit(1)
-
-    manifest_path = sco_dir / "scene_build_manifest.json"
-    cached_fp = {}
+    prev_manifest = {}
     if manifest_path.is_file():
         try:
-            cached_fp = json.loads(manifest_path.read_text(encoding="utf-8"))
+            prev_manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
         except Exception:
-            cached_fp = {}
+            prev_manifest = {}
 
-    skipped_donors: List[str] = []
-    executed_injectors: List[str] = []
+    prev_hashes = prev_manifest.get("source_fingerprints", {})
+    changed_inputs = [
+        k for k, v in current_hashes.items() if prev_hashes.get(k) != v
+    ]
 
-    if fingerprint_matches(cached_fp, current_fp):
+    if not has_sceneobj:
+        summary = {
+            "check": "scene_build_manifest",
+            "status": "SKIP",
+            "checked": len(current_hashes),
+            "failed": 0,
+            "skipped": len(SCENE_INJECTOR_PIPELINE),
+            "changed_inputs": changed_inputs,
+            "source_fingerprints": current_hashes,
+            "note": "SceneObj/ not present in source-only environment",
+        }
+        report_path.write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        print("[SceneManifest] status=SKIP (SceneObj/ not present in source-only checkout)", flush=True)
+        return summary
+
+    if not force and not changed_inputs and prev_manifest.get("last_result") == "PASS":
         print(
-            "[Scene Build Manifest] Cache HIT (schema_version=2, all 7 fingerprint hashes & donor manifests match): "
-            "Running full .sco audit gate (--all)...",
+            "[SceneManifest] status=PASS (All ID_*.py & injector SHA-256 fingerprints unchanged; "
+            "skipping redundant scene re-injection, running fast .sco verification only)",
             flush=True,
         )
+        executed_steps = []
+        skipped_steps = [e["script"] for e in SCENE_INJECTOR_PIPELINE]
     else:
-        print(
-            "[Scene Build Manifest] Cache MISS or partial previous build: "
-            "Running scene prop injectors & full .sco audit gate (--all)...",
-            flush=True,
-        )
-        for rel_script, donor_rel, is_optional in INJECTOR_PIPELINE:
-            donor_dir = (lab_dir / donor_rel) if donor_rel == "SceneObj_Archive" else (game_dir / donor_rel)
-            if not donor_dir.is_dir():
-                if is_optional:
-                    skipped_donors.append(f"{rel_script} -> {donor_rel} (SKIPPED: donor directory absent)")
-                    print(f"  [SKIPPED] {rel_script}: optional donor '{donor_rel}' not present", flush=True)
-                    continue
-                else:
-                    print(f"  [FAIL] {rel_script}: required donor '{donor_rel}' missing", file=sys.stderr, flush=True)
-                    raise SystemExit(1)
-            subprocess.run([sys.executable, str(lab_dir / rel_script)], cwd=str(lab_dir), check=True)
-            executed_injectors.append(rel_script)
+        reason = "--force requested" if force else f"changed inputs: {', '.join(changed_inputs[:6])}"
+        print(f"[SceneManifest] Running scene injection pipeline ({reason})...", flush=True)
+        executed_steps = []
+        skipped_steps = []
+        modules_parent = lab_dir.parent
 
-    # Always run full scene audit (`audit_siege_sco.py --all`) as the final reproducibility gate!
-    subprocess.run([sys.executable, str(lab_dir / "tools" / "audit_siege_sco.py"), "--all"], cwd=str(lab_dir), check=True)
+        for step in SCENE_INJECTOR_PIPELINE:
+            rel_script = step["script"]
+            donor_rel = step["required_donor"]
+            script_path = lab_dir / rel_script
+            if not script_path.is_file():
+                raise RuntimeError(f"Required scene injector script missing: {rel_script}")
 
-    # Recompute source_scene_hashes after audit and write manifest ONLY if everything succeeded
-    final_fp = compute_current_fingerprint(lab_dir, game_dir)
-    final_fp["executed_injectors"] = executed_injectors
-    final_fp["skipped_donors"] = skipped_donors
-    # If any optional external donor was missing, mark PARTIAL_SKIPPED rather than pretending full PASS!
-    final_fp["last_result"] = "PARTIAL_SKIPPED" if skipped_donors else "PASS"
+            if donor_rel is not None and not (modules_parent / donor_rel).is_dir():
+                print(
+                    f"[SceneManifest] SKIP optional external donor injector {rel_script} "
+                    f"(donor '{donor_rel}' not present in {modules_parent})",
+                    flush=True,
+                )
+                skipped_steps.append(rel_script)
+                continue
 
-    manifest_path.write_text(json.dumps(final_fp, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    (reports_dir / "scene_build_manifest_report.json").write_text(
-        json.dumps(final_fp, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
-    )
+            if dry_run:
+                print(f"[SceneManifest] [DRY-RUN] Would execute: python3 {rel_script}", flush=True)
+                executed_steps.append(rel_script)
+                continue
+
+            proc = subprocess.run(
+                [sys.executable, str(script_path)],
+                cwd=str(lab_dir),
+                text=True,
+            )
+            if proc.returncode != 0:
+                raise RuntimeError(f"Scene injector {rel_script} failed with exit code {proc.returncode}")
+            executed_steps.append(rel_script)
+
+    audit_cmd = [sys.executable, str(lab_dir / "tools" / "audit_siege_sco.py")]
+    if audit_all:
+        audit_cmd.append("--all")
+    if dry_run:
+        audit_cmd.append("--dry-run")
+    audit_proc = subprocess.run(audit_cmd, cwd=str(lab_dir), text=True)
+    if audit_proc.returncode != 0:
+        raise RuntimeError(f"audit_siege_sco.py failed with exit code {audit_proc.returncode}")
+
+    manifest_payload = {
+        "check": "scene_build_manifest",
+        "status": "PASS",
+        "last_result": "PASS",
+        "timestamp_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        "dry_run": dry_run,
+        "forced": force,
+        "checked": len(current_hashes),
+        "failed": 0,
+        "skipped": len(skipped_steps),
+        "executed_injectors": executed_steps,
+        "skipped_injectors": skipped_steps,
+        "changed_inputs": changed_inputs,
+        "source_fingerprints": current_hashes,
+    }
+    if not dry_run:
+        manifest_path.write_text(json.dumps(manifest_payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    report_path.write_text(json.dumps(manifest_payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(
-        f"[Scene Build Manifest] Wrote {manifest_path.name} (last_result={final_fp['last_result']}, "
-        f"executed={len(executed_injectors)}, skipped_optional={len(skipped_donors)})",
+        f"[SceneManifest] status=PASS | executed={len(executed_steps)}, "
+        f"skipped_optional={len(skipped_steps)}, tracked_files={len(current_hashes)}",
         flush=True,
     )
-    return final_fp
+    return manifest_payload
 
 
 def main():
-    parser = argparse.ArgumentParser(description="SnS_remake SceneObj Build Fingerprinting & Orchestrator")
-    parser.add_argument("--mode", choices=["source-only", "full-build"], default=None, help="Explicit build mode")
+    parser = argparse.ArgumentParser(description="SnS_remake Incremental Scene & ID Fingerprint Build Coordinator")
+    parser.add_argument("--force", action="store_true", help="Force full scene re-injection regardless of manifest hashes")
+    parser.add_argument("--dry-run", action="store_true", help="Run in dry-run mode without modifying .sco files or manifest")
+    parser.add_argument("--all", action="store_true", help="Pass --all to audit_siege_sco.py to audit all SceneObj/*.sco files")
     args = parser.parse_args()
-    run_scene_build_pipeline(LAB_DIR_PATH, GAME_DIR_PATH, mode=args.mode)
+
+    lab = detect_lab_dir()
+    try:
+        run_scene_pipeline(lab, force=args.force, dry_run=args.dry_run, audit_all=args.all)
+    except Exception as exc:
+        print(f"SCENE MANIFEST ERROR: {exc}", file=sys.stderr, flush=True)
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":

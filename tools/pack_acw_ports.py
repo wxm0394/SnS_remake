@@ -1,3 +1,4 @@
+from pathlib import Path
 #!/usr/bin/env python3
 """
 Surgical ACW 3-port asset extractor & packer for SnS_remake:
@@ -16,10 +17,10 @@ import shutil
 import struct
 import sys
 
-sys.path.insert(0, "/home/wxm/Downloads")
+sys.path.insert(0, str(Path.home() / "Downloads"))
 import blender_warband_sco as bws
 
-GAME_DIR = "/agent_data/GOG Games/Mount Blade Warband/game"
+GAME_DIR = str(Path(__file__).resolve().parent.parent.parent.parent)
 LAB_DIR = os.path.join(GAME_DIR, "Modules", "SnS_remake")
 ACW_DIR = os.path.join(GAME_DIR, "Modules", "The American Civil War Mod Revived")
 

@@ -1,3 +1,4 @@
+from pathlib import Path
 #!/usr/bin/env python3
 """
 Clean, modular, Python-3-native installer for Motomataru Formations AI v5
@@ -20,7 +21,7 @@ import pathlib
 import re
 import shutil
 
-GAME_DIR = pathlib.Path("/home/wxm/GOG Games/Mount Blade Warband/game")
+GAME_DIR = pathlib.Path(str(Path(__file__).resolve().parent.parent.parent.parent))
 BAF_SRC = GAME_DIR / "Modules" / "BloodGoryandFlamere_WB" / "BAF_source_nowse2" / "mod files"
 LAB_MS = GAME_DIR / "Modules" / "SnS_remake" / "module_system"
 FV5_DIR = LAB_MS / "formations_v5"

@@ -1,3 +1,4 @@
+from pathlib import Path
 #!/usr/bin/env python3
 """
 Aidenn v5.1 Live-Testing Bugfix & UX Overhaul Pipeline:
@@ -32,7 +33,7 @@ import struct
 import subprocess
 import sys
 
-GAME_DIR = pathlib.Path("/home/wxm/GOG Games/Mount Blade Warband/game")
+GAME_DIR = pathlib.Path(str(Path(__file__).resolve().parent.parent.parent.parent))
 LAB_DIR = GAME_DIR / "Modules" / "SnS_remake"
 MS_DIR = LAB_DIR / "module_system"
 TOOLS_DIR = LAB_DIR / "tools"

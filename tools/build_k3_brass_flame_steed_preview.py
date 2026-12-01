@@ -1,3 +1,4 @@
+from pathlib import Path
 #!/usr/bin/env python3
 """
 Blender Headless Builder & 6-Panel Studio + Engineering Verification Renderer (v2)
@@ -37,10 +38,10 @@ LAB_DIR = pathlib.Path(__file__).resolve().parent.parent
 PROTO_DIR = LAB_DIR / "tools" / "prototypes"
 PROTO_DIR.mkdir(parents=True, exist_ok=True)
 ARTIFACT_IMG = pathlib.Path(
-    "/home/wxm/.gemini/antigravity/brain/bd205a2a-4507-45aa-b018-901a2066a38e/k3_brass_flame_clockwork_steed_3d.png"
+    str(Path(__file__).resolve().parent.parent / "build" / "qa") + "/k3_brass_flame_clockwork_steed_3d.png"
 )
 
-sys.path.insert(0, "/home/wxm/Downloads")
+sys.path.insert(0, str(Path.home() / "Downloads"))
 import blender_warband_sco as bws
 
 

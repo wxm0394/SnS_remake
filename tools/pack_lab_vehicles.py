@@ -1,3 +1,4 @@
+from pathlib import Path
 #!/usr/bin/env python3
 """
 Pack & industrially repaint mechanical mounts, clockwork beasts, Kégresse snowmobiles,
@@ -28,15 +29,15 @@ import tempfile
 import numpy as np
 from PIL import Image
 
-GAME_DIR = "/home/wxm/GOG Games/Mount Blade Warband/game"
+GAME_DIR = str(Path(__file__).resolve().parent.parent.parent.parent)
 LAB_DIR = os.path.join(GAME_DIR, "Modules", "SnS_remake")
 MS_DIR = os.path.join(LAB_DIR, "module_system")
 TOOLS_DIR = os.path.join(LAB_DIR, "tools")
 
 PC_DIR = os.path.join(GAME_DIR, "Modules", "Paradigm Chronomancer")
-BW_DIR = "/agent_data/GOG Games/Mount Blade Warband/game/Modules/Barbed Wire"
+BW_DIR = str(Path(__file__).resolve().parent.parent.parent.parent) + "/Modules/Barbed Wire"
 TP12_DIR = os.path.join(GAME_DIR, "Modules", "The Parabellum v1.2")
-WW2_DIR = "/agent_data/m&b mod/WW II China War v3.526"
+WW2_DIR = "${GAME_ROOT:-.}/m&b mod/WW II China War v3.526"
 
 sys.path.insert(0, TOOLS_DIR)
 from pack_innsmouth_gear import (

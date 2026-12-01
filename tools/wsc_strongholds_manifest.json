@@ -1,5 +1,5 @@
 {
-  "source_dir": "/home/wxm/GOG Games/Mount Blade Warband/game/Modules/WSC_mistletoe",
+  "source_dir": "../WSC_mistletoe",
   "town_map": {
     "1": {
       "wsc_town": 1,

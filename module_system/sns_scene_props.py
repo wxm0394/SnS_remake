@@ -132,7 +132,7 @@ SNS_SCENE_PROPS = [
   ("cretanlabyrinth", 0, "CretanLabyrinth", "bo_CretanLabyrinth", []),
   ("undeaddummy", 98304, "TrainingDummy", "bo_TrainingDummy", []),
   ("snakedummy", 98304, "DualSnakes", "bo_TrainingDummy", []),
-  ("Catapult", 0, "Catapult", "bo_Catapult", []),
+  ("sns_catapult_static", 0, "Catapult", "bo_Catapult", []),
   ("trunks_snowy", 0, "trunks_snowy", "0", []),
   ("banner_g11", 0, "banner_f11", "0", []),
   ("banner_g12", 0, "banner_f12", "0", []),

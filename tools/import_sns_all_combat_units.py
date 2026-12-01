@@ -1,3 +1,4 @@
+from pathlib import Path
 #!/usr/bin/env python3
 """
 Import ALL remaining SolidAndShadeWB non-NPC (non-hero) combat units into SnS_remake,
@@ -16,8 +17,8 @@ import sys
 
 LAB = pathlib.Path(__file__).resolve().parent.parent
 MS_DIR = LAB / "module_system"
-MS_ORIG = pathlib.Path("/home/wxm/.gemini/antigravity/brain/bd205a2a-4507-45aa-b018-901a2066a38e/scratch/ms_orig")
-CSNS = pathlib.Path("/home/wxm/GOG Games/Mount Blade Warband/game/Modules/Carpathian Solid & Shade")
+MS_ORIG = pathlib.Path(str(Path(__file__).resolve().parent / "baseline_sns_id"))
+CSNS = pathlib.Path(str(Path(__file__).resolve().parent.parent.parent.parent) + "/Modules/Carpathian Solid & Shade")
 
 sys.path.insert(0, str(LAB / "tools"))
 from overhaul_undead_k6 import format_troop_tuple, load_item_types, parse_ms_orig_troops

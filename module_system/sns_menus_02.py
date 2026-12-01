@@ -4904,7 +4904,7 @@ sns_menus_02 = [
       (is_between, ":rand_val", 16, 32),
       (troop_add_item, "trp_player", "itm_bicycle", imod_swaybacked),
     (else_try),
-      (ge, ":rand_val", 32, 64),
+      (is_between, ":rand_val", 32, 64),
       (troop_add_item, "trp_player", "itm_bicycle", imod_lame),
     (try_end),
     (change_screen_return),

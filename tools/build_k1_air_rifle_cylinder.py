@@ -1,3 +1,4 @@
+from pathlib import Path
 #!/usr/bin/env python3
 """
 Kitbash a 100% external-mod pneumatic cylinder assembly (ZERO hand-modeled triangles)
@@ -26,14 +27,14 @@ import sys
 import numpy as np
 from PIL import Image
 
-GAME_DIR = pathlib.Path("/home/wxm/GOG Games/Mount Blade Warband/game")
+GAME_DIR = pathlib.Path(str(Path(__file__).resolve().parent.parent.parent.parent))
 MODS_DIR = GAME_DIR / "Modules"
 LAB_DIR = MODS_DIR / "SnS_remake"
 RES_DIR = LAB_DIR / "Resource"
 TEX_DIR = LAB_DIR / "Textures"
 
 sys.path.insert(0, str(LAB_DIR / "tools"))
-sys.path.insert(0, "/home/wxm/Downloads")
+sys.path.insert(0, str(Path.home() / "Downloads"))
 import blender_warband_sco as bws
 import fix_rigging_and_skin_shaders as frs
 from build_toledo_landmarks import pack_tag, save_dds_full_mips, write_full_brf

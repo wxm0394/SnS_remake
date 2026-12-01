@@ -1,3 +1,4 @@
+from pathlib import Path
 #!/usr/bin/env python3
 """
 Migrate & Upgrade Destiny-EpicWar1.0's 7-Column Custom Battle Testing System into SnS_remake:
@@ -15,7 +16,7 @@ import struct
 
 LAB_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MS_DIR = os.path.join(LAB_DIR, "module_system")
-DESTINY_DIR = "/home/wxm/GOG Games/Mount Blade Warband/game/Modules/Destiny-EpicWar1.0"
+DESTINY_DIR = str(Path(__file__).resolve().parent.parent.parent.parent) + "/Modules/Destiny-EpicWar1.0"
 SCENEOBJ_DIR = os.path.join(LAB_DIR, "SceneObj")
 
 

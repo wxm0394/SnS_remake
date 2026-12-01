@@ -1,3 +1,4 @@
+from pathlib import Path
 #!/usr/bin/env python3
 """
 Full SRML 0.76 RTS NC1.7 22-Town Lossless Migrator (Assets, Props, Items & Manifest).
@@ -23,13 +24,13 @@ import struct
 import sys
 import types
 
-GAME_DIR = "/home/wxm/GOG Games/Mount Blade Warband/game"
+GAME_DIR = str(Path(__file__).resolve().parent.parent.parent.parent)
 LAB_DIR = os.path.join(GAME_DIR, "Modules", "SnS_remake")
 SRML_DIR = os.path.join(GAME_DIR, "Modules", "SRML 0.76 RTS NC1.7")
 MS_DIR = os.path.join(LAB_DIR, "module_system")
 TOOLS_DIR = os.path.join(LAB_DIR, "tools")
 
-sys.path.insert(0, "/home/wxm/Downloads")
+sys.path.insert(0, str(Path.home() / "Downloads"))
 sys.path.insert(0, TOOLS_DIR)
 import blender_warband_sco as bws
 import pack_acw_ports as pap

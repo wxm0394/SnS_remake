@@ -1,3 +1,4 @@
+from pathlib import Path
 #!/usr/bin/env python3
 """
 Surgical [TEST] Deeds of Arms and Chivalry burgundian_castle_8 asset extractor & packer
@@ -13,7 +14,7 @@ import os
 import shutil
 import sys
 
-sys.path.insert(0, "/home/wxm/Downloads")
+sys.path.insert(0, str(Path.home() / "Downloads"))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from pack_kangxi_cathedral import (
     scan_brf_file,
@@ -21,7 +22,7 @@ from pack_kangxi_cathedral import (
     build_brf,
 )
 
-GAME_DIR = "/agent_data/GOG Games/Mount Blade Warband/game"
+GAME_DIR = str(Path(__file__).resolve().parent.parent.parent.parent)
 LAB_DIR = os.path.join(GAME_DIR, "Modules", "SnS_remake")
 DOAC_DIR = os.path.join(GAME_DIR, "Modules", "[TEST] Deeds of Arms and Chivalry 21 March.7z")
 

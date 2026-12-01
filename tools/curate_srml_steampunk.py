@@ -1,3 +1,4 @@
+from pathlib import Path
 #!/usr/bin/env python3
 """
 SRML Steampunk Gear Curation for SnS_remake.
@@ -11,12 +12,12 @@ import os
 import re
 import sys
 
-sys.path.insert(0, "/home/wxm/Downloads")
+sys.path.insert(0, str(Path.home() / "Downloads"))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import blender_warband_sco as bws
 from pack_acw_ports import scan_brf_file
 
-GAME_DIR = "/agent_data/GOG Games/Mount Blade Warband/game"
+GAME_DIR = str(Path(__file__).resolve().parent.parent.parent.parent)
 SRC_DIR = os.path.join(GAME_DIR, "Modules", "SRML 0.76 RTS NC1.7")
 OUT_JSON = os.path.join(os.path.dirname(os.path.abspath(__file__)), "srml_steampunk_candidates.json")
 

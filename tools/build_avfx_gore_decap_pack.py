@@ -1,3 +1,4 @@
+from pathlib import Path
 #!/usr/bin/env python3
 """
 Builds ALL binary assets (Sounds, Blood DDS, Linux-safe Decapitation BRFs) for the 4-Pack Overhaul:
@@ -12,7 +13,7 @@ import struct
 import subprocess
 import sys
 
-MODS = pathlib.Path("/home/wxm/GOG Games/Mount Blade Warband/game/Modules")
+MODS = pathlib.Path(str(Path(__file__).resolve().parent.parent.parent.parent) + "/Modules")
 LAB = MODS / "SnS_remake"
 SND = LAB / "Sounds"
 TEX = LAB / "Textures"

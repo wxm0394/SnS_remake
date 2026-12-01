@@ -1,3 +1,4 @@
+from pathlib import Path
 #!/usr/bin/env python3
 """
 Batch 1 3D Asset Builder + Sister-of-the-Lantern Mask Fix + RF Sonic WAV + Blender QA Sheet:
@@ -30,14 +31,14 @@ import wave
 
 from PIL import Image, ImageDraw
 
-GAME_DIR = pathlib.Path("/home/wxm/GOG Games/Mount Blade Warband/game")
+GAME_DIR = pathlib.Path(str(Path(__file__).resolve().parent.parent.parent.parent))
 LAB_DIR = GAME_DIR / "Modules" / "SnS_remake"
 RES_DIR = LAB_DIR / "Resource"
 TEX_DIR = LAB_DIR / "Textures"
 SND_DIR = LAB_DIR / "Sounds"
-ART_DIR = pathlib.Path("/home/wxm/.gemini/antigravity/brain/bd205a2a-4507-45aa-b018-901a2066a38e")
+ART_DIR = pathlib.Path(str(Path(__file__).resolve().parent.parent / "build" / "qa") + "")
 
-sys.path.insert(0, "/home/wxm/Downloads")
+sys.path.insert(0, str(Path.home() / "Downloads"))
 import blender_warband_sco as bws
 
 sys.path.insert(0, str(LAB_DIR / "tools"))
@@ -799,10 +800,10 @@ import math, os, sys, subprocess
 import bpy
 from PIL import Image, ImageDraw
 
-sys.path.insert(0, "/home/wxm/Downloads")
+sys.path.insert(0, str(Path.home() / "Downloads"))
 import blender_warband_sco as bws
 
-GAME = "/home/wxm/GOG Games/Mount Blade Warband/game"
+GAME = str(Path(__file__).resolve().parent.parent.parent.parent)
 LAB  = GAME + "/Modules/SnS_remake"
 OUT_DIR = "/tmp/batch1_qa_tiles"
 os.makedirs(OUT_DIR, exist_ok=True)
@@ -988,7 +989,7 @@ for idx, (tp, lbl) in enumerate(tiles):
     canvas.paste(im, (c * W, r * H))
     draw.rectangle((c * W, r * H, c * W + W, r * H + 26), fill=(15, 17, 22))
     draw.text((c * W + 10, r * H + 7), lbl, fill=(240, 232, 185))
-canvas.save("/home/wxm/.gemini/antigravity/brain/bd205a2a-4507-45aa-b018-901a2066a38e/batch1_blender_qa.png")
+canvas.save(str(Path(__file__).resolve().parent.parent / "build" / "qa") + "/batch1_blender_qa.png")
 print("Saved 3x3 Blender QA sheet!")
 '''
     qa_script.write_text(code, encoding="utf-8")

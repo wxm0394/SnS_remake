@@ -1,9 +1,10 @@
+from pathlib import Path
 import os
 
 import bpy, math, os, sys
 from mathutils import Vector
 
-sys.path.insert(0, "/home/wxm/Downloads")
+sys.path.insert(0, str(Path.home() / "Downloads"))
 import blender_warband_sco as bws
 
 LAB = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -132,7 +133,7 @@ render_cam((1.2, 2.0, 1.1), (0.0, 0.0, 0.85), "/tmp/b2_p5.png", lens=52)
 # 6. Sister of the Lantern Mask on Female Head (true world-oriented female_head + mirrored X!)
 clear_scene()
 add_brf(LAB + "/Resource/dac_hoods_geo.brf", "dac_plate_falcon_mask", make_mat("mask", (0.72, 0.72, 0.76, 1.0)))
-head_brf = "/home/wxm/GOG Games/Mount Blade Warband/game/CommonRes/meshes_face_gen.brf"
+head_brf = str(Path(__file__).resolve().parent.parent.parent.parent) + "/CommonRes/meshes_face_gen.brf"
 if os.path.exists(head_brf):
     # Warband face_gen is half-head (X>=0), Y-up, Z-forward -> map (x, y, z) -> (±x, z, 1.60 + y)
     mat_sk = make_mat("skin", (0.82, 0.66, 0.56, 1.0))

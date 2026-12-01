@@ -1,3 +1,4 @@
+from pathlib import Path
 #!/usr/bin/env python3
 """
 M2 Generator: Produce all 6 authoritative SnS -> SnS_remake migration mapping tables,
@@ -13,7 +14,7 @@ import re
 import sys
 
 LAB = pathlib.Path(__file__).resolve().parent.parent
-SNS = pathlib.Path("/home/wxm/SnS_ModuleSystem")
+SNS = pathlib.Path(str(Path(__file__).resolve().parent / "baseline_sns_id"))
 ORIG = LAB.parent / "SolidAndShadeWB"
 OUT = LAB / "plans" / "sns_migration"
 OUT.mkdir(parents=True, exist_ok=True)

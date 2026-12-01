@@ -1,12 +1,13 @@
+from pathlib import Path
 #!/usr/bin/env python3
 """Scan SRML BRF files for steam-punk / mechanical related meshes."""
 import sys
 import os
 
-sys.path.insert(0, '/home/wxm/Downloads')
+sys.path.insert(0, str(Path.home() / "Downloads"))
 from blender_warband_sco import parse_brf
 
-resource_dir = '/home/wxm/GOG Games/Mount Blade Warband/game/Modules/SRML 0.76 RTS NC1.7/Resource'
+resource_dir = str(Path(__file__).resolve().parent.parent.parent.parent) + '/Modules/SRML 0.76 RTS NC1.7/Resource'
 
 brf_files = sorted([f for f in os.listdir(resource_dir) if f.endswith('.brf')])
 

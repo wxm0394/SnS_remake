@@ -1,3 +1,4 @@
+from pathlib import Path
 #!/usr/bin/env python3
 """
 Import SolidAndShadeWB K6 Towns, Castles, Villages, Pure Otherworld Scene Viewer Scenes,
@@ -15,9 +16,9 @@ import sys
 
 LAB = pathlib.Path(__file__).resolve().parent.parent
 MS_DIR = LAB / "module_system"
-MS_ORIG = pathlib.Path("/home/wxm/.gemini/antigravity/brain/bd205a2a-4507-45aa-b018-901a2066a38e/scratch/ms_orig")
-CSNS = pathlib.Path("/home/wxm/GOG Games/Mount Blade Warband/game/Modules/Carpathian Solid & Shade")
-SNS_MOD = pathlib.Path("/home/wxm/GOG Games/Mount Blade Warband/game/Modules/SolidAndShadeWB")
+MS_ORIG = pathlib.Path(str(Path(__file__).resolve().parent / "baseline_sns_id"))
+CSNS = pathlib.Path(str(Path(__file__).resolve().parent.parent.parent.parent) + "/Modules/Carpathian Solid & Shade")
+SNS_MOD = pathlib.Path(str(Path(__file__).resolve().parent.parent.parent.parent) + "/Modules/SolidAndShadeWB")
 
 sys.path.insert(0, str(LAB / "tools"))
 from inject_sns_k6_scenes import SCO_DEPLOY_MAP

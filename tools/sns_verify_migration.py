@@ -30,7 +30,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 LAB = ROOT / "module_system"
-SNS = Path("/home/wxm/SnS_ModuleSystem")
+SNS = Path(str(Path(__file__).resolve().parent / "baseline_sns_id"))
 GAME_ROOT = ROOT.parent.parent
 PLANS = ROOT / "plans" / "sns_migration"
 

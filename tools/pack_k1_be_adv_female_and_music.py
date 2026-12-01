@@ -1,3 +1,4 @@
+from pathlib import Path
 #!/usr/bin/env python3
 """
 Pack:
@@ -16,7 +17,7 @@ import struct
 import subprocess
 import sys
 
-MODS_DIR = "/home/wxm/GOG Games/Mount Blade Warband/game/Modules"
+MODS_DIR = str(Path(__file__).resolve().parent.parent.parent.parent) + "/Modules"
 SNS = os.path.join(MODS_DIR, "SnS_remake")
 BE = os.path.join(MODS_DIR, "Between Empires v1.0")
 WH = os.path.join(MODS_DIR, "Whitelinghand 2.3")

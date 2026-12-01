@@ -1,3 +1,4 @@
+from pathlib import Path
 #!/usr/bin/env python3
 """
 Idempotent post-batch2 restorer & K2 Half-Diesel Warhorse v3 finalizer for:
@@ -25,13 +26,13 @@ import struct
 import subprocess
 import sys
 
-MODS = pathlib.Path("/home/wxm/GOG Games/Mount Blade Warband/game/Modules")
+MODS = pathlib.Path(str(Path(__file__).resolve().parent.parent.parent.parent) + "/Modules")
 LAB = MODS / "SnS_remake"
 RES = LAB / "Resource"
 TEX = LAB / "Textures"
 SOH = MODS / "Soul of Honour"
 
-sys.path.insert(0, "/home/wxm/Downloads")
+sys.path.insert(0, str(Path.home() / "Downloads"))
 import blender_warband_sco as bws
 
 sys.path.insert(0, str(LAB / "tools"))

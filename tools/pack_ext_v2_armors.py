@@ -1,10 +1,11 @@
+from pathlib import Path
 #!/usr/bin/env python3
 """Extract & pack 29 curated armors from Mundus Igne et Gladio & Between Empires v1.0
 into clean Linux-safe BRFs (aidenn_ext_v2_mat.brf + aidenn_ext_v2_geo.brf) with
 full-mipmap DXT1/DXT5 Textures/ext_v2_*.dds and zero naming collisions."""
 import os, struct, glob, math, subprocess, tempfile
 
-GAME = "/home/wxm/GOG Games/Mount Blade Warband/game"
+GAME = str(Path(__file__).resolve().parent.parent.parent.parent)
 MODS = f"{GAME}/Modules"
 LAB  = f"{MODS}/SnS_remake"
 RES  = f"{LAB}/Resource"

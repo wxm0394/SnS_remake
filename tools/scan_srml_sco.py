@@ -1,3 +1,4 @@
+from pathlib import Path
 #!/usr/bin/env python3
 
 import os
@@ -169,7 +170,7 @@ def scan_sco_files(sco_dir, keywords):
     return results
 
 def main():
-    sco_dir = '/home/wxm/GOG Games/Mount Blade Warband/game/Modules/SRML 0.76 RTS NC1.7/SceneObj'
+    sco_dir = str(Path(__file__).resolve().parent.parent.parent.parent) + '/Modules/SRML 0.76 RTS NC1.7/SceneObj'
     keywords = ['qi_qiu', 're_qi', 'huo_ta', 'yan_men', 'balloon', 'airship', 'fei_ting', 'fei_chuan']
     
     results = scan_sco_files(sco_dir, keywords)

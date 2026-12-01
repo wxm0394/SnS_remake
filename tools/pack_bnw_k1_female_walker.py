@@ -1,3 +1,4 @@
+from pathlib import Path
 #!/usr/bin/env python3
 """
 Extract the brown caped trousers female civilian outfit from Brave New World:
@@ -15,10 +16,10 @@ import shutil
 import struct
 import sys
 
-sys.path.insert(0, "/home/wxm/Downloads")
+sys.path.insert(0, str(Path.home() / "Downloads"))
 import blender_warband_sco as bws
 
-GAME_DIR = "/home/wxm/GOG Games/Mount Blade Warband/game"
+GAME_DIR = str(Path(__file__).resolve().parent.parent.parent.parent)
 MOD_DIR = os.path.join(GAME_DIR, "Modules", "SnS_remake")
 BNW_DIR = os.path.join(GAME_DIR, "Modules", "Brave New World")
 

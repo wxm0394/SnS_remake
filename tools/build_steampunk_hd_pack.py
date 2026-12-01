@@ -1,3 +1,4 @@
+from pathlib import Path
 #!/usr/bin/env python3
 """
 Unified Blender 5.0.1 -> Mount & Blade: Warband (1.174) HD Steampunk Asset Pipeline
@@ -29,11 +30,11 @@ import numpy as np
 from scipy.ndimage import distance_transform_edt
 from PIL import Image, ImageChops, ImageEnhance, ImageOps
 
-MOD_DIR = "/home/wxm/GOG Games/Mount Blade Warband/game/Modules/SnS_remake"
+MOD_DIR = str(Path(__file__).resolve().parent.parent)
 RES_DIR = os.path.join(MOD_DIR, "Resource")
 TEX_DIR = os.path.join(MOD_DIR, "Textures")
 WORK_DIR = "/tmp/steampunk_hd_build"
-BLENDER5 = "/home/wxm/blender-5.0.1-linux-x64/blender"
+BLENDER5 = "${HOME}/blender-5.0.1-linux-x64/blender"
 
 os.makedirs(WORK_DIR, exist_ok=True)
 
@@ -685,7 +686,7 @@ export_obj_to_wb_json(
 # 3. arcane_pistol -> sp_hd_arcane_pistol (Warband Pistol: muzzle=+X, up=+Y)
 # =============================================================================
 print("=== 3. Building sp_hd_arcane_pistol ===", flush=True)
-bpy.ops.wm.open_mainfile(filepath="/agent_data/骑砍mod资源/Steampunk/arcane_pistol.blend")
+bpy.ops.wm.open_mainfile(filepath="${GAME_ROOT:-.}/骑砍mod资源/Steampunk/arcane_pistol.blend")
 mat_blued  = make_pbr_mat("arc_blued",  (0.24, 0.27, 0.31, 1.0), metallic=0.88, roughness=0.32, noise_scale=22.0, noise_var=0.20)
 mat_gold   = make_pbr_mat("arc_gold",   (0.72, 0.54, 0.22, 1.0), metallic=0.92, roughness=0.26, noise_scale=26.0, noise_var=0.18)
 mat_walnut = make_pbr_mat("arc_walnut", (0.30, 0.15, 0.07, 1.0), metallic=0.0,  roughness=0.52, noise_scale=18.0, noise_var=0.25)
@@ -761,7 +762,7 @@ export_obj_to_wb_json(
 # 5. colock -> sp_hd_gothic_clock_wall (Giant Gothic Mechanical Clockwork Wall)
 # =============================================================================
 print("=== 5. Building sp_hd_gothic_clock_wall ===", flush=True)
-bpy.ops.wm.open_mainfile(filepath="/agent_data/骑砍mod资源/Steampunk/colock.blend")
+bpy.ops.wm.open_mainfile(filepath="${GAME_ROOT:-.}/骑砍mod资源/Steampunk/colock.blend")
 mat_c_brass = make_pbr_mat("clk_brass", (0.64, 0.47, 0.20, 1.0), metallic=0.88, roughness=0.34, noise_scale=12.0, noise_var=0.22)
 mat_c_iron  = make_pbr_mat("clk_iron",  (0.24, 0.25, 0.27, 1.0), metallic=0.85, roughness=0.45, noise_scale=14.0, noise_var=0.20)
 mat_c_ivory = make_pbr_mat("clk_ivory", (0.82, 0.77, 0.65, 1.0), metallic=0.0,  roughness=0.58, noise_scale=10.0, noise_var=0.14)
@@ -806,7 +807,7 @@ export_obj_to_wb_json(
 # 6 & 7. DOCRender -> sp_hd_doc_plague_stand (Prop) & sp_hd_doc_plague_hat (Helmet + Full Leather Hood!)
 # =============================================================================
 print("=== 6 & 7. Building sp_hd_doc_plague_stand & sp_hd_doc_plague_hat ===", flush=True)
-bpy.ops.wm.open_mainfile(filepath="/agent_data/骑砍mod资源/Steampunk/DOCRender.blend")
+bpy.ops.wm.open_mainfile(filepath="${GAME_ROOT:-.}/骑砍mod资源/Steampunk/DOCRender.blend")
 mat_leather = make_pbr_mat("doc_leather", (0.24, 0.16, 0.10, 1.0), metallic=0.05, roughness=0.52, noise_scale=28.0, noise_var=0.22)
 mat_stand   = make_pbr_mat("doc_wood",    (0.34, 0.21, 0.11, 1.0), metallic=0.0,  roughness=0.48, noise_scale=18.0, noise_var=0.22)
 mat_hood    = make_pbr_mat("doc_hood",    (0.16, 0.14, 0.12, 1.0), metallic=0.0,  roughness=0.70, noise_scale=30.0, noise_var=0.18)
@@ -834,7 +835,7 @@ export_obj_to_wb_json(
 )
 
 # Second: Wearable static helmet (sp_hd_doc_plague_hat) = Hat/Beak ONLY + Full-Coverage Oiled Leather Balaclava Hood!
-bpy.ops.wm.open_mainfile(filepath="/agent_data/骑砍mod资源/Steampunk/DOCRender.blend")
+bpy.ops.wm.open_mainfile(filepath="${GAME_ROOT:-.}/骑砍mod资源/Steampunk/DOCRender.blend")
 mat_leather = make_pbr_mat("doc_leather2", (0.24, 0.16, 0.10, 1.0), metallic=0.05, roughness=0.50, noise_scale=28.0, noise_var=0.22)
 mat_hood    = make_pbr_mat("doc_hood2",    (0.15, 0.13, 0.11, 1.0), metallic=0.0,  roughness=0.72, noise_scale=32.0, noise_var=0.18)
 hat_obj = bpy.data.objects["Torus.001"]
@@ -948,7 +949,7 @@ export_obj_to_wb_json(
 # 10. VintageLeatherSatchel (Blender 5.0 1.94M-tri scan!) -> sp_hd_vintage_satchel
 # =============================================================================
 print("=== 10. Building sp_hd_vintage_satchel (Blender 5.0 native!) ===", flush=True)
-bpy.ops.wm.open_mainfile(filepath="/agent_data/骑砍mod资源/Steampunk/VintageLeatherSatchel.blend")
+bpy.ops.wm.open_mainfile(filepath="${GAME_ROOT:-.}/骑砍mod资源/Steampunk/VintageLeatherSatchel.blend")
 sat = bpy.data.objects["VintageLeatherSatchel"]
 # Create rich Victorian expedition satchel procedural shader (saddled brown leather + dusty slate-blue canvas flap + antique brass hardware!)
 mat_sat = bpy.data.materials.new("satchel_victorian")

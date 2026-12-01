@@ -1,3 +1,4 @@
+from pathlib import Path
 #!/usr/bin/env python3
 """
 M5 Builder: Port SnS Scene Layer (L3) into SnS_remake on migrate/sns-full.
@@ -16,7 +17,7 @@ import re
 import sys
 
 LAB = pathlib.Path(__file__).resolve().parent.parent
-SNS = pathlib.Path("/home/wxm/SnS_ModuleSystem")
+SNS = pathlib.Path(str(Path(__file__).resolve().parent / "baseline_sns_id"))
 PLANS = LAB / "plans" / "sns_migration"
 MS = LAB / "module_system"
 

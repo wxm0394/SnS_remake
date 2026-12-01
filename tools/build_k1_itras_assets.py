@@ -1,3 +1,4 @@
+from pathlib import Path
 #!/usr/bin/env python3
 """
 Build & pack K1 City 2: Itras (town_7 / 伊特拉斯, Würzburg Marienberg + Old Main Bridge + 1576 Juliusspital):
@@ -29,7 +30,7 @@ import sys
 import numpy as np
 from PIL import Image
 
-GAME_DIR = pathlib.Path("/home/wxm/GOG Games/Mount Blade Warband/game")
+GAME_DIR = pathlib.Path(str(Path(__file__).resolve().parent.parent.parent.parent))
 MODS_DIR = GAME_DIR / "Modules"
 LAB_DIR = MODS_DIR / "SnS_remake"
 RES_DIR = LAB_DIR / "Resource"

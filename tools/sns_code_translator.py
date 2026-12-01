@@ -31,7 +31,7 @@ from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
 ROOT = Path(__file__).resolve().parent.parent
-SNS_DIR = Path("/home/wxm/SnS_ModuleSystem")
+SNS_DIR = Path(str(Path(__file__).resolve().parent / "baseline_sns_id"))
 PLANS_DIR = ROOT / "plans" / "sns_migration"
 
 # SnS ID_*.py -> (etype, prefix_in_ID_file, warband_tag)

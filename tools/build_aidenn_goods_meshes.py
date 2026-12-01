@@ -1,3 +1,4 @@
+from pathlib import Path
 #!/usr/bin/env python3
 """
 Build & pack 9 upgraded Aidenn Trade Goods v1.2 meshes + pixel-accurate full-mipmap DDS textures:
@@ -26,7 +27,7 @@ import sys
 import numpy as np
 from PIL import Image, ImageDraw
 
-GAME_DIR = pathlib.Path("/home/wxm/GOG Games/Mount Blade Warband/game")
+GAME_DIR = pathlib.Path(str(Path(__file__).resolve().parent.parent.parent.parent))
 LAB_DIR = GAME_DIR / "Modules" / "SnS_remake"
 RES_DIR = LAB_DIR / "Resource"
 TEX_DIR = LAB_DIR / "Textures"

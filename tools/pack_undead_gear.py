@@ -1,3 +1,4 @@
+from pathlib import Path
 #!/usr/bin/env python3
 """
 Complete SolidAndShadeWB Supernatural & Undead Gear Packer for SnS_remake.
@@ -9,7 +10,7 @@ import os
 import pathlib
 import re
 
-GAME_DIR = "/home/wxm/GOG Games/Mount Blade Warband/game"
+GAME_DIR = str(Path(__file__).resolve().parent.parent.parent.parent)
 SRC_MOD_DIR = os.path.join(GAME_DIR, "Modules", "SolidAndShadeWB")
 LAB_DIR = os.path.join(GAME_DIR, "Modules", "SnS_remake")
 MS_DIR = os.path.join(LAB_DIR, "module_system")

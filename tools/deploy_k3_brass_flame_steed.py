@@ -1,3 +1,4 @@
+from pathlib import Path
 #!/usr/bin/env python3
 """
 Production Deployment Pipeline for the K3 Brass Clockwork Flame-Core Western Steed (T3 & T4):
@@ -26,7 +27,7 @@ import subprocess
 import sys
 from PIL import Image, ImageDraw, ImageFilter
 
-GAME_DIR = pathlib.Path("/home/wxm/GOG Games/Mount Blade Warband/game")
+GAME_DIR = pathlib.Path(str(Path(__file__).resolve().parent.parent.parent.parent))
 LAB_DIR = GAME_DIR / "Modules" / "SnS_remake"
 MS_DIR = LAB_DIR / "module_system"
 TOOLS_DIR = LAB_DIR / "tools"
@@ -35,7 +36,7 @@ RES_DIR = LAB_DIR / "Resource"
 TEX_DIR = LAB_DIR / "Textures"
 CNS_DIR = LAB_DIR / "languages" / "cns"
 
-sys.path.insert(0, "/home/wxm/Downloads")
+sys.path.insert(0, str(Path.home() / "Downloads"))
 sys.path.insert(0, str(TOOLS_DIR))
 import blender_warband_sco as bws
 from pack_innsmouth_gear import build_brf, pack_tag, scan_brf_file

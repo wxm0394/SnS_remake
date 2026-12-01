@@ -5,7 +5,7 @@ from header_operations import *
 from header_triggers import *
 
 WSC_TOWN_PROPS = [
-  ('light_green', 16384, '0', '0', [
+  ('wsc_light_green', 16384, '0', '0', [
     (ti_on_scene_prop_init, [
       (store_trigger_param_1, ":prop_instance_no"),
       (set_fixed_point_multiplier, 100),

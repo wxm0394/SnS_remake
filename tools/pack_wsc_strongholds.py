@@ -1,3 +1,4 @@
+from pathlib import Path
 #!/usr/bin/env python3
 """
 WSC_mistletoe 13-Town Lossless Migrator (Assets, Props, Items, Scenes & Manifest).
@@ -23,13 +24,13 @@ import struct
 import sys
 import types
 
-GAME_DIR = "/home/wxm/GOG Games/Mount Blade Warband/game"
+GAME_DIR = str(Path(__file__).resolve().parent.parent.parent.parent)
 LAB_DIR = os.path.join(GAME_DIR, "Modules", "SnS_remake")
 WSC_DIR = os.path.join(GAME_DIR, "Modules", "WSC_mistletoe")
 MS_DIR = os.path.join(LAB_DIR, "module_system")
 TOOLS_DIR = os.path.join(LAB_DIR, "tools")
 
-sys.path.insert(0, "/home/wxm/Downloads")
+sys.path.insert(0, str(Path.home() / "Downloads"))
 sys.path.insert(0, TOOLS_DIR)
 import blender_warband_sco as bws
 import pack_acw_ports as pap
@@ -187,8 +188,8 @@ WSC_PROP_TRIGGERS = {
 def load_lab_with_srml_ms():
     """Import Lab module_scene_props & module_items (including SRML, with WSC stubbed empty)."""
     orig_sys_path = list(sys.path)
-    if "/home/wxm/Downloads" in sys.path:
-        sys.path.remove("/home/wxm/Downloads")
+    if str(Path.home() / "Downloads") in sys.path:
+        sys.path.remove(str(Path.home() / "Downloads"))
     sys.path.insert(0, MS_DIR)
 
     stub_props = types.ModuleType("wsc_town_props")

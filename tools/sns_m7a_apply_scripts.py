@@ -31,7 +31,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 LAB = ROOT / "module_system"
-SNS = Path("/home/wxm/SnS_ModuleSystem")
+SNS = Path(str(Path(__file__).resolve().parent / "baseline_sns_id"))
 PLANS = ROOT / "plans" / "sns_migration"
 
 sys.path.insert(0, str(ROOT / "tools"))

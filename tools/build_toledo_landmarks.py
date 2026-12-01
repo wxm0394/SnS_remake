@@ -1,3 +1,4 @@
+from pathlib import Path
 #!/usr/bin/env python3
 """
 Build and pack all Toledo (town_6) Herrerian monumental landmark assets:
@@ -29,12 +30,12 @@ import sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
-GAME_DIR = pathlib.Path("/home/wxm/GOG Games/Mount Blade Warband/game")
+GAME_DIR = pathlib.Path(str(Path(__file__).resolve().parent.parent.parent.parent))
 LAB_DIR = GAME_DIR / "Modules" / "SnS_remake"
 CARP_DIR = GAME_DIR / "Modules" / "Carpathian Solid & Shade"
 RES_DIR = LAB_DIR / "Resource"
 TEX_DIR = LAB_DIR / "Textures"
-ART_DIR = pathlib.Path("/home/wxm/.gemini/antigravity/brain/bd205a2a-4507-45aa-b018-901a2066a38e")
+ART_DIR = pathlib.Path(str(Path(__file__).resolve().parent.parent / "build" / "qa") + "")
 
 sys.path.insert(0, str(LAB_DIR / "tools"))
 import fix_rigging_and_skin_shaders as frs

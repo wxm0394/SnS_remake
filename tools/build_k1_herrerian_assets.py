@@ -1,3 +1,4 @@
+from pathlib import Path
 #!/usr/bin/env python3
 """
 K1 Herrerian + Late Gothic Batch Recolor & Zero-Pollution Isolation Builder.
@@ -29,7 +30,7 @@ from collections import Counter, defaultdict
 import numpy as np
 from PIL import Image, ImageDraw
 
-GAME_DIR = "/home/wxm/GOG Games/Mount Blade Warband/game"
+GAME_DIR = str(Path(__file__).resolve().parent.parent.parent.parent)
 LAB_DIR = os.path.join(GAME_DIR, "Modules", "SnS_remake")
 TEX_LAB = os.path.join(LAB_DIR, "Textures")
 TEX_COM = os.path.join(GAME_DIR, "Textures")
@@ -37,7 +38,7 @@ RES_LAB = os.path.join(LAB_DIR, "Resource")
 RES_COM = os.path.join(GAME_DIR, "CommonRes")
 TOOLS_DIR = os.path.join(LAB_DIR, "tools")
 
-sys.path.insert(0, "/home/wxm/Downloads")
+sys.path.insert(0, str(Path.home() / "Downloads"))
 sys.path.insert(0, TOOLS_DIR)
 import blender_warband_sco as bws
 from pack_acw_ports import build_brf, pack_tag, rewrite_material_record, scan_brf_file
@@ -46,7 +47,7 @@ K1_TOWNS = {4, 6, 7, 16}
 OUT_MAT_BRF = os.path.join(RES_LAB, "k1_herrerian_arch_mat.brf")
 OUT_GEO_BRF = os.path.join(RES_LAB, "k1_herrerian_arch_geo.brf")
 MANIFEST_OUT = os.path.join(TOOLS_DIR, "k1_herrerian_manifest.json")
-QA_SHEET_OUT = "/home/wxm/.gemini/antigravity/brain/bd205a2a-4507-45aa-b018-901a2066a38e/k1_herrerian_recolor_qa.png"
+QA_SHEET_OUT = str(Path(__file__).resolve().parent.parent / "build" / "qa") + "/k1_herrerian_recolor_qa.png"
 
 # Runtime-replaced props that MUST NEVER be remapped (incl. dynamic lord banner `spr_banner_a`)
 PROTECTED_PROPS = {

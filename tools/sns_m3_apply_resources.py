@@ -1,3 +1,4 @@
+from pathlib import Path
 #!/usr/bin/env python3
 """
 M3 Builder: Port SnS Resource Layer (L0-L1) into SnS_remake on migrate/sns-full.
@@ -32,7 +33,7 @@ import sys
 from PIL import Image
 
 LAB = pathlib.Path(__file__).resolve().parent.parent
-SNS = pathlib.Path("/home/wxm/SnS_ModuleSystem")
+SNS = pathlib.Path(str(Path(__file__).resolve().parent / "baseline_sns_id"))
 ORIG = LAB.parent / "SolidAndShadeWB"
 PLANS = LAB / "plans" / "sns_migration"
 MS = LAB / "module_system"

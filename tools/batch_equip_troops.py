@@ -1,3 +1,4 @@
+from pathlib import Path
 #!/usr/bin/env python3
 """
 Deterministic, guardrail-enforced batch troop equipper & verifier for SnS_remake.
@@ -18,11 +19,11 @@ import os
 import re
 import sys
 
-GAME_DIR = "/home/wxm/GOG Games/Mount Blade Warband/game"
+GAME_DIR = str(Path(__file__).resolve().parent.parent.parent.parent)
 LAB_DIR = os.path.join(GAME_DIR, "Modules", "SnS_remake")
 MS_DIR = os.path.join(LAB_DIR, "module_system")
 TOOLS_DIR = os.path.join(LAB_DIR, "tools")
-REBUILT_MS_DIR = "/home/wxm/SnS_ModuleSystem"
+REBUILT_MS_DIR = str(Path(__file__).resolve().parent / "baseline_sns_id")
 
 IMPORTED_ITEM_PREFIXES = (
     "itm_wf_",
@@ -51,7 +52,7 @@ IMPORTED_ITEM_PREFIXES = (
 )
 
 sys.path.insert(0, TOOLS_DIR)
-sys.path.insert(0, "/home/wxm/Downloads")
+sys.path.insert(0, str(Path.home() / "Downloads"))
 import pack_acw_ports as pap
 import pack_innsmouth_gear as pig
 
@@ -164,7 +165,7 @@ def load_eligible_item_ids():
 
 
 def load_rebuilt_base_item_ids():
-    """Return base item IDs present in /home/wxm/SnS_ModuleSystem (for portability checks)."""
+    """Return base item IDs present in ${HOME}/SnS_ModuleSystem (for portability checks)."""
     items_py = os.path.join(REBUILT_MS_DIR, "module_items.py")
     if not os.path.isfile(items_py):
         return None

@@ -35,7 +35,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 LAB = ROOT / "module_system"
-SNS = Path("/home/wxm/SnS_ModuleSystem")
+SNS = Path(str(Path(__file__).resolve().parent / "baseline_sns_id"))
 
 sys.path.insert(0, str(ROOT / "tools"))
 from sns_code_translator import SnSTranslator

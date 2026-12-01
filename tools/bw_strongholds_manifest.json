@@ -1,5 +1,5 @@
 {
-  "source_dir": "/home/wxm/GOG Games/Mount Blade Warband/game/Modules/Barbed Wire",
+  "source_dir": "../Barbed Wire",
   "scenes": [
     {
       "dst_scn": "scn_bw_town_12_center",

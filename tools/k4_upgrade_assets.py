@@ -1,3 +1,4 @@
+from pathlib import Path
 #!/usr/bin/env python3
 """
 K4 Phase 2 Upgrade Asset Builder (v3):
@@ -20,10 +21,10 @@ import sys
 
 from PIL import Image, ImageDraw, ImageEnhance
 
-sys.path.insert(0, "/home/wxm/Downloads")
+sys.path.insert(0, str(Path.home() / "Downloads"))
 import blender_warband_sco as bws
 
-GAME_DIR = "/agent_data/GOG Games/Mount Blade Warband/game"
+GAME_DIR = str(Path(__file__).resolve().parent.parent.parent.parent)
 MODS_DIR = os.path.join(GAME_DIR, "Modules")
 LAB_DIR = os.path.join(MODS_DIR, "SnS_remake")
 

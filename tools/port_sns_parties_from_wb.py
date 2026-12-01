@@ -1,3 +1,4 @@
+from pathlib import Path
 #!/usr/bin/env python3
 """
 Generate SnS_remake/module_system/module_parties.py 1-to-1 from SolidAndShadeWB/parties.txt.
@@ -8,7 +9,7 @@ Generate SnS_remake/module_system/module_parties.py 1-to-1 from SolidAndShadeWB/
 import os
 import re
 
-GAME = "/home/wxm/GOG Games/Mount Blade Warband/game"
+GAME = str(Path(__file__).resolve().parent.parent.parent.parent)
 LAB_MS = os.path.join(GAME, "Modules", "SnS_remake", "module_system")
 REB_MS = os.path.join(GAME, "Modules", "SolidAndShade_Rebuilt", "SnS_ModuleSystem")
 WB_PARTIES = os.path.join(GAME, "Modules", "SolidAndShadeWB", "parties.txt")

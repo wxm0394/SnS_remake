@@ -1,3 +1,4 @@
+from pathlib import Path
 #!/usr/bin/env python3
 """
 DAC Hoods and Robes Extractor for SnS_remake.
@@ -22,10 +23,10 @@ import shutil
 import struct
 import sys
 
-sys.path.insert(0, "/home/wxm/Downloads")
+sys.path.insert(0, str(Path.home() / "Downloads"))
 import blender_warband_sco as bws
 
-GAME_DIR = "/agent_data/GOG Games/Mount Blade Warband/game"
+GAME_DIR = str(Path(__file__).resolve().parent.parent.parent.parent)
 LAB_DIR = os.path.join(GAME_DIR, "Modules", "SnS_remake")
 sys.path.insert(0, os.path.join(LAB_DIR, "tools"))
 from pack_acw_ports import build_brf, pack_tag, scan_brf_file

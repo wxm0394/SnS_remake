@@ -1,3 +1,4 @@
+from pathlib import Path
 #!/usr/bin/env python3
 """
 Continent-Wide City & Fortress Scene Pack Harvester & Scene Entry Updater.
@@ -23,7 +24,7 @@ import struct
 import sys
 import types
 
-GAME_DIR = "/home/wxm/GOG Games/Mount Blade Warband/game"
+GAME_DIR = str(Path(__file__).resolve().parent.parent.parent.parent)
 MODS_DIR = os.path.join(GAME_DIR, "Modules")
 LAB_DIR = os.path.join(MODS_DIR, "SnS_remake")
 MS_DIR = os.path.join(LAB_DIR, "module_system")
@@ -34,7 +35,7 @@ W1866_DIR = os.path.join(MODS_DIR, "1866_for_Warband-master")
 RCW_DIR = os.path.join(MODS_DIR, "Civil War in Russia v0.26 by Newoh")
 BNW_DIR = os.path.join(MODS_DIR, "Brave New World")
 
-sys.path.insert(0, "/home/wxm/Downloads")
+sys.path.insert(0, str(Path.home() / "Downloads"))
 sys.path.insert(0, TOOLS_DIR)
 import blender_warband_sco as bws
 import pack_acw_ports as pap
@@ -186,8 +187,8 @@ def archive_originals():
 def load_lab_base_ms():
     """Load Lab module_scene_props & module_items with continent_scene_* stubbed empty."""
     orig_sys_path = list(sys.path)
-    if "/home/wxm/Downloads" in sys.path:
-        sys.path.remove("/home/wxm/Downloads")
+    if str(Path.home() / "Downloads") in sys.path:
+        sys.path.remove(str(Path.home() / "Downloads"))
     sys.path.insert(0, MS_DIR)
 
     sp_stub = types.ModuleType("continent_scene_props")

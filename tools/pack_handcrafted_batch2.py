@@ -1,3 +1,4 @@
+from pathlib import Path
 #!/usr/bin/env python3
 """
 Handcrafted Batch 2 Asset Overhaul + Blender Visual QA:
@@ -33,14 +34,14 @@ import struct
 import subprocess
 import sys
 
-GAME_DIR = pathlib.Path("/home/wxm/GOG Games/Mount Blade Warband/game")
+GAME_DIR = pathlib.Path(str(Path(__file__).resolve().parent.parent.parent.parent))
 MODS_DIR = GAME_DIR / "Modules"
 LAB_DIR = MODS_DIR / "SnS_remake"
 RES_DIR = LAB_DIR / "Resource"
 TEX_DIR = LAB_DIR / "Textures"
-ART_DIR = pathlib.Path("/home/wxm/.gemini/antigravity/brain/bd205a2a-4507-45aa-b018-901a2066a38e")
+ART_DIR = pathlib.Path(str(Path(__file__).resolve().parent.parent / "build" / "qa") + "")
 
-sys.path.insert(0, "/home/wxm/Downloads")
+sys.path.insert(0, str(Path.home() / "Downloads"))
 import blender_warband_sco as bws
 from hd_gear_helper import build_hd_gear_cluster_raw
 
@@ -506,7 +507,7 @@ def render_blender_qa():
 import bpy, math, os, sys
 from mathutils import Vector
 
-sys.path.insert(0, "/home/wxm/Downloads")
+sys.path.insert(0, str(Path.home() / "Downloads"))
 import blender_warband_sco as bws
 from hd_gear_helper import build_hd_gear_cluster_raw
 

@@ -1,3 +1,4 @@
+from pathlib import Path
 #!/usr/bin/env python3
 """
 Convert uploaded LithuanianVodka.blend into an optimized Warband BRF weapon mesh:
@@ -14,8 +15,8 @@ import subprocess
 import tempfile
 from PIL import Image, ImageDraw
 
-MOD = "/home/wxm/GOG Games/Mount Blade Warband/game/Modules/SnS_remake"
-BLEND = "/home/wxm/.gemini/antigravity/brain/bd205a2a-4507-45aa-b018-901a2066a38e/.user_uploaded/media_1795692792086_0856082a.blend"
+MOD = str(Path(__file__).resolve().parent.parent)
+BLEND = str(Path(__file__).resolve().parent.parent / "build" / "qa") + "/.user_uploaded/media_1795692792086_0856082a.blend"
 RES = os.path.join(MOD, "Resource")
 TEX = os.path.join(MOD, "Textures")
 SND = os.path.join(MOD, "Sounds")

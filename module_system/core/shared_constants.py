@@ -1,36 +1,68 @@
 # -*- coding: utf-8 -*-
 """
-SnS_remake Unified Slot Partition & Shared Constants Registry
-=============================================================
-Enforces strict, non-overlapping slot ranges across Native, Formations v5,
-TLD Morale, AVFX/K3 Weapons, and the 7 Gothic Occult Tactical Systems.
-Validated automatically on every build by `core/validation.py`.
+SnS_remake Unified Slot Partition & Tactical Constants Registry
+===============================================================
+Single source of truth for Agent Slots, Party Slots, Troop Slots,
+and trp_temp_array_a Ring-Buffer Ranges.
+Validated at build time by `core/validation.py` to prevent overlapping
+slot allocations across Native, Formations v5, TLD Morale, and SnS Occult.
 """
 
-# ------------------------------------------------------------------------------
-# Agent Slot Partitions (0..99)
-# ------------------------------------------------------------------------------
 AGENT_SLOT_PARTITIONS = {
-    "native_siege_and_tutorial": (0, 25),
-    "formations_v5_core":        (26, 73),
-    "tld_morale_and_cohesion":   (74, 78),
-    "avfx_combat_and_decapitation": (81, 84),
-    "formations_armor_cache":    (85, 85),
-    "k3_gelin_tripod_instance":  (88, 88),
-    "sns_occult_tactics_v6":     (89, 99),
+    "native_combat_and_duel":          (0, 25),
+    "formations_v5_and_gatling":       (26, 69),
+    "tld_morale_and_siege_ep":         (70, 80),
+    "custom_battle_squad_kill_wound":  (81, 88),
+    "occult_tactics_v6":               (89, 99),
 }
 
-# ------------------------------------------------------------------------------
-# High-Range Array Buffer Partitions on `trp_temp_array_a` (0..795)
-# ------------------------------------------------------------------------------
 TEMP_ARRAY_A_PARTITIONS = {
-    "scratch_roster_and_sorting": (0, 127),
-    "flare_and_smoke_buffers":    (500, 529),
-    "necro_team_anchors":         (530, 545),
-    "corpse_conversion_ring":     (550, 615),
-    "dread_and_holy_aura_sources":(620, 643),
-    "corpse_school_and_agents":   (660, 723),
-    "custom_battle_scoreboard":   (730, 780),
-    "sanity_team_headcounts":     (781, 784),
-    "morale_casualty_ratio_gates":(785, 795),
+    "native_and_custom_battle_Scratch": (0, 499),
+    "flare_and_smoke_ring_buffer":      (500, 529),
+    "necromancer_team_anchors":         (530, 549),
+    "corpse_conversion_ring_buffer_a":  (550, 619),
+    "dread_and_holy_aura_sources":      (620, 659),
+    "corpse_conversion_ring_buffer_b":  (660, 729),
+    "custom_battle_scoreboard_stats":   (730, 795),
 }
+
+# Dedicated Agent Slots (89..99)
+slot_agent_cb_squad_id            = 89
+slot_tactics_sanity               = 90
+slot_tactics_flare                = 91
+slot_tactics_overdrive            = 92
+slot_tactics_regen_locked         = 93
+slot_tactics_illuminated          = 94
+slot_tactics_volley_boost         = 95
+slot_tactics_volley_rank          = 96
+slot_tactics_sanity_routed        = 97
+slot_tactics_volley_state         = 98
+slot_tactics_stealth_active       = 99
+
+# High-Range Array Slots on `trp_temp_array_a` (500..780)
+SLOT_FLARE_RING_CURSOR            = 500
+SLOT_MSG_COOLDOWN_TIMER           = 501
+SLOT_SMOKE_X                      = 505
+SLOT_SMOKE_Y                      = 506
+SLOT_SMOKE_Z                      = 507
+SLOT_SMOKE_TIMER                  = 508
+SLOT_FLARE_X_BASE                 = 510
+SLOT_FLARE_Y_BASE                 = 514
+SLOT_FLARE_Z_BASE                 = 518
+SLOT_FLARE_TIMER_BASE             = 522
+SLOT_FLARE_PROP_BASE              = 526
+SLOT_TEAM_HAD_ANCHOR_BASE         = 530
+SLOT_TEAM_ALIVE_ANCHOR_BASE       = 534
+SLOT_TEAM_ANCHOR_AGENT_BASE       = 538
+SLOT_TEAM_RAISE_TROOP_BASE        = 542
+SLOT_CORPSE_RING_CURSOR           = 550
+SLOT_CORPSE_X_BASE                = 552
+SLOT_CORPSE_Y_BASE                = 568
+SLOT_CORPSE_Z_BASE                = 584
+SLOT_CORPSE_USED_BASE             = 600
+SLOT_DREAD_SRC_BASE               = 620
+SLOT_HOLY_SRC_BASE                = 632
+SLOT_CORPSE_TROOP_BASE            = 660
+SLOT_CORPSE_SCHOOL_BASE           = 676
+SLOT_CORPSE_KILLER_TEAM_BASE      = 692
+SLOT_CORPSE_AGENT_BASE            = 708

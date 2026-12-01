@@ -9017,7 +9017,7 @@ scripts = [
             (get_distance_between_positions, ":dist_2", pos0, pos1),
             (try_begin),
               (lt, ":dist_2", 300),
-              (assign, ":friend_near_score", 300, ":dist_2"),
+              (store_sub, ":friend_near_score", 300, ":dist_2"),
             (else_try),
               (assign, ":friend_near_score", 0),
             (try_end),
@@ -15405,7 +15405,7 @@ scripts = [
       
       (party_stack_get_num_wounded, ":num_wounded", "p_player_casualties", ":i_stack"),
       (store_mul, ":stack_size_mul_2", ":stack_size", 2),
-      (store_sub, ":stack_size_mul_2_sub_wounded", ":num_wounded"),
+      (store_sub, ":stack_size_mul_2_sub_wounded", ":stack_size_mul_2", ":num_wounded"),
       
       (store_character_level, ":level", ":stack_troop"),    
       (store_add, ":gain", ":level", 3),
@@ -15490,7 +15490,7 @@ scripts = [
         
         (party_stack_get_num_wounded, ":num_wounded", "p_ally_casualties", ":i_stack"),
         (store_mul, ":stack_size_mul_2", ":stack_size", 2),
-        (store_sub, ":stack_size_mul_2_sub_wounded", ":num_wounded"),
+        (store_sub, ":stack_size_mul_2_sub_wounded", ":stack_size_mul_2", ":num_wounded"),
 
         (store_character_level, ":level", ":stack_troop"),    
         (store_add, ":gain", ":level", 3),
@@ -18173,8 +18173,8 @@ scripts = [
 	              (troop_get_upgrade_troop, ":level_up_troop", ":quest_target_troop", 0),
 	              (gt, ":level_up_troop", 0),
 	              (assign, ":quest_target_troop", ":level_up_troop"),
-	              (val_mul, ":quest_gold_reward", ":quest_gold_reward", 7),
-	              (val_div, ":quest_gold_reward", ":quest_gold_reward", 4),
+	              (val_mul, ":quest_gold_reward", 7),
+	              (val_div, ":quest_gold_reward", 4),
 	            (try_end),
 	      
 	            (assign, ":quest_xp_reward", ":quest_gold_reward"),
@@ -19828,7 +19828,7 @@ scripts = [
           (eq, ":besiege_mode", 0),
           (lt, ":reln_with_player", 0),
           (gt, ":reln_with_enemy", 0),
-          (party_get_slot, ":party_type", ":party_no"),
+          (party_get_slot, ":party_type", ":party_no", slot_party_type),
           
           (assign, ":enemy_is_bandit_party_and_level_is_greater_than_6", 0),
           (try_begin),
@@ -19878,7 +19878,7 @@ scripts = [
           (try_end),          
           (eq, ":do_join", 1),
           
-          (party_get_slot, ":party_type", ":party_no"),
+          (party_get_slot, ":party_type", ":party_no", slot_party_type),
           (eq, ":party_type", spt_kingdom_hero_party),
           (party_stack_get_troop_id, ":leader", ":party_no", 0),
           #(troop_get_slot, ":player_relation", ":leader", slot_troop_player_relation),
@@ -21119,7 +21119,7 @@ scripts = [
 #Rebellion changes begin: 
       (try_begin),
         (eq, ":party_type", spt_kingdom_hero_party),
-        (party_stack_get_troop_id, ":leader", ":party_no"),
+        (party_stack_get_troop_id, ":leader", ":party_no", 0),
         (troop_get_slot, ":party_faction",  ":leader", slot_troop_original_faction),
       (try_end),
 #Rebellion changes end
@@ -21971,7 +21971,7 @@ scripts = [
 
                #give loot gold to raid leader
                (troop_get_slot, ":raid_leader_gold", ":raid_leader", slot_troop_wealth),
-               (party_get_slot, ":village_prosperity", ":village_no"),
+               (party_get_slot, ":village_prosperity", ":village_no", slot_town_prosperity),
                (store_mul, ":value_of_loot", ":village_prosperity", 60), #average is 3000
                (val_add, ":raid_leader_gold", ":value_of_loot"),
                (troop_set_slot, ":raid_leader", slot_troop_wealth, ":raid_leader_gold"),			   			   
@@ -30702,7 +30702,7 @@ scripts = [
     (try_end),
     (try_begin),
       (eq, ":troop_no", "trp_player"),
-      (faction_get_slot, ":faction_leader", "$players_kingdom"),
+      (faction_get_slot, ":faction_leader", "$players_kingdom", slot_faction_leader),
       (call_script, "script_troop_get_player_relation", ":faction_leader"),
       (assign, ":leader_relation", reg0),
       #(troop_get_slot, ":leader_relation", ":faction_leader", slot_troop_player_relation),
@@ -31282,7 +31282,7 @@ scripts = [
 	#Name faction
 	(try_begin),
 		(is_between, ":liege", active_npcs_begin, active_npcs_end),
-		(store_faction_of_troop, ":liege_faction"),
+		(store_faction_of_troop, ":liege_faction", "trp_player"),
 		(is_between, ":liege_faction", npc_kingdoms_begin, npc_kingdoms_end),
 		(faction_get_slot, ":adjective_string", ":liege_faction", slot_faction_adjective),
 		(str_store_string, s1, ":adjective_string"),
@@ -45845,7 +45845,7 @@ scripts = [
 		(try_begin),
 		  (eq, ":faction_no", "$players_kingdom"),
 		  (val_sub, ":faction_score", 100),
-		  (val_add, "$player_right_to_rule"),
+		  (val_add, "$player_right_to_rule", 0),
 		(try_end),
 
 		(gt, ":faction_score", ":score_to_beat"),

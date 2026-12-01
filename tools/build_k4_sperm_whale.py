@@ -1,3 +1,4 @@
+from pathlib import Path
 #!/usr/bin/env python3
 """
 Build & verify K4 Whaling Guild Capital Hero Landmark:
@@ -22,11 +23,11 @@ import sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
-GAME_DIR = pathlib.Path("/home/wxm/GOG Games/Mount Blade Warband/game")
+GAME_DIR = pathlib.Path(str(Path(__file__).resolve().parent.parent.parent.parent))
 LAB_DIR = GAME_DIR / "Modules" / "SnS_remake"
 RES_DIR = LAB_DIR / "Resource"
 TEX_DIR = LAB_DIR / "Textures"
-ART_DIR = pathlib.Path("/home/wxm/.gemini/antigravity/brain/bd205a2a-4507-45aa-b018-901a2066a38e")
+ART_DIR = pathlib.Path(str(Path(__file__).resolve().parent.parent / "build" / "qa") + "")
 
 sys.path.insert(0, str(LAB_DIR / "tools"))
 from build_toledo_landmarks import ManifoldBodyBuilder, save_dds_full_mips, write_full_brf
@@ -67,7 +68,7 @@ import math, os, subprocess, sys
 import bpy
 from mathutils import Vector
 
-sys.path.insert(0, "/home/wxm/Downloads")
+sys.path.insert(0, str(Path.home() / "Downloads"))
 import blender_warband_sco as bws
 
 LAB = str(Path(__file__).resolve().parent.parent)
