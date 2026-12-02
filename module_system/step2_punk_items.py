@@ -229,13 +229,12 @@ STEP2_PUNK_OVERHAUL_ITEMS = [
        (particle_system_burst, "psys_arkham_rf_harmonic_shimmer", pos1, 18),
    ])]],
 
-  ["k5_arkham_acoustic_grenade", "[K5/ARKHAM] Miskatonic Clockwork Timed Chlorine Mine", [("k5_arkham_acoustic_grenade", 0), ("k5_arkham_acoustic_grenade", ixmesh_flying_ammo)],
+  ["k5_arkham_acoustic_grenade", "[K5/ARKHAM] Miskatonic Clockwork Acoustic Resonance Orb", [("k5_arkham_acoustic_grenade", 0), ("k5_arkham_acoustic_grenade", ixmesh_flying_ammo)],
    itp_type_thrown|itp_merchandise|itp_primary|itp_bonus_against_shield, itcf_throw_stone,
    1550, weight(2.2)|abundance(35)|difficulty(0)|spd_rtng(95)|shoot_speed(26)|weapon_length(10)|max_ammo(3)|thrust_damage(10, blunt)|accuracy(92), imodbits_none,
    [(ti_on_init_item, [
        (set_position_delta, 0, 0, 8),
-       (particle_system_add_new, "psys_avfx_wotw_items_poison_cloud"),
-       (particle_system_add_new, "psys_avfx_wotw_poison_sparks"),
+       (particle_system_add_new, "psys_arkham_sonic_orb_core"),
    ]),
     (ti_on_missile_hit, [
        (store_trigger_param_1, ":shooter"),
@@ -322,9 +321,9 @@ STEP2_PUNK_OVERHAUL_ITEMS = [
    itp_type_hand_armor|itp_merchandise|itp_covers_beard, 0, 1180,
    weight(1.25)|abundance(45)|difficulty(0)|body_armor(10), imodbits_armor],
 
-  ["k1_plague_doctor_hat_a", "[K1/INQ] 17th-Century Solomon Quarantine Physician Hat & Beak", [("sp_hd_doc_plague_hat", 0)],
-   itp_type_head_armor|itp_merchandise|itp_covers_head|itp_covers_hair|itp_covers_beard, 0, 920,
-   weight(1.25)|abundance(40)|difficulty(0)|head_armor(34), imodbits_cloth],
+  ["k1_plague_doctor_hat_a", "[K1/INQ] 17th-Century Toledo Plague-Physician Tricorne & Beak (Legacy)", [("k1_plague_doctor_hat_b", 0)],
+   itp_type_head_armor|itp_covers_head|itp_covers_hair|itp_covers_beard|itp_fit_to_head|itp_attach_armature, 0, 920,
+   weight(1.25)|abundance(0)|difficulty(0)|head_armor(36), imodbits_cloth],
 
   ["k1_plague_doctor_hat_b", "[K1/INQ] 17th-Century Toledo Plague-Physician Tricorne & Beak", [("k1_plague_doctor_hat_b", 0)],
    itp_type_head_armor|itp_merchandise|itp_covers_head|itp_covers_hair|itp_covers_beard|itp_fit_to_head|itp_attach_armature, 0, 980,
@@ -351,7 +350,7 @@ STEP2_PUNK_OVERHAUL_ITEMS = [
    itp_type_head_armor|itp_merchandise|itp_covers_head, 0, 2450,
    weight(3.0)|abundance(30)|difficulty(8)|head_armor(52), imodbits_armor],
 
-  ["k1_inq_goggle_visor_helm", "[K1/INQ] Solomon Brass-Goggled Steam-Visor Greathelm", [("k1_bnw_gr_grenadier_3", 0)],
-   itp_type_head_armor|itp_merchandise|itp_covers_head, 0, 2380,
-   weight(2.8)|abundance(30)|difficulty(8)|head_armor(51), imodbits_armor],
+  ["k1_inq_goggle_visor_helm", "[K1/INQ] Solomon Gilded-Spike Crimson Praetorian Greathelm", [("k1_bnw_it_preatorian", 0)],
+   itp_type_head_armor|itp_merchandise|itp_fit_to_head, 0, 2480,
+   weight(2.9)|abundance(30)|difficulty(8)|head_armor(52), imodbits_armor],
 ]

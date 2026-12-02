@@ -187,3 +187,7 @@ psys_app_shell_longsmoke = 185
 psys_app_shell_flash = 186
 psys_app_shell_rockets = 187
 psys_app_shell_dirtsplosion = 188
+psys_arkham_sonic_orb_ring = 189
+psys_arkham_sonic_orb_pulse = 190
+psys_arkham_sonic_orb_core = 191
+psys_arkham_sonic_orb_hit = 192

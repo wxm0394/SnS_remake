@@ -1633,7 +1633,7 @@ common_chemical_gas_clouds_tick = (
     # Ensure gas-mask item slots are initialized and cloud ring buffer cleared at mission start
     (try_begin),
       (this_or_next|le, ":now", 2),
-      (neg|item_slot_ge, "itm_k1_plague_doctor_hat_a", slot_item_gas_mask_protection, 1),
+      (neg|item_slot_ge, "itm_k1_plague_doctor_hat_b", slot_item_gas_mask_protection, 1),
       (call_script, "script_init_gas_mask_item_slots"),
       (try_begin),
         (le, ":now", 2),
@@ -1669,6 +1669,10 @@ common_chemical_gas_clouds_tick = (
       (troop_get_slot, ":shooter", "trp_temp_array_c", ":s_a"),
 
       # Visual cloud emission moved to smooth 0.35s common_chemical_gas_visual_tick (damage cadence stays 1.0s)
+      (try_begin),
+        (eq, ":gas_type", 4),
+        (play_sound_at_position, "snd_punk_music_box_sonic", pos1),
+      (try_end),
 
       # Check all agents within 400 cm (4 meters)
       (try_for_agents, ":tgt"),
@@ -1705,6 +1709,9 @@ common_chemical_gas_clouds_tick = (
           (else_try),
             (eq, ":gas_type", 2),
             (particle_system_burst, "psys_avfx_wotw_burning_smoke", pos3, 4),
+          (else_try),
+            (eq, ":gas_type", 4),
+            (particle_system_burst, "psys_arkham_sonic_orb_hit", pos3, 8),
           (else_try),
             (eq, ":gas_type", 5),
             (particle_system_burst, "psys_avfx_wsc_arrow_fire_sparks", pos3, 4),
@@ -1836,12 +1843,15 @@ common_chemical_gas_visual_tick = (
         (particle_system_burst, "psys_avfx_wsc_pan_smoke", pos1, ":c_low"),
         (particle_system_burst, "psys_gas_leak", pos1, ":c_jet"),
       (else_try),
-        # gas_type 4: K5 Chlorine Mine -> heavy ground-settled WotW poison cloud + WSC warpstone wall + olive blanket + acid sparks
+        # gas_type 4: K5 Arkham Acoustic Resonance Orb -> concentric expanding sonic wave rings wave-after-wave (0.35s cadence, 4m radius)
         (eq, ":gas_type", 4),
-        (particle_system_burst, "psys_avfx_wotw_poison_cloud", pos1, ":c_main"),
-        (particle_system_burst, "psys_avfx_wsc_warpstone_smoke_big", pos1, ":c_low"),
-        (particle_system_burst, "psys_avfx_wsc_nurgle_smoke", pos1, ":c_low"),
-        (particle_system_burst, "psys_avfx_wotw_poison_sparks", pos1, ":c_jet"),
+        (copy_position, pos2, pos1),
+        (position_move_z, pos2, 25),
+        (particle_system_burst, "psys_arkham_sonic_orb_ring", pos2, 3),
+        (copy_position, pos3, pos1),
+        (position_move_z, pos3, 95),
+        (particle_system_burst, "psys_arkham_sonic_orb_pulse", pos3, 2),
+        (particle_system_burst, "psys_arkham_sonic_orb_core", pos3, ":c_jet"),
       (else_try),
         # gas_type 5: K1 Toledo Sulfur Censer -> WSC brimstone yellow dust + sulfur cloud + glowing holy embers
         (particle_system_burst, "psys_avfx_wsc_yellow_dust", pos1, ":c_main"),

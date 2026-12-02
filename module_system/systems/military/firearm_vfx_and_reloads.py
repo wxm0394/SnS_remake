@@ -41,6 +41,7 @@ _SPECIAL_EXCLUDED_RE = re.compile(
     r"assault|ak47|m4a1|scar|uzi|cannon|leadbelcher|"
     r"plasma|arc_|_arc\b|voltaic|galvanic|tesla|harpoon|dartgun|warpstone|experimental|"
     r"clockwork_music_box|gramophone|acoustic|sonic|fistofthegods|lightningballs|"
+    r"hand_xbow|hand_crossbow|"
     r"steam_zhong_ci_dao_17|steam_chang_dao_32|steam_chang_dao_33)",
     re.I,
 )
@@ -60,7 +61,7 @@ _BOLT_CARTRIDGE_RE = re.compile(r"^(wf_cartridges_bolts.*|canister_ammo)$", re.I
 _EXCLUDED_BULLET_RE = re.compile(
     r"(flame|fuel|gas|napalm|phosphorus|plasma|arc|voltaic|galvanic|harpoon|arrow|"
     r"warpstone|cannon|shell|grenade|shotgun|buckshot|pellet|birdshot|slug|"
-    r"gelin_ammo|sonic|acoustic|lightningballs|steam_chang_dao_33)",
+    r"gelin_ammo|sonic|acoustic|lightningballs|hand_xbow_bolts|steam_chang_dao_33)",
     re.I,
 )
 
