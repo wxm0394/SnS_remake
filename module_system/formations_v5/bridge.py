@@ -61,6 +61,15 @@ def merge_scripts(orig_scripts):
                 (store_script_param, ":unused_agent", 1),
                 (store_script_param, ":unused_time", 2),
             ])
+        elif sc[0] == "apply_effect_of_other_people_on_courage_scores":
+            # Dead Native O(N^2) courage loop (slot_agent_courage_score is never read once decide_run_away_or_not is replaced)
+            orig_scripts[i] = (sc[0], [])
+        elif sc[0] == "apply_death_effect_on_courage_scores":
+            # Dead Native O(2N)-per-death courage loop (slot_agent_courage_score is never read once TLD Morale owns routing)
+            orig_scripts[i] = (sc[0], [
+                (store_script_param, ":unused_dead", 1),
+                (store_script_param, ":unused_killer", 2),
+            ])
         elif sc[0] in ("select_battle_tactic", "battle_tactic_init", "battle_tactic_apply"):
             # FormAI v5 replaces native dumb battle_tactic scripts cleanly
             orig_scripts[i] = (sc[0], [])

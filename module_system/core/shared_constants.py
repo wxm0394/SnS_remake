@@ -25,6 +25,7 @@ TEMP_ARRAY_A_PARTITIONS = {
     "corpse_conversion_ring_buffer_b":  (660, 729),
     "custom_battle_scoreboard_stats":   (730, 795),
     "corpse_green_flame_pool":          (800, 839),
+    "morale_and_perf_cache":            (840, 865),
 }
 
 # Dedicated Agent Slots (89..99)
@@ -71,3 +72,24 @@ SLOT_CORPSE_FLAME_CURSOR          = 800
 SLOT_CORPSE_ROAR_COOLDOWN         = 801
 SLOT_CORPSE_FLAME_PROP_BASE       = 804
 SLOT_CORPSE_FLAME_TIMER_BASE      = 816
+
+# Morale O(1) Spatial Centroid Cache & Battle Trigger Lazy-Active Cache (840..865)
+SLOT_MORALE_ALLY_UNDEAD_CNT       = 840
+SLOT_MORALE_ALLY_UNDEAD_CX        = 841
+SLOT_MORALE_ALLY_UNDEAD_CY        = 842
+SLOT_MORALE_ENEMY_UNDEAD_CNT      = 843
+SLOT_MORALE_ENEMY_UNDEAD_CX       = 844
+SLOT_MORALE_ENEMY_UNDEAD_CY       = 845
+SLOT_MORALE_ALLY_LIVING_CNT       = 846
+SLOT_MORALE_ALLY_LIVING_CX        = 847
+SLOT_MORALE_ALLY_LIVING_CY        = 848
+SLOT_MORALE_ENEMY_LIVING_CNT      = 849
+SLOT_MORALE_ENEMY_LIVING_CX       = 850
+SLOT_MORALE_ENEMY_LIVING_CY       = 851
+SLOT_MORALE_SLICE_IDX             = 852
+SLOT_PERF_GELIN_ACTIVE            = 854
+SLOT_PERF_GELIN_LAST_T            = 855
+SLOT_PERF_MUZZLE_ACTIVE           = 856
+SLOT_PERF_MUZZLE_LAST_T           = 857
+SLOT_PERF_PUNK_FX_ACTIVE          = 858
+SLOT_PERF_PUNK_FX_LAST_T          = 859

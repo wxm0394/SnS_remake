@@ -471,6 +471,57 @@ class TestSnSValidationAndSco(unittest.TestCase):
             self.assertEqual(len(errs), 1)
             self.assertIn("Duplicate ID", errs[0])
 
+    def test_25_battle_perf_no_unbounded_morale_n2(self):
+        import module_scripts
+        from header_operations import call_script, try_for_agents
+        from systems.ai import morale
+
+        script_map = {s[0]: s[1] for s in module_scripts.scripts}
+
+        # 1. Dead Native O(N^2) / O(K*N) courage scripts must stay stubbed
+        self.assertEqual(script_map["apply_effect_of_other_people_on_courage_scores"], [])
+        self.assertFalse(
+            any(
+                (op[0] if isinstance(op, tuple) and op else op) == try_for_agents
+                for op in script_map["apply_death_effect_on_courage_scores"]
+            )
+        )
+
+        # 2. cf_agent_get_morale must be O(1): no try_for_agents and no nested O(N) helper calls
+        morale_ops = script_map["cf_agent_get_morale"]
+        self.assertFalse(
+            any((op[0] if isinstance(op, tuple) and op else op) == try_for_agents for op in morale_ops)
+        )
+        called_by_morale = {
+            op[1] for op in morale_ops
+            if isinstance(op, tuple) and len(op) >= 2 and op[0] == call_script
+        }
+        self.assertNotIn("script_count_enemy_undead_around_agent", called_by_morale)
+        self.assertNotIn("script_count_ally_agents_around_agent", called_by_morale)
+
+        # 3. script_coherence must be a single O(N) pass without calling cf_agent_get_morale
+        coh_ops = script_map["coherence"]
+        tfa_count = sum(
+            1 for op in coh_ops if (op[0] if isinstance(op, tuple) and op else op) == try_for_agents
+        )
+        self.assertEqual(tfa_count, 1)
+        self.assertFalse(
+            any(
+                isinstance(op, tuple) and len(op) >= 2 and op[0] == call_script and op[1] == "script_cf_agent_get_morale"
+                for op in coh_ops
+            )
+        )
+
+        # 4. get_closest3_distance_of_enemies_at_pos1 must use spatially bounded try_for_agents
+        skirm_ops = script_map["get_closest3_distance_of_enemies_at_pos1"]
+        tfa_ops = [op for op in skirm_ops if isinstance(op, tuple) and op and op[0] == try_for_agents]
+        self.assertEqual(len(tfa_ops), 1)
+        self.assertGreaterEqual(len(tfa_ops[0]), 4, "Expected spatial radius cap on try_for_agents")
+
+        # 5. AI Hero Rally trigger (#3) must check casualty thresholds in condition (skip O(N) scan before 25% losses)
+        hero_rally_trig = morale.tld_morale_triggers[3]
+        self.assertGreaterEqual(len(hero_rally_trig[3]), 5)
+
 
 if __name__ == "__main__":
     unittest.main()

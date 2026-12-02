@@ -571,6 +571,7 @@ tld_tactics_scripts = [
           (agent_stop_running_away, ":agent"),
         (else_try),
           (call_script, "script_get_closest3_distance_of_enemies_at_pos1", ":team", pos1),
+          (set_fixed_point_multiplier, 1),  # restore meter-scale multiplier for next loop iteration's boundary check
           (assign, ":avg_dist", reg0),
           (assign, ":closest_dist", reg1),
           (try_begin),
@@ -1115,8 +1116,8 @@ tld_tactics_triggers = [
       (try_end),
   ]),
 
-  # 4. tld_archer_aim_fix: Batched Marksman Bone-Aiming Fix (extended for Bows, Crossbows, Muskets & Pistols!)
-  (0.25, 0, 0, [(eq, "$field_ai_archer_aim", 1)], [
+  # 4+5. Merged tld_archer_aim_fix & release reset: single 0.35s pass (cuts ranged aim-loop overhead by 65%)
+  (0.35, 0, 0, [(eq, "$field_ai_archer_aim", 1)], [
       (store_mission_timer_a_msec, ":batch_time"),
       (try_for_agents, ":agent1"),
         (agent_is_active, ":agent1"),
@@ -1128,8 +1129,14 @@ tld_tactics_triggers = [
           (ge, ":batch_time", ":check_time"),
           (val_add, ":check_time", 100),
           (agent_set_slot, ":agent1", slot_agent_tick_check_time, ":check_time"),
+          (agent_get_slot, ":is_aiming", ":agent1", slot_agent_aim_overridden),
           (try_begin),
-            (agent_slot_eq, ":agent1", slot_agent_aim_overridden, 0),
+            (eq, ":is_aiming", 1),
+            (agent_get_attack_action, ":action", ":agent1"),
+            (eq, ":action", 0),
+            (agent_set_slot, ":agent1", slot_agent_aim_overridden, 0),
+          (else_try),
+            (eq, ":is_aiming", 0),
             (agent_get_wielded_item, ":weapon", ":agent1", 0),
             (gt, ":weapon", 0),
             (item_get_type, ":wtype", ":weapon"),
@@ -1168,34 +1175,6 @@ tld_tactics_triggers = [
             (agent_get_bone_position, pos41, ":agent2", ":bone", 1),
             (agent_set_look_target_position, ":agent1", pos41),
             (agent_set_slot, ":agent1", slot_agent_aim_overridden, 1),
-          (try_end),
-        (try_end),
-        (agent_get_slot, ":reset_time", ":agent1", slot_agent_period_reset_time),
-        (ge, ":batch_time", ":reset_time"),
-        (val_add, ":reset_time", "$batching_check_period"),
-        (agent_set_slot, ":agent1", slot_agent_period_reset_time, ":reset_time"),
-      (try_end),
-  ]),
-
-  # 5. tld_archer_aim_fix_on_release
-  (0.25, 0, 0, [(eq, "$field_ai_archer_aim", 1)], [
-      (store_mission_timer_a_msec, ":batch_time"),
-      (try_for_agents, ":agent1"),
-        (agent_is_active, ":agent1"),
-        (agent_is_alive, ":agent1"),
-        (agent_is_non_player, ":agent1"),
-        (agent_is_human, ":agent1"),
-        (agent_get_slot, ":check_time", ":agent1", slot_agent_tick_check_time),
-        (agent_get_slot, ":is_aiming", ":agent1", slot_agent_aim_overridden),
-        (try_begin),
-          (ge, ":batch_time", ":check_time"),
-          (val_add, ":check_time", 100),
-          (agent_set_slot, ":agent1", slot_agent_tick_check_time, ":check_time"),
-          (try_begin),
-            (eq, ":is_aiming", 1),
-            (agent_get_attack_action, ":action", ":agent1"),
-            (eq, ":action", 0),
-            (agent_set_slot, ":agent1", slot_agent_aim_overridden, 0),
           (try_end),
         (try_end),
         (agent_get_slot, ":reset_time", ":agent1", slot_agent_period_reset_time),
@@ -1277,7 +1256,7 @@ tld_tactics_triggers = [
   ]),
 
   # 7. tld_move_ai & tld_ai_kicking & tld_ai_is_kicked (animation-first check -> 20x faster!)
-  (0.20, 0, 0, [(eq, "$field_ai_lord", 1)], [
+  (0.30, 0, 0, [(eq, "$field_ai_lord", 1)], [
       (try_for_agents, ":agent1"),
         (agent_is_alive, ":agent1"),
         (agent_is_human, ":agent1"),
@@ -1331,7 +1310,7 @@ tld_tactics_triggers = [
       (try_end),
   ]),
 
-  (0.25, 0, 0, [(eq, "$field_ai_lord", 1)], [
+  (0.35, 0, 0, [(eq, "$field_ai_lord", 1)], [
       (set_fixed_point_multiplier, 100),
       (try_for_agents, ":agent1"),
         (agent_is_alive, ":agent1"),
@@ -1375,7 +1354,7 @@ tld_tactics_triggers = [
   ]),
 
   # 8. tld_melee_ai: Batched Directional Parry, Riposte & Deadzone Stab Control
-  (0.25, 0, 0, [(eq, "$field_ai_lord", 1)], [
+  (0.35, 0, 0, [(eq, "$field_ai_lord", 1)], [
       (store_mission_timer_a_msec, ":batch_time"),
       (try_for_agents, ":agent1"),
         (agent_is_human, ":agent1"),
@@ -1695,7 +1674,7 @@ tld_tactics_triggers = [
       (call_script, "script_order_skirmish_begin_end"),
   ]),
 
-  (0.5, 0, 0, [(call_script, "script_cf_order_skirmish_check")], [
+  (1.0, 0, 0, [(call_script, "script_cf_order_skirmish_check")], [
       (call_script, "script_order_skirmish_skirmish"),
   ]),
 ]

@@ -1862,9 +1862,25 @@ common_chemical_gas_visual_tick = (
   ])
 
 common_punk_mounts_and_special_gear_fx = (
-  0.30, 0, 0, [],
+  0.45, 0, 0,
+  [
+    (store_mission_timer_a, ":now_t"),
+    (troop_get_slot, ":last_t", "trp_temp_array_a", 859),
+    (try_begin),
+      (lt, ":now_t", ":last_t"),
+      (troop_set_slot, "trp_temp_array_a", 858, 0),
+      (assign, ":last_t", -10),
+      (troop_set_slot, "trp_temp_array_a", 859, -10),
+    (try_end),
+    (troop_get_slot, ":is_act", "trp_temp_array_a", 858),
+    (store_sub, ":dt_p", ":now_t", ":last_t"),
+    (this_or_next|eq, ":is_act", 1),
+    (ge, ":dt_p", 4),
+  ],
   [
     (set_fixed_point_multiplier, 100),
+    (store_mission_timer_a, ":now_t"),
+    (assign, ":found_punk", 0),
     (try_for_agents, ":agent_no"),
       (agent_is_alive, ":agent_no"),
       (try_begin),
@@ -1876,6 +1892,7 @@ common_punk_mounts_and_special_gear_fx = (
         (try_begin),
           # K2-1 Half-Diesel Tractor-Wheel Steed: Diluted 20% black diesel smoke + subtle sparks/mud + locomotive engine sound only
           (eq, ":horse_item", "itm_k2_vaeg_metz_diesel_bike_steed"),
+          (assign, ":found_punk", 1),
           (agent_get_position, pos1, ":agent_no"),
           (copy_position, pos3, pos1),
           (position_move_y, pos3, -64),
@@ -1902,6 +1919,7 @@ common_punk_mounts_and_special_gear_fx = (
           # Automatically stops the exact tick the horse dies; ground-level dying smoke handled by ti_on_agent_killed_or_wounded!
           (this_or_next|eq, ":horse_item", "itm_k3_clockwork_skel_steed_t3"),
           (eq, ":horse_item", "itm_k3_chronomancer_mech_steed_t4"),
+          (assign, ":found_punk", 1),
           (agent_get_position, pos1, ":agent_no"),
           (copy_position, pos3, pos1),
           (position_move_y, pos3, 45),
@@ -1922,6 +1940,7 @@ common_punk_mounts_and_special_gear_fx = (
         (else_try),
           # K3 Barbed-Wire Steam Arachnid Strider
           (eq, ":horse_item", "itm_k3_bw_war_mech_spider"),
+          (assign, ":found_punk", 1),
           (gt, ":spd_y", 140),
           (agent_get_position, pos1, ":agent_no"),
           (position_move_y, pos1, -38),
@@ -1937,6 +1956,7 @@ common_punk_mounts_and_special_gear_fx = (
           # K1-1 / K1-2 Saint-Silver Steam Crusader Warhorses (20% diluted steam)
           (this_or_next|eq, ":horse_item", "itm_k1_inq_steam_courser_t4"),
           (eq, ":horse_item", "itm_k1_inq_solomon_steam_destrier_t5"),
+          (assign, ":found_punk", 1),
           (agent_get_position, pos1, ":agent_no"),
           (position_move_y, pos1, -62),
           (position_move_z, pos1, 148),
@@ -1956,6 +1976,7 @@ common_punk_mounts_and_special_gear_fx = (
         (try_begin),
           # K1 Brass Censer Flail: subtle 20% incense ONLY when alive & actively wielded in right hand (0 smoke when holstered or dropped!)
           (eq, ":wielded", "itm_k1_inq_brass_censer_flail"),
+          (assign, ":found_punk", 1),
           (agent_get_position, pos1, ":agent_no"),
           (agent_get_horse, ":rider_horse", ":agent_no"),
           (position_move_x, pos1, 36),
@@ -1973,6 +1994,7 @@ common_punk_mounts_and_special_gear_fx = (
         (agent_get_troop_id, ":k3_trp", ":agent_no"),
         (try_begin),
           (eq, ":k3_trp", "trp_khergit_veteran_horse_archer"),
+          (assign, ":found_punk", 1),
           (agent_is_non_player, ":agent_no"),
           (assign, ":gun_itm", -1),
           (try_begin),
@@ -2026,6 +2048,7 @@ common_punk_mounts_and_special_gear_fx = (
         (agent_get_slot, ":prop_slot", ":agent_no", slot_agent_gelin_tripod_prop),
         (try_begin),
           (gt, ":prop_slot", 0),
+          (assign, ":found_punk", 1),
           (store_sub, ":prop_id", ":prop_slot", 1),
           (assign, ":retract", 0),
           (try_begin),
@@ -2041,7 +2064,6 @@ common_punk_mounts_and_special_gear_fx = (
             (gt, ":vy", 25),
             (assign, ":retract", 1),
           (else_try),
-            (store_mission_timer_a, ":now_t"),
             (agent_get_slot, ":last_t", ":agent_no", slot_agent_gelin_last_fire_time),
             (store_sub, ":dt", ":now_t", ":last_t"),
             (ge, ":dt", 2),
@@ -2056,6 +2078,8 @@ common_punk_mounts_and_special_gear_fx = (
         (try_end),
       (try_end),
     (try_end),
+    (troop_set_slot, "trp_temp_array_a", 858, ":found_punk"),
+    (troop_set_slot, "trp_temp_array_a", 859, ":now_t"),
   ])
 
 common_punk_piledriver_hit_fx = (
@@ -2077,16 +2101,38 @@ from systems.military.firearm_vfx_and_reloads import build_muzzleloader_ramrod_t
 common_muzzleloader_ramrod_reload = _build_muzzle_trig()
 
 common_k3_gelin_full_auto = (
-  0.18, 0, 0, [],
+  0.18, 0, 0,
+  [
+    (store_mission_timer_a, ":now_t"),
+    (troop_get_slot, ":last_t", "trp_temp_array_a", 855),
+    (try_begin),
+      (lt, ":now_t", ":last_t"),
+      (troop_set_slot, "trp_temp_array_a", 854, 0),
+      (assign, ":last_t", -10),
+      (troop_set_slot, "trp_temp_array_a", 855, -10),
+    (try_end),
+    (troop_get_slot, ":is_act", "trp_temp_array_a", 854),
+    (store_sub, ":dt_p", ":now_t", ":last_t"),
+    (this_or_next|eq, ":is_act", 1),
+    (ge, ":dt_p", 4),
+  ],
   [
     (set_fixed_point_multiplier, 100),
     (get_player_agent_no, ":player_ag"),
     (store_mission_timer_a, ":now_t"),
+    (assign, ":found_gelin", 0),
     (try_for_agents, ":ag"),
       (agent_is_alive, ":ag"),
       (agent_is_human, ":ag"),
       (agent_get_wielded_item, ":wld", ":ag", 0),
+      (try_begin),
+        (neq, ":wld", "itm_k3_gelin_gatling"),
+        (eq, ":found_gelin", 0),
+        (agent_has_item_equipped, ":ag", "itm_k3_gelin_gatling"),
+        (assign, ":found_gelin", 1),
+      (try_end),
       (eq, ":wld", "itm_k3_gelin_gatling"),
+      (assign, ":found_gelin", 1),
       (agent_get_animation, ":cur_anim", ":ag", 1),
       (neq, ":cur_anim", "anim_reload_musket"),
       (assign, ":do_fire", 0),
@@ -2154,6 +2200,8 @@ common_k3_gelin_full_auto = (
         (agent_set_slot, ":ag", slot_agent_gelin_burst_left, 0),
       (try_end),
     (try_end),
+    (troop_set_slot, "trp_temp_array_a", 854, ":found_gelin"),
+    (troop_set_slot, "trp_temp_array_a", 855, ":now_t"),
   ])
 
 common_arena_fight_tab_press = (
@@ -4415,10 +4463,12 @@ mission_templates = [
         ]),
       
       (3, 0, 0, [
+          (eq, "$tld_option_morale", 0),
           (call_script, "script_apply_effect_of_other_people_on_courage_scores"),
               ], []), #calculating and applying effect of people on others courage scores
 
       (3, 0, 0, [
+          (eq, "$tld_option_morale", 0),
           (try_for_agents, ":agent_no"),
             (agent_is_human, ":agent_no"),
             (agent_is_alive, ":agent_no"),          

@@ -26826,8 +26826,10 @@ scripts = [
       (assign, ":min_distance_2", 100000),
       (assign, ":min_distance_3", 100000),
       
+      (set_fixed_point_multiplier, 100),
       (store_script_param, ":team_no", 1),
-      (try_for_agents,":cur_agent"),
+      # Engine spatial-grid radius cap (45m covers both 25m skirmish and 40m hold-tactic checks without full-map O(N^2))
+      (try_for_agents, ":cur_agent", pos1, 4500),
         (agent_is_alive, ":cur_agent"),
         (agent_is_human, ":cur_agent"),
         (agent_get_team, ":agent_team", ":cur_agent"),
