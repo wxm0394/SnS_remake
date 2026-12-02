@@ -247,9 +247,10 @@ def make_material_entry(
     bump: str = "none",
     env: str = "none",
     spec: str = "none",
-    spec_rgb=(1.0, 1.0, 1.0),
+    spec_rgb=(0.6, 0.6, 0.6),
     coeff: float = 16.0,
 ) -> bytes:
+    # Warband BRF material tail order is strictly: (spec_coeff, spec_r, spec_g, spec_b)!
     return (
         pack_str(name)
         + struct.pack("<I", flags)
@@ -259,7 +260,7 @@ def make_material_entry(
         + pack_str(bump)
         + pack_str(env)
         + pack_str(spec)
-        + struct.pack("<4f", spec_rgb[0], spec_rgb[1], spec_rgb[2], coeff)
+        + struct.pack("<4f", coeff, spec_rgb[0], spec_rgb[1], spec_rgb[2])
     )
 
 
@@ -295,7 +296,7 @@ def import_bnw_it_preatorian():
     assert len(mesh_map) == 3, f"Expected 3 submeshes of it_preatorian, found {list(mesh_map)}"
 
     new_tex_entries = [(dst_fn, make_texture_entry(dst_fn, 0)) for dst_fn in tex_map.values()]
-    # Use Linux-safe noskin shaders because it_preatorian is unrigged (rig=0)
+    # Use valid core_shaders.brf unrigged (noskin) shaders because it_preatorian is unrigged (rig=0)
     new_mat_entries = [
         (
             "k1_bnw_prea_helm_mat",
@@ -306,8 +307,8 @@ def import_bnw_it_preatorian():
                 "k1_bnw_prea_helm",
                 bump="k1_bnw_prea_helm_n",
                 spec="k1_bnw_prea_helm_s",
-                spec_rgb=(1.1, 1.0, 0.85),
-                coeff=18.0,
+                spec_rgb=(0.75, 0.72, 0.65),
+                coeff=16.0,
             ),
         ),
         (
@@ -315,11 +316,11 @@ def import_bnw_it_preatorian():
             make_material_entry(
                 "k1_bnw_prea_coif_mat",
                 0x0,
-                "standart_shader_noskin_bump_nospec_high",
+                "standart_shader_bump_nospec_high",
                 "k1_bnw_prea_coif",
                 bump="k1_bnw_prea_coif_n",
-                spec_rgb=(0.5, 0.5, 0.5),
-                coeff=8.0,
+                spec_rgb=(0.45, 0.45, 0.45),
+                coeff=12.0,
             ),
         ),
         (
@@ -331,8 +332,8 @@ def import_bnw_it_preatorian():
                 "k1_bnw_prea_spike",
                 bump="k1_bnw_prea_spike_n",
                 spec="k1_bnw_prea_spike_s",
-                spec_rgb=(1.2, 1.05, 0.7),
-                coeff=22.0,
+                spec_rgb=(0.85, 0.78, 0.52),
+                coeff=20.0,
             ),
         ),
     ]
@@ -465,10 +466,69 @@ def build_quad_mesh(name: str, mat_name: str, double_sided: bool = True) -> byte
     return b"".join(out)
 
 
+def build_inverted_cone_mesh(name: str, mat_name: str, half_angle_deg: float = 35.0, segments: int = 24) -> bytes:
+    """Create a double-sided open 35-degree inverted cone frustum (apex at z=0, flaring outward up to z=1.0)."""
+    r0 = 0.06
+    r1 = r0 + 1.0 * math.tan(math.radians(half_angle_deg))  # exact 35 deg half-angle (~0.7602)
+    positions = []
+    for k in range(segments):
+        ang = 2.0 * math.pi * k / segments
+        ca, sa = math.cos(ang), math.sin(ang)
+        positions.append((r0 * ca, r0 * sa, 0.0))
+        positions.append((r1 * ca, r1 * sa, 1.0))
+
+    # Build vertex & face list (outer + inner surface for visibility from any angle)
+    verts = []
+    faces = []
+    cos_a = math.cos(math.radians(half_angle_deg))
+    sin_a = math.sin(math.radians(half_angle_deg))
+    for side in (1.0, -1.0):
+        base_v = len(verts)
+        for k in range(segments + 1):
+            ki = k % segments
+            u = k / segments
+            ang = 2.0 * math.pi * ki / segments
+            nx = side * cos_a * math.cos(ang)
+            ny = side * cos_a * math.sin(ang)
+            nz = -side * sin_a
+            verts.append((ki * 2, 0xFFFFFFFF, nx, ny, nz, u, 1.0))      # bottom apex (v=1)
+            verts.append((ki * 2 + 1, 0xFFFFFFFF, nx, ny, nz, u, 0.0))  # top flared rim (v=0)
+        for k in range(segments):
+            v00 = base_v + k * 2
+            v01 = base_v + k * 2 + 1
+            v10 = base_v + (k + 1) * 2
+            v11 = base_v + (k + 1) * 2 + 1
+            if side > 0:
+                faces.append((v00, v10, v11))
+                faces.append((v00, v11, v01))
+            else:
+                faces.append((v00, v11, v10))
+                faces.append((v00, v01, v11))
+
+    flags = 0x20000
+    out = [
+        pack_str(name),
+        struct.pack("<I", flags),
+        pack_str(mat_name),
+        struct.pack("<I", len(positions)),
+    ]
+    for p in positions:
+        out.append(struct.pack("<3f", *p))
+    out.append(struct.pack("<I", 0))
+    out.append(struct.pack("<I", 0))
+    out.append(struct.pack("<I", len(verts)))
+    for v in verts:
+        out.append(struct.pack("<II3f2f", *v))
+    out.append(struct.pack("<I", len(faces)))
+    for f in faces:
+        out.append(struct.pack("<3I", *f))
+    return b"".join(out)
+
+
 def build_sonic_wave_assets():
     tex_dir = MOD / "Textures"
 
-    # 1) 512x512 crisp multi-ring concentric sonic shockwave texture (DXT5 RGBA)
+    # 1) 512x512 crisp light-blue (淡蓝色) multi-ring concentric sonic shockwave texture (DXT5 RGBA)
     sz = 512
     yy, xx = np.mgrid[0:sz, 0:sz].astype(np.float32)
     nx = (xx - (sz - 1) * 0.5) / (sz * 0.5)
@@ -476,21 +536,18 @@ def build_sonic_wave_assets():
     r = np.hypot(nx, ny)
     theta = np.arctan2(ny, nx)
 
-    # Outer main compression shockfront (r ~ 0.84) + secondary harmonic ring (r ~ 0.58) + inner echo (r ~ 0.34)
     w_outer = np.exp(-((r - 0.84) / 0.048) ** 2)
     w_outer_glow = 0.45 * np.exp(-((r - 0.82) / 0.11) ** 2)
     w_mid = 0.72 * np.exp(-((r - 0.58) / 0.036) ** 2)
     w_inner = 0.42 * np.exp(-((r - 0.34) / 0.028) ** 2)
-    # Subtle standing-wave acoustic harmonic ripples along circumference
     harm = 0.88 + 0.12 * np.sin(theta * 16.0 + r * 12.0) * np.cos(theta * 6.0)
-    # Hard circular fade at r >= 0.96 so quad edges are 100% invisible
     edge_mask = np.clip((0.97 - r) / 0.07, 0.0, 1.0)
     intensity = np.clip((w_outer + w_outer_glow + w_mid + w_inner) * harm * edge_mask, 0.0, 1.0)
 
-    # Color: bright electric white-cyan core crest fading to resonant deep sky-cyan/indigo halo
-    crest = np.clip(w_outer * 1.1 + w_mid * 0.7, 0.0, 1.0)
-    R = np.clip(0.22 * intensity + 0.78 * crest * intensity, 0.0, 1.0)
-    G = np.clip(0.84 * intensity + 0.16 * crest * intensity, 0.0, 1.0)
+    # Pure luminous pale sky-blue / ice-blue (淡蓝色, zero green-cyan shift)
+    crest = np.clip(w_outer * 1.05 + w_mid * 0.65, 0.0, 1.0)
+    R = np.clip(0.56 * intensity + 0.40 * crest * intensity, 0.0, 1.0)
+    G = np.clip(0.80 * intensity + 0.18 * crest * intensity, 0.0, 1.0)
     B = np.clip(1.00 * intensity, 0.0, 1.0)
     A = np.clip(intensity ** 0.85, 0.0, 1.0)
 
@@ -498,25 +555,45 @@ def build_sonic_wave_assets():
     ring_img = Image.fromarray((ring_rgba * 255).astype(np.uint8), "RGBA")
     save_dds(ring_img, tex_dir / "arkham_sonic_wave_ring.dds", compression="dxt5")
 
-    # 2) 256x256 central harmonic resonance pulse core (DXT5 RGBA)
+    # 2) 512x512 light-blue acoustic wave-band texture for 35-deg inverted cone shell (DXT5 RGBA)
+    # v=0 is flared top rim, v=1 is ground/wall apex; 3 ascending light-blue compression bands + soft vertical fade
+    vy = yy / (sz - 1)
+    ux = xx / (sz - 1)
+    b1 = np.exp(-((vy - 0.22) / 0.065) ** 2)
+    b2 = 0.82 * np.exp(-((vy - 0.52) / 0.055) ** 2)
+    b3 = 0.58 * np.exp(-((vy - 0.78) / 0.048) ** 2)
+    cone_wash = 0.20 * np.exp(-((vy - 0.50) / 0.34) ** 2)
+    rip = 0.86 + 0.14 * np.sin(ux * 2.0 * math.pi * 12.0 + vy * 10.0)
+    v_fade = np.clip(vy / 0.12, 0.0, 1.0) * np.clip((1.0 - vy) / 0.10, 0.0, 1.0)
+    ci_cone = np.clip((b1 + b2 + b3 + cone_wash) * rip * v_fade, 0.0, 1.0)
+    cone_crest = np.clip(b1 + b2 * 0.7, 0.0, 1.0)
+    kR = np.clip(0.55 * ci_cone + 0.42 * cone_crest * ci_cone, 0.0, 1.0)
+    kG = np.clip(0.80 * ci_cone + 0.18 * cone_crest * ci_cone, 0.0, 1.0)
+    kB = np.clip(1.00 * ci_cone, 0.0, 1.0)
+    kA = np.clip(ci_cone ** 0.90, 0.0, 1.0)
+    cone_img = Image.fromarray((np.stack([kR, kG, kB, kA], axis=-1) * 255).astype(np.uint8), "RGBA")
+    save_dds(cone_img, tex_dir / "arkham_sonic_cone_band.dds", compression="dxt5")
+
+    # 3) 256x256 light-blue central harmonic resonance pulse spark/core (DXT5 RGBA)
     csz = 256
     cyy, cxx = np.mgrid[0:csz, 0:csz].astype(np.float32)
     cr = np.hypot((cxx - 127.5) / 128.0, (cyy - 127.5) / 128.0)
     cth = np.arctan2(cyy - 127.5, cxx - 127.5)
-    core_g = np.exp(-(cr / 0.30) ** 2)
-    core_ring = 0.65 * np.exp(-((cr - 0.56) / 0.075) ** 2) * (0.85 + 0.15 * np.cos(cth * 12.0))
+    core_g = np.exp(-(cr / 0.28) ** 2)
+    core_ring = 0.62 * np.exp(-((cr - 0.56) / 0.075) ** 2) * (0.85 + 0.15 * np.cos(cth * 12.0))
     cmask = np.clip((0.95 - cr) / 0.10, 0.0, 1.0)
     ci = np.clip((core_g + core_ring) * cmask, 0.0, 1.0)
-    cR = np.clip(0.45 * ci + 0.55 * core_g, 0.0, 1.0)
-    cG = np.clip(0.90 * ci + 0.10 * core_g, 0.0, 1.0)
+    cR = np.clip(0.60 * ci + 0.38 * core_g, 0.0, 1.0)
+    cG = np.clip(0.82 * ci + 0.16 * core_g, 0.0, 1.0)
     cB = np.clip(1.00 * ci, 0.0, 1.0)
     cA = np.clip(ci ** 0.9, 0.0, 1.0)
     core_img = Image.fromarray((np.stack([cR, cG, cB, cA], axis=-1) * 255).astype(np.uint8), "RGBA")
     save_dds(core_img, tex_dir / "arkham_sonic_core.dds", compression="dxt5")
 
-    # 3) Pack Resource/arkham_sonic_wave_fx.brf with additive soft_particle_add materials (same flags as native particle_add!)
+    # 4) Pack Resource/arkham_sonic_wave_fx.brf with additive soft_particle_add materials
     tex_entries = [
         ("arkham_sonic_wave_ring.dds", make_texture_entry("arkham_sonic_wave_ring.dds", 0)),
+        ("arkham_sonic_cone_band.dds", make_texture_entry("arkham_sonic_cone_band.dds", 0)),
         ("arkham_sonic_core.dds", make_texture_entry("arkham_sonic_core.dds", 0)),
     ]
     mat_entries = [
@@ -527,8 +604,19 @@ def build_sonic_wave_assets():
                 0x6000209,
                 "soft_particle_add",
                 "arkham_sonic_wave_ring",
-                spec_rgb=(1.0, 0.0, 0.0),
-                coeff=0.0,
+                spec_rgb=(0.0, 0.0, 0.0),
+                coeff=1.0,
+            ),
+        ),
+        (
+            "mat_arkham_sonic_cone",
+            make_material_entry(
+                "mat_arkham_sonic_cone",
+                0x6000209,
+                "soft_particle_add",
+                "arkham_sonic_cone_band",
+                spec_rgb=(0.0, 0.0, 0.0),
+                coeff=1.0,
             ),
         ),
         (
@@ -538,14 +626,15 @@ def build_sonic_wave_assets():
                 0x6000209,
                 "soft_particle_add",
                 "arkham_sonic_core",
-                spec_rgb=(1.0, 0.0, 0.0),
-                coeff=0.0,
+                spec_rgb=(0.0, 0.0, 0.0),
+                coeff=1.0,
             ),
         ),
     ]
     mesh_entries = [
         ("prt_arkham_sonic_ring_flat", build_quad_mesh("prt_arkham_sonic_ring_flat", "mat_arkham_sonic_ring", double_sided=True)),
         ("prt_arkham_sonic_ring_billboard", build_quad_mesh("prt_arkham_sonic_ring_billboard", "mat_arkham_sonic_ring", double_sided=False)),
+        ("prt_arkham_sonic_cone_35", build_inverted_cone_mesh("prt_arkham_sonic_cone_35", "mat_arkham_sonic_cone", half_angle_deg=35.0, segments=24)),
         ("prt_arkham_sonic_core", build_quad_mesh("prt_arkham_sonic_core", "mat_arkham_sonic_core", double_sided=False)),
     ]
     write_brf_sections(
@@ -553,7 +642,7 @@ def build_sonic_wave_assets():
         1,
         [("texture", tex_entries), ("material", mat_entries), ("mesh", mesh_entries)],
     )
-    print("[4/4] Built Resource/arkham_sonic_wave_fx.brf + arkham_sonic_wave_ring.dds + arkham_sonic_core.dds.")
+    print("[4/4] Built light-blue 35-deg inverted-cone Resource/arkham_sonic_wave_fx.brf + 3 DXT5 textures.")
     return ring_img, core_img
 
 

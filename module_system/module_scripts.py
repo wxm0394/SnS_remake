@@ -52463,6 +52463,24 @@ scripts = [
     (store_script_param_1, ":shooter"),
     (store_script_param_2, ":gas_type"),
     (set_fixed_point_multiplier, 100),
+    # Ground / wall surface attachment for Sonic Orb (gas_type == 4):
+    # If orb struck a soldier/horse in mid-air (or landed near ground), snap cleanly onto ground/floor!
+    # If it struck a wall/pillar (> 55cm above ground with no agent within 1.5m), stay attached to the wall!
+    (try_begin),
+      (eq, ":gas_type", 4),
+      (assign, ":hit_agent_midair", 0),
+      (try_for_agents, ":chk_ag", pos1, 150),
+        (agent_is_active, ":chk_ag"),
+        (assign, ":hit_agent_midair", 1),
+      (try_end),
+      (position_get_distance_to_ground_level, ":z_above_gnd", pos1),
+      (try_begin),
+        (this_or_next|eq, ":hit_agent_midair", 1),
+        (le, ":z_above_gnd", 55),
+        (position_set_z_to_ground_level, pos1),
+        (position_move_z, pos1, 6),
+      (try_end),
+    (try_end),
     (play_sound_at_position, "snd_bw_steamburst", pos1),
     (call_script, "script_register_chemical_gas_cloud", ":shooter", ":gas_type"),
 
@@ -52494,16 +52512,14 @@ scripts = [
       (assign, ":radius", 350),
     (else_try),
       (eq, ":gas_type", 4),
-      # K5 Arkham Acoustic Resonance Orb: sonic boom + expanding concentric cyan shockwave rings (400cm radius, duration unchanged)
+      # K5 Arkham Acoustic Resonance Orb: attached to ground/wall, 35-deg inverted-cone light-blue sonic waves (400cm radius)
       (play_sound_at_position, "snd_punk_music_box_sonic", pos1),
       (play_sound_at_position, "snd_kherg_dynamite_small_boom", pos1),
-      (copy_position, pos2, pos1),
-      (position_move_z, pos2, 25),
-      (particle_system_burst, "psys_arkham_sonic_orb_ring", pos2, 8),
-      (copy_position, pos3, pos1),
-      (position_move_z, pos3, 95),
-      (particle_system_burst, "psys_arkham_sonic_orb_pulse", pos3, 6),
-      (particle_system_burst, "psys_arkham_sonic_orb_core", pos3, 14),
+      (init_position, pos2),
+      (position_copy_origin, pos2, pos1),
+      (particle_system_burst, "psys_arkham_sonic_orb_ring", pos2, 6),
+      (particle_system_burst, "psys_arkham_sonic_orb_pulse", pos2, 3),
+      (particle_system_burst, "psys_arkham_sonic_orb_core", pos2, 12),
       (assign, ":radius", 400),
     (else_try),
       # K1 Toledo Sulfur Censer: brass blast + WSC golden embers + WSC yellow brimstone cloud + sulfur cloud + fire wisps

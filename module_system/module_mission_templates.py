@@ -1843,15 +1843,11 @@ common_chemical_gas_visual_tick = (
         (particle_system_burst, "psys_avfx_wsc_pan_smoke", pos1, ":c_low"),
         (particle_system_burst, "psys_gas_leak", pos1, ":c_jet"),
       (else_try),
-        # gas_type 4: K5 Arkham Acoustic Resonance Orb -> concentric expanding sonic wave rings wave-after-wave (0.35s cadence, 4m radius)
+        # gas_type 4: K5 Arkham Acoustic Resonance Orb -> ground/wall-attached 35-deg inverted-cone light-blue sonic waves (0.35s cadence, 4m radius)
         (eq, ":gas_type", 4),
-        (copy_position, pos2, pos1),
-        (position_move_z, pos2, 25),
-        (particle_system_burst, "psys_arkham_sonic_orb_ring", pos2, 3),
-        (copy_position, pos3, pos1),
-        (position_move_z, pos3, 95),
-        (particle_system_burst, "psys_arkham_sonic_orb_pulse", pos3, 2),
-        (particle_system_burst, "psys_arkham_sonic_orb_core", pos3, ":c_jet"),
+        (particle_system_burst, "psys_arkham_sonic_orb_ring", pos1, 3),
+        (particle_system_burst, "psys_arkham_sonic_orb_pulse", pos1, 2),
+        (particle_system_burst, "psys_arkham_sonic_orb_core", pos1, ":c_jet"),
       (else_try),
         # gas_type 5: K1 Toledo Sulfur Censer -> WSC brimstone yellow dust + sulfur cloud + glowing holy embers
         (particle_system_burst, "psys_avfx_wsc_yellow_dust", pos1, ":c_main"),
