@@ -139,21 +139,46 @@ def build_fused_plague_hood_beak_gauntlet_lx():
     merged_vtx = []  # (pi, col, nx, ny, nz, u, v)
     merged_tris = []
 
-    for part, u_offset in ((m_hood, 0.0), (m_beak, 0.5)):
-        p_base = len(merged_pos)
-        v_base = len(merged_vtx)
-        for x, y, z in part["pos"]:
-            # Proven Warband glove-slot Bone-9 (_Lx) transform matching inns_be_gasmask_*_Lx & pack_k1_plague_doctor.py
-            nx = y - 0.02
-            ny = -0.4847 - x
-            nz = z - 1.48
-            merged_pos.append((nx, ny, nz))
-        for pi, col, (nx, ny, nz), (u, v) in zip(part["vtx_pos"], part["vtx_col"], part["vtx_nor"], part["vtx_uv"]):
-            # Map U into [0..0.5] (hood) or [0.5..1.0] (beak), preserving wrap cleanly inside half-atlas
-            uu = (u % 1.0) * 0.496 + 0.002 + u_offset
-            merged_vtx.append((p_base + pi, col, ny, -nx, nz, uu, v))
-        for a, b, c in part["tris"]:
-            merged_tris.append((v_base + a, v_base + b, v_base + c))
+    # Part 1: Hood (m_hood, u in [0, 0.5]) — exact Bone-9 alignment (+0.030 X, -1.465 Z) matching
+    # working inns_be_gasmask_german_Lx; keeps face/cheeks clear while gently tucking crown inside helmets.
+    p_base = len(merged_pos)
+    v_base = len(merged_vtx)
+    cy = -0.4847
+    for x, y, z in m_hood["pos"]:
+        nx = y + 0.030
+        ny = cy - x
+        nz = z - 1.465
+        w_top = max(0.0, min(1.0, (nz - 0.245) / 0.085))
+        ny = cy + (ny - cy) * (1.00 - 0.12 * w_top)
+        if nz > 0.250:
+            nz = 0.250 + (nz - 0.250) * 0.88
+        if nx < 0.0:
+            nx = nx * (1.0 - 0.08 * w_top)
+        merged_pos.append((nx, ny, nz))
+    for pi, col, (nx, ny, nz), (u, v) in zip(m_hood["vtx_pos"], m_hood["vtx_col"], m_hood["vtx_nor"], m_hood["vtx_uv"]):
+        uu = (u % 1.0) * 0.496 + 0.002
+        merged_vtx.append((p_base + pi, col, ny, -nx, nz, uu, v))
+    for a, b, c in m_hood["tris"]:
+        merged_tris.append((v_base + a, v_base + b, v_base + c))
+
+    # Part 2: Beak + Goggles Mask (m_beak, u in [0.5, 1.0]) — aligned to working gasmask eye lenses
+    # (X=+0.145, Z=+0.215) with generous width/forward clearance so zero face/nose/cheeks ever clip.
+    p_base = len(merged_pos)
+    v_base = len(merged_vtx)
+    fx, fy, fz = 0.135, -0.4847, 0.200
+    for x, y, z in m_beak["pos"]:
+        nx = y + 0.036
+        ny = fy - x
+        nz = z - 1.462
+        nx = fx + (nx - fx) * 1.05
+        ny = fy + (ny - fy) * 1.09
+        nz = fz + (nz - fz) * 1.05
+        merged_pos.append((nx, ny, nz))
+    for pi, col, (nx, ny, nz), (u, v) in zip(m_beak["vtx_pos"], m_beak["vtx_col"], m_beak["vtx_nor"], m_beak["vtx_uv"]):
+        uu = (u % 1.0) * 0.496 + 0.002 + 0.5
+        merged_vtx.append((p_base + pi, col, ny, -nx, nz, uu, v))
+    for a, b, c in m_beak["tris"]:
+        merged_tris.append((v_base + a, v_base + b, v_base + c))
 
     # Pack Bone-9 rigged mesh record (flags=0x20000 wb format, no tangent needed for nobump shader)
     rec = bytearray()

@@ -252,7 +252,7 @@ KHERGIT_WEST_ITEMS = [
    weight(1.0)|abundance(75)|leg_armor(18)|difficulty(0), imodbits_cloth],
 
   ["kherg_ind_feather_hat", "[KHERG/NATIVE] Comanche War-Feather Headband", [("wf_indian_hat_a", 0)],
-   itp_type_head_armor|itp_merchandise|itp_covers_hair, 0, 580,
+   itp_type_head_armor|itp_merchandise|itp_doesnt_cover_hair, 0, 580,
    weight(0.5)|abundance(70)|head_armor(26), imodbits_cloth],
   ["kherg_ind_redband", "[KHERG/NATIVE] Apache Crimson War-Bandana", [("kherg_ind_apacheredband", 0)],
    itp_type_head_armor|itp_merchandise|itp_covers_hair, 0, 640,

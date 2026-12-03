@@ -1655,8 +1655,12 @@ DESTINY_CUSTOM_BATTLE_SCRIPTS = [
       (assign, "$g_custom_battle_scene", "scn_quick_battle_4"),
       (assign, ":map_mode", 2),
     (else_try),
+      (eq, "$g_test_battle_scene_idx", 17),
       (assign, "$g_custom_battle_scene", "scn_quick_battle_7"),
       (assign, ":map_mode", 3),
+    (else_try),
+      (assign, "$g_custom_battle_scene", "scn_qb_narra_goldrush_siege"),
+      (assign, ":map_mode", 2),
     (try_end),
 
     (assign, ":is_siege_map", 0),

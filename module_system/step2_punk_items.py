@@ -347,7 +347,7 @@ STEP2_PUNK_OVERHAUL_ITEMS = [
    weight(24.0)|abundance(25)|difficulty(10)|body_armor(62)|leg_armor(24), imodbits_armor],
 
   ["k1_inq_gilded_conq_mask_helm", "[K1/INQ] Toledo Gilded-Crest Inquisition Visor Morion", [("k1_bnw_gc_conq_mask", 0)],
-   itp_type_head_armor|itp_merchandise|itp_covers_head, 0, 2450,
+   itp_type_head_armor|itp_merchandise|itp_covers_beard, 0, 2450,
    weight(3.0)|abundance(30)|difficulty(8)|head_armor(52), imodbits_armor],
 
   ["k1_inq_goggle_visor_helm", "[K1/INQ] Solomon Gilded-Spike Crimson Praetorian Greathelm", [("k1_bnw_it_preatorian", 0)],

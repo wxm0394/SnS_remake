@@ -56,6 +56,10 @@ SCENE_INJECTOR_PIPELINE: List[dict] = [
     {"script": "tools/inject_burgundian_castle_13_to_26.py", "required_donor": "[TEST] Deeds of Arms and Chivalry 21 March.7z/SceneObj"},
     {"script": "tools/inject_burgundian_castle_8.py", "required_donor": "[TEST] Deeds of Arms and Chivalry 21 March.7z/SceneObj"},
     {"script": "tools/inject_continent_scenes.py", "required_donor": "1866_for_Warband-master/SceneObj"},
+    {"script": "tools/inject_naval_showcase_scenes.py", "required_donor": None},
+    {"script": "tools/inject_tihr_carrier.py", "required_donor": None},
+    {"script": "tools/inject_sargoth_overhaul.py", "required_donor": "Barbed Wire/SceneObj"},
+    {"script": "tools/inject_k3_western_overhaul.py", "required_donor": "1866_Ultimate_WB/SceneObj"},
 ]
 
 

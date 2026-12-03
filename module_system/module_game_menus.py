@@ -612,7 +612,7 @@ game_menus = [
         ]
        ),
       ("open_gothic_lab",[],"[Gothic Lab Hub] Smog, Viewers & Showroom",
-       [(assign, "$g_lab_entered_from_start", 0),
+       [(assign, "$g_lab_entered_from_start", 3),
         (call_script, "script_lab_ensure_defaults"),
         (jump_to_menu, "mnu_lab_hub"),
         ]
@@ -3055,7 +3055,7 @@ game_menus = [
        ),
       ("camp_gothic_lab", [], "[Gothic Lab Hub] Smog, Viewers & Showroom",
        [
-         (assign, "$g_lab_entered_from_start", 0),
+         (assign, "$g_lab_entered_from_start", 2),
          (call_script, "script_lab_ensure_defaults"),
          (jump_to_menu, "mnu_lab_hub"),
         ],
@@ -11498,6 +11498,12 @@ game_menus = [
        [
            (assign,"$all_doors_locked",1),
            (party_get_slot, ":sneak_scene", "$current_town", slot_town_center), # slot_town_gate),
+           (try_begin),
+             (eq, "$current_town", "p_town_2"),
+             (neq, "$talk_context", tc_escape),
+             (neq, "$talk_context", tc_prison_break),
+             (assign, ":sneak_scene", "scn_town_2_alley"),
+           (try_end),
            (modify_visitors_at_site,":sneak_scene"),
            (reset_visitors),
            
@@ -14619,7 +14625,7 @@ game_menus = [
      (try_end),
    ],
    [
-     ("lab_open_scene_viewer", [], "1. Open Scene Viewer (96 Steampunk, Port & SnS Otherworld Scenes)",
+     ("lab_open_scene_viewer", [], "1. Open Scene Viewer (119 Steampunk, Naval, Ship Cabin & Otherworld Scenes)",
       [
         (jump_to_menu, "mnu_lab_scene_viewer"),
       ]),
@@ -14663,8 +14669,18 @@ game_menus = [
           (assign, "$g_lab_entered_from_start", 0),
           (jump_to_menu, "mnu_start_game_0"),
         (else_try),
-          (change_screen_return),
+          (eq, "$g_lab_entered_from_start", 3),
+          (assign, "$g_lab_entered_from_start", 0),
+          (jump_to_menu, "mnu_reports"),
+        (else_try),
+          (assign, "$g_lab_entered_from_start", 0),
+          (jump_to_menu, "mnu_camp"),
         (try_end),
+      ]),
+     ("lab_return_map", [(neq, "$g_lab_entered_from_start", 1)], "Return to World Map",
+      [
+        (assign, "$g_lab_entered_from_start", 0),
+        (change_screen_map),
       ]),
    ]
   ),
@@ -14678,6 +14694,12 @@ game_menus.extend(BW_SHOWCASE_MENUS)
 
 from sns_otherworld_scenes import SNS_OTHERWORLD_MENUS
 game_menus.extend(SNS_OTHERWORLD_MENUS)
+
+from naval_showcase_scenes import NAVAL_SHOWCASE_MENUS
+game_menus.extend(NAVAL_SHOWCASE_MENUS)
+
+from sargoth_overhaul_scenes import SARGOTH_OVERHAUL_MENUS
+game_menus.extend(SARGOTH_OVERHAUL_MENUS)
 
 # BEGIN SNS_MENUS_IMPORT (M7c)
 from sns_menus_merges import apply_sns_menu_merges

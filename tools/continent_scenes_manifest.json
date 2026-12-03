@@ -1395,15 +1395,15 @@
           "castle_31_prison"
         ],
         [
-          "castle_30_exterior",
+          "castle_2_exterior",
           "town_27_walls"
         ],
         [
-          "castle_30_interior",
+          "castle_2_interior",
           "town_27_castle"
         ],
         [
-          "castle_30_prison",
+          "castle_2_prison",
           "town_27_prison"
         ],
         [
@@ -1479,15 +1479,15 @@
           "town_43_prison"
         ],
         [
-          "castle_37_exterior",
+          "castle_7_exterior",
           "castle_44_exterior"
         ],
         [
-          "castle_37_interior",
+          "castle_7_interior",
           "castle_44_interior"
         ],
         [
-          "castle_37_prison",
+          "castle_7_prison",
           "castle_44_prison"
         ],
         [
@@ -2948,6 +2948,167 @@
         "itm_tutorial_axe@62": "itm_tutorial_axe",
         "itm_bastard_sword@243": "itm_no_item"
       }
+    },
+    "h108_xiazhou": {
+      "source_dir": "../108 heroes warband v0.984",
+      "sco_pairs": [
+        [
+          "castle_30_exterior",
+          "castle_66_exterior"
+        ],
+        [
+          "castle_30_interior",
+          "castle_66_interior"
+        ],
+        [
+          "castle_30_prison",
+          "castle_66_prison"
+        ]
+      ],
+      "prop_map": {
+        "spr_arabian_ground_a@878": "spr_arabian_ground_a",
+        "spr_arabian_village_stairs@907": "spr_arabian_village_stairs",
+        "spr_arabian_house_d@868": "spr_arabian_house_d",
+        "spr_arabian_village_house_c@903": "spr_arabian_village_house_c",
+        "spr_arabian_village_stable@905": "spr_arabian_village_stable",
+        "spr_arabian_village_hut@906": "spr_arabian_village_hut",
+        "spr_arabian_square_keep_a@874": "spr_arabian_square_keep_a",
+        "spr_arabian_ramp_a@973": "spr_arabian_ramp_a",
+        "spr_arabian_parterre_a@879": "spr_arabian_parterre_a",
+        "spr_castle_f_wall_stairs_b@208": "spr_castle_f_wall_stairs_b",
+        "spr_arabian_ramp_b@974": "spr_arabian_ramp_b",
+        "spr_castle_f_stairs_a@205": "spr_castle_f_stairs_a",
+        "spr_arabian_house_a2@900": "spr_arabian_house_a2",
+        "spr_siege_ladder_6m@713": "spr_siege_ladder_6m",
+        "spr_castle_f_wall_way_a@209": "spr_castle_f_wall_way_a",
+        "spr_castle_f_wall_way_b@210": "spr_castle_f_wall_way_b",
+        "spr_arabian_house_i@873": "spr_arabian_house_i",
+        "spr_arabian_house_h@872": "spr_arabian_house_h",
+        "spr_arabian_house_f@870": "spr_arabian_house_f",
+        "spr_arabian_house_e@869": "spr_arabian_house_e",
+        "spr_arabian_house_c@867": "spr_arabian_house_c",
+        "spr_arabian_village_house_a@901": "spr_arabian_village_house_a",
+        "spr_arabian_house_b@866": "spr_arabian_house_b",
+        "spr_arabian_house_a@865": "spr_arabian_house_a",
+        "spr_castle_f_wall_stairs_a@207": "spr_castle_f_wall_stairs_a",
+        "spr_siege_ladder_10m@715": "spr_siege_ladder_10m",
+        "spr_cloth_b@435": "spr_cloth_b",
+        "spr_cloth_a@434": "spr_cloth_a",
+        "spr_arabian_stable@883": "spr_arabian_stable",
+        "spr_cart@462": "spr_cart",
+        "spr_carpet_with_pillows_a@36": "spr_carpet_with_pillows_a",
+        "spr_carpet_f@101": "spr_carpet_f",
+        "spr_carpet_d@99": "spr_carpet_d",
+        "spr_carpet_e@100": "spr_carpet_e",
+        "spr_carpet_b@97": "spr_carpet_b",
+        "spr_carpet_a@96": "spr_carpet_a",
+        "spr_awning_b@103": "spr_awning_b",
+        "spr_carpet_c@98": "spr_carpet_c",
+        "spr_awning_d@107": "spr_awning_d",
+        "spr_awning_a@102": "spr_awning_a",
+        "spr_awning_long@105": "spr_awning_long",
+        "spr_awning_long_b@106": "spr_awning_long_b",
+        "spr_desert_plant_a@886": "spr_desert_plant_a",
+        "spr_door_destructible@158": "spr_door_destructible",
+        "spr_cave_entrance_1@927": "spr_cave_entrance_1",
+        "spr_ramp_small_a@933": "spr_ramp_small_a",
+        "spr_arabian_house_g@871": "spr_arabian_house_g",
+        "spr_siege_ladder_8m@714": "spr_siege_ladder_8m",
+        "spr_sofa_b@43": "spr_sofa_b",
+        "spr_sofa_a@42": "spr_sofa_a",
+        "spr_ladder@461": "spr_ladder",
+        "spr_well_shaft@880": "spr_well_shaft",
+        "spr_arena_block_j_awning@645": "spr_arena_block_j_awning",
+        "spr_winery_middle_barrel@980": "spr_winery_middle_barrel",
+        "spr_marrow_a@806": "spr_marrow_a",
+        "spr_marrow_b@807": "spr_marrow_b",
+        "spr_ai_limiter_8m@25": "spr_ai_limiter_8m",
+        "spr_barrier_16m@16": "spr_barrier_16m",
+        "spr_barrier_8m@17": "spr_barrier_8m",
+        "spr_barrier_2m@19": "spr_barrier_2m",
+        "spr_barrier_20m@15": "spr_barrier_20m",
+        "spr_barrier_4m@18": "spr_barrier_4m",
+        "spr_stairs_a@909": "spr_stairs_a",
+        "spr_arabian_castle_house_b@898": "spr_arabian_castle_house_b",
+        "spr_arabian_castle_house_a@897": "spr_arabian_castle_house_a",
+        "spr_arabian_passage_house_a@875": "spr_arabian_passage_house_a",
+        "spr_arabian_castle_stairs_c@894": "spr_arabian_castle_stairs_c",
+        "spr_arabian_castle_stairs@892": "spr_arabian_castle_stairs",
+        "spr_light_red@11": "spr_light_red",
+        "spr_lamp_a@840": "spr_lamp_a",
+        "spr_torch@13": "spr_torch",
+        "spr_obstacle_fence_1@854": "spr_obstacle_fence_1",
+        "spr_barrier_box@957": "spr_barrier_box",
+        "spr_ai_limiter_4m@24": "spr_ai_limiter_4m",
+        "spr_ai_limiter_2m@23": "spr_ai_limiter_2m",
+        "spr_ai_limiter_16m@26": "spr_ai_limiter_16m",
+        "spr_container_chest_b@5": "spr_container_chest_b",
+        "spr_st_luodideng@1139": "spr_ST_luodideng",
+        "spr_st_taishiyi01@1146": "spr_ST_taishiyi01",
+        "spr_light@10": "spr_light",
+        "spr_banner_a@243": "spr_banner_a",
+        "spr_player_chest@7": "spr_player_chest",
+        "spr_st_zhuozi_c@1151": "spr_ST_zhuozi_C",
+        "spr_st_zhuozi_d@1152": "spr_ST_zhuozi_D",
+        "spr_st_shugui@1144": "spr_ST_shugui",
+        "spr_st_pingfeng@1141": "spr_ST_pingfeng",
+        "spr_st_huapenc@1133": "spr_ST_huapenC",
+        "spr_st_book3@1121": "spr_ST_book3",
+        "spr_st_huajuan1@1128": "spr_ST_huajuan1",
+        "spr_st_huajuan@1127": "spr_ST_huajuan",
+        "spr_st_zishahu@1155": "spr_ST_zishahu",
+        "spr_st_zishabei@1154": "spr_ST_zishabei",
+        "spr_st_book1@1119": "spr_ST_book1",
+        "spr_st_guizi1@1125": "spr_ST_guizi1",
+        "spr_lamp_a@745": "spr_lamp_a",
+        "spr_smoke_stain@689": "spr_smoke_stain",
+        "spr_mat_c@384": "spr_mat_c",
+        "spr_mat_d@385": "spr_mat_d",
+        "spr_bucket_b@396": "spr_bucket_b",
+        "spr_shadow_circle_2@753": "spr_shadow_circle_2",
+        "spr_chain_2m@675": "spr_chain_2m",
+        "spr_dungeon_bed_b@126": "spr_dungeon_bed_b",
+        "spr_bed_b@651": "spr_bed_b",
+        "spr_straw_a@377": "spr_straw_a",
+        "spr_shadow_circle_1@752": "spr_shadow_circle_1",
+        "spr_shadow_square_1@754": "spr_shadow_square_1",
+        "spr_plate_a@698": "spr_plate_a",
+        "spr_table_tavern@29": "spr_table_tavern",
+        "spr_chair_trunk_b@401": "spr_chair_trunk_b",
+        "spr_cup@355": "spr_cup",
+        "spr_jug@360": "spr_jug",
+        "spr_tavern_barrel@364": "spr_tavern_barrel",
+        "spr_bed_f@655": "spr_bed_f"
+      },
+      "item_map": {
+        "itm_ale@112": "itm_ale",
+        "itm_bread@125": "itm_bread",
+        "itm_butter@128": "itm_butter",
+        "itm_cheese@114": "itm_cheese",
+        "itm_dried_meat@118": "itm_dried_meat",
+        "itm_raw_dyes@104": "itm_raw_dyes",
+        "itm_apples@119": "itm_apples",
+        "itm_furs@110": "itm_furs",
+        "itm_grain@122": "itm_grain",
+        "itm_raw_grapes@120": "itm_raw_grapes",
+        "itm_honey@115": "itm_honey",
+        "itm_iron@106": "itm_iron",
+        "itm_leatherwork@109": "itm_leatherwork",
+        "itm_linen@100": "itm_linen",
+        "itm_lute@579": "itm_lute",
+        "itm_oil@97": "itm_oil",
+        "itm_raw_olives@121": "itm_raw_olives",
+        "itm_pottery@98": "itm_pottery",
+        "itm_raw_silk@103": "itm_raw_silk",
+        "itm_book_persuasion@82": "itm_book_persuasion",
+        "itm_salt@96": "itm_salt",
+        "itm_sausages@116": "itm_sausages",
+        "itm_spice@95": "itm_spice",
+        "itm_siege_supply@129": "itm_siege_supply",
+        "itm_velvet@105": "itm_velvet",
+        "itm_wool@101": "itm_wool",
+        "itm_wine@111": "itm_wine"
+      }
     }
   },
   "stage_a": {
@@ -2992,6 +3153,20 @@
     "yalen_to_zendar": [
       "zendar_center",
       "town_20_center"
+    ],
+    "sungetche_to_dramug": [
+      [
+        "castle_37_exterior",
+        "castle_7_exterior"
+      ],
+      [
+        "castle_37_interior",
+        "castle_7_interior"
+      ],
+      [
+        "castle_37_prison",
+        "castle_7_prison"
+      ]
     ]
   },
   "k3_saloon_towns": [

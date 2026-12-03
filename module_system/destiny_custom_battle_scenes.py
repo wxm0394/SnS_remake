@@ -18,4 +18,6 @@ DESTINY_CUSTOM_BATTLE_SCENES = [
    "0x0000000037015b04000a0e8100005b66000007120000324d", [], [], "outer_terrain_plain"),
   ("qb_battle_steppe", sf_generate, "none", "none", (0, 0), (830, 830), -0.5,
    "0x0000000323848500000a0e8100000d75000007120000630e", [], [], "outer_terrain_steppe"),
+  ("qb_narra_goldrush_siege", sf_generate, "none", "none", (0, 0), (100, 100), -100,
+   "0x000000002002c8250004992700006e540000000000001fd2", [], [], "0"),
 ]

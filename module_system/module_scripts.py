@@ -347,9 +347,7 @@ scripts = [
       (party_set_slot,"p_town_16", slot_center_siege_with_belfry, 1),
 
       (party_set_slot,"p_castle_1", slot_center_siege_with_belfry, 1),
-      (party_set_slot,"p_castle_2", slot_center_siege_with_belfry, 1),
       (party_set_slot,"p_castle_4", slot_center_siege_with_belfry, 1),
-      (party_set_slot,"p_castle_7", slot_center_siege_with_belfry, 1),
       (party_set_slot,"p_castle_8", slot_center_siege_with_belfry, 1),
       (party_set_slot,"p_castle_9", slot_center_siege_with_belfry, 1),
       (party_set_slot,"p_castle_11", slot_center_siege_with_belfry, 1),
@@ -358,6 +356,7 @@ scripts = [
       (party_set_slot,"p_castle_25", slot_center_siege_with_belfry, 1),
       (party_set_slot,"p_castle_34", slot_center_siege_with_belfry, 1),
       (party_set_slot,"p_castle_35", slot_center_siege_with_belfry, 1),
+      (party_set_slot,"p_castle_37", slot_center_siege_with_belfry, 1),
       (party_set_slot,"p_castle_38", slot_center_siege_with_belfry, 1),
       (party_set_slot,"p_castle_40", slot_center_siege_with_belfry, 1),
 
@@ -52744,10 +52743,11 @@ scripts = [
   ]),
 
   # script_populate_k3_saloon_visitors
-  # 1866 Co-located Saloon + Town Scene feature for the 4 K3 Western Cities (town_10/14/17/18).
-  # Populates the open-door saloon inside scn_town_X_center.sco (EP 51=bartender, 52=mercs, 53=ransom broker, 54..63=companions/travelers/bookseller/minstrel).
+  # 1866 Co-located Saloon + Town Scene feature for the 4 K3 Western Cities (town_10/14/17/18) + Tihr Flagship (town_2).
+  # Populates the open-door saloon/tavern inside scn_town_X_center.sco (EP 51=bartender, 52=mercs, 53=ransom broker, 54..63=companions/travelers/bookseller/minstrel).
   ("populate_k3_saloon_visitors", [
     (try_begin),
+      (this_or_next|eq, "$current_town", "p_town_2"),
       (this_or_next|eq, "$current_town", "p_town_10"),
       (this_or_next|eq, "$current_town", "p_town_14"),
       (this_or_next|eq, "$current_town", "p_town_17"),

@@ -3599,6 +3599,62 @@ scene_props.extend([
 from continent_scene_props import CONTINENT_SCENE_PROPS
 scene_props.extend(CONTINENT_SCENE_PROPS)
 
+# Tihr Giant Carrier Flagship (town_2) curated Age-of-Sail ship interiors & maritime props
+# (Blood & Gold: Caribbean! + The Deluge + Napoleonic Wars — Linux OpenGL Warband sanitized)
+scene_props.extend([
+  ("tihr_nav_sotl", 0, "tihr_nav_sotl", "bo_tihr_nav_sotl", []),
+  ("tihr_nav_frigate", 0, "tihr_nav_frigate", "bo_tihr_nav_frigate", []),
+  ("tihr_nav_cabin", 0, "tihr_nav_cabin", "bo_tihr_nav_cabin", []),
+  ("tihr_nav_cab_armchair", 0, "tihr_nav_cab_armchair", "bo_tihr_nav_cab_armchair", []),
+  ("tihr_nav_cab_candelabrum", 0, "tihr_nav_cab_candelabrum", "0", []),
+  ("tihr_nav_cab_hourglass", 0, "tihr_nav_cab_hourglass", "0", []),
+  ("tihr_nav_cab_inkwell", 0, "tihr_nav_cab_inkwell", "0", []),
+  ("tihr_nav_cab_lantern", 0, "tihr_nav_cab_lantern", "0", []),
+  ("tihr_nav_cab_map_01", 0, "tihr_nav_cab_map_01", "0", []),
+  ("tihr_nav_cab_map_02", 0, "tihr_nav_cab_map_02", "0", []),
+  ("tihr_nav_cab_map_03", 0, "tihr_nav_cab_map_03", "0", []),
+  ("tihr_nav_cab_scroll", 0, "tihr_nav_cab_scroll", "0", []),
+  ("tihr_nav_cab_skull", 0, "tihr_nav_cab_skull", "0", []),
+  ("tihr_nav_room_bed", 0, "tihr_nav_room_bed", "bo_tihr_nav_room_bed", []),
+  ("tihr_nav_room_carpet", 0, "tihr_nav_room_carpet", "0", []),
+  ("tihr_nav_room_chest", 0, "tihr_nav_room_chest", "bo_tihr_nav_room_chest", []),
+  ("tihr_nav_room_nightstand", 0, "tihr_nav_room_nightstand", "bo_tihr_nav_room_nightstand", []),
+  ("tihr_nav_tav_table_general", 0, "tihr_nav_tav_table_general", "bo_tihr_nav_tav_table_general", []),
+  ("tihr_nav_tav_table_l", 0, "tihr_nav_tav_table_l", "bo_tihr_nav_tav_table_l", []),
+  ("tihr_nav_tav_table_la", 0, "tihr_nav_tav_table_la", "bo_tihr_nav_tav_table_la", []),
+  ("tihr_nav_tav_table_s", 0, "tihr_nav_tav_table_s", "bo_tihr_nav_tav_table_s", []),
+  ("tihr_nav_tav_table_round", 0, "tihr_nav_tav_table_round", "bo_tihr_nav_tav_table_round", []),
+  ("tihr_nav_tav_bank", 0, "tihr_nav_tav_bank", "bo_tihr_nav_tav_bank", []),
+  ("tihr_nav_tav_bank_a", 0, "tihr_nav_tav_bank_a", "bo_tihr_nav_tav_bank_a", []),
+  ("tihr_nav_tav_dresser", 0, "tihr_nav_tav_dresser", "bo_tihr_nav_tav_dresser", []),
+  ("tihr_nav_tav_chandelier", 0, "tihr_nav_tav_chandelier", "0", []),
+  ("tihr_nav_lantern_wall", 0, "tihr_nav_lantern_wall", "0", []),
+  ("tihr_nav_tav_stool", 0, "tihr_nav_tav_stool", "bo_tihr_nav_tav_stool", []),
+  ("tihr_nav_tav_stool_round", 0, "tihr_nav_tav_stool_round", "bo_tihr_nav_tav_stool_round", []),
+  ("tihr_nav_tav_bottle", 0, "tihr_nav_tav_bottle", "0", []),
+  ("tihr_nav_tav_candle", 0, "tihr_nav_tav_candle", "0", []),
+  ("tihr_nav_tav_mug", 0, "tihr_nav_tav_mug", "0", []),
+  ("tihr_nav_tav_jug", 0, "tihr_nav_tav_jug", "0", []),
+  ("tihr_nav_prison_bar", 0, "tihr_nav_prison_bar", "0", []),
+  ("tihr_nav_galeon", 0, "tihr_nav_galeon", "bo_tihr_nav_galeon", []),
+  ("tihr_nav_pinasa", 0, "tihr_nav_pinasa", "bo_tihr_nav_pinasa", []),
+  ("tihr_nav_nw_frigate", 0, "tihr_nav_nw_frigate", "bo_tihr_nav_nw_frigate", []),
+  ("tihr_nav_nw_crate1", 0, "tihr_nav_nw_crate1", "0", []),
+  ("tihr_nav_nw_crate2", 0, "tihr_nav_nw_crate2", "0", []),
+  ("tihr_nav_nw_cupboard1", 0, "tihr_nav_nw_cupboard1", "0", []),
+  ("tihr_nav_nw_cupboard3", 0, "tihr_nav_nw_cupboard3", "bo_tihr_nav_nw_cupboard3", []),
+  ("tihr_nav_nw_tablebig1", 0, "tihr_nav_nw_tablebig1", "0", []),
+])
+
+from naval_showcase_scenes import NAVAL_SHOWCASE_PROPS
+scene_props.extend(NAVAL_SHOWCASE_PROPS)
+
+from sargoth_overhaul_scenes import SARGOTH_OVERHAUL_PROPS
+scene_props.extend(SARGOTH_OVERHAUL_PROPS)
+
+from k3_western_overhaul_props import K3_WESTERN_OVERHAUL_PROPS
+scene_props.extend(K3_WESTERN_OVERHAUL_PROPS)
+
 # K6 Corpse-Conversion persistent 1815-style green ground flame marker (recycled via 12-slot pool)
 scene_props.append(
     ("sns_corpse_green_flame_marker", 0, "0", "0",

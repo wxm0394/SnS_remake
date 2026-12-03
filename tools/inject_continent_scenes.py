@@ -25,6 +25,7 @@ Runs at the VERY END of build.sh so it always wins cleanly over earlier WSC/SRML
 """
 
 import json
+import math
 import os
 import shutil
 import struct
@@ -47,6 +48,74 @@ def get_origin(em):
 
 def set_origin(em, x, y, z):
     return em[:40] + struct.pack("<3f", x, y, z)
+
+
+def make_sco_ep(ep_no, x, y, z, yaw_deg=0.0):
+    a = math.radians(yaw_deg)
+    ca, sa = math.cos(a), math.sin(a)
+    em = struct.pack("<I12f", 0, ca, sa, 0.0, -sa, ca, 0.0, 0.0, 0.0, 1.0, x, y, z)
+    sc = struct.pack("<3f", 1.0, 1.0, 1.0)
+    return [1, 0, em, "", ep_no, 0, sc]
+
+
+def make_sco_passage(v1, v2, x, y, z, sx=2.0, sy=2.0, sz=2.0):
+    em = struct.pack("<I12f", 0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, x, y, z)
+    sc = struct.pack("<3f", sx, sy, sz)
+    return [5, 0, em, "", v1, v2, sc]
+
+
+def fix_castle_2_spawns_and_passages():
+    """
+    Fix old Asugan (BNW town_27_walls/castle/prison -> now castle_2 Malayurg) spawns & passages:
+      - town_27_walls lacked EP 1 (castle_inspect courtyard spawn), EP 2/7/23/24, and keep/prison
+        passages, causing Warband to spawn the player inside the outer wall at (0,0,z).
+      - town_27_castle & town_27_prison had exit passages pointing to v2=3 (town_center) instead of
+        v2=8 (castle_inspect).
+    """
+    ext_path = os.path.join(LAB_SCO_DIR, "scn_castle_2_exterior.sco")
+    if os.path.isfile(ext_path):
+        magic, ver, _, objs, tail = parse_sco(ext_path)
+        existing_eps = {obj[4] for obj in objs if obj[0] == 1}
+        existing_passages = {obj[5] for obj in objs if obj[0] == 5}
+        added_eps = []
+        # Ground-verified open coordinates cross-checked against BNW town_27_center & castle_30_topdown:
+        ep_specs = [
+            (1,  89.53,  98.50,  0.40,   0.0),  # Courtyard player spawn (10m clear of nearest house)
+            (2,  90.26, 162.53, 30.51, -90.0),  # Return from keep (outside spr_castle_g_square_keep_a)
+            (7,  47.22, 163.55, 16.85,  90.0),  # Return from prison (outside spr_door_a)
+            (23, 79.89, 155.76, 32.80,   0.0),  # Castle guard on upper citadel terrace
+            (24, 53.97, 164.18, 21.54,   0.0),  # Prison guard beside northwest compound
+        ]
+        for ep_no, x, y, z, yaw in ep_specs:
+            if ep_no not in existing_eps:
+                objs.append(make_sco_ep(ep_no, x, y, z, yaw_deg=yaw))
+                added_eps.append(ep_no)
+        added_passages = []
+        passage_specs = [
+            (0, 2, 91.50, 162.50, 31.20),  # Keep doorway -> town_castle (v2=2)
+            (0, 7, 39.40, 164.70, 18.20),  # Prison doorway -> town_dungeon (v2=7)
+        ]
+        for v1, v2, x, y, z in passage_specs:
+            if v2 not in existing_passages:
+                objs.append(make_sco_passage(v1, v2, x, y, z))
+                added_passages.append(v2)
+        if added_eps or added_passages:
+            write_sco(ext_path, magic, ver, objs, tail)
+            print(f"  [PostFix] castle_2_exterior (old Asugan): injected EPs {added_eps} & passages v2={added_passages}")
+
+    for suf in ("interior", "prison"):
+        p = os.path.join(LAB_SCO_DIR, f"scn_castle_2_{suf}.sco")
+        if not os.path.isfile(p):
+            continue
+        magic, ver, _, objs, tail = parse_sco(p)
+        fixed = 0
+        for obj in objs:
+            if obj[0] == 5 and obj[5] == 3:
+                obj[5] = 8  # Remap town_center (3) -> castle_inspect courtyard (8)
+                fixed += 1
+        if fixed:
+            write_sco(p, magic, ver, objs, tail)
+            print(f"  [PostFix] castle_2_{suf}: remapped {fixed} exit passage(s) v2=3 -> v2=8 (castle_inspect)")
 
 
 def deploy_stage_a(stage_a, props_lower, items_lower):
@@ -190,6 +259,32 @@ def deploy_stage_a(stage_a, props_lower, items_lower):
         f"  [Stage A3] Old Yalen -> Old Zendar ({', '.join(stage_a['yalen_to_zendar'])}): "
         f"transplanted {len(transplanted)} SnS quest/occult props+items onto plaza (508.5, 498.4, 1.5)"
     )
+
+    # --- A4: Archived Sungetche (castle_7_*) -> Dramug (castle_37_*) ---
+    if "sungetche_to_dramug" in stage_a:
+        for dst_scn, src_scn in stage_a["sungetche_to_dramug"]:
+            src = os.path.join(ARCHIVE_DIR, f"scn_{src_scn}.sco")
+            dst = os.path.join(LAB_SCO_DIR, f"scn_{dst_scn}.sco")
+            assert os.path.isfile(src), f"Missing archived {src}"
+            magic, ver, _, objs, tail = parse_sco(src)
+            for obj in objs:
+                ot, sid, _, sname, _, _, _ = obj
+                if ot == 0 and sname:
+                    norm = sname if sname.lower().startswith("spr_") else ("spr_" + sname)
+                    hit = props_lower.get(norm.lower())
+                    if hit:
+                        obj[1] = hit[1]
+                        obj[3] = hit[0] if ver > 3 else (hit[0][4:] if hit[0].startswith("spr_") else hit[0])
+                elif ot == 2 and sname:
+                    norm = sname if sname.lower().startswith("itm_") else ("itm_" + sname)
+                    hit = items_lower.get(norm.lower())
+                    if hit:
+                        obj[1] = hit[1]
+                        obj[3] = hit[0] if ver > 3 else (hit[0][4:] if hit[0].startswith("itm_") else hit[0])
+            write_sco(dst, magic, ver, objs, tail)
+            count += 1
+        print(f"  [Stage A4] Sungetche (castle_7) -> Dramug (castle_37): deployed {len(stage_a['sungetche_to_dramug'])} .sco files")
+
     return count
 
 
@@ -270,6 +365,7 @@ def main():
     total += deploy_stage_a(manifest["stage_a"], props_lower, items_lower)
     for pack_name, pack in manifest["packs"].items():
         total += deploy_pack(pack_name, pack, props_lower, items_lower)
+    fix_castle_2_spawns_and_passages()
 
     print(f"Continent scenes deployment complete: {total} .sco files written cleanly.")
 

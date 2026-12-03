@@ -268,6 +268,7 @@ SIEGE_SCO_NAMES = {
     "scn_quick_battle_scene_5.sco",
     "scn_quick_battle_4.sco",
     "scn_quick_battle_7.sco",
+    "scn_qb_narra_goldrush_siege.sco",
 }
 
 CUSTOM_BATTLE_18_SCENES = [
@@ -289,6 +290,7 @@ CUSTOM_BATTLE_18_SCENES = [
     "scn_quick_battle_5.sco",
     "scn_quick_battle_4.sco",
     "scn_quick_battle_7.sco",
+    "scn_qb_narra_goldrush_siege.sco",
 ]
 
 
