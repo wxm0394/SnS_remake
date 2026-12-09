@@ -166,50 +166,70 @@ def write_sco(dst_name: str, magic: int, ver: int, objs, tail: bytes):
     return len(objs), len(blob)
 
 
-def is_gold_rush_narra(sco_path: pathlib.Path) -> bool:
+def sco_has_prop(sco_path: pathlib.Path, prop_name: str) -> bool:
     if not sco_path.is_file():
         return False
     _, _, _, objs, _ = asc.parse_sco_bytes(sco_path.read_bytes())
-    return any(o[0] == 0 and o[3] == "spr_windmill_a_fan" for o in objs)
+    return any(o[0] == 0 and o[3] == prop_name for o in objs)
 
 
-def archive_and_migrate_old_narra_to_halmar(spr_ids):
+def copy_reindexed_town_cluster(src_dir: pathlib.Path, src_prefix: str, dst_town: int, label: str, spr_ids):
+    """Copy all 8 subscenes of a town cluster, re-indexing props cleanly against live ID_scene_props.py."""
+    for suf in TOWN_SUFFIXES:
+        src = src_dir / f"{src_prefix}_{suf}.sco"
+        if not src.is_file():
+            raise FileNotFoundError(f"Source town scene missing: {src}")
+        magic, ver, _, objs, tail = asc.parse_sco_bytes(src.read_bytes())
+        clean, _, _ = remap_and_clean_objs(objs, spr_ids, strip_items=False, strip_flora=False, max_flora_id=200)
+        n, sz = write_sco(f"scn_town_{dst_town}_{suf}.sco", magic, ver, clean, tail)
+        print(f"  [{label}] scn_town_{dst_town}_{suf}.sco: {n} objs, {sz:,} B")
+
+
+def archive_and_deploy_swapped_k3_towns(spr_ids):
     """
-    Archive pre-overhaul K3 scenes (idempotent!) and copy all 8 Old Narra (`town_18_*`)
-    scenes onto Halmar (`town_14_*`).
+    Idempotent K3 4-town assignment (post town_18<->town_10 & town_17<->town_14 swap):
+      - town_10 (Tulga / 图尔加)   <- Gold Rush Miners Camp (built below!)
+      - town_18 (Narra / 拉那)     <- 1866 Tulga (captured from inject_continent_scenes town_10_*)
+      - town_14 (Halmar / 哈尔玛)  <- 1866 Ichamur (captured from inject_continent_scenes town_17_*)
+      - town_17 (Ichamur / 艾车莫尔) <- Old Narra (from git-archived ARCHIVE_DIR/scn_town_18_*)
+
+    Signature-gated archiving ensures zero double-swap corruption even if run standalone repeatedly!
     """
     ARCHIVE_DIR.mkdir(parents=True, exist_ok=True)
-    narra_center = SCENEOBJ_DIR / "scn_town_18_center.sco"
 
-    # Whenever SceneObj/scn_town_18_center.sco is Old Narra (e.g., fresh from inject_continent_scenes.py),
-    # capture/refresh Old Narra into ARCHIVE_DIR before overwriting town_18_*.
-    if narra_center.is_file() and not is_gold_rush_narra(narra_center):
+    # 1. Capture fresh 1866 Tulga (town_10) if inject_continent_scenes just wrote it
+    if sco_has_prop(SCENEOBJ_DIR / "scn_town_10_center.sco", "spr_1866_joshua_tree"):
+        for suf in TOWN_SUFFIXES:
+            src10 = SCENEOBJ_DIR / f"scn_town_10_{suf}.sco"
+            if src10.is_file():
+                shutil.copy2(src10, ARCHIVE_DIR / f"k3_1866_town_10_{suf}.sco")
+        print(f"  [Archive] Captured fresh 1866 Tulga (town_10) into {ARCHIVE_DIR}/k3_1866_town_10_*.sco")
+
+    # 2. Capture fresh 1866 Ichamur (town_17) if inject_continent_scenes just wrote it
+    if sco_has_prop(SCENEOBJ_DIR / "scn_town_17_center.sco", "spr_cottonwood_casket"):
+        for suf in TOWN_SUFFIXES:
+            src17 = SCENEOBJ_DIR / f"scn_town_17_{suf}.sco"
+            if src17.is_file():
+                shutil.copy2(src17, ARCHIVE_DIR / f"k3_1866_town_17_{suf}.sco")
+        print(f"  [Archive] Captured fresh 1866 Ichamur (town_17) into {ARCHIVE_DIR}/k3_1866_town_17_*.sco")
+
+    # 3. Preserve git-tracked Old Narra archive (only capture if missing and live town_18 is Old Narra)
+    if not (ARCHIVE_DIR / "scn_town_18_center.sco").is_file() and sco_has_prop(
+        SCENEOBJ_DIR / "scn_town_18_center.sco", "spr_1866_bush_desert_red_a"
+    ):
         for suf in TOWN_SUFFIXES:
             src18 = SCENEOBJ_DIR / f"scn_town_18_{suf}.sco"
             if src18.is_file():
                 shutil.copy2(src18, ARCHIVE_DIR / f"scn_town_18_{suf}.sco")
-            src14 = SCENEOBJ_DIR / f"scn_town_14_{suf}.sco"
-            if src14.is_file() and not (ARCHIVE_DIR / f"scn_town_14_{suf}.sco").is_file():
-                shutil.copy2(src14, ARCHIVE_DIR / f"scn_town_14_{suf}.sco")
-        for dst_nm, _, _ in K3_CASTLE_INTERIOR_MAP:
-            src_c = SCENEOBJ_DIR / dst_nm
-            if src_c.is_file() and not (ARCHIVE_DIR / dst_nm).is_file():
-                shutil.copy2(src_c, ARCHIVE_DIR / dst_nm)
-        print(f"  [Archive] Captured pre-overhaul Old Narra/Halmar/Castles into {ARCHIVE_DIR}")
-    else:
-        print(f"  [Archive] Reusing archived Old Narra from {ARCHIVE_DIR}")
+        print(f"  [Archive] Captured Old Narra (town_18) into {ARCHIVE_DIR}/scn_town_18_*.sco")
 
-    migrated = 0
-    for suf in TOWN_SUFFIXES:
-        src = ARCHIVE_DIR / f"scn_town_18_{suf}.sco"
-        if not src.is_file():
-            raise FileNotFoundError(f"Archived Old Narra scene missing: {src}")
-        magic, ver, _, objs, tail = asc.parse_sco_bytes(src.read_bytes())
-        clean, _, _ = remap_and_clean_objs(objs, spr_ids, strip_items=False, strip_flora=False, max_flora_id=200)
-        n, sz = write_sco(f"scn_town_14_{suf}.sco", magic, ver, clean, tail)
-        migrated += 1
-        print(f"  [Halmar<-OldNarra] scn_town_14_{suf}.sco: {n} objs, {sz:,} B")
-    return migrated
+    # Deploy deterministic swapped clusters:
+    #   town_18 (Narra)   <- 1866 Tulga
+    #   town_14 (Halmar)  <- 1866 Ichamur
+    #   town_17 (Ichamur) <- Old Narra
+    copy_reindexed_town_cluster(ARCHIVE_DIR, "k3_1866_town_10", 18, "Narra<-1866Tulga", spr_ids)
+    copy_reindexed_town_cluster(ARCHIVE_DIR, "k3_1866_town_17", 14, "Halmar<-1866Ichamur", spr_ids)
+    copy_reindexed_town_cluster(ARCHIVE_DIR, "scn_town_18", 17, "Ichamur<-OldNarra", spr_ids)
 
 
 def build_k3_castle_interiors(spr_ids):
@@ -333,8 +353,8 @@ def build_town_18_center(spr_ids):
     for ep_no, x, y, z, yaw in eps:
         filtered.append(make_ep_obj(ep_no, x, y, z, yaw))
 
-    n, sz = write_sco("scn_town_18_center.sco", magic, ver, filtered, tail)
-    print(f"  [New Narra] scn_town_18_center.sco (Gold Rush + Open Saloon): {n} objs, {sz:,} B (stripped {s_itm} itm, {s_fl} flora)")
+    n, sz = write_sco("scn_town_10_center.sco", magic, ver, filtered, tail)
+    print(f"  [Tulga<-GoldRush] scn_town_10_center.sco (Gold Rush + Open Saloon): {n} objs, {sz:,} B (stripped {s_itm} itm, {s_fl} flora)")
 
 
 def build_town_18_castle(spr_ids):
@@ -385,32 +405,32 @@ def build_town_18_castle(spr_ids):
     for ep_no, x, y, z, yaw in castle_eps:
         filtered.append(make_ep_obj(ep_no, x, y, z, yaw))
 
-    n, sz = write_sco("scn_town_18_castle.sco", magic, ver, filtered, tail)
-    print(f"  [New Narra] scn_town_18_castle.sco (Cincinnati Tavern->Lord Hall): {n} objs, {sz:,} B (stripped {s_itm} itm)")
+    n, sz = write_sco("scn_town_10_castle.sco", magic, ver, filtered, tail)
+    print(f"  [Tulga<-GoldRush] scn_town_10_castle.sco (Cincinnati Tavern->Lord Hall): {n} objs, {sz:,} B (stripped {s_itm} itm)")
 
 
 def build_town_18_subscenes(spr_ids):
-    """Build tavern fallback, Cincinnati store, Cincinnati prison, Steamboat arena, and Gold Rush alley."""
-    # 1. Tavern fallback (K3 open-saloon menu jumps directly to town_18_center EP 50)
+    """Build tavern fallback, Cincinnati store, Cincinnati prison, Steamboat arena, and Gold Rush alley onto Tulga (town_10)."""
+    # 1. Tavern fallback (K3 open-saloon menu jumps directly to town_10_center EP 50)
     src = U1866_SCO_DIR / "scn_oa_town_8_tavern.sco"
     magic, ver, _, objs, tail = asc.parse_sco_bytes(src.read_bytes())
     clean, _, _ = remap_and_clean_objs(objs, spr_ids, strip_items=True, strip_flora=False, max_flora_id=60)
-    n, sz = write_sco("scn_town_18_tavern.sco", magic, ver, clean, tail)
-    print(f"  [New Narra] scn_town_18_tavern.sco (fallback): {n} objs, {sz:,} B")
+    n, sz = write_sco("scn_town_10_tavern.sco", magic, ver, clean, tail)
+    print(f"  [Tulga<-GoldRush] scn_town_10_tavern.sco (fallback): {n} objs, {sz:,} B")
 
     # 2. Store <- Cincinnati Store
     src = U1866_SCO_DIR / "scn_oa_town_8_store.sco"
     magic, ver, _, objs, tail = asc.parse_sco_bytes(src.read_bytes())
     clean, s_itm, _ = remap_and_clean_objs(objs, spr_ids, strip_items=True, strip_flora=False, max_flora_id=60)
-    n, sz = write_sco("scn_town_18_store.sco", magic, ver, clean, tail)
-    print(f"  [New Narra] scn_town_18_store.sco (Cincinnati Store): {n} objs, {sz:,} B (stripped {s_itm} itm)")
+    n, sz = write_sco("scn_town_10_store.sco", magic, ver, clean, tail)
+    print(f"  [Tulga<-GoldRush] scn_town_10_store.sco (Cincinnati Store): {n} objs, {sz:,} B (stripped {s_itm} itm)")
 
     # 3. Prison <- Cincinnati Prison
     src = U1866_SCO_DIR / "scn_oa_town_8_prison.sco"
     magic, ver, _, objs, tail = asc.parse_sco_bytes(src.read_bytes())
     clean, s_itm, _ = remap_and_clean_objs(objs, spr_ids, strip_items=True, strip_flora=False, max_flora_id=60)
-    n, sz = write_sco("scn_town_18_prison.sco", magic, ver, clean, tail)
-    print(f"  [New Narra] scn_town_18_prison.sco (Cincinnati Prison): {n} objs, {sz:,} B (stripped {s_itm} itm)")
+    n, sz = write_sco("scn_town_10_prison.sco", magic, ver, clean, tail)
+    print(f"  [Tulga<-GoldRush] scn_town_10_prison.sco (Cincinnati Prison): {n} objs, {sz:,} B (stripped {s_itm} itm)")
 
     # 4. Arena <- 1860s Steamboat Arena (scn_oa_training_ground_ranged_melee_4)
     src = U1866_SCO_DIR / "scn_oa_training_ground_ranged_melee_4.sco"
@@ -418,8 +438,8 @@ def build_town_18_subscenes(spr_ids):
     clean, s_itm, s_fl = remap_and_clean_objs(objs, spr_ids, strip_items=True, strip_flora=False, max_flora_id=60)
     if not any(o[0] == 5 for o in clean):
         clean.append(make_passage_obj(6, 3, 53.60, 35.80, 9.75))
-    n, sz = write_sco("scn_town_18_arena.sco", magic, ver, clean, tail)
-    print(f"  [New Narra] scn_town_18_arena.sco (Steamboat Arena): {n} objs, {sz:,} B (stripped {s_fl} oob flora)")
+    n, sz = write_sco("scn_town_10_arena.sco", magic, ver, clean, tail)
+    print(f"  [Tulga<-GoldRush] scn_town_10_arena.sco (Steamboat Arena): {n} objs, {sz:,} B (stripped {s_fl} oob flora)")
 
     # 5. Alley <- Gold Rush Miners Camp backstreet duel
     src = U1866_SCO_DIR / "scn_oa_village_39.sco"
@@ -434,8 +454,8 @@ def build_town_18_subscenes(spr_ids):
         (4, 182.0,  96.0, 5.65,  90.0),
     ]:
         filtered.append(make_ep_obj(ep_no, x, y, z, yaw))
-    n, sz = write_sco("scn_town_18_alley.sco", magic, ver, filtered, tail)
-    print(f"  [New Narra] scn_town_18_alley.sco (Gold Rush Alley): {n} objs, {sz:,} B")
+    n, sz = write_sco("scn_town_10_alley.sco", magic, ver, filtered, tail)
+    print(f"  [Tulga<-GoldRush] scn_town_10_alley.sco (Gold Rush Alley): {n} objs, {sz:,} B")
 
 
 def build_goldrush_siege_scenes(spr_ids):
@@ -508,7 +528,7 @@ def build_goldrush_siege_scenes(spr_ids):
         (31, 204.50, 124.00,  5.80,   25.0),
     ]
 
-    # 1. Campaign Town Siege (`scn_town_18_walls.sco`): EP 0 = attackers, EP 10..15 & 40..47 = defenders
+    # 1. Campaign Town Siege (`scn_town_10_walls.sco`): EP 0 = attackers, EP 10..15 & 40..47 = defenders
     walls_objs = [list(o) for o in base_objs]
     walls_eps = [
         (0, 168.50, 57.50, 4.25, 0.0),
@@ -517,8 +537,8 @@ def build_goldrush_siege_scenes(spr_ids):
     ] + defense_eps + attacker_eps
     for ep_no, x, y, z, yaw in walls_eps:
         walls_objs.append(make_ep_obj(ep_no, x, y, z, yaw))
-    n1, sz1 = write_sco("scn_town_18_walls.sco", magic, ver, walls_objs, tail)
-    print(f"  [New Narra Siege] scn_town_18_walls.sco: {n1} objs, {sz1:,} B")
+    n1, sz1 = write_sco("scn_town_10_walls.sco", magic, ver, walls_objs, tail)
+    print(f"  [Tulga<-GoldRush Siege] scn_town_10_walls.sco: {n1} objs, {sz1:,} B")
 
     # 2. Custom Battle Map 19 (`scn_qb_narra_goldrush_siege.sco`):
     #    mt_quick_battle_siege uses EP 0 for Defender Player, EP 10..15 & 40..47 for Defenders,
@@ -536,7 +556,7 @@ def build_goldrush_siege_scenes(spr_ids):
 def main():
     spr_ids = load_spr_ids()
     print(f"=== K3 Western Outlaws Full Scene Overhaul ({len(spr_ids)} scene props loaded) ===")
-    archive_and_migrate_old_narra_to_halmar(spr_ids)
+    archive_and_deploy_swapped_k3_towns(spr_ids)
     build_k3_castle_interiors(spr_ids)
     build_town_18_center(spr_ids)
     build_town_18_castle(spr_ids)

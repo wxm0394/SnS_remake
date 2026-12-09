@@ -2125,4 +2125,15 @@ animations = [
  ["unused_horse_anim_98", 0, 0, [1.0, "anim_horse", 0, 1, 0]],
  ["unused_horse_anim_99", 0, 0, [1.0, "anim_horse", 0, 1, 0]],
  ["unused_horse_anim_100", 0, 0, [1.0, "anim_horse", 0, 1, 0]],
- ]
+ 
+ # === K5 INQUISITION ORGAN GUN ANIMATIONS (ported from 18th Appenninica / Hongwu Dynasty) ===
+ ["k5_organ_reload", 0, amf_priority_reload|amf_use_weapon_speed|amf_play,
+   [2.5, "k5_organ_reload", 0, 340, arf_stick_item_to_left_hand|arf_blend_in_3],
+ ],
+ ["k5_organ_recoil", acf_rot_vertical_bow|acf_anim_length(100), amf_priority_attack|amf_use_weapon_speed|amf_play|amf_client_owner_prediction|amf_rider_rot_crossbow,
+   [0.25, "k5_organ_recoil", 0, 17, arf_blend_in_1],
+ ],
+ ["k5_organ_hold", 0, amf_client_prediction,
+   [4.0, "k5_organ_hold", 0, 59, arf_use_stand_progress|arf_cyclic, 0, (0, 0, 0), 0.0],
+ ],
+]

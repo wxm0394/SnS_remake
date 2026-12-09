@@ -392,4 +392,7 @@ sounds = [
  ("app_bullet_hit_ground", sf_priority_6|sf_vol_8, ['appenninica_bullet_hit_1.wav', 'appenninica_bullet_hit_2.wav']),
  ("app_shell_explosion", sf_priority_10|sf_vol_10, ['appenninica_shell_exp_1.ogg', 'appenninica_shell_exp_2.ogg']),
  # === END K6 CORPSE DEMON ROAR & 18TH APPENNINICA IMPACT/EXPLOSION SOUNDS ===
+ ("k1_vas_toxic_spray", sf_priority_10|sf_vol_10, ["vas_toxic_spray.wav", "vas_flame_jet.wav"]),
+ ("k1_vas_toxic_cough", sf_priority_8|sf_vol_8, ["vas_toxic_cough_1.wav", "vas_toxic_cough_2.wav"]),
+ ("k1_brunton_boiler_move", sf_priority_9|sf_vol_9, ["k1_boiler_engine_lp.wav", "k1_boiler_machine_01.wav", "k1_boiler_machine_02.wav", "k1_boiler_machine_03.wav"]),
 ]

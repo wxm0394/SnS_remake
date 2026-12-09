@@ -60,6 +60,18 @@ SCENE_INJECTOR_PIPELINE: List[dict] = [
     {"script": "tools/inject_tihr_carrier.py", "required_donor": None},
     {"script": "tools/inject_sargoth_overhaul.py", "required_donor": "Barbed Wire/SceneObj"},
     {"script": "tools/inject_k3_western_overhaul.py", "required_donor": "1866_Ultimate_WB/SceneObj"},
+    {"script": "tools/inject_wsc_castle_106_to_38.py", "required_donor": None},
+    {"script": "tools/inject_castle_10_to_4.py", "required_donor": None},
+    {"script": "tools/inject_warsaw_to_town13.py", "required_donor": "Brave New World/SceneObj"},
+    {"script": "tools/inject_town_11_castle.py", "required_donor": "1812 Russian Campaign v.1.0/SceneObj"},
+    {"script": "tools/inject_town_11_subscenes.py", "required_donor": "1812 Russian Campaign v.1.0/SceneObj"},
+    {"script": "tools/inject_castle_31_to_39.py", "required_donor": None},
+    {"script": "tools/inject_castle_40_indianapolis.py", "required_donor": "The American Civil War Mod Revived/SceneObj"},
+    {"script": "tools/inject_k1_town7_uxkhal.py", "required_donor": "Sayazn（美化脸）/SceneObj"},
+    {"script": "tools/inject_k1_town16_dhirim.py", "required_donor": "The American Civil War Mod Revived/SceneObj"},
+    {"script": "tools/inject_k1_town6_praven.py", "required_donor": "Victorian Era 0.7/SceneObj"},
+    {"script": "tools/inject_k1_town4_suno.py", "required_donor": "L'aigle (Garde Client Edition) V.1.1 Hotfix/SceneObj"},
+    {"script": "tools/inject_k5_inquisition_towns.py", "required_donor": "TLD/SceneObj"},
 ]
 
 

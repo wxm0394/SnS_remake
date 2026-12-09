@@ -3667,6 +3667,84 @@ scene_props.append(
 )
 
 # ==============================================================================
+# Khalahar (Sayazn town_6) -> Veluca (SnS town_3) migration props
+# Extracted from Sayazn module_scene_props.py; mesh/collision names preserved.
+# ==============================================================================
+scene_props.extend([
+    ("1792_building_b", 0, "1792_building_b", "bo_1792_building_b", []),
+    ("1792_building_c", 0, "1792_building_c", "bo_1792_building_c", []),
+    ("1792_building_e", 0, "1792_building_e", "bo_1792_building_e", []),
+    ("1792_building_f", 0, "1792_building_f", "bo_1792_building_f", []),
+    ("1792_building_g", 0, "1792_building_g", "bo_1792_building_g", []),
+    ("angry_big_bush", 0, "angry_big_bush", "0", []),
+    ("angry_overgrown_wheat", 0, "angry_overgrown_wheat", "0", []),
+    ("gondor_house_1", 0, "gondor_house_1", "bo_gondor_house_1", []),
+    ("gondor_house_2", 0, "gondor_house_2", "bo_gondor_house_2", []),
+    ("gondor_house_3", 0, "gondor_house_3", "bo_gondor_house_3", []),
+    ("gondor_house_4", 0, "gondor_house_4", "bo_gondor_house_4", []),
+    ("gondor_large_house_1", 0, "gondor_large_house_1", "bo_gondor_large_house_1", []),
+    ("gondor_large_house_2", 0, "gondor_large_house_2", "bo_gondor_large_house_2", []),
+    ("gondor_large_house_3", 0, "gondor_large_house_3", "bo_gondor_large_house_3", []),
+    ("gondor_tower_4", 0, "gondor_tower_4", "bo_gondor_tower_4", []),
+    ("pr_colour_blue", 0, "pr_colour_blue", "bo_pr_house_block_a", []),
+    ("pr_colour_corner_house", 0, "pr_colour_corner_house", "bo_pr_corner_house", []),
+    ("pr_colour_it_house_l", 0, "pr_colour_it_house_l", "bo_pr_it_house_l", []),
+    ("pr_colour_yellow_a", 0, "pr_colour_yellow_a", "bo_pr_house_block_c", []),
+    ("pr_fake_houses_a", 0, "pr_fake_houses_a", "0", []),
+    ("pr_farm_house_a", 0, "pr_farm_house_a", "bo_pr_farm_house_a", []),
+    ("pr_fountain", 0, "pr_fountain", "bo_pr_fountain", []),
+    ("pr_fountain_water", 0, "pr_fountain_water", "0", []),
+    ("pr_house_block_a", 0, "pr_house_block_a", "bo_pr_house_block_a", []),
+    ("pr_house_block_b", 0, "pr_house_block_b", "bo_pr_house_block_b", []),
+    ("pr_house_block_c", 0, "pr_house_block_c", "bo_pr_house_block_c", []),
+    ("pr_house_lods_a", 0, "pr_house_lods_a", "0", []),
+    ("pr_house_passage_a", 0, "pr_house_passage_a", "bo_pr_house_passage_a", []),
+    ("pr_it_cathedral_campanile", 0, "pr_it_cathedral_campanile", "bo_pr_it_cathedral_campanile", []),
+    ("pr_it_house_a", 0, "pr_it_house_a", "bo_pr_it_house_a", []),
+    ("pr_it_house_a_2", 0, "pr_it_house_a_2", "bo_pr_it_house_a_2", []),
+    ("pr_it_house_b", 0, "pr_it_house_b", "bo_pr_it_house_b", []),
+    ("pr_it_house_b_2", 0, "pr_it_house_b_2", "bo_pr_it_house_b_2", []),
+    ("pr_it_house_c", 0, "pr_it_house_c", "bo_pr_it_house_c", []),
+    ("pr_it_house_d", 0, "pr_it_house_d", "bo_pr_it_house_d", []),
+    ("pr_it_house_e", 0, "pr_it_house_e", "bo_pr_it_house_e", []),
+    ("pr_it_house_f_new", 0, "pr_it_house_f_new", "bo_pr_it_house_f_new", []),
+    ("pr_it_house_g", 0, "pr_it_house_g", "bo_pr_it_house_g", []),
+    ("pr_it_house_h", 0, "pr_it_house_h", "bo_pr_it_house_h", []),
+    ("pr_it_house_h_2", 0, "pr_it_house_h_2", "bo_pr_it_house_h_2", []),
+    ("pr_it_house_i", 0, "pr_it_house_i", "bo_pr_it_house_i", []),
+    ("pr_it_house_j", 0, "pr_it_house_j", "bo_pr_it_house_j", []),
+    ("pr_it_house_k", 0, "pr_it_house_k", "bo_pr_it_house_k", []),
+    ("pr_it_house_l", 0, "pr_it_house_l", "bo_pr_it_house_l", []),
+    ("pr_it_house_m", 0, "pr_it_house_m", "bo_pr_it_house_m", []),
+    ("pr_it_house_n_int", 0, "pr_it_house_n_int", "bo_pr_it_house_n_int", []),
+    ("roman_aqued_a", 0, "roman_aqued_a", "bo_roman_aqued_a", []),
+    ("roman_house_a", 0, "roman_house_a", "bo_roman_house_a", []),
+    ("roman_house_b", 0, "roman_house_b", "bo_roman_house_b", []),
+    ("roman_house_c", 0, "roman_house_c", "bo_roman_house_c", []),
+    ("roman_house_f", 0, "roman_house_f", "bo_roman_house_f", []),
+    ("roman_house_g", 0, "roman_house_g", "bo_roman_house_g", []),
+    ("roman_house_h", 0, "roman_house_h", "bo_roman_house_h", []),
+    ("roman_villa_new_a", 0, "roman_villa_new_a", "bo_roman_villa_new_a", []),
+    ("roman_wall_a", 0, "roman_wall_a", "bo_roman_wall_a", []),
+    ("sayazn_chimney_round", 0, "sayazn_chimney_round", "0", []),
+    ("sayazn_chimney_smoke", 0, "0", "0", []),
+    ("sayazn_chimney_square", 0, "sayazn_chimney_square", "0", []),
+    ("sayazn_poster_1", 0, "sayazn_poster_1", "0", []),
+])
+
+from acw_indianapolis_props import ACW_INDIANAPOLIS_PROPS
+scene_props.extend(ACW_INDIANAPOLIS_PROPS)
+
+from k1_collegium_scene_props import K1_COLLEGIUM_SCENE_PROPS
+scene_props.extend(K1_COLLEGIUM_SCENE_PROPS)
+
+from k1_collegium_rework_props import K1_COLLEGIUM_REWORK_PROPS
+scene_props.extend(K1_COLLEGIUM_REWORK_PROPS)
+
+from k5_inquisition_scene_props import K5_INQUISITION_SCENE_PROPS
+scene_props.extend(K5_INQUISITION_SCENE_PROPS)
+
+# ==============================================================================
 # Mount SnS v2 Occult Tactical Brazier Light Trigger onto Scene Props
 # ==============================================================================
 from header_triggers import ti_on_scene_prop_init as _ti_on_scene_prop_init

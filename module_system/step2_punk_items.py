@@ -153,7 +153,7 @@ STEP2_PUNK_OVERHAUL_ITEMS = [
   ["k5_arkham_clockwork_music_box", "[K5/ARKHAM] Miskatonic Gramophone RF-Acoustic Pistol", [("k5_arkham_gramophone_pistol", 0)],
    itp_type_pistol|itp_merchandise|itp_primary|itp_bonus_against_shield|itp_can_penetrate_shield|itp_no_blur,
    itcf_shoot_pistol|itcf_reload_pistol,
-   2650, weight(2.2)|abundance(40)|difficulty(0)|spd_rtng(68)|shoot_speed(32)|thrust_damage(10, blunt)|max_ammo(20)|accuracy(68), imodbits_none,
+   2650, weight(2.2)|abundance(40)|difficulty(0)|spd_rtng(54)|shoot_speed(32)|thrust_damage(10, blunt)|max_ammo(20)|accuracy(60), imodbits_none,
    [(ti_on_weapon_attack, [
        (store_trigger_param_1, ":shooter"),
        (play_sound, "snd_punk_music_box_sonic"),
@@ -244,7 +244,7 @@ STEP2_PUNK_OVERHAUL_ITEMS = [
   ["k5_arkham_blue_tesla_rifle", "[K5/ARKHAM] Miskatonic Cobalt-Arc Tesla Rifle", [("k5_arkham_blue_tesla_rifle", 0)],
    itp_type_musket|itp_merchandise|itp_two_handed|itp_primary|itp_can_penetrate_shield|itp_bonus_against_shield,
    itcf_shoot_musket|itcf_reload_musket|itcf_carry_spear,
-   3650, weight(5.0)|abundance(30)|difficulty(0)|spd_rtng(46)|shoot_speed(155)|thrust_damage(88, pierce)|max_ammo(4)|accuracy(97), imodbits_none,
+   3650, weight(5.0)|abundance(30)|difficulty(0)|spd_rtng(37)|shoot_speed(155)|thrust_damage(88, pierce)|max_ammo(4)|accuracy(85), imodbits_none,
    [(ti_on_weapon_attack, [
        (store_trigger_param_1, ":shooter"),
        (play_sound, "snd_swad_arc_rifle_fire"),

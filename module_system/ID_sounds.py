@@ -341,5 +341,8 @@ snd_avfx_decap_slice = 339
 snd_sns_corpse_demon_roar = 340
 snd_app_bullet_hit_ground = 341
 snd_app_shell_explosion = 342
+snd_k1_vas_toxic_spray = 343
+snd_k1_vas_toxic_cough = 344
+snd_k1_brunton_boiler_move = 345
 
 

@@ -1,3 +1,6 @@
+from k5_inq_organ_gun_items import K5_INQ_ORGAN_GUN_ITEMS
+from k1_collegium_phase1_items import K1_COLLEGIUM_PHASE1_ITEMS
+from bw_vsm_gear_items import BW_VSM_GEAR_ITEMS
 from undead_gear_items import UNDEAD_GEAR_ITEMS
 from k5_inquisition_gear_items import K5_INQUISITION_GEAR_ITEMS
 from step2_punk_items import STEP2_PUNK_OVERHAUL_ITEMS
@@ -1413,6 +1416,12 @@ items = [
 # === BEGIN AIDENN EXT V2 ITEMS IMPORT ===
 ] + AIDENN_EXT_V2_ITEMS + [
 # === END AIDENN EXT V2 ITEMS IMPORT ===
+# === BEGIN BW VSM GEAR IMPORT ===
+] + BW_VSM_GEAR_ITEMS + [
+# === END BW VSM GEAR IMPORT ===
+# === BEGIN K1 COLLEGIUM PHASE1 IMPORT ===
+] + K1_COLLEGIUM_PHASE1_ITEMS + [
+# === END K1 COLLEGIUM PHASE1 IMPORT ===
 ["ccoop_new_items_end", "Items End", [("shield_round_a",0)], 0, 0, 1, 0, 0],
 #INVASION MODE END
 # === BEGIN SRML TOWN ITEMS IMPORT ===
@@ -1540,3 +1549,6 @@ from systems.military.firearm_vfx_and_reloads import (
     apply_firearm_vfx_reloads_and_horse_ban as _apply_firearm_vfx_reloads,
 )
 _apply_firearm_vfx_reloads(items)
+
+_ccoop_idx = next(i for i, x in enumerate(items) if x[0] == "ccoop_new_items_end")
+items = items[:_ccoop_idx] + K5_INQ_ORGAN_GUN_ITEMS + items[_ccoop_idx:]

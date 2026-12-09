@@ -20,4 +20,6 @@ DESTINY_CUSTOM_BATTLE_SCENES = [
    "0x0000000323848500000a0e8100000d75000007120000630e", [], [], "outer_terrain_steppe"),
   ("qb_narra_goldrush_siege", sf_generate, "none", "none", (0, 0), (100, 100), -100,
    "0x000000002002c8250004992700006e540000000000001fd2", [], [], "0"),
+  ("qb_yalen_orctown_siege", sf_generate|sf_muddy_water, "none", "none", (0, 0), (200, 200), -100,
+   "0x0000000440000500000c9b2600003efe00004b34000059be", [], [], "0"),
 ]

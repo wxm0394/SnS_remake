@@ -1,0 +1,240 @@
+{
+  "counts": {
+    "items_total": 22,
+    "textures": 68,
+    "materials": 31,
+    "meshes": 72
+  },
+  "shader_rewrites": {
+    "specular_shader_bump -> specular_shader_skin": 7,
+    "specular_shader_bump -> standart_shader_skin_nobump_nospec": 5,
+    "simple_shader -> specular_shader_skin_bump_high": 1,
+    "specular_shader_noskin_bump_high -> specular_shader": 1,
+    "standart_shader_skin_bump_nospec_high -> standart_shader_skin_nobump_nospec": 1,
+    "specular_shader_noskin_bump_high -> specular_shader_skin": 1,
+    "standart_shader_skin_bump_nospec_high -> standart_shader_nobump_nospec": 1,
+    "specular_shader_noskin_bump_high_Instanced -> specular_shader_skin": 1
+  },
+  "items": [
+    {
+      "source_mod": "[BW/VSM]",
+      "orig_itm": "itm_vitzland_landansquet_1",
+      "new_itm": "itm_bw_vsm_vitzland_landansquet_1",
+      "display_name": "[BW/VSM] Vitzland Landansquet Cuirass",
+      "type": 13,
+      "meshes": [
+        "bw_vsm_vitzland_landansquet_1"
+      ]
+    },
+    {
+      "source_mod": "[BW/VSM]",
+      "orig_itm": "itm_vitzland_landansquet_2",
+      "new_itm": "itm_bw_vsm_vitzland_landansquet_2",
+      "display_name": "[BW/VSM] Vitzland Landansquet Light Armour",
+      "type": 13,
+      "meshes": [
+        "bw_vsm_vitzland_landansquet_2"
+      ]
+    },
+    {
+      "source_mod": "[BW/VSM]",
+      "orig_itm": "itm_vitzland_landansquet_3",
+      "new_itm": "itm_bw_vsm_vitzland_landansquet_3",
+      "display_name": "[BW/VSM] Vitzland Landansquet Heavy Armour",
+      "type": 13,
+      "meshes": [
+        "bw_vsm_vitzland_landansquet_3"
+      ]
+    },
+    {
+      "source_mod": "[BW/VSM]",
+      "orig_itm": "itm_vitzland_assault_rifle",
+      "new_itm": "itm_bw_vsm_vitzland_assault_rifle",
+      "display_name": "[BW/VSM] Vitzland Assault Rifle",
+      "type": 17,
+      "meshes": [
+        "bw_vsm_fg42"
+      ]
+    },
+    {
+      "source_mod": "[BW/VSM]",
+      "orig_itm": "itm_flamberge",
+      "new_itm": "itm_bw_vsm_flamberge",
+      "display_name": "[BW/VSM] Flamberge",
+      "type": 3,
+      "meshes": [
+        "bw_vsm_flamberge"
+      ]
+    },
+    {
+      "source_mod": "[BW/VSM]",
+      "orig_itm": "itm_mercenary_coat_1",
+      "new_itm": "itm_bw_vsm_mercenary_coat_1",
+      "display_name": "[BW/VSM] Mercenary Coat",
+      "type": 13,
+      "meshes": [
+        "bw_vsm_mercenary_coat_1"
+      ]
+    },
+    {
+      "source_mod": "[BW/VSM]",
+      "orig_itm": "itm_mercenary_coat_2",
+      "new_itm": "itm_bw_vsm_mercenary_coat_2",
+      "display_name": "[BW/VSM] Mercenary Coat",
+      "type": 13,
+      "meshes": [
+        "bw_vsm_mercenary_coat_2"
+      ]
+    },
+    {
+      "source_mod": "[BW/VSM]",
+      "orig_itm": "itm_mercenary_coat_3",
+      "new_itm": "itm_bw_vsm_mercenary_coat_3",
+      "display_name": "[BW/VSM] Mercenary Coat",
+      "type": 13,
+      "meshes": [
+        "bw_vsm_mercenary_coat_3"
+      ]
+    },
+    {
+      "source_mod": "[BW/VSM]",
+      "orig_itm": "itm_hooded_cloak_1",
+      "new_itm": "itm_bw_vsm_hooded_cloak_1",
+      "display_name": "[BW/VSM] Hooded Cloak",
+      "type": 12,
+      "meshes": [
+        "bw_vsm_cloak27"
+      ]
+    },
+    {
+      "source_mod": "[BW/VSM]",
+      "orig_itm": "itm_hooded_cloak_2",
+      "new_itm": "itm_bw_vsm_hooded_cloak_2",
+      "display_name": "[BW/VSM] Hooded Cloak",
+      "type": 12,
+      "meshes": [
+        "bw_vsm_cloak28"
+      ]
+    },
+    {
+      "source_mod": "[BW/VSM]",
+      "orig_itm": "itm_hooded_cloak_3",
+      "new_itm": "itm_bw_vsm_hooded_cloak_3",
+      "display_name": "[BW/VSM] Hooded Cloak",
+      "type": 12,
+      "meshes": [
+        "bw_vsm_cloak29"
+      ]
+    },
+    {
+      "source_mod": "[BW/VSM]",
+      "orig_itm": "itm_hooded_cloak_4",
+      "new_itm": "itm_bw_vsm_hooded_cloak_4",
+      "display_name": "[BW/VSM] Hooded Cloak",
+      "type": 12,
+      "meshes": [
+        "bw_vsm_cloak30"
+      ]
+    },
+    {
+      "source_mod": "[BW/VSM]",
+      "orig_itm": "itm_hooded_cloak_5",
+      "new_itm": "itm_bw_vsm_hooded_cloak_5",
+      "display_name": "[BW/VSM] Hooded Cloak",
+      "type": 12,
+      "meshes": [
+        "bw_vsm_cloak12"
+      ]
+    },
+    {
+      "source_mod": "[BW/VSM]",
+      "orig_itm": "itm_camouflage_helmet",
+      "new_itm": "itm_bw_vsm_camouflage_helmet",
+      "display_name": "[BW/VSM] Camouflage Helmet",
+      "type": 12,
+      "meshes": [
+        "bw_vsm_camouflage_helmet"
+      ]
+    },
+    {
+      "source_mod": "[BW/VSM]",
+      "orig_itm": "itm_ach_full",
+      "new_itm": "itm_bw_vsm_ach_full",
+      "display_name": "[BW/VSM] Camouflage Helmet",
+      "type": 12,
+      "meshes": [
+        "bw_vsm_camo_helmet"
+      ]
+    },
+    {
+      "source_mod": "[BW/VSM]",
+      "orig_itm": "itm_black_gloves",
+      "new_itm": "itm_bw_vsm_black_gloves",
+      "display_name": "[BW/VSM] Leather Gloves",
+      "type": 15,
+      "meshes": [
+        "bw_vsm_gloves_black_L"
+      ]
+    },
+    {
+      "source_mod": "[BW/VSM]",
+      "orig_itm": "itm_handwraps_black",
+      "new_itm": "itm_bw_vsm_handwraps_black",
+      "display_name": "[BW/VSM] Handwraps",
+      "type": 15,
+      "meshes": [
+        "bw_vsm_handwraps_black_L"
+      ]
+    },
+    {
+      "source_mod": "[BW/VSM]",
+      "orig_itm": "itm_ammo_belt_5",
+      "new_itm": "itm_bw_vsm_ammo_belt_5",
+      "display_name": "[BW/VSM] Ammo Belt",
+      "type": 14,
+      "meshes": [
+        "bw_vsm_bandolier_outlaw"
+      ]
+    },
+    {
+      "source_mod": "[BW/VSM]",
+      "orig_itm": "itm_sniper_old",
+      "new_itm": "itm_bw_vsm_sniper_old",
+      "display_name": "[BW/VSM] Sniper Rifle",
+      "type": 17,
+      "meshes": [
+        "bw_vsm_remington_sniper"
+      ]
+    },
+    {
+      "source_mod": "[BW/VSM]",
+      "orig_itm": "itm_sniper_m24",
+      "new_itm": "itm_bw_vsm_sniper_m24",
+      "display_name": "[BW/VSM] R3 Sniper Rifle",
+      "type": 17,
+      "meshes": [
+        "bw_vsm_m1903"
+      ]
+    },
+    {
+      "source_mod": "[BW/VSM]",
+      "orig_itm": "rebind:mech_walker_2",
+      "new_itm": "itm_bw_vsm_mech_walker_overton",
+      "display_name": "[BW/VSM] Overton-Class Heavy Steam Walker",
+      "type": 1,
+      "meshes": [
+        "bw_vsm_mech_walker_overton"
+      ]
+    },
+    {
+      "source_mod": "[BW/VSM]",
+      "orig_itm": "rebind:mech_walker_imperial",
+      "new_itm": "itm_bw_vsm_mech_walker_sovern",
+      "display_name": "[BW/VSM] Sovern-Class Knight Steam Walker",
+      "type": 1,
+      "meshes": [
+        "bw_vsm_mech_walker_sovern"
+      ]
+    }
+  ]
+}

@@ -94,6 +94,8 @@ slot_agent_gelin_tripod_prop      = 29
 slot_agent_gelin_last_fire_time   = 30
 slot_agent_gelin_burst_left       = 31
 slot_agent_tear_gas_recover_time  = 32
+slot_agent_vas_toxic_expire       = 33
+slot_agent_vas_toxic_attacker     = 34
     
 ########################################################
 ##  FACTION SLOTS          #############################

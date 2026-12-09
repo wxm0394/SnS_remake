@@ -29,6 +29,7 @@ __pycache__/
 tools/prototypes/*.png
 tools/prototypes/*.dds
 tools/prototypes/*.obj
+tools/phase1_cache/
 
 # Temporary backups & logs
 *.bak

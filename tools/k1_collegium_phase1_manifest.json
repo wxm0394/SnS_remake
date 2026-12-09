@@ -1,0 +1,292 @@
+{
+  "counts": {
+    "items_total": 26,
+    "custom_and_special": 5,
+    "vasnar_items": 19,
+    "textures": 58,
+    "materials": 34,
+    "meshes": 64
+  },
+  "chimney_tip_cm": [
+    -107,
+    290
+  ],
+  "shader_rewrites": {
+    "specular_shader_skin_bump_high -> specular_shader_skin": 9,
+    "standart_shader_skin_bump_nospec_high -> standart_shader_skin_nobump_nospec": 2,
+    "specular_shader_skin_bump_high -> standart_shader_nobump_nospec": 1,
+    "specular_shader_noskin_bump_high -> standart_shader_skin_bump_nospec_high": 1,
+    "specular_shader_noskin_bump_high -> specular_shader_skin_bump_high": 2,
+    "specular_shader_noskin_bump_high_Instanced -> specular_shader_skin": 1,
+    "nospecular_shader_noskin_bump_high -> standart_shader_nobump_nospec": 1,
+    "specular_shader_bump_Instanced -> specular_shader": 1,
+    "agent_shader -> specular_shader_skin": 1,
+    "agent_shader -> standart_shader_skin_nobump_nospec": 1,
+    "tex_mul_color_alpha -> standart_shader_skin_nobump_nospec": 2
+  },
+  "items": [
+    {
+      "source_mod": "[K1/COL]",
+      "orig_itm": "custom:Steampunk_1.obj",
+      "new_itm": "itm_k1_col_king_crown_helm",
+      "display_name": "[K1/COL] Royal Clockwork Crowned Burgonet",
+      "type": 12,
+      "meshes": [
+        "k1_col_king_crown_helm"
+      ]
+    },
+    {
+      "source_mod": "[K1/COL]",
+      "orig_itm": "custom:hammer+handle.stl+DeLaval_SteamJet",
+      "new_itm": "itm_k1_col_steam_polehammer_jet",
+      "display_name": "[K1/COL] Collegium Steam-Piston Polehammer (Steam Jet)",
+      "type": 16,
+      "meshes": [
+        "k1_col_steam_polehammer"
+      ]
+    },
+    {
+      "source_mod": "[K1/COL]",
+      "orig_itm": "custom:hammer+handle.stl+head",
+      "new_itm": "itm_k1_col_steam_polehammer",
+      "display_name": "[K1/COL] Collegium Steam-Piston Polehammer",
+      "type": 4,
+      "meshes": [
+        "k1_col_steam_polehammer"
+      ]
+    },
+    {
+      "source_mod": "[K1/COL]",
+      "orig_itm": "custom:steam_canister_ammo",
+      "new_itm": "itm_k1_col_steam_canister_ammo",
+      "display_name": "[K1/COL] High-Pressure Steam Boiler Canister",
+      "type": 18,
+      "meshes": [
+        "wf_nothing",
+        "wf_nothing",
+        "k1_col_pressure_gauge"
+      ]
+    },
+    {
+      "source_mod": "[K1/COL]",
+      "orig_itm": "custom:pressuregauge.blend",
+      "new_itm": "itm_k1_col_pressure_gauge",
+      "display_name": "[K1/COL] Victorian Brass Steam Pressure Gauge",
+      "type": 11,
+      "meshes": [
+        "k1_col_pressure_gauge"
+      ]
+    },
+    {
+      "source_mod": "[K1/COL]",
+      "orig_itm": "custom:Mancatcher+mech_walker_2_full2m+BruntonSteampunk",
+      "new_itm": "itm_k1_col_brunton_traveller",
+      "display_name": "[K1/COL] Brunton's Mechanical Traveller I",
+      "type": 1,
+      "meshes": [
+        "k1_col_brunton_traveller"
+      ]
+    },
+    {
+      "source_mod": "[K1/COL]",
+      "orig_itm": "idle_mesh:grenade(bw_scn_grenade)",
+      "new_itm": "itm_k1_col_tear_gas_bomb",
+      "display_name": "[K1/COL] Collegium Lachrymator Tear-Gas Canister",
+      "type": 10,
+      "meshes": [
+        "grenade",
+        "grenade"
+      ]
+    },
+    {
+      "source_mod": "World of Vasnar",
+      "orig_itm": "itm_alchemist_power_armor",
+      "new_itm": "itm_k1_col_alchemist_power_armor",
+      "display_name": "[K1/COL] Mechanist Geist-Powered Armor",
+      "type": 13,
+      "meshes": [
+        "k1_col_alchemist_power_armor"
+      ]
+    },
+    {
+      "source_mod": "World of Vasnar",
+      "orig_itm": "itm_alchemist_helmet",
+      "new_itm": "itm_k1_col_alchemist_helmet",
+      "display_name": "[K1/COL] Mechanist Respirator Helmet",
+      "type": 12,
+      "meshes": [
+        "k1_col_alchemist_helmet"
+      ]
+    },
+    {
+      "source_mod": "World of Vasnar",
+      "orig_itm": "itm_alchemist_helmet_nomask",
+      "new_itm": "itm_k1_col_alchemist_helmet_nomask",
+      "display_name": "[K1/COL] Mechanist Open-Face Helmet",
+      "type": 12,
+      "meshes": [
+        "k1_col_alchemist_helmet_nomask"
+      ]
+    },
+    {
+      "source_mod": "World of Vasnar",
+      "orig_itm": "itm_alchemist_boots",
+      "new_itm": "itm_k1_col_alchemist_boots",
+      "display_name": "[K1/COL] Mechanist Iron Greaves",
+      "type": 14,
+      "meshes": [
+        "k1_col_alchemist_boots"
+      ]
+    },
+    {
+      "source_mod": "World of Vasnar",
+      "orig_itm": "itm_geienhoff_alchemist",
+      "new_itm": "itm_k1_col_geienhoff_alchemist",
+      "display_name": "[K1/COL] Geienhoff Alchemist Armor",
+      "type": 13,
+      "meshes": [
+        "k1_col_geienhoff_alchemist"
+      ]
+    },
+    {
+      "source_mod": "World of Vasnar",
+      "orig_itm": "itm_geienhoff_alchemist_helmet",
+      "new_itm": "itm_k1_col_geienhoff_alchemist_helmet",
+      "display_name": "[K1/COL] Geienhoff Alchemist Helmet",
+      "type": 12,
+      "meshes": [
+        "k1_col_geienhoff_alchemist_helmet"
+      ]
+    },
+    {
+      "source_mod": "World of Vasnar",
+      "orig_itm": "itm_alchemist_armor",
+      "new_itm": "itm_k1_col_alchemist_armor",
+      "display_name": "[K1/COL] Collegium Alchemist Plate",
+      "type": 13,
+      "meshes": [
+        "k1_col_alchemist_armor"
+      ]
+    },
+    {
+      "source_mod": "World of Vasnar",
+      "orig_itm": "itm_alchemist_robe_3",
+      "new_itm": "itm_k1_col_alchemist_robe_3",
+      "display_name": "[K1/COL] Mad Scientist Lab Coat & Apron",
+      "type": 13,
+      "meshes": [
+        "k1_col_alchemist_robe_apron"
+      ]
+    },
+    {
+      "source_mod": "World of Vasnar",
+      "orig_itm": "itm_alchemist_apron",
+      "new_itm": "itm_k1_col_alchemist_apron",
+      "display_name": "[K1/COL] Workshop Alchemist Garb",
+      "type": 13,
+      "meshes": [
+        "k1_col_alchemist_armor_light"
+      ]
+    },
+    {
+      "source_mod": "World of Vasnar",
+      "orig_itm": "itm_micolash",
+      "new_itm": "itm_k1_col_micolash",
+      "display_name": "[K1/COL] Mechanist Scholar's Garb",
+      "type": 13,
+      "meshes": [
+        "k1_col_micolash"
+      ]
+    },
+    {
+      "source_mod": "World of Vasnar",
+      "orig_itm": "itm_leather_boots",
+      "new_itm": "itm_k1_col_leather_boots",
+      "display_name": "[K1/COL] Collegium Workshop Leather Boots",
+      "type": 14,
+      "meshes": [
+        "k1_col_boot8"
+      ]
+    },
+    {
+      "source_mod": "World of Vasnar",
+      "orig_itm": "itm_accessory_5",
+      "new_itm": "itm_k1_col_accessory_5",
+      "display_name": "[K1/COL] Brass Steam Goggles (Type A)",
+      "type": 12,
+      "meshes": [
+        "k1_col_accessory_5"
+      ]
+    },
+    {
+      "source_mod": "World of Vasnar",
+      "orig_itm": "itm_accessory_7",
+      "new_itm": "itm_k1_col_accessory_7",
+      "display_name": "[K1/COL] Brass Steam Goggles (Type B)",
+      "type": 12,
+      "meshes": [
+        "k1_col_accessory_7"
+      ]
+    },
+    {
+      "source_mod": "World of Vasnar",
+      "orig_itm": "itm_research_hall_mask",
+      "new_itm": "itm_k1_col_research_hall_mask",
+      "display_name": "[K1/COL] Research Hall Doctor Mask",
+      "type": 12,
+      "meshes": [
+        "k1_col_research_hall_mask"
+      ]
+    },
+    {
+      "source_mod": "World of Vasnar",
+      "orig_itm": "itm_rebel_coat_sapper",
+      "new_itm": "itm_k1_col_rebel_coat_sapper",
+      "display_name": "[K1/COL] Apprentice Sapper Coat & Apron",
+      "type": 13,
+      "meshes": [
+        "k1_col_rebel_coat_sapper"
+      ]
+    },
+    {
+      "source_mod": "World of Vasnar",
+      "orig_itm": "itm_leather_apron",
+      "new_itm": "itm_k1_col_leather_apron",
+      "display_name": "[K1/COL] Apprentice Leather Apron",
+      "type": 13,
+      "meshes": [
+        "k1_col_leather_apron"
+      ]
+    },
+    {
+      "source_mod": "World of Vasnar",
+      "orig_itm": "itm_steam_punk_sloppy_trench_coat",
+      "new_itm": "itm_k1_col_steam_punk_sloppy_trench_coat",
+      "display_name": "[K1/COL] Steampunk Scout Trench Coat",
+      "type": 13,
+      "meshes": [
+        "k1_col_steam_punk_sloppy_trench_coat"
+      ]
+    },
+    {
+      "source_mod": "World of Vasnar",
+      "orig_itm": "itm_steam_leather_trench",
+      "new_itm": "itm_k1_col_steam_leather_trench",
+      "display_name": "[K1/COL] Steampunk Long Leather Coat",
+      "type": 13,
+      "meshes": [
+        "k1_col_steam_leather_trench"
+      ]
+    },
+    {
+      "source_mod": "World of Vasnar",
+      "orig_itm": "itm_sayazn_tophat_mask",
+      "new_itm": "itm_k1_col_sayazn_tophat_mask",
+      "display_name": "[K1/COL] Steampunk Tophat & Respirator",
+      "type": 12,
+      "meshes": [
+        "k1_col_tophat_mask"
+      ]
+    }
+  ]
+}

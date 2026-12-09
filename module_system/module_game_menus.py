@@ -77,7 +77,7 @@ game_menus = [
       (try_end),
     ],
     [
-      ("town_1",[(eq, "$current_startup_quest_phase", 0),],"join a caravan to Toledo, in the Kingdom of Swadia.",
+      ("town_1",[(eq, "$current_startup_quest_phase", 0),],"join a caravan to Praven, in the Kingdom of Swadia.",
        [
          (assign, "$current_town", "p_town_6"),
          (assign, "$g_starting_town", "$current_town"),

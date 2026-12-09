@@ -701,6 +701,7 @@ WSC_TOWN_PROPS = [
   ('kizlev_watchtower', 0, 'kizlev_watchtower', 'bo_kizlev_watchtower', []),
   ('dw_keep_ramp', 0, 'dw_keep_ramp', 'bo_dw_keep_ramp', []),
   ('dw_keep_wall', 0, 'dw_keep_wall', 'bo_dw_keep_wall', []),
+  ('wsc_dwarf_mech_1', 0, 'dwarf_mech_1', 'bo_dwarf_mech_1', []),
   ('dw_keep_wall_corner', 0, 'dw_keep_wall_corner', 'bo_dw_keep_wall_corner', []),
   ('dw_keep_wallgate', 0, 'dw_keep_wallgate', 'bo_dw_keep_wallgate', []),
   ('dw_forge_kiln', 0, 'dw_forge_kiln', 'bo_dw_forge_kiln', []),
