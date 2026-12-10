@@ -194,8 +194,8 @@ scenes = [
   ("town_9_center",sf_generate,"none", "none", (0,0),(100,100),-100,"0x0000000040000000000fffff000041ef00005ae800003c55",
     [],[],"outer_terrain_snow"),
   ("town_10_center",sf_generate,"none", "none", (0,0),(100,100),-100,"0x000000002002c8250004992700006e540000000000001fd2",[],[],"0"),
-  ("town_11_center",sf_generate,"none", "none", (0,0),(100,100),-100,"0x0000000430000500000609820000213500003ef9000079a9",
-    [],[],"outer_terrain_steppe"),
+  ("town_11_center",sf_generate,"none", "none", (0,0),(100,100),-100,"0x0000000220000500000d234800002ba680005bd500005b5d",
+    [],[],"outer_terrain_snow"),
   ("town_12_center",sf_generate,"none", "none", (0,0),(100,100),-100,"0x0000000030000000400d2348000000008000000000000000",
     [],[],"sea_outer_terrain_3"),
   ('town_13_center', sf_generate,"none", "none", (0,0),(100,100),-100,"0x00000000300214100003ecfb00002b930000051900002c29",[],['bonus_chest_1'],"outer_terrain_plain"),
@@ -227,7 +227,7 @@ scenes = [
   ("town_9_castle",sf_indoors,"interior_castle_i", "bo_interior_castle_i", (-100,-100),(100,100),-100,"0",
     ["exit"],["town_9_seneschal"]),
   ("town_10_castle",sf_indoors,"interior_tavern_h", "bo_interior_tavern_h", (-100,-100),(100,100),-100,"0",["exit"],["town_10_seneschal"]),
-  ("town_11_castle",sf_generate,"none", "none", (0,0),(100,100),-100,"0x0000000430000500000651930000714800004aeb000023fb",
+  ("town_11_castle",sf_indoors,"interior_castle_i", "bo_interior_castle_i", (-100,-100),(100,100),-100,"0",
     ["exit"],["town_11_seneschal"]),
   ("town_12_castle",sf_generate,"none", "none", (-100,-100),(100,100),-100,"0x0000000030000000400d2348000000008000000000000000",
     ["exit"],["town_12_seneschal"],"sea_outer_terrain_3"),
@@ -259,7 +259,7 @@ scenes = [
   ("town_9_tavern",sf_indoors,"oim_interior_tavern_a", "bo_oim_interior_tavern_a", (-100,-100),(100,100),-100,"0",
     ["exit"],[]),
   ("town_10_tavern",sf_indoors,"interior_tavern_h", "bo_interior_tavern_h", (-100,-100),(100,100),-100,"0",["exit"],[]),
-  ("town_11_tavern",sf_generate,"none", "none", (-100,-100),(100,100),-100,"0x00000001300005000004490a0000570600004b68000035c9",
+  ("town_11_tavern",sf_indoors,"oim_interior_tavern_b", "bo_oim_interior_tavern_b", (-100,-100),(100,100),-100,"0",
     ["exit"],[]),
   ("town_12_tavern",sf_generate,"none", "none", (0,0),(100,100),-100,"0x0000000030000000400d2348000000008000000000000000",
     ["exit"],[],"sea_outer_terrain_3"),
@@ -387,8 +387,8 @@ scenes = [
   ("town_9_walls",sf_generate,"none", "none", (0,0),(100,100),-100,"0x0000000040000000000fffff000041ef00005ae800003c55",
     [],[],"outer_terrain_snow"),
   ("town_10_walls",sf_generate,"none", "none", (0,0),(100,100),-100,"0x000000002002c8250004992700006e540000000000001fd2",[],[],"0"),
-  ("town_11_walls",sf_generate,"none", "none", (0,0),(100,100),-100,"0x00000001300007b200062d8400004e9800004c43000001a4",
-    [],[],"outer_terrain_steppe"),
+  ("town_11_walls",sf_generate,"none", "none", (0,0),(100,100),-100,"0x0000000220000500000d234800002ba680005bd500005b5d",
+    [],[],"outer_terrain_snow"),
   ("town_12_walls",sf_generate,"none", "none", (0,0),(100,100),-100,"0x0000000030000000400d2348000000008000000000000000",
     [],[],"sea_outer_terrain_3"),
   ("town_13_walls",sf_generate,"none", "none", (0,0),(100,100),-100,"0x000000013002491600055157000000d20000152a0000611a",[],[],"outer_terrain_plain"),
@@ -1118,3 +1118,6 @@ scenes.extend(NAVAL_SHOWCASE_SCENES)
 
 from sargoth_overhaul_scenes import SARGOTH_OVERHAUL_SCENES
 scenes.extend(SARGOTH_OVERHAUL_SCENES)
+
+from tld_isengard_showcase_scenes import TLD_ISENGARD_SHOWCASE_SCENES
+scenes.extend(TLD_ISENGARD_SHOWCASE_SCENES)

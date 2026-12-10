@@ -708,3 +708,6 @@ scn_lab_nav_krag_sea_4 = 706
 scn_lab_nav_krag_sea_5 = 707
 scn_lab_nav_air_buccaneers = 708
 scn_lab_oa_orizaba_hamlet = 709
+scn_lab_tld_isengard_center = 710
+scn_lab_tld_isengard_siege = 711
+scn_lab_tld_isengard_flooded = 712

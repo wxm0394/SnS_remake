@@ -3769,3 +3769,6 @@ for _idx, _sp in enumerate(scene_props):
         _new_sp = list(_sp)
         _new_sp[4] = _trigs
         scene_props[_idx] = tuple(_new_sp)
+
+from tld_isengard_showcase_scenes import TLD_ISENGARD_SHOWCASE_PROPS
+scene_props.extend(TLD_ISENGARD_SHOWCASE_PROPS)

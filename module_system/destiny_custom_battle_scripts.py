@@ -1858,7 +1858,11 @@ DESTINY_CUSTOM_BATTLE_SCRIPTS = [
       (assign, "$g_custom_battle_scene", "scn_qb_narra_goldrush_siege"),
       (assign, ":map_mode", 2),
     (else_try),
+      (eq, "$g_test_battle_scene_idx", 19),
       (assign, "$g_custom_battle_scene", "scn_qb_yalen_orctown_siege"),
+      (assign, ":map_mode", 2),
+    (else_try),
+      (assign, "$g_custom_battle_scene", "scn_town_11_walls"),
       (assign, ":map_mode", 2),
     (try_end),
 

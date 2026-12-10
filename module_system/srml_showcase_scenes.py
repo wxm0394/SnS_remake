@@ -164,7 +164,7 @@ SRML_SHOWCASE_CATALOG = [
 
 SRML_SHOWCASE_MENUS = [
   ("lab_scene_viewer", 0,
-   "Steampunk, Innsmouth Port, Naval Cabins & Exploration Scene Viewer (126 Scenes)^Choose a category to enter any scene directly:",
+   "Steampunk, Innsmouth Port, Naval Cabins & Exploration Scene Viewer (129 Scenes)^Choose a category to enter any scene directly:",
    "none", [],
    [
      ("lab_scn_open_cat1", [], "1. Steam, Chimneys, Airships & Rail (13)", [(jump_to_menu, "mnu_lab_scn_cat1_0")]),
@@ -175,6 +175,7 @@ SRML_SHOWCASE_MENUS = [
      ("lab_scn_open_cat6", [], "6. [Solid & Shade] Pure Otherworld & Special Realms (5)", [(jump_to_menu, "mnu_lab_scn_cat6_0")]),
      ("lab_scn_open_cat7", [], "7. [BGC / Deluge / NW / Krag / AirBuccaneers] Ship Cabins & Warships (23)", [(jump_to_menu, "mnu_lab_scn_cat7_0")]),
      ("lab_scn_open_cat8", [], "8. [1860s / Sargoth Overhaul] Orizaba Mountain Hamlet & New Sargoth (7)", [(jump_to_menu, "mnu_lab_scn_cat8_0")]),
+     ("lab_scn_open_cat9", [], "9. [TLD] Isengard Full Exterior Showcase (Center / Siege / Flooded) (3)", [(jump_to_menu, "mnu_lab_scn_cat9_0")]),
      ("lab_scn_back_hub", [], "Return to SnS Gothic Lab", [(jump_to_menu, "mnu_lab_hub")]),
    ]
   ),
