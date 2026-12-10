@@ -26,6 +26,7 @@ TEMP_ARRAY_A_PARTITIONS = {
     "custom_battle_scoreboard_stats":   (730, 795),
     "corpse_green_flame_pool":          (800, 839),
     "morale_and_perf_cache":            (840, 865),
+    "isengard_node_guard_threat":       (866, 879),
 }
 
 # Dedicated Agent Slots (89..99)
@@ -93,3 +94,11 @@ SLOT_PERF_MUZZLE_ACTIVE           = 856
 SLOT_PERF_MUZZLE_LAST_T           = 857
 SLOT_PERF_PUNK_FX_ACTIVE          = 858
 SLOT_PERF_PUNK_FX_LAST_T          = 859
+SLOT_PERF_ORGAN_GUN_ACTIVE        = 860
+SLOT_PERF_ORGAN_GUN_LAST_T        = 861
+SLOT_PERF_AOE_RANGE_ACTIVE        = 862
+SLOT_PERF_AOE_RANGE_LAST_T        = 863
+
+# Isengard Underground (Map #20 / town_15_walls) O(N) 14-Node Threat Bitset (866..879)
+# Indices 0..5 -> EP 10..15 (garrison nodes), Indices 6..13 -> EP 40..47 (upper-ring archers)
+SLOT_ISENGARD_NODE_THREAT_BASE    = 866

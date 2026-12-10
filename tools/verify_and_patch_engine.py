@@ -28,6 +28,7 @@ import re
 import shutil
 import stat
 import sys
+import tempfile
 from typing import Dict, List, Tuple
 
 EXPECTED_FILE_SIZE = 27924680
@@ -102,7 +103,7 @@ def check_module_ini(ini_path: pathlib.Path) -> List[str]:
         return [f"module.ini not found at {ini_path}"]
     text = ini_path.read_text(encoding="utf-8", errors="replace")
     for key, expected in REQUIRED_MODULE_INI_FLAGS.items():
-        matches = re.findall(rf"(?m)^\s*{re.escape(key)}\s*=\s*(\S+)", text)
+        matches = re.findall(rf"(?m)^\s*{re.escape(key)}\s*=\s*([^\s#]+)", text)
         if not matches:
             errors.append(f"module.ini missing `{key} = {expected}`")
         elif matches[-1] != expected:
@@ -116,7 +117,7 @@ def fix_module_ini(ini_path: pathlib.Path) -> List[str]:
     changes: List[str] = []
     text = ini_path.read_text(encoding="utf-8", errors="replace")
     for key, expected in REQUIRED_MODULE_INI_FLAGS.items():
-        pattern = re.compile(rf"(?m)^(\s*{re.escape(key)}\s*=\s*)\S+")
+        pattern = re.compile(rf"(?m)^(\s*{re.escape(key)}\s*=\s*)[^\s#]+")
         if pattern.search(text):
             new_text = pattern.sub(rf"\g<1>{expected}", text)
             if new_text != text:
@@ -203,12 +204,22 @@ def apply_engine_patches(bin_path: pathlib.Path) -> Tuple[bool, str]:
             f"ABORT: post-patch SHA-256 mismatch ({digest} != {EXPECTED_PATCHED_SHA256})",
         )
 
-    tmp_path = bin_path.with_name(bin_path.name + ".tmp_patch")
-    tmp_path.write_bytes(bytes(data))
-    os.chmod(tmp_path, 0o775)
-    os.replace(tmp_path, bin_path)
+    orig_mode = stat.S_IMODE(bin_path.stat().st_mode) | 0o111
+    fd, tmp_name = tempfile.mkstemp(prefix=bin_path.name + ".", suffix=".tmp", dir=str(bin_path.parent))
+    tmp_path = pathlib.Path(tmp_name)
+    try:
+        with os.fdopen(fd, "wb") as fh:
+            fh.write(bytes(data))
+            fh.flush()
+            os.fsync(fh.fileno())
+        os.chmod(tmp_path, orig_mode)
+        os.replace(tmp_path, bin_path)
+    except Exception:
+        if tmp_path.exists():
+            tmp_path.unlink()
+        raise
     shutil.copy2(bin_path, patched_backup)
-    os.chmod(patched_backup, 0o775)
+    os.chmod(patched_backup, orig_mode)
     return True, f"Applied {applied} missing patch(es); SHA-256 verified ({digest[:16]}...)"
 
 
@@ -220,6 +231,7 @@ def main() -> int:
     parser.add_argument("--apply", action="store_true", help="Atomically apply missing engine patches and fix module.ini.")
     parser.add_argument("--game-dir", type=pathlib.Path, default=None, help="Path to Mount Blade Warband/game directory.")
     parser.add_argument("--mod-dir", type=pathlib.Path, default=None, help="Path to SnS_remake module directory.")
+    parser.add_argument("--require-binary", action="store_true", help="Fail non-zero if mb_warband_linux is not found (use in local launchers).")
     args = parser.parse_args()
 
     mod_dir = args.mod_dir or pathlib.Path(__file__).resolve().parent.parent
@@ -243,6 +255,9 @@ def main() -> int:
 
     # 2. mb_warband_linux binary check/fix (gracefully skipped in source-only GitHub CI)
     if not bin_path.is_file():
+        if args.require_binary:
+            print(f"[EngineGuard] ERROR: Required binary not found at {bin_path}", file=sys.stderr)
+            return 1
         print(f"[EngineGuard] [SKIP] {bin_path} not present (source-only CI mode).")
         return 0
 

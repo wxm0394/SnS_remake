@@ -1955,6 +1955,7 @@ slot_troop_sns_mummydagger_dropped = 219  # SnS original: 145 (troop)
 
 # Item-group bitmask slot replacing 14 broken/reversed/bloated SnS inline itm_* ranges (K1-K5 read-only safe!)
 slot_item_sns_group = 110
+slot_item_aoe_max_fire_dist_cm = 111  # 140% effective range cap (cm) for AI short-range AoE fire discipline
 sns_itm_grp_black_helmet_to_monstereviscerator = 0x1  # itm_black_helmet..itm_monstereviscerator (7 items)
 sns_itm_grp_book_wound_treatment_reference_to_book_infinitystone = 0x2  # itm_book_wound_treatment_reference..itm_book_infinitystone (16 items)
 sns_itm_grp_deathscythe_to_rasputinstaff = 0x4  # itm_deathscythe..itm_rasputinstaff (5 items)

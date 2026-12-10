@@ -7,6 +7,7 @@ from header_sounds import *
 from header_music import *
 from header_items import *
 from module_constants import *
+from core.shared_constants import SLOT_PERF_ORGAN_GUN_ACTIVE, SLOT_PERF_ORGAN_GUN_LAST_T
 
 ####################################################################################################################
 #   Each mission-template is a tuple that contains the following fields:
@@ -1002,13 +1003,30 @@ common_enforce_rhodok_kits = (
 # Dedicated Organ Gun authentic ramrod muzzle-loading & two-handed cradle-hold animation controller
 # Keeps modern rifles on their fast bolt/lever animations while Organ Gun gunners play full 340f ramrod reload & musket hold!
 common_k5_organ_gun_anims = (
-  0.20, 0, 0, [],
+  0.20, 0, 0,
   [
+    (store_mission_timer_a, ":now_t"),
+    (troop_get_slot, ":last_t", "trp_temp_array_a", SLOT_PERF_ORGAN_GUN_LAST_T),
+    (try_begin),
+      (lt, ":now_t", ":last_t"),
+      (troop_set_slot, "trp_temp_array_a", SLOT_PERF_ORGAN_GUN_ACTIVE, 0),
+      (assign, ":last_t", -10),
+      (troop_set_slot, "trp_temp_array_a", SLOT_PERF_ORGAN_GUN_LAST_T, -10),
+    (try_end),
+    (troop_get_slot, ":is_act", "trp_temp_array_a", SLOT_PERF_ORGAN_GUN_ACTIVE),
+    (store_sub, ":dt_p", ":now_t", ":last_t"),
+    (this_or_next|eq, ":is_act", 1),
+    (ge, ":dt_p", 4),
+  ],
+  [
+    (store_mission_timer_a, ":now_t"),
+    (assign, ":found_organ", 0),
     (try_for_agents, ":agent_no"),
       (agent_is_alive, ":agent_no"),
       (agent_is_human, ":agent_no"),
       (agent_get_wielded_item, ":wpn", ":agent_no", 0),
       (eq, ":wpn", "itm_k5_inq_organ_gun"),
+      (assign, ":found_organ", 1),
       (agent_get_animation, ":u_anim", ":agent_no", 1),
       (try_begin),
         (eq, ":u_anim", "anim_reload_musket"),
@@ -1023,6 +1041,11 @@ common_k5_organ_gun_anims = (
         (agent_set_animation, ":agent_no", "anim_k5_organ_hold", 0),
       (try_end),
     (try_end),
+    (try_begin),
+      (eq, ":found_organ", 1),
+      (troop_set_slot, "trp_temp_array_a", SLOT_PERF_ORGAN_GUN_ACTIVE, 1),
+    (try_end),
+    (troop_set_slot, "trp_temp_array_a", SLOT_PERF_ORGAN_GUN_LAST_T, ":now_t"),
   ])
 
 common_enforce_nord_kits = (
@@ -1783,7 +1806,13 @@ common_chemical_gas_clouds_tick = (
         (else_try),
           (agent_set_slot, ":v_tgt", slot_agent_vas_toxic_expire, 0),
           (agent_set_speed_modifier, ":v_tgt", 100),
-          (agent_set_accuracy_modifier, ":v_tgt", 100),
+          (agent_get_horse, ":v_horse", ":v_tgt"),
+          (try_begin),
+            (ge, ":v_horse", 0),
+            (agent_set_accuracy_modifier, ":v_tgt", 80),
+          (else_try),
+            (agent_set_accuracy_modifier, ":v_tgt", 100),
+          (try_end),
         (try_end),
       (try_end),
     (try_end),
@@ -1967,7 +1996,13 @@ common_chemical_gas_clouds_tick = (
       (gt, ":rec_t", 0),
       (ge, ":now", ":rec_t"),
       (agent_set_speed_modifier, ":ag", 100),
-      (agent_set_accuracy_modifier, ":ag", 100),
+      (agent_get_horse, ":rec_h", ":ag"),
+      (try_begin),
+        (ge, ":rec_h", 0),
+        (agent_set_accuracy_modifier, ":ag", 80),
+      (else_try),
+        (agent_set_accuracy_modifier, ":ag", 100),
+      (try_end),
       (agent_set_slot, ":ag", slot_agent_tear_gas_recover_time, 0),
     (try_end),
   ])
@@ -2348,8 +2383,15 @@ common_punk_piledriver_hit_fx = (
 # - AI Marshals: Each trigger pull unleashes a 5-round rapid full-auto burst!
 # - Synchronized per-round crisp HMG audio + +25% denser smoke/sparks/flash + auto-deployed tripod!
 import module_items as _sns_loaded_items_for_muzzle  # populates MUZZLELOADER_ITEM_IDS
-from systems.military.firearm_vfx_and_reloads import build_muzzleloader_ramrod_trigger as _build_muzzle_trig
+from systems.military.firearm_vfx_and_reloads import (
+    MOUNTED_ACCURACY_MODIFIER,
+    build_mounted_accuracy_penalty_triggers as _build_mounted_acc_trigs,
+    build_muzzleloader_ramrod_trigger as _build_muzzle_trig,
+    build_short_range_aoe_fire_discipline_triggers as _build_short_aoe_trigs,
+)
 common_muzzleloader_ramrod_reload = _build_muzzle_trig()
+common_mounted_accuracy_penalty = _build_mounted_acc_trigs()
+common_short_range_aoe_fire_discipline = _build_short_aoe_trigs()
 
 common_k3_gelin_full_auto = (
   0.18, 0, 0,
@@ -4516,6 +4558,7 @@ mission_templates = [
       common_chemical_gas_clouds_tick,
       common_k3_gelin_full_auto,
       common_muzzleloader_ramrod_reload,
+      *common_mounted_accuracy_penalty,
       common_punk_piledriver_hit_fx,
       common_k3_brass_steed_death_extinguish,
 
@@ -4604,6 +4647,7 @@ mission_templates = [
       common_chemical_gas_clouds_tick,
       common_k3_gelin_full_auto,
       common_muzzleloader_ramrod_reload,
+      *common_mounted_accuracy_penalty,
       common_punk_piledriver_hit_fx,
       common_k3_brass_steed_death_extinguish,
 		 
@@ -4803,6 +4847,7 @@ mission_templates = [
       common_chemical_gas_clouds_tick,
       common_k3_gelin_full_auto,
       common_muzzleloader_ramrod_reload,
+      *common_mounted_accuracy_penalty,
       common_punk_piledriver_hit_fx,
       common_k3_brass_steed_death_extinguish,
 
@@ -4880,6 +4925,7 @@ mission_templates = [
       common_chemical_gas_clouds_tick,
       common_k3_gelin_full_auto,
       common_muzzleloader_ramrod_reload,
+      *common_mounted_accuracy_penalty,
       common_punk_piledriver_hit_fx,
       common_k3_brass_steed_death_extinguish,
 
@@ -5154,6 +5200,8 @@ mission_templates = [
       common_chemical_gas_clouds_tick,
       common_k3_gelin_full_auto,
       common_muzzleloader_ramrod_reload,
+      *common_mounted_accuracy_penalty,
+      *common_short_range_aoe_fire_discipline,
       common_punk_piledriver_hit_fx,
       common_k3_brass_steed_death_extinguish,
 
@@ -5233,6 +5281,8 @@ mission_templates = [
       common_chemical_gas_clouds_tick,
       common_k3_gelin_full_auto,
       common_muzzleloader_ramrod_reload,
+      *common_mounted_accuracy_penalty,
+      *common_short_range_aoe_fire_discipline,
       common_punk_piledriver_hit_fx,
       common_k3_brass_steed_death_extinguish,
 
@@ -5320,6 +5370,8 @@ mission_templates = [
       common_chemical_gas_clouds_tick,
       common_k3_gelin_full_auto,
       common_muzzleloader_ramrod_reload,
+      *common_mounted_accuracy_penalty,
+      *common_short_range_aoe_fire_discipline,
       common_punk_piledriver_hit_fx,
       common_k3_brass_steed_death_extinguish,
 
@@ -5432,6 +5484,8 @@ mission_templates = [
       common_chemical_gas_clouds_tick,
       common_k3_gelin_full_auto,
       common_muzzleloader_ramrod_reload,
+      *common_mounted_accuracy_penalty,
+      *common_short_range_aoe_fire_discipline,
       common_punk_piledriver_hit_fx,
       common_k3_brass_steed_death_extinguish,
       common_siege_question_answered,
@@ -5527,6 +5581,8 @@ mission_templates = [
       common_chemical_gas_clouds_tick,
       common_k3_gelin_full_auto,
       common_muzzleloader_ramrod_reload,
+      *common_mounted_accuracy_penalty,
+      *common_short_range_aoe_fire_discipline,
       common_punk_piledriver_hit_fx,
       common_k3_brass_steed_death_extinguish,
       common_siege_question_answered,
@@ -5537,6 +5593,7 @@ mission_templates = [
       common_siege_ai_trigger_init_after_2_secs,
       common_siege_defender_reinforcement_check,
       common_siege_defender_reinforcement_archer_reposition,
+      (2.0, 0, 0, [], [(call_script, "script_destiny_cb_isengard_node_guard_tick")]),
       common_siege_attacker_reinforcement_check,
       common_siege_attacker_do_not_stall,
       common_battle_check_friendly_kills,
@@ -10155,6 +10212,7 @@ mission_templates = [
       common_chemical_gas_clouds_tick,
       common_k3_gelin_full_auto,
       common_muzzleloader_ramrod_reload,
+      *common_mounted_accuracy_penalty,
       common_punk_piledriver_hit_fx,
       common_k3_brass_steed_death_extinguish,
 
@@ -10321,6 +10379,8 @@ mission_templates = [
       common_chemical_gas_clouds_tick,
       common_k3_gelin_full_auto,
       common_muzzleloader_ramrod_reload,
+      *common_mounted_accuracy_penalty,
+      *common_short_range_aoe_fire_discipline,
       common_punk_piledriver_hit_fx,
       common_k3_brass_steed_death_extinguish,
 
@@ -10577,6 +10637,8 @@ mission_templates = [
       common_chemical_gas_clouds_tick,
       common_k3_gelin_full_auto,
       common_muzzleloader_ramrod_reload,
+      *common_mounted_accuracy_penalty,
+      *common_short_range_aoe_fire_discipline,
       common_punk_piledriver_hit_fx,
       common_k3_brass_steed_death_extinguish,
 
@@ -17736,6 +17798,7 @@ mission_templates = [
       common_chemical_gas_clouds_tick,
       common_k3_gelin_full_auto,
       common_muzzleloader_ramrod_reload,
+      *common_mounted_accuracy_penalty,
       common_punk_piledriver_hit_fx,
       common_k3_brass_steed_death_extinguish,
     
@@ -18140,6 +18203,7 @@ mission_templates = [
       common_chemical_gas_clouds_tick,
       common_k3_gelin_full_auto,
       common_muzzleloader_ramrod_reload,
+      *common_mounted_accuracy_penalty,
       common_punk_piledriver_hit_fx,
       common_k3_brass_steed_death_extinguish,
     
@@ -18506,6 +18570,7 @@ mission_templates = [
       common_chemical_gas_clouds_tick,
       common_k3_gelin_full_auto,
       common_muzzleloader_ramrod_reload,
+      *common_mounted_accuracy_penalty,
       common_punk_piledriver_hit_fx,
       common_k3_brass_steed_death_extinguish,
     
@@ -19148,6 +19213,7 @@ mission_templates = [
       common_chemical_gas_clouds_tick,
       common_k3_gelin_full_auto,
       common_muzzleloader_ramrod_reload,
+      *common_mounted_accuracy_penalty,
       common_punk_piledriver_hit_fx,
       common_k3_brass_steed_death_extinguish,
       common_battle_order_panel,
@@ -19230,6 +19296,7 @@ mission_templates = [
       common_chemical_gas_clouds_tick,
       common_k3_gelin_full_auto,
       common_muzzleloader_ramrod_reload,
+      *common_mounted_accuracy_penalty,
       common_punk_piledriver_hit_fx,
       common_k3_brass_steed_death_extinguish,
       common_battle_order_panel,
@@ -19281,6 +19348,7 @@ mission_templates = [
       common_chemical_gas_clouds_tick,
       common_k3_gelin_full_auto,
       common_muzzleloader_ramrod_reload,
+      *common_mounted_accuracy_penalty,
       common_punk_piledriver_hit_fx,
       common_k3_brass_steed_death_extinguish,
 

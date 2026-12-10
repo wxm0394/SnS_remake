@@ -523,5 +523,243 @@ class TestSnSValidationAndSco(unittest.TestCase):
         self.assertGreaterEqual(len(hero_rally_trig[3]), 5)
 
 
+    def test_26_isengard_node_guard_is_on_and_supports_campaign_siege(self):
+        import module_mission_templates
+        import module_scripts
+        from header_operations import (
+            try_for_agents, try_end, try_begin, try_for_range,
+            try_for_range_backwards, try_for_parties, try_for_prop_instances,
+            try_for_players, store_current_scene, call_script,
+        )
+
+        script_map = {s[0]: s[1] for s in module_scripts.scripts}
+        ops = script_map["destiny_cb_isengard_node_guard_tick"]
+
+        # 1. No nested try_for_agents (must be two sequential top-level loops)
+        open_blocks = {
+            try_begin, try_for_range, try_for_range_backwards,
+            try_for_parties, try_for_agents, try_for_prop_instances, try_for_players,
+        }
+        in_agent_loop = 0
+        max_agent_depth = 0
+        tfa_total = 0
+        stack = []
+        for op in ops:
+            code = op[0] if isinstance(op, tuple) and op else op
+            if code in open_blocks:
+                is_tfa = (code == try_for_agents)
+                stack.append(is_tfa)
+                if is_tfa:
+                    tfa_total += 1
+                    in_agent_loop += 1
+                    max_agent_depth = max(max_agent_depth, in_agent_loop)
+            elif code == try_end and stack:
+                was_tfa = stack.pop()
+                if was_tfa:
+                    in_agent_loop -= 1
+        self.assertEqual(tfa_total, 2, "Expected exactly 2 sequential try_for_agents passes")
+        self.assertEqual(max_agent_depth, 1, "Nested try_for_agents detected in node guard tick")
+
+        # 2. Must check current scene (both custom battle & campaign Yalen siege) and use $defender_team
+        self.assertTrue(
+            any(isinstance(op, tuple) and op and op[0] == store_current_scene for op in ops)
+        )
+        ops_repr = repr(ops)
+        self.assertIn("scn_qb_yalen_orctown_siege", ops_repr)
+        self.assertIn("scn_town_15_walls", ops_repr)
+        self.assertIn("$defender_team", ops_repr)
+
+        # 3. Mounted in campaign castle_attack_walls_ladder
+        mt_map = {mt[0]: mt[5] for mt in module_mission_templates.mission_templates}
+        ladder_trigs = mt_map["castle_attack_walls_ladder"]
+        self.assertTrue(
+            any(
+                isinstance(op, tuple) and len(op) >= 2
+                and op[0] == call_script and op[1] == "script_destiny_cb_isengard_node_guard_tick"
+                for trig in ladder_trigs for op in trig[4]
+            ),
+            "destiny_cb_isengard_node_guard_tick not mounted in castle_attack_walls_ladder",
+        )
+
+        # 4. common_k5_organ_gun_anims must have a non-empty lazy-active condition block
+        organ_trig = module_mission_templates.common_k5_organ_gun_anims
+        self.assertIsInstance(organ_trig, tuple)
+        self.assertGreaterEqual(
+            len(organ_trig[3]), 4,
+            "common_k5_organ_gun_anims should gate its 0.1s loop with lazy-active condition ops",
+        )
+
+    def test_27_muzzleloader_excludes_winchester_and_melee(self):
+        from systems.military import firearm_vfx_and_reloads as fvr
+        from core.shared_constants import SLOT_PERF_MUZZLE_ACTIVE, SLOT_PERF_MUZZLE_LAST_T
+
+        self.assertNotIn("w1866_winchester_musket", fvr.MUZZLELOADER_ITEM_IDS)
+        self.assertNotIn("bnw_flintlock_rifle_1_melee", fvr.MUZZLELOADER_ITEM_IDS)
+        self.assertTrue(all(not i.lower().endswith("_melee") for i in fvr.MUZZLELOADER_ITEM_IDS))
+        self.assertTrue(all("winchester" not in i.lower() for i in fvr.MUZZLELOADER_ITEM_IDS))
+        self.assertGreaterEqual(len(fvr.MUZZLELOADER_ITEM_IDS), 10)
+
+        src = (REPO_ROOT / "module_system" / "systems" / "military" / "firearm_vfx_and_reloads.py").read_text(encoding="utf-8")
+        self.assertIn("SLOT_PERF_MUZZLE_ACTIVE", src)
+        self.assertIn("SLOT_PERF_MUZZLE_LAST_T", src)
+        self.assertEqual(SLOT_PERF_MUZZLE_ACTIVE, 856)
+        self.assertEqual(SLOT_PERF_MUZZLE_LAST_T, 857)
+
+    def test_28_engine_guard_require_binary_and_inline_ini_comments(self):
+        import subprocess
+        import tempfile
+        sys.path.insert(0, str(REPO_ROOT / "tools"))
+        import verify_and_patch_engine as vpe
+
+        # 1. --require-binary must fail with exit code 1 when mb_warband_linux is missing
+        proc = subprocess.run(
+            [
+                sys.executable,
+                str(REPO_ROOT / "tools" / "verify_and_patch_engine.py"),
+                "--check", "--require-binary",
+                "--game-dir", "/nonexistent_warband_dir_for_test",
+                "--mod-dir", str(REPO_ROOT),
+            ],
+            capture_output=True, text=True,
+        )
+        self.assertEqual(proc.returncode, 1, f"Expected exit 1 with --require-binary, got {proc.returncode}: {proc.stdout}")
+
+        # 2. check_module_ini must parse tight inline comments without false failures
+        with tempfile.TemporaryDirectory() as td:
+            ini = pathlib.Path(td) / "module.ini"
+            ini.write_text(
+                "reduce_texture_loader_memory_usage = 0#linux_safe\n"
+                "use_texture_degration_cache = 0#linux_safe\n",
+                encoding="utf-8",
+            )
+            issues = vpe.check_module_ini(ini)
+            self.assertEqual(issues, [], f"Expected inline comment to pass check_module_ini, got: {issues}")
+            ini.write_text(
+                "reduce_texture_loader_memory_usage = 1#bad\n"
+                "use_texture_degration_cache = 0#ok\n",
+                encoding="utf-8",
+            )
+            bad_issues = vpe.check_module_ini(ini)
+            self.assertEqual(len(bad_issues), 1)
+
+    def test_29_firearms_standing_reload_and_mounted_accuracy_penalty(self):
+        import module_items
+        import module_mission_templates
+        from header_items import (
+            itp_cant_reload_while_moving,
+            itp_cant_reload_while_moving_mounted,
+            itp_type_crossbow,
+            itp_type_musket,
+            itp_type_pistol,
+        )
+        from header_triggers import (
+            ti_on_agent_dismount,
+            ti_on_agent_killed_or_wounded,
+            ti_on_agent_mount,
+            ti_on_agent_spawn,
+        )
+        from systems.military import firearm_vfx_and_reloads as fvr
+
+        item_map = {it[0]: it for it in module_items.items}
+
+        # 1. Rifles, pistols, shotguns, and arc guns must all require standing reload on foot,
+        #    while still allowing mounted reload while moving on horseback.
+        must_stand_ids = [
+            "w1866_winchester_musket",
+            "inns_be_shotgun_winchester_m1897",
+            "kherg_m1897_shotgun",
+            "wf_springfield_shotgun",
+            "swad_arc_metford",
+            "swad_plasma_shotgun",
+            "vaeg_nagant_revolver",
+        ]
+        for iid in must_stand_ids:
+            self.assertIn(iid, item_map, f"Missing expected firearm item {iid}")
+            flags = item_map[iid][3]
+            self.assertTrue(
+                bool(flags & itp_cant_reload_while_moving),
+                f"{iid} missing itp_cant_reload_while_moving",
+            )
+            self.assertFalse(
+                bool(flags & itp_cant_reload_while_moving_mounted),
+                f"{iid} should NOT block mounted reload while moving",
+            )
+
+        # 2. All regular pistol/musket items (excluding non-firearm props) must have standing reload
+        standing_cnt = 0
+        for it in module_items.items:
+            iid, iname, flags = it[0], it[1], it[3]
+            itype = flags & 0xFF
+            if itype in (itp_type_pistol, itp_type_musket) and not fvr._NON_FIREARM_PROP_RE.search(f"{iid} {iname}"):
+                self.assertTrue(bool(flags & itp_cant_reload_while_moving), f"{iid} missing standing reload flag")
+                if "organ_gun" not in iid.lower():
+                    self.assertFalse(bool(flags & itp_cant_reload_while_moving_mounted), f"{iid} blocks mounted reload")
+                standing_cnt += 1
+        self.assertGreaterEqual(standing_cnt, 200)
+
+        # 3. Real crossbows must remain untouched
+        for xbow_id in ("crossbow", "heavy_crossbow", "sniper_crossbow"):
+            if xbow_id in item_map:
+                flags = item_map[xbow_id][3]
+                self.assertEqual(flags & 0xFF, itp_type_crossbow)
+                self.assertFalse(bool(flags & itp_cant_reload_while_moving), f"Real crossbow {xbow_id} should not be modified")
+
+        # 4. Cavalry +20% mounted reticule bloom triggers (80% accuracy mounted, 100% dismounted)
+        mounted_trigs = module_mission_templates.common_mounted_accuracy_penalty
+        self.assertEqual(len(mounted_trigs), 4)
+        trig_keys = [t[0] for t in mounted_trigs]
+        self.assertEqual(
+            trig_keys,
+            [ti_on_agent_spawn, ti_on_agent_mount, ti_on_agent_dismount, ti_on_agent_killed_or_wounded],
+        )
+        self.assertEqual(fvr.MOUNTED_ACCURACY_MODIFIER, 80)
+
+    def test_30_short_range_aoe_ai_fire_discipline(self):
+        import module_items  # noqa: F401
+        import module_mission_templates
+        from header_operations import agent_ai_get_cached_enemy, try_for_agents
+        from systems.military import firearm_vfx_and_reloads as fvr
+
+        caps = fvr.SHORT_RANGE_AOE_MAX_FIRE_DIST_CM
+        self.assertGreaterEqual(len(caps), 35)
+        # Exact 140% of inline script cone ranges
+        self.assertEqual(caps["vaeg_red_death_flamer"], 924)            # 660 * 1.4
+        self.assertEqual(caps["k5_arkham_clockwork_music_box"], 1148)   # 820 * 1.4
+        self.assertEqual(caps["k1_col_steam_polehammer_jet"], 1288)     # 920 * 1.4
+        self.assertEqual(caps["k1_inq_holy_phosphorus_flamer"], 1372)   # 980 * 1.4
+        # Shotguns covered, regular rifles/carbines excluded
+        self.assertIn("vaeg_trench_shotgun", caps)
+        self.assertIn("swad_plasma_shotgun", caps)
+        self.assertIn("inns_bw_shotgun_sawnoff", caps)
+        self.assertNotIn("w1866_winchester_musket", caps)
+        self.assertNotIn("kherg_winchester_shorty", caps)
+
+        # Trigger structure: init + 1 O(N) lazy-gated trigger using agent_ai_get_cached_enemy
+        trigs = module_mission_templates.common_short_range_aoe_fire_discipline
+        self.assertEqual(len(trigs), 2)
+        loop_trig = trigs[1]
+        self.assertGreaterEqual(len(loop_trig[3]), 4)  # lazy-active condition block
+        tfa_cnt = sum(1 for op in loop_trig[4] if (op[0] if isinstance(op, tuple) and op else op) == try_for_agents)
+        self.assertEqual(tfa_cnt, 1)
+        self.assertTrue(
+            any(isinstance(op, tuple) and op and op[0] == agent_ai_get_cached_enemy for op in loop_trig[4])
+        )
+
+        # Mounted ONLY on siege mission templates; field battles retain vanilla firing behavior
+        mt_map = {mt[0]: mt[5] for mt in module_mission_templates.mission_templates}
+        expected_siege = {
+            "besiege_inner_battle_castle",
+            "besiege_inner_battle_town_center",
+            "castle_attack_walls_defenders_sally",
+            "castle_attack_walls_belfry",
+            "castle_attack_walls_ladder",
+            "quick_battle_siege",
+            "quick_battle_siege_offense",
+        }
+        mounted_mts = {name for name, tlist in mt_map.items() if loop_trig in tlist}
+        self.assertEqual(mounted_mts, expected_siege)
+        for field_mt in ("lead_charge", "quick_battle_battle", "village_raid", "village_attack_bandits"):
+            self.assertNotIn(loop_trig, mt_map[field_mt], f"{field_mt} must NOT mount short-range AoE fire discipline")
+
 if __name__ == "__main__":
     unittest.main()

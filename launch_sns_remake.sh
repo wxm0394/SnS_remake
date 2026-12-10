@@ -21,9 +21,9 @@ for arg in "$@"; do
 done
 
 if [[ "$AUTO_HEAL" -eq 1 ]]; then
-  python3 "$LAB_DIR/tools/verify_and_patch_engine.py" --apply --game-dir "$GAME_DIR" --mod-dir "$LAB_DIR"
+  python3 "$LAB_DIR/tools/verify_and_patch_engine.py" --apply --require-binary --game-dir "$GAME_DIR" --mod-dir "$LAB_DIR"
 else
-  if ! python3 "$LAB_DIR/tools/verify_and_patch_engine.py" --check --game-dir "$GAME_DIR" --mod-dir "$LAB_DIR"; then
+  if ! python3 "$LAB_DIR/tools/verify_and_patch_engine.py" --check --require-binary --game-dir "$GAME_DIR" --mod-dir "$LAB_DIR"; then
     echo ""
     echo "[ABORT] Refusing to launch unpatched mb_warband_linux (would trigger 0xe26388 heap overflow)."
     echo "        Re-run with: ./launch_sns_remake.sh --heal"
