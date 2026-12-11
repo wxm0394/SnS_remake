@@ -10632,11 +10632,17 @@ game_menus = [
   ),
 
   (
-    "collect_taxes_revolt_warning",0,
+    "collect_taxes_revolt_warning",mnf_scale_picture,
     "The people of {s3} are outraged at your demands and decry it as nothing more than extortion.\
  They're getting very restless, and they may react badly if you keep pressing them.",
     "none",
     [(str_store_party_name, s3, "$current_town"),
+     (try_begin),
+       (party_slot_eq, "$current_town", slot_party_type, spt_village),
+       (set_background_mesh, "mesh_pic_villageriot"),
+     (else_try),
+       (set_background_mesh, "mesh_pic_townriot"),
+     (try_end),
      ],
     [
       ("continue_collecting_taxes", [], "Ignore them and continue.",
@@ -10651,7 +10657,7 @@ game_menus = [
   ),
 
   (
-    "collect_taxes_revolt",0,
+    "collect_taxes_revolt",mnf_scale_picture,
     "You are interrupted while collecting the taxes at {s3}. A large band of angry {reg9?peasants:townsmen} is marching nearer,\
  shouting about the exorbitant taxes and waving torches and weapons. It looks like they aim to fight you!",
     "none",
@@ -10660,6 +10666,9 @@ game_menus = [
      (try_begin),
        (party_slot_eq, "$current_town", slot_party_type, spt_village),
        (assign, reg9, 1),
+       (set_background_mesh, "mesh_pic_villageriot"),
+     (else_try),
+       (set_background_mesh, "mesh_pic_townriot"),
      (try_end),
      ],
     [
