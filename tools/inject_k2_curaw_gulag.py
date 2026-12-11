@@ -277,7 +277,8 @@ def build_curaw_center(name_to_id, id_to_name):
             out_objs.append(make_prop(ap, ax, ay, az, ayaw, asc, asc, asc, anm))
             added += 1
 
-    write_sco(dst, magic, ver, out_objs, tail)
+    snow_tail = repaint_sco_ground_to_snow(tail)
+    write_sco(dst, magic, ver, out_objs, snow_tail)
     print(f"  [CENTER] Wrote {dst.name}: {len(out_objs)} objs (+{added} tavern-door occult accents)")
     for k, v in swapped.most_common():
         print(f"    - {k}: {v}")
@@ -367,6 +368,60 @@ def build_curaw_tavern():
     print(f"  [TAVERN] Copied {src.name} -> {dst.name} (oim_interior_tavern_b Eastern European Tavern)")
 
 
+
+
+def repaint_sco_ground_to_snow(tail: bytes) -> bytes:
+    """Move broadest basin ground layer (pebbles) into snow (lno=4) and clear mud/earth/steppe/desert overlays."""
+    if len(tail) < 24:
+        return tail
+    aim_size = struct.unpack_from("<i", tail, 0)[0]
+    gp_off = 4 + aim_size
+    if gp_off + 20 > len(tail):
+        return tail
+    gp = tail[gp_off:]
+    g_magic, g_size, n_layers, sx, sy = struct.unpack_from("<5i", gp, 0)
+    if g_magic != -11873882:
+        return tail
+
+    known = [
+        (0, b"gray_stone"), (1, b"brown_stone"), (2, b"turf"), (3, b"steppe"),
+        (4, b"snow"), (5, b"earth"), (6, b"desert"), (7, b"forest"),
+        (8, b"pebbles"), (9, b"village"), (10, b"path"),
+    ]
+    found = []
+    for lno, nm in known:
+        pat = struct.pack("<ii", lno, len(nm)) + nm
+        idx = gp.find(pat)
+        if idx != -1:
+            found.append((lno, pat, idx, idx + len(pat)))
+    found.sort(key=lambda x: x[2])
+    if len(found) < 11:
+        return tail
+
+    # Extract each layer payload for lno 0..9 (keep lno=10 'path' + trailing elevation/lighting untouched!)
+    payloads = {}
+    for i in range(10):
+        lno, pat, st, pst = found[i]
+        nxt = found[i + 1][2]
+        payloads[lno] = gp[pst:nxt]
+
+    empty_payload = struct.pack("<i", 0)
+    # Move pebbles (31KB basin coverage) into snow (lno=4); clear earth/steppe/desert/turf/pebbles to expose snow biome
+    snow_payload = payloads[8] if len(payloads[8]) > 4 else payloads[5]
+    payloads[4] = snow_payload
+    for clear_lno in (2, 3, 5, 6, 8):
+        payloads[clear_lno] = empty_payload
+
+    parts = [gp[:20]]
+    for i in range(10):
+        lno, pat, st, pst = found[i]
+        parts.append(pat)
+        parts.append(payloads[lno])
+    # Append lno=10 ('path') and all remaining elevation/color data untouched
+    parts.append(gp[found[10][2]:])
+    new_gp = bytearray(b"".join(parts))
+    struct.pack_into("<i", new_gp, 4, len(new_gp) - 8)
+    return tail[:gp_off] + bytes(new_gp)
 
 def make_ep(ep_no, x, y, z, yaw_deg=0.0):
     rad = math.radians(yaw_deg)
@@ -468,17 +523,17 @@ def build_curaw_siege(name_to_id, id_to_name):
             swapped[f"{nm}->{new_nm}"] += 1
         out_objs.append(o)
 
-    # Verified Curaw Siege EPs (mt_quick_battle_siege + campaign siege compatible)
+    # Verified Curaw Siege EPs aligned to TLD scn_isengard_siege AI mesh (main breach X=555..575, west breach X=501..509)
     siege_eps = [
-        # Defender player (EP 0) & Defender main wall/gate line (EP 10..15)
-        (0,  635.0, 533.5, 73.5, 90.0),
-        (10, 635.0, 533.5, 73.5, 90.0),
-        (11, 635.7, 545.7, 71.6, 90.0),
-        (12, 635.8, 509.2, 73.4, 90.0),
-        (13, 587.3, 474.9, 79.3, 90.0),
-        (14, 633.6, 449.7, 73.8, 90.0),
-        (15, 578.9, 459.7, 73.9, 90.0),
-        # Defender upper battlements / wall gunners & archers (EP 40..47)
+        # Defender player (EP 0) & Defender main breach line (EP 10..15) right on TLD's real breach chokepoints!
+        (0,  564.0, 520.0, 79.4, 90.0),
+        (10, 564.0, 520.0, 79.4, 90.0),   # pos10 hold point: top of main rubble ramp breach
+        (11, 570.1, 545.5, 83.2, 90.0),   # TLD EP 42: forward breach crest
+        (12, 555.5, 485.4, 70.2, 90.0),   # Inner breach reserve
+        (13, 480.9, 513.5, 77.9, 90.0),   # TLD EP 41: west breach defender
+        (14, 587.3, 474.9, 79.3, 90.0),   # TLD EP 59: east flank terrace
+        (15, 578.9, 459.7, 73.9, 90.0),   # TLD EP 44: second-line support
+        # Defender upper battlements / wall gunners & archers (EP 40..47) overlooking X=475..580
         (40, 540.0, 561.7, 90.5, 90.0),
         (41, 462.5, 527.5, 91.2, 90.0),
         (42, 521.4, 551.9, 90.5, 90.0),
@@ -487,28 +542,29 @@ def build_curaw_siege(name_to_id, id_to_name):
         (45, 586.5, 568.7, 90.0, 90.0),
         (46, 608.2, 550.4, 86.6, 90.0),
         (47, 489.4, 518.2, 86.6, 90.0),
-        # Attacker player (EP 16) & 15 spread attacker spawn slots outside north wall (EP 17..31)
-        (16, 560.0, 622.0, 71.0, 270.0),
+        # Attacker player (EP 16) & 15 spread attacker slots strictly in front of the TWO open AI-mesh breaches (X=473..576)
+        (16, 542.0, 616.0, 70.8, 270.0),
         (17, 473.3, 617.1, 70.1, 270.0),
-        (18, 482.0, 608.0, 70.8, 270.0),
+        (18, 481.0, 605.0, 71.0, 270.0),
         (19, 491.1, 596.5, 71.6, 270.0),
-        (20, 505.0, 612.0, 71.0, 270.0),
-        (21, 518.0, 625.0, 70.8, 270.0),
-        (22, 534.4, 601.0, 71.2, 270.0),
-        (23, 540.0, 620.0, 70.8, 270.0),
-        (24, 546.3, 641.1, 70.6, 270.0),
-        (25, 560.0, 632.0, 70.5, 270.0),
-        (26, 575.1, 614.6, 70.3, 270.0),
-        (27, 588.0, 624.0, 70.8, 270.0),
-        (28, 602.0, 628.0, 71.4, 270.0),
-        (29, 616.0, 630.0, 71.9, 270.0),
-        (30, 628.0, 631.0, 72.3, 270.0),
-        (31, 636.1, 632.3, 72.5, 270.0),
+        (20, 498.0, 610.0, 71.0, 270.0),
+        (21, 505.0, 622.0, 70.8, 270.0),
+        (22, 514.0, 604.0, 71.2, 270.0),
+        (23, 522.0, 618.0, 70.9, 270.0),
+        (24, 530.0, 632.0, 70.6, 270.0),
+        (25, 534.4, 601.0, 71.2, 270.0),
+        (26, 542.0, 626.0, 70.7, 270.0),
+        (27, 546.3, 638.0, 70.6, 270.0),
+        (28, 554.0, 612.0, 70.9, 270.0),
+        (29, 560.0, 622.0, 70.8, 270.0),
+        (30, 568.0, 608.0, 70.6, 270.0),
+        (31, 575.1, 614.6, 70.3, 270.0),
     ]
     for ep_no, x, y, z, yaw in siege_eps:
         out_objs.append(make_ep(ep_no, x, y, z, yaw))
 
-    write_sco(dst, magic, ver, out_objs, tail)
+    snow_tail = repaint_sco_ground_to_snow(tail)
+    write_sco(dst, magic, ver, out_objs, snow_tail)
     print(f"  [SIEGE] Wrote {dst.name}: {len(out_objs)} objs (31 remapped siege EPs, Mega-Chimney + Slavic Gulag)")
     for k, v in swapped.most_common(12):
         print(f"    - {k}: {v}")
