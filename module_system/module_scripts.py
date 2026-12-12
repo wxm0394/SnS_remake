@@ -53049,7 +53049,8 @@ scripts = [
      (store_script_param, ":agent_no", 1),
      (store_current_scene, ":cur_scn"),
      (try_begin),
-       (eq, ":cur_scn", "scn_town_10_walls"),
+       (this_or_next|eq, ":cur_scn", "scn_town_10_walls"),
+       (eq, ":cur_scn", "scn_qb_narra_goldrush_siege"),
        (agent_is_active, ":agent_no"),
        (agent_is_alive, ":agent_no"),
        (agent_is_human, ":agent_no"),
@@ -53099,7 +53100,8 @@ scripts = [
    [
      (store_current_scene, ":cur_scn"),
      (try_begin),
-       (eq, ":cur_scn", "scn_town_10_walls"),
+       (this_or_next|eq, ":cur_scn", "scn_town_10_walls"),
+       (eq, ":cur_scn", "scn_qb_narra_goldrush_siege"),
        (set_fixed_point_multiplier, 100),
 
      (try_for_agents, ":agent_no"),
