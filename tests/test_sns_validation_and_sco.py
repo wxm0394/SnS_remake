@@ -27,7 +27,7 @@ if str(MS_DIR) not in sys.path:
 if str(TOOLS_DIR) not in sys.path:
     sys.path.insert(0, str(TOOLS_DIR))
 
-from core.shared_constants import AGENT_SLOT_PARTITIONS, TEMP_ARRAY_A_PARTITIONS
+from core.shared_constants import AGENT_SLOT_PARTITIONS, AGENT_SLOT_PREFIX_OWNERSHIP, TEMP_ARRAY_A_PARTITIONS
 from core.provenance_registry import classify_item_provenance, classify_troop_provenance, EXPLICIT_ITEM_REGISTRY
 from core.validation import (
     build_opcode_rule_table,
@@ -37,6 +37,7 @@ from core.validation import (
     check_table_id_conflicts,
     run_build_validations,
     _check_no_overlapping_ranges,
+    _check_slot_partition_ownership,
 )
 from audit_siege_sco import (
     EXPLICIT_RESOURCE_ALIAS_MAP,
@@ -62,6 +63,24 @@ class TestSnSValidationAndSco(unittest.TestCase):
         _check_no_overlapping_ranges(AGENT_SLOT_PARTITIONS, "Agent Slots", errors)
         _check_no_overlapping_ranges(TEMP_ARRAY_A_PARTITIONS, "trp_temp_array_a Slots", errors)
         self.assertEqual(errors, [], f"Slot partition overlap detected: {errors}")
+
+    def test_01b_slot_partition_ownership_enforced(self):
+        import module_constants
+        const_slots = {
+            k: getattr(module_constants, k)
+            for k in dir(module_constants)
+            if k.startswith("slot_agent_") and isinstance(getattr(module_constants, k), int)
+        }
+        errors = []
+        _check_slot_partition_ownership(const_slots, AGENT_SLOT_PARTITIONS, AGENT_SLOT_PREFIX_OWNERSHIP, errors)
+        self.assertEqual(errors, [], f"Slot ownership violation: {errors}")
+
+        # Negative test: placing a Tulga slot inside custom_battle_squad_kill_wound (81..88) must fail
+        bad_slots = {"slot_agent_tulga_wp_idx": 81}
+        bad_errors = []
+        _check_slot_partition_ownership(bad_slots, AGENT_SLOT_PARTITIONS, AGENT_SLOT_PREFIX_OWNERSHIP, bad_errors)
+        self.assertEqual(len(bad_errors), 1)
+        self.assertIn("Ownership Violation", bad_errors[0])
 
     def test_02_negative_slot_partition_overlap_detected(self):
         bad_partitions = {
