@@ -53041,8 +53041,73 @@ scripts = [
    ]),
 
   # ----------------------------------------------------------------------------
+  # script_tulga_town10_initial_deploy
+  # 在 t=0.35s (ti_once) 执行：位于 ti_on_agent_spawn、common_siege_ai_trigger_init (0.0s)
+  # 及 quick_battle_siege mordr_charge (0.2s) 之后，确保 100% 生效不被引擎覆盖。
+  # ----------------------------------------------------------------------------
+  ("tulga_town10_initial_deploy",
+   [
+     (store_current_scene, ":cur_scn"),
+     (try_begin),
+       (this_or_next|eq, ":cur_scn", "scn_town_10_walls"),
+       (eq, ":cur_scn", "scn_qb_narra_goldrush_siege"),
+       (set_fixed_point_multiplier, 100),
+       (assign, ":atk_team_1", "$attacker_team"),
+       (try_begin),
+         (le, ":atk_team_1", 0),
+         (assign, ":atk_team_1", 1),
+       (try_end),
+       (assign, ":deployed_cnt", 0),
+
+       (try_for_agents, ":agent_no"),
+         (agent_is_active, ":agent_no"),
+         (agent_is_alive, ":agent_no"),
+         (agent_is_human, ":agent_no"),
+         (agent_get_team, ":team", ":agent_no"),
+         (this_or_next|eq, ":team", ":atk_team_1"),
+         (eq, ":team", "$attacker_team_2"),
+
+         # 搬迁到东南帐篷营地 N01 (255, 64) 周边 8m 方阵（若玩家在进攻方且非观战，也一并搬迁到阵前）
+         (try_begin),
+           (eq, TULGA_RELOCATE_ATTACKERS_TO_TIPI_CAMP, 1),
+           (store_random_in_range, ":rx", 25150, 25950),
+           (store_random_in_range, ":ry", 6050,  6850),
+           (init_position, pos41),
+           (position_set_x, pos41, ":rx"),
+           (position_set_y, pos41, ":ry"),
+           (position_set_z_to_ground_level, pos41),
+           (agent_set_position, ":agent_no", pos41),
+           (assign, ":start_idx", 1),  # 已在 N01，直接向 N02 (242, 94) 推进
+         (else_try),
+           (assign, ":start_idx", 0),
+         (try_end),
+
+         (try_begin),
+           (agent_is_non_player, ":agent_no"),
+           (agent_set_slot, ":agent_no", slot_agent_tulga_wp_idx, ":start_idx"),
+           (agent_set_slot, ":agent_no", slot_agent_tulga_branch, 0),
+           (agent_set_slot, ":agent_no", slot_agent_tulga_stall_ticks, 0),
+           (agent_get_position, pos42, ":agent_no"),
+           (position_get_x, ":ax", pos42),
+           (position_get_y, ":ay", pos42),
+           (agent_set_slot, ":agent_no", slot_agent_tulga_last_x_cm, ":ax"),
+           (agent_set_slot, ":agent_no", slot_agent_tulga_last_y_cm, ":ay"),
+
+           (call_script, "script_tulga_town10_get_waypoint_pos", ":start_idx", 1),
+           (agent_set_scripted_destination, ":agent_no", pos40, reg0, 0),
+           (agent_force_rethink, ":agent_no"),
+           (val_add, ":deployed_cnt", 1),
+         (try_end),
+       (try_end),
+
+       (assign, reg0, ":deployed_cnt"),
+       (display_message, "@【图尔加攻城寻路已启用】已将 {reg0} 名进攻方部署至东南帐篷营地 N01，按 25 步实测路线推进。", 0xFF44FFFF),
+     (try_end),
+   ]),
+
+  # ----------------------------------------------------------------------------
   # script_tulga_town10_attacker_spawn_init
-  # 在 ti_on_agent_spawn 中调用：仅针对 scn_town_10_walls 的非玩家人类进攻方
+  # 仅处理开局之后刷出的进攻方增援波次 (mission_timer_a >= 1)；首批由 initial_deploy (0.35s) 统一部署
   # ----------------------------------------------------------------------------
   ("tulga_town10_attacker_spawn_init",
    [
@@ -53051,44 +53116,48 @@ scripts = [
      (try_begin),
        (this_or_next|eq, ":cur_scn", "scn_town_10_walls"),
        (eq, ":cur_scn", "scn_qb_narra_goldrush_siege"),
+       (store_mission_timer_a, ":m_time"),
+       (ge, ":m_time", 1),
        (agent_is_active, ":agent_no"),
        (agent_is_alive, ":agent_no"),
        (agent_is_human, ":agent_no"),
        (agent_is_non_player, ":agent_no"),
        (agent_get_team, ":team", ":agent_no"),
-       (this_or_next|eq, ":team", "$attacker_team"),
+       (assign, ":atk_team_1", "$attacker_team"),
+       (try_begin),
+         (le, ":atk_team_1", 0),
+         (assign, ":atk_team_1", 1),
+       (try_end),
+       (this_or_next|eq, ":team", ":atk_team_1"),
        (eq, ":team", "$attacker_team_2"),
 
-     (set_fixed_point_multiplier, 100),
+       (set_fixed_point_multiplier, 100),
+       (try_begin),
+         (eq, TULGA_RELOCATE_ATTACKERS_TO_TIPI_CAMP, 1),
+         (store_random_in_range, ":rx", 25150, 25950),
+         (store_random_in_range, ":ry", 6050,  6850),
+         (init_position, pos41),
+         (position_set_x, pos41, ":rx"),
+         (position_set_y, pos41, ":ry"),
+         (position_set_z_to_ground_level, pos41),
+         (agent_set_position, ":agent_no", pos41),
+         (assign, ":start_idx", 1),
+       (else_try),
+         (assign, ":start_idx", 0),
+       (try_end),
 
-     # 可选：将出生在旧 EP0/16 的进攻方直接重定位到 01:11 帐篷营地 N01 (255, 64) 周边 6m 方阵
-     (try_begin),
-       (eq, TULGA_RELOCATE_ATTACKERS_TO_TIPI_CAMP, 1),
-       (store_random_in_range, ":rx", 25150, 25950),
-       (store_random_in_range, ":ry", 6050,  6850),
-       (init_position, pos41),
-       (position_set_x, pos41, ":rx"),
-       (position_set_y, pos41, ":ry"),
-       (position_set_z_to_ground_level, pos41),
-       (agent_set_position, ":agent_no", pos41),
-       (assign, ":start_idx", 0),
-     (else_try),
-       (assign, ":start_idx", 0),
-     (try_end),
+       (agent_set_slot, ":agent_no", slot_agent_tulga_wp_idx, ":start_idx"),
+       (agent_set_slot, ":agent_no", slot_agent_tulga_branch, 0),
+       (agent_set_slot, ":agent_no", slot_agent_tulga_stall_ticks, 0),
+       (agent_get_position, pos42, ":agent_no"),
+       (position_get_x, ":ax", pos42),
+       (position_get_y, ":ay", pos42),
+       (agent_set_slot, ":agent_no", slot_agent_tulga_last_x_cm, ":ax"),
+       (agent_set_slot, ":agent_no", slot_agent_tulga_last_y_cm, ":ay"),
 
-     (agent_set_slot, ":agent_no", slot_agent_tulga_wp_idx, ":start_idx"),
-     (agent_set_slot, ":agent_no", slot_agent_tulga_branch, 0),
-     (agent_set_slot, ":agent_no", slot_agent_tulga_stall_ticks, 0),
-
-     (agent_get_position, pos42, ":agent_no"),
-     (position_get_x, ":ax", pos42),
-     (position_get_y, ":ay", pos42),
-     (agent_set_slot, ":agent_no", slot_agent_tulga_last_x_cm, ":ax"),
-     (agent_set_slot, ":agent_no", slot_agent_tulga_last_y_cm, ":ay"),
-
-       # 立即下发首个目标点
        (call_script, "script_tulga_town10_get_waypoint_pos", ":start_idx", 1),
-       (agent_set_scripted_destination, ":agent_no", pos40, reg0),
+       (agent_set_scripted_destination, ":agent_no", pos40, reg0, 0),
+       (agent_force_rethink, ":agent_no"),
      (try_end),
    ]),
 
@@ -53265,10 +53334,7 @@ scripts = [
            (position_set_y, pos40, ":jy"),
            (agent_set_scripted_destination, ":agent_no", pos40, reg0, 0),
          (else_try),
-           (eq, ":advanced", 1),
            (agent_set_scripted_destination, ":agent_no", pos40, reg0, 0),
-         (else_try),
-           (agent_set_scripted_destination, ":agent_no", pos40, reg0, 1),
          (try_end),
        (try_end),
      (try_end),

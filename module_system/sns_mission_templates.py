@@ -1385,6 +1385,7 @@ def apply_sns_mission_templates(mission_templates, lab_ns):
   common_siege_ai_trigger_init_2 = lab_ns["common_siege_ai_trigger_init_2"]
   common_siege_assign_men_to_belfry = lab_ns["common_siege_assign_men_to_belfry"]
   common_siege_attacker_do_not_stall = lab_ns["common_siege_attacker_do_not_stall"]
+  common_tulga_town10_siege_deploy = lab_ns["common_tulga_town10_siege_deploy"]
   common_tulga_town10_siege_spawn = lab_ns["common_tulga_town10_siege_spawn"]
   common_tulga_town10_siege_pathfinding = lab_ns["common_tulga_town10_siege_pathfinding"]
   common_siege_init_ai_and_belfry = lab_ns["common_siege_init_ai_and_belfry"]
@@ -1871,6 +1872,7 @@ def apply_sns_mission_templates(mission_templates, lab_ns):
     common_battle_victory_display,
     custom_battle_check_defeat_condition,
     common_siege_attacker_do_not_stall,
+    common_tulga_town10_siege_deploy,
     common_tulga_town10_siege_spawn,
     common_tulga_town10_siege_pathfinding,
     common_siege_refill_ammo,
