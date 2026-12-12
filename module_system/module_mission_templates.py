@@ -2759,6 +2759,12 @@ common_siege_attacker_do_not_stall = (
     (try_end),
     ])
 
+common_tulga_town10_siege_reset = (
+  ti_before_mission_start, 0, 0, [],
+  [
+    (assign, "$g_tulga_deploy_done", 0),
+  ])
+
 common_tulga_town10_siege_deploy = (
   0.35, 0, ti_once, [],
   [
@@ -5550,6 +5556,7 @@ mission_templates = [
       common_siege_defender_reinforcement_archer_reposition,
       common_siege_attacker_reinforcement_check,
       common_siege_attacker_do_not_stall,
+      common_tulga_town10_siege_reset,
       common_tulga_town10_siege_deploy,
       common_tulga_town10_siege_spawn,
       common_tulga_town10_siege_pathfinding,
@@ -5618,6 +5625,7 @@ mission_templates = [
       (2.0, 0, 0, [], [(call_script, "script_destiny_cb_isengard_node_guard_tick")]),
       common_siege_attacker_reinforcement_check,
       common_siege_attacker_do_not_stall,
+      common_tulga_town10_siege_reset,
       common_tulga_town10_siege_deploy,
       common_tulga_town10_siege_spawn,
       common_tulga_town10_siege_pathfinding,
@@ -10427,9 +10435,6 @@ mission_templates = [
       common_custom_siege_init,
       common_music_situation_update,
       common_siege_attacker_do_not_stall,
-      common_tulga_town10_siege_deploy,
-      common_tulga_town10_siege_spawn,
-      common_tulga_town10_siege_pathfinding,
       common_siege_refill_ammo,
       common_siege_init_ai_and_belfry,
       common_siege_move_belfry,
@@ -10486,6 +10491,11 @@ mission_templates = [
          (try_end),
          (set_show_messages, 1),
        ]),
+
+      common_tulga_town10_siege_reset,
+      common_tulga_town10_siege_deploy,
+      common_tulga_town10_siege_spawn,
+      common_tulga_town10_siege_pathfinding,
 
       # Belfry Push Guard (every 1.0s while belfry is rolling toward the wall, $belfry_positioned < 3):
       # Keeps main attacker line holding ground and snaps any agent who climbed onto the moving belfry back to ground level
@@ -10688,9 +10698,6 @@ mission_templates = [
       common_custom_siege_init,
       common_music_situation_update,
       common_siege_attacker_do_not_stall,
-      common_tulga_town10_siege_deploy,
-      common_tulga_town10_siege_spawn,
-      common_tulga_town10_siege_pathfinding,
       common_siege_refill_ammo,
       common_siege_init_ai_and_belfry,
       common_siege_move_belfry,
@@ -10747,6 +10754,11 @@ mission_templates = [
          (try_end),
          (set_show_messages, 1),
        ]),
+
+      common_tulga_town10_siege_reset,
+      common_tulga_town10_siege_deploy,
+      common_tulga_town10_siege_spawn,
+      common_tulga_town10_siege_pathfinding,
 
       # Belfry Push Guard (every 1.0s while belfry is rolling toward the wall, $belfry_positioned < 3):
       # Keeps main attacker line holding ground and snaps any agent who climbed onto the moving belfry back to ground level
