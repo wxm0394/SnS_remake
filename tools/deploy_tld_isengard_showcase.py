@@ -18,15 +18,25 @@ Idempotent: safe to re-run at any time.
 """
 
 import argparse
+import os
 import pathlib
 import subprocess
 import sys
 
-DEFAULT_SNS_DIR = pathlib.Path(__file__).resolve().parent.parent
+_ENV_SNS_DIR = os.environ.get("SNS_MOD_DIR")
+DEFAULT_SNS_DIR = (
+    pathlib.Path(_ENV_SNS_DIR)
+    if _ENV_SNS_DIR
+    else pathlib.Path(__file__).resolve().parent.parent
+)
 if not (DEFAULT_SNS_DIR / "module.ini").is_file():
-    DEFAULT_SNS_DIR = pathlib.Path(
-        "/home/wxm/GOG Games/Mount Blade Warband/game/Modules/SnS_remake"
-    )
+    for _cand in (
+        pathlib.Path("/agent_data/GOG Games/Mount Blade Warband/game/Modules/SnS_remake"),
+        pathlib.Path.home() / "GOG Games/Mount Blade Warband/game/Modules/SnS_remake",
+    ):
+        if (_cand / "module.ini").is_file():
+            DEFAULT_SNS_DIR = _cand
+            break
 
 PACK_STEM = "tld_isengard_showcase"
 
