@@ -1929,12 +1929,14 @@ from formations_v5.formAI_constants import *
 # Remapped SnS-only slots (strictly outside Lab module_constants + formations_v5 bounds)
 slot_agent_initial_entry_point = 80  # SnS original: 0 (agent)
 # --- Tulga (scn_town_10_walls) staged siege pathfinding & Saloon A/B load balancing ---
-slot_agent_tulga_wp_idx       = 81  # Current waypoint index 0..24; -1 = handed off to free AI
-slot_agent_tulga_branch       = 82  # 0=unassigned, 1=Saloon Channel A (East), 2=Channel B (West)
-slot_agent_tulga_stall_ticks  = 83  # Consecutive 1s ticks with <0.8m movement
-slot_agent_tulga_last_x_cm    = 84  # Last X position in cm for stall detection
-slot_agent_tulga_last_y_cm    = 85  # Last Y position in cm for stall detection
+# Dedicated partition: AGENT_SLOT_PARTITIONS["tulga_siege_pathfinding"] = (100, 104)
+slot_agent_tulga_wp_idx       = 100  # Current waypoint index 0..24; -1 = handed off to free AI
+slot_agent_tulga_branch       = 101  # 0=unassigned, 1=Saloon Channel A (East), 2=Channel B (West)
+slot_agent_tulga_stall_ticks  = 102  # Consecutive 1s non-combat ticks with <0.8m movement
+slot_agent_tulga_last_x_cm    = 103  # Last X position in cm for stall detection
+slot_agent_tulga_last_y_cm    = 104  # Last Y position in cm for stall detection
 TULGA_RELOCATE_ATTACKERS_TO_TIPI_CAMP = 1  # 1=relocate attackers on spawn to SE tipi camp N01 (255,64)
+TULGA_ENABLE_ELEVATED_GAP_NUDGE       = 0  # 0=non-teleport recovery only (safe default); 1=opt-in short zero-enemy step-up
 slot_town_belongs_to_kingdom = 700  # SnS original: 6 (party)
 slot_village_land_quality = 701  # SnS original: 44 (party)
 slot_troop_loyalty = 200  # SnS original: 15 (troop)

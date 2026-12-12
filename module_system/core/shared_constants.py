@@ -14,6 +14,16 @@ AGENT_SLOT_PARTITIONS = {
     "tld_morale_and_siege_ep":         (70, 80),
     "custom_battle_squad_kill_wound":  (81, 88),
     "occult_tactics_v6":               (89, 99),
+    "tulga_siege_pathfinding":         (100, 104),
+}
+
+# Functional prefix -> required partition ownership (enforced by core/validation.py Layer 3)
+AGENT_SLOT_PREFIX_OWNERSHIP = {
+    "slot_agent_tulga_": "tulga_siege_pathfinding",
+    "slot_agent_gelin_": "formations_v5_and_gatling",
+    "slot_agent_tear_gas_": "formations_v5_and_gatling",
+    "slot_agent_vas_": "formations_v5_and_gatling",
+    "slot_agent_doom_javelin_": "formations_v5_and_gatling",
 }
 
 TEMP_ARRAY_A_PARTITIONS = {

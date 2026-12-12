@@ -52836,7 +52836,9 @@ scripts = [
 
   # ----------------------------------------------------------------------------
   # script_tulga_town10_get_waypoint_pos
-  # Input : arg1 = wp_idx (0..24), arg2 = branch (1=A东, 2=B西)
+  # 25 个路点索引 (0..24)、28 个不同 (X,Y,Z) 坐标（idx 12..14 分流 A/B 两条路线，idx 15 汇合）
+  # 录像 04:13 抵达 N21 南缘火炮哨楼，04:13-04:23.5 为哨楼终点停留阶段
+  # Input : arg1 = wp_idx (0..24), arg2 = tulga_lane (1=A东, 2=B西)
   # Output: pos40 = 目标世界坐标 (X, Y, Z)
   #         reg0  = auto_set_z_to_ground_level (1=贴地, 0=锁定3D高度防掉到楼下/桥底)
   #         reg1  = 判定抵达半径 (cm)
@@ -52975,7 +52977,7 @@ scripts = [
        (assign, ":x", 18000), (assign, ":y", 16400), (assign, ":z", 1490),
        (assign, ":auto_z", 0), (assign, ":radius_cm", 300),
      (else_try),
-       (eq, ":idx", 24),  # N21 (04:13) 终点：南缘火炮哨楼 spr_french_cannon (f#4007)
+       (eq, ":idx", 24),  # N21 (04:13-04:23.5 哨楼停留终点) 南缘火炮哨楼 spr_french_cannon (f#4007)
        (assign, ":x", 17040), (assign, ":y", 16430), (assign, ":z", 2200),
        (assign, ":auto_z", 0), (assign, ":radius_cm", 300),
      (try_end),
@@ -53149,7 +53151,8 @@ scripts = [
          (try_end),
        (try_end),
 
-       # --- 停滞检测与防卡死机制 ---
+       # --- 战斗感知停滞检测与无瞬移寻路恢复 ---
+       (assign, ":jitter_reissue", 0),
        (try_begin),
          (eq, ":advanced", 0),
          (position_get_x, ":ax", pos41),
@@ -53162,42 +53165,76 @@ scripts = [
          (agent_set_slot, ":agent_no", slot_agent_tulga_last_x_cm, ":ax"),
          (agent_set_slot, ":agent_no", slot_agent_tulga_last_y_cm, ":ay"),
 
+         # 若士兵正在挥砍/装填/格挡，视为正常交战而非卡死，清零停滞计数
+         (agent_get_attack_action, ":atk_act", ":agent_no"),
+         (agent_get_defend_action, ":def_act", ":agent_no"),
          (try_begin),
+           (this_or_next|gt, ":atk_act", 0),
+           (gt, ":def_act", 0),
+           (agent_set_slot, ":agent_no", slot_agent_tulga_stall_ticks, 0),
+         (else_try),
            (lt, ":moved_l1", 80),  # 1 秒内移动不足 0.8m
            (agent_get_slot, ":stalls", ":agent_no", slot_agent_tulga_stall_ticks),
            (val_add, ":stalls", 1),
            (agent_set_slot, ":agent_no", slot_agent_tulga_stall_ticks, ":stalls"),
 
            (try_begin),
-             # 连续 3 秒停滞：强制重算路径；若堵在 A/B 入口则切换另一通道
-             (eq, ":stalls", 3),
-             (try_begin),
-               (is_between, ":idx", 12, 14),
-               (try_begin),
-                 (eq, ":tulga_lane", 1),
-                 (assign, ":tulga_lane", 2),
-               (else_try),
-                 (assign, ":tulga_lane", 1),
-               (try_end),
-               (agent_set_slot, ":agent_no", slot_agent_tulga_branch, ":tulga_lane"),
+             (ge, ":stalls", 3),
+             # 检查 4.0m 内是否有存活敌军阻挡：若处于近战交锋，不触发恢复也不跳点
+             (assign, ":enemy_blocking", 0),
+             (try_for_agents, ":foe"),
+               (eq, ":enemy_blocking", 0),
+               (agent_is_active, ":foe"),
+               (agent_is_alive, ":foe"),
+               (agent_is_human, ":foe"),
+               (agent_get_team, ":foe_team", ":foe"),
+               (teams_are_enemies, ":team", ":foe_team"),
+               (agent_get_position, pos42, ":foe"),
+               (get_distance_between_positions, ":foe_dist", pos41, pos42),
+               (le, ":foe_dist", 400),
+               (assign, ":enemy_blocking", 1),
              (try_end),
-             (agent_force_rethink, ":agent_no"),
-           (else_try),
-             # 连续 >=6 秒卡死在高空缺失 AI 面片区 (沙龙2F/屋顶/崖壁梯/Bridge01)：
-             # 平滑前推到当前目标点并继续下一跳，杜绝全军永久卡死
-             (ge, ":stalls", 6),
-             (eq, ":elevated_gap", 1),
-             (agent_set_position, ":agent_no", pos40),
-             (val_add, ":idx", 1),
-             (assign, ":advanced", 1),
-             (agent_set_slot, ":agent_no", slot_agent_tulga_stall_ticks, 0),
-           (else_try),
-             # 地面普通卡滞 >=8 秒：强制 rethink 并跳至下一路点
-             (ge, ":stalls", 8),
-             (val_add, ":idx", 1),
-             (assign, ":advanced", 1),
-             (agent_set_slot, ":agent_no", slot_agent_tulga_stall_ticks, 0),
-             (agent_force_rethink, ":agent_no"),
+
+             (try_begin),
+               (eq, ":enemy_blocking", 1),
+               (agent_set_slot, ":agent_no", slot_agent_tulga_stall_ticks, 0),
+             (else_try),
+               # 阶段 1 (3 秒无敌情停滞)：强制重算路径；若堵在沙龙 A/B 入口则切换另一通道
+               (eq, ":stalls", 3),
+               (try_begin),
+                 (is_between, ":idx", 12, 14),
+                 (try_begin),
+                   (eq, ":tulga_lane", 1),
+                   (assign, ":tulga_lane", 2),
+                 (else_try),
+                   (assign, ":tulga_lane", 1),
+                 (try_end),
+                 (agent_set_slot, ":agent_no", slot_agent_tulga_branch, ":tulga_lane"),
+               (try_end),
+               (agent_force_rethink, ":agent_no"),
+             (else_try),
+               # 阶段 2 (6 秒无敌情停滞)：无瞬移侧向微偏移重新下发目标 + rethink 脱困
+               (eq, ":stalls", 6),
+               (assign, ":jitter_reissue", 1),
+               (agent_force_rethink, ":agent_no"),
+             (else_try),
+               # 阶段 3 (仅当显式开启 TULGA_ENABLE_ELEVATED_GAP_NUDGE=1 且 >=10 秒、高空断层、无敌情且距目标 <=6m)：
+               # 短距抬升脱困；默认关闭 (0)，绝不静默瞬移穿墙或越过守军
+               (eq, TULGA_ENABLE_ELEVATED_GAP_NUDGE, 1),
+               (ge, ":stalls", 10),
+               (eq, ":elevated_gap", 1),
+               (le, ":dist_cm", 600),
+               (agent_set_position, ":agent_no", pos40),
+               (val_add, ":idx", 1),
+               (assign, ":advanced", 1),
+               (agent_set_slot, ":agent_no", slot_agent_tulga_stall_ticks, 0),
+             (else_try),
+               # 超过 10 秒仍未脱困（默认关闭瞬移时）：循环触发侧向微偏移与 rethink，不跳过关键瓶颈路点
+               (ge, ":stalls", 10),
+               (assign, ":jitter_reissue", 1),
+               (agent_set_slot, ":agent_no", slot_agent_tulga_stall_ticks, 4),
+               (agent_force_rethink, ":agent_no"),
+             (try_end),
            (try_end),
          (else_try),
            (agent_set_slot, ":agent_no", slot_agent_tulga_stall_ticks, 0),
@@ -53214,8 +53251,18 @@ scripts = [
        (else_try),
          (agent_set_slot, ":agent_no", slot_agent_tulga_wp_idx, ":idx"),
          (call_script, "script_tulga_town10_get_waypoint_pos", ":idx", ":tulga_lane"),
-         # 第 4 参数 no_rethink=0（当刚刚推进路点时立即重算；平时保持平滑移动）
          (try_begin),
+           (eq, ":jitter_reissue", 1),
+           (position_get_x, ":jx", pos40),
+           (position_get_y, ":jy", pos40),
+           (store_random_in_range, ":ox", -70, 71),
+           (store_random_in_range, ":oy", -70, 71),
+           (val_add, ":jx", ":ox"),
+           (val_add, ":jy", ":oy"),
+           (position_set_x, pos40, ":jx"),
+           (position_set_y, pos40, ":jy"),
+           (agent_set_scripted_destination, ":agent_no", pos40, reg0, 0),
+         (else_try),
            (eq, ":advanced", 1),
            (agent_set_scripted_destination, ":agent_no", pos40, reg0, 0),
          (else_try),

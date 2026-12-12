@@ -50,7 +50,7 @@ import struct
 import sys
 from typing import Dict, Iterable, List, Optional, Set, Tuple
 
-from core.shared_constants import AGENT_SLOT_PARTITIONS, TEMP_ARRAY_A_PARTITIONS
+from core.shared_constants import AGENT_SLOT_PARTITIONS, AGENT_SLOT_PREFIX_OWNERSHIP, TEMP_ARRAY_A_PARTITIONS
 
 # M&B 1.011 -> Warband 1.171 refactored script name mappings for baseline ID_scripts.py preservation check
 BASELINE_SCRIPT_RENAMES: Dict[str, str] = {
@@ -401,6 +401,29 @@ def _check_no_overlapping_ranges(
                 errors.append(
                     f"[Slot Overlap] {label}: '{name_a}' ({lo_a}..{hi_a}) overlaps '{name_b}' ({lo_b}..{hi_b})"
                 )
+
+
+def _check_slot_partition_ownership(
+    constant_slots: Dict[str, int],
+    partitions: Dict[str, Tuple[int, int]],
+    prefix_ownership: Dict[str, str],
+    errors: List[str],
+) -> None:
+    """Enforce that prefixed slot constants fall inside their owning functional partition."""
+    for slot_name, slot_val in sorted(constant_slots.items()):
+        for prefix, owner_part in prefix_ownership.items():
+            if slot_name.startswith(prefix):
+                if owner_part not in partitions:
+                    errors.append(
+                        f"[Slot Ownership Config Error] {slot_name}={slot_val} references unknown partition '{owner_part}'"
+                    )
+                    continue
+                lo, hi = partitions[owner_part]
+                if not (lo <= slot_val <= hi):
+                    errors.append(
+                        f"[Slot Partition Ownership Violation] {slot_name}={slot_val} "
+                        f"must reside in '{owner_part}' [{lo}, {hi}]"
+                    )
 
 
 def _read_brf_str(data: bytes, off: int) -> Tuple[str, int]:
@@ -936,6 +959,7 @@ def run_build_validations(ms_dir: pathlib.Path, build_mode: str = "auto") -> dic
                     slot_errors.append(
                         f"[Unregistered Agent Slot Constant] module_constants.{attr_name} = {val} is outside AGENT_SLOT_PARTITIONS"
                     )
+    _check_slot_partition_ownership(constant_agent_slots, AGENT_SLOT_PARTITIONS, AGENT_SLOT_PREFIX_OWNERSHIP, slot_errors)
 
     op_defs, sig_rules, lhs_set = build_opcode_rule_table(ms_dir)
     op_errors: List[str] = []
