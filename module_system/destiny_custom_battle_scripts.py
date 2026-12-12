@@ -1532,8 +1532,10 @@ DESTINY_CUSTOM_BATTLE_SCRIPTS = [
     (entry_point_get_position, pos10, ":hold_ep"),
 
     (try_begin),
-      (eq, "$g_test_battle_scene_idx", 19),
-      # Isengard Underground (Map #20): multi-node standing garrison (EP 10..15) + upper-ring archers (EP 40..47)
+      (this_or_next|eq, "$g_test_battle_scene_idx", 19),
+      (eq, "$g_test_battle_scene_idx", 20),
+      # Isengard Underground (Map #20) & Curaw Gulag Fortress (Map #21):
+      # multi-node standing garrison (EP 10..15) + elevated/rampart archers (EP 40..47)
       # Do NOT pull infantry/cavalry to a single pos10; pin every defender to their own spawned node!
       (team_give_order, ":def_team", grc_infantry, mordr_stand_ground),
       (team_give_order, ":def_team", grc_cavalry, mordr_stand_ground),
@@ -1564,8 +1566,9 @@ DESTINY_CUSTOM_BATTLE_SCRIPTS = [
       (try_begin),
         (eq, ":tm", ":def_team"),
         (try_begin),
-          (eq, "$g_test_battle_scene_idx", 19),
-          # Record the exact spawned node EP (10..15 for infantry/cavalry nodes, 40..47 for upper-ring archers)
+          (this_or_next|eq, "$g_test_battle_scene_idx", 19),
+          (eq, "$g_test_battle_scene_idx", 20),
+          # Record the exact spawned node EP (10..15 for infantry/cavalry nodes, 40..47 for upper-ring/rampart archers)
           # and pin the defender at their node with auto_set_z=0 so upper-tier units never drop to foundry floor!
           (agent_get_position, pos2, ":ag"),
           (assign, ":best_ep", 10),
@@ -1858,7 +1861,11 @@ DESTINY_CUSTOM_BATTLE_SCRIPTS = [
       (assign, "$g_custom_battle_scene", "scn_qb_narra_goldrush_siege"),
       (assign, ":map_mode", 2),
     (else_try),
+      (eq, "$g_test_battle_scene_idx", 19),
       (assign, "$g_custom_battle_scene", "scn_qb_yalen_orctown_siege"),
+      (assign, ":map_mode", 2),
+    (else_try),
+      (assign, "$g_custom_battle_scene", "scn_town_11_walls"),
       (assign, ":map_mode", 2),
     (try_end),
 

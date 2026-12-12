@@ -14714,3 +14714,7 @@ game_menus.extend(SARGOTH_OVERHAUL_MENUS)
 from sns_menus_merges import apply_sns_menu_merges
 apply_sns_menu_merges(game_menus)
 # END SNS_MENUS_IMPORT
+
+# Appended after SNS menu merges to preserve existing ID_menus.py indices for save compatibility.
+from tld_isengard_showcase_scenes import TLD_ISENGARD_SHOWCASE_MENUS
+game_menus.extend(TLD_ISENGARD_SHOWCASE_MENUS)
