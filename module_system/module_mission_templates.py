@@ -2759,6 +2759,19 @@ common_siege_attacker_do_not_stall = (
     (try_end),
     ])
 
+common_tulga_town10_siege_spawn = (
+  ti_on_agent_spawn, 0, 0, [],
+  [
+    (store_trigger_param_1, ":agent_no"),
+    (call_script, "script_tulga_town10_attacker_spawn_init", ":agent_no"),
+  ])
+
+common_tulga_town10_siege_pathfinding = (
+  1.0, 0, 0, [],
+  [
+    (call_script, "script_tulga_town10_siege_pathfinding_tick"),
+  ])
+
 common_battle_check_friendly_kills = (
   2, 0, 0, [],
   [
@@ -5531,6 +5544,8 @@ mission_templates = [
       common_siege_defender_reinforcement_archer_reposition,
       common_siege_attacker_reinforcement_check,
       common_siege_attacker_do_not_stall,
+      common_tulga_town10_siege_spawn,
+      common_tulga_town10_siege_pathfinding,
       common_battle_check_friendly_kills,
       common_battle_check_victory_condition,
       common_battle_victory_display,
@@ -5596,6 +5611,8 @@ mission_templates = [
       (2.0, 0, 0, [], [(call_script, "script_destiny_cb_isengard_node_guard_tick")]),
       common_siege_attacker_reinforcement_check,
       common_siege_attacker_do_not_stall,
+      common_tulga_town10_siege_spawn,
+      common_tulga_town10_siege_pathfinding,
       common_battle_check_friendly_kills,
       common_battle_check_victory_condition,
       common_battle_victory_display,
@@ -10402,6 +10419,8 @@ mission_templates = [
       common_custom_siege_init,
       common_music_situation_update,
       common_siege_attacker_do_not_stall,
+      common_tulga_town10_siege_spawn,
+      common_tulga_town10_siege_pathfinding,
       common_siege_refill_ammo,
       common_siege_init_ai_and_belfry,
       common_siege_move_belfry,
@@ -10660,6 +10679,8 @@ mission_templates = [
       common_custom_siege_init,
       common_music_situation_update,
       common_siege_attacker_do_not_stall,
+      common_tulga_town10_siege_spawn,
+      common_tulga_town10_siege_pathfinding,
       common_siege_refill_ammo,
       common_siege_init_ai_and_belfry,
       common_siege_move_belfry,
