@@ -198,3 +198,56 @@ def test_tulga_module_system_v4_safety_invariants():
 
     # 4. No hardcoded personal home path in _tulga_siege_aimesh.py
     assert "/home/wxm" not in aimesh_txt
+
+
+def test_outdoor_cut_zone_covers_obj9_to_obj10_fort_approach():
+    assert tsa.COLLISION_INDEX_ZONE[3] >= 180.0
+    assert tsa.OUTDOOR_CUT_ZONE[3] >= 174.0
+
+    # 2x2 grid at Y=[156..164] (north of the old Y=155 blind spot) with a fence capsule blocking center edges.
+    verts, faces = _make_flat_grid_mesh(x0=152.0, y0=156.0, nx=2, ny=2, step=4.0, z=20.0)
+    fence = (
+        155.5, 156.5, 156.0, 164.0, 19.5, 22.5,
+        "spr_crude_fence_small_b",
+        ("cap", 0.4, (156.0, 156.0, 21.1), (156.0, 164.0, 21.1)),
+    )
+    col_idx = _make_dummy_collision_index([fence])
+    new_v, new_f, cut_edges, _, _ = tsa._disconnect_blocked_outdoor_edges(
+        verts, faces, col_idx, len(faces)
+    )
+    assert cut_edges >= 2, "Expected fence north of Y=155 (OBJ_9->OBJ_10) to be disconnected"
+    _, c_verts, _, c_faces, c_efaces = tsa.pack_tail_aimesh(new_v, new_f, b"\x00\x00\x00\x00")
+    centers = [tsa.face_center(c_verts, fvs) for fvs, _, _, _ in c_faces]
+    for fids in c_efaces:
+        if len(fids) == 2:
+            assert col_idx.transition_blocked_by(centers[fids[0]], centers[fids[1]]) is None
+
+
+def test_strip_tulga_siege_clutter_removes_route_obstacles_preserves_fort():
+    import struct
+    import inject_k3_western_overhaul as inj
+
+    def _mk_prop(name, x, y, z):
+        em = bytearray(52)
+        struct.pack_into("<fff", em, 40, x, y, z)
+        return [0, 1, bytes(em), name, 0, 0, struct.pack("<3f", 1.0, 1.0, 1.0)]
+
+    sample_objs = [
+        _mk_prop("spr_obstacle_fallen_tree_b", 195.05, 78.99, 0.63),
+        _mk_prop("spr_tavern_barrel", 181.20, 76.19, 2.09),
+        _mk_prop("spr_bar_b", 152.08, 148.98, 19.52),
+        _mk_prop("spr_crude_fence_small_b", 153.69, 152.17, 19.28),
+        _mk_prop("spr_crude_fence_small_b", 155.95, 157.74, 20.68),
+        _mk_prop("spr_crude_fence_small_b", 159.59, 162.74, 19.87),
+        _mk_prop("spr_wood_heap_b", 166.26, 167.04, 21.89),
+        _mk_prop("spr_basket_a", 164.85, 164.76, 22.06),
+        _mk_prop("spr_washtub_a", 164.12, 167.58, 21.88),
+        # Fortifications that MUST be preserved
+        _mk_prop("spr_siege_wall_a", 165.42, 160.22, 20.34),
+        _mk_prop("spr_french_cannon", 170.44, 164.31, 22.00),
+        _mk_prop("spr_earth_gate_a", 175.15, 176.61, 21.28),
+    ]
+    kept, stripped = inj.strip_tulga_siege_clutter(sample_objs)
+    assert stripped == 9
+    kept_names = [o[3] for o in kept]
+    assert kept_names == ["spr_siege_wall_a", "spr_french_cannon", "spr_earth_gate_a"]
