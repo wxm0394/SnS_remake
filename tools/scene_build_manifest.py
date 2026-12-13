@@ -77,6 +77,7 @@ SCENE_INJECTOR_PIPELINE: List[dict] = [
 def compute_source_fingerprints(lab_dir: pathlib.Path) -> Dict[str, str]:
     tracked_rel_paths = [entry["script"] for entry in SCENE_INJECTOR_PIPELINE] + [
         "tools/audit_siege_sco.py",
+        "tools/_tulga_siege_aimesh.py",
     ]
     for id_file in sorted((lab_dir / "module_system").glob("ID_*.py")):
         tracked_rel_paths.append(str(id_file.relative_to(lab_dir)))

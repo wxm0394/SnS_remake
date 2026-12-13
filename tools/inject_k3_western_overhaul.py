@@ -483,7 +483,21 @@ def build_goldrush_siege_scenes(spr_ids):
     clean, s_itm, s_fl = remap_and_clean_objs(
         objs, spr_ids, strip_items=True, strip_flora=False, max_flora_id=60
     )
-    base_objs = [o for o in clean if o[0] not in (1, 5)]
+    # Strip existing EPs/passages and the single woodchair obstructing Saloon 2F East front balcony
+    base_objs = []
+    for o in clean:
+        if o[0] in (1, 5):
+            continue
+        if o[0] == 0 and o[3] == "spr_woodchair":
+            ox, oy, oz = struct.unpack_from("<fff", o[2], 40)
+            if abs(ox - 177.95) < 1.0 and abs(oy - 105.78) < 1.0 and abs(oz - 9.98) < 1.0:
+                continue
+        base_objs.append(o)
+
+    # Rebuild siege AI mesh: carve House+Stagecoach dead-zone & >42-deg south cliff,
+    # and edge-stitch Saloon 1F->L-stairs->2F->A/B exterior balconies->North stairs->Roof->10m Ladder->Hilltop!
+    from _tulga_siege_aimesh import rebuild_tulga_siege_aimesh
+    tail = rebuild_tulga_siege_aimesh(tail, verbose=True)
 
     # Shared Hilltop Defense EPs (EP 10..15 courtyard/reserve + EP 40..47 8 bastion/battlement gunners)
     # Note: EP 10 Z=20.80 satisfies audit_siege_sco.py height check vs EP 40..47 (avg Z=21.28, within [-1.8, +1.5]m!)
@@ -525,7 +539,7 @@ def build_goldrush_siege_scenes(spr_ids):
         (28, 198.00,  76.00,  3.50,   10.0),
         (29, 204.00,  94.00,  4.40,   15.0),
         (30, 192.00,  92.00,  5.50,   10.0),
-        (31, 204.50, 124.00,  5.80,   25.0),
+        (31, 214.00, 124.00,  3.50,   10.0),
     ]
 
     # 1. Campaign Town Siege (`scn_town_10_walls.sco`): EP 0 = attackers, EP 10..15 & 40..47 = defenders
