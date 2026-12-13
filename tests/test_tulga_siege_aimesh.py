@@ -1,0 +1,200 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""Unit tests for Tulga siege collision-aware AI-Mesh builder & Module System navigation guards."""
+
+import pathlib
+import re
+import sys
+
+import pytest
+
+REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent
+TOOLS_DIR = REPO_ROOT / "tools"
+if str(TOOLS_DIR) not in sys.path:
+    sys.path.insert(0, str(TOOLS_DIR))
+
+import _tulga_siege_aimesh as tsa
+
+
+def _make_dummy_collision_index(walls):
+    idx = tsa.SceneCollisionIndex("", [])
+    idx.walls = list(walls)
+    for wi, w in enumerate(idx.walls):
+        for gx in range(int(w[0] // 4), int(w[1] // 4) + 1):
+            for gy in range(int(w[2] // 4), int(w[3] // 4) + 1):
+                idx.grid[(gx, gy)].append(wi)
+    return idx
+
+
+def _make_flat_grid_mesh(x0=150.0, y0=100.0, nx=2, ny=2, step=4.0, z=5.0):
+    verts = []
+    for j in range(ny + 1):
+        for i in range(nx + 1):
+            verts.append((x0 + i * step, y0 + j * step, z))
+    faces = []
+    stride = nx + 1
+    for j in range(ny):
+        for i in range(nx):
+            v00 = j * stride + i
+            v10 = v00 + 1
+            v11 = v00 + stride + 1
+            v01 = v00 + stride
+            faces.append(([v00, v10, v11, v01], 1, 0))
+    return verts, faces
+
+
+def test_disconnect_early_returns_always_five_tuple():
+    verts, faces = _make_flat_grid_mesh()
+    prot = len(faces) - 1
+
+    # Case 1: col_idx is None
+    res1 = tsa._disconnect_blocked_outdoor_edges(verts, faces, None, prot)
+    assert len(res1) == 5
+    _, _, cut1, slit1, prot1 = res1
+    assert (cut1, slit1, prot1) == (0, 0, prot)
+
+    # Case 2: empty walls
+    empty_idx = _make_dummy_collision_index([])
+    res2 = tsa._disconnect_blocked_outdoor_edges(verts, faces, empty_idx, prot)
+    assert len(res2) == 5
+    _, _, cut2, slit2, prot2 = res2
+    assert (cut2, slit2, prot2) == (0, 0, prot)
+
+    # Case 3: walls exist, but far outside mesh (0 blocked_pairs)
+    far_wall = (0.0, 2.0, 0.0, 2.0, 0.0, 2.0, "spr_far_rock", ("sph", 1.0, (1.0, 1.0, 1.0)))
+    far_idx = _make_dummy_collision_index([far_wall])
+    res3 = tsa._disconnect_blocked_outdoor_edges(verts, faces, far_idx, prot)
+    assert len(res3) == 5
+    _, _, cut3, slit3, prot3 = res3
+    assert (cut3, slit3, prot3) == (0, 0, prot)
+
+
+def test_exact_sphere_collision_rejects_aabb_corner_near_miss():
+    # Sphere at (10, 10, 10) with radius 1.0 -> AABB is [9..11]^3.
+    # Segment grazing corner (9.05, 9.05, 9.05) -> (9.05, 9.05, 10.95) is INSIDE AABB
+    # at XY distance sqrt(0.95^2 + 0.95^2) = 1.3435 > 1.0 (must NOT hit!).
+    assert not tsa.SceneCollisionIndex._seg_hits_sphere(
+        (9.05, 9.05, 9.05), (9.05, 9.05, 10.95), (10.0, 10.0, 10.0), 1.0
+    )
+    # Segment passing through center must hit.
+    assert tsa.SceneCollisionIndex._seg_hits_sphere(
+        (8.0, 10.0, 10.0), (12.0, 10.0, 10.0), (10.0, 10.0, 10.0), 1.0
+    )
+    # Degenerate point segment inside vs outside.
+    assert tsa.SceneCollisionIndex._seg_hits_sphere(
+        (10.5, 10.0, 10.0), (10.5, 10.0, 10.0), (10.0, 10.0, 10.0), 1.0
+    )
+    assert not tsa.SceneCollisionIndex._seg_hits_sphere(
+        (11.5, 10.0, 10.0), (11.5, 10.0, 10.0), (10.0, 10.0, 10.0), 1.0
+    )
+
+
+def test_exact_capsule_collision_and_seg_blocked_by():
+    # Diagonal capsule from (10, 10, 0) to (14, 14, 0) with r=0.5.
+    # AABB is X=[9.5..14.5], Y=[9.5..14.5], Z=[-0.5..0.5].
+    # Segment at (10, 14, 0) -> (10.2, 13.8, 0) is well inside AABB, distance ~2.6m > 0.5m -> MUST NOT HIT!
+    assert not tsa.SceneCollisionIndex._seg_hits_capsule(
+        (10.0, 14.0, 0.0), (10.2, 13.8, 0.0), (10.0, 10.0, 0.0), (14.0, 14.0, 0.0), 0.5
+    )
+    # Perpendicular segment crossing midpoint (12, 12, 0) at Z=0.3 -> dist 0.3 <= 0.5 -> MUST HIT!
+    assert tsa.SceneCollisionIndex._seg_hits_capsule(
+        (10.0, 14.0, 0.3), (14.0, 10.0, 0.3), (10.0, 10.0, 0.0), (14.0, 14.0, 0.0), 0.5
+    )
+    # Parallel segment at lateral offset 0.8 > 0.5 -> MUST NOT HIT!
+    assert not tsa.SceneCollisionIndex._seg_hits_capsule(
+        (10.0, 10.0, 0.8), (14.0, 14.0, 0.8), (10.0, 10.0, 0.0), (14.0, 14.0, 0.0), 0.5
+    )
+
+    cap_wall = (
+        9.5, 14.5, 9.5, 14.5, -0.5, 0.5,
+        "spr_test_capsule",
+        ("cap", 0.5, (10.0, 10.0, 0.0), (14.0, 14.0, 0.0)),
+    )
+    idx = _make_dummy_collision_index([cap_wall])
+    assert idx.seg_blocked_by((10.0, 14.0, 0.0), (10.2, 13.8, 0.0)) is None
+    assert idx.seg_blocked_by((10.0, 14.0, 0.3), (14.0, 10.0, 0.3)) == "spr_test_capsule"
+    assert idx.seg_blocked_by((10.0, 14.0, 0.3), (14.0, 10.0, 0.3), ignore_props=("spr_test_capsule",)) is None
+
+
+def test_pack_and_parse_aimesh_roundtrip_and_invariants():
+    verts, faces = _make_flat_grid_mesh(nx=2, ny=1)
+    # Reverse one face deliberately and verify ensure_ccw_up fixes winding.
+    bad_vs = list(reversed(faces[0][0]))
+    assert tsa.face_normal_z(verts, bad_vs) < 0.0
+    fixed_vs = tsa.ensure_ccw_up(verts, bad_vs)
+    assert tsa.face_normal_z(verts, fixed_vs) > 0.99
+
+    gp_dummy = b"\x00\x00\x00\x00"
+    tail, c_verts, c_edges, c_faces, c_efaces = tsa.pack_tail_aimesh(verts, faces, gp_dummy)
+    p_verts, p_edges, p_faces, p_gp = tsa.parse_tail_aimesh(tail)
+    assert len(p_verts) == len(c_verts) == 6
+    assert len(p_edges) == len(c_edges) == 7
+    assert len(p_faces) == len(c_faces) == 2
+    assert p_gp == gp_dummy
+
+    # Inverted face must trigger AssertionError in pack_tail_aimesh.
+    with pytest.raises(AssertionError, match="inverted"):
+        tsa.pack_tail_aimesh(verts, [(bad_vs, 1, 0)], gp_dummy)
+
+    # Non-manifold edge (3 faces sharing edge (0, 1)) must trigger AssertionError.
+    nm_verts = [(0.0, 0.0, 0.0), (2.0, 0.0, 0.0), (1.0, 2.0, 0.0), (1.0, 2.0, 0.5), (1.0, 2.0, 1.0)]
+    nm_faces = [([0, 1, 2], 1, 0), ([0, 1, 3], 1, 0), ([0, 1, 4], 1, 0)]
+    with pytest.raises(AssertionError, match="Non-manifold"):
+        tsa.pack_tail_aimesh(nm_verts, nm_faces, gp_dummy)
+
+
+def test_slit_face_cleanup_prefers_higher_blocked_degree_and_preserves_protected():
+    # 3x3 grid inside assault zone X=[150..162], Y=[100..112], Z=5.0.
+    # Center face (f4, center=(156,106)) has 4 adjacent neighbors (f1, f3, f5, f7).
+    # Place a small sphere centered at (156, 106, 6.1) with radius 1.2m so ALL transitions
+    # into/out of f4 are blocked, while outer ring remains connected around it.
+    # After vertex splitting + slit cleanup, zero outdoor blocked transitions may remain
+    # and the appended protected face index must stay valid.
+    verts, faces = _make_flat_grid_mesh(x0=150.0, y0=100.0, nx=3, ny=3, step=4.0, z=5.0)
+    # Add 1 protected face detached far from the sphere
+    pv0 = len(verts)
+    verts.extend([(170.0, 100.0, 5.0), (174.0, 100.0, 5.0), (174.0, 104.0, 5.0), (170.0, 104.0, 5.0)])
+    protected_start = len(faces)
+    faces.append(([pv0, pv0 + 1, pv0 + 2, pv0 + 3], 1, 0))
+
+    sph = (154.8, 157.2, 104.8, 107.2, 4.9, 7.3, "spr_test_barrel", ("sph", 1.2, (156.0, 106.0, 6.1)))
+    col_idx = _make_dummy_collision_index([sph])
+
+    new_v, new_f, cut_edges, removed_slits, new_prot = tsa._disconnect_blocked_outdoor_edges(
+        verts, faces, col_idx, protected_start
+    )
+    assert cut_edges >= 4
+    assert new_prot == len(new_f) - 1
+    # Verify protected face is untouched and no blocked transitions remain among outdoor faces.
+    _, c_verts, _, c_faces, c_efaces = tsa.pack_tail_aimesh(new_v, new_f, b"\x00\x00\x00\x00")
+    centers = [tsa.face_center(c_verts, fvs) for fvs, _, _, _ in c_faces]
+    for fids in c_efaces:
+        if len(fids) == 2 and fids[0] < new_prot and fids[1] < new_prot:
+            assert col_idx.transition_blocked_by(centers[fids[0]], centers[fids[1]]) is None
+
+
+def test_tulga_module_system_v4_safety_invariants():
+    scripts_txt = (REPO_ROOT / "module_system" / "module_scripts.py").read_text(encoding="utf-8")
+    consts_txt = (REPO_ROOT / "module_system" / "module_constants.py").read_text(encoding="utf-8")
+    mt_txt = (REPO_ROOT / "module_system" / "module_mission_templates.py").read_text(encoding="utf-8")
+    aimesh_txt = (TOOLS_DIR / "_tulga_siege_aimesh.py").read_text(encoding="utf-8")
+
+    # 1. OBJ_8 (idx 14) & OBJ_9 (idx 15) must use narrow_3d = 1 so lateral spread never pushes off canyon lip
+    m14 = re.search(r'\(eq,\s*":idx",\s*14\)[\s\S]{0,260}\(assign,\s*":narrow_3d",\s*1\)', scripts_txt)
+    m15 = re.search(r'\(eq,\s*":idx",\s*15\)[\s\S]{0,260}\(assign,\s*":narrow_3d",\s*1\)', scripts_txt)
+    assert m14 is not None, "OBJ_8 (idx 14) must set narrow_3d = 1"
+    assert m15 is not None, "OBJ_9 (idx 15) must set narrow_3d = 1"
+
+    # 2. F8 probe hotkey must be gated by $cheat_mode / TULGA_ENABLE_PROBE_HOTKEY
+    m_f8 = re.search(r'common_tulga_town10_probe_hotkey\s*=\s*\([\s\S]{0,400}\)', mt_txt)
+    assert m_f8 is not None
+    assert '"$cheat_mode"' in m_f8.group(0)
+    assert "TULGA_ENABLE_PROBE_HOTKEY" in m_f8.group(0)
+
+    # 3. Dead constant removed & slot comment synced to 1..17
+    assert "TULGA_ENABLE_ELEVATED_GAP_NUDGE" not in consts_txt
+    assert "TULGA_ENABLE_PROBE_HOTKEY" in consts_txt
+    assert "1..17=" in consts_txt
+
+    # 4. No hardcoded personal home path in _tulga_siege_aimesh.py
+    assert "/home/wxm" not in aimesh_txt

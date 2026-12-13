@@ -421,6 +421,62 @@ class SceneCollisionIndex:
         t = (e2x * qx + e2y * qy + e2z * qz) * inv
         return 0.0 <= t <= 1.0
 
+    @staticmethod
+    def _seg_hits_sphere(p0, p1, center, r: float) -> bool:
+        dx, dy, dz = p1[0] - p0[0], p1[1] - p0[1], p1[2] - p0[2]
+        l2 = dx * dx + dy * dy + dz * dz
+        if l2 < 1e-12:
+            qx, qy, qz = p0
+        else:
+            t = ((center[0] - p0[0]) * dx + (center[1] - p0[1]) * dy + (center[2] - p0[2]) * dz) / l2
+            t = max(0.0, min(1.0, t))
+            qx, qy, qz = p0[0] + t * dx, p0[1] + t * dy, p0[2] + t * dz
+        ex, ey, ez = center[0] - qx, center[1] - qy, center[2] - qz
+        return (ex * ex + ey * ey + ez * ez) <= (r * r + 1e-9)
+
+    @staticmethod
+    def _seg_seg_dist_sq(p1, q1, p2, q2) -> float:
+        """Exact 3D closest squared distance between segments p1-q1 and p2-q2 (Ericson §5.1.9)."""
+        d1x, d1y, d1z = q1[0] - p1[0], q1[1] - p1[1], q1[2] - p1[2]
+        d2x, d2y, d2z = q2[0] - p2[0], q2[1] - p2[1], q2[2] - p2[2]
+        rx, ry, rz = p1[0] - p2[0], p1[1] - p2[1], p1[2] - p2[2]
+        a = d1x * d1x + d1y * d1y + d1z * d1z
+        e = d2x * d2x + d2y * d2y + d2z * d2z
+        f = d2x * rx + d2y * ry + d2z * rz
+        eps = 1e-12
+        if a <= eps and e <= eps:
+            return rx * rx + ry * ry + rz * rz
+        if a <= eps:
+            s = 0.0
+            t = max(0.0, min(1.0, f / e))
+        else:
+            c = d1x * rx + d1y * ry + d1z * rz
+            if e <= eps:
+                t = 0.0
+                s = max(0.0, min(1.0, -c / a))
+            else:
+                b = d1x * d2x + d1y * d2y + d1z * d2z
+                denom = a * e - b * b
+                if denom > eps:
+                    s = max(0.0, min(1.0, (b * f - c * e) / denom))
+                else:
+                    s = 0.0
+                t = (b * s + f) / e
+                if t < 0.0:
+                    t = 0.0
+                    s = max(0.0, min(1.0, -c / a))
+                elif t > 1.0:
+                    t = 1.0
+                    s = max(0.0, min(1.0, (b - c) / a))
+        cx = (p1[0] + d1x * s) - (p2[0] + d2x * t)
+        cy = (p1[1] + d1y * s) - (p2[1] + d2y * t)
+        cz = (p1[2] + d1z * s) - (p2[2] + d2z * t)
+        return cx * cx + cy * cy + cz * cz
+
+    @classmethod
+    def _seg_hits_capsule(cls, p0, p1, a, b, r: float) -> bool:
+        return cls._seg_seg_dist_sq(p0, p1, a, b) <= (r * r + 1e-9)
+
     def seg_blocked_by(self, p0, p1, ignore_props=()):
         minx, maxx = min(p0[0], p1[0]), max(p0[0], p1[0])
         miny, maxy = min(p0[1], p1[1]), max(p0[1], p1[1])
@@ -439,8 +495,12 @@ class SceneCollisionIndex:
             if g[0] == "tri":
                 if self._seg_hits_tri(p0, p1, g[1], g[2], g[3]):
                     return w[6]
-            else:
-                return w[6]
+            elif g[0] == "cap":
+                if self._seg_hits_capsule(p0, p1, g[2], g[3], g[1]):
+                    return w[6]
+            elif g[0] == "sph":
+                if self._seg_hits_sphere(p0, p1, g[2], g[1]):
+                    return w[6]
         return None
 
     def transition_blocked_by(self, c0, c1, lateral_offsets=(0.0, 0.32, -0.32), heights=(0.55, 1.10, 1.60), ignore_props=()):
@@ -550,7 +610,7 @@ def _disconnect_blocked_outdoor_edges(verts, faces, col_idx: SceneCollisionIndex
     Preserves strict 2-manifoldness and keeps open ground on both sides walkable.
     """
     if col_idx is None or not col_idx.walls:
-        return verts, faces, 0
+        return verts, faces, 0, 0, protected_face_start
 
     verts = list(verts)
     faces = [(list(vs), fu, fe) for vs, fu, fe in faces]
@@ -580,7 +640,7 @@ def _disconnect_blocked_outdoor_edges(verts, faces, col_idx: SceneCollisionIndex
             blocked_pairs.add((min(f0, f1), max(f0, f1)))
 
     if not blocked_pairs:
-        return verts, faces, 0
+        return verts, faces, 0, 0, protected_face_start
 
     # Connected components of outdoor faces per vertex using ONLY unblocked edges:
     # For each vertex v touched by any blocked edge, partition its incident outdoor faces
@@ -645,8 +705,18 @@ def _disconnect_blocked_outdoor_edges(verts, faces, col_idx: SceneCollisionIndex
                     faces[fi][0][:] = [new_v if x == v else x for x in faces[fi][0]]
 
     # Clean up any remaining isolated interior slit edges (where a small obstacle like a cactus/barrel
-    # straddles a single edge whose two endpoints loop around in the unblocked fan): remove the face
-    # closer to the obstacle (never touching protected faces >= protected_face_start or key street anchor).
+    # straddles a single edge whose two endpoints loop around in the unblocked fan): greedily drop
+    # whichever incident face has the higher blocked-edge degree (tie-break: steeper slope, smaller area),
+    # never touching protected faces >= protected_face_start.
+    def _poly_area_2d(vs_idx):
+        area2 = 0.0
+        n = len(vs_idx)
+        for k in range(n):
+            x1, y1 = verts[vs_idx[k]][0], verts[vs_idx[k]][1]
+            x2, y2 = verts[vs_idx[(k + 1) % n]][0], verts[vs_idx[(k + 1) % n]][1]
+            area2 += x1 * y2 - x2 * y1
+        return 0.5 * abs(area2)
+
     removed_slit_faces = 0
     for _pass in range(3):
         cur_e = defaultdict(list)
@@ -657,7 +727,8 @@ def _disconnect_blocked_outdoor_edges(verts, faces, col_idx: SceneCollisionIndex
             for k in range(n):
                 a, b = vs[k], vs[(k + 1) % n]
                 cur_e[(a, b) if a < b else (b, a)].append(fi)
-        to_drop = set()
+        slit_pairs = []
+        blocked_deg = defaultdict(int)
         for ek, fs in cur_e.items():
             if len(fs) != 2:
                 continue
@@ -668,10 +739,18 @@ def _disconnect_blocked_outdoor_edges(verts, faces, col_idx: SceneCollisionIndex
             if not (x0 <= c0[0] <= x1 and y0 <= c0[1] <= y1):
                 continue
             if col_idx.transition_blocked_by(c0, c1):
-                # Drop whichever face has higher blocked-neighbor degree (or f0)
-                to_drop.add(f0)
-        if not to_drop:
+                slit_pairs.append((f0, f1))
+                blocked_deg[f0] += 1
+                blocked_deg[f1] += 1
+        if not slit_pairs:
             break
+        to_drop = set()
+        for f0, f1 in slit_pairs:
+            if f0 in to_drop or f1 in to_drop:
+                continue
+            k0 = (blocked_deg[f0], round(face_slope_deg(verts, faces[f0][0]), 2), -round(_poly_area_2d(faces[f0][0]), 4))
+            k1 = (blocked_deg[f1], round(face_slope_deg(verts, faces[f1][0]), 2), -round(_poly_area_2d(faces[f1][0]), 4))
+            to_drop.add(f0 if k0 >= k1 else f1)
         for fi in to_drop:
             faces[fi] = (None, 0, 0)
             removed_slit_faces += 1
@@ -1167,7 +1246,7 @@ def rebuild_tulga_siege_aimesh(
     links = [
         ("N01 -> OBJ_0 South Ford",          "N01_spawn",            "OBJ_0_south_ford",       25.0),
         ("OBJ_0 -> OBJ_0b Shallows",         "OBJ_0_south_ford",     "OBJ_0b_west_shallows",   25.0),
-        ("OBJ_0b -> OBJ_1 Main St East",     "OBJ_0b_west_shallows", "OBJ_1_main_st_east",     25.0),
+        ("OBJ_0b -> OBJ_1 Main St East",     "OBJ_0b_west_shallows", "OBJ_1_main_st_east",     30.0),
         ("OBJ_1 -> OBJ_1a Saloon Street",    "OBJ_1_main_st_east",   "OBJ_1a_saloon_street",   20.0),
         ("OBJ_1a -> OBJ_1b Saloon Porch",    "OBJ_1a_saloon_street", "OBJ_1b_saloon_porch",    20.0),
         ("OBJ_1b -> OBJ_2 Saloon 1F Hall",   "OBJ_1b_saloon_porch",  "OBJ_2_saloon_1f_hall",   10.0),
@@ -1267,16 +1346,26 @@ def write_audit_report(report_path, audit: dict, donor_path=None, built_scos=Non
 
 
 if __name__ == "__main__":
+    import argparse
     import sys
 
-    sys.path.insert(0, "/home/wxm/.gemini/config/skills/warband-scene-migration-sop/scripts")
-    import sco_inspect as si
+    tools_dir = pathlib.Path(__file__).resolve().parent
+    default_mod_dir = tools_dir.parent
+    default_donor = default_mod_dir.parent / "1866_Ultimate_WB" / "SceneObj" / "scn_oa_village_39.sco"
 
-    mod_dir = "/home/wxm/GOG Games/Mount Blade Warband/game/Modules/SnS_remake"
-    sco_live = os.path.join(mod_dir, "SceneObj/scn_town_10_walls.sco")
-    donor = "/home/wxm/GOG Games/Mount Blade Warband/game/Modules/1866_Ultimate_WB/SceneObj/scn_oa_village_39.sco"
-    _, _, live_objs, _ = si.parse_sco(sco_live)
-    _, _, _, donor_tail = si.parse_sco(donor)
+    ap = argparse.ArgumentParser(description="Audit and rebuild Tulga siege AI-Mesh.")
+    ap.add_argument("--mod-dir", default=str(default_mod_dir), help="Path to SnS_remake module directory")
+    ap.add_argument("--live-sco", default=None, help="Path to live scn_town_10_walls.sco (default: <mod-dir>/SceneObj/scn_town_10_walls.sco)")
+    ap.add_argument("--donor-sco", default=os.environ.get("TULGA_DONOR_SCO", str(default_donor)), help="Path to donor scn_oa_village_39.sco")
+    args = ap.parse_args()
+
+    sys.path.insert(0, str(tools_dir))
+    import audit_siege_sco as asc
+
+    mod_dir = args.mod_dir
+    sco_live = args.live_sco or os.path.join(mod_dir, "SceneObj", "scn_town_10_walls.sco")
+    _, _, _, live_objs, _ = asc.parse_sco_bytes(pathlib.Path(sco_live).read_bytes())
+    _, _, _, _, donor_tail = asc.parse_sco_bytes(pathlib.Path(args.donor_sco).read_bytes())
     _, aud = rebuild_tulga_siege_aimesh(donor_tail, saloon_objs=live_objs, mod_dir=mod_dir, verbose=True, return_audit=True)
     print("\n=== Collision-Verified Objective World Coords (cm) ===")
     for nm, info in aud["objectives"].items():

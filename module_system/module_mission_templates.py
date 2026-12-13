@@ -2796,7 +2796,13 @@ common_tulga_town10_siege_pathfinding = (
   ])
 
 common_tulga_town10_probe_hotkey = (
-  0, 0, 0, [(key_clicked, key_f8)],
+  0, 0, 0,
+  [
+    (key_clicked, key_f8),
+    (this_or_next|eq, "$cheat_mode", 1),
+    (this_or_next|eq, TULGA_ENABLE_PROBE_HOTKEY, 1),
+    (gt, "$g_tulga_probe_mode", 0),
+  ],
   [
     (call_script, "script_tulga_town10_toggle_probe_5"),
   ])

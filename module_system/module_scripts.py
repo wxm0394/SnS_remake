@@ -52936,13 +52936,13 @@ scripts = [
        (assign, ":x", 17250), (assign, ":y", 13220), (assign, ":z", 2140),
        (assign, ":auto_z", 0), (assign, ":radius_cm", 260), (assign, ":narrow_3d", 1),
      (else_try),
-       (eq, ":idx", 14),   # OBJ_8 高桥东南入口 (Windmill Island -> spr_bridge01)
+       (eq, ":idx", 14),   # OBJ_8 高桥东南入口 (Windmill Island -> spr_bridge01, narrow_3d=1 防止横向偏移落入峡谷)
        (assign, ":x", 16550), (assign, ":y", 13750), (assign, ":z", 2190),
-       (assign, ":auto_z", 0), (assign, ":radius_cm", 300), (assign, ":narrow_3d", 0),
+       (assign, ":auto_z", 0), (assign, ":radius_cm", 280), (assign, ":narrow_3d", 1),
      (else_try),
-       (eq, ":idx", 15),   # OBJ_9 高桥西北桥头堡 (跨过山谷登上主堡西脊)
+       (eq, ":idx", 15),   # OBJ_9 高桥西北桥头堡 (跨过山谷登上主堡西脊, narrow_3d=1 防止横向偏移落入峡谷)
        (assign, ":x", 15350), (assign, ":y", 15050), (assign, ":z", 2015),
-       (assign, ":auto_z", 0), (assign, ":radius_cm", 320), (assign, ":narrow_3d", 0),
+       (assign, ":auto_z", 0), (assign, ":radius_cm", 300), (assign, ":narrow_3d", 1),
      (else_try),
        (eq, ":idx", 16),   # OBJ_10 主堡核心突破口 (抵达后解除 scripted 全面冲锋主堡)
        (assign, ":x", 16600), (assign, ":y", 16600), (assign, ":z", 2190),
