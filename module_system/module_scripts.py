@@ -52836,19 +52836,24 @@ scripts = [
 
   # ----------------------------------------------------------------------------
   # script_tulga_town10_get_waypoint_pos
-  # Tulga Navigation Architecture v3 — 全图 bo_* 碰撞驱动 12 节点战略目标图 (idx 0..11)
+  # Tulga Navigation Architecture v4 — 全图 bo_* 碰撞驱动 17 节点战略目标图 (idx 0..16)
   #   - 0  (OBJ_0)  : 南侧缓坡渡口   (221.00,  69.00) — 绕过 crude_fence 北侧
   #   - 1  (OBJ_0b) : 南浅滩绕倒木   (191.00,  71.00) — 绕过 fallen_tree_b 南侧
-  #   - 2  (OBJ_1)  : 主街净空入口   (185.00, 101.00) — 避开 building2/酒桶/拴马桩
-  #   - 3  (OBJ_1b) : 沙龙正门走廊口 (173.09, 105.50, Z=5.90) — 精准对准 1F 净空通道
-  #   - 4  (OBJ_2)  : 沙龙 1F 大厅   (173.43, 110.43, Z=5.90) — 避开承重柱/桌椅
-  #   - 5  (OBJ_3)  : 1F 楼梯底口    (168.95, 114.21, Z=5.90)
-  #   - 6  (OBJ_4)  : 2F 楼梯顶      (165.38, 108.10, Z=9.98)
-  #   - 7  (OBJ_5)  : 2F 前阳台枢纽  (172.71, 105.88, Z=9.98) -> A/B 分流
-  #   - 8  (OBJ_5AB): 2F 外阳台北端楼梯底 (A西 164.36,123.51 / B东 183.39,122.20, Z=9.98)
-  #   - 9  (OBJ_6AB): 实心屋顶落脚点 (A西 169.23,122.18 / B东 178.39,121.55, Z=13.48)
-  #   - 10 (OBJ_6)  : 屋顶 10m 攻城梯底口 (171.92, 121.99, Z=13.48)
-  #   - 11 (OBJ_7)  : 崖顶平缓出口   (173.00, 133.00, Z=21.46) -> 移交原生自由 AI
+  #   - 2  (OBJ_1)  : 主街净空入口   (185.00, 101.00) — 避开 building2/酒桶
+  #   - 3  (OBJ_1a) : 沙龙前街集结闸 (172.60, 100.80) — 正对扩宽门洞 + 百人限流集结区
+  #   - 4  (OBJ_1b) : 沙龙门廊中轴   (172.69, 105.52, Z=5.90) — 1.89m 扩宽正门
+  #   - 5  (OBJ_2)  : 沙龙 1F 大厅   (172.98, 109.83, Z=5.90) — 绕柱通向楼梯
+  #   - 6  (OBJ_3)  : 1F 楼梯底口    (168.95, 114.17, Z=5.90)
+  #   - 7  (OBJ_4)  : 2F 楼梯顶      (165.38, 108.10, Z=9.98)
+  #   - 8  (OBJ_5)  : 2F 前阳台枢纽  (172.71, 105.88, Z=9.98) -> A/B 动态分流
+  #   - 9  (OBJ_5AB): 2F 外阳台北端楼梯底 (A西 164.36,123.51 / B东 183.39,122.20, Z=9.98)
+  #   - 10 (OBJ_6AB): 实心屋顶落脚点 (A西 169.23,122.18 / B东 178.39,121.55, Z=13.48)
+  #   - 11 (OBJ_6)  : 屋顶 10m 梯底  (171.86, 121.92, Z=13.62) — 精准贴合 bo_siege_ladder_10m
+  #   - 12 (OBJ_6b) : 10m 梯中段引导 (172.22, 126.82, Z=17.95) — 防止偏出梯栏
+  #   - 13 (OBJ_7)  : 崖顶平缓出口   (172.50, 132.20, Z=21.40) — 直上风车岛平地 (16.8deg)
+  #   - 14 (OBJ_8)  : 山顶高桥东南口 (165.50, 137.50, Z=21.90) — 进入 spr_bridge01 高桥
+  #   - 15 (OBJ_9)  : 高桥西北桥头堡 (153.50, 150.50, Z=20.15) — 跨过山谷登上主堡西脊
+  #   - 16 (OBJ_10) : 主堡核心突破口 (166.00, 166.00, Z=21.90) -> 解除 scripted 继承 mordr_charge
   # ----------------------------------------------------------------------------
   ("tulga_town10_get_waypoint_pos",
    [
@@ -52857,47 +52862,51 @@ scripts = [
 
      (set_fixed_point_multiplier, 100),
      (init_position, pos40),
-     (assign, ":x", 17300),
-     (assign, ":y", 13300),
-     (assign, ":z", 2146),
+     (assign, ":x", 16600),
+     (assign, ":y", 16600),
+     (assign, ":z", 2190),
      (assign, ":auto_z", 1),
-     (assign, ":radius_cm", 360),
+     (assign, ":radius_cm", 420),
      (assign, ":narrow_3d", 0),
 
      (try_begin),
        (eq, ":idx", 0),    # OBJ_0 南侧缓坡渡口 (绕过 crude_fence)
        (assign, ":x", 22100), (assign, ":y", 6900),  (assign, ":z", 113),
-       (assign, ":auto_z", 1), (assign, ":radius_cm", 500),
+       (assign, ":auto_z", 1), (assign, ":radius_cm", 550),
      (else_try),
        (eq, ":idx", 1),    # OBJ_0b 南浅滩 (绕过 fallen_tree_b)
        (assign, ":x", 19100), (assign, ":y", 7100),  (assign, ":z", 18),
-       (assign, ":auto_z", 1), (assign, ":radius_cm", 500),
+       (assign, ":auto_z", 1), (assign, ":radius_cm", 550),
      (else_try),
        (eq, ":idx", 2),    # OBJ_1 东主街净空入口 (避开 building2/酒桶)
        (assign, ":x", 18500), (assign, ":y", 10100), (assign, ":z", 601),
+       (assign, ":auto_z", 1), (assign, ":radius_cm", 480),
+     (else_try),
+       (eq, ":idx", 3),    # OBJ_1a 沙龙正门前街集结区 (正对门洞 + 容量限流闸口)
+       (assign, ":x", 17260), (assign, ":y", 10080), (assign, ":z", 595),
        (assign, ":auto_z", 1), (assign, ":radius_cm", 450),
      (else_try),
-       (eq, ":idx", 3),    # OBJ_1b 沙龙南正门走廊口 (local -0.45, 4.00)
-       (assign, ":x", 17309), (assign, ":y", 10550), (assign, ":z", 590),
+       (eq, ":idx", 4),    # OBJ_1b 沙龙南正门走廊口 (local 0.00, 4.00, 1.89m 宽门洞)
+       (assign, ":x", 17269), (assign, ":y", 10552), (assign, ":z", 590),
+       (assign, ":auto_z", 0), (assign, ":radius_cm", 240), (assign, ":narrow_3d", 1),
+     (else_try),
+       (eq, ":idx", 5),    # OBJ_2 沙龙 1F 大厅净空中轴 (local 0.00, -0.80)
+       (assign, ":x", 17298), (assign, ":y", 10983), (assign, ":z", 590),
+       (assign, ":auto_z", 0), (assign, ":radius_cm", 240), (assign, ":narrow_3d", 1),
+     (else_try),
+       (eq, ":idx", 6),    # OBJ_3 1F 室内木楼梯底口 (local 4.80, -5.30)
+       (assign, ":x", 16895), (assign, ":y", 11417), (assign, ":z", 590),
        (assign, ":auto_z", 0), (assign, ":radius_cm", 220), (assign, ":narrow_3d", 1),
      (else_try),
-       (eq, ":idx", 4),    # OBJ_2 沙龙 1F 大厅净空中轴 (local -0.45, -1.50, 避开承重柱)
-       (assign, ":x", 17343), (assign, ":y", 11043), (assign, ":z", 590),
-       (assign, ":auto_z", 0), (assign, ":radius_cm", 220), (assign, ":narrow_3d", 1),
-     (else_try),
-       (eq, ":idx", 5),    # OBJ_3 1F 室内木楼梯底口 (local 4.8, -5.35)
-       (assign, ":x", 16895), (assign, ":y", 11421), (assign, ":z", 590),
-       (assign, ":auto_z", 0), (assign, ":radius_cm", 210), (assign, ":narrow_3d", 1),
-     (else_try),
-       (eq, ":idx", 6),    # OBJ_4 2F 室内楼梯顶落脚点 (local 8.3, 1.70, Z=9.98)
+       (eq, ":idx", 7),    # OBJ_4 2F 室内楼梯顶落脚点 (local 8.30, 1.70, Z=9.98)
        (assign, ":x", 16538), (assign, ":y", 10810), (assign, ":z", 998),
-       (assign, ":auto_z", 0), (assign, ":radius_cm", 220), (assign, ":narrow_3d", 1),
+       (assign, ":auto_z", 0), (assign, ":radius_cm", 230), (assign, ":narrow_3d", 1),
      (else_try),
-       (eq, ":idx", 7),    # OBJ_5 2F 室外前阳台分流枢纽 (local 0.0, 3.60, Z=9.98)
+       (eq, ":idx", 8),    # OBJ_5 2F 室外前阳台分流枢纽 (local 0.00, 3.60, Z=9.98)
        (assign, ":x", 17271), (assign, ":y", 10588), (assign, ":z", 998),
-       (assign, ":auto_z", 0), (assign, ":radius_cm", 220), (assign, ":narrow_3d", 1),
+       (assign, ":auto_z", 0), (assign, ":radius_cm", 230), (assign, ":narrow_3d", 1),
      (else_try),
-       (eq, ":idx", 8),    # OBJ_5A / OBJ_5B 2F 外阳台北端外楼梯底
+       (eq, ":idx", 9),    # OBJ_5A / OBJ_5B 2F 外阳台北端外楼梯底
        (assign, ":auto_z", 0), (assign, ":radius_cm", 220), (assign, ":narrow_3d", 1),
        (try_begin),
          (eq, ":tulga_lane", 2),  # B 东翼东北角外楼梯底
@@ -52906,7 +52915,7 @@ scripts = [
          (assign, ":x", 16436), (assign, ":y", 12351), (assign, ":z", 998),
        (try_end),
      (else_try),
-       (eq, ":idx", 9),    # OBJ_6A / OBJ_6B 实心屋顶落脚平台
+       (eq, ":idx", 10),   # OBJ_6A / OBJ_6B 实心屋顶落脚平台
        (assign, ":auto_z", 0), (assign, ":radius_cm", 220), (assign, ":narrow_3d", 1),
        (try_begin),
          (eq, ":tulga_lane", 2),
@@ -52915,13 +52924,29 @@ scripts = [
          (assign, ":x", 16923), (assign, ":y", 12218), (assign, ":z", 1348),
        (try_end),
      (else_try),
-       (eq, ":idx", 10),   # OBJ_6 屋顶 10m 攻城梯底口
-       (assign, ":x", 17192), (assign, ":y", 12199), (assign, ":z", 1348),
-       (assign, ":auto_z", 0), (assign, ":radius_cm", 220), (assign, ":narrow_3d", 1),
+       (eq, ":idx", 11),   # OBJ_6 屋顶 10m 攻城梯底口 (精准对齐 bo_siege_ladder_10m)
+       (assign, ":x", 17186), (assign, ":y", 12192), (assign, ":z", 1362),
+       (assign, ":auto_z", 0), (assign, ":radius_cm", 200), (assign, ":narrow_3d", 1),
      (else_try),
-       (eq, ":idx", 11),   # OBJ_7 崖顶平缓出口平台 (f#3991, slope=16.8deg, Z=21.46)
-       (assign, ":x", 17300), (assign, ":y", 13300), (assign, ":z", 2146),
-       (assign, ":auto_z", 0), (assign, ":radius_cm", 280), (assign, ":narrow_3d", 1),
+       (eq, ":idx", 12),   # OBJ_6b 10m 攻城梯中段引导点 (确保居中攀爬)
+       (assign, ":x", 17222), (assign, ":y", 12682), (assign, ":z", 1795),
+       (assign, ":auto_z", 0), (assign, ":radius_cm", 200), (assign, ":narrow_3d", 1),
+     (else_try),
+       (eq, ":idx", 13),   # OBJ_7 崖顶平缓出口平台 (df#3990, slope=16.8deg, Z=21.40)
+       (assign, ":x", 17250), (assign, ":y", 13220), (assign, ":z", 2140),
+       (assign, ":auto_z", 0), (assign, ":radius_cm", 260), (assign, ":narrow_3d", 1),
+     (else_try),
+       (eq, ":idx", 14),   # OBJ_8 高桥东南入口 (Windmill Island -> spr_bridge01)
+       (assign, ":x", 16550), (assign, ":y", 13750), (assign, ":z", 2190),
+       (assign, ":auto_z", 0), (assign, ":radius_cm", 300), (assign, ":narrow_3d", 0),
+     (else_try),
+       (eq, ":idx", 15),   # OBJ_9 高桥西北桥头堡 (跨过山谷登上主堡西脊)
+       (assign, ":x", 15350), (assign, ":y", 15050), (assign, ":z", 2015),
+       (assign, ":auto_z", 0), (assign, ":radius_cm", 320), (assign, ":narrow_3d", 0),
+     (else_try),
+       (eq, ":idx", 16),   # OBJ_10 主堡核心突破口 (抵达后解除 scripted 全面冲锋主堡)
+       (assign, ":x", 16600), (assign, ":y", 16600), (assign, ":z", 2190),
+       (assign, ":auto_z", 1), (assign, ":radius_cm", 420), (assign, ":narrow_3d", 0),
      (try_end),
 
      (position_set_x, pos40, ":x"),
@@ -52940,7 +52965,7 @@ scripts = [
   # ----------------------------------------------------------------------------
   # script_tulga_town10_assign_saloon_branch
   # 动态负载均衡：统计当前在 A(西翼, branch=1) 与 B(东翼, branch=2) 外阳台/屋顶段
-  # (idx 7..8 == 1-based slot 8..9) 的存活进攻方人数，优先分流到人数更少的一侧。
+  # (idx 9..10 == 1-based slot 10..11) 的存活进攻方人数，优先分流到人数更少的一侧。
   # Input : arg1 = agent_no
   # Output: reg0 = 分配的通道号 (1=A西翼, 2=B东翼)
   # ----------------------------------------------------------------------------
@@ -52955,7 +52980,7 @@ scripts = [
        (agent_is_alive, ":other"),
        (agent_is_human, ":other"),
        (agent_get_slot, ":o_idx", ":other", slot_agent_tulga_wp_idx),
-       (is_between, ":o_idx", 9, 11),  # 1-based slot_wp 9..10 == idx 8..9
+       (is_between, ":o_idx", 10, 12),  # 1-based slot_wp 10..11 == idx 9..10
        (agent_get_slot, ":o_br", ":other", slot_agent_tulga_branch),
        (try_begin),
          (eq, ":o_br", 1),
@@ -52990,7 +53015,7 @@ scripts = [
   # ----------------------------------------------------------------------------
   # script_tulga_town10_init_single_attacker
   # 幂等初始化单个进攻方非玩家士兵：仅当 slot_agent_tulga_wp_idx == 0 时执行。
-  # 1-based 编码：0=未初始化, 1..11=有效目标节点 (idx=val-1), -1=已登崖顶移交自由AI, -2=5人实验暂停态。
+  # 1-based 编码：0=未初始化, 1..17=有效目标节点 (idx=val-1), -1=已登主堡移交自由AI冲锋, -2=实验暂停态。
   # Output: reg0 = 1 表示本次完成了初始化
   # ----------------------------------------------------------------------------
   ("tulga_town10_init_single_attacker",
@@ -53007,15 +53032,16 @@ scripts = [
        (set_fixed_point_multiplier, 100),
        (try_begin),
          (gt, "$g_tulga_probe_mode", 0),
-         # 5 人隔离实验激活期间，新刷出的增援暂挂为 -2 原地待命，避免干扰实验样本
+         # 隔离实验激活期间，新刷出的增援暂挂为 -2 原地待命，避免干扰实验样本
          (agent_set_slot, ":agent_no", slot_agent_tulga_wp_idx, -2),
          (agent_get_position, pos41, ":agent_no"),
          (agent_set_scripted_destination, ":agent_no", pos41, 1, 0),
        (else_try),
          (try_begin),
            (eq, TULGA_RELOCATE_ATTACKERS_TO_TIPI_CAMP, 1),
-           (store_random_in_range, ":rx", 24600, 25200),
-           (store_random_in_range, ":ry", 6100,  6700),
+           # 宽阔开阔集结平地 (15m x 9m，避开帐篷与看台)，支持 100+ 攻城大军无挤压出生
+           (store_random_in_range, ":rx", 24000, 25500),
+           (store_random_in_range, ":ry", 5800,  6700),
            (init_position, pos41),
            (position_set_x, pos41, ":rx"),
            (position_set_y, pos41, ":ry"),
@@ -53033,7 +53059,14 @@ scripts = [
          (agent_set_slot, ":agent_no", slot_agent_tulga_last_y_cm, ":ay"),
 
          (call_script, "script_tulga_town10_get_waypoint_pos", 0, 1),
-         (agent_set_scripted_destination, ":agent_no", pos40, reg0, 0),
+         (store_mod, ":col", ":agent_no", 5),
+         (val_sub, ":col", 2),
+         (val_mul, ":col", 110),
+         (position_get_x, ":jx", pos40),
+         (val_add, ":jx", ":col"),
+         (position_set_x, pos40, ":jx"),
+         (position_set_z_to_ground_level, pos40),
+         (agent_set_scripted_destination, ":agent_no", pos40, 1, 0),
          (agent_force_rethink, ":agent_no"),
          (assign, reg0, 1),
        (try_end),
@@ -53082,7 +53115,7 @@ scripts = [
        (try_end),
 
        (assign, reg0, ":deployed_cnt"),
-       (display_message, "@【图尔加碰撞一致性导航 v3】已部署 {reg0} 名进攻方走零穿障南渡口+沙龙立体网（按 F8 切单兵/5人无敌实验）。", 0xFF44FFFF),
+       (display_message, "@【图尔加立体攻城导航 v4】已部署 {reg0} 名进攻方走扩宽沙龙+10m攻城梯+山顶高桥直攻主堡（按 F8 切停火探针）。", 0xFF44FFFF),
      (try_end),
    ]),
 
@@ -53115,12 +53148,12 @@ scripts = [
 
   # ----------------------------------------------------------------------------
   # script_tulga_town10_siege_pathfinding_tick
-  # Tulga Navigation Architecture v2 目标驱动控制器（每 1.0 秒运行一次）：
-  #   1. 目标未变时绝不每秒重复下发 destination：通过 agent_get_scripted_destination 差量核对，
-  #      仅在目标区切换、目标漂移 (>80cm / 室外 >280cm) 或确认真停滞时下发一次，零打断引擎 A*。
-  #   2. 严禁无条件跳点（彻底移除 stalls>=8 跳过节点），必须真实抵达区域且满足楼层 Z 高差。
-  #   3. 同层 (|az-fz|<=220cm) + 胸口视线 (LOS) 战斗感知，隔墙/隔层敌人不清零停滞计数。
-  #   4. 2F 外阳台段 (idx 7) 若前端遇堵允许动态改选 A/B 另一翼通道。
+  # Tulga Navigation Architecture v4 目标驱动+百人限流控制器（每 1.0 秒运行一次）：
+  #   1. 沙龙门洞流量闸口：每 tick 先统计正在沙龙内部 (slot 5..9 == idx 4..8) 的活兵数，
+  #      超过 12 人时其余士兵在门前宽街 (OBJ_1a) 展开集结待命，严防上百人堵死门洞。
+  #   2. 目标未变时绝不重复下发 destination：通过 agent_get_scripted_destination 差量核对。
+  #   3. 10m 攻城梯增设中段引导 (OBJ_6b) + 跨越山顶高桥 (OBJ_8->OBJ_9->OBJ_10) 直入主堡。
+  #   4. 抵达 OBJ_10 (主堡核心突破口) 后解除 scripted mode，立即继承底层 mordr_charge 全面冲锋！
   # ----------------------------------------------------------------------------
   ("tulga_town10_siege_pathfinding_tick",
    [
@@ -53134,6 +53167,17 @@ scripts = [
        (try_begin),
          (le, ":atk_team_1", 0),
          (assign, ":atk_team_1", 1),
+       (try_end),
+
+       # O(N) 预统计当前在沙龙 1F~2F 室内通道内 (slot_wp 5..9 == idx 4..8) 的进攻方人数，用于门洞限流
+       (assign, ":in_saloon", 0),
+       (try_for_agents, ":cnt_ag"),
+         (agent_is_active, ":cnt_ag"),
+         (agent_is_alive, ":cnt_ag"),
+         (agent_is_human, ":cnt_ag"),
+         (agent_get_slot, ":c_wp", ":cnt_ag", slot_agent_tulga_wp_idx),
+         (is_between, ":c_wp", 5, 10),  # slot 5..9 == idx 4..8 (porch -> 2F balcony hub)
+         (val_add, ":in_saloon", 1),
        (try_end),
 
        (try_for_agents, ":agent_no"),
@@ -53150,13 +53194,13 @@ scripts = [
            (eq, ":slot_wp", 0),
            (call_script, "script_tulga_town10_init_single_attacker", ":agent_no"),
          (else_try),
-           (ge, ":slot_wp", 1),  # 仅处理 1..11 (-1=已交自由AI, -2=5人实验暂停)
-           (store_sub, ":idx", ":slot_wp", 1),  # 0..10
+           (ge, ":slot_wp", 1),  # 仅处理 1..17 (-1=已入主堡自由冲锋, -2=实验暂停)
+           (store_sub, ":idx", ":slot_wp", 1),  # 0..16
 
            (agent_get_slot, ":tulga_lane", ":agent_no", slot_agent_tulga_branch),
            (try_begin),
              (eq, ":tulga_lane", 0),
-             (ge, ":idx", 8),
+             (ge, ":idx", 9),
              (call_script, "script_tulga_town10_assign_saloon_branch", ":agent_no"),
              (assign, ":tulga_lane", reg0),
            (try_end),
@@ -53176,23 +53220,36 @@ scripts = [
 
            (assign, ":max_dz", 180),
            (try_begin),
-             (eq, ":idx", 11),
-             (assign, ":max_dz", 220),
+             (ge, ":idx", 13),
+             (assign, ":max_dz", 260),
            (try_end),
 
            (assign, ":advanced", 0),
+           (assign, ":gate_hold", 0),
            (try_begin),
              (le, ":dist_cm", ":radius_cm"),
              (this_or_next|eq, ":auto_z", 1),
              (le, ":dz", ":max_dz"),
-             (val_add, ":idx", 1),
-             (assign, ":advanced", 1),
-             (agent_set_slot, ":agent_no", slot_agent_tulga_stall_ticks, 0),
-             # 离开 2F 前阳台枢纽 (idx 7 -> 8) 时执行 A/B 动态负载均衡分流
+             # 沙龙前街集结闸口 (idx 3 -> 4)：室内同时上限 12 人，满员时在宽街排队掩护，防止百人挤死门洞
              (try_begin),
-               (eq, ":idx", 8),
-               (call_script, "script_tulga_town10_assign_saloon_branch", ":agent_no"),
-               (assign, ":tulga_lane", reg0),
+               (eq, ":idx", 3),
+               (ge, ":in_saloon", 12),
+               (assign, ":gate_hold", 1),
+               (agent_set_slot, ":agent_no", slot_agent_tulga_stall_ticks, 0),
+             (else_try),
+               (try_begin),
+                 (eq, ":idx", 3),
+                 (val_add, ":in_saloon", 1),
+               (try_end),
+               (val_add, ":idx", 1),
+               (assign, ":advanced", 1),
+               (agent_set_slot, ":agent_no", slot_agent_tulga_stall_ticks, 0),
+               # 离开 2F 前阳台枢纽 (idx 8 -> 9) 时执行 A/B 动态负载均衡分流
+               (try_begin),
+                 (eq, ":idx", 9),
+                 (call_script, "script_tulga_town10_assign_saloon_branch", ":agent_no"),
+                 (assign, ":tulga_lane", reg0),
+               (try_end),
              (try_end),
            (try_end),
 
@@ -53201,6 +53258,7 @@ scripts = [
            (assign, ":jitter_reissue", 0),
            (try_begin),
              (eq, ":advanced", 0),
+             (eq, ":gate_hold", 0),
              (position_get_x, ":ax", pos41),
              (position_get_y, ":ay", pos41),
              (agent_get_slot, ":lx", ":agent_no", slot_agent_tulga_last_x_cm),
@@ -53256,9 +53314,9 @@ scripts = [
                    (agent_set_slot, ":agent_no", slot_agent_tulga_stall_ticks, 0),
                  (else_try),
                    (eq, ":stalls", 4),
-                   # 若在 2F 前阳台刚分流段遇堵 (idx==8 且仍在南侧 Y<110m)，动态改选另一翼
+                   # 若在 2F 前阳台刚分流段遇堵 (idx==9 且仍在南侧 Y<110m)，动态改选另一翼
                    (try_begin),
-                     (eq, ":idx", 8),
+                     (eq, ":idx", 9),
                      (lt, ":ay", 11000),
                      (try_begin),
                        (eq, ":tulga_lane", 1),
@@ -53287,7 +53345,7 @@ scripts = [
                (eq, ":need_issue", 0),
                (agent_get_scripted_destination, pos45, ":agent_no"),
                (get_distance_between_positions, ":dest_err", pos45, pos40),
-               (assign, ":err_thresh", 280),
+               (assign, ":err_thresh", 320),
                (try_begin),
                  (eq, ":narrow_3d", 1),
                  (assign, ":err_thresh", 90),
@@ -53297,9 +53355,9 @@ scripts = [
              (try_end),
            (try_end),
 
-           # --- 更新 1-based 槽位或抵达崖顶 OBJ_7 后移交原生自由 AI 冲锋要塞 ---
+           # --- 更新 1-based 槽位或抵达主堡突破口 OBJ_10 后解除 scripted 继承 mordr_charge ---
            (try_begin),
-             (gt, ":idx", 11),
+             (gt, ":idx", 16),
              (agent_set_slot, ":agent_no", slot_agent_tulga_wp_idx, -1),
              (agent_clear_scripted_mode, ":agent_no"),
              (agent_ai_set_always_attack_in_melee, ":agent_no", 1),
@@ -53321,22 +53379,26 @@ scripts = [
                    (store_random_in_range, ":ox", -20, 21),
                    (store_random_in_range, ":oy", -20, 21),
                  (else_try),
-                   (store_random_in_range, ":ox", -60, 61),
-                   (store_random_in_range, ":oy", -60, 61),
+                   (store_random_in_range, ":ox", -80, 81),
+                   (store_random_in_range, ":oy", -80, 81),
                  (try_end),
                  (val_add, ":jx", ":ox"),
                  (val_add, ":jy", ":oy"),
                  (position_set_x, pos40, ":jx"),
                  (position_set_y, pos40, ":jy"),
                (else_try),
-                 # 室外开阔渡口/大道按 agent_no 错开横向列距 (±200cm)，避免排成单列长龙
+                 # 室外开阔渡口/大道/前街集结区按 agent_no 错开横向列距，避免百人排成单列长龙
                  (eq, ":re_narrow_3d", 0),
                  (store_mod, ":col", ":agent_no", 5),
                  (val_sub, ":col", 2),
-                 (val_mul, ":col", 90),
+                 (val_mul, ":col", 110),
                  (position_get_x, ":jx", pos40),
                  (val_add, ":jx", ":col"),
                  (position_set_x, pos40, ":jx"),
+                 (try_begin),
+                   (eq, ":re_auto_z", 1),
+                   (position_set_z_to_ground_level, pos40),
+                 (try_end),
                (try_end),
                (agent_set_scripted_destination, ":agent_no", pos40, ":re_auto_z", 0),
              (try_end),
@@ -53349,10 +53411,10 @@ scripts = [
   # ----------------------------------------------------------------------------
   # script_tulga_town10_toggle_probe_5
   # F8 热键 — 实验 A（单兵无敌人/无拥堵纯净寻路）& 5 人并发验证开关：
-  #   Mode 1: 单兵沙龙上楼纯净测试（1名士兵从沙龙门前走 OBJ_2->崖顶，双方暂时停火零干扰）
-  #   Mode 2: 单兵全图净空走廊测试（1名士兵从 N01 走南渡口->东主街->沙龙->崖顶，停火零干扰）
-  #   Mode 3: 5人沙龙上楼并发测试（停火零干扰，对比单兵 vs 拥堵）
-  #   Mode 0: 关闭实验，恢复敌对交战与全军正常攻城
+  #   Mode 1: 单兵沙龙上楼+过桥直攻主堡测试（1名士兵从沙龙门廊走 OBJ_2->10m梯->高桥->主堡，全4组停火）
+  #   Mode 2: 单兵全图净空走廊测试（1名士兵从 N01 走南渡口->东主街->沙龙->高桥->主堡，全4组停火）
+  #   Mode 3: 5人沙龙上楼并发测试（全4组停火，对比单兵与小队并发）
+  #   Mode 0: 关闭实验，恢复全4组敌对交战与全军正常攻城
   # ----------------------------------------------------------------------------
   ("tulga_town10_toggle_probe_5",
    [
@@ -53375,9 +53437,11 @@ scripts = [
 
        (try_begin),
          (eq, "$g_tulga_probe_mode", 0),
-         # 恢复攻守双方正常敌对关系与全军推进
-         (team_set_relation, 0, 1, -1),
-         (team_set_relation, 1, 0, -1),
+         # 恢复全部 4 组攻守队 (0/2 vs 1/3) 正常敌对关系与全军推进
+         (team_set_relation, 0, 1, -1), (team_set_relation, 1, 0, -1),
+         (team_set_relation, 0, 3, -1), (team_set_relation, 3, 0, -1),
+         (team_set_relation, 2, 1, -1), (team_set_relation, 1, 2, -1),
+         (team_set_relation, 2, 3, -1), (team_set_relation, 3, 2, -1),
          (try_for_agents, ":ag"),
            (agent_is_active, ":ag"),
            (agent_is_alive, ":ag"),
@@ -53393,11 +53457,13 @@ scripts = [
            (agent_set_scripted_destination, ":ag", pos40, reg0, 0),
            (agent_force_rethink, ":ag"),
          (try_end),
-         (display_message, "@【F8 实验已关闭】已恢复攻守交战与全军目标图推进。", 0xFF88FF88),
+         (display_message, "@【F8 实验已关闭】已恢复全4组攻守交战与全军目标图推进。", 0xFF88FF88),
        (else_try),
-         # 隔离实验期间双方暂时中立停火，100% 排除战斗/火力干扰，纯测静态 AI Mesh 寻路！
-         (team_set_relation, 0, 1, 0),
-         (team_set_relation, 1, 0, 0),
+         # 隔离实验期间全部 4 组攻守队 (0/2 vs 1/3) 暂时中立停火，100% 排除战斗/火力干扰！
+         (team_set_relation, 0, 1, 0), (team_set_relation, 1, 0, 0),
+         (team_set_relation, 0, 3, 0), (team_set_relation, 3, 0, 0),
+         (team_set_relation, 2, 1, 0), (team_set_relation, 1, 2, 0),
+         (team_set_relation, 2, 3, 0), (team_set_relation, 3, 2, 0),
          (store_mission_timer_a, "$g_tulga_probe_start_t"),
          (assign, "$g_tulga_probe_ag_1", -1),
          (assign, "$g_tulga_probe_ag_2", -1),
@@ -53406,9 +53472,9 @@ scripts = [
          (assign, "$g_tulga_probe_ag_5", -1),
          (assign, ":picked", 0),
          (assign, ":target_cnt", 1),
-         (assign, ":start_idx", 4),   # Mode 1/3: OBJ_2 沙龙 1F 大厅
-         (assign, ":spawn_x", 17309),
-         (assign, ":spawn_y", 10550),
+         (assign, ":start_idx", 5),   # Mode 1/3: OBJ_2 沙龙 1F 大厅
+         (assign, ":spawn_x", 17269),
+         (assign, ":spawn_y", 10552),
          (try_begin),
            (eq, "$g_tulga_probe_mode", 2),
            (assign, ":target_cnt", 1),
@@ -53418,8 +53484,8 @@ scripts = [
          (else_try),
            (eq, "$g_tulga_probe_mode", 3),
            (assign, ":target_cnt", 5),
-           (assign, ":start_idx", 4),
-           (assign, ":spawn_x", 17309),
+           (assign, ":start_idx", 5),
+           (assign, ":spawn_x", 17269),
            (assign, ":spawn_y", 10500),
          (try_end),
          (store_add, ":start_slot", ":start_idx", 1),

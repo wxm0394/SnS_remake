@@ -483,16 +483,34 @@ def build_goldrush_siege_scenes(spr_ids):
     clean, s_itm, s_fl = remap_and_clean_objs(
         objs, spr_ids, strip_items=True, strip_flora=False, max_flora_id=60
     )
-    # Strip existing EPs/passages and the single woodchair obstructing Saloon 2F East front balcony
+    # Strip existing EPs/passages and siege-choking decorative clutter directly blocking
+    # Saloon 1F porch/doorway approach & 2F East front balcony:
+    #   - 2F East balcony woodchair at (177.95, 105.78, 9.98)
+    #   - Stacked porch crates spr_box_a at (173.99, 103.20, 6.89) & (174.14, 102.97, 5.75)
+    #   - Doorway suitcase spr_suitcase at (174.81, 107.32, 5.74)
+    #   - Main St -> Saloon porch approach horse racks at (178.11, 97.90) & (178.93, 99.63)
     base_objs = []
+    stripped_clutter = 0
     for o in clean:
         if o[0] in (1, 5):
             continue
-        if o[0] == 0 and o[3] == "spr_woodchair":
+        if o[0] == 0:
             ox, oy, oz = struct.unpack_from("<fff", o[2], 40)
-            if abs(ox - 177.95) < 1.0 and abs(oy - 105.78) < 1.0 and abs(oz - 9.98) < 1.0:
+            sn = o[3]
+            if sn == "spr_woodchair" and abs(ox - 177.95) < 1.0 and abs(oy - 105.78) < 1.0 and abs(oz - 9.98) < 1.0:
+                stripped_clutter += 1
+                continue
+            if sn == "spr_box_a" and 173.0 <= ox <= 175.0 and 102.0 <= oy <= 104.2 and oz < 8.0:
+                stripped_clutter += 1
+                continue
+            if sn == "spr_suitcase" and abs(ox - 174.81) < 1.0 and abs(oy - 107.32) < 1.0 and oz < 7.5:
+                stripped_clutter += 1
+                continue
+            if sn == "spr_city_horse_rack_a" and 177.0 <= ox <= 180.0 and 97.0 <= oy <= 101.0:
+                stripped_clutter += 1
                 continue
         base_objs.append(o)
+    print(f"  [Tulga Siege Cleanup] Stripped {stripped_clutter} entrance/balcony bottleneck clutter props")
 
     # Rebuild siege AI mesh v3 (Full-Scene Collision-Aware AI Mesh Builder):
     #   - Parses 98/99 real `bo_*` collision bodies from Resource/ + CommonRes/

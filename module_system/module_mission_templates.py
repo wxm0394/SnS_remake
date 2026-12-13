@@ -10500,11 +10500,14 @@ mission_templates = [
          (set_show_messages, 0),
          (store_current_scene, ":cb_scn"),
          (try_begin),
-           # Tulga Gold Rush siege uses its own Objective Graph controller at t=0.35s;
-           # skip global mordr_charge so native charge orders never compete with scripted navigation.
+           # Tulga Gold Rush siege sets underlying mordr_charge at t=0.2s BEFORE our t=0.35s
+           # Objective Graph scripted deploy takes over; thus navigating agents follow scripted
+           # objectives cleanly, and immediately inherit mordr_charge upon clearing scripted mode
+           # at the hilltop fort breach (OBJ_10) instead of freezing on mordr_stand_ground!
            (this_or_next|eq, ":cb_scn", "scn_town_10_walls"),
            (eq, ":cb_scn", "scn_qb_narra_goldrush_siege"),
-           (team_give_order, 1, grc_everyone, mordr_stand_ground),
+           (team_give_order, 1, grc_everyone, mordr_charge),
+           (team_give_order, 3, grc_everyone, mordr_charge),
          (else_try),
            # No belfry in scene (Ladder / Breach siege maps): Attackers charge immediately
            (eq, "$last_belfry_object_pos", slot_scene_belfry_props_begin),
@@ -10772,11 +10775,14 @@ mission_templates = [
          (set_show_messages, 0),
          (store_current_scene, ":cb_scn"),
          (try_begin),
-           # Tulga Gold Rush siege uses its own Objective Graph controller at t=0.35s;
-           # skip global mordr_charge so native charge orders never compete with scripted navigation.
+           # Tulga Gold Rush siege sets underlying mordr_charge at t=0.2s BEFORE our t=0.35s
+           # Objective Graph scripted deploy takes over; thus navigating agents follow scripted
+           # objectives cleanly, and immediately inherit mordr_charge upon clearing scripted mode
+           # at the hilltop fort breach (OBJ_10) instead of freezing on mordr_stand_ground!
            (this_or_next|eq, ":cb_scn", "scn_town_10_walls"),
            (eq, ":cb_scn", "scn_qb_narra_goldrush_siege"),
-           (team_give_order, 1, grc_everyone, mordr_stand_ground),
+           (team_give_order, 1, grc_everyone, mordr_charge),
+           (team_give_order, 3, grc_everyone, mordr_charge),
          (else_try),
            # No belfry in scene (Ladder / Breach siege maps): Attackers charge immediately
            (eq, "$last_belfry_object_pos", slot_scene_belfry_props_begin),

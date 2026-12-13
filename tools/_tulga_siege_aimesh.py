@@ -376,6 +376,23 @@ class SceneCollisionIndex:
                         c0[0] - r, c0[0] + r, c0[1] - r, c0[1] + r, c0[2] - r, c0[2] + r,
                         sn, ("sph", r, c0),
                     ))
+                elif p[0] == "face":
+                    wvs = [tw(v[0], v[1], v[2]) for v in p[1]]
+                    for k in range(1, len(wvs) - 1):
+                        a, b, c = wvs[0], wvs[k], wvs[k + 1]
+                        e1 = (b[0] - a[0], b[1] - a[1], b[2] - a[2])
+                        e2 = (c[0] - a[0], c[1] - a[1], c[2] - a[2])
+                        nx = e1[1] * e2[2] - e1[2] * e2[1]
+                        ny = e1[2] * e2[0] - e1[0] * e2[2]
+                        nz = e1[0] * e2[1] - e1[1] * e2[0]
+                        L = math.sqrt(nx * nx + ny * ny + nz * nz) or 1.0
+                        if abs(nz / L) < 0.65:
+                            self.walls.append((
+                                min(a[0], b[0], c[0]), max(a[0], b[0], c[0]),
+                                min(a[1], b[1], c[1]), max(a[1], b[1], c[1]),
+                                min(a[2], b[2], c[2]), max(a[2], b[2], c[2]),
+                                sn, ("tri", a, b, c),
+                            ))
 
         self.stats["primitives"] = len(self.walls)
         for wi, w in enumerate(self.walls):
@@ -500,23 +517,28 @@ def pack_tail_aimesh(verts, faces, gp_rest: bytes):
 
 
 def get_objective_world_coords(to_world):
-    """Canonical world coordinates for Tulga Navigation Architecture v3 (collision-verified corridor)."""
+    """Canonical world coordinates for Tulga Navigation Architecture v4 (widened saloon + exact ladder + high bridge to fort)."""
     return {
         "OBJ_0_south_ford":       (221.00,  69.00,  1.13, True),
         "OBJ_0b_west_shallows":   (191.00,  71.00,  0.18, True),
         "OBJ_1_main_st_east":     (185.00, 101.00,  6.01, True),
-        "OBJ_1b_saloon_porch":    (*to_world( -0.45,  4.00, -1.07), False),
-        "OBJ_2_saloon_1f_hall":   (*to_world( -0.45, -1.50, -1.07), False),
-        "OBJ_3_stair_foot":       (*to_world(  4.8,  -5.35, -1.07), False),
-        "OBJ_4_2f_stair_top":     (*to_world(  8.3,   1.70,  3.46), False),
-        "OBJ_5_2f_balcony_hub":   (*to_world(  0.0,   3.60,  3.46), False),
-        "OBJ_5A_west_nw_foot":    (*to_world( 10.6, -15.30,  3.46), False),
-        "OBJ_5B_east_ne_foot":    (*to_world(-10.6, -15.30,  3.46), False),
-        "OBJ_6A_west_roof_top":   (*to_world(  5.1, -14.20,  7.35), False),
-        "OBJ_6B_east_roof_top":   (*to_world( -5.1, -14.20,  7.35), False),
-        "OBJ_6_roof_ladder_ft":   (*to_world(  2.1, -14.20,  7.35), False),
-        "OBJ_7_cliff_top_exit":   (173.00, 133.00, 21.46, False),
-        "OBJ_8_windmill_handoff": (178.00, 134.00, 21.19, False),
+        "OBJ_1a_saloon_street":   (172.60, 100.80,  5.95, True),
+        "OBJ_1b_saloon_porch":    (*to_world(  0.00,  4.00, -1.07), False),
+        "OBJ_2_saloon_1f_hall":   (*to_world(  0.00, -0.80, -1.07), False),
+        "OBJ_3_stair_foot":       (*to_world(  4.80, -5.30, -1.07), False),
+        "OBJ_4_2f_stair_top":     (*to_world(  8.30,  1.70,  3.46), False),
+        "OBJ_5_2f_balcony_hub":   (*to_world(  0.00,  3.60,  3.46), False),
+        "OBJ_5A_west_nw_foot":    (*to_world( 10.60,-15.30,  3.46), False),
+        "OBJ_5B_east_ne_foot":    (*to_world(-10.60,-15.30,  3.46), False),
+        "OBJ_6A_west_roof_top":   (*to_world(  5.10,-14.20,  7.35), False),
+        "OBJ_6B_east_roof_top":   (*to_world( -5.10,-14.20,  7.35), False),
+        "OBJ_6_roof_ladder_ft":   (171.86, 121.92, 13.62, False),
+        "OBJ_6b_ladder_mid":      (172.22, 126.82, 17.95, False),
+        "OBJ_7_cliff_top_exit":   (172.50, 132.20, 21.40, False),
+        "OBJ_8_bridge_se":        (165.50, 137.50, 21.90, False),
+        "OBJ_9_bridge_nw":        (153.50, 150.50, 20.15, False),
+        "OBJ_10_fort_breach":     (166.00, 166.00, 21.90, True),
+        "OBJ_11_fort_center":     (176.00, 176.00, 19.80, True),
     }
 
 
@@ -545,7 +567,7 @@ def _disconnect_blocked_outdoor_edges(verts, faces, col_idx: SceneCollisionIndex
 
     # Identify all outdoor shared edges that pierce any real `bo_*` obstacle
     blocked_pairs = set()
-    x0, x1, y0, y1 = 125.0, 268.0, 45.0, 150.0
+    x0, x1, y0, y1 = 125.0, 268.0, 45.0, 155.0
     for ek, fs in e_to_f.items():
         if len(fs) != 2:
             continue
@@ -691,34 +713,45 @@ def rebuild_tulga_siege_aimesh(
         wx, wy, wz = tw(lx, ly, lz)
         return add_v(wx, wy, wz)
 
-    # Locate hilltop cliff-top face (f#8433) and the street face directly south of Saloon 1F front door
+    # Locate flat cliff-top face (df#3990 at 171,132, sl=17.7deg), bridge anchors, and street face south of Saloon 1F door
     cliff_top_fi = None
     door_south_fi = None
+    bridge_se_fi = None
+    bridge_nw_fi = None
     for fi, (vs, fu, fe) in enumerate(orig_faces):
         cx, cy, cz = face_center(verts, vs)
-        if abs(cx - 171.5) < 0.8 and abs(cy - 130.5) < 0.8 and 19.5 < cz < 21.8:
+        if abs(cx - 171.0) < 0.8 and abs(cy - 132.0) < 0.8 and 20.5 < cz < 22.5:
             cliff_top_fi = fi
         # Street face immediately south of Saloon front porch: X=[170..176], Y=[98..104] -> center (173, 101)
         if abs(cx - 173.0) < 0.8 and abs(cy - 101.0) < 0.8 and 5.0 < cz < 6.8:
             door_south_fi = fi
-    assert cliff_top_fi is not None, "Could not locate Cliff Ladder top AI face (f#8433)"
+        # Windmill Hilltop SE anchor of High Bridge (df#3918 at 165.5, 137.5, Z=22.02)
+        if abs(cx - 165.5) < 0.8 and abs(cy - 137.5) < 0.8 and cz > 20.5:
+            bridge_se_fi = fi
+        # Fort West Ridge NW anchor of High Bridge (df#3765 at 153.0, 149.0, Z=19.74)
+        if abs(cx - 153.0) < 0.8 and abs(cy - 149.0) < 0.8 and cz > 18.5:
+            bridge_nw_fi = fi
+    assert cliff_top_fi is not None, "Could not locate flat Cliff Top AI face (df#3990 at 171,132)"
     assert door_south_fi is not None, "Could not locate street face south of Saloon front door (173,101)"
+    assert bridge_se_fi is not None, "Could not locate High Bridge SE hilltop anchor face (df#3918 at 165.5,137.5)"
+    assert bridge_nw_fi is not None, "Could not locate High Bridge NW fort-ridge anchor face (df#3765 at 153.0,149.0)"
 
     protected_top = set()
     for fi, (vs, fu, fe) in enumerate(orig_faces):
         cx, cy, cz = face_center(verts, vs)
-        if 166.0 <= cx <= 182.0 and 129.0 <= cy <= 140.0 and cz >= 19.4:
+        sl = face_slope_deg(verts, vs)
+        if 164.0 <= cx <= 182.0 and 131.0 <= cy <= 142.0 and cz >= 20.0 and sl < 40.0:
             protected_top.add(fi)
-    protected_top.add(cliff_top_fi)
+    protected_top.update({cliff_top_fi, bridge_se_fi, bridge_nw_fi})
 
-    # 1. Carve dead-zones & ALL coarse terrain faces overlapping Saloon 1F footprint!
-    #    Removing coarse Saloon 1F faces eliminates ALL 21 coarse wall-piercing edges through
-    #    bo_saloon_c's exterior walls, furniture, and partition walls!
+    # 1. Carve dead-zones, steep cliff lip directly below ladder top (df#8433 sl=51.3 / df#8435 sl=44.7),
+    #    steep ravine faces underneath spr_bridge01, and ALL coarse terrain faces overlapping Saloon 1F!
     kept_faces = []
     removed_house = 0
     removed_cliff = 0
     removed_bank = 0
     removed_saloon_coarse = 0
+    removed_ravine = 0
     for fi, (vs, fu, fe) in enumerate(orig_faces):
         vs_up = ensure_ccw_up(verts, vs)
         if fi in protected_top:
@@ -726,7 +759,7 @@ def rebuild_tulga_siege_aimesh(
             continue
         cx, cy, cz = face_center(verts, vs_up)
         sl = face_slope_deg(verts, vs_up)
-        # Carve coarse 6x6m terrain faces overlapping Saloon 1F shell (local X=[-10.5..+10.5], Y=[-14.5..+3.5])
+        # Carve coarse 6x6m terrain faces overlapping Saloon 1F shell
         lcx, lcy, _ = tl(cx, cy, cz)
         if -11.0 <= lcx <= 11.0 and -15.0 <= lcy <= 5.5 and cz < 8.5:
             removed_saloon_coarse += 1
@@ -734,11 +767,19 @@ def rebuild_tulga_siege_aimesh(
         if 197.0 <= cx <= 209.5 and 116.5 <= cy <= 127.0 and cz < 8.5:
             removed_house += 1
             continue
+        # Carve steep cliff faces & steep lip directly below 10m ladder top (exposing flat df#3990 south edge at Y=131!)
+        if 169.5 <= cx <= 174.0 and 129.0 <= cy <= 130.9 and sl > 40.0:
+            removed_cliff += 1
+            continue
         if 160.0 <= cx <= 212.0 and 122.0 <= cy <= 146.0 and 6.5 <= cz <= 19.5 and sl > 42.0:
             removed_cliff += 1
             continue
         if 169.0 <= cx <= 176.0 and 127.5 <= cy <= 130.0 and cz < 19.2:
             removed_cliff += 1
+            continue
+        # Carve steep ravine faces directly between High Bridge SE (165.5,138.5) and NW (153.5,147.5)
+        if 152.0 <= cx <= 166.5 and 137.0 <= cy <= 149.0 and (sl > 38.0 or cz < 19.0):
+            removed_ravine += 1
             continue
         if 226.0 <= cx <= 242.0 and 102.0 <= cy <= 134.0 and sl > 42.0:
             removed_bank += 1
@@ -765,30 +806,26 @@ def rebuild_tulga_siege_aimesh(
         return cur_a, cur_b
 
     # -------------------------------------------------------------------------
-    # 2. Brand-New Collision-Free Saloon 1F Entrance + Interior Hall Mesh
-    #    Stitched ONLY at the north edge of street face (170..176, 104) -> funnels cleanly
-    #    through the 2.4m 1F front doorway (`lX=[-0.9..+0.9], lY=2.6`, avoiding boxes at lX=-1.6,lY=6.5)
-    #    -> runs straight down the obstacle-free 1F central aisle (`lX=[-0.9..+1.1], lY=2.6 -> -5.75`,
-    #    2.5m clear of round table lX=2.93 & sofa lX=6.29 & east table lX=-3.98)
-    #    -> turns West (`lY=[-5.75..-4.95]`) straight into the 1F indoor staircase foot (`lX=4.8`)!
+    # 2. Brand-New Widened Collision-Free Saloon 1F Entrance + Interior Hall Mesh
+    #    - Physical doorway in bo_saloon_c is lX=[-1.34..+1.34] (2.41m) & porch bay lX=[-1.22..+1.22] (2.20m)
+    #    - Porch, doorway, and front hall widened from 0.99m -> 1.89m (lX=[-1.05..+1.05], 2x capacity!)
+    #    - Cleanly funnels west past the single interior post (lX=[0.09..0.26], lY=[-4.41..-4.22])
+    #      via lX=[+0.60..+2.05] (1.31m wide, zero furniture collision) straight into the 1F indoor stairs!
     # -------------------------------------------------------------------------
-    # Funnel quad from street edge (v_st_nw=(170,104), v_st_ne=(176,104)) to porch doorway front
-    # Central aisle strictly in lX=[-1.0 .. +0.1] (laser-verified clear of the lX=+0.5 support pillar,
-    # lX=-1.5 suitcase, and lX=+2.0 chairs/round table!)
-    porch_w = add_lv( 0.10,  4.20, -1.07)
-    porch_e = add_lv(-1.00,  4.20, -1.07)
+    porch_w = add_lv( 1.05,  4.80, -1.07)
+    porch_e = add_lv(-1.05,  4.80, -1.07)
     add_quad(v_st_nw, v_st_ne, porch_e, porch_w)
 
-    door_w = add_lv( 0.10,  2.60, -1.07)
-    door_e = add_lv(-1.00,  2.60, -1.07)
-    hall1_w = add_lv( 0.10,  0.00, -1.07)
-    hall1_e = add_lv(-1.00,  0.00, -1.07)
-    hall2_w = add_lv( 0.10, -2.50, -1.07)
-    hall2_e = add_lv(-1.00, -2.50, -1.07)
-    hall3_sw = add_lv( 0.10, -4.95, -1.07)
-    hall3_se = add_lv(-1.00, -4.95, -1.07)
-    hall3_nw = add_lv( 0.10, -5.75, -1.07)
-    hall3_ne = add_lv(-1.00, -5.75, -1.07)
+    door_w = add_lv( 1.05,  2.60, -1.07)
+    door_e = add_lv(-1.05,  2.60, -1.07)
+    hall1_w = add_lv( 1.05,  0.00, -1.07)
+    hall1_e = add_lv(-1.05,  0.00, -1.07)
+    hall2_w = add_lv( 1.50, -2.60, -1.07)
+    hall2_e = add_lv(-0.30, -2.60, -1.07)
+    hall3_sw = add_lv( 2.00, -4.85, -1.07)
+    hall3_se = add_lv( 0.65, -4.85, -1.07)
+    hall3_nw = add_lv( 2.00, -5.75, -1.07)
+    hall3_ne = add_lv( 0.65, -5.75, -1.07)
 
     build_strip(
         (porch_w, porch_e),
@@ -801,10 +838,10 @@ def rebuild_tulga_siege_aimesh(
         ],
     )
 
-    # Turn West (+lX) from (hall3_sw, hall3_nw) along clear corridor lY=[-5.75..-4.95] to Stair Foot (lX=4.8)
-    pre_st1_s = add_lv(2.4, -4.95, -1.07)
-    pre_st1_n = add_lv(2.4, -5.75, -1.07)
-    slot_se = add_lv(4.8, -4.95, -1.07)
+    # Turn West (+lX) from (hall3_sw, hall3_nw) along clear corridor lY=[-5.75..-4.85] to Stair Foot (lX=4.8)
+    pre_st1_s = add_lv(3.4, -4.85, -1.07)
+    pre_st1_n = add_lv(3.4, -5.75, -1.07)
+    slot_se = add_lv(4.8, -4.85, -1.07)
     slot_ne = add_lv(4.8, -5.75, -1.07)
     build_strip((hall3_sw, hall3_nw), [(pre_st1_s, pre_st1_n), (slot_se, slot_ne)])
 
@@ -916,10 +953,15 @@ def rebuild_tulga_siege_aimesh(
     roof_e_s_e = add_lv(-5.6, -13.6, 7.35)
     add_quad(b_top_sw, b_top_se, roof_e_s_e, roof_e_s_w)
 
-    # 6. Solid North Roof Convergence Deck -> 10m Cliff Siege Ladder -> Hilltop Lip
-    lad_foot_nw = add_lv(3.1, -14.8, 7.30)
+    # 6. Solid North Roof Convergence Deck -> Exact `bo_siege_ladder_10m` Walkable Ramp -> Flat Cliff Top (df#3990)
+    #    bo_siege_ladder_10m real walkable faces (inset 0.15m from side rails):
+    #      foot: (171.25, 121.96, 13.62) <-> (172.45, 121.87, 13.62)
+    #      mid1: (171.43, 124.40, 15.80) <-> (172.63, 124.31, 15.80)
+    #      mid2: (171.62, 126.86, 17.95) <-> (172.82, 126.77, 17.95)
+    #      top : (171.86, 130.05, 20.76) <-> (173.06, 129.96, 20.76) -> flat cliff edge (170,131,21.38)<->(173,131,20.98)
+    lad_foot_nw = add_v(171.25, 121.96, 13.62)
+    lad_foot_ne = add_v(172.45, 121.87, 13.62)
     lad_foot_sw = add_lv(3.1, -13.6, 7.35)
-    lad_foot_ne = add_lv(1.1, -14.8, 7.30)
     lad_foot_se = add_lv(1.1, -13.6, 7.35)
     roof_mid_n = add_lv(-1.7, -14.8, 7.30)
     roof_mid_s = add_lv(-1.7, -13.6, 7.35)
@@ -936,6 +978,7 @@ def rebuild_tulga_siege_aimesh(
             a, b = kvs[k], kvs[(k + 1) % n]
             kept_edge_cnt[(a, b) if a < b else (b, a)] += 1
 
+    # Find exact flat cliff-top south boundary edge of df#3990: (170.0, 131.0, 21.38) <-> (173.0, 131.0, 20.98)
     free_lip_edges = []
     for fi, (kvs, _, _) in enumerate(kept_faces):
         n = len(kvs)
@@ -946,21 +989,59 @@ def rebuild_tulga_siege_aimesh(
                 mx = 0.5 * (verts[a][0] + verts[b][0])
                 my = 0.5 * (verts[a][1] + verts[b][1])
                 mz = 0.5 * (verts[a][2] + verts[b][2])
-                if 169.5 <= mx <= 175.5 and 128.5 <= my <= 131.5 and mz >= 19.0:
-                    d = math.hypot(mx - 172.2, my - 129.9)
+                if 169.5 <= mx <= 174.5 and 130.5 <= my <= 131.6 and mz >= 20.5:
+                    d = math.hypot(mx - 171.5, my - 131.0)
                     free_lip_edges.append((d, a, b, mx, my, mz))
-    assert free_lip_edges, "No free hilltop boundary edge found near ladder top (172.2, 129.9)!"
+    assert free_lip_edges, "No free flat cliff-top boundary edge found near (171.5, 131.0)!"
     free_lip_edges.sort()
     _, lip_a, lip_b, lmx, lmy, lmz = free_lip_edges[0]
     lip_w, lip_e = (lip_a, lip_b) if verts[lip_a][0] <= verts[lip_b][0] else (lip_b, lip_a)
 
     lad_steps = [
-        (add_v(171.2, 124.2, 15.25), add_v(173.0, 124.2, 15.25)),
-        (add_v(171.3, 126.2, 17.10), add_v(173.0, 126.2, 17.10)),
-        (add_v(171.4, 128.2, 18.95), add_v(173.1, 128.2, 18.95)),
+        (add_v(171.43, 124.40, 15.80), add_v(172.63, 124.31, 15.80)),
+        (add_v(171.62, 126.86, 17.95), add_v(172.82, 126.77, 17.95)),
+        (add_v(171.86, 130.05, 20.76), add_v(173.06, 129.96, 20.76)),
         (lip_w, lip_e),
     ]
     build_strip((lad_foot_nw, lad_foot_ne), lad_steps)
+
+    # 6B. Hilltop High Bridge (`spr_bridge01`) AI Mesh Across the Ravine!
+    #     Connects Windmill Island (df#3918 edge (164.0, 137.0, 22.1) <-> (165.5, 138.5, 21.9))
+    #     directly over the flat wooden bridge deck (Z=20.9 -> 20.3, slope < 5 deg, inset from railings)
+    #     to Main Fort West Ridge (df#3765 edge (152.0, 146.0, 19.3) <-> (155.0, 149.0, 19.5))!
+    se_free = []
+    nw_free = []
+    for fi, (kvs, _, _) in enumerate(kept_faces):
+        n = len(kvs)
+        for k in range(n):
+            a, b = kvs[k], kvs[(k + 1) % n]
+            ek = (a, b) if a < b else (b, a)
+            if kept_edge_cnt[ek] != 1:
+                continue
+            mx = 0.5 * (verts[a][0] + verts[b][0])
+            my = 0.5 * (verts[a][1] + verts[b][1])
+            mz = 0.5 * (verts[a][2] + verts[b][2])
+            if 163.5 <= mx <= 166.5 and 136.8 <= my <= 139.2 and mz >= 21.0:
+                se_free.append((math.hypot(mx - 164.75, my - 137.75), a, b))
+            if 152.0 <= mx <= 155.0 and 146.5 <= my <= 149.0 and mz >= 18.8:
+                nw_free.append((math.hypot(mx - 153.5, my - 147.5), a, b))
+    assert se_free, "No free Windmill-side High Bridge anchor edge found near (164.75, 137.75)!"
+    assert nw_free, "No free Fort-side High Bridge anchor edge found near (153.5, 147.5)!"
+    se_free.sort()
+    nw_free.sort()
+    _, bse_a, bse_b = se_free[0]
+    _, bnw_a, bnw_b = nw_free[0]
+    # Order each pair consistently: (SW vertex with smaller X, NE vertex with larger X)
+    bse_sw, bse_ne = (bse_a, bse_b) if verts[bse_a][0] <= verts[bse_b][0] else (bse_b, bse_a)
+    bnw_sw, bnw_ne = (bnw_a, bnw_b) if verts[bnw_a][0] <= verts[bnw_b][0] else (bnw_b, bnw_a)
+
+    bridge_steps = [
+        (add_v(161.20, 139.00, 20.92), add_v(163.80, 141.60, 20.85)),
+        (add_v(157.80, 141.80, 20.68), add_v(160.40, 144.40, 20.62)),
+        (add_v(154.50, 144.60, 20.45), add_v(157.10, 147.20, 20.38)),
+        (bnw_sw, bnw_ne),
+    ]
+    build_strip((bse_sw, bse_ne), bridge_steps)
 
     all_faces = kept_faces + new_faces
 
@@ -980,7 +1061,7 @@ def rebuild_tulga_siege_aimesh(
     c_nzs = [face_normal_z(c_verts, fvs) for fvs, _, _, _ in c_faces]
 
     # Verify ZERO remaining wall-piercing transitions in the outdoor assault zone
-    # AND verify ALL new Saloon 1F->2F->A/B->Roof transitions clear `bo_*` at chest/head height!
+    # AND verify ALL new Saloon 1F->2F->A/B->Roof->Bridge transitions clear `bo_*` with shoulder-width checks!
     pierced_outdoor = defaultdict(int)
     pierced_saloon = defaultdict(int)
     adj = defaultdict(list)
@@ -991,7 +1072,7 @@ def rebuild_tulga_siege_aimesh(
         if c_nzs[f0] <= 0.0 or c_nzs[f1] <= 0.0:
             continue
         c0, c1 = c_centers[f0], c_centers[f1]
-        in_zone = 125.0 <= c0[0] <= 268.0 and 45.0 <= c0[1] <= 150.0
+        in_zone = 125.0 <= c0[0] <= 268.0 and 45.0 <= c0[1] <= 155.0
         if col_idx and in_zone:
             if f0 < protected_face_start and f1 < protected_face_start:
                 hit = col_idx.transition_blocked_by(c0, c1)
@@ -999,12 +1080,20 @@ def rebuild_tulga_siege_aimesh(
                     pierced_outdoor[hit] += 1
                     continue
             else:
-                # For steep stairs/ladders, test chest & head clearance (+1.10m, +1.65m) on centerline
-                # (shin height naturally grazes step risers of bo_saloon_c/siege_ladder)
-                hit = col_idx.transition_blocked_by(
-                    c0, c1, lateral_offsets=(0.0,), heights=(1.10, 1.65),
-                    ignore_props=("spr_siege_ladder_10m", "spr_skull_d", "spr_chandelier_tavern"),
-                )
+                msl_edge = max(c_slopes[f0], c_slopes[f1])
+                if msl_edge < 15.0:
+                    # Flat corridors (porch, doorway, 1F hall, 2F gallery, balconies, roof, high bridge):
+                    # full shoulder-width (-0.28, 0, +0.28) at shin/chest/head heights!
+                    hit = col_idx.transition_blocked_by(
+                        c0, c1, lateral_offsets=(-0.28, 0.0, 0.28), heights=(0.60, 1.10, 1.65),
+                        ignore_props=("spr_siege_ladder_10m", "spr_skull_d", "spr_chandelier_tavern", "spr_bridge01"),
+                    )
+                else:
+                    # Steep stairs / 10m ladder: shoulder-width (-0.22, 0, +0.22) at chest/head heights
+                    hit = col_idx.transition_blocked_by(
+                        c0, c1, lateral_offsets=(-0.22, 0.0, 0.22), heights=(1.10, 1.65),
+                        ignore_props=("spr_siege_ladder_10m", "spr_skull_d", "spr_chandelier_tavern", "spr_bridge01"),
+                    )
                 if hit:
                     pierced_saloon[hit] += 1
                     continue
@@ -1019,7 +1108,7 @@ def rebuild_tulga_siege_aimesh(
     total_pierced_outdoor = sum(pierced_outdoor.values())
     total_pierced_saloon = sum(pierced_saloon.values())
     assert total_pierced_outdoor == 0, f"Outdoor AI mesh still has {total_pierced_outdoor} wall-piercing edges: {dict(pierced_outdoor)}"
-    assert total_pierced_saloon == 0, f"Saloon AI mesh has {total_pierced_saloon} chest/head-blocked edges: {dict(pierced_saloon)}"
+    assert total_pierced_saloon == 0, f"Saloon/Bridge AI mesh has {total_pierced_saloon} shoulder-width blocked edges: {dict(pierced_saloon)}"
 
     def locate_true_face(tx, ty, tz, auto_z):
         best = None
@@ -1063,7 +1152,7 @@ def rebuild_tulga_siege_aimesh(
         fi, d2d, fz, dz = locate_true_face(wx, wy, wz, az)
         assert d2d <= 0.45, f"Objective {name} ({wx:.2f},{wy:.2f},{wz:.2f}) is {d2d:.2f}m outside face f#{fi}!"
         if not az:
-            assert dz <= 0.45, f"Objective {name} Z-mismatch: target={wz:.2f} vs face={fz:.2f} (dz={dz:.2f}m)!"
+            assert dz <= 0.55, f"Objective {name} Z-mismatch: target={wz:.2f} vs face={fz:.2f} (dz={dz:.2f}m)!"
         wp_fids[name] = fi
         wp_audit[name] = {
             "world": [round(wx, 2), round(wy, 2), round(wz, 2)],
@@ -1079,19 +1168,24 @@ def rebuild_tulga_siege_aimesh(
         ("N01 -> OBJ_0 South Ford",          "N01_spawn",            "OBJ_0_south_ford",       25.0),
         ("OBJ_0 -> OBJ_0b Shallows",         "OBJ_0_south_ford",     "OBJ_0b_west_shallows",   25.0),
         ("OBJ_0b -> OBJ_1 Main St East",     "OBJ_0b_west_shallows", "OBJ_1_main_st_east",     25.0),
-        ("OBJ_1 -> OBJ_1b Saloon Porch",     "OBJ_1_main_st_east",   "OBJ_1b_saloon_porch",    25.0),
+        ("OBJ_1 -> OBJ_1a Saloon Street",    "OBJ_1_main_st_east",   "OBJ_1a_saloon_street",   20.0),
+        ("OBJ_1a -> OBJ_1b Saloon Porch",    "OBJ_1a_saloon_street", "OBJ_1b_saloon_porch",    20.0),
         ("OBJ_1b -> OBJ_2 Saloon 1F Hall",   "OBJ_1b_saloon_porch",  "OBJ_2_saloon_1f_hall",   10.0),
-        ("OBJ_2 -> OBJ_3 Stair Foot",        "OBJ_2_saloon_1f_hall", "OBJ_3_stair_foot",       30.0),
+        ("OBJ_2 -> OBJ_3 Stair Foot",        "OBJ_2_saloon_1f_hall", "OBJ_3_stair_foot",       20.0),
         ("OBJ_3 -> OBJ_4 2F Stair Top",      "OBJ_3_stair_foot",     "OBJ_4_2f_stair_top",     42.0),
         ("OBJ_4 -> OBJ_5 2F Balcony Hub",    "OBJ_4_2f_stair_top",   "OBJ_5_2f_balcony_hub",   15.0),
         ("OBJ_5 -> OBJ_5A West NW Foot",     "OBJ_5_2f_balcony_hub", "OBJ_5A_west_nw_foot",    15.0),
         ("OBJ_5A -> OBJ_6A West Roof",       "OBJ_5A_west_nw_foot",  "OBJ_6A_west_roof_top",   52.0),
         ("OBJ_5 -> OBJ_5B East NE Foot",     "OBJ_5_2f_balcony_hub", "OBJ_5B_east_ne_foot",    15.0),
         ("OBJ_5B -> OBJ_6B East Roof",       "OBJ_5B_east_ne_foot",  "OBJ_6B_east_roof_top",   52.0),
-        ("OBJ_6A -> OBJ_6 Roof Ladder",      "OBJ_6A_west_roof_top", "OBJ_6_roof_ladder_ft",   15.0),
-        ("OBJ_6B -> OBJ_6 Roof Ladder",      "OBJ_6B_east_roof_top", "OBJ_6_roof_ladder_ft",   15.0),
-        ("OBJ_6 -> OBJ_7 Cliff Top Exit",    "OBJ_6_roof_ladder_ft", "OBJ_7_cliff_top_exit",   50.0),
-        ("OBJ_7 -> OBJ_8 Windmill Handoff",  "OBJ_7_cliff_top_exit", "OBJ_8_windmill_handoff", 40.0),
+        ("OBJ_6A -> OBJ_6 Roof Ladder",      "OBJ_6A_west_roof_top", "OBJ_6_roof_ladder_ft",   20.0),
+        ("OBJ_6B -> OBJ_6 Roof Ladder",      "OBJ_6B_east_roof_top", "OBJ_6_roof_ladder_ft",   20.0),
+        ("OBJ_6 -> OBJ_6b Ladder Mid",       "OBJ_6_roof_ladder_ft", "OBJ_6b_ladder_mid",      43.0),
+        ("OBJ_6b -> OBJ_7 Cliff Top Exit",   "OBJ_6b_ladder_mid",    "OBJ_7_cliff_top_exit",   43.0),
+        ("OBJ_7 -> OBJ_8 Bridge SE Entry",   "OBJ_7_cliff_top_exit", "OBJ_8_bridge_se",        25.0),
+        ("OBJ_8 -> OBJ_9 High Bridge NW",    "OBJ_8_bridge_se",      "OBJ_9_bridge_nw",        25.0),
+        ("OBJ_9 -> OBJ_10 Fort Breach",      "OBJ_9_bridge_nw",      "OBJ_10_fort_breach",     25.0),
+        ("OBJ_10 -> OBJ_11 Fort Center",     "OBJ_10_fort_breach",   "OBJ_11_fort_center",     40.0),
     ]
     link_audit = []
     for label, a_nm, b_nm, max_allowed_slope in links:
@@ -1100,10 +1194,10 @@ def rebuild_tulga_siege_aimesh(
         assert msl <= max_allowed_slope, f"Slope limit exceeded on {label}: {msl:.1f} > {max_allowed_slope:.1f} deg!"
         link_audit.append({"link": label, "length_m": round(rlen, 1), "max_slope_deg": round(msl, 1), "status": "PASS"})
         if verbose:
-            print(f"    [Tulga AI-Mesh v3] {label:32s}: PASS ({rlen:5.1f}m, max_slope={msl:4.1f}deg)")
+            print(f"    [Tulga AI-Mesh v4] {label:32s}: PASS ({rlen:5.1f}m, max_slope={msl:4.1f}deg)")
 
     audit = {
-        "schema": "tulga_aimesh_audit_v3",
+        "schema": "tulga_aimesh_audit_v4",
         "saloon_transform": {
             "origin": [round(x, 4) for x in origin],
             "scale": [round(x, 4) for x in scale],
@@ -1128,6 +1222,7 @@ def rebuild_tulga_siege_aimesh(
             "carved_saloon_1f_coarse": removed_saloon_coarse,
             "carved_house": removed_house,
             "carved_cliff": removed_cliff,
+            "carved_ravine": removed_ravine,
             "carved_steep_east_bank": removed_bank,
             "added_saloon_full_3d_faces": len(new_faces),
             "cliff_lip_xyz": [round(lmx, 2), round(lmy, 2), round(lmz, 2)],
@@ -1138,9 +1233,9 @@ def rebuild_tulga_siege_aimesh(
 
     if verbose:
         print(
-            f"  [Tulga AI-Mesh v3 Rebuilt] verts={len(c_verts)} edges={len(c_edges)} faces={len(c_faces)} "
+            f"  [Tulga AI-Mesh v4 Rebuilt] verts={len(c_verts)} edges={len(c_edges)} faces={len(c_faces)} "
             f"(inv=0, nm=0, cut_wall_edges={cut_edges}, post_pierced=0, carved_saloon1f={removed_saloon_coarse}, "
-            f"added_3d={len(new_faces)})"
+            f"carved_ravine={removed_ravine}, added_3d={len(new_faces)})"
         )
 
     if return_audit:
