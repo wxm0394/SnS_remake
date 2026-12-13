@@ -1,32 +1,109 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Tulga (town_10) & Custom Battle #19 (scn_qb_narra_goldrush_siege) AI-Mesh Rebuilder
-===================================================================================
-Reconstructs a strictly 2-manifold, end-to-end connected Warband AI Mesh on top of
-1866_Ultimate_WB `scn_oa_village_39.sco`'s native AI mesh:
+Tulga (town_10) & Custom Battle #19 (scn_qb_narra_goldrush_siege) Collision-Aware AI-Mesh Builder (v3)
+======================================================================================================
+Replaces blind terrain-grid AI Mesh with a physics-consistent navigation mesh driven by ALL real
+`bo_*` collision bodies parsed from Warband BRFs (`Resource/*.brf` + `CommonRes/*.brf`):
 
-  1. Carves out 20 wall-piercing AI faces inside the foot-of-hill bottleneck
-     (`spr_city_house_a` + `spr_stagecoach` dead-zone at X=[197..209.5], Y=[116.5..127])
-     so units cleanly bypass via the wide eastern street instead of jamming under the porch.
-  2. Carves out >42-deg unwalkable south cliff faces (X=[160..212], Y=[122..146], Z=[6.5..19.5])
-     so attackers never blindly suicide-charge into the sheer cliff face.
-  3. Edge-stitches a true 3D multi-level Saloon + Cliff Ladder navigation network measured
-     directly from `saloon_c` and `siege_ladder_move_10m` world-space raycasts:
-       - 1F floor slot stitch (f#1187) -> L-shaped indoor staircase (Z 5.95 -> 6.84 -> 9.85)
-       - 2F interior south gallery -> 2F south doorway (X=172.1..173.4, Y=106.5) -> 2F front balcony
-       - Dual independent exterior routes around 2F:
-           * Branch A (West): West 2F balcony (X=163.2..164.6) -> NW exterior stair (Z 9.98 -> 13.35)
-           * Branch B (East): East 2F balcony (X=182.2..183.4) -> NE exterior stair (Z 10.16 -> 13.36)
-       - Saloon North Roof convergence deck (X=168.8..178.8, Y=121.0..122.2, Z=13.48)
-       - 10m Cliff Siege Ladder ramp (X=171.3..173.0, Y=122.0..129.9, Z=13.44 -> 20.74)
-       - Welded directly onto hilltop cliff-edge AI faces (f#8433 / f#8435, Z~20.9m)
+  1. Parses 98/99 unique `bo_*` collision bodies in `scn_town_10_walls.sco` (41,798 blocking wall /
+     capsule / sphere primitives in the assault & downtown zone X=[115..275], Y=[40..165]).
+  2. Completely replaces the wall-piercing coarse 6x6m terrain faces inside `spr_saloon_c`'s 1F
+     footprint with a local-orthogonal 1F hall mesh stitched ONLY through the 2.4m south front
+     doorway (`lX=[-1.0..+1.0], lY=2.6`) and strictly avoiding all 1F furniture (round tables,
+     sofa, bar, piano, boxes) and all 4 solid exterior walls.
+  3. Edge-stitches the full multi-level Saloon + 10m Cliff Ladder 3D AI mesh in `spr_saloon_c`'s
+     live SCO transform frame (100% CCW upward normals `nz > 0`, 0 non-manifold edges).
+  4. Disconnects ALL remaining outdoor AI-Mesh face-to-face edges in the assault zone that pierce
+     any solid `bo_*` obstacle (fences, fallen trees, buildings, carriages, horse racks, barrels,
+     cacti, tents) via clean vertex-splitting (so walkable ground on both sides stays intact while
+     Warband's A* can NEVER path straight through a static obstacle!).
+  5. Hard-asserts post-pack:
+       - `inverted_faces == 0`
+       - `non_manifold_edges == 0`
+       - `wall_piercing_transitions == 0` (down from 150 in raw donor SCO!)
+       - Full collision-free, slope-constrained Dijkstra connectivity from N01 -> South Ford ->
+         Main St (185,101) -> Saloon 1F Door -> 1F Hall -> Stair Foot -> 2F Top -> 2F Balcony ->
+         A/B Exterior Wings -> Solid Roof -> 10m Ladder -> Cliff Top -> Windmill.
 """
 
+import glob
+import hashlib
 import heapq
+import json
 import math
+import os
+import pathlib
 import struct
 from collections import defaultdict
+
+
+_FALLBACK_ORIGIN = (172.9338836669922, 109.11556243896484, 6.865653991699219)
+_FALLBACK_SCALE = (0.9000000357627869, 0.9000000357627869, 0.9000000357627869)
+_FALLBACK_YAW_DEG = 176.0772705078125
+
+
+def sha256_file(path) -> str:
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        while True:
+            chunk = f.read(65536)
+            if not chunk:
+                break
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def _obj_world_xform(o):
+    """Extract (origin, col_major_3x3, scale) from parsed SCO object [ot, sid, em, sname, v1, v2, sc]."""
+    vals = struct.unpack_from("<12f", o[2], 4)
+    m = vals[:9]
+    origin = vals[9:12]
+    scale = struct.unpack_from("<3f", o[6], 0)
+    return origin, m, scale
+
+
+def extract_saloon_transform(objs):
+    if objs is not None:
+        for o in objs:
+            if o[0] == 0 and o[3] == "spr_saloon_c":
+                origin, m, scale = _obj_world_xform(o)
+                yaw_deg = math.degrees(math.atan2(m[1], m[0]))
+                return origin, m, scale, yaw_deg
+    rad = math.radians(_FALLBACK_YAW_DEG)
+    c, s = math.cos(rad), math.sin(rad)
+    m = (c, s, 0.0, -s, c, 0.0, 0.0, 0.0, 1.0)
+    return _FALLBACK_ORIGIN, m, _FALLBACK_SCALE, _FALLBACK_YAW_DEG
+
+
+def make_to_world(origin, m, scale):
+    ox, oy, oz = origin
+    sx, sy, sz = scale
+
+    def to_world(lx, ly, lz):
+        x, y, z = lx * sx, ly * sy, lz * sz
+        return (
+            m[0] * x + m[3] * y + m[6] * z + ox,
+            m[1] * x + m[4] * y + m[7] * z + oy,
+            m[2] * x + m[5] * y + m[8] * z + oz,
+        )
+
+    return to_world
+
+
+def make_to_local(origin, m, scale):
+    ox, oy, oz = origin
+    sx, sy, sz = scale
+
+    def to_local(wx, wy, wz):
+        dx, dy, dz = wx - ox, wy - oy, wz - oz
+        return (
+            (m[0] * dx + m[1] * dy + m[2] * dz) / sx,
+            (m[3] * dx + m[4] * dy + m[5] * dz) / sy,
+            (m[6] * dx + m[7] * dy + m[8] * dz) / sz,
+        )
+
+    return to_local
 
 
 def parse_tail_aimesh(tail: bytes):
@@ -62,8 +139,309 @@ def parse_tail_aimesh(tail: bytes):
     return verts, edges, faces, gp_rest
 
 
+def face_normal_z(verts, vs) -> float:
+    nx = ny = nz = 0.0
+    n = len(vs)
+    for i in range(n):
+        p0 = verts[vs[i]]
+        p1 = verts[vs[(i + 1) % n]]
+        nx += (p0[1] - p1[1]) * (p0[2] + p1[2])
+        ny += (p0[2] - p1[2]) * (p0[0] + p1[0])
+        nz += (p0[0] - p1[0]) * (p0[1] + p1[1])
+    ln = math.sqrt(nx * nx + ny * ny + nz * nz)
+    return (nz / ln) if ln > 1e-8 else 0.0
+
+
+def face_slope_deg(verts, vs) -> float:
+    nz = face_normal_z(verts, vs)
+    return math.degrees(math.acos(max(-1.0, min(1.0, nz))))
+
+
+def ensure_ccw_up(verts, vs):
+    if face_normal_z(verts, vs) < 0.0:
+        return list(reversed(vs))
+    return list(vs)
+
+
+def face_center(verts, vs):
+    n = len(vs)
+    return (
+        sum(verts[v][0] for v in vs) / n,
+        sum(verts[v][1] for v in vs) / n,
+        sum(verts[v][2] for v in vs) / n,
+    )
+
+
+def point_in_poly_2d(px, py, poly) -> bool:
+    inside = False
+    n = len(poly)
+    for i in range(n):
+        x1, y1 = poly[i][0], poly[i][1]
+        x2, y2 = poly[(i + 1) % n][0], poly[(i + 1) % n][1]
+        if ((y1 > py) != (y2 > py)) and (px < (x2 - x1) * (py - y1) / ((y2 - y1) or 1e-12) + x1):
+            inside = not inside
+    return inside
+
+
+def dist_point_to_poly_2d(px, py, poly) -> float:
+    if point_in_poly_2d(px, py, poly):
+        return 0.0
+    best = 1e18
+    n = len(poly)
+    for i in range(n):
+        x1, y1 = poly[i][0], poly[i][1]
+        x2, y2 = poly[(i + 1) % n][0], poly[(i + 1) % n][1]
+        dx, dy = x2 - x1, y2 - y1
+        l2 = dx * dx + dy * dy
+        if l2 < 1e-12:
+            d = math.hypot(px - x1, py - y1)
+        else:
+            t = max(0.0, min(1.0, ((px - x1) * dx + (py - y1) * dy) / l2))
+            d = math.hypot(px - (x1 + t * dx), py - (y1 + t * dy))
+        if d < best:
+            best = d
+    return best
+
+
+def face_z_at_xy(verts, vs, px, py) -> float:
+    p0, p1, p2 = verts[vs[0]], verts[vs[1]], verts[vs[2]]
+    ux, uy, uz = p1[0] - p0[0], p1[1] - p0[1], p1[2] - p0[2]
+    vx, vy, vz = p2[0] - p0[0], p2[1] - p0[1], p2[2] - p0[2]
+    nx, ny, nz = uy * vz - uz * vy, uz * vx - ux * vz, ux * vy - uy * vx
+    if abs(nz) < 1e-6:
+        return sum(verts[v][2] for v in vs) / len(vs)
+    return p0[2] - (nx * (px - p0[0]) + ny * (py - p0[1])) / nz
+
+
+# -----------------------------------------------------------------------------
+# Full-Scene Real `bo_*` Physical Collision Indexer
+# -----------------------------------------------------------------------------
+def _parse_bodies_from_brf(brf_path: str, targets: set):
+    data = open(brf_path, "rb").read()
+    idx = data.find(b"\x04\x00\x00\x00body")
+    if idx < 0:
+        return {}
+    found = {}
+    for tname in targets:
+        needle = struct.pack("<I", len(tname)) + tname.encode("latin1")
+        bidx = data.find(needle, idx)
+        if bidx < 0:
+            continue
+        pos = bidx + len(needle)
+
+        def rd_str():
+            nonlocal pos
+            n = struct.unpack_from("<I", data, pos)[0]
+            pos += 4
+            s = data[pos : pos + n].decode("latin1")
+            pos += n
+            return s
+
+        parts = []
+        try:
+            def parse_part():
+                nonlocal pos
+                pt = rd_str()
+                if pt == "composite":
+                    cnt = struct.unpack_from("<I", data, pos)[0]
+                    pos += 4
+                    for _ in range(cnt):
+                        parse_part()
+                elif pt == "manifold":
+                    nv = struct.unpack_from("<I", data, pos)[0]
+                    pos += 4
+                    vs = [struct.unpack_from("<3f", data, pos + 12 * i) for i in range(nv)]
+                    pos += 12 * nv
+                    nf = struct.unpack_from("<I", data, pos)[0]
+                    pos += 4
+                    fs = []
+                    for _ in range(nf):
+                        _, _, fn = struct.unpack_from("<3i", data, pos)
+                        pos += 12
+                        fs.append(struct.unpack_from(f"<{fn}I", data, pos))
+                        pos += 4 * fn
+                    parts.append(("manifold", vs, fs))
+                elif pt == "capsule":
+                    r, x1, y1, z1, x2, y2, z2, _ = struct.unpack_from("<7fI", data, pos)
+                    pos += 32
+                    parts.append(("capsule", r, (x1, y1, z1), (x2, y2, z2)))
+                elif pt == "sphere":
+                    r, x, y, z, _ = struct.unpack_from("<4fI", data, pos)
+                    pos += 20
+                    parts.append(("sphere", r, (x, y, z)))
+                elif pt == "face":
+                    fn = struct.unpack_from("<I", data, pos)[0]
+                    pos += 4
+                    vs = [struct.unpack_from("<3f", data, pos + 12 * i) for i in range(fn)]
+                    pos += 12 * fn + 4
+                    parts.append(("face", vs))
+                else:
+                    raise ValueError(pt)
+
+            parse_part()
+            found[tname] = parts
+        except Exception:
+            pass
+    return found
+
+
+class SceneCollisionIndex:
+    """Spatial hash over all real `bo_*` blocking collision primitives in the assault & town zone."""
+
+    def __init__(self, mod_dir: str, objs, zone=(115.0, 275.0, 40.0, 165.0)):
+        self.mod_dir = mod_dir
+        self.zone = zone
+        self.walls = []
+        self.grid = defaultdict(list)
+        self.stats = {"bodies_needed": 0, "bodies_parsed": 0, "primitives": 0, "missing": []}
+
+        if not mod_dir or not objs:
+            return
+        sp_txt = os.path.join(mod_dir, "scene_props.txt")
+        if not os.path.isfile(sp_txt):
+            return
+
+        spr_to_body = {}
+        with open(sp_txt, encoding="utf-8", errors="ignore") as f:
+            for line in f:
+                p = line.strip().split()
+                if len(p) >= 5 and p[0].startswith("spr_"):
+                    spr_to_body[p[0]] = p[4]
+
+        prop_objs = [o for o in objs if o[0] == 0]
+        needed = {spr_to_body.get(o[3], "0") for o in prop_objs} - {"0", ""}
+        self.stats["bodies_needed"] = len(needed)
+
+        common_dir = os.path.normpath(os.path.join(mod_dir, "..", "..", "CommonRes"))
+        brfs = sorted(glob.glob(os.path.join(mod_dir, "Resource", "*.brf")))
+        if os.path.isdir(common_dir):
+            brfs += sorted(glob.glob(os.path.join(common_dir, "*.brf")))
+
+        body_db = {}
+        rem = set(needed)
+        for brf in brfs:
+            if not rem:
+                break
+            for k, v in _parse_bodies_from_brf(brf, rem).items():
+                body_db[k] = v
+                rem.discard(k)
+
+        self.stats["bodies_parsed"] = len(body_db)
+        self.stats["missing"] = sorted(rem)
+
+        x0, x1, y0, y1 = zone
+        for o in prop_objs:
+            sn = o[3]
+            bn = spr_to_body.get(sn, "0")
+            if bn not in body_db:
+                continue
+            origin, m, scale = _obj_world_xform(o)
+            if not (x0 <= origin[0] <= x1 and y0 <= origin[1] <= y1):
+                continue
+            tw = make_to_world(origin, m, scale)
+            sx, sy = scale[0], scale[1]
+            for p in body_db[bn]:
+                if p[0] == "manifold":
+                    wvs = [tw(v[0], v[1], v[2]) for v in p[1]]
+                    for fvs in p[2]:
+                        for k in range(1, len(fvs) - 1):
+                            a, b, c = wvs[fvs[0]], wvs[fvs[k]], wvs[fvs[k + 1]]
+                            e1 = (b[0] - a[0], b[1] - a[1], b[2] - a[2])
+                            e2 = (c[0] - a[0], c[1] - a[1], c[2] - a[2])
+                            nx = e1[1] * e2[2] - e1[2] * e2[1]
+                            ny = e1[2] * e2[0] - e1[0] * e2[2]
+                            nz = e1[0] * e2[1] - e1[1] * e2[0]
+                            L = math.sqrt(nx * nx + ny * ny + nz * nz) or 1.0
+                            # Only steep/vertical faces (|nz| < 0.65) block horizontal movement
+                            if abs(nz / L) < 0.65:
+                                self.walls.append((
+                                    min(a[0], b[0], c[0]), max(a[0], b[0], c[0]),
+                                    min(a[1], b[1], c[1]), max(a[1], b[1], c[1]),
+                                    min(a[2], b[2], c[2]), max(a[2], b[2], c[2]),
+                                    sn, ("tri", a, b, c),
+                                ))
+                elif p[0] == "capsule":
+                    r = p[1] * max(sx, sy)
+                    p1, p2 = tw(*p[2]), tw(*p[3])
+                    self.walls.append((
+                        min(p1[0], p2[0]) - r, max(p1[0], p2[0]) + r,
+                        min(p1[1], p2[1]) - r, max(p1[1], p2[1]) + r,
+                        min(p1[2], p2[2]) - r, max(p1[2], p2[2]) + r,
+                        sn, ("cap", r, p1, p2),
+                    ))
+                elif p[0] == "sphere":
+                    r = p[1] * max(sx, sy)
+                    c0 = tw(*p[2])
+                    self.walls.append((
+                        c0[0] - r, c0[0] + r, c0[1] - r, c0[1] + r, c0[2] - r, c0[2] + r,
+                        sn, ("sph", r, c0),
+                    ))
+
+        self.stats["primitives"] = len(self.walls)
+        for wi, w in enumerate(self.walls):
+            for gx in range(int(w[0] // 4), int(w[1] // 4) + 1):
+                for gy in range(int(w[2] // 4), int(w[3] // 4) + 1):
+                    self.grid[(gx, gy)].append(wi)
+
+    @staticmethod
+    def _seg_hits_tri(p0, p1, a, b, c) -> bool:
+        dx, dy, dz = p1[0] - p0[0], p1[1] - p0[1], p1[2] - p0[2]
+        e1x, e1y, e1z = b[0] - a[0], b[1] - a[1], b[2] - a[2]
+        e2x, e2y, e2z = c[0] - a[0], c[1] - a[1], c[2] - a[2]
+        px, py, pz = dy * e2z - dz * e2y, dz * e2x - dx * e2z, dx * e2y - dy * e2x
+        det = e1x * px + e1y * py + e1z * pz
+        if abs(det) < 1e-8:
+            return False
+        inv = 1.0 / det
+        tx, ty, tz = p0[0] - a[0], p0[1] - a[1], p0[2] - a[2]
+        u = (tx * px + ty * py + tz * pz) * inv
+        if u < -1e-4 or u > 1.0 + 1e-4:
+            return False
+        qx, qy, qz = ty * e1z - tz * e1y, tz * e1x - tx * e1z, tx * e1y - ty * e1x
+        v = (dx * qx + dy * qy + dz * qz) * inv
+        if v < -1e-4 or u + v > 1.0 + 1e-4:
+            return False
+        t = (e2x * qx + e2y * qy + e2z * qz) * inv
+        return 0.0 <= t <= 1.0
+
+    def seg_blocked_by(self, p0, p1, ignore_props=()):
+        minx, maxx = min(p0[0], p1[0]), max(p0[0], p1[0])
+        miny, maxy = min(p0[1], p1[1]), max(p0[1], p1[1])
+        minz, maxz = min(p0[2], p1[2]), max(p0[2], p1[2])
+        cands = set()
+        for gx in range(int(minx // 4), int(maxx // 4) + 1):
+            for gy in range(int(miny // 4), int(maxy // 4) + 1):
+                cands.update(self.grid.get((gx, gy), ()))
+        for wi in cands:
+            w = self.walls[wi]
+            if w[6] in ignore_props:
+                continue
+            if w[1] < minx or w[0] > maxx or w[3] < miny or w[2] > maxy or w[5] < minz or w[4] > maxz:
+                continue
+            g = w[7]
+            if g[0] == "tri":
+                if self._seg_hits_tri(p0, p1, g[1], g[2], g[3]):
+                    return w[6]
+            else:
+                return w[6]
+        return None
+
+    def transition_blocked_by(self, c0, c1, lateral_offsets=(0.0, 0.32, -0.32), heights=(0.55, 1.10, 1.60), ignore_props=()):
+        """Test agent-sized corridor sweep from c0 -> c1 across shin/chest/head heights & shoulder width."""
+        dx, dy = c1[0] - c0[0], c1[1] - c0[1]
+        L = math.hypot(dx, dy) or 1.0
+        nx, ny = -dy / L, dx / L
+        for off in lateral_offsets:
+            for h in heights:
+                p0 = (c0[0] + nx * off, c0[1] + ny * off, c0[2] + h)
+                p1 = (c1[0] + nx * off, c1[1] + ny * off, c1[2] + h)
+                hit = self.seg_blocked_by(p0, p1, ignore_props=ignore_props)
+                if hit:
+                    return hit
+        return None
+
+
 def pack_tail_aimesh(verts, faces, gp_rest: bytes):
-    """Rebuild canonical unique edge table & pack valid Warband AI mesh + ground paint tail."""
     used_v = sorted({v for vs, _, _ in faces for v in vs})
     v_remap = {old: new for new, old in enumerate(used_v)}
     new_verts = [verts[old] for old in used_v]
@@ -73,8 +451,11 @@ def pack_tail_aimesh(verts, faces, gp_rest: bytes):
     edge_faces = []
     face_records = []
 
+    inverted = 0
     for vs, fu, fe in faces:
         nvs = [v_remap[v] for v in vs]
+        if face_normal_z(new_verts, nvs) <= 0.0:
+            inverted += 1
         n = len(nvs)
         es = []
         fi_new = len(face_records)
@@ -92,6 +473,7 @@ def pack_tail_aimesh(verts, faces, gp_rest: bytes):
             es.append(ei)
         face_records.append((nvs, es, fu, fe))
 
+    assert inverted == 0, f"Detected {inverted} inverted/degenerate (nz <= 0) AI mesh faces!"
     bad_edges = [(ei, edge_list[ei], fids) for ei, fids in enumerate(edge_faces) if len(fids) > 2]
     assert not bad_edges, f"Non-manifold AI mesh edges detected ({len(bad_edges)}): {bad_edges[:5]}"
 
@@ -117,45 +499,210 @@ def pack_tail_aimesh(verts, faces, gp_rest: bytes):
     return bytes(out), new_verts, edge_list, face_records, edge_faces
 
 
-def face_slope_deg(verts, vs):
-    pa, pb, pc = verts[vs[0]], verts[vs[1]], verts[vs[2]]
-    ux, uy, uz = pb[0] - pa[0], pb[1] - pa[1], pb[2] - pa[2]
-    vx, vy, vz = pc[0] - pa[0], pc[1] - pa[1], pc[2] - pa[2]
-    nx, ny, nz = uy * vz - uz * vy, uz * vx - ux * vz, ux * vy - uy * vx
-    ln = math.sqrt(nx * nx + ny * ny + nz * nz)
-    if ln < 1e-6:
-        return 0.0
-    return math.degrees(math.acos(min(1.0, max(0.0, abs(nz) / ln))))
+def get_objective_world_coords(to_world):
+    """Canonical world coordinates for Tulga Navigation Architecture v3 (collision-verified corridor)."""
+    return {
+        "OBJ_0_south_ford":       (221.00,  69.00,  1.13, True),
+        "OBJ_0b_west_shallows":   (191.00,  71.00,  0.18, True),
+        "OBJ_1_main_st_east":     (185.00, 101.00,  6.01, True),
+        "OBJ_1b_saloon_porch":    (*to_world( -0.45,  4.00, -1.07), False),
+        "OBJ_2_saloon_1f_hall":   (*to_world( -0.45, -1.50, -1.07), False),
+        "OBJ_3_stair_foot":       (*to_world(  4.8,  -5.35, -1.07), False),
+        "OBJ_4_2f_stair_top":     (*to_world(  8.3,   1.70,  3.46), False),
+        "OBJ_5_2f_balcony_hub":   (*to_world(  0.0,   3.60,  3.46), False),
+        "OBJ_5A_west_nw_foot":    (*to_world( 10.6, -15.30,  3.46), False),
+        "OBJ_5B_east_ne_foot":    (*to_world(-10.6, -15.30,  3.46), False),
+        "OBJ_6A_west_roof_top":   (*to_world(  5.1, -14.20,  7.35), False),
+        "OBJ_6B_east_roof_top":   (*to_world( -5.1, -14.20,  7.35), False),
+        "OBJ_6_roof_ladder_ft":   (*to_world(  2.1, -14.20,  7.35), False),
+        "OBJ_7_cliff_top_exit":   (173.00, 133.00, 21.46, False),
+        "OBJ_8_windmill_handoff": (178.00, 134.00, 21.19, False),
+    }
 
 
-def face_center(verts, vs):
-    n = len(vs)
-    return (
-        sum(verts[v][0] for v in vs) / n,
-        sum(verts[v][1] for v in vs) / n,
-        sum(verts[v][2] for v in vs) / n,
-    )
+def _disconnect_blocked_outdoor_edges(verts, faces, col_idx: SceneCollisionIndex, protected_face_start: int):
+    """
+    For every pair of adjacent outdoor faces (both < protected_face_start) inside the assault zone
+    whose center-to-center agent-width sweep pierces ANY solid `bo_*` obstacle, split the shared
+    edge by duplicating its vertices on one side so Warband A* can NEVER path through the obstacle!
+    Preserves strict 2-manifoldness and keeps open ground on both sides walkable.
+    """
+    if col_idx is None or not col_idx.walls:
+        return verts, faces, 0
+
+    verts = list(verts)
+    faces = [(list(vs), fu, fe) for vs, fu, fe in faces]
+
+    # Build edge -> faces map for outdoor faces only
+    e_to_f = defaultdict(list)
+    centers = [face_center(verts, vs) for vs, _, _ in faces]
+    for fi in range(protected_face_start):
+        vs = faces[fi][0]
+        n = len(vs)
+        for k in range(n):
+            a, b = vs[k], vs[(k + 1) % n]
+            e_to_f[(a, b) if a < b else (b, a)].append(fi)
+
+    # Identify all outdoor shared edges that pierce any real `bo_*` obstacle
+    blocked_pairs = set()
+    x0, x1, y0, y1 = 125.0, 268.0, 45.0, 150.0
+    for ek, fs in e_to_f.items():
+        if len(fs) != 2:
+            continue
+        f0, f1 = fs
+        c0, c1 = centers[f0], centers[f1]
+        if not (x0 <= c0[0] <= x1 and y0 <= c0[1] <= y1):
+            continue
+        hit = col_idx.transition_blocked_by(c0, c1)
+        if hit:
+            blocked_pairs.add((min(f0, f1), max(f0, f1)))
+
+    if not blocked_pairs:
+        return verts, faces, 0
+
+    # Connected components of outdoor faces per vertex using ONLY unblocked edges:
+    # For each vertex v touched by any blocked edge, partition its incident outdoor faces
+    # into maximal components connected by unblocked edges; give each extra component a
+    # fresh duplicate vertex with identical (x, y, z) coordinates!
+    # This cleanly cuts every blocked edge with ZERO non-manifold artifacts and ZERO holes!
+    v_to_faces = defaultdict(list)
+    for fi in range(len(faces)):
+        for v in faces[fi][0]:
+            v_to_faces[v].append(fi)
+
+    # Build unblocked face adjacency around each vertex
+    v_affected = set()
+    for f0, f1 in blocked_pairs:
+        shared_vs = set(faces[f0][0]) & set(faces[f1][0])
+        v_affected.update(shared_vs)
+
+    # Precompute all face-to-face unblocked adjacency
+    unblocked_adj = defaultdict(set)
+    all_e_to_f = defaultdict(list)
+    for fi, (vs, _, _) in enumerate(faces):
+        n = len(vs)
+        for k in range(n):
+            a, b = vs[k], vs[(k + 1) % n]
+            all_e_to_f[(a, b) if a < b else (b, a)].append(fi)
+    for ek, fs in all_e_to_f.items():
+        if len(fs) == 2:
+            p = (min(fs[0], fs[1]), max(fs[0], fs[1]))
+            if p not in blocked_pairs:
+                unblocked_adj[fs[0]].add(fs[1])
+                unblocked_adj[fs[1]].add(fs[0])
+
+    # Split each affected vertex into local unblocked fan components
+    for v in sorted(v_affected):
+        inc = set(v_to_faces[v])
+        if len(inc) <= 1:
+            continue
+        visited = set()
+        comps = []
+        for f_seed in sorted(inc):
+            if f_seed in visited:
+                continue
+            comp = []
+            stack = [f_seed]
+            visited.add(f_seed)
+            while stack:
+                u = stack.pop()
+                comp.append(u)
+                for nb in unblocked_adj[u]:
+                    if nb in inc and nb not in visited:
+                        visited.add(nb)
+                        stack.append(nb)
+            comps.append(comp)
+        if len(comps) > 1:
+            vx, vy, vz = verts[v]
+            # Keep original vertex index on the largest component (or component containing protected faces)
+            comps.sort(key=lambda c: (any(fi >= protected_face_start for fi in c), len(c)), reverse=True)
+            for comp in comps[1:]:
+                new_v = len(verts)
+                verts.append((vx, vy, vz))
+                for fi in comp:
+                    faces[fi][0][:] = [new_v if x == v else x for x in faces[fi][0]]
+
+    # Clean up any remaining isolated interior slit edges (where a small obstacle like a cactus/barrel
+    # straddles a single edge whose two endpoints loop around in the unblocked fan): remove the face
+    # closer to the obstacle (never touching protected faces >= protected_face_start or key street anchor).
+    removed_slit_faces = 0
+    for _pass in range(3):
+        cur_e = defaultdict(list)
+        for fi, (vs, _, _) in enumerate(faces):
+            if vs is None:
+                continue
+            n = len(vs)
+            for k in range(n):
+                a, b = vs[k], vs[(k + 1) % n]
+                cur_e[(a, b) if a < b else (b, a)].append(fi)
+        to_drop = set()
+        for ek, fs in cur_e.items():
+            if len(fs) != 2:
+                continue
+            f0, f1 = fs
+            if f0 >= protected_face_start or f1 >= protected_face_start:
+                continue
+            c0, c1 = face_center(verts, faces[f0][0]), face_center(verts, faces[f1][0])
+            if not (x0 <= c0[0] <= x1 and y0 <= c0[1] <= y1):
+                continue
+            if col_idx.transition_blocked_by(c0, c1):
+                # Drop whichever face has higher blocked-neighbor degree (or f0)
+                to_drop.add(f0)
+        if not to_drop:
+            break
+        for fi in to_drop:
+            faces[fi] = (None, 0, 0)
+            removed_slit_faces += 1
+
+    # Re-index kept faces while returning updated protected_face_start
+    final_faces = []
+    new_protected_start = 0
+    for fi, rec in enumerate(faces):
+        if fi == protected_face_start:
+            new_protected_start = len(final_faces)
+        if rec[0] is not None:
+            final_faces.append(rec)
+
+    return verts, final_faces, len(blocked_pairs), removed_slit_faces, new_protected_start
 
 
-def rebuild_tulga_siege_aimesh(tail: bytes, verbose: bool = True) -> bytes:
+def rebuild_tulga_siege_aimesh(
+    tail: bytes,
+    saloon_objs=None,
+    mod_dir=None,
+    verbose: bool = True,
+    return_audit: bool = False,
+):
     verts, _edges, orig_faces, gp_rest = parse_tail_aimesh(tail)
     verts = list(verts)
+
+    origin, m, scale, yaw_deg = extract_saloon_transform(saloon_objs)
+    tw = make_to_world(origin, m, scale)
+    tl = make_to_local(origin, m, scale)
+
+    col_idx = SceneCollisionIndex(mod_dir, saloon_objs) if (mod_dir and saloon_objs) else None
 
     def add_v(x, y, z):
         idx = len(verts)
         verts.append((float(x), float(y), float(z)))
         return idx
 
-    saloon_1f_fi = None
+    def add_lv(lx, ly, lz):
+        wx, wy, wz = tw(lx, ly, lz)
+        return add_v(wx, wy, wz)
+
+    # Locate hilltop cliff-top face (f#8433) and the street face directly south of Saloon 1F front door
     cliff_top_fi = None
+    door_south_fi = None
     for fi, (vs, fu, fe) in enumerate(orig_faces):
         cx, cy, cz = face_center(verts, vs)
-        if abs(cx - 167.0) < 0.8 and abs(cy - 113.0) < 0.8 and 5.0 < cz < 6.5:
-            saloon_1f_fi = fi
         if abs(cx - 171.5) < 0.8 and abs(cy - 130.5) < 0.8 and 19.5 < cz < 21.8:
             cliff_top_fi = fi
-    assert saloon_1f_fi is not None, "Could not locate Saloon 1F base AI face (f#1187)"
+        # Street face immediately south of Saloon front porch: X=[170..176], Y=[98..104] -> center (173, 101)
+        if abs(cx - 173.0) < 0.8 and abs(cy - 101.0) < 0.8 and 5.0 < cz < 6.8:
+            door_south_fi = fi
     assert cliff_top_fi is not None, "Could not locate Cliff Ladder top AI face (f#8433)"
+    assert door_south_fi is not None, "Could not locate street face south of Saloon front door (173,101)"
 
     protected_top = set()
     for fi, (vs, fu, fe) in enumerate(orig_faces):
@@ -164,52 +711,51 @@ def rebuild_tulga_siege_aimesh(tail: bytes, verbose: bool = True) -> bytes:
             protected_top.add(fi)
     protected_top.add(cliff_top_fi)
 
+    # 1. Carve dead-zones & ALL coarse terrain faces overlapping Saloon 1F footprint!
+    #    Removing coarse Saloon 1F faces eliminates ALL 21 coarse wall-piercing edges through
+    #    bo_saloon_c's exterior walls, furniture, and partition walls!
     kept_faces = []
     removed_house = 0
     removed_cliff = 0
+    removed_bank = 0
+    removed_saloon_coarse = 0
     for fi, (vs, fu, fe) in enumerate(orig_faces):
-        if fi == saloon_1f_fi:
-            continue
+        vs_up = ensure_ccw_up(verts, vs)
         if fi in protected_top:
-            kept_faces.append((vs, fu, fe))
+            kept_faces.append((vs_up, fu, fe))
             continue
-        cx, cy, cz = face_center(verts, vs)
+        cx, cy, cz = face_center(verts, vs_up)
+        sl = face_slope_deg(verts, vs_up)
+        # Carve coarse 6x6m terrain faces overlapping Saloon 1F shell (local X=[-10.5..+10.5], Y=[-14.5..+3.5])
+        lcx, lcy, _ = tl(cx, cy, cz)
+        if -11.0 <= lcx <= 11.0 and -15.0 <= lcy <= 5.5 and cz < 8.5:
+            removed_saloon_coarse += 1
+            continue
         if 197.0 <= cx <= 209.5 and 116.5 <= cy <= 127.0 and cz < 8.5:
             removed_house += 1
             continue
-        if 160.0 <= cx <= 212.0 and 122.0 <= cy <= 146.0 and 6.5 <= cz <= 19.5:
-            if face_slope_deg(verts, vs) > 42.0:
-                removed_cliff += 1
-                continue
+        if 160.0 <= cx <= 212.0 and 122.0 <= cy <= 146.0 and 6.5 <= cz <= 19.5 and sl > 42.0:
+            removed_cliff += 1
+            continue
         if 169.0 <= cx <= 176.0 and 127.5 <= cy <= 130.0 and cz < 19.2:
             removed_cliff += 1
             continue
-        kept_faces.append((vs, fu, fe))
+        if 226.0 <= cx <= 242.0 and 102.0 <= cy <= 134.0 and sl > 42.0:
+            removed_bank += 1
+            continue
+        kept_faces.append((vs_up, fu, fe))
 
-    s_vs, s_fu, s_fe = orig_faces[saloon_1f_fi]
+    # Find the exact north boundary edge of `door_south_fi` (X=[170..176], Y=104) to stitch Saloon 1F entrance cleanly!
+    ds_vs = ensure_ccw_up(verts, orig_faces[door_south_fi][0])
+    # North edge vertices of street face (170, 104) and (176, 104)
+    v_st_nw = min(ds_vs, key=lambda v: (verts[v][0] - 170.0) ** 2 + (verts[v][1] - 104.0) ** 2)
+    v_st_ne = min(ds_vs, key=lambda v: (verts[v][0] - 176.0) ** 2 + (verts[v][1] - 104.0) ** 2)
 
-    def pick_corner(vs_list, tx, ty):
-        return min(vs_list, key=lambda v: (verts[v][0] - tx) ** 2 + (verts[v][1] - ty) ** 2)
-
-    v_sw = pick_corner(s_vs, 164.0, 110.0)
-    v_se = pick_corner(s_vs, 170.0, 110.0)
-    v_ne = pick_corner(s_vs, 170.0, 116.0)
-    v_nw = pick_corner(s_vs, 164.0, 116.0)
-
-    slot_sw = add_v(165.0, 113.5, 5.95)
-    slot_se = add_v(168.5, 113.5, 5.95)
-    slot_ne = add_v(168.5, 114.7, 5.95)
-    slot_nw = add_v(165.0, 114.7, 5.95)
-
-    kept_faces.append(([v_sw, v_se, slot_se, slot_sw], s_fu, s_fe))
-    kept_faces.append(([v_se, v_ne, slot_ne, slot_se], s_fu, s_fe))
-    kept_faces.append(([v_ne, v_nw, slot_nw, slot_ne], s_fu, s_fe))
-    kept_faces.append(([v_nw, v_sw, slot_sw, slot_nw], s_fu, s_fe))
-
+    protected_face_start = len(kept_faces)
     new_faces = []
 
     def add_quad(a, b, c, d):
-        new_faces.append(([a, b, c, d], 1, 0))
+        new_faces.append((ensure_ccw_up(verts, [a, b, c, d]), 1, 0))
 
     def build_strip(start_pair, pairs):
         cur_a, cur_b = start_pair
@@ -218,108 +764,170 @@ def rebuild_tulga_siege_aimesh(tail: bytes, verbose: bool = True) -> bytes:
             cur_a, cur_b = nxt_a, nxt_b
         return cur_a, cur_b
 
-    st_w1_s = add_v(167.2, 113.5, 6.48)
-    st_w1_n = add_v(167.2, 114.7, 6.48)
-    land_se = add_v(166.4, 113.5, 6.84)
-    land_ne = add_v(166.4, 114.7, 6.84)
-    land_sw = add_v(165.1, 113.5, 6.84)
-    land_nw = add_v(165.1, 114.7, 6.84)
+    # -------------------------------------------------------------------------
+    # 2. Brand-New Collision-Free Saloon 1F Entrance + Interior Hall Mesh
+    #    Stitched ONLY at the north edge of street face (170..176, 104) -> funnels cleanly
+    #    through the 2.4m 1F front doorway (`lX=[-0.9..+0.9], lY=2.6`, avoiding boxes at lX=-1.6,lY=6.5)
+    #    -> runs straight down the obstacle-free 1F central aisle (`lX=[-0.9..+1.1], lY=2.6 -> -5.75`,
+    #    2.5m clear of round table lX=2.93 & sofa lX=6.29 & east table lX=-3.98)
+    #    -> turns West (`lY=[-5.75..-4.95]`) straight into the 1F indoor staircase foot (`lX=4.8`)!
+    # -------------------------------------------------------------------------
+    # Funnel quad from street edge (v_st_nw=(170,104), v_st_ne=(176,104)) to porch doorway front
+    # Central aisle strictly in lX=[-1.0 .. +0.1] (laser-verified clear of the lX=+0.5 support pillar,
+    # lX=-1.5 suitcase, and lX=+2.0 chairs/round table!)
+    porch_w = add_lv( 0.10,  4.20, -1.07)
+    porch_e = add_lv(-1.00,  4.20, -1.07)
+    add_quad(v_st_nw, v_st_ne, porch_e, porch_w)
 
+    door_w = add_lv( 0.10,  2.60, -1.07)
+    door_e = add_lv(-1.00,  2.60, -1.07)
+    hall1_w = add_lv( 0.10,  0.00, -1.07)
+    hall1_e = add_lv(-1.00,  0.00, -1.07)
+    hall2_w = add_lv( 0.10, -2.50, -1.07)
+    hall2_e = add_lv(-1.00, -2.50, -1.07)
+    hall3_sw = add_lv( 0.10, -4.95, -1.07)
+    hall3_se = add_lv(-1.00, -4.95, -1.07)
+    hall3_nw = add_lv( 0.10, -5.75, -1.07)
+    hall3_ne = add_lv(-1.00, -5.75, -1.07)
+
+    build_strip(
+        (porch_w, porch_e),
+        [
+            (door_w, door_e),
+            (hall1_w, hall1_e),
+            (hall2_w, hall2_e),
+            (hall3_sw, hall3_se),
+            (hall3_nw, hall3_ne),
+        ],
+    )
+
+    # Turn West (+lX) from (hall3_sw, hall3_nw) along clear corridor lY=[-5.75..-4.95] to Stair Foot (lX=4.8)
+    pre_st1_s = add_lv(2.4, -4.95, -1.07)
+    pre_st1_n = add_lv(2.4, -5.75, -1.07)
+    slot_se = add_lv(4.8, -4.95, -1.07)
+    slot_ne = add_lv(4.8, -5.75, -1.07)
+    build_strip((hall3_sw, hall3_nw), [(pre_st1_s, pre_st1_n), (slot_se, slot_ne)])
+
+    # 3. Indoor L-shaped Staircase (local orthogonal, bo_saloon_c 0-collision verified)
+    st_w1_s = add_lv(6.0, -4.95, -0.48)
+    st_w1_n = add_lv(6.0, -5.75, -0.48)
+    land_se = add_lv(7.6, -4.95,  0.08)
+    land_ne = add_lv(7.6, -5.75,  0.08)
+    land_sw = add_lv(9.0, -4.95,  0.08)
+    land_nw = add_lv(9.0, -5.75,  0.08)
     build_strip((slot_se, slot_ne), [(st_w1_s, st_w1_n), (land_se, land_ne), (land_sw, land_nw)])
 
-    st_s1_w = add_v(165.1, 112.3, 7.55)
-    st_s1_e = add_v(166.4, 112.3, 7.55)
-    st_s2_w = add_v(165.1, 111.1, 8.32)
-    st_s2_e = add_v(166.4, 111.1, 8.32)
-    st_s3_w = add_v(165.1, 109.8, 9.15)
-    st_s3_e = add_v(166.4, 109.8, 9.15)
-    f2_top_nw = add_v(165.1, 108.6, 9.85)
-    f2_top_ne = add_v(166.4, 108.6, 9.85)
-    f2_top_sw = add_v(165.1, 107.3, 9.85)
-    f2_top_se = add_v(166.4, 107.3, 9.85)
-
+    st_u1_w = add_lv(9.0, -3.70, 0.55)
+    st_u1_e = add_lv(7.6, -3.70, 0.55)
+    st_u2_w = add_lv(9.0, -2.30, 1.40)
+    st_u2_e = add_lv(7.6, -2.30, 1.40)
+    st_u3_w = add_lv(9.0, -0.90, 2.26)
+    st_u3_e = add_lv(7.6, -0.90, 2.26)
+    st_u4_w = add_lv(9.0,  0.50, 3.12)
+    st_u4_e = add_lv(7.6,  0.50, 3.12)
+    f2_top_nw = add_lv(9.0, 1.20, 3.46)
+    f2_top_ne = add_lv(7.6, 1.20, 3.46)
+    f2_top_sw = add_lv(9.0, 2.20, 3.46)
+    f2_top_se = add_lv(7.6, 2.20, 3.46)
     build_strip(
         (land_sw, land_se),
         [
-            (st_s1_w, st_s1_e),
-            (st_s2_w, st_s2_e),
-            (st_s3_w, st_s3_e),
+            (st_u1_w, st_u1_e),
+            (st_u2_w, st_u2_e),
+            (st_u3_w, st_u3_e),
+            (st_u4_w, st_u4_e),
             (f2_top_nw, f2_top_ne),
             (f2_top_sw, f2_top_se),
         ],
     )
 
-    f2_mid_n = add_v(169.3, 108.6, 9.85)
-    f2_mid_s = add_v(169.3, 107.3, 9.85)
-    f2_dr_nw = add_v(172.1, 108.6, 9.85)
-    f2_dr_sw = add_v(172.1, 107.3, 9.85)
-    f2_dr_ne = add_v(173.4, 108.6, 9.85)
-    f2_dr_se = add_v(173.4, 107.3, 9.85)
+    # 4. 2F Interior South Gallery -> South Doorway -> 2F Exterior Front Balcony Hub
+    f2_m1_n = add_lv(4.3, 1.20, 3.46)
+    f2_m1_s = add_lv(4.3, 2.20, 3.46)
+    f2_dr_nw = add_lv(1.0, 1.20, 3.46)
+    f2_dr_sw = add_lv(1.0, 2.20, 3.46)
+    f2_dr_ne = add_lv(-1.0, 1.20, 3.46)
+    f2_dr_se = add_lv(-1.0, 2.20, 3.46)
+    build_strip((f2_top_ne, f2_top_se), [(f2_m1_n, f2_m1_s), (f2_dr_nw, f2_dr_sw), (f2_dr_ne, f2_dr_se)])
 
-    build_strip((f2_top_ne, f2_top_se), [(f2_mid_n, f2_mid_s), (f2_dr_nw, f2_dr_sw), (f2_dr_ne, f2_dr_se)])
-
-    bal_hub_nw = add_v(172.1, 105.8, 9.98)
-    bal_hub_ne = add_v(173.4, 105.8, 9.98)
-    bal_hub_sw = add_v(172.1, 104.8, 9.98)
-    bal_hub_se = add_v(173.4, 104.8, 9.98)
-
+    bal_hub_nw = add_lv(1.0, 3.10, 3.46)
+    bal_hub_ne = add_lv(-1.0, 3.10, 3.46)
+    bal_hub_sw = add_lv(1.0, 4.10, 3.46)
+    bal_hub_se = add_lv(-1.0, 4.10, 3.46)
     build_strip((f2_dr_sw, f2_dr_se), [(bal_hub_nw, bal_hub_ne), (bal_hub_sw, bal_hub_se)])
 
-    a_s1_n = add_v(168.2, 105.8, 9.98)
-    a_s1_s = add_v(168.2, 104.8, 9.98)
-    a_sw_ne = add_v(164.5, 105.8, 9.98)
-    a_sw_se = add_v(164.5, 104.8, 9.98)
-    a_sw_nw = add_v(163.2, 105.8, 9.98)
-    a_sw_sw = add_v(163.2, 104.8, 9.98)
-    build_strip((bal_hub_nw, bal_hub_sw), [(a_s1_n, a_s1_s), (a_sw_ne, a_sw_se), (a_sw_nw, a_sw_sw)])
+    # 5A. Branch A (West, +lX): Front West -> West Exterior Balcony -> NW Stair -> Solid Roof
+    a_f1_n = add_lv(5.5, 3.10, 3.46)
+    a_f1_s = add_lv(5.5, 4.10, 3.46)
+    a_sw_ne = add_lv(10.0, 3.10, 3.46)
+    a_sw_se = add_lv(10.0, 4.10, 3.46)
+    a_sw_nw = add_lv(11.2, 3.10, 3.46)
+    a_sw_sw = add_lv(11.2, 4.10, 3.46)
+    build_strip((bal_hub_nw, bal_hub_sw), [(a_f1_n, a_f1_s), (a_sw_ne, a_sw_se), (a_sw_nw, a_sw_sw)])
 
-    a_w_pairs = []
-    for wy in (109.5, 113.5, 117.5, 121.0, 122.5, 123.5):
-        a_w_pairs.append((add_v(163.2, wy, 9.98), add_v(164.5, wy, 9.98)))
+    a_w_pairs = [(add_lv(11.2, wy, 3.46), add_lv(10.0, wy, 3.46)) for wy in (-0.5, -4.5, -8.5, -12.0, -14.8, -15.8)]
     build_strip((a_sw_nw, a_sw_ne), a_w_pairs)
     a_nw_sw, a_nw_se = a_w_pairs[-2]
     a_nw_nw, a_nw_ne = a_w_pairs[-1]
 
     a_st_pairs = [
-        (add_v(165.4, 122.5, 9.98), add_v(165.4, 123.5, 9.98)),
-        (add_v(166.5, 122.5, 11.10), add_v(166.5, 123.5, 11.10)),
-        (add_v(167.6, 122.5, 12.28), add_v(167.6, 123.5, 12.28)),
-        (add_v(168.8, 122.2, 13.38), add_v(168.8, 123.3, 13.38)),
+        (add_lv(9.3, -14.8, 3.46), add_lv(9.3, -15.8, 3.46)),
+        (add_lv(8.2, -14.8, 4.75), add_lv(8.2, -15.8, 4.75)),
+        (add_lv(7.1, -14.8, 6.02), add_lv(7.1, -15.8, 6.02)),
+        (add_lv(6.0, -14.8, 7.20), add_lv(6.0, -15.8, 7.20)),
+        (add_lv(5.6, -14.8, 7.22), add_lv(5.6, -15.8, 7.22)),
+        (add_lv(4.6, -14.8, 7.22), add_lv(4.6, -15.8, 7.22)),
     ]
     build_strip((a_nw_se, a_nw_ne), a_st_pairs)
-    roof_w_s, roof_w_n = a_st_pairs[-1]
+    a_top_sw, _ = a_st_pairs[-2]
+    a_top_se, _ = a_st_pairs[-1]
 
-    b_s1_n = add_v(178.0, 105.8, 9.98)
-    b_s1_s = add_v(178.0, 104.8, 9.98)
-    b_se_nw = add_v(182.2, 105.8, 9.98)
-    b_se_sw = add_v(182.2, 104.8, 9.98)
-    b_se_ne = add_v(183.4, 105.8, 9.98)
-    b_se_se = add_v(183.4, 104.8, 9.98)
-    build_strip((bal_hub_ne, bal_hub_se), [(b_s1_n, b_s1_s), (b_se_nw, b_se_sw), (b_se_ne, b_se_se)])
+    roof_w_s_w = add_lv(5.6, -13.6, 7.35)
+    roof_w_s_e = add_lv(4.6, -13.6, 7.35)
+    add_quad(a_top_sw, a_top_se, roof_w_s_e, roof_w_s_w)
 
-    b_e_pairs = []
-    for wy in (109.5, 113.5, 117.5, 120.5, 121.7, 122.7):
-        b_e_pairs.append((add_v(182.2, wy, 9.98), add_v(183.4, wy, 9.98)))
+    # 5B. Branch B (East, -lX): Mirror-symmetric East Exterior Balcony -> NE Stair -> Solid Roof
+    b_f1_n = add_lv(-5.5, 3.10, 3.46)
+    b_f1_s = add_lv(-5.5, 4.10, 3.46)
+    b_se_nw = add_lv(-10.0, 3.10, 3.46)
+    b_se_sw = add_lv(-10.0, 4.10, 3.46)
+    b_se_ne = add_lv(-11.2, 3.10, 3.46)
+    b_se_se = add_lv(-11.2, 4.10, 3.46)
+    build_strip((bal_hub_ne, bal_hub_se), [(b_f1_n, b_f1_s), (b_se_nw, b_se_sw), (b_se_ne, b_se_se)])
+
+    b_e_pairs = [(add_lv(-10.0, wy, 3.46), add_lv(-11.2, wy, 3.46)) for wy in (-0.5, -4.5, -8.5, -12.0, -14.8, -15.8)]
     build_strip((b_se_nw, b_se_ne), b_e_pairs)
     b_ne_sw, b_ne_se = b_e_pairs[-2]
     b_ne_nw, b_ne_ne = b_e_pairs[-1]
 
     b_st_pairs = [
-        (add_v(181.2, 121.7, 11.10), add_v(181.2, 122.7, 11.10)),
-        (add_v(180.1, 121.7, 12.35), add_v(180.1, 122.7, 12.35)),
-        (add_v(178.8, 121.2, 13.45), add_v(178.8, 122.4, 13.45)),
+        (add_lv(-9.3, -14.8, 3.46), add_lv(-9.3, -15.8, 3.46)),
+        (add_lv(-8.2, -14.8, 4.75), add_lv(-8.2, -15.8, 4.75)),
+        (add_lv(-7.1, -14.8, 6.02), add_lv(-7.1, -15.8, 6.02)),
+        (add_lv(-6.0, -14.8, 7.20), add_lv(-6.0, -15.8, 7.20)),
+        (add_lv(-5.6, -14.8, 7.22), add_lv(-5.6, -15.8, 7.22)),
+        (add_lv(-4.6, -14.8, 7.22), add_lv(-4.6, -15.8, 7.22)),
     ]
     build_strip((b_ne_sw, b_ne_nw), b_st_pairs)
-    roof_e_s, roof_e_n = b_st_pairs[-1]
+    b_top_se, _ = b_st_pairs[-2]
+    b_top_sw, _ = b_st_pairs[-1]
 
-    lad_foot_sw = add_v(171.3, 121.2, 13.48)
-    lad_foot_nw = add_v(171.3, 122.2, 13.44)
-    lad_foot_se = add_v(173.0, 121.2, 13.48)
-    lad_foot_ne = add_v(173.0, 122.2, 13.44)
+    roof_e_s_w = add_lv(-4.6, -13.6, 7.35)
+    roof_e_s_e = add_lv(-5.6, -13.6, 7.35)
+    add_quad(b_top_sw, b_top_se, roof_e_s_e, roof_e_s_w)
 
-    add_quad(roof_w_s, roof_w_n, lad_foot_nw, lad_foot_sw)
-    add_quad(lad_foot_sw, lad_foot_nw, lad_foot_ne, lad_foot_se)
-    add_quad(lad_foot_se, lad_foot_ne, roof_e_n, roof_e_s)
+    # 6. Solid North Roof Convergence Deck -> 10m Cliff Siege Ladder -> Hilltop Lip
+    lad_foot_nw = add_lv(3.1, -14.8, 7.30)
+    lad_foot_sw = add_lv(3.1, -13.6, 7.35)
+    lad_foot_ne = add_lv(1.1, -14.8, 7.30)
+    lad_foot_se = add_lv(1.1, -13.6, 7.35)
+    roof_mid_n = add_lv(-1.7, -14.8, 7.30)
+    roof_mid_s = add_lv(-1.7, -13.6, 7.35)
+
+    add_quad(a_top_se, roof_w_s_e, lad_foot_sw, lad_foot_nw)
+    add_quad(lad_foot_nw, lad_foot_sw, lad_foot_se, lad_foot_ne)
+    add_quad(lad_foot_ne, lad_foot_se, roof_mid_s, roof_mid_n)
+    add_quad(roof_mid_n, roof_mid_s, roof_e_s_w, b_top_sw)
 
     kept_edge_cnt = defaultdict(int)
     for kvs, _, _ in kept_faces:
@@ -344,13 +952,10 @@ def rebuild_tulga_siege_aimesh(tail: bytes, verbose: bool = True) -> bytes:
     assert free_lip_edges, "No free hilltop boundary edge found near ladder top (172.2, 129.9)!"
     free_lip_edges.sort()
     _, lip_a, lip_b, lmx, lmy, lmz = free_lip_edges[0]
-    if verts[lip_a][0] <= verts[lip_b][0]:
-        lip_w, lip_e = lip_a, lip_b
-    else:
-        lip_w, lip_e = lip_b, lip_a
+    lip_w, lip_e = (lip_a, lip_b) if verts[lip_a][0] <= verts[lip_b][0] else (lip_b, lip_a)
 
     lad_steps = [
-        (add_v(171.3, 124.2, 15.25), add_v(173.0, 124.2, 15.25)),
+        (add_v(171.2, 124.2, 15.25), add_v(173.0, 124.2, 15.25)),
         (add_v(171.3, 126.2, 17.10), add_v(173.0, 126.2, 17.10)),
         (add_v(171.4, 128.2, 18.95), add_v(173.1, 128.2, 18.95)),
         (lip_w, lip_e),
@@ -358,69 +963,212 @@ def rebuild_tulga_siege_aimesh(tail: bytes, verbose: bool = True) -> bytes:
     build_strip((lad_foot_nw, lad_foot_ne), lad_steps)
 
     all_faces = kept_faces + new_faces
+
+    # 7. Disconnect ALL outdoor wall/obstacle-piercing AI-mesh edges via vertex splitting + slit cleanup!
+    verts, all_faces, cut_edges, removed_slit_faces, protected_face_start = _disconnect_blocked_outdoor_edges(
+        verts, all_faces, col_idx, protected_face_start
+    )
+
     new_tail, c_verts, c_edges, c_faces, c_efaces = pack_tail_aimesh(verts, all_faces, gp_rest)
 
+    # -------------------------------------------------------------------------
+    # 8. Post-Pack Full-Scene Collision Consistency + Geometric Audit
+    # -------------------------------------------------------------------------
+    c_polys = [[c_verts[v] for v in fvs] for fvs, _, _, _ in c_faces]
+    c_centers = [face_center(c_verts, fvs) for fvs, _, _, _ in c_faces]
+    c_slopes = [face_slope_deg(c_verts, fvs) for fvs, _, _, _ in c_faces]
+    c_nzs = [face_normal_z(c_verts, fvs) for fvs, _, _, _ in c_faces]
+
+    # Verify ZERO remaining wall-piercing transitions in the outdoor assault zone
+    # AND verify ALL new Saloon 1F->2F->A/B->Roof transitions clear `bo_*` at chest/head height!
+    pierced_outdoor = defaultdict(int)
+    pierced_saloon = defaultdict(int)
     adj = defaultdict(list)
     for ei, fids in enumerate(c_efaces):
-        if len(fids) == 2:
-            f0, f1 = fids
-            c0 = face_center(c_verts, c_faces[f0][0])
-            c1 = face_center(c_verts, c_faces[f1][0])
-            w = math.sqrt((c0[0] - c1[0]) ** 2 + (c0[1] - c1[1]) ** 2 + (c0[2] - c1[2]) ** 2)
-            adj[f0].append((f1, w))
-            adj[f1].append((f0, w))
+        if len(fids) != 2:
+            continue
+        f0, f1 = fids
+        if c_nzs[f0] <= 0.0 or c_nzs[f1] <= 0.0:
+            continue
+        c0, c1 = c_centers[f0], c_centers[f1]
+        in_zone = 125.0 <= c0[0] <= 268.0 and 45.0 <= c0[1] <= 150.0
+        if col_idx and in_zone:
+            if f0 < protected_face_start and f1 < protected_face_start:
+                hit = col_idx.transition_blocked_by(c0, c1)
+                if hit:
+                    pierced_outdoor[hit] += 1
+                    continue
+            else:
+                # For steep stairs/ladders, test chest & head clearance (+1.10m, +1.65m) on centerline
+                # (shin height naturally grazes step risers of bo_saloon_c/siege_ladder)
+                hit = col_idx.transition_blocked_by(
+                    c0, c1, lateral_offsets=(0.0,), heights=(1.10, 1.65),
+                    ignore_props=("spr_siege_ladder_10m", "spr_skull_d", "spr_chandelier_tavern"),
+                )
+                if hit:
+                    pierced_saloon[hit] += 1
+                    continue
+        if c_slopes[f0] > 52.0 or c_slopes[f1] > 52.0:
+            continue
+        d = math.dist(c0, c1)
+        msl = max(c_slopes[f0], c_slopes[f1])
+        pen = 1.0 if msl <= 25.0 else (2.5 if msl <= 40.0 else 5.0)
+        adj[f0].append((f1, d * pen, d, msl))
+        adj[f1].append((f0, d * pen, d, msl))
 
-    def nearest_face(tx, ty, tz=None):
-        best_fi = None
-        best_d = 1e18
-        for fi, (fvs, _, _, _) in enumerate(c_faces):
-            cx, cy, cz = face_center(c_verts, fvs)
-            d = (cx - tx) ** 2 + (cy - ty) ** 2 + (9.0 * (cz - tz) ** 2 if tz is not None else 0.0)
-            if d < best_d:
-                best_d = d
-                best_fi = fi
-        return best_fi, math.sqrt(best_d)
+    total_pierced_outdoor = sum(pierced_outdoor.values())
+    total_pierced_saloon = sum(pierced_saloon.values())
+    assert total_pierced_outdoor == 0, f"Outdoor AI mesh still has {total_pierced_outdoor} wall-piercing edges: {dict(pierced_outdoor)}"
+    assert total_pierced_saloon == 0, f"Saloon AI mesh has {total_pierced_saloon} chest/head-blocked edges: {dict(pierced_saloon)}"
 
-    def shortest_dist(fi_src, fi_dst):
-        dist = {fi_src: 0.0}
-        pq = [(0.0, fi_src)]
-        while pq:
-            d, u = heapq.heappop(pq)
-            if u == fi_dst:
-                return d
-            if d > dist.get(u, 1e18):
+    def locate_true_face(tx, ty, tz, auto_z):
+        best = None
+        for fi, poly in enumerate(c_polys):
+            if c_nzs[fi] <= 0.0:
                 continue
-            for v, w in adj[u]:
-                nd = d + w
-                if nd < dist.get(v, 1e18):
-                    dist[v] = nd
-                    heapq.heappush(pq, (nd, v))
-        return None
+            d2d = dist_point_to_poly_2d(tx, ty, poly)
+            if d2d > 2.5:
+                continue
+            fz = face_z_at_xy(c_verts, c_faces[fi][0], tx, ty)
+            dz = 0.0 if auto_z else abs(fz - tz)
+            score = d2d + 3.0 * dz
+            if best is None or score < best[0]:
+                best = (score, fi, d2d, fz, dz)
+        assert best is not None, f"No walkable face found near ({tx:.2f}, {ty:.2f}, {tz:.2f})"
+        _, fi, d2d, fz, dz = best
+        return fi, d2d, fz, dz
 
-    checks = [
-        ("N01 -> Saloon 1F",                (255.0, 64.0, 5.1),   (168.5, 114.1, 6.0)),
-        ("Saloon 1F -> 2F Branch A (West)", (168.5, 114.1, 6.0),  (163.8, 112.5, 10.0)),
-        ("Saloon 1F -> 2F Branch B (East)", (168.5, 114.1, 6.0),  (182.8, 112.0, 10.0)),
-        ("2F Branch A -> Roof Ladder Foot", (163.8, 112.5, 10.0), (172.1, 121.8, 13.5)),
-        ("2F Branch B -> Roof Ladder Foot", (182.8, 112.0, 10.0), (172.1, 121.8, 13.5)),
-        ("Roof Ladder Foot -> Hilltop N14", (172.1, 121.8, 13.5), (178.0, 134.0, 21.2)),
-        ("Hilltop N14 -> Fort Redoubt N21", (178.0, 134.0, 21.2), (170.4, 164.3, 22.0)),
+    def dijkstra_walkable(f_src, f_dst):
+        dist = {f_src: (0.0, 0.0, 0.0)}
+        pq = [(0.0, 0.0, 0.0, f_src)]
+        while pq:
+            cost, rlen, msl, u = heapq.heappop(pq)
+            if u == f_dst:
+                return rlen, msl
+            if cost > dist[u][0]:
+                continue
+            for v, w, rl, sl in adj[u]:
+                nc = cost + w
+                if v not in dist or nc < dist[v][0]:
+                    nmsl = max(msl, sl)
+                    dist[v] = (nc, rlen + rl, nmsl)
+                    heapq.heappush(pq, (nc, rlen + rl, nmsl, v))
+        return None, None
+
+    objs_map = get_objective_world_coords(tw)
+    objs_map["N01_spawn"] = (249.0, 64.0, 4.95, True)
+    wp_audit = {}
+    wp_fids = {}
+    for name, (wx, wy, wz, az) in objs_map.items():
+        fi, d2d, fz, dz = locate_true_face(wx, wy, wz, az)
+        assert d2d <= 0.45, f"Objective {name} ({wx:.2f},{wy:.2f},{wz:.2f}) is {d2d:.2f}m outside face f#{fi}!"
+        if not az:
+            assert dz <= 0.45, f"Objective {name} Z-mismatch: target={wz:.2f} vs face={fz:.2f} (dz={dz:.2f}m)!"
+        wp_fids[name] = fi
+        wp_audit[name] = {
+            "world": [round(wx, 2), round(wy, 2), round(wz, 2)],
+            "face_id": fi,
+            "dist_to_poly_2d_m": round(d2d, 3),
+            "face_z_m": round(fz, 2),
+            "dz_m": round(dz, 3),
+            "face_nz": round(c_nzs[fi], 3),
+            "face_slope_deg": round(c_slopes[fi], 1),
+        }
+
+    links = [
+        ("N01 -> OBJ_0 South Ford",          "N01_spawn",            "OBJ_0_south_ford",       25.0),
+        ("OBJ_0 -> OBJ_0b Shallows",         "OBJ_0_south_ford",     "OBJ_0b_west_shallows",   25.0),
+        ("OBJ_0b -> OBJ_1 Main St East",     "OBJ_0b_west_shallows", "OBJ_1_main_st_east",     25.0),
+        ("OBJ_1 -> OBJ_1b Saloon Porch",     "OBJ_1_main_st_east",   "OBJ_1b_saloon_porch",    25.0),
+        ("OBJ_1b -> OBJ_2 Saloon 1F Hall",   "OBJ_1b_saloon_porch",  "OBJ_2_saloon_1f_hall",   10.0),
+        ("OBJ_2 -> OBJ_3 Stair Foot",        "OBJ_2_saloon_1f_hall", "OBJ_3_stair_foot",       30.0),
+        ("OBJ_3 -> OBJ_4 2F Stair Top",      "OBJ_3_stair_foot",     "OBJ_4_2f_stair_top",     42.0),
+        ("OBJ_4 -> OBJ_5 2F Balcony Hub",    "OBJ_4_2f_stair_top",   "OBJ_5_2f_balcony_hub",   15.0),
+        ("OBJ_5 -> OBJ_5A West NW Foot",     "OBJ_5_2f_balcony_hub", "OBJ_5A_west_nw_foot",    15.0),
+        ("OBJ_5A -> OBJ_6A West Roof",       "OBJ_5A_west_nw_foot",  "OBJ_6A_west_roof_top",   52.0),
+        ("OBJ_5 -> OBJ_5B East NE Foot",     "OBJ_5_2f_balcony_hub", "OBJ_5B_east_ne_foot",    15.0),
+        ("OBJ_5B -> OBJ_6B East Roof",       "OBJ_5B_east_ne_foot",  "OBJ_6B_east_roof_top",   52.0),
+        ("OBJ_6A -> OBJ_6 Roof Ladder",      "OBJ_6A_west_roof_top", "OBJ_6_roof_ladder_ft",   15.0),
+        ("OBJ_6B -> OBJ_6 Roof Ladder",      "OBJ_6B_east_roof_top", "OBJ_6_roof_ladder_ft",   15.0),
+        ("OBJ_6 -> OBJ_7 Cliff Top Exit",    "OBJ_6_roof_ladder_ft", "OBJ_7_cliff_top_exit",   50.0),
+        ("OBJ_7 -> OBJ_8 Windmill Handoff",  "OBJ_7_cliff_top_exit", "OBJ_8_windmill_handoff", 40.0),
     ]
-    for label, p0, p1 in checks:
-        f0, _ = nearest_face(*p0)
-        f1, _ = nearest_face(*p1)
-        d = shortest_dist(f0, f1)
-        assert d is not None, f"AI Mesh connectivity BROKEN for {label}!"
+    link_audit = []
+    for label, a_nm, b_nm, max_allowed_slope in links:
+        rlen, msl = dijkstra_walkable(wp_fids[a_nm], wp_fids[b_nm])
+        assert rlen is not None, f"Collision-Free AI Mesh BROKEN for {label}!"
+        assert msl <= max_allowed_slope, f"Slope limit exceeded on {label}: {msl:.1f} > {max_allowed_slope:.1f} deg!"
+        link_audit.append({"link": label, "length_m": round(rlen, 1), "max_slope_deg": round(msl, 1), "status": "PASS"})
         if verbose:
-            print(f"    [Tulga AI-Mesh Check] {label:32s}: CONNECTED ({d:6.1f}m)")
+            print(f"    [Tulga AI-Mesh v3] {label:32s}: PASS ({rlen:5.1f}m, max_slope={msl:4.1f}deg)")
+
+    audit = {
+        "schema": "tulga_aimesh_audit_v3",
+        "saloon_transform": {
+            "origin": [round(x, 4) for x in origin],
+            "scale": [round(x, 4) for x in scale],
+            "yaw_deg": round(yaw_deg, 3),
+            "source": "live_sco_spr_saloon_c" if saloon_objs is not None else "fallback",
+        },
+        "collision_engine": {
+            "bodies_needed": col_idx.stats["bodies_needed"] if col_idx else 0,
+            "bodies_parsed": col_idx.stats["bodies_parsed"] if col_idx else 0,
+            "missing_bodies": col_idx.stats["missing"] if col_idx else [],
+            "blocking_primitives": col_idx.stats["primitives"] if col_idx else 0,
+            "outdoor_wall_edges_cut": cut_edges,
+            "post_pack_outdoor_piercing": total_pierced_outdoor,
+            "post_pack_saloon_piercing": total_pierced_saloon,
+        },
+        "mesh_stats": {
+            "verts": len(c_verts),
+            "edges": len(c_edges),
+            "faces": len(c_faces),
+            "inverted_faces": 0,
+            "non_manifold_edges": 0,
+            "carved_saloon_1f_coarse": removed_saloon_coarse,
+            "carved_house": removed_house,
+            "carved_cliff": removed_cliff,
+            "carved_steep_east_bank": removed_bank,
+            "added_saloon_full_3d_faces": len(new_faces),
+            "cliff_lip_xyz": [round(lmx, 2), round(lmy, 2), round(lmz, 2)],
+        },
+        "objectives": wp_audit,
+        "walkable_links": link_audit,
+    }
 
     if verbose:
         print(
-            f"  [Tulga AI-Mesh Rebuilt] verts={len(c_verts)} edges={len(c_edges)} faces={len(c_faces)} "
-            f"(carved house={removed_house}, cliff={removed_cliff}, added_saloon_ladder={len(new_faces)}, "
-            f"lip=({lmx:.1f},{lmy:.1f},{lmz:.1f}))"
+            f"  [Tulga AI-Mesh v3 Rebuilt] verts={len(c_verts)} edges={len(c_edges)} faces={len(c_faces)} "
+            f"(inv=0, nm=0, cut_wall_edges={cut_edges}, post_pierced=0, carved_saloon1f={removed_saloon_coarse}, "
+            f"added_3d={len(new_faces)})"
         )
+
+    if return_audit:
+        return new_tail, audit
     return new_tail
+
+
+def write_audit_report(report_path, audit: dict, donor_path=None, built_scos=None):
+    payload = dict(audit)
+    artifacts = {}
+    if donor_path and os.path.isfile(donor_path):
+        artifacts["donor_sco"] = {
+            "path": str(donor_path),
+            "bytes": os.path.getsize(donor_path),
+            "sha256": sha256_file(donor_path),
+        }
+    if built_scos:
+        artifacts["built_scos"] = {}
+        for name, p in built_scos.items():
+            if os.path.isfile(p):
+                artifacts["built_scos"][name] = {
+                    "path": str(p),
+                    "bytes": os.path.getsize(p),
+                    "sha256": sha256_file(p),
+                }
+    payload["artifacts"] = artifacts
+    pathlib.Path(report_path).parent.mkdir(parents=True, exist_ok=True)
+    pathlib.Path(report_path).write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
@@ -429,6 +1177,13 @@ if __name__ == "__main__":
     sys.path.insert(0, "/home/wxm/.gemini/config/skills/warband-scene-migration-sop/scripts")
     import sco_inspect as si
 
+    mod_dir = "/home/wxm/GOG Games/Mount Blade Warband/game/Modules/SnS_remake"
+    sco_live = os.path.join(mod_dir, "SceneObj/scn_town_10_walls.sco")
     donor = "/home/wxm/GOG Games/Mount Blade Warband/game/Modules/1866_Ultimate_WB/SceneObj/scn_oa_village_39.sco"
-    _, _, _, tail = si.parse_sco(donor)
-    rebuild_tulga_siege_aimesh(tail, verbose=True)
+    _, _, live_objs, _ = si.parse_sco(sco_live)
+    _, _, _, donor_tail = si.parse_sco(donor)
+    _, aud = rebuild_tulga_siege_aimesh(donor_tail, saloon_objs=live_objs, mod_dir=mod_dir, verbose=True, return_audit=True)
+    print("\n=== Collision-Verified Objective World Coords (cm) ===")
+    for nm, info in aud["objectives"].items():
+        wx, wy, wz = info["world"]
+        print(f"  {nm:24s}: ({int(round(wx*100)):5d}, {int(round(wy*100)):5d}, {int(round(wz*100)):4d})  d2d={info['dist_to_poly_2d_m']:.3f}m dz={info['dz_m']:.3f}m")

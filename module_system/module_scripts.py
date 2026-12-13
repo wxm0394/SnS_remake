@@ -52836,18 +52836,19 @@ scripts = [
 
   # ----------------------------------------------------------------------------
   # script_tulga_town10_get_waypoint_pos
-  # 53 个连续高密度路点索引 (0..52)：
-  #   - Stage 1 (idx 0..25) : 东南帐篷营地 -> 河谷缓坡 -> 东口木屋/马车东侧宽阔大道
-  #                           (重构 N06 绕开 city_house_a+stagecoach 堵点) -> 主街 -> 沙龙正门前
-  #   - Stage 2 (idx 26..35): 沙龙 1F 门洞 -> 室内 L 形木楼梯 -> 2F 室内南廊 -> 2F 南门 -> 前阳台
-  #   - Stage 3 (idx 36..41): A(西翼 X=163.8) / B(东翼 X=182.8) 独立外阳台与北侧外楼梯
-  #   - Stage 4 (idx 42..52): 屋顶汇合 -> 10m 崖壁攻城梯 -> 风车平台 -> 高桥 -> 要塞火炮哨楼
-  # 注：SCO 现已通过 tools/_tulga_siege_aimesh.py 缝合真实 2-流形 3D AI Mesh，不再缺高空面片。
-  # Input : arg1 = wp_idx (0..52), arg2 = tulga_lane (1=A西翼外阳台, 2=B东翼外阳台)
-  # Output: pos40 = 目标世界坐标 (X, Y, Z)
-  #         reg0  = auto_set_z_to_ground_level (1=贴地, 0=锁定3D高度防掉到楼下/桥底)
-  #         reg1  = 判定抵达半径 (cm)
-  #         reg2  = 狭窄立体路段标记 (1=沙龙/阳台/梯子, 0=宽阔路段；用于限制抖动幅度)
+  # Tulga Navigation Architecture v3 — 全图 bo_* 碰撞驱动 12 节点战略目标图 (idx 0..11)
+  #   - 0  (OBJ_0)  : 南侧缓坡渡口   (221.00,  69.00) — 绕过 crude_fence 北侧
+  #   - 1  (OBJ_0b) : 南浅滩绕倒木   (191.00,  71.00) — 绕过 fallen_tree_b 南侧
+  #   - 2  (OBJ_1)  : 主街净空入口   (185.00, 101.00) — 避开 building2/酒桶/拴马桩
+  #   - 3  (OBJ_1b) : 沙龙正门走廊口 (173.09, 105.50, Z=5.90) — 精准对准 1F 净空通道
+  #   - 4  (OBJ_2)  : 沙龙 1F 大厅   (173.43, 110.43, Z=5.90) — 避开承重柱/桌椅
+  #   - 5  (OBJ_3)  : 1F 楼梯底口    (168.95, 114.21, Z=5.90)
+  #   - 6  (OBJ_4)  : 2F 楼梯顶      (165.38, 108.10, Z=9.98)
+  #   - 7  (OBJ_5)  : 2F 前阳台枢纽  (172.71, 105.88, Z=9.98) -> A/B 分流
+  #   - 8  (OBJ_5AB): 2F 外阳台北端楼梯底 (A西 164.36,123.51 / B东 183.39,122.20, Z=9.98)
+  #   - 9  (OBJ_6AB): 实心屋顶落脚点 (A西 169.23,122.18 / B东 178.39,121.55, Z=13.48)
+  #   - 10 (OBJ_6)  : 屋顶 10m 攻城梯底口 (171.92, 121.99, Z=13.48)
+  #   - 11 (OBJ_7)  : 崖顶平缓出口   (173.00, 133.00, Z=21.46) -> 移交原生自由 AI
   # ----------------------------------------------------------------------------
   ("tulga_town10_get_waypoint_pos",
    [
@@ -52856,262 +52857,71 @@ scripts = [
 
      (set_fixed_point_multiplier, 100),
      (init_position, pos40),
-     (assign, ":x", 17040),
-     (assign, ":y", 16430),
-     (assign, ":z", 2200),
+     (assign, ":x", 17300),
+     (assign, ":y", 13300),
+     (assign, ":z", 2146),
      (assign, ":auto_z", 1),
-     (assign, ":radius_cm", 320),
+     (assign, ":radius_cm", 360),
      (assign, ":narrow_3d", 0),
 
-     # --- Stage 1: 城外低地河谷 -> 东侧宽阔大道 (重构 N06) -> 主街 -> 沙龙门前 ---
      (try_begin),
-       (eq, ":idx", 0),    # N01 东南帐篷营地 spr_teepee_b
-       (assign, ":x", 25500), (assign, ":y", 6400),  (assign, ":z", 506),
-       (assign, ":auto_z", 1), (assign, ":radius_cm", 420),
+       (eq, ":idx", 0),    # OBJ_0 南侧缓坡渡口 (绕过 crude_fence)
+       (assign, ":x", 22100), (assign, ":y", 6900),  (assign, ":z", 113),
+       (assign, ":auto_z", 1), (assign, ":radius_cm", 500),
      (else_try),
-       (eq, ":idx", 1),
-       (assign, ":x", 25200), (assign, ":y", 7100),  (assign, ":z", 500),
-       (assign, ":auto_z", 1), (assign, ":radius_cm", 340),
+       (eq, ":idx", 1),    # OBJ_0b 南浅滩 (绕过 fallen_tree_b)
+       (assign, ":x", 19100), (assign, ":y", 7100),  (assign, ":z", 18),
+       (assign, ":auto_z", 1), (assign, ":radius_cm", 500),
      (else_try),
-       (eq, ":idx", 2),
-       (assign, ":x", 24850), (assign, ":y", 7800),  (assign, ":z", 490),
-       (assign, ":auto_z", 1), (assign, ":radius_cm", 340),
+       (eq, ":idx", 2),    # OBJ_1 东主街净空入口 (避开 building2/酒桶)
+       (assign, ":x", 18500), (assign, ":y", 10100), (assign, ":z", 601),
+       (assign, ":auto_z", 1), (assign, ":radius_cm", 450),
      (else_try),
-       (eq, ":idx", 3),
-       (assign, ":x", 24550), (assign, ":y", 8600),  (assign, ":z", 475),
-       (assign, ":auto_z", 1), (assign, ":radius_cm", 340),
-     (else_try),
-       (eq, ":idx", 4),    # N02 东侧仙人掌缓坡
-       (assign, ":x", 24200), (assign, ":y", 9400),  (assign, ":z", 458),
-       (assign, ":auto_z", 1), (assign, ":radius_cm", 340),
-     (else_try),
-       (eq, ":idx", 5),
-       (assign, ":x", 23900), (assign, ":y", 10100), (assign, ":z", 430),
-       (assign, ":auto_z", 1), (assign, ":radius_cm", 340),
-     (else_try),
-       (eq, ":idx", 6),
-       (assign, ":x", 23600), (assign, ":y", 10800), (assign, ":z", 390),
-       (assign, ":auto_z", 1), (assign, ":radius_cm", 340),
-     (else_try),
-       (eq, ":idx", 7),
-       (assign, ":x", 23350), (assign, ":y", 11500), (assign, ":z", 360),
-       (assign, ":auto_z", 1), (assign, ":radius_cm", 340),
-     (else_try),
-       (eq, ":idx", 8),    # N03 东河谷下坡
-       (assign, ":x", 23150), (assign, ":y", 12200), (assign, ":z", 328),
-       (assign, ":auto_z", 1), (assign, ":radius_cm", 340),
-     (else_try),
-       (eq, ":idx", 9),
-       (assign, ":x", 22800), (assign, ":y", 12750), (assign, ":z", 335),
-       (assign, ":auto_z", 1), (assign, ":radius_cm", 340),
-     (else_try),
-       (eq, ":idx", 10),
-       (assign, ":x", 22400), (assign, ":y", 13350), (assign, ":z", 355),
-       (assign, ":auto_z", 1), (assign, ":radius_cm", 340),
-     (else_try),
-       (eq, ":idx", 11),
-       (assign, ":x", 22000), (assign, ":y", 13900), (assign, ":z", 375),
-       (assign, ":auto_z", 1), (assign, ":radius_cm", 340),
-     (else_try),
-       (eq, ":idx", 12),   # N04 白色篷车外侧（顺宽阔大道南拐，不冲崖壁与木屋死角）
-       (assign, ":x", 21550), (assign, ":y", 14300), (assign, ":z", 393),
-       (assign, ":auto_z", 1), (assign, ":radius_cm", 340),
-     (else_try),
-       (eq, ":idx", 13),
-       (assign, ":x", 21400), (assign, ":y", 13700), (assign, ":z", 380),
-       (assign, ":auto_z", 1), (assign, ":radius_cm", 320),
-     (else_try),
-       (eq, ":idx", 14),
-       (assign, ":x", 21400), (assign, ":y", 13100), (assign, ":z", 365),
-       (assign, ":auto_z", 1), (assign, ":radius_cm", 320),
-     (else_try),
-       (eq, ":idx", 15),   # N06 重构: city_house_a (X<=210.2) 东侧净空走廊
-       (assign, ":x", 21400), (assign, ":y", 12500), (assign, ":z", 360),
-       (assign, ":auto_z", 1), (assign, ":radius_cm", 320),
-     (else_try),
-       (eq, ":idx", 16),   # 绕过 stagecoach (X<=208.2) 东侧净空走廊
-       (assign, ":x", 21400), (assign, ":y", 11900), (assign, ":z", 370),
-       (assign, ":auto_z", 1), (assign, ":radius_cm", 320),
-     (else_try),
-       (eq, ":idx", 17),   # 东口大道南转角
-       (assign, ":x", 21350), (assign, ":y", 11350), (assign, ":z", 410),
-       (assign, ":auto_z", 1), (assign, ":radius_cm", 320),
-     (else_try),
-       (eq, ":idx", 18),   # 避开倒木 (208.5, 106.4) 北侧通道
-       (assign, ":x", 20950), (assign, ":y", 11150), (assign, ":z", 450),
-       (assign, ":auto_z", 1), (assign, ":radius_cm", 300),
-     (else_try),
-       (eq, ":idx", 19),   # 主街东口
-       (assign, ":x", 20450), (assign, ":y", 11100), (assign, ":z", 495),
-       (assign, ":auto_z", 1), (assign, ":radius_cm", 300),
-     (else_try),
-       (eq, ":idx", 20),   # N07 主街东段
-       (assign, ":x", 19950), (assign, ":y", 10900), (assign, ":z", 525),
-       (assign, ":auto_z", 1), (assign, ":radius_cm", 300),
-     (else_try),
-       (eq, ":idx", 21),
-       (assign, ":x", 19450), (assign, ":y", 10650), (assign, ":z", 550),
-       (assign, ":auto_z", 1), (assign, ":radius_cm", 300),
-     (else_try),
-       (eq, ":idx", 22),
-       (assign, ":x", 19000), (assign, ":y", 10300), (assign, ":z", 575),
-       (assign, ":auto_z", 1), (assign, ":radius_cm", 300),
-     (else_try),
-       (eq, ":idx", 23),   # 避开马车 spr_cart (187.4, 104.5) 南侧
-       (assign, ":x", 18500), (assign, ":y", 10150), (assign, ":z", 590),
-       (assign, ":auto_z", 1), (assign, ":radius_cm", 300),
-     (else_try),
-       (eq, ":idx", 24),   # N08 主街警长办公室对面
-       (assign, ":x", 17950), (assign, ":y", 10150), (assign, ":z", 600),
-       (assign, ":auto_z", 1), (assign, ":radius_cm", 300),
-     (else_try),
-       (eq, ":idx", 25),   # 沙龙正门前广场
-       (assign, ":x", 17300), (assign, ":y", 10350), (assign, ":z", 595),
-       (assign, ":auto_z", 1), (assign, ":radius_cm", 260),
-
-     # --- Stage 2: 沙龙 1F -> 实测 L 形室内楼梯 -> 2F 室内南廊 -> 2F 南门 -> 前阳台 ---
-     (else_try),
-       (eq, ":idx", 26),   # N09 沙龙 1F 南门洞 (X=172.0..173.5, Y=106.5)
-       (assign, ":x", 17280), (assign, ":y", 10650), (assign, ":z", 595),
-       (assign, ":auto_z", 0), (assign, ":radius_cm", 180), (assign, ":narrow_3d", 1),
-     (else_try),
-       (eq, ":idx", 27),   # 1F 东侧净空（绕过 1F 圆桌 (170.4, 110.5)）
-       (assign, ":x", 17320), (assign, ":y", 11080), (assign, ":z", 595),
-       (assign, ":auto_z", 0), (assign, ":radius_cm", 180), (assign, ":narrow_3d", 1),
-     (else_try),
-       (eq, ":idx", 28),   # 1F 吧台前转角
-       (assign, ":x", 17120), (assign, ":y", 11380), (assign, ":z", 595),
-       (assign, ":auto_z", 0), (assign, ":radius_cm", 180), (assign, ":narrow_3d", 1),
-     (else_try),
-       (eq, ":idx", 29),   # N10 1F 室内木楼梯底口
-       (assign, ":x", 16850), (assign, ":y", 11410), (assign, ":z", 605),
-       (assign, ":auto_z", 0), (assign, ":radius_cm", 170), (assign, ":narrow_3d", 1),
-     (else_try),
-       (eq, ":idx", 30),   # 室内 L 形楼梯转角平台 (Z=6.84)
-       (assign, ":x", 16580), (assign, ":y", 11410), (assign, ":z", 684),
-       (assign, ":auto_z", 0), (assign, ":radius_cm", 170), (assign, ":narrow_3d", 1),
-     (else_try),
-       (eq, ":idx", 31),   # 室内楼梯南行中段 (Z=8.30)
-       (assign, ":x", 16580), (assign, ":y", 11120), (assign, ":z", 830),
-       (assign, ":auto_z", 0), (assign, ":radius_cm", 170), (assign, ":narrow_3d", 1),
-     (else_try),
-       (eq, ":idx", 32),   # N11 2F 室内楼梯顶落脚点 (Z=9.85)
-       (assign, ":x", 16580), (assign, ":y", 10800), (assign, ":z", 985),
-       (assign, ":auto_z", 0), (assign, ":radius_cm", 180), (assign, ":narrow_3d", 1),
-     (else_try),
-       (eq, ":idx", 33),   # 2F 室内南廊向东往南门
-       (assign, ":x", 16930), (assign, ":y", 10800), (assign, ":z", 985),
-       (assign, ":auto_z", 0), (assign, ":radius_cm", 180), (assign, ":narrow_3d", 1),
-     (else_try),
-       (eq, ":idx", 34),   # 2F 南墙出门洞 (唯一通往外阳台的门)
-       (assign, ":x", 17280), (assign, ":y", 10680), (assign, ":z", 992),
-       (assign, ":auto_z", 0), (assign, ":radius_cm", 160), (assign, ":narrow_3d", 1),
-     (else_try),
-       (eq, ":idx", 35),   # N12 2F 室外前阳台 / A-B 动态分流枢纽
-       (assign, ":x", 17280), (assign, ":y", 10530), (assign, ":z", 998),
-       (assign, ":auto_z", 0), (assign, ":radius_cm", 170), (assign, ":narrow_3d", 1),
-
-     # --- Stage 3A / 3B: 沙龙 2F 室外双翼阳台 -> 北侧外楼梯上屋顶 ---
-     (else_try),
-       (eq, ":idx", 36),
-       (assign, ":auto_z", 0), (assign, ":radius_cm", 170), (assign, ":narrow_3d", 1),
-       (try_begin),
-         (eq, ":tulga_lane", 2),  # 通道 B (东翼外阳台)
-         (assign, ":x", 17800), (assign, ":y", 10530), (assign, ":z", 998),
-       (else_try),                # 通道 A (西翼外阳台)
-         (assign, ":x", 16800), (assign, ":y", 10530), (assign, ":z", 998),
-       (try_end),
-     (else_try),
-       (eq, ":idx", 37),
-       (assign, ":auto_z", 0), (assign, ":radius_cm", 170), (assign, ":narrow_3d", 1),
-       (try_begin),
-         (eq, ":tulga_lane", 2),  # B 东南外转角
-         (assign, ":x", 18280), (assign, ":y", 10530), (assign, ":z", 998),
-       (else_try),                # A 西南外转角
-         (assign, ":x", 16380), (assign, ":y", 10550), (assign, ":z", 998),
-       (try_end),
-     (else_try),
-       (eq, ":idx", 38),
-       (assign, ":auto_z", 0), (assign, ":radius_cm", 180), (assign, ":narrow_3d", 1),
-       (try_begin),
-         (eq, ":tulga_lane", 2),  # B 东侧外阳台走廊
-         (assign, ":x", 18280), (assign, ":y", 11200), (assign, ":z", 998),
-       (else_try),                # A 西侧外阳台走廊
-         (assign, ":x", 16380), (assign, ":y", 11250), (assign, ":z", 998),
-       (try_end),
-     (else_try),
-       (eq, ":idx", 39),
-       (assign, ":auto_z", 0), (assign, ":radius_cm", 180), (assign, ":narrow_3d", 1),
-       (try_begin),
-         (eq, ":tulga_lane", 2),  # B 东侧外阳台北端
-         (assign, ":x", 18280), (assign, ":y", 11850), (assign, ":z", 998),
-       (else_try),                # A 西侧外阳台北端
-         (assign, ":x", 16380), (assign, ":y", 11950), (assign, ":z", 998),
-       (try_end),
-     (else_try),
-       (eq, ":idx", 40),
-       (assign, ":auto_z", 0), (assign, ":radius_cm", 170), (assign, ":narrow_3d", 1),
-       (try_begin),
-         (eq, ":tulga_lane", 2),  # B 东北角外楼梯底
-         (assign, ":x", 18280), (assign, ":y", 12220), (assign, ":z", 998),
-       (else_try),                # A 西北角外楼梯底
-         (assign, ":x", 16400), (assign, ":y", 12300), (assign, ":z", 998),
-       (try_end),
-     (else_try),
-       (eq, ":idx", 41),
-       (assign, ":auto_z", 0), (assign, ":radius_cm", 170), (assign, ":narrow_3d", 1),
-       (try_begin),
-         (eq, ":tulga_lane", 2),  # B 东北外楼梯中段
-         (assign, ":x", 18050), (assign, ":y", 12220), (assign, ":z", 1185),
-       (else_try),                # A 西北外楼梯中段
-         (assign, ":x", 16720), (assign, ":y", 12300), (assign, ":z", 1185),
-       (try_end),
-
-     # --- Stage 4: 屋顶汇合 -> 10m 崖壁攻城梯 -> 山顶要塞突破 ---
-     (else_try),
-       (eq, ":idx", 42),   # A04 / B04 屋顶北平台汇合点（10m 梯底）
-       (assign, ":x", 17210), (assign, ":y", 12180), (assign, ":z", 1348),
-       (assign, ":auto_z", 0), (assign, ":radius_cm", 190), (assign, ":narrow_3d", 1),
-     (else_try),
-       (eq, ":idx", 43),   # N13 崖壁 10m 攻城梯中段 spr_siege_ladder_10m
-       (assign, ":x", 17210), (assign, ":y", 12600), (assign, ":z", 1710),
-       (assign, ":auto_z", 0), (assign, ":radius_cm", 190), (assign, ":narrow_3d", 1),
-     (else_try),
-       (eq, ":idx", 44),   # 10m 攻城梯崖顶出口
-       (assign, ":x", 17220), (assign, ":y", 13050), (assign, ":z", 2090),
+       (eq, ":idx", 3),    # OBJ_1b 沙龙南正门走廊口 (local -0.45, 4.00)
+       (assign, ":x", 17309), (assign, ":y", 10550), (assign, ":z", 590),
        (assign, ":auto_z", 0), (assign, ":radius_cm", 220), (assign, ":narrow_3d", 1),
      (else_try),
-       (eq, ":idx", 45),   # N14 崖顶风车西平台
-       (assign, ":x", 17800), (assign, ":y", 13400), (assign, ":z", 2119),
-       (assign, ":auto_z", 0), (assign, ":radius_cm", 280),
+       (eq, ":idx", 4),    # OBJ_2 沙龙 1F 大厅净空中轴 (local -0.45, -1.50, 避开承重柱)
+       (assign, ":x", 17343), (assign, ":y", 11043), (assign, ":z", 590),
+       (assign, ":auto_z", 0), (assign, ":radius_cm", 220), (assign, ":narrow_3d", 1),
      (else_try),
-       (eq, ":idx", 46),   # N15 山顶高桥 spr_bridge01 (桥面 Z=20.61)
-       (assign, ":x", 16080), (assign, ":y", 14220), (assign, ":z", 2061),
-       (assign, ":auto_z", 0), (assign, ":radius_cm", 250), (assign, ":narrow_3d", 1),
+       (eq, ":idx", 5),    # OBJ_3 1F 室内木楼梯底口 (local 4.8, -5.35)
+       (assign, ":x", 16895), (assign, ":y", 11421), (assign, ":z", 590),
+       (assign, ":auto_z", 0), (assign, ":radius_cm", 210), (assign, ":narrow_3d", 1),
      (else_try),
-       (eq, ":idx", 47),   # N16 土门/要塞入口 spr_earth_gate_a
-       (assign, ":x", 15110), (assign, ":y", 14370), (assign, ":z", 1795),
-       (assign, ":auto_z", 0), (assign, ":radius_cm", 280),
+       (eq, ":idx", 6),    # OBJ_4 2F 室内楼梯顶落脚点 (local 8.3, 1.70, Z=9.98)
+       (assign, ":x", 16538), (assign, ":y", 10810), (assign, ":z", 998),
+       (assign, ":auto_z", 0), (assign, ":radius_cm", 220), (assign, ":narrow_3d", 1),
      (else_try),
-       (eq, ":idx", 48),   # N17 要塞内院坡道
-       (assign, ":x", 16300), (assign, ":y", 15500), (assign, ":z", 1331),
-       (assign, ":auto_z", 1), (assign, ":radius_cm", 340),
+       (eq, ":idx", 7),    # OBJ_5 2F 室外前阳台分流枢纽 (local 0.0, 3.60, Z=9.98)
+       (assign, ":x", 17271), (assign, ":y", 10588), (assign, ":z", 998),
+       (assign, ":auto_z", 0), (assign, ":radius_cm", 220), (assign, ":narrow_3d", 1),
      (else_try),
-       (eq, ":idx", 49),   # N18 山顶核心广场
-       (assign, ":x", 17500), (assign, ":y", 17000), (assign, ":z", 1956),
-       (assign, ":auto_z", 1), (assign, ":radius_cm", 360),
+       (eq, ":idx", 8),    # OBJ_5A / OBJ_5B 2F 外阳台北端外楼梯底
+       (assign, ":auto_z", 0), (assign, ":radius_cm", 220), (assign, ":narrow_3d", 1),
+       (try_begin),
+         (eq, ":tulga_lane", 2),  # B 东翼东北角外楼梯底
+         (assign, ":x", 18339), (assign, ":y", 12220), (assign, ":z", 998),
+       (else_try),                # A 西翼西北角外楼梯底
+         (assign, ":x", 16436), (assign, ":y", 12351), (assign, ":z", 998),
+       (try_end),
      (else_try),
-       (eq, ":idx", 50),   # N19 东院/茅厕侧 spr_outhouse
-       (assign, ":x", 18800), (assign, ":y", 17100), (assign, ":z", 2221),
-       (assign, ":auto_z", 1), (assign, ":radius_cm", 340),
+       (eq, ":idx", 9),    # OBJ_6A / OBJ_6B 实心屋顶落脚平台
+       (assign, ":auto_z", 0), (assign, ":radius_cm", 220), (assign, ":narrow_3d", 1),
+       (try_begin),
+         (eq, ":tulga_lane", 2),
+         (assign, ":x", 17839), (assign, ":y", 12155), (assign, ":z", 1348),
+       (else_try),
+         (assign, ":x", 16923), (assign, ":y", 12218), (assign, ":z", 1348),
+       (try_end),
      (else_try),
-       (eq, ":idx", 51),   # N20 南侧栅栏城墙栈道
-       (assign, ":x", 18000), (assign, ":y", 16400), (assign, ":z", 1490),
-       (assign, ":auto_z", 0), (assign, ":radius_cm", 300),
+       (eq, ":idx", 10),   # OBJ_6 屋顶 10m 攻城梯底口
+       (assign, ":x", 17192), (assign, ":y", 12199), (assign, ":z", 1348),
+       (assign, ":auto_z", 0), (assign, ":radius_cm", 220), (assign, ":narrow_3d", 1),
      (else_try),
-       (eq, ":idx", 52),   # N21 南缘火炮哨楼 spr_french_cannon (终点)
-       (assign, ":x", 17040), (assign, ":y", 16430), (assign, ":z", 2200),
-       (assign, ":auto_z", 0), (assign, ":radius_cm", 300),
+       (eq, ":idx", 11),   # OBJ_7 崖顶平缓出口平台 (f#3991, slope=16.8deg, Z=21.46)
+       (assign, ":x", 17300), (assign, ":y", 13300), (assign, ":z", 2146),
+       (assign, ":auto_z", 0), (assign, ":radius_cm", 280), (assign, ":narrow_3d", 1),
      (try_end),
 
      (position_set_x, pos40, ":x"),
@@ -53129,10 +52939,10 @@ scripts = [
 
   # ----------------------------------------------------------------------------
   # script_tulga_town10_assign_saloon_branch
-  # 动态负载均衡：统计当前正在走通道 A (西翼, branch=1) 与通道 B (东翼, branch=2)
-  # 的存活进攻方人数 (idx 36..41 == 1-based slot 37..42)，优先分流到人数更少的一侧。
+  # 动态负载均衡：统计当前在 A(西翼, branch=1) 与 B(东翼, branch=2) 外阳台/屋顶段
+  # (idx 7..8 == 1-based slot 8..9) 的存活进攻方人数，优先分流到人数更少的一侧。
   # Input : arg1 = agent_no
-  # Output: reg0 = 分配的通道号 (1=A西翼外阳台, 2=B东翼外阳台)
+  # Output: reg0 = 分配的通道号 (1=A西翼, 2=B东翼)
   # ----------------------------------------------------------------------------
   ("tulga_town10_assign_saloon_branch",
    [
@@ -53145,7 +52955,7 @@ scripts = [
        (agent_is_alive, ":other"),
        (agent_is_human, ":other"),
        (agent_get_slot, ":o_idx", ":other", slot_agent_tulga_wp_idx),
-       (is_between, ":o_idx", 37, 43),  # 1-based slot_wp 37..42 == idx 36..41
+       (is_between, ":o_idx", 9, 11),  # 1-based slot_wp 9..10 == idx 8..9
        (agent_get_slot, ":o_br", ":other", slot_agent_tulga_branch),
        (try_begin),
          (eq, ":o_br", 1),
@@ -53179,9 +52989,9 @@ scripts = [
 
   # ----------------------------------------------------------------------------
   # script_tulga_town10_init_single_attacker
-  # 幂等初始化单个进攻方非玩家士兵：仅当 slot_agent_tulga_wp_idx == 0 (未初始化) 时执行。
-  # 使用 1-based 路点编码：0=未初始化, 1..53=有效路点 (idx=val-1), -1=已移交自由AI。
-  # Output: reg0 = 1 表示本次完成了初始化，0 表示已初始化或不符合条件
+  # 幂等初始化单个进攻方非玩家士兵：仅当 slot_agent_tulga_wp_idx == 0 时执行。
+  # 1-based 编码：0=未初始化, 1..11=有效目标节点 (idx=val-1), -1=已登崖顶移交自由AI, -2=5人实验暂停态。
+  # Output: reg0 = 1 表示本次完成了初始化
   # ----------------------------------------------------------------------------
   ("tulga_town10_init_single_attacker",
    [
@@ -53196,41 +53006,43 @@ scripts = [
 
        (set_fixed_point_multiplier, 100),
        (try_begin),
-         (eq, TULGA_RELOCATE_ATTACKERS_TO_TIPI_CAMP, 1),
-         (store_random_in_range, ":rx", 25150, 25950),
-         (store_random_in_range, ":ry", 6050,  6850),
-         (init_position, pos41),
-         (position_set_x, pos41, ":rx"),
-         (position_set_y, pos41, ":ry"),
-         (position_set_z_to_ground_level, pos41),
-         (agent_set_position, ":agent_no", pos41),
-         (assign, ":start_idx", 1),     # 0-based: 已在 N01，直接向 idx 1 (252, 71) 推进
-         (assign, ":start_slot", 2),    # 1-based: slot = idx + 1
+         (gt, "$g_tulga_probe_mode", 0),
+         # 5 人隔离实验激活期间，新刷出的增援暂挂为 -2 原地待命，避免干扰实验样本
+         (agent_set_slot, ":agent_no", slot_agent_tulga_wp_idx, -2),
+         (agent_get_position, pos41, ":agent_no"),
+         (agent_set_scripted_destination, ":agent_no", pos41, 1, 0),
        (else_try),
-         (assign, ":start_idx", 0),
-         (assign, ":start_slot", 1),
+         (try_begin),
+           (eq, TULGA_RELOCATE_ATTACKERS_TO_TIPI_CAMP, 1),
+           (store_random_in_range, ":rx", 24600, 25200),
+           (store_random_in_range, ":ry", 6100,  6700),
+           (init_position, pos41),
+           (position_set_x, pos41, ":rx"),
+           (position_set_y, pos41, ":ry"),
+           (position_set_z_to_ground_level, pos41),
+           (agent_set_position, ":agent_no", pos41),
+         (try_end),
+
+         (agent_set_slot, ":agent_no", slot_agent_tulga_wp_idx, 1),  # idx 0 = OBJ_0 南侧缓坡渡口
+         (agent_set_slot, ":agent_no", slot_agent_tulga_branch, 0),
+         (agent_set_slot, ":agent_no", slot_agent_tulga_stall_ticks, 0),
+         (agent_get_position, pos42, ":agent_no"),
+         (position_get_x, ":ax", pos42),
+         (position_get_y, ":ay", pos42),
+         (agent_set_slot, ":agent_no", slot_agent_tulga_last_x_cm, ":ax"),
+         (agent_set_slot, ":agent_no", slot_agent_tulga_last_y_cm, ":ay"),
+
+         (call_script, "script_tulga_town10_get_waypoint_pos", 0, 1),
+         (agent_set_scripted_destination, ":agent_no", pos40, reg0, 0),
+         (agent_force_rethink, ":agent_no"),
+         (assign, reg0, 1),
        (try_end),
-
-       (agent_set_slot, ":agent_no", slot_agent_tulga_wp_idx, ":start_slot"),
-       (agent_set_slot, ":agent_no", slot_agent_tulga_branch, 0),
-       (agent_set_slot, ":agent_no", slot_agent_tulga_stall_ticks, 0),
-       (agent_get_position, pos42, ":agent_no"),
-       (position_get_x, ":ax", pos42),
-       (position_get_y, ":ay", pos42),
-       (agent_set_slot, ":agent_no", slot_agent_tulga_last_x_cm, ":ax"),
-       (agent_set_slot, ":agent_no", slot_agent_tulga_last_y_cm, ":ay"),
-
-       (call_script, "script_tulga_town10_get_waypoint_pos", ":start_idx", 1),
-       (agent_set_scripted_destination, ":agent_no", pos40, reg0, 0),
-       (agent_force_rethink, ":agent_no"),
-       (assign, reg0, 1),
      (try_end),
    ]),
 
   # ----------------------------------------------------------------------------
   # script_tulga_town10_initial_deploy
-  # 在 t=0.35s (ti_once) 执行，且在任务模板中严格置于原生 0.2s 攻城指令与
-  # common_siege_init_ai_and_belfry / common_siege_ai_trigger_init_2 之后，确保最后接管。
+  # t=0.35s (ti_once) 接管图尔加攻城进攻方，置于 0.2s 触发器之后确保最后接管。
   # ----------------------------------------------------------------------------
   ("tulga_town10_initial_deploy",
    [
@@ -53260,10 +53072,9 @@ scripts = [
            (call_script, "script_tulga_town10_init_single_attacker", ":agent_no"),
            (val_add, ":deployed_cnt", reg0),
          (else_try),
-           # 若玩家也在进攻方（非观战 Team 2），一并搬迁至东南帐篷营地 N01 阵前
            (eq, TULGA_RELOCATE_ATTACKERS_TO_TIPI_CAMP, 1),
            (init_position, pos41),
-           (position_set_x, pos41, 25500),
+           (position_set_x, pos41, 24900),
            (position_set_y, pos41, 6400),
            (position_set_z_to_ground_level, pos41),
            (agent_set_position, ":agent_no", pos41),
@@ -53271,14 +53082,12 @@ scripts = [
        (try_end),
 
        (assign, reg0, ":deployed_cnt"),
-       (display_message, "@【图尔加攻城导航已启用】已将 {reg0} 名进攻方部署至东南帐篷营地 N01，沿 53 步连续导航与沙龙立体 AI Mesh 推进。", 0xFF44FFFF),
+       (display_message, "@【图尔加碰撞一致性导航 v3】已部署 {reg0} 名进攻方走零穿障南渡口+沙龙立体网（按 F8 切单兵/5人无敌实验）。", 0xFF44FFFF),
      (try_end),
    ]),
 
   # ----------------------------------------------------------------------------
   # script_tulga_town10_attacker_spawn_init
-  # 只要开局部署已完成 ($g_tulga_deploy_done == 1)，任何 0.35s 之后新生成的
-  # 进攻方士兵（含增援波次）均立即幂等初始化。
   # ----------------------------------------------------------------------------
   ("tulga_town10_attacker_spawn_init",
    [
@@ -53306,11 +53115,12 @@ scripts = [
 
   # ----------------------------------------------------------------------------
   # script_tulga_town10_siege_pathfinding_tick
-  # 每 1.0 秒执行一次：仅在 $g_tulga_deploy_done == 1 后运行；
-  # 严格校验 slot_agent_tulga_wp_idx：0=未初始化(先补初始化，绝不当成路点0)、
-  # 1..53=有效路点 (idx=slot-1)、-1=已完成并移交自由AI。
-  # 停滞检测修复：enemy_blocking 必须同层 (|az-fz|<=220cm) 且胸口高度有真实视线 (LOS)，
-  # 杜绝隔墙/隔楼层敌人导致停滞计数被误清零、士兵永久顶墙的问题。
+  # Tulga Navigation Architecture v2 目标驱动控制器（每 1.0 秒运行一次）：
+  #   1. 目标未变时绝不每秒重复下发 destination：通过 agent_get_scripted_destination 差量核对，
+  #      仅在目标区切换、目标漂移 (>80cm / 室外 >280cm) 或确认真停滞时下发一次，零打断引擎 A*。
+  #   2. 严禁无条件跳点（彻底移除 stalls>=8 跳过节点），必须真实抵达区域且满足楼层 Z 高差。
+  #   3. 同层 (|az-fz|<=220cm) + 胸口视线 (LOS) 战斗感知，隔墙/隔层敌人不清零停滞计数。
+  #   4. 2F 外阳台段 (idx 7) 若前端遇堵允许动态改选 A/B 另一翼通道。
   # ----------------------------------------------------------------------------
   ("tulga_town10_siege_pathfinding_tick",
    [
@@ -53340,13 +53150,13 @@ scripts = [
            (eq, ":slot_wp", 0),
            (call_script, "script_tulga_town10_init_single_attacker", ":agent_no"),
          (else_try),
-           (ge, ":slot_wp", 1),  # 仅处理已初始化的 1..53 (-1 表示已移交自由AI)
-           (store_sub, ":idx", ":slot_wp", 1),  # 转为 0..52 路点索引
+           (ge, ":slot_wp", 1),  # 仅处理 1..11 (-1=已交自由AI, -2=5人实验暂停)
+           (store_sub, ":idx", ":slot_wp", 1),  # 0..10
 
            (agent_get_slot, ":tulga_lane", ":agent_no", slot_agent_tulga_branch),
            (try_begin),
              (eq, ":tulga_lane", 0),
-             (ge, ":idx", 36),
+             (ge, ":idx", 8),
              (call_script, "script_tulga_town10_assign_saloon_branch", ":agent_no"),
              (assign, ":tulga_lane", reg0),
            (try_end),
@@ -53354,8 +53164,9 @@ scripts = [
            (call_script, "script_tulga_town10_get_waypoint_pos", ":idx", ":tulga_lane"),
            (assign, ":auto_z", reg0),
            (assign, ":radius_cm", reg1),
+           (assign, ":narrow_3d", reg2),
 
-           # 计算 3D 距离与 Z 轴高差（防止 1F 误触发 2F、2F 误触发屋顶路点）
+           # 3D 距离与楼层高差校验（严防 1F 误触发 2F / 2F 误触发屋顶 / 屋顶误触发崖顶）
            (agent_get_position, pos41, ":agent_no"),
            (get_distance_between_positions, ":dist_cm", pos41, pos40),
            (position_get_z, ":az", pos41),
@@ -53363,23 +53174,30 @@ scripts = [
            (store_sub, ":dz", ":az", ":tz"),
            (val_abs, ":dz"),
 
+           (assign, ":max_dz", 180),
+           (try_begin),
+             (eq, ":idx", 11),
+             (assign, ":max_dz", 220),
+           (try_end),
+
            (assign, ":advanced", 0),
            (try_begin),
              (le, ":dist_cm", ":radius_cm"),
              (this_or_next|eq, ":auto_z", 1),
-             (le, ":dz", 190),
+             (le, ":dz", ":max_dz"),
              (val_add, ":idx", 1),
              (assign, ":advanced", 1),
              (agent_set_slot, ":agent_no", slot_agent_tulga_stall_ticks, 0),
-             # 刚离开 N12 室外前阳台 (idx 35 -> 36) 时执行 A/B 动态负载均衡分流
+             # 离开 2F 前阳台枢纽 (idx 7 -> 8) 时执行 A/B 动态负载均衡分流
              (try_begin),
-               (eq, ":idx", 36),
+               (eq, ":idx", 8),
                (call_script, "script_tulga_town10_assign_saloon_branch", ":agent_no"),
                (assign, ":tulga_lane", reg0),
              (try_end),
            (try_end),
 
-           # --- 同层+真视线战斗感知停滞检测与无瞬移寻路恢复 ---
+           # --- 同层+真视线战斗感知停滞诊断（严禁跳点） ---
+           (assign, ":need_issue", ":advanced"),
            (assign, ":jitter_reissue", 0),
            (try_begin),
              (eq, ":advanced", 0),
@@ -53400,15 +53218,14 @@ scripts = [
                (gt, ":def_act", 0),
                (agent_set_slot, ":agent_no", slot_agent_tulga_stall_ticks, 0),
              (else_try),
-               (lt, ":moved_l1", 80),
+               (lt, ":moved_l1", 65),
                (agent_get_slot, ":stalls", ":agent_no", slot_agent_tulga_stall_ticks),
                (val_add, ":stalls", 1),
                (agent_set_slot, ":agent_no", slot_agent_tulga_stall_ticks, ":stalls"),
 
                (try_begin),
-                 (ge, ":stalls", 3),
+                 (ge, ":stalls", 4),
                  (assign, ":enemy_blocking", 0),
-                 # 构造自身胸口高度 (z + 130cm) 用于真实视线 (LOS) 检测，防止隔墙/隔层误判
                  (copy_position, pos43, pos41),
                  (store_add, ":az_eye", ":az", 130),
                  (position_set_z, pos43, ":az_eye"),
@@ -53438,10 +53255,11 @@ scripts = [
                    (eq, ":enemy_blocking", 1),
                    (agent_set_slot, ":agent_no", slot_agent_tulga_stall_ticks, 0),
                  (else_try),
-                   (eq, ":stalls", 3),
+                   (eq, ":stalls", 4),
+                   # 若在 2F 前阳台刚分流段遇堵 (idx==8 且仍在南侧 Y<110m)，动态改选另一翼
                    (try_begin),
-                     # 仅在 2F 室外前阳台刚分流段 (idx 36..37) 允许换侧绕开拥堵
-                     (is_between, ":idx", 36, 38),
+                     (eq, ":idx", 8),
+                     (lt, ":ay", 11000),
                      (try_begin),
                        (eq, ":tulga_lane", 1),
                        (assign, ":tulga_lane", 2),
@@ -53450,29 +53268,12 @@ scripts = [
                      (try_end),
                      (agent_set_slot, ":agent_no", slot_agent_tulga_branch, ":tulga_lane"),
                    (try_end),
+                   (assign, ":need_issue", 1),
                    (agent_force_rethink, ":agent_no"),
                  (else_try),
-                   (eq, ":stalls", 6),
-                   (assign, ":jitter_reissue", 1),
-                   (agent_force_rethink, ":agent_no"),
-                 (else_try),
-                   # 无瞬移拥堵脱困：若已被友军挤在当前路点附近 (<=450cm 且同层) 持续停滞 >=8s，
-                   # 直接推进到下一路点避免整队在窄口堆叠死锁（绝不瞬移）
                    (ge, ":stalls", 8),
-                   (le, ":dist_cm", 450),
-                   (this_or_next|eq, ":auto_z", 1),
-                   (le, ":dz", 180),
-                   (val_add, ":idx", 1),
-                   (assign, ":advanced", 1),
-                   (agent_set_slot, ":agent_no", slot_agent_tulga_stall_ticks, 0),
-                   (try_begin),
-                     (eq, ":idx", 36),
-                     (call_script, "script_tulga_town10_assign_saloon_branch", ":agent_no"),
-                     (assign, ":tulga_lane", reg0),
-                   (try_end),
-                 (else_try),
-                   (ge, ":stalls", 10),
                    (assign, ":jitter_reissue", 1),
+                   (assign, ":need_issue", 1),
                    (agent_set_slot, ":agent_no", slot_agent_tulga_stall_ticks, 4),
                    (agent_force_rethink, ":agent_no"),
                  (try_end),
@@ -53480,11 +53281,25 @@ scripts = [
              (else_try),
                (agent_set_slot, ":agent_no", slot_agent_tulga_stall_ticks, 0),
              (try_end),
+
+             # 目标漂移核对 (agent_get_scripted_destination): 仅当目标被外部系统意外篡改时才补发
+             (try_begin),
+               (eq, ":need_issue", 0),
+               (agent_get_scripted_destination, pos45, ":agent_no"),
+               (get_distance_between_positions, ":dest_err", pos45, pos40),
+               (assign, ":err_thresh", 280),
+               (try_begin),
+                 (eq, ":narrow_3d", 1),
+                 (assign, ":err_thresh", 90),
+               (try_end),
+               (gt, ":dest_err", ":err_thresh"),
+               (assign, ":need_issue", 1),
+             (try_end),
            (try_end),
 
-           # --- 更新 1-based 槽位或抵达终点 N21 后移交原生自由 AI ---
+           # --- 更新 1-based 槽位或抵达崖顶 OBJ_7 后移交原生自由 AI 冲锋要塞 ---
            (try_begin),
-             (gt, ":idx", 52),
+             (gt, ":idx", 11),
              (agent_set_slot, ":agent_no", slot_agent_tulga_wp_idx, -1),
              (agent_clear_scripted_mode, ":agent_no"),
              (agent_ai_set_always_attack_in_melee, ":agent_no", 1),
@@ -53492,32 +53307,241 @@ scripts = [
            (else_try),
              (store_add, ":next_slot", ":idx", 1),
              (agent_set_slot, ":agent_no", slot_agent_tulga_wp_idx, ":next_slot"),
-             (call_script, "script_tulga_town10_get_waypoint_pos", ":idx", ":tulga_lane"),
-             (assign, ":re_auto_z", reg0),
-             (assign, ":re_narrow_3d", reg2),
              (try_begin),
-               (eq, ":jitter_reissue", 1),
-               (position_get_x, ":jx", pos40),
-               (position_get_y, ":jy", pos40),
+               (eq, ":need_issue", 1),
+               (call_script, "script_tulga_town10_get_waypoint_pos", ":idx", ":tulga_lane"),
+               (assign, ":re_auto_z", reg0),
+               (assign, ":re_narrow_3d", reg2),
                (try_begin),
-                 (eq, ":re_narrow_3d", 1),
-                 (store_random_in_range, ":ox", -20, 21),
-                 (store_random_in_range, ":oy", -20, 21),
+                 (eq, ":jitter_reissue", 1),
+                 (position_get_x, ":jx", pos40),
+                 (position_get_y, ":jy", pos40),
+                 (try_begin),
+                   (eq, ":re_narrow_3d", 1),
+                   (store_random_in_range, ":ox", -20, 21),
+                   (store_random_in_range, ":oy", -20, 21),
+                 (else_try),
+                   (store_random_in_range, ":ox", -60, 61),
+                   (store_random_in_range, ":oy", -60, 61),
+                 (try_end),
+                 (val_add, ":jx", ":ox"),
+                 (val_add, ":jy", ":oy"),
+                 (position_set_x, pos40, ":jx"),
+                 (position_set_y, pos40, ":jy"),
                (else_try),
-                 (store_random_in_range, ":ox", -70, 71),
-                 (store_random_in_range, ":oy", -70, 71),
+                 # 室外开阔渡口/大道按 agent_no 错开横向列距 (±200cm)，避免排成单列长龙
+                 (eq, ":re_narrow_3d", 0),
+                 (store_mod, ":col", ":agent_no", 5),
+                 (val_sub, ":col", 2),
+                 (val_mul, ":col", 90),
+                 (position_get_x, ":jx", pos40),
+                 (val_add, ":jx", ":col"),
+                 (position_set_x, pos40, ":jx"),
                (try_end),
-               (val_add, ":jx", ":ox"),
-               (val_add, ":jy", ":oy"),
-               (position_set_x, pos40, ":jx"),
-               (position_set_y, pos40, ":jy"),
-               (agent_set_scripted_destination, ":agent_no", pos40, ":re_auto_z", 0),
-             (else_try),
                (agent_set_scripted_destination, ":agent_no", pos40, ":re_auto_z", 0),
              (try_end),
            (try_end),
          (try_end),
        (try_end),
+     (try_end),
+   ]),
+
+  # ----------------------------------------------------------------------------
+  # script_tulga_town10_toggle_probe_5
+  # F8 热键 — 实验 A（单兵无敌人/无拥堵纯净寻路）& 5 人并发验证开关：
+  #   Mode 1: 单兵沙龙上楼纯净测试（1名士兵从沙龙门前走 OBJ_2->崖顶，双方暂时停火零干扰）
+  #   Mode 2: 单兵全图净空走廊测试（1名士兵从 N01 走南渡口->东主街->沙龙->崖顶，停火零干扰）
+  #   Mode 3: 5人沙龙上楼并发测试（停火零干扰，对比单兵 vs 拥堵）
+  #   Mode 0: 关闭实验，恢复敌对交战与全军正常攻城
+  # ----------------------------------------------------------------------------
+  ("tulga_town10_toggle_probe_5",
+   [
+     (store_current_scene, ":cur_scn"),
+     (try_begin),
+       (this_or_next|eq, ":cur_scn", "scn_town_10_walls"),
+       (eq, ":cur_scn", "scn_qb_narra_goldrush_siege"),
+       (set_fixed_point_multiplier, 100),
+       (assign, ":atk_team_1", "$attacker_team"),
+       (try_begin),
+         (le, ":atk_team_1", 0),
+         (assign, ":atk_team_1", 1),
+       (try_end),
+
+       (val_add, "$g_tulga_probe_mode", 1),
+       (try_begin),
+         (gt, "$g_tulga_probe_mode", 3),
+         (assign, "$g_tulga_probe_mode", 0),
+       (try_end),
+
+       (try_begin),
+         (eq, "$g_tulga_probe_mode", 0),
+         # 恢复攻守双方正常敌对关系与全军推进
+         (team_set_relation, 0, 1, -1),
+         (team_set_relation, 1, 0, -1),
+         (try_for_agents, ":ag"),
+           (agent_is_active, ":ag"),
+           (agent_is_alive, ":ag"),
+           (agent_is_human, ":ag"),
+           (agent_is_non_player, ":ag"),
+           (agent_get_team, ":tm", ":ag"),
+           (this_or_next|eq, ":tm", ":atk_team_1"),
+           (eq, ":tm", "$attacker_team_2"),
+           (agent_slot_eq, ":ag", slot_agent_tulga_wp_idx, -2),
+           (agent_set_slot, ":ag", slot_agent_tulga_wp_idx, 1),
+           (agent_set_slot, ":ag", slot_agent_tulga_stall_ticks, 0),
+           (call_script, "script_tulga_town10_get_waypoint_pos", 0, 1),
+           (agent_set_scripted_destination, ":ag", pos40, reg0, 0),
+           (agent_force_rethink, ":ag"),
+         (try_end),
+         (display_message, "@【F8 实验已关闭】已恢复攻守交战与全军目标图推进。", 0xFF88FF88),
+       (else_try),
+         # 隔离实验期间双方暂时中立停火，100% 排除战斗/火力干扰，纯测静态 AI Mesh 寻路！
+         (team_set_relation, 0, 1, 0),
+         (team_set_relation, 1, 0, 0),
+         (store_mission_timer_a, "$g_tulga_probe_start_t"),
+         (assign, "$g_tulga_probe_ag_1", -1),
+         (assign, "$g_tulga_probe_ag_2", -1),
+         (assign, "$g_tulga_probe_ag_3", -1),
+         (assign, "$g_tulga_probe_ag_4", -1),
+         (assign, "$g_tulga_probe_ag_5", -1),
+         (assign, ":picked", 0),
+         (assign, ":target_cnt", 1),
+         (assign, ":start_idx", 4),   # Mode 1/3: OBJ_2 沙龙 1F 大厅
+         (assign, ":spawn_x", 17309),
+         (assign, ":spawn_y", 10550),
+         (try_begin),
+           (eq, "$g_tulga_probe_mode", 2),
+           (assign, ":target_cnt", 1),
+           (assign, ":start_idx", 0), # Mode 2: OBJ_0 南侧渡口全程
+           (assign, ":spawn_x", 24900),
+           (assign, ":spawn_y", 6400),
+         (else_try),
+           (eq, "$g_tulga_probe_mode", 3),
+           (assign, ":target_cnt", 5),
+           (assign, ":start_idx", 4),
+           (assign, ":spawn_x", 17309),
+           (assign, ":spawn_y", 10500),
+         (try_end),
+         (store_add, ":start_slot", ":start_idx", 1),
+
+         (try_for_agents, ":ag"),
+           (agent_is_active, ":ag"),
+           (agent_is_alive, ":ag"),
+           (agent_is_human, ":ag"),
+           (agent_is_non_player, ":ag"),
+           (agent_get_team, ":tm", ":ag"),
+           (this_or_next|eq, ":tm", ":atk_team_1"),
+           (eq, ":tm", "$attacker_team_2"),
+           (try_begin),
+             (lt, ":picked", ":target_cnt"),
+             (val_add, ":picked", 1),
+             (try_begin),
+               (eq, ":picked", 1), (assign, "$g_tulga_probe_ag_1", ":ag"),
+             (else_try),
+               (eq, ":picked", 2), (assign, "$g_tulga_probe_ag_2", ":ag"),
+             (else_try),
+               (eq, ":picked", 3), (assign, "$g_tulga_probe_ag_3", ":ag"),
+             (else_try),
+               (eq, ":picked", 4), (assign, "$g_tulga_probe_ag_4", ":ag"),
+             (else_try),
+               (assign, "$g_tulga_probe_ag_5", ":ag"),
+             (try_end),
+             (assign, ":dx_p", 0),
+             (try_begin),
+               (gt, ":target_cnt", 1),
+               (store_sub, ":dx_p", ":picked", 3),
+               (val_mul, ":dx_p", 60),
+             (try_end),
+             (store_add, ":px", ":spawn_x", ":dx_p"),
+             (init_position, pos41),
+             (position_set_x, pos41, ":px"),
+             (position_set_y, pos41, ":spawn_y"),
+             (position_set_z_to_ground_level, pos41),
+             (agent_set_position, ":ag", pos41),
+             (agent_set_slot, ":ag", slot_agent_tulga_wp_idx, ":start_slot"),
+             (agent_set_slot, ":ag", slot_agent_tulga_branch, 0),
+             (agent_set_slot, ":ag", slot_agent_tulga_stall_ticks, 0),
+             (agent_set_slot, ":ag", slot_agent_tulga_last_x_cm, ":px"),
+             (agent_set_slot, ":ag", slot_agent_tulga_last_y_cm, ":spawn_y"),
+             (call_script, "script_tulga_town10_get_waypoint_pos", ":start_idx", 1),
+             (agent_set_scripted_destination, ":ag", pos40, reg0, 0),
+             (agent_force_rethink, ":ag"),
+           (else_try),
+             (agent_set_slot, ":ag", slot_agent_tulga_wp_idx, -2),
+             (agent_get_position, pos41, ":ag"),
+             (agent_set_scripted_destination, ":ag", pos41, 1, 0),
+           (try_end),
+         (try_end),
+
+         (try_begin),
+           (eq, "$g_tulga_probe_mode", 1),
+           (display_message, "@【F8 实验A1：单兵无敌沙龙上楼】1名士兵在沙龙门前（已停火/禁拥堵），纯测 1F->楼梯->2F->阳台->屋顶->崖顶！", 0xFFFFCC33),
+         (else_try),
+           (eq, "$g_tulga_probe_mode", 2),
+           (display_message, "@【F8 实验A2：单兵无敌全图走廊】1名士兵在N01（已停火/禁拥堵），纯测 南渡口->东主街->沙龙->崖顶！", 0xFFFFCC33),
+         (else_try),
+           (display_message, "@【F8 实验A3：5人沙龙上楼并发】5名士兵在沙龙门前（已停火），对比单兵与小队并发！", 0xFFFFCC33),
+         (try_end),
+       (try_end),
+     (try_end),
+   ]),
+
+  # ----------------------------------------------------------------------------
+  # script_tulga_town10_probe_5_telemetry
+  # 每 2.0 秒打印当前实验样本（1人或5人）的实时 (X, Y, Z)、当前目标节点与停滞计数
+  # ----------------------------------------------------------------------------
+  ("tulga_town10_probe_5_telemetry",
+   [
+     (store_current_scene, ":cur_scn"),
+     (try_begin),
+       (gt, "$g_tulga_probe_mode", 0),
+       (this_or_next|eq, ":cur_scn", "scn_town_10_walls"),
+       (eq, ":cur_scn", "scn_qb_narra_goldrush_siege"),
+       (set_fixed_point_multiplier, 100),
+       (store_mission_timer_a, ":now"),
+       (store_sub, reg0, ":now", "$g_tulga_probe_start_t"),
+       (assign, ":max_k", 2),
+       (try_begin),
+         (eq, "$g_tulga_probe_mode", 3),
+         (assign, ":max_k", 6),
+       (try_end),
+       (str_clear, s50),
+       (try_for_range, ":k", 1, ":max_k"),
+         (assign, ":ag", -1),
+         (try_begin),
+           (eq, ":k", 1), (assign, ":ag", "$g_tulga_probe_ag_1"),
+         (else_try),
+           (eq, ":k", 2), (assign, ":ag", "$g_tulga_probe_ag_2"),
+         (else_try),
+           (eq, ":k", 3), (assign, ":ag", "$g_tulga_probe_ag_3"),
+         (else_try),
+           (eq, ":k", 4), (assign, ":ag", "$g_tulga_probe_ag_4"),
+         (else_try),
+           (assign, ":ag", "$g_tulga_probe_ag_5"),
+         (try_end),
+         (assign, reg1, ":k"),
+         (try_begin),
+           (ge, ":ag", 0),
+           (agent_is_active, ":ag"),
+           (agent_is_alive, ":ag"),
+           (agent_get_position, pos41, ":ag"),
+           (position_get_x, reg2, pos41), (val_div, reg2, 100),
+           (position_get_y, reg3, pos41), (val_div, reg3, 100),
+           (position_get_z, reg4, pos41), (val_div, reg4, 10),
+           (agent_get_slot, ":sl", ":ag", slot_agent_tulga_wp_idx),
+           (try_begin),
+             (ge, ":sl", 1),
+             (store_sub, reg5, ":sl", 1),
+           (else_try),
+             (assign, reg5, ":sl"),
+           (try_end),
+           (agent_get_slot, reg6, ":ag", slot_agent_tulga_stall_ticks),
+           (str_store_string, s50, "@{s50} #{reg1}[O{reg5}:({reg2},{reg3},z{reg4}dm) s{reg6}]"),
+         (else_try),
+           (str_store_string, s50, "@{s50} #{reg1}[DEAD]"),
+         (try_end),
+       (try_end),
+       (display_message, "@[实验A t={reg0}s]{s50}", 0xFFCCFF66),
      (try_end),
    ]),
 ]

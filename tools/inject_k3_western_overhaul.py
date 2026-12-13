@@ -494,10 +494,15 @@ def build_goldrush_siege_scenes(spr_ids):
                 continue
         base_objs.append(o)
 
-    # Rebuild siege AI mesh: carve House+Stagecoach dead-zone & >42-deg south cliff,
-    # and edge-stitch Saloon 1F->L-stairs->2F->A/B exterior balconies->North stairs->Roof->10m Ladder->Hilltop!
-    from _tulga_siege_aimesh import rebuild_tulga_siege_aimesh
-    tail = rebuild_tulga_siege_aimesh(tail, verbose=True)
+    # Rebuild siege AI mesh v3 (Full-Scene Collision-Aware AI Mesh Builder):
+    #   - Parses 98/99 real `bo_*` collision bodies from Resource/ + CommonRes/
+    #   - Replaces coarse Saloon 1F wall-piercing faces with local-orthogonal 1F aisle + full 3D stairs/balconies/roof/ladder
+    #   - Cuts ALL 149 outdoor obstacle-piercing edges via vertex splitting (`post_pierced == 0`)
+    #   - Forces 100% upward CCW normals (`inv == 0`), 0 non-manifold edges (`nm == 0`)
+    from _tulga_siege_aimesh import rebuild_tulga_siege_aimesh, write_audit_report
+    tail, tulga_audit = rebuild_tulga_siege_aimesh(
+        tail, saloon_objs=base_objs, mod_dir=str(SNS_DIR), verbose=True, return_audit=True
+    )
 
     # Shared Hilltop Defense EPs (EP 10..15 courtyard/reserve + EP 40..47 8 bastion/battlement gunners)
     # Note: EP 10 Z=20.80 satisfies audit_siege_sco.py height check vs EP 40..47 (avg Z=21.28, within [-1.8, +1.5]m!)
@@ -565,6 +570,19 @@ def build_goldrush_siege_scenes(spr_ids):
         qb_objs.append(make_ep_obj(ep_no, x, y, z, yaw))
     n2, sz2 = write_sco("scn_qb_narra_goldrush_siege.sco", magic, ver, qb_objs, tail)
     print(f"  [Custom Battle #19] scn_qb_narra_goldrush_siege.sco: {n2} objs, {sz2:,} B")
+
+    # Emit verifiable JSON audit report with SHA-256 of donor + built SCOs & geometry metrics
+    audit_report_path = SNS_DIR / "build" / "reports" / "tulga_aimesh_audit.json"
+    write_audit_report(
+        audit_report_path,
+        tulga_audit,
+        donor_path=src,
+        built_scos={
+            "scn_town_10_walls.sco": SCENEOBJ_DIR / "scn_town_10_walls.sco",
+            "scn_qb_narra_goldrush_siege.sco": SCENEOBJ_DIR / "scn_qb_narra_goldrush_siege.sco",
+        },
+    )
+    print(f"  [Tulga Audit Report] Written to {audit_report_path}")
 
 
 def main():

@@ -2755,6 +2755,10 @@ common_siege_attacker_do_not_stall = (
       (agent_get_team, ":agent_team", ":agent_no"),
       (this_or_next|eq, ":agent_team", "$attacker_team"),
       (eq, ":agent_team", "$attacker_team_2"),
+      # Preserve Tulga Objective Graph control until attacker reaches cliff top (-1);
+      # all other castles have slot_agent_tulga_wp_idx == 0 so behavior is 100% unchanged.
+      (agent_get_slot, ":tulga_obj", ":agent_no", slot_agent_tulga_wp_idx),
+      (le, ":tulga_obj", 0),
       (agent_ai_set_always_attack_in_melee, ":agent_no", 1),
     (try_end),
     ])
@@ -2763,6 +2767,13 @@ common_tulga_town10_siege_reset = (
   ti_before_mission_start, 0, 0, [],
   [
     (assign, "$g_tulga_deploy_done", 0),
+    (assign, "$g_tulga_probe_mode", 0),
+    (assign, "$g_tulga_probe_start_t", 0),
+    (assign, "$g_tulga_probe_ag_1", -1),
+    (assign, "$g_tulga_probe_ag_2", -1),
+    (assign, "$g_tulga_probe_ag_3", -1),
+    (assign, "$g_tulga_probe_ag_4", -1),
+    (assign, "$g_tulga_probe_ag_5", -1),
   ])
 
 common_tulga_town10_siege_deploy = (
@@ -2782,6 +2793,18 @@ common_tulga_town10_siege_pathfinding = (
   1.0, 0, 0, [],
   [
     (call_script, "script_tulga_town10_siege_pathfinding_tick"),
+  ])
+
+common_tulga_town10_probe_hotkey = (
+  0, 0, 0, [(key_clicked, key_f8)],
+  [
+    (call_script, "script_tulga_town10_toggle_probe_5"),
+  ])
+
+common_tulga_town10_probe_telemetry = (
+  2.0, 0, 0, [(gt, "$g_tulga_probe_mode", 0)],
+  [
+    (call_script, "script_tulga_town10_probe_5_telemetry"),
   ])
 
 common_battle_check_friendly_kills = (
@@ -10475,7 +10498,14 @@ mission_templates = [
        [
          (call_script, "script_destiny_cb_siege_deploy_defenders", 0),
          (set_show_messages, 0),
+         (store_current_scene, ":cb_scn"),
          (try_begin),
+           # Tulga Gold Rush siege uses its own Objective Graph controller at t=0.35s;
+           # skip global mordr_charge so native charge orders never compete with scripted navigation.
+           (this_or_next|eq, ":cb_scn", "scn_town_10_walls"),
+           (eq, ":cb_scn", "scn_qb_narra_goldrush_siege"),
+           (team_give_order, 1, grc_everyone, mordr_stand_ground),
+         (else_try),
            # No belfry in scene (Ladder / Breach siege maps): Attackers charge immediately
            (eq, "$last_belfry_object_pos", slot_scene_belfry_props_begin),
            (team_give_order, 1, grc_everyone, mordr_charge),
@@ -10496,6 +10526,8 @@ mission_templates = [
       common_tulga_town10_siege_deploy,
       common_tulga_town10_siege_spawn,
       common_tulga_town10_siege_pathfinding,
+      common_tulga_town10_probe_hotkey,
+      common_tulga_town10_probe_telemetry,
 
       # Belfry Push Guard (every 1.0s while belfry is rolling toward the wall, $belfry_positioned < 3):
       # Keeps main attacker line holding ground and snaps any agent who climbed onto the moving belfry back to ground level
@@ -10738,7 +10770,14 @@ mission_templates = [
        [
          (call_script, "script_destiny_cb_siege_deploy_defenders", 0),
          (set_show_messages, 0),
+         (store_current_scene, ":cb_scn"),
          (try_begin),
+           # Tulga Gold Rush siege uses its own Objective Graph controller at t=0.35s;
+           # skip global mordr_charge so native charge orders never compete with scripted navigation.
+           (this_or_next|eq, ":cb_scn", "scn_town_10_walls"),
+           (eq, ":cb_scn", "scn_qb_narra_goldrush_siege"),
+           (team_give_order, 1, grc_everyone, mordr_stand_ground),
+         (else_try),
            # No belfry in scene (Ladder / Breach siege maps): Attackers charge immediately
            (eq, "$last_belfry_object_pos", slot_scene_belfry_props_begin),
            (team_give_order, 1, grc_everyone, mordr_charge),
@@ -10759,6 +10798,8 @@ mission_templates = [
       common_tulga_town10_siege_deploy,
       common_tulga_town10_siege_spawn,
       common_tulga_town10_siege_pathfinding,
+      common_tulga_town10_probe_hotkey,
+      common_tulga_town10_probe_telemetry,
 
       # Belfry Push Guard (every 1.0s while belfry is rolling toward the wall, $belfry_positioned < 3):
       # Keeps main attacker line holding ground and snaps any agent who climbed onto the moving belfry back to ground level

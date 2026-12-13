@@ -1930,7 +1930,7 @@ from formations_v5.formAI_constants import *
 slot_agent_initial_entry_point = 80  # SnS original: 0 (agent)
 # --- Tulga (scn_town_10_walls) staged siege pathfinding & Saloon A/B load balancing ---
 # Dedicated partition: AGENT_SLOT_PARTITIONS["tulga_siege_pathfinding"] = (100, 104)
-slot_agent_tulga_wp_idx       = 100  # 0=uninitialized, 1..53=active waypoint (idx=val-1), -1=handed off to free AI
+slot_agent_tulga_wp_idx       = 100  # 0=uninitialized, 1..12=Collision-Verified Objective node (idx=val-1), -1=free AI, -2=probe paused
 slot_agent_tulga_branch       = 101  # 0=unassigned, 1=Saloon Channel A (West balcony), 2=Channel B (East balcony)
 slot_agent_tulga_stall_ticks  = 102  # Consecutive 1s non-combat ticks with <0.8m movement
 slot_agent_tulga_last_x_cm    = 103  # Last X position in cm for stall detection
