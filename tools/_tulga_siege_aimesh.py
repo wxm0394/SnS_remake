@@ -42,6 +42,12 @@ _FALLBACK_ORIGIN = (172.9338836669922, 109.11556243896484, 6.865653991699219)
 _FALLBACK_SCALE = (0.9000000357627869, 0.9000000357627869, 0.9000000357627869)
 _FALLBACK_YAW_DEG = 176.0772705078125
 
+# Shared spatial bounds covering the full assault corridor from N01 (Y=64) through
+# High Bridge NW (OBJ_9, Y=150.5) and Fort Breach (OBJ_10, Y=166.0 + 8m margin),
+# stopping safely south of the inner fort sally door (Y=176.6).
+COLLISION_INDEX_ZONE = (115.0, 275.0, 40.0, 182.0)
+OUTDOOR_CUT_ZONE = (125.0, 268.0, 45.0, 174.0)
+
 
 def sha256_file(path) -> str:
     h = hashlib.sha256()
@@ -288,7 +294,7 @@ def _parse_bodies_from_brf(brf_path: str, targets: set):
 class SceneCollisionIndex:
     """Spatial hash over all real `bo_*` blocking collision primitives in the assault & town zone."""
 
-    def __init__(self, mod_dir: str, objs, zone=(115.0, 275.0, 40.0, 165.0)):
+    def __init__(self, mod_dir: str, objs, zone=COLLISION_INDEX_ZONE):
         self.mod_dir = mod_dir
         self.zone = zone
         self.walls = []
@@ -627,7 +633,7 @@ def _disconnect_blocked_outdoor_edges(verts, faces, col_idx: SceneCollisionIndex
 
     # Identify all outdoor shared edges that pierce any real `bo_*` obstacle
     blocked_pairs = set()
-    x0, x1, y0, y1 = 125.0, 268.0, 45.0, 155.0
+    x0, x1, y0, y1 = OUTDOOR_CUT_ZONE
     for ek, fs in e_to_f.items():
         if len(fs) != 2:
             continue
@@ -1151,7 +1157,7 @@ def rebuild_tulga_siege_aimesh(
         if c_nzs[f0] <= 0.0 or c_nzs[f1] <= 0.0:
             continue
         c0, c1 = c_centers[f0], c_centers[f1]
-        in_zone = 125.0 <= c0[0] <= 268.0 and 45.0 <= c0[1] <= 155.0
+        in_zone = OUTDOOR_CUT_ZONE[0] <= c0[0] <= OUTDOOR_CUT_ZONE[1] and OUTDOOR_CUT_ZONE[2] <= c0[1] <= OUTDOOR_CUT_ZONE[3]
         if col_idx and in_zone:
             if f0 < protected_face_start and f1 < protected_face_start:
                 hit = col_idx.transition_blocked_by(c0, c1)
