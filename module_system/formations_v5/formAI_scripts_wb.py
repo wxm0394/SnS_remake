@@ -432,13 +432,67 @@ formAI_scripts = [
             (try_end),
           (try_end),
           
-          # bum rush enemy archers? (FIXED Motomataru slot typo: check ":slot" instead of ":enemy_agent_nearest_infantry_div"!)
+          # SnS_remake Five-Nation Infantry Doctrine Tag (K1=Academy, K2=White-Guard, K3=West, K4=Whalers, K5=Inquisition)
+          #   0 = Heavy Advance (K5 Inquisition / K2 White-Guard / default): >60m wide fast advance, 18..60m tighten, <18m charge
+          #   1 = Mid-Close Burst Skirmish (K4 Whalers): >35m loose + hold_fire, 18..35m fire_at_will harpoons, <18m charge
+          #   2 = Firearm Line Volley (K1 Academy / K3 Western): wide ranks halt & volley at 20..75m, <20m unlock & charge
+          (team_get_slot, ":ai_faction", ":team_no", slot_team_faction),
           (try_begin),
+            (is_between, ":ai_faction", "fac_player_faction", kingdoms_end),
+            (faction_slot_ge, ":ai_faction", slot_faction_culture, 1),
+            (faction_get_slot, ":ai_faction", ":ai_faction", slot_faction_culture),
+          (try_end),
+          (assign, ":inf_doctrine", 0),
+          (try_begin),
+            (this_or_next | eq, ":ai_faction", "fac_kingdom_4"),
+            (eq, ":ai_faction", "fac_culture_4"),
+            (assign, ":inf_doctrine", 1),
+          (else_try),
+            (this_or_next | eq, ":ai_faction", "fac_kingdom_1"),
+            (this_or_next | eq, ":ai_faction", "fac_culture_1"),
+            (this_or_next | eq, ":ai_faction", "fac_kingdom_3"),
+            (eq, ":ai_faction", "fac_culture_3"),
+            (assign, ":inf_doctrine", 2),
+          (try_end),
+
+          (get_distance_between_positions, ":inf_dist_to_enemy", Infantry_Pos, Nearest_Enemy_Troop_Pos),
+          (assign, ":unlock_dist", AI_infantry_unlock_charge_dist),
+          (try_begin),
+            (eq, ":inf_doctrine", 2),
+            (assign, ":unlock_dist", AI_firearm_unlock_charge_dist),
+          (try_end),
+
+          # K4 Whalers fire discipline: hold harpoons beyond 35m to prevent straggling, burst volley <= 35m
+          (try_begin),
+            (eq, ":inf_doctrine", 1),
+            (try_begin),
+              (gt, ":inf_dist_to_enemy", AI_whaler_harpoon_fire_dist),
+              (team_give_order, ":team_no", grc_infantry, mordr_hold_fire),
+            (else_try),
+              (team_give_order, ":team_no", grc_infantry, mordr_fire_at_will),
+            (try_end),
+          (else_try),
+            (eq, ":inf_doctrine", 2),
+            (team_give_order, ":team_no", grc_infantry, mordr_fire_at_will),
+          (try_end),
+
+          # Hard close-range unlock rule: ANY enemy within <18m (or <20m for K1/K3 firearm lines)
+          # immediately clears scripted formation lock (script_formation_end) and triggers mordr_charge!
+          (try_begin),
+            (lt, ":inf_dist_to_enemy", ":unlock_dist"),
+            (call_script, "script_formation_end", ":team_no", grc_infantry),
+            (team_get_movement_order, reg0, ":team_no", grc_infantry),
+            (try_begin),
+              (neq, reg0, mordr_charge),
+              (team_give_order, ":team_no", grc_infantry, mordr_charge),
+            (try_end),
+
+          # bum rush enemy archers? (FIXED Motomataru slot typo: check ":slot" instead of ":enemy_agent_nearest_infantry_div"!)
+          (else_try),
             (store_add, ":slot", slot_team_d0_type, ":enemy_agent_nearest_infantry_div"),
             (this_or_next | team_slot_eq, ":enemy_agent_nearest_infantry_team", ":slot", sdt_archer),
             (team_slot_eq, ":enemy_agent_nearest_infantry_team", ":slot", sdt_skirmisher),
-            (get_distance_between_positions, reg0, Infantry_Pos, Nearest_Enemy_Troop_Pos),
-            (le, reg0, AI_charge_distance),
+            (le, ":inf_dist_to_enemy", AI_charge_distance),
             (call_script, "script_formation_end", ":team_no", grc_infantry),
             (team_get_movement_order, reg0, ":team_no", grc_infantry),
             (try_begin),
@@ -500,11 +554,22 @@ formAI_scripts = [
               (store_add, ":slot", slot_team_d0_formation, grc_infantry),
               (team_set_slot, ":team_no", ":slot", ":infantry_formation"),
               
-              #adjust spacing for long swung weapons
+              #adjust spacing for long swung weapons + firearm-era wide advance / faction doctrine
               (store_add, ":slot", slot_team_d0_swung_weapon_length, grc_infantry),
               (team_get_slot, ":spacing", ":team_no", ":slot"),
               (val_add, ":spacing", 25),	#rounding for 50cm
               (val_div, ":spacing", 50),
+              (try_begin),
+                # K4 Whalers always advance loose; any faction >60m widens +2 tiers to cross gunfire near full speed
+                (this_or_next | eq, ":inf_doctrine", 1),
+                (gt, ":inf_dist_to_enemy", AI_wide_advance_distance),
+                (val_add, ":spacing", AI_wide_advance_extra_spacing),
+              (else_try),
+                # K1 Academy / K3 Western keep wide thin ranks (+1 tier) at volley range to avoid bunching
+                (eq, ":inf_doctrine", 2),
+                (val_add, ":spacing", 1),
+              (try_end),
+              (val_min, ":spacing", 4),
               (store_add, ":slot", slot_team_d0_formation_space, grc_infantry),
               (team_set_slot, ":team_no", ":slot", ":spacing"),
               
@@ -521,8 +586,16 @@ formAI_scripts = [
               (assign, ":place_leader_by_infantry", 1),
             (try_end),
             
-            #hold near archers?
+            # K1 Academy / K3 Western firearm infantry: halt in wide line ranks & volley fire at 20..75m
             (try_begin),
+              (eq, ":inf_doctrine", 2),
+              (ge, ":inf_dist_to_enemy", AI_firearm_unlock_charge_dist),
+              (le, ":inf_dist_to_enemy", AI_firearm_volley_max_dist),
+              (copy_position, pos1, Infantry_Pos),
+              (call_script, "script_point_y_toward_position", pos1, Nearest_Enemy_Troop_Pos),
+
+            #hold near archers?
+            (else_try),
               (eq, ":infantry_order", mordr_hold),
               (gt, ":num_archers", 0),
               # (copy_position, pos1, Archers_Pos),
@@ -592,8 +665,10 @@ formAI_scripts = [
                 (try_end),
               (try_end),
               
-              #reassemble if too scattered
+              #reassemble if too scattered (disabled >60m and for K4 Whalers so long-range advance stays fast)
               (try_begin),
+                (neq, ":inf_doctrine", 1),
+                (le, ":inf_dist_to_enemy", AI_wide_advance_distance),
                 (call_script, "script_get_distance_to_battlegroup", ":team_no", grc_infantry, pos60),	#we're using enemy troop as a reference
                 (val_sub, reg0, ":distance_to_enemy_troop"),
                 (gt, reg0, 1500),	#division center too far from where it should be (probably because of
