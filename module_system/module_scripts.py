@@ -53610,6 +53610,87 @@ scripts = [
        (display_message, "@[实验A t={reg0}s]{s50}", 0xFFCCFF66),
      (try_end),
    ]),
+
+  # ----------------------------------------------------------------------------
+  # script_tulga_town10_census_telemetry
+  # 仅在 $cheat_mode == 1 且图尔加攻城已部署时每 5 秒打印一次各阶段活兵人数与停滞汇总，
+  # 便于 30-100 人实机压测直接定位瓶颈（闸口排队 / 沙龙内 / 外阳台屋顶 / 爬梯 / 高桥 / 自由冲锋）。
+  # ----------------------------------------------------------------------------
+  ("tulga_town10_census_telemetry",
+   [
+     (store_current_scene, ":cur_scn"),
+     (try_begin),
+       (eq, "$cheat_mode", 1),
+       (eq, "$g_tulga_deploy_done", 1),
+       (this_or_next|eq, ":cur_scn", "scn_town_10_walls"),
+       (eq, ":cur_scn", "scn_qb_narra_goldrush_siege"),
+       (assign, ":atk_team_1", "$attacker_team"),
+       (try_begin),
+         (le, ":atk_team_1", 0),
+         (assign, ":atk_team_1", 1),
+       (try_end),
+       (assign, ":tot", 0),
+       (assign, ":c_approach", 0),
+       (assign, ":c_gate", 0),
+       (assign, ":c_saloon", 0),
+       (assign, ":c_roof", 0),
+       (assign, ":c_ladder", 0),
+       (assign, ":c_bridge", 0),
+       (assign, ":c_free", 0),
+       (assign, ":c_stalled", 0),
+       (try_for_agents, ":ag"),
+         (agent_is_active, ":ag"),
+         (agent_is_alive, ":ag"),
+         (agent_is_human, ":ag"),
+         (agent_is_non_player, ":ag"),
+         (agent_get_team, ":tm", ":ag"),
+         (this_or_next|eq, ":tm", ":atk_team_1"),
+         (eq, ":tm", "$attacker_team_2"),
+         (val_add, ":tot", 1),
+         (agent_get_slot, ":sl", ":ag", slot_agent_tulga_wp_idx),
+         (try_begin),
+           (eq, ":sl", -1),
+           (val_add, ":c_free", 1),
+         (else_try),
+           (is_between, ":sl", 1, 4),      # slot 1..3 == O0..O1 (渡口/主街)
+           (val_add, ":c_approach", 1),
+         (else_try),
+           (eq, ":sl", 4),                 # slot 4 == O1a (沙龙前街集结闸口)
+           (val_add, ":c_gate", 1),
+         (else_try),
+           (is_between, ":sl", 5, 10),     # slot 5..9 == O1b..O5 (沙龙 1F~2F 室内)
+           (val_add, ":c_saloon", 1),
+         (else_try),
+           (is_between, ":sl", 10, 12),    # slot 10..11 == O5AB..O6AB (外阳台/屋顶)
+           (val_add, ":c_roof", 1),
+         (else_try),
+           (is_between, ":sl", 12, 15),    # slot 12..14 == O6..O7 (10m 梯/崖顶)
+           (val_add, ":c_ladder", 1),
+         (else_try),
+           (is_between, ":sl", 15, 18),    # slot 15..17 == O8..O10 (高桥/主堡突破口)
+           (val_add, ":c_bridge", 1),
+         (try_end),
+         (try_begin),
+           (ge, ":sl", 1),
+           (agent_get_slot, ":st", ":ag", slot_agent_tulga_stall_ticks),
+           (ge, ":st", 4),
+           (val_add, ":c_stalled", 1),
+         (try_end),
+       (try_end),
+       (gt, ":tot", 0),
+       (store_mission_timer_a, reg0),
+       (assign, reg1, ":tot"),
+       (assign, reg2, ":c_approach"),
+       (assign, reg3, ":c_gate"),
+       (assign, reg4, ":c_saloon"),
+       (assign, reg5, ":c_roof"),
+       (assign, reg6, ":c_ladder"),
+       (assign, reg7, ":c_bridge"),
+       (assign, reg8, ":c_free"),
+       (assign, reg9, ":c_stalled"),
+       (display_message, "@[图尔加战情 t={reg0}s 活兵={reg1}] 街渡={reg2} 闸口排队={reg3} 沙龙内={reg4}/12 阳台屋顶={reg5} 爬梯={reg6} 高桥突破={reg7} 自由冲锋={reg8} 停滞={reg9}", 0xFF66EEFF),
+     (try_end),
+   ]),
 ]
 
 # === UNIFIED MODULAR SUBSYSTEM SCRIPT ASSEMBLY (`assembly/compile_modules.py`) ===

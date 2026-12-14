@@ -251,3 +251,17 @@ def test_strip_tulga_siege_clutter_removes_route_obstacles_preserves_fort():
     assert stripped == 9
     kept_names = [o[3] for o in kept]
     assert kept_names == ["spr_siege_wall_a", "spr_french_cannon", "spr_earth_gate_a"]
+
+
+def test_tulga_census_telemetry_cheat_mode_gated_and_mounted():
+    scripts_txt = (REPO_ROOT / "module_system" / "module_scripts.py").read_text(encoding="utf-8")
+    mt_txt = (REPO_ROOT / "module_system" / "module_mission_templates.py").read_text(encoding="utf-8")
+
+    assert '("tulga_town10_census_telemetry",' in scripts_txt
+    m_def = re.search(r'common_tulga_town10_census_telemetry\s*=\s*\([\s\S]{0,300}\)', mt_txt)
+    assert m_def is not None, "common_tulga_town10_census_telemetry trigger missing"
+    body = m_def.group(0)
+    assert "5.0," in body
+    assert '(eq, "$cheat_mode", 1)' in body
+    assert '(eq, "$g_tulga_deploy_done", 1)' in body
+    assert mt_txt.count("      common_tulga_town10_census_telemetry,") == 4
