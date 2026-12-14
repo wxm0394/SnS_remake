@@ -557,8 +557,8 @@ def build_goldrush_siege_scenes(spr_ids):
     # Note: EP 10 Z=20.80 satisfies audit_siege_sco.py height check vs EP 40..47 (avg Z=21.28, within [-1.8, +1.5]m!)
     defense_eps = [
         (10, 170.00, 176.00, 20.80, 180.0),  # Primary Defender Reserve (Hilltop Fort Center)
-        (11, 176.00, 176.00, 19.80, 180.0),  # Hilltop Fort Gatehouse Reserve
-        (12, 182.00, 176.00, 20.50, 185.0),  # East Courtyard Reserve
+        (11, 173.00, 179.00, 19.85, 180.0),  # Hilltop Fort Courtyard Reserve (flat f#1227, clear of gate/sally door)
+        (12, 185.00, 179.00, 21.22, 185.0),  # East Courtyard Reserve (flat f#1312, off 35.9deg slope)
         (13, 188.00, 176.00, 21.90, 190.0),  # East Rampart Reserve
         (14, 158.00, 170.00, 21.75, 165.0),  # West Bastion Support
         (15, 176.00, 184.00, 20.60, 180.0),  # Upper Courtyard Rear Reserve
@@ -566,10 +566,10 @@ def build_goldrush_siege_scenes(spr_ids):
         (40, 143.00, 149.00, 21.25, 145.0),  # West Cannon Bastion
         (41, 152.00, 146.00, 19.50, 160.0),  # West Bridgehead / Earth Gate
         (42, 158.00, 164.00, 21.40, 165.0),  # West Inner Rampart
-        (43, 164.00, 161.00, 21.90, 170.0),  # West-Central Battlement
-        (44, 170.00, 164.00, 22.25, 180.0),  # Central Cannon Redoubt
-        (45, 177.50, 170.50, 20.00, 180.0),  # Main Fort Gatehouse
-        (46, 182.00, 140.00, 21.96, 175.0),  # Windmill Ridge Forward Outpost
+        (43, 165.00, 162.00, 22.02, 170.0),  # West-Central Battlement (flat f#3867, off 47deg slope)
+        (44, 167.00, 163.00, 22.15, 180.0),  # Central Cannon Redoubt (flat f#3868, clear of cannon carriage)
+        (45, 177.00, 173.00, 18.48, 180.0),  # Main Fort Gatehouse Courtyard (flat f#4020, no +2.1m wall float)
+        (46, 185.00, 135.80, 28.35, 175.0),  # Windmill Top Sniper Platform (detached elevated AI Mesh + hold-ground)
         (47, 206.00, 170.00, 22.25, 195.0),  # East Cannon Tower
     ]
 

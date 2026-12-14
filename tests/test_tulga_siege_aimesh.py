@@ -265,3 +265,20 @@ def test_tulga_census_telemetry_cheat_mode_gated_and_mounted():
     assert '(eq, "$cheat_mode", 1)' in body
     assert '(eq, "$g_tulga_deploy_done", 1)' in body
     assert mt_txt.count("      common_tulga_town10_census_telemetry,") == 4
+
+
+def test_windmill_top_platform_aimesh_ep46_and_hold_ground():
+    aimesh_txt = (TOOLS_DIR / "_tulga_siege_aimesh.py").read_text(encoding="utf-8")
+    inj_txt = (TOOLS_DIR / "inject_k3_western_overhaul.py").read_text(encoding="utf-8")
+    scripts_txt = (REPO_ROOT / "module_system" / "module_scripts.py").read_text(encoding="utf-8")
+
+    # 1. Detached elevated AI Mesh quad at Z=28.33m exists in builder
+    assert "wm_sw = add_v(184.05, 134.80, 28.33)" in aimesh_txt
+
+    # 2. EP 46 placed on Windmill top platform (Z=28.35m) & EP 45 no longer floating at Z=20.00
+    assert "(46, 185.00, 135.80, 28.35, 175.0)" in inj_txt
+    assert "(45, 177.00, 173.00, 18.48, 180.0)" in inj_txt
+
+    # 3. Initial deploy pins defending snipers on Windmill platform (auto_z=0, no_rethink=1)
+    assert '(ge, ":dz", 2650)' in scripts_txt
+    assert '(agent_set_scripted_destination, ":agent_no", pos41, 0, 1)' in scripts_txt
