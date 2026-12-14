@@ -282,3 +282,23 @@ def test_windmill_top_platform_aimesh_ep46_and_hold_ground():
     # 3. Initial deploy pins defending snipers on Windmill platform (auto_z=0, no_rethink=1)
     assert '(ge, ":dz", 2650)' in scripts_txt
     assert '(agent_set_scripted_destination, ":agent_no", pos41, 0, 1)' in scripts_txt
+def test_tulga_defenders_strictly_inside_fort_except_windmill():
+    inj_txt = (TOOLS_DIR / "inject_k3_western_overhaul.py").read_text(encoding="utf-8")
+    m = re.search(r"defense_eps\s*=\s*\[([\s\S]*?)\n    \]", inj_txt)
+    assert m is not None, "defense_eps block missing"
+    eps = {}
+    for ep_s, x_s, y_s, z_s, yaw_s in re.findall(
+        r"\(\s*(\d+)\s*,\s*([0-9.]+)\s*,\s*([0-9.]+)\s*,\s*([0-9.]+)\s*,\s*([0-9.-]+)\s*\)",
+        m.group(1),
+    ):
+        eps[int(ep_s)] = (float(x_s), float(y_s), float(z_s), float(yaw_s))
+
+    assert set(eps.keys()) == {10, 11, 12, 13, 14, 15, 40, 41, 42, 43, 44, 45, 46, 47}
+    for ep_no, (x, y, z, _) in eps.items():
+        if ep_no == 46:
+            assert 184.0 <= x <= 186.0 and 134.8 <= y <= 136.8 and z >= 28.0
+        else:
+            assert y >= 162.0, f"Defender EP {ep_no} at Y={y} is outside the hilltop fort perimeter!"
+    assert eps[40][1] >= 166.0 and eps[41][1] >= 166.0
+    avg_archer_z = sum(eps[k][2] for k in range(40, 48)) / 8.0
+    assert -1.8 <= (eps[10][2] - avg_archer_z) <= 1.5

@@ -522,14 +522,14 @@ def build_goldrush_siege_scenes(spr_ids):
 
     Tactical Layout (Mountain Fortress vs Dual-Route Assault):
       - Hilltop Defense Core (`EP 10..15`, Z=20.0..21.9): Fort courtyard + inner gatehouse + bridgehead
-      - Hilltop Battlement/Bastion Gunners (`EP 40..47`, Z=20.2..22.25):
-          40: West Cannon Bastion     (143.0, 149.0, 21.25)
-          41: West Bridge Gate        (152.0, 146.0, 19.45)
+      - Hilltop Battlement/Bastion Gunners (`EP 40..47`, Z=18.48..28.35; all inside fort except Windmill EP 46):
+          40: West Inner Fort Wall    (152.0, 168.0, 21.90)
+          41: East Inner Fort Wall    (200.0, 174.0, 22.25)
           42: West Inner Rampart      (158.0, 164.0, 21.40)
-          43: West-Central Battlement (164.0, 161.0, 21.90)
-          44: Central Cannon Redoubt  (170.0, 164.0, 22.25)
-          45: Fort Gatehouse Overlook (177.5, 170.5, 19.80)
-          46: Windmill Ridge Forward  (182.0, 140.0, 21.96)
+          43: West-Central Battlement (165.0, 162.0, 22.02)
+          44: Central Cannon Redoubt  (167.0, 163.0, 22.15)
+          45: Main Fort Gatehouse     (177.0, 173.0, 18.48)
+          46: Windmill Top Platform   (185.0, 135.8, 28.35)
           47: East Cannon Tower       (206.0, 170.0, 22.25)
       - Assault Staging (`EP 0` for campaign walls; `EP 16..31` for Custom Battle Siege):
           Route A (West Mountain Road -> spr_bridge01 -> spr_earth_gate_a): X=122..155, Y=62..95
@@ -554,7 +554,7 @@ def build_goldrush_siege_scenes(spr_ids):
     )
 
     # Shared Hilltop Defense EPs (EP 10..15 courtyard/reserve + EP 40..47 8 bastion/battlement gunners)
-    # Note: EP 10 Z=20.80 satisfies audit_siege_sco.py height check vs EP 40..47 (avg Z=21.28, within [-1.8, +1.5]m!)
+    # Note: EP 10 Z=20.80 satisfies audit_siege_sco.py height check vs EP 40..47 (avg Z=22.35, diff=-1.55m within [-1.8, +1.5]m!)
     defense_eps = [
         (10, 170.00, 176.00, 20.80, 180.0),  # Primary Defender Reserve (Hilltop Fort Center)
         (11, 173.00, 179.00, 19.85, 180.0),  # Hilltop Fort Courtyard Reserve (flat f#1227, clear of gate/sally door)
@@ -562,9 +562,9 @@ def build_goldrush_siege_scenes(spr_ids):
         (13, 188.00, 176.00, 21.90, 190.0),  # East Rampart Reserve
         (14, 158.00, 170.00, 21.75, 165.0),  # West Bastion Support
         (15, 176.00, 184.00, 20.60, 180.0),  # Upper Courtyard Rear Reserve
-        # 8 Hilltop Bastion / Battlement Gunner Positions (EP 40..47)
-        (40, 143.00, 149.00, 21.25, 145.0),  # West Cannon Bastion
-        (41, 152.00, 146.00, 19.50, 160.0),  # West Bridgehead / Earth Gate
+        # 8 Hilltop Bastion / Battlement Gunner Positions (EP 40..47; zero defenders outside fort gate except Windmill EP 46)
+        (40, 152.00, 168.00, 21.90, 165.0),  # West Inner Fort Wall (flat f#1102, sl=0.7deg, inside hilltop fort)
+        (41, 200.00, 174.00, 22.25, 190.0),  # East Inner Fort Wall (flat f#1436, sl=0.0deg, inside hilltop fort)
         (42, 158.00, 164.00, 21.40, 165.0),  # West Inner Rampart
         (43, 165.00, 162.00, 22.02, 170.0),  # West-Central Battlement (flat f#3867, off 47deg slope)
         (44, 167.00, 163.00, 22.15, 180.0),  # Central Cannon Redoubt (flat f#3868, clear of cannon carriage)
