@@ -1128,6 +1128,15 @@ def rebuild_tulga_siege_aimesh(
     ]
     build_strip((bse_sw, bse_ne), bridge_steps)
 
+    # 6C. Windmill Top Sniper Platform (spr_windmill_a + 9x spr_tree_house_guard_b railings, Z=28.33m):
+    #     Detached 2.0m x 2.0m flat CCW quad inset ~0.6m inside railings so EP 46 snipers have valid
+    #     elevated AI Mesh footing and can NEVER path off the 6.4m drop to ground level!
+    wm_sw = add_v(184.05, 134.80, 28.33)
+    wm_se = add_v(186.05, 134.80, 28.33)
+    wm_ne = add_v(186.05, 136.80, 28.33)
+    wm_nw = add_v(184.05, 136.80, 28.33)
+    add_quad(wm_sw, wm_se, wm_ne, wm_nw)
+
     all_faces = kept_faces + new_faces
 
     # 7. Disconnect ALL outdoor wall/obstacle-piercing AI-mesh edges via vertex splitting + slit cleanup!

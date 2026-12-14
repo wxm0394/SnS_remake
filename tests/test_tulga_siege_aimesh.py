@@ -251,3 +251,54 @@ def test_strip_tulga_siege_clutter_removes_route_obstacles_preserves_fort():
     assert stripped == 9
     kept_names = [o[3] for o in kept]
     assert kept_names == ["spr_siege_wall_a", "spr_french_cannon", "spr_earth_gate_a"]
+
+
+def test_tulga_census_telemetry_cheat_mode_gated_and_mounted():
+    scripts_txt = (REPO_ROOT / "module_system" / "module_scripts.py").read_text(encoding="utf-8")
+    mt_txt = (REPO_ROOT / "module_system" / "module_mission_templates.py").read_text(encoding="utf-8")
+
+    assert '("tulga_town10_census_telemetry",' in scripts_txt
+    m_def = re.search(r'common_tulga_town10_census_telemetry\s*=\s*\([\s\S]{0,300}\)', mt_txt)
+    assert m_def is not None, "common_tulga_town10_census_telemetry trigger missing"
+    body = m_def.group(0)
+    assert "5.0," in body
+    assert '(eq, "$cheat_mode", 1)' in body
+    assert '(eq, "$g_tulga_deploy_done", 1)' in body
+    assert mt_txt.count("      common_tulga_town10_census_telemetry,") == 4
+
+
+def test_windmill_top_platform_aimesh_ep46_and_hold_ground():
+    aimesh_txt = (TOOLS_DIR / "_tulga_siege_aimesh.py").read_text(encoding="utf-8")
+    inj_txt = (TOOLS_DIR / "inject_k3_western_overhaul.py").read_text(encoding="utf-8")
+    scripts_txt = (REPO_ROOT / "module_system" / "module_scripts.py").read_text(encoding="utf-8")
+
+    # 1. Detached elevated AI Mesh quad at Z=28.33m exists in builder
+    assert "wm_sw = add_v(184.05, 134.80, 28.33)" in aimesh_txt
+
+    # 2. EP 46 placed on Windmill top platform (Z=28.35m) & EP 45 no longer floating at Z=20.00
+    assert "(46, 185.00, 135.80, 28.35, 175.0)" in inj_txt
+    assert "(45, 177.00, 173.00, 18.48, 180.0)" in inj_txt
+
+    # 3. Initial deploy pins defending snipers on Windmill platform (auto_z=0, no_rethink=1)
+    assert '(ge, ":dz", 2650)' in scripts_txt
+    assert '(agent_set_scripted_destination, ":agent_no", pos41, 0, 1)' in scripts_txt
+def test_tulga_defenders_strictly_inside_fort_except_windmill():
+    inj_txt = (TOOLS_DIR / "inject_k3_western_overhaul.py").read_text(encoding="utf-8")
+    m = re.search(r"defense_eps\s*=\s*\[([\s\S]*?)\n    \]", inj_txt)
+    assert m is not None, "defense_eps block missing"
+    eps = {}
+    for ep_s, x_s, y_s, z_s, yaw_s in re.findall(
+        r"\(\s*(\d+)\s*,\s*([0-9.]+)\s*,\s*([0-9.]+)\s*,\s*([0-9.]+)\s*,\s*([0-9.-]+)\s*\)",
+        m.group(1),
+    ):
+        eps[int(ep_s)] = (float(x_s), float(y_s), float(z_s), float(yaw_s))
+
+    assert set(eps.keys()) == {10, 11, 12, 13, 14, 15, 40, 41, 42, 43, 44, 45, 46, 47}
+    for ep_no, (x, y, z, _) in eps.items():
+        if ep_no == 46:
+            assert 184.0 <= x <= 186.0 and 134.8 <= y <= 136.8 and z >= 28.0
+        else:
+            assert y >= 162.0, f"Defender EP {ep_no} at Y={y} is outside the hilltop fort perimeter!"
+    assert eps[40][1] >= 166.0 and eps[41][1] >= 166.0
+    avg_archer_z = sum(eps[k][2] for k in range(40, 48)) / 8.0
+    assert -1.8 <= (eps[10][2] - avg_archer_z) <= 1.5

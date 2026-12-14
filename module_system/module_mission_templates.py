@@ -2813,6 +2813,16 @@ common_tulga_town10_probe_telemetry = (
     (call_script, "script_tulga_town10_probe_5_telemetry"),
   ])
 
+common_tulga_town10_census_telemetry = (
+  5.0, 0, 0,
+  [
+    (eq, "$cheat_mode", 1),
+    (eq, "$g_tulga_deploy_done", 1),
+  ],
+  [
+    (call_script, "script_tulga_town10_census_telemetry"),
+  ])
+
 common_battle_check_friendly_kills = (
   2, 0, 0, [],
   [
@@ -5589,6 +5599,7 @@ mission_templates = [
       common_tulga_town10_siege_deploy,
       common_tulga_town10_siege_spawn,
       common_tulga_town10_siege_pathfinding,
+      common_tulga_town10_census_telemetry,
       common_battle_check_friendly_kills,
       common_battle_check_victory_condition,
       common_battle_victory_display,
@@ -5658,6 +5669,7 @@ mission_templates = [
       common_tulga_town10_siege_deploy,
       common_tulga_town10_siege_spawn,
       common_tulga_town10_siege_pathfinding,
+      common_tulga_town10_census_telemetry,
       common_battle_check_friendly_kills,
       common_battle_check_victory_condition,
       common_battle_victory_display,
@@ -10535,6 +10547,7 @@ mission_templates = [
       common_tulga_town10_siege_deploy,
       common_tulga_town10_siege_spawn,
       common_tulga_town10_siege_pathfinding,
+      common_tulga_town10_census_telemetry,
       common_tulga_town10_probe_hotkey,
       common_tulga_town10_probe_telemetry,
 
@@ -10810,6 +10823,7 @@ mission_templates = [
       common_tulga_town10_siege_deploy,
       common_tulga_town10_siege_spawn,
       common_tulga_town10_siege_pathfinding,
+      common_tulga_town10_census_telemetry,
       common_tulga_town10_probe_hotkey,
       common_tulga_town10_probe_telemetry,
 
