@@ -310,11 +310,12 @@ def test_tulga_live_playtest_5_fixes_invariants():
     # 2. East roof OBJ_6B shifted onto solid shingles + widened 280cm radius
     assert '(assign, ":x", 17807), (assign, ":y", 12085), (assign, ":z", 1348)' in scripts_txt
     assert '(assign, ":radius_cm", 280)' in scripts_txt
-    # 3. Anti-escape periodic 3s re-assertion & north-drift guard
+    # 3. Anti-escape staggered re-assertion (P2) & north-drift guard
     assert '(gt, ":cur_ay", 10700)' in scripts_txt
-    assert '(eq, ":reassert_tick", 0)' in scripts_txt
-    # 4. Windmill top fallback assignment if 0 defenders spawned at EP 46
-    assert '(eq, ":wm_pinned", 0)' in scripts_txt
-    # 5. Defender fort-perimeter leash keeping Y<161m defenders inside fort
-    assert '(lt, ":dy", 16100)' in scripts_txt
+    assert '(store_mod, ":stagger_mod", ":stagger_key", 6)' in scripts_txt
+    # 4. Windmill top exact 3-sniper backfill whenever wm_pinned < 3
+    assert '(lt, ":wm_pinned", 3)' in scripts_txt
+    # 5. Defender multi-node guard + real 5-edge fort polygon boundary with state-checked recall
+    assert '(call_script, "script_tulga_town10_defender_guard_tick")' in scripts_txt
+    assert '(lt, ":dy", ":min_y")' in scripts_txt
     assert '(agent_set_slot, ":def_ag", slot_agent_tulga_wp_idx, -3)' in scripts_txt
