@@ -1125,26 +1125,27 @@ scripts_rename = [
       (try_end),
       
       #assign default formation (check BOTH fac_kingdom_* and fac_culture_* because slot_faction_culture returns fac_culture_*)
+      # K1=Arkham Academy, K2=White-Guard, K3=Weird-West, K4=Whalers Guild, K5=Inquisition, K6=Undead
       (try_begin),
-        (this_or_next | eq, ":ffaction", fac_kingdom_1),	#K1 Swadia Inquisition
+        (this_or_next | eq, ":ffaction", fac_kingdom_1),	#K1 Academy (Arkham): wide firearm line ranks
         (eq, ":ffaction", "fac_culture_1"),
-        (assign, reg0, formation_shield),	#heavy pavise & halberd shieldwall
+        (assign, reg0, formation_ranks),	#wide-front line ranks for volley fire
       (else_try),
-        (this_or_next | eq, ":ffaction", fac_kingdom_2),	#K2 Vaegir White-Guard
+        (this_or_next | eq, ":ffaction", fac_kingdom_2),	#K2 Vaegir White-Guard: heavy shock bayonet ranks
         (eq, ":ffaction", "fac_culture_2"),
         (assign, reg0, formation_ranks),	#disciplined shock-infantry bayonet ranks
       (else_try),
-        (this_or_next | eq, ":ffaction", fac_kingdom_3),	#K3 Khergit Weird-West
+        (this_or_next | eq, ":ffaction", fac_kingdom_3),	#K3 Khergit Weird-West: wide firearm line ranks
         (eq, ":ffaction", "fac_culture_3"),
         (assign, reg0, formation_ranks),	#disciplined line ranks (cav uses wedge & mounted gunfighter AI)
       (else_try),
-        (this_or_next | eq, ":ffaction", fac_kingdom_4),	#K4 Nord Dunwall Whalers
+        (this_or_next | eq, ":ffaction", fac_kingdom_4),	#K4 Nord Whalers: loose skirmish ranks + harpoon burst
         (eq, ":ffaction", "fac_culture_4"),
-        (assign, reg0, formation_shield),	#heavy diving-suit & board-shield wall
+        (assign, reg0, formation_ranks),	#loose skirmish ranks (no slow shieldwall crawl)
       (else_try),
-        (this_or_next | eq, ":ffaction", fac_kingdom_5),	#K5 Rhodok Arkham/Salem
+        (this_or_next | eq, ":ffaction", fac_kingdom_5),	#K5 Rhodok Inquisition: heavy armor shieldwall advance
         (eq, ":ffaction", "fac_culture_5"),
-        (assign, reg0, formation_shield),	#disciplined shields & pikes
+        (assign, reg0, formation_shield),	#heavy pavise & halberd shieldwall
       (else_try),
         (this_or_next | eq, ":ffaction", fac_kingdom_6),	#K6 Undead Horde: ALWAYS F1+F3!
         (eq, ":ffaction", "fac_culture_6"),

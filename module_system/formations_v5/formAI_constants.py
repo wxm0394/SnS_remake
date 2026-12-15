@@ -27,3 +27,11 @@ Team0_Cavalry_Destination	= 56	#pos56
 Team1_Cavalry_Destination	= 57	#pos57
 Team2_Cavalry_Destination	= 58	#pos58
 Team3_Cavalry_Destination	= 59	#pos59
+
+# SnS_remake Firearm-Era Infantry Tactical Doctrine Constants (cm)
+AI_wide_advance_distance        = 6000  # >60m: wide-spacing fast advance (+2 spacing) to cross gunfire quickly
+AI_wide_advance_extra_spacing   = 2     # +2 spacing tiers (+100cm) for long-range advance & skirmish
+AI_infantry_unlock_charge_dist  = 1800  # <18m: unconditional formation unlock + mordr_charge for melee brawl
+AI_firearm_unlock_charge_dist   = 2000  # <20m: K1 Academy / K3 Western unlock ranks & counter-charge in melee
+AI_firearm_volley_max_dist      = 7500  # 20m..75m: K1 Academy / K3 Western halt in wide ranks & volley fire
+AI_whaler_harpoon_fire_dist     = 3500  # <=35m: K4 Whalers release hold-fire for heavy harpoon volley burst
