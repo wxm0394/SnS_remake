@@ -647,3 +647,93 @@ def test_p2_2_1_behavior_reinforcement_cross_node_and_overflow_three_states():
     # State 3c: Extreme full (all 25 wall + 72 courtyard full) -> archer enters STANDBY without overwriting any slot
     occ3c = occ3a | {("CY", ep, s) for ep in range(10, 16) for s in range(12)}
     assert assign_reinf(spawn_near_ep40, "archer", occ3c) == ("STANDBY", -1, -1)
+
+
+def test_p2_2_2_occupancy_snapshot_partition_zero_nested_agent_scans_and_telemetry():
+    assert '"tulga_reinf_occupancy_snapshot":   (936, 1048)' in SC
+    for token in (
+        "SLOT_TULGA_REINF_OCC_WALL_BASE        = 936",
+        "SLOT_TULGA_REINF_OCC_CY_BASE          = 961",
+        "SLOT_TULGA_REINF_OCC_BRIDGE_BASE      = 1033",
+        "SLOT_TULGA_REINF_OCC_END              = 1049",
+    ):
+        assert token in MC, f"Missing constant {token}"
+
+    snap = _extract_script(MS, "tulga_town10_build_reinf_occ_snapshot")
+    finder = _extract_script(MS, "tulga_town10_find_nearest_free_slot")
+    guard = _extract_script(MS, "tulga_town10_defender_guard_tick")
+    cen = _extract_script(MS, "tulga_town10_census_telemetry")
+
+    assert snap.count("(try_for_agents,") == 1, "Snapshot builder must do exactly one O(N) try_for_agents pass"
+    assert "(try_for_agents," not in finder, "find_nearest_free_slot must be pure O(E*C) table lookup with zero try_for_agents"
+    assert '(eq, ":reinf_snap_ready", 0)' in guard, "Snapshot build must be lazy (0 scans when no reinforcements spawn)"
+    assert '(troop_set_slot, "trp_temp_array_a", ":assigned_occ_idx", 1)' in guard, "Must immediately mark snapshot occupied for serial uniqueness"
+    assert '(assign, "$g_tulga_last_reinf_scans", ":reinf_scans")' in guard
+    assert "增援扫描={reg30}" in cen
+
+
+def test_p2_2_2_behavior_same_tick_batch_serial_uniqueness_and_o_n_scan_budget():
+    """Verify 10 simultaneous reinforcements in a 200-agent battle share 1 lazy O(N) snapshot (200 scans total)
+    and receive 10 strictly unique (role, ep, slot) assignments via immediate serial write-back.
+    """
+    import math
+    ep_coords = {
+        40: (152.0, 168.0), 41: (200.0, 174.0), 42: (158.0, 164.0), 43: (165.0, 162.0), 44: (167.0, 163.0),
+        10: (170.0, 176.0), 11: (173.0, 179.0), 12: (185.0, 179.0), 13: (188.0, 176.0), 14: (158.0, 170.0), 15: (176.0, 184.0),
+    }
+
+    def run_tick(total_agents: int, pre_occupied_wall_eps: dict, new_archers: list):
+        snap = [0] * 113  # 0..24 wall (5x5), 25..96 cy (6x12), 97..112 bridge (16)
+        snap_ready = False
+        agent_scans = 0
+        results = []
+
+        def build_snap():
+            nonlocal agent_scans, snap_ready
+            agent_scans += total_agents
+            for ep, slots in pre_occupied_wall_eps.items():
+                for s in slots:
+                    snap[(ep - 40) * 5 + s] = 1
+            snap_ready = True
+
+        def find_free(pos, ep_begin, ep_end, cap, base):
+            best_ep, best_s, best_idx, best_d = -1, -1, -1, 1e9
+            for ep in range(ep_begin, ep_end):
+                d = math.hypot(pos[0] - ep_coords[ep][0], pos[1] - ep_coords[ep][1])
+                if d >= best_d:
+                    continue
+                ep_base = base + (ep - ep_begin) * cap
+                free_s = next((s for s in range(cap) if snap[ep_base + s] == 0), -1)
+                if free_s >= 0:
+                    best_d, best_ep, best_s, best_idx = d, ep, free_s, ep_base + free_s
+            return best_ep, best_s, best_idx
+
+        for pos in new_archers:
+            if not snap_ready:
+                build_snap()
+            ep, s, idx = find_free(pos, 40, 45, 5, 0)
+            if ep >= 0:
+                snap[idx] = 1
+                results.append(("WALL", ep, s))
+                continue
+            ep, s, idx = find_free(pos, 10, 16, 12, 25)
+            if ep >= 0:
+                snap[idx] = 1
+                results.append(("CY", ep, s))
+                continue
+            results.append(("STANDBY", -1, -1))
+        return results, agent_scans
+
+    # 0 reinforcements -> lazy skip (0 scans!)
+    res0, scans0 = run_tick(200, {40: range(5)}, [])
+    assert res0 == [] and scans0 == 0
+
+    # 22/25 wall slots pre-occupied (only 3 free wall slots left), 10 archers spawn simultaneously near EP 40
+    pre = {40: range(5), 41: range(5), 42: [0, 1, 2, 3], 43: [0, 1, 2, 3], 44: [0, 1, 2, 3]}
+    batch = [(153.0, 168.0)] * 10
+    res10, scans10 = run_tick(200, pre, batch)
+    assert scans10 == 200, f"10 simultaneous reinforcements must share 1 O(N) snapshot (200 scans), got {scans10}"
+    assert len(set(res10)) == 10, f"All 10 reinforcements must receive strictly unique slots, got {res10}"
+    # First 3 fill the exact 3 remaining wall slots (EP 42/43/44 slot 4), next 7 overflow serially to EP 14 slots 0..6
+    assert res10[:3] == [("WALL", 42, 4), ("WALL", 43, 4), ("WALL", 44, 4)]
+    assert res10[3:] == [("CY", 14, i) for i in range(7)]

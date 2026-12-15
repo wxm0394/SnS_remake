@@ -1947,6 +1947,10 @@ TULGA_RELOCATE_ATTACKERS_TO_TIPI_CAMP = 1  # 1=relocate attackers on spawn to SE
 TULGA_ENABLE_PROBE_HOTKEY             = 0  # 0=require $cheat_mode==1 for F8 ceasefire probe (safe default); 1=allow without cheat_mode
 SLOT_TULGA_NODE_THREAT_BASE           = 880  # trp_temp_array_a 880..893 (0..5=EP10..15, 6..13=EP40..47)
 SLOT_TULGA_NODE_THREAT_AGENT_BASE     = 894  # trp_temp_array_a 894..935: Top-3 closest threatening attacker agents per node (stride=3)
+SLOT_TULGA_REINF_OCC_WALL_BASE        = 936  # trp_temp_array_a 936..960: P2.2.2 wall occupancy snapshot (5x5)
+SLOT_TULGA_REINF_OCC_CY_BASE          = 961  # trp_temp_array_a 961..1032: P2.2.2 courtyard occupancy snapshot (6x12)
+SLOT_TULGA_REINF_OCC_BRIDGE_BASE      = 1033 # trp_temp_array_a 1033..1048: P2.2.2 bridgehead occupancy snapshot (16)
+SLOT_TULGA_REINF_OCC_END              = 1049 # exclusive end of P2.2.2 occupancy snapshot
 slot_town_belongs_to_kingdom = 700  # SnS original: 6 (party)
 slot_village_land_quality = 701  # SnS original: 44 (party)
 slot_troop_loyalty = 200  # SnS original: 15 (troop)
