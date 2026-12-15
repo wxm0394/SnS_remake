@@ -1,5 +1,9 @@
 {
   "scene": "scn_town_10_walls.sco",
+  "scene_sha256": "7823a5e246fa2cd8733ecf5758d0218c5e4767a4eefa1aba0d98dce97c88a2e3",
+  "audit_tool": "tools/audit_tulga_fort_boundary.py",
+  "audit_command": "python3 tools/audit_tulga_fort_boundary.py --sco <path/to/scn_town_10_walls.sco> --out docs/tulga_fort_boundary_audit.json",
+  "generated_at": "2026-12-15T09:06:43Z",
   "aimesh_stats": {
     "vertices": 5561,
     "edges": 14916,

@@ -158,3 +158,182 @@ def test_p2_telemetry_reports_windmill_ranged_free_combat_and_offpost_drift():
     assert "风车EP46={reg16}(远{reg18})/3" in cen
     assert "自由接敌={reg20}" in cen
     assert "离岗>6m={reg19}" in cen
+
+
+def test_p0_decoupled_tcnt_saturation_and_top3_helper():
+    guard = _extract_script(MS, "tulga_town10_defender_guard_tick")
+    helper = _extract_script(MS, "tulga_town10_insert_top3_threat")
+    # Must call Top-3 insertion helper regardless of tcnt saturation
+    assert '(call_script, "script_tulga_town10_insert_top3_threat", ":ni", ":en", ":ed")' in guard
+    assert '(call_script, "script_tulga_town10_insert_top3_threat", ":node_idx", ":en", ":ed")' in guard
+    # Top-3 helper must shift s0 -> s1 -> s2 cleanly
+    assert '(troop_set_slot, "trp_temp_array_a", ":s0", ":en")' in helper
+    assert '(troop_set_slot, "trp_temp_array_a", ":s1", ":en")' in helper
+    assert '(troop_set_slot, "trp_temp_array_a", ":s2", ":en")' in helper
+    # Quota caps & LOS performance counter
+    assert '(val_min, ":quota", 12)' in guard
+    assert '(val_min, ":quota", 6)' in guard
+    assert '(assign, "$g_tulga_last_los_checks", ":los_checks")' in guard
+    cen = _extract_script(MS, "tulga_town10_census_telemetry")
+    assert "LOS={reg21}" in cen
+
+
+def test_p1_audit_json_reproducibility_metadata():
+    import json
+    data = json.loads((REPO / "docs" / "tulga_fort_boundary_audit.json").read_text(encoding="utf-8"))
+    assert len(data.get("scene_sha256", "")) == 64
+    assert data.get("audit_tool") == "tools/audit_tulga_fort_boundary.py"
+    assert (REPO / data["audit_tool"]).exists()
+    assert "generated_at" in data
+
+
+# ---------------------------------------------------------------------------
+# Executable Behavioral Algorithm Simulator (mirrors Pass 1 + Pass 1.5 exactly)
+# ---------------------------------------------------------------------------
+def _simulate_node_tick(node_xy, attackers, defenders, has_los_fn, is_courtyard=True):
+    """Exact Python mirror of Pass 1 (decoupled tcnt<=10 + Top-3 insertion) & Pass 1.5 (round-robin + per-agent LOS)."""
+    import math
+    def dist(a, b):
+        return math.hypot(a[0] - b[0], a[1] - b[1])
+
+    max_r = 12.0 if is_courtyard else 6.5
+    tcnt = 0
+    top3 = []  # list of (dist_to_node, attacker_id, attacker_xy)
+
+    # Pass 1: iterate all live attackers in arbitrary ID order; tcnt saturates at 10 but Top-3 NEVER stops updating!
+    for aid, axy, alive in attackers:
+        if not alive:
+            continue
+        d = dist(node_xy, axy)
+        if d > max_r:
+            continue
+        if not has_los_fn("node", aid):
+            continue
+        if tcnt < 10:
+            tcnt += 1
+        top3.append((d, aid, axy))
+        top3.sort(key=lambda x: x[0])
+        top3 = top3[:3]
+
+    if tcnt == 0 or not top3:
+        return [], []
+
+    quota = min(tcnt * 3, 12) if is_courtyard else min(tcnt * 2, 6)
+    selected = []
+    selected_set = set()
+    n_threats = len(top3)
+
+    # Pass 1.5: round-robin across Top-3 threats, with LOS fallback to other threats in Top-3
+    for pick_idx in range(quota):
+        picked_this_round = False
+        for try_off in range(n_threats):
+            t_idx = (pick_idx + try_off) % n_threats
+            _, tid, txy = top3[t_idx]
+            best_def = None
+            best_d = 1e9
+            for did, dxy in defenders:
+                if did in selected_set:
+                    continue
+                d_th = dist(dxy, txy)
+                if d_th < best_d and has_los_fn(did, tid):
+                    best_d = d_th
+                    best_def = did
+            if best_def is not None:
+                selected.append((best_def, tid))
+                selected_set.add(best_def)
+                picked_this_round = True
+                break
+        if not picked_this_round:
+            break
+
+    return [t[1] for t in top3], selected
+
+
+def test_sim_11th_attacker_closest_still_selected_after_tcnt_saturation():
+    node = (0.0, 0.0)
+    # First 10 attackers at 6..11m, 11th attacker at 2.1m, 12th at 3.0m
+    attackers = [(f"a{i}", (6.0 + 0.5 * i, 0.0), True) for i in range(10)]
+    attackers.append(("a10_closest", (2.1, 0.0), True))
+    attackers.append(("a11_second", (3.0, 0.0), True))
+    defenders = [(f"d{i}", (1.0 + i * 0.5, 0.0)) for i in range(6)]
+
+    top3, selected = _simulate_node_tick(node, attackers, defenders, lambda _src, _dst: True, is_courtyard=True)
+    assert top3[0] == "a10_closest", f"11th attacker (2.1m) must be #1 in Top-3, got {top3}"
+    assert top3[1] == "a11_second"
+    assert selected[0][1] == "a10_closest"
+
+
+def test_sim_two_flank_attackers_split_defenders_across_both_sides():
+    node = (0.0, 0.0)
+    attackers = [
+        ("west_foe", (-5.0, 0.0), True),
+        ("east_foe", (5.0, 0.0), True),
+    ]
+    defenders = [
+        ("d_west_1", (-3.0, 0.0)),
+        ("d_west_2", (-2.5, 0.0)),
+        ("d_east_1", (3.0, 0.0)),
+        ("d_east_2", (2.5, 0.0)),
+    ]
+    top3, selected = _simulate_node_tick(node, attackers, defenders, lambda _s, _d: True, is_courtyard=False)
+    assigned_targets = {tid for _, tid in selected}
+    assert assigned_targets == {"west_foe", "east_foe"}, "Defenders must split across both flanks"
+    # West defenders intercept west_foe, east defenders intercept east_foe
+    for did, tid in selected:
+        if tid == "west_foe":
+            assert did.startswith("d_west")
+        else:
+            assert did.startswith("d_east")
+
+
+def test_sim_closest_threat_walled_off_falls_back_to_second_visible_threat():
+    node = (0.0, 0.0)
+    attackers = [
+        ("foe_blocked", (2.0, 0.0), True),
+        ("foe_visible", (5.0, 0.0), True),
+    ]
+    defenders = [("d0", (1.0, 0.0)), ("d1", (1.5, 0.0))]
+
+    def los(src, dst):
+        if src == "node":
+            return True
+        return dst != "foe_blocked"
+
+    top3, selected = _simulate_node_tick(node, attackers, defenders, los, is_courtyard=False)
+    assert top3 == ["foe_blocked", "foe_visible"]
+    assert len(selected) == 2
+    assert all(tid == "foe_visible" for _, tid in selected), "Must fall back to 2nd visible threat when #1 is occluded"
+
+
+def test_sim_closest_two_defenders_occluded_skips_to_third_visible_defender():
+    node = (0.0, 0.0)
+    attackers = [("foe_0", (4.0, 0.0), True)]
+    defenders = [
+        ("d_near_blocked_1", (3.5, 0.0)),
+        ("d_near_blocked_2", (3.0, 0.0)),
+        ("d_visible_3", (1.0, 0.0)),
+    ]
+
+    def los(src, dst):
+        if src in ("d_near_blocked_1", "d_near_blocked_2"):
+            return False
+        return True
+
+    _, selected = _simulate_node_tick(node, attackers, defenders, los, is_courtyard=False)
+    assert [did for did, _ in selected] == ["d_visible_3"]
+
+
+def test_sim_dead_target_reselected_on_next_tick():
+    node = (0.0, 0.0)
+    defenders = [("d0", (1.0, 0.0)), ("d1", (2.0, 0.0))]
+    # Tick 1: foe_a alive and closest
+    top3_t1, sel_t1 = _simulate_node_tick(
+        node, [("foe_a", (2.5, 0.0), True), ("foe_b", (5.5, 0.0), True)], defenders, lambda _s, _d: True, False
+    )
+    assert top3_t1[0] == "foe_a" and sel_t1[0][1] == "foe_a"
+    # Tick 2: foe_a dies -> foe_b cleanly becomes target
+    top3_t2, sel_t2 = _simulate_node_tick(
+        node, [("foe_a", (2.5, 0.0), False), ("foe_b", (5.5, 0.0), True)], defenders, lambda _s, _d: True, False
+    )
+    assert top3_t2 == ["foe_b"]
+    assert all(tid == "foe_b" for _, tid in sel_t2)

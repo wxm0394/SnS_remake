@@ -1938,7 +1938,7 @@ slot_agent_tulga_last_y_cm    = 104  # Last Y position in cm for stall detection
 TULGA_RELOCATE_ATTACKERS_TO_TIPI_CAMP = 1  # 1=relocate attackers on spawn to SE tipi camp open flat (240..255, 58..67)
 TULGA_ENABLE_PROBE_HOTKEY             = 0  # 0=require $cheat_mode==1 for F8 ceasefire probe (safe default); 1=allow without cheat_mode
 SLOT_TULGA_NODE_THREAT_BASE           = 880  # trp_temp_array_a 880..893 (0..5=EP10..15, 6..13=EP40..47)
-SLOT_TULGA_NODE_THREAT_AGENT_BASE     = 894  # trp_temp_array_a 894..907: closest threatening attacker agent per node
+SLOT_TULGA_NODE_THREAT_AGENT_BASE     = 894  # trp_temp_array_a 894..935: Top-3 closest threatening attacker agents per node (stride=3)
 slot_town_belongs_to_kingdom = 700  # SnS original: 6 (party)
 slot_village_land_quality = 701  # SnS original: 44 (party)
 slot_troop_loyalty = 200  # SnS original: 15 (troop)
