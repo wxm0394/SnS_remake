@@ -43,10 +43,11 @@ _FALLBACK_SCALE = (0.9000000357627869, 0.9000000357627869, 0.9000000357627869)
 _FALLBACK_YAW_DEG = 176.0772705078125
 
 # Shared spatial bounds covering the full assault corridor from N01 (Y=64) through
-# High Bridge NW (OBJ_9, Y=150.5) and Fort Breach (OBJ_10, Y=166.0 + 8m margin),
-# stopping safely south of the inner fort sally door (Y=176.6).
+# High Bridge NW (OBJ_9, Y=150.5) and the Fort Approach (Y=151..164), stopping cleanly
+# south of OBJ_10 (f#1184, Y=167) and the inner fort gatehouse (Y=170.4..176.8) so
+# OBJ_10 -> OBJ_11 inside the hilltop fort courtyard is never severed by gatehouse props.
 COLLISION_INDEX_ZONE = (115.0, 275.0, 40.0, 182.0)
-OUTDOOR_CUT_ZONE = (125.0, 268.0, 45.0, 174.0)
+OUTDOOR_CUT_ZONE = (125.0, 268.0, 45.0, 165.0)
 
 
 def sha256_file(path) -> str:
