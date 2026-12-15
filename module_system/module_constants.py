@@ -1929,13 +1929,19 @@ from formations_v5.formAI_constants import *
 # Remapped SnS-only slots (strictly outside Lab module_constants + formations_v5 bounds)
 slot_agent_initial_entry_point = 80  # SnS original: 0 (agent)
 # --- Tulga (scn_town_10_walls) staged siege pathfinding & Saloon A/B load balancing ---
-# Dedicated partition: AGENT_SLOT_PARTITIONS["tulga_siege_pathfinding"] = (100, 104)
+# Dedicated partition: AGENT_SLOT_PARTITIONS["tulga_siege_pathfinding"] = (100, 106)
 slot_agent_tulga_wp_idx       = 100  # 0=uninitialized, 1..17=Collision-Verified Objective node (idx=val-1), -1=free AI charge in fort, -2=probe paused
 slot_agent_tulga_branch       = 101  # 0=unassigned, 1=Saloon Channel A (West balcony), 2=Channel B (East balcony)
 slot_agent_tulga_stall_ticks  = 102  # Consecutive 1s non-combat ticks with <0.65m movement
 slot_agent_tulga_last_x_cm    = 103  # Last X position in cm for stall detection
 slot_agent_tulga_last_y_cm    = 104  # Last Y position in cm for stall detection
 slot_agent_tulga_target_agent = 105  # Bound threat attacker agent_id for defender local interception (-1=none)
+slot_agent_tulga_post_role    = 106  # 0=unassigned, 1=BRIDGE_BLOCK, 2=RANGED_TOWER, 3=RANGED_WALL, 4=WINDMILL_SNIPER, 5=INNER_RESERVE
+TULGA_POST_BRIDGE_BLOCK       = 1
+TULGA_POST_RANGED_TOWER       = 2
+TULGA_POST_RANGED_WALL        = 3
+TULGA_POST_WINDMILL_SNIPER    = 4
+TULGA_POST_INNER_RESERVE      = 5
 TULGA_RELOCATE_ATTACKERS_TO_TIPI_CAMP = 1  # 1=relocate attackers on spawn to SE tipi camp open flat (240..255, 58..67)
 TULGA_ENABLE_PROBE_HOTKEY             = 0  # 0=require $cheat_mode==1 for F8 ceasefire probe (safe default); 1=allow without cheat_mode
 SLOT_TULGA_NODE_THREAT_BASE           = 880  # trp_temp_array_a 880..893 (0..5=EP10..15, 6..13=EP40..47)
