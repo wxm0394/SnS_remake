@@ -527,7 +527,9 @@ def test_p2_2_wall_five_unique_coords_per_segment_and_dynamic_reinforcement_slot
     assert "[图尔加桥头Z实测]" in dep
     # Reinforcements must NOT hardcode post_slot=0; must scan peers for lowest free slot
     assert '(agent_set_slot, ":def_ag", slot_agent_tulga_post_slot, 0)' not in guard
-    assert '(agent_set_slot, ":def_ag", slot_agent_tulga_post_slot, ":chosen_slot")' in guard
+    assert '(agent_set_slot, ":def_ag", slot_agent_tulga_post_slot, ":assigned_slot")' in guard
+    assert '(call_script, "script_tulga_town10_find_nearest_free_slot"' in guard
+    assert '(assign, ":chosen_slot", ":occ_cnt")' not in guard, "Must never wrap full node onto slot >= cap"
 
     # Behavioral check: 5 archers on same wall EP yield 5 unique (x, y) coords, 25 across 5 EPs yield 25 unique coords
     offsets = [(-90, 0), (0, 0), (90, 0), (-45, 90), (45, 90)]
@@ -576,3 +578,72 @@ def test_behavior_five_tier_allocation_scales_30_60_100():
     # 100 defenders (50 inf, 10 cav, 40 ranged): 3 WM + 12 towers (4/4/4) + 25 wall + 16 bridge inf + 44 courtyard
     r100 = allocate(50, 10, 40)
     assert r100["wm"] == 3 and r100["towers"] == [4, 4, 4] and r100["wall"] == 25 and r100["bridge"] == 16 and r100["courtyard"] == 44
+
+def test_p2_2_1_behavior_reinforcement_cross_node_and_overflow_three_states():
+    """Executable mirror of P2.2.1 script_tulga_town10_find_nearest_free_slot + Pass 2 overflow across 3 states:
+      1) Nearest EP has free slot -> assigns lowest free slot on nearest EP.
+      2) Nearest EP is full -> skips full EP and assigns nearest EP that still has a free slot.
+      3) All primary EPs full -> explicit overflow (ranged->INNER_RESERVE, inf->BRIDGE_BLOCK, extreme->standby role=0),
+         never modulo-wrapping back onto slot 0.
+    """
+    import math
+    ep_coords = {
+        40: (152.0, 168.0), 41: (200.0, 174.0), 42: (158.0, 164.0), 43: (165.0, 162.0), 44: (167.0, 163.0),
+        10: (170.0, 176.0), 11: (173.0, 179.0), 12: (185.0, 179.0), 13: (188.0, 176.0), 14: (158.0, 170.0), 15: (176.0, 184.0),
+    }
+
+    def find_nearest_free(pos, role, ep_range, cap, occupied):
+        best_ep, best_slot, best_d = -1, -1, 1e9
+        for ep in ep_range:
+            d = math.hypot(pos[0] - ep_coords[ep][0], pos[1] - ep_coords[ep][1])
+            if d >= best_d:
+                continue
+            free_s = next((s for s in range(cap) if (role, ep, s) not in occupied), -1)
+            if free_s >= 0:
+                best_d, best_ep, best_slot = d, ep, free_s
+        return best_ep, best_slot
+
+    def assign_reinf(pos, cls, occupied):
+        if cls == "archer":
+            ep, sl = find_nearest_free(pos, "WALL", range(40, 45), 5, occupied)
+            if ep >= 0:
+                return ("WALL", ep, sl)
+            ep, sl = find_nearest_free(pos, "CY", range(10, 16), 12, occupied)
+            if ep >= 0:
+                return ("CY", ep, sl)
+            return ("STANDBY", -1, -1)
+        ep, sl = find_nearest_free(pos, "CY", range(10, 16), 12, occupied)
+        if ep >= 0:
+            return ("CY", ep, sl)
+        if cls == "infantry":
+            ep, sl = find_nearest_free(pos, "BRIDGE", [43], 16, occupied)
+            if ep >= 0:
+                return ("BRIDGE", 43, sl)
+        return ("STANDBY", -1, -1)
+
+    spawn_near_ep40 = (153.0, 168.0)
+
+    # State 1: EP 40 has free slots {2, 4} -> picks lowest free slot 2 on EP 40
+    occ1 = {("WALL", 40, 0), ("WALL", 40, 1), ("WALL", 40, 3)}
+    assert assign_reinf(spawn_near_ep40, "archer", occ1) == ("WALL", 40, 2)
+
+    # State 2: EP 40 is 5/5 full, EP 42 has 3/5 occupied -> crosses over to EP 42 slot 3 (zero overlap!)
+    occ2 = {("WALL", 40, s) for s in range(5)} | {("WALL", 42, s) for s in range(3)} | {("WALL", 43, s) for s in range(4)}
+    res2 = assign_reinf(spawn_near_ep40, "archer", occ2)
+    assert res2 == ("WALL", 42, 3)
+    assert res2 not in occ2
+
+    # State 3a: All 5 wall EPs (25/25) full -> archer overflows to nearest free INNER_RESERVE (EP 14 slot 0), NEVER wall slot 0
+    occ3a = {("WALL", ep, s) for ep in range(40, 45) for s in range(5)}
+    res3a = assign_reinf(spawn_near_ep40, "archer", occ3a)
+    assert res3a == ("CY", 14, 0)
+    assert res3a not in occ3a
+
+    # State 3b: All 6 courtyard EPs (72/72) full -> infantry overflows to BRIDGE_BLOCK EP 43 free slot; cavalry enters STANDBY
+    occ3b = {("CY", ep, s) for ep in range(10, 16) for s in range(12)} | {("BRIDGE", 43, s) for s in range(10)}
+    assert assign_reinf((166.0, 170.0), "infantry", occ3b) == ("BRIDGE", 43, 10)
+    assert assign_reinf((166.0, 170.0), "cavalry", occ3b) == ("STANDBY", -1, -1)
+
+    # State 3c: Extreme full (all 25 wall + 72 courtyard full) -> archer enters STANDBY without overwriting any slot
+    occ3c = occ3a | {("CY", ep, s) for ep in range(10, 16) for s in range(12)}
+    assert assign_reinf(spawn_near_ep40, "archer", occ3c) == ("STANDBY", -1, -1)
