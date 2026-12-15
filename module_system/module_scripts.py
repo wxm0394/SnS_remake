@@ -53125,7 +53125,10 @@ scripts = [
            (try_begin),
              (is_between, ":dx", 18100, 18901),
              (is_between, ":dy", 13100, 14001),
+             (agent_get_class, ":wm_cls", ":agent_no"),
              (try_begin),
+               # 严格限定仅远程兵 (grc_archers) 可占风车顶 EP 46，近战/骑兵一律收拢回主堡内院 EP 10
+               (eq, ":wm_cls", grc_archers),
                (lt, ":wm_pinned", 3),
                (store_mul, ":wm_off", ":wm_pinned", 45),
                (val_sub, ":wm_off", 45),
@@ -53607,13 +53610,13 @@ scripts = [
          (assign, ":player_is_def", 1),
        (try_end),
 
-       # Pass 0: 清空 14 个守军节点威胁位 (0..5 => EP 10..15, 6..13 => EP 40..47)
+       # Pass 0: 清空 14 个守军节点的威胁计数/配额槽 (0..5 => EP 10..15, 6..13 => EP 40..47)
        (try_for_range, ":ni", 0, 14),
          (store_add, ":tslot", SLOT_TULGA_NODE_THREAT_BASE, ":ni"),
          (troop_set_slot, "trp_temp_array_a", ":tslot", 0),
        (try_end),
 
-       # Pass 1: O(A * 14) 扫描存活进攻方，仅标记真正逼近对应节点的局部威胁
+       # Pass 1: O(A * 14) 扫描存活进攻方，强制校验真视线 (LOS) 与主堡可达空间，按威胁敌人数累计配额
        (try_for_agents, ":en"),
          (agent_is_active, ":en"),
          (agent_is_alive, ":en"),
@@ -53622,15 +53625,51 @@ scripts = [
          (this_or_next|eq, ":etm", ":atk_team_1"),
          (eq, ":etm", "$attacker_team_2"),
          (agent_get_position, pos42, ":en"),
+         (position_get_x, ":ex", pos42),
          (position_get_y, ":ey", pos42),
          (position_get_z, ":ez", pos42),
 
-         # 内院 6 个近战/预备节点 (EP 10..15)：仅当敌人已攻入山顶主堡前沿 (Y>=158m) 且 12m 内时激活
+         # 构造进攻方眼高测试点 pos44 (ez + 1.40m)，用于 position_has_line_of_sight_to_position 防隔墙解锁
+         (copy_position, pos44, pos42),
+         (store_add, ":ez_eye", ":ez", 140),
+         (position_set_z, pos44, ":ez_eye"),
+
+         # 判定进攻方是否已攻入真实五边主堡可达空间 (Z>=18.0m 且在五边围墙内)
+         (assign, ":en_in_fort", 0),
          (try_begin),
-           (ge, ":ey", 15800),
+           (ge, ":ez", 1800),
+           (is_between, ":ex", 14100, 20851),
+           (le, ":ey", 20150),
+           (assign, ":en_min_y", 16000),
+           (try_begin),
+             (lt, ":ex", 15650),
+             (store_sub, ":erx", ":ex", 14150),
+             (val_mul, ":erx", 3),
+             (val_div, ":erx", 10),
+             (store_sub, ":en_min_y", 16500, ":erx"),
+           (else_try),
+             (lt, ":ex", 16850),
+             (assign, ":en_min_y", 16000),
+           (else_try),
+             (lt, ":ex", 17620),
+             (store_sub, ":erx", ":ex", 16850),
+             (val_mul, ":erx", 85),
+             (val_div, ":erx", 100),
+             (store_add, ":en_min_y", 16000, ":erx"),
+           (else_try),
+             (assign, ":en_min_y", 16500),
+           (try_end),
+           (ge, ":ey", ":en_min_y"),
+           (assign, ":en_in_fort", 1),
+         (try_end),
+
+         # 内院 6 个节点 (EP 10..15)：必须敌人在主堡可达空间内 + 12m 内 + |dz|<=4.5m + 眼高真视线 (LOS)
+         (try_begin),
+           (eq, ":en_in_fort", 1),
            (try_for_range, ":ni", 0, 6),
              (store_add, ":tslot", SLOT_TULGA_NODE_THREAT_BASE, ":ni"),
-             (troop_slot_eq, "trp_temp_array_a", ":tslot", 0),
+             (troop_get_slot, ":tcnt", "trp_temp_array_a", ":tslot"),
+             (lt, ":tcnt", 10),
              (store_add, ":ep_i", 10, ":ni"),
              (entry_point_get_position, pos41, ":ep_i"),
              (position_get_z, ":nz", pos41),
@@ -53639,15 +53678,21 @@ scripts = [
              (le, ":dz", 450),
              (get_distance_between_positions, ":ed", pos41, pos42),
              (le, ":ed", 1200),
-             (troop_set_slot, "trp_temp_array_a", ":tslot", 1),
+             (copy_position, pos43, pos41),
+             (store_add, ":nz_eye", ":nz", 140),
+             (position_set_z, pos43, ":nz_eye"),
+             (position_has_line_of_sight_to_position, pos43, pos44),
+             (val_add, ":tcnt", 1),
+             (troop_set_slot, "trp_temp_array_a", ":tslot", ":tcnt"),
            (try_end),
          (try_end),
 
-         # 城头 7 个远程节点 (EP 40..45, 47)：贴脸 6.5m 且 |dz|<=3.2m 才释放近身自卫
+         # 城头 7 个远程节点 (EP 40..45, 47)：贴脸 6.5m + |dz|<=3.2m + 眼高真视线 (LOS)，彻底杜绝隔墙解锁
          (try_for_range, ":ni", 0, 8),
            (neq, ":ni", 6),  # 跳过 EP 46 风车顶
            (store_add, ":tslot", SLOT_TULGA_NODE_THREAT_BASE + 6, ":ni"),
-           (troop_slot_eq, "trp_temp_array_a", ":tslot", 0),
+           (troop_get_slot, ":tcnt", "trp_temp_array_a", ":tslot"),
+           (lt, ":tcnt", 10),
            (store_add, ":ep_i", 40, ":ni"),
            (entry_point_get_position, pos41, ":ep_i"),
            (position_get_z, ":nz", pos41),
@@ -53656,10 +53701,15 @@ scripts = [
            (le, ":dz", 320),
            (get_distance_between_positions, ":ed", pos41, pos42),
            (le, ":ed", 650),
-           (troop_set_slot, "trp_temp_array_a", ":tslot", 1),
+           (copy_position, pos43, pos41),
+           (store_add, ":nz_eye", ":nz", 140),
+           (position_set_z, pos43, ":nz_eye"),
+           (position_has_line_of_sight_to_position, pos43, pos44),
+           (val_add, ":tcnt", 1),
+           (troop_set_slot, "trp_temp_array_a", ":tslot", ":tcnt"),
          (try_end),
 
-         # EP 46 风车顶独立威胁检查：只有敌人真正登上 Z>=26.85m 平台且 <=2.5m 才解除
+         # EP 46 风车顶独立威胁检查：只有敌人真正登上 Z>=26.85m 平台且 <=2.5m 且具备真视线才解除
          (try_begin),
            (troop_slot_eq, "trp_temp_array_a", SLOT_TULGA_NODE_THREAT_BASE + 12, 0),
            (ge, ":ez", 2685),
@@ -53669,8 +53719,30 @@ scripts = [
            (position_set_z, pos41, 2835),
            (get_distance_between_positions, ":ed", pos41, pos42),
            (le, ":ed", 250),
+           (copy_position, pos43, pos41),
+           (position_set_z, pos43, 2975),
+           (position_has_line_of_sight_to_position, pos43, pos44),
            (troop_set_slot, "trp_temp_array_a", SLOT_TULGA_NODE_THREAT_BASE + 12, 1),
          (try_end),
+       (try_end),
+
+       # Pass 1.5 (P1 局部配额释放)：将威胁敌人数转换为各节点释放配额，避免单兵逼近导致整组守军全员离岗！
+       #   - 内院节点 (EP 10..15): 每 1 名威胁敌军释放 3 名守军拦截 (quota = tcnt * 3)
+       #   - 城头远程 (EP 40..45, 47): 每 1 名贴脸敌军释放 2 名射手近身自卫 (quota = tcnt * 2)，其余继续固守射击
+       (try_for_range, ":ni", 0, 6),
+         (store_add, ":tslot", SLOT_TULGA_NODE_THREAT_BASE, ":ni"),
+         (troop_get_slot, ":tcnt", "trp_temp_array_a", ":tslot"),
+         (gt, ":tcnt", 0),
+         (val_mul, ":tcnt", 3),
+         (troop_set_slot, "trp_temp_array_a", ":tslot", ":tcnt"),
+       (try_end),
+       (try_for_range, ":ni", 0, 8),
+         (neq, ":ni", 6),
+         (store_add, ":tslot", SLOT_TULGA_NODE_THREAT_BASE + 6, ":ni"),
+         (troop_get_slot, ":tcnt", "trp_temp_array_a", ":tslot"),
+         (gt, ":tcnt", 0),
+         (val_mul, ":tcnt", 2),
+         (troop_set_slot, "trp_temp_array_a", ":tslot", ":tcnt"),
        (try_end),
 
        # Pass 2: O(D) 逐名维护守军节点驻防、风车顶持续保护与真实多边形城墙边界
@@ -53754,7 +53826,6 @@ scripts = [
              (position_set_z, pos42, 2835),
              (get_distance_between_positions, ":wm_d", pos41, pos42),
              (try_begin),
-               # 若不慎被挤下风车平台 (Z < 26.5m) 或偏离平台中心 > 2.2m，直接拉回高台原位
                (this_or_next|lt, ":dz", 2650),
                (gt, ":wm_d", 220),
                (agent_set_position, ":def_ag", pos42),
@@ -53767,12 +53838,7 @@ scripts = [
              (try_end),
            (try_end),
          (else_try),
-           # --- 分支 B: 主堡守军真实多边形围墙边界判定 (取代单一 Y<161m 水平线) ---
-           # 分段南缘 min_y(dx):
-           #   X < 156.5m:         165.0 - 0.30*(X - 141.5)
-           #   156.5 <= X < 168.5: 160.0m (给 EP 43/44 留出 2~3m 安全缓冲)
-           #   168.5 <= X < 176.2: 160.0 + 0.85*(X - 168.5) (封死主城门外侧)
-           #   X >= 176.2m:        165.0m (封死东墙外陡崖)
+           # --- 分支 B: 主堡守军真实五边分段围墙边界判定 ---
            (assign, ":min_y", 16000),
            (try_begin),
              (lt, ":dx", 15650),
@@ -53804,7 +53870,6 @@ scripts = [
 
            (try_begin),
              (eq, ":out_of_fort", 1),
-             # 带状态检查的越界召回：仅在尚未处于召回状态 (-3) 时下发目的地，绝不每秒重复刷屏
              (try_begin),
                (neg|agent_slot_eq, ":def_ag", slot_agent_tulga_wp_idx, -3),
                (entry_point_get_position, pos42, ":node_ep"),
@@ -53813,7 +53878,6 @@ scripts = [
                (agent_set_scripted_destination, ":def_ag", pos42, 0, 0),
              (try_end),
            (else_try),
-             # 若先前处于召回中，返回安全缓冲区 (+1.8m 迟滞) 后解除召回状态，回归多节点驻防
              (try_begin),
                (agent_slot_eq, ":def_ag", slot_agent_tulga_wp_idx, -3),
                (store_add, ":safe_y", ":min_y", 180),
@@ -53823,32 +53887,34 @@ scripts = [
                (agent_set_slot, ":def_ag", slot_agent_tulga_wp_idx, 0),
              (try_end),
 
-             # 若仍处于召回返回途中，等待其回到安全区内再切换
              (neg|agent_slot_eq, ":def_ag", slot_agent_tulga_wp_idx, -3),
 
-             # 查询该守军所属节点的局部威胁标志 (O(1))
-             (assign, ":near_enemy", 0),
+             # 查询该守军所属节点的剩余局部释放配额 (O(1))
+             (assign, ":tslot", -1),
+             (assign, ":quota", 0),
              (try_begin),
                (is_between, ":node_ep", 10, 16),
                (store_sub, ":ni", ":node_ep", 10),
                (store_add, ":tslot", SLOT_TULGA_NODE_THREAT_BASE, ":ni"),
-               (troop_get_slot, ":near_enemy", "trp_temp_array_a", ":tslot"),
+               (troop_get_slot, ":quota", "trp_temp_array_a", ":tslot"),
              (else_try),
                (is_between, ":node_ep", 40, 48),
                (store_sub, ":ni", ":node_ep", 40),
                (store_add, ":tslot", SLOT_TULGA_NODE_THREAT_BASE + 6, ":ni"),
-               (troop_get_slot, ":near_enemy", "trp_temp_array_a", ":tslot"),
+               (troop_get_slot, ":quota", "trp_temp_array_a", ":tslot"),
              (try_end),
 
              (try_begin),
-               (eq, ":near_enemy", 1),
+               (gt, ":quota", 0),
+               (val_sub, ":quota", 1),
+               (troop_set_slot, "trp_temp_array_a", ":tslot", ":quota"),
                (try_begin),
                  (agent_slot_eq, ":def_ag", slot_agent_is_in_scripted_mode, 1),
                  (agent_clear_scripted_mode, ":def_ag"),
                  (agent_set_slot, ":def_ag", slot_agent_is_in_scripted_mode, 0),
                (try_end),
              (else_try),
-               # 无局部敌人威胁时，仅在解除锁定或偏离本节点 > 4.5m 时重新下发节点驻防目标
+               # 无剩余释放配额时坚守本节点，仅在解除锁定或偏离本节点 > 4.5m 时重新下发驻防目标
                (entry_point_get_position, pos42, ":node_ep"),
                (get_distance_between_positions, ":home_d", pos41, pos42),
                (try_begin),
@@ -54154,6 +54220,8 @@ scripts = [
        (assign, ":d_ep11_15", 0),
        (assign, ":d_wall", 0),
        (assign, ":d_wm", 0),
+       (assign, ":d_wm_ranged", 0),
+       (assign, ":d_offpost", 0),
        (assign, ":d_recall", 0),
        (try_for_agents, ":dag"),
          (agent_is_active, ":dag"),
@@ -54181,6 +54249,10 @@ scripts = [
          (else_try),
            (eq, ":dep", 46),
            (val_add, ":d_wm", 1),
+           (try_begin),
+             (eq, ":dcls", grc_archers),
+             (val_add, ":d_wm_ranged", 1),
+           (try_end),
          (else_try),
            (is_between, ":dep", 40, 48),
            (val_add, ":d_wall", 1),
@@ -54188,6 +54260,15 @@ scripts = [
          (try_begin),
            (agent_slot_eq, ":dag", slot_agent_tulga_wp_idx, -3),
            (val_add, ":d_recall", 1),
+         (try_end),
+         (try_begin),
+           (ge, ":dep", 10),
+           (neq, ":dep", 46),
+           (agent_get_position, pos41, ":dag"),
+           (entry_point_get_position, pos42, ":dep"),
+           (get_distance_between_positions, ":d_home", pos41, pos42),
+           (gt, ":d_home", 600),
+           (val_add, ":d_offpost", 1),
          (try_end),
        (try_end),
        (try_begin),
@@ -54200,7 +54281,9 @@ scripts = [
          (assign, reg15, ":d_wall"),
          (assign, reg16, ":d_wm"),
          (assign, reg17, ":d_recall"),
-         (display_message, "@[图尔加守军 t={reg0}s 活兵={reg10} (近战={reg11}/远程={reg12})] EP10={reg13} EP11-15={reg14} 城头EP40-47={reg15} 风车EP46={reg16}/3 召回中={reg17}", 0xFFFFCC66),
+         (assign, reg18, ":d_wm_ranged"),
+         (assign, reg19, ":d_offpost"),
+         (display_message, "@[图尔加守军 t={reg0}s 活兵={reg10} (近战={reg11}/远程={reg12})] EP10={reg13} EP11-15={reg14} 城头={reg15} 风车EP46={reg16}(远{reg18})/3 离岗>6m={reg19} 召回中={reg17}", 0xFFFFCC66),
        (try_end),
      (try_end),
    ]),
