@@ -53610,13 +53610,15 @@ scripts = [
          (assign, ":player_is_def", 1),
        (try_end),
 
-       # Pass 0: 清空 14 个守军节点的威胁计数/配额槽 (0..5 => EP 10..15, 6..13 => EP 40..47)
+       # Pass 0: 清空 14 个守军节点的威胁计数槽 (880..893) 与最近威胁敌军 Agent 槽 (894..907)
        (try_for_range, ":ni", 0, 14),
          (store_add, ":tslot", SLOT_TULGA_NODE_THREAT_BASE, ":ni"),
          (troop_set_slot, "trp_temp_array_a", ":tslot", 0),
+         (store_add, ":aslot", SLOT_TULGA_NODE_THREAT_AGENT_BASE, ":ni"),
+         (troop_set_slot, "trp_temp_array_a", ":aslot", -1),
        (try_end),
 
-       # Pass 1: O(A * 14) 扫描存活进攻方，强制校验真视线 (LOS) 与主堡可达空间，按威胁敌人数累计配额
+       # Pass 1: O(A * 14) 节点级初筛（眼高真视线 LOS + 五边主堡几何包络），记录每个节点的威胁敌人数与最近威胁敌军 ID
        (try_for_agents, ":en"),
          (agent_is_active, ":en"),
          (agent_is_alive, ":en"),
@@ -53629,13 +53631,13 @@ scripts = [
          (position_get_y, ":ey", pos42),
          (position_get_z, ":ez", pos42),
 
-         # 构造进攻方眼高测试点 pos44 (ez + 1.40m)，用于 position_has_line_of_sight_to_position 防隔墙解锁
+         # 进攻方眼高测试点 pos44 (ez + 1.40m)
          (copy_position, pos44, pos42),
          (store_add, ":ez_eye", ":ez", 140),
          (position_set_z, pos44, ":ez_eye"),
 
-         # 判定进攻方是否已攻入真实五边主堡可达空间 (Z>=18.0m 且在五边围墙内)
-         (assign, ":en_in_fort", 0),
+         # 判定进攻方是否处于五边主堡水平+高程包络内 (attacker_inside_fort_envelope: Z>=18.0m 且在五边围墙范围内)
+         (assign, ":attacker_inside_fort_envelope", 0),
          (try_begin),
            (ge, ":ez", 1800),
            (is_between, ":ex", 14100, 20851),
@@ -53660,12 +53662,12 @@ scripts = [
              (assign, ":en_min_y", 16500),
            (try_end),
            (ge, ":ey", ":en_min_y"),
-           (assign, ":en_in_fort", 1),
+           (assign, ":attacker_inside_fort_envelope", 1),
          (try_end),
 
-         # 内院 6 个节点 (EP 10..15)：必须敌人在主堡可达空间内 + 12m 内 + |dz|<=4.5m + 眼高真视线 (LOS)
+         # 内院 6 个节点 (EP 10..15)：需敌军在五边主堡包络内 + 12m 内 + |dz|<=4.5m + 节点中心眼高 LOS 初筛
          (try_begin),
-           (eq, ":en_in_fort", 1),
+           (eq, ":attacker_inside_fort_envelope", 1),
            (try_for_range, ":ni", 0, 6),
              (store_add, ":tslot", SLOT_TULGA_NODE_THREAT_BASE, ":ni"),
              (troop_get_slot, ":tcnt", "trp_temp_array_a", ":tslot"),
@@ -53684,10 +53686,22 @@ scripts = [
              (position_has_line_of_sight_to_position, pos43, pos44),
              (val_add, ":tcnt", 1),
              (troop_set_slot, "trp_temp_array_a", ":tslot", ":tcnt"),
+             # 记录离该节点最近的威胁敌军 ID，供 Pass 1.5 按真实距离挑选最近守军
+             (store_add, ":aslot", SLOT_TULGA_NODE_THREAT_AGENT_BASE, ":ni"),
+             (troop_get_slot, ":prev_en", "trp_temp_array_a", ":aslot"),
+             (try_begin),
+               (lt, ":prev_en", 0),
+               (troop_set_slot, "trp_temp_array_a", ":aslot", ":en"),
+             (else_try),
+               (agent_get_position, pos45, ":prev_en"),
+               (get_distance_between_positions, ":prev_d", pos41, pos45),
+               (lt, ":ed", ":prev_d"),
+               (troop_set_slot, "trp_temp_array_a", ":aslot", ":en"),
+             (try_end),
            (try_end),
          (try_end),
 
-         # 城头 7 个远程节点 (EP 40..45, 47)：贴脸 6.5m + |dz|<=3.2m + 眼高真视线 (LOS)，彻底杜绝隔墙解锁
+         # 城头 7 个守军节点 (EP 40..45, 47)：贴脸 6.5m + |dz|<=3.2m + 节点中心眼高 LOS 初筛
          (try_for_range, ":ni", 0, 8),
            (neq, ":ni", 6),  # 跳过 EP 46 风车顶
            (store_add, ":tslot", SLOT_TULGA_NODE_THREAT_BASE + 6, ":ni"),
@@ -53707,9 +53721,21 @@ scripts = [
            (position_has_line_of_sight_to_position, pos43, pos44),
            (val_add, ":tcnt", 1),
            (troop_set_slot, "trp_temp_array_a", ":tslot", ":tcnt"),
+           (store_add, ":aslot", SLOT_TULGA_NODE_THREAT_AGENT_BASE + 6, ":ni"),
+           (troop_get_slot, ":prev_en", "trp_temp_array_a", ":aslot"),
+           (try_begin),
+             (lt, ":prev_en", 0),
+             (troop_set_slot, "trp_temp_array_a", ":aslot", ":en"),
+           (else_try),
+             (agent_get_position, pos45, ":prev_en"),
+             (get_distance_between_positions, ":prev_d", pos41, pos45),
+             (lt, ":ed", ":prev_d"),
+             (troop_set_slot, "trp_temp_array_a", ":aslot", ":en"),
+           (try_end),
          (try_end),
 
          # EP 46 风车顶独立威胁检查：只有敌人真正登上 Z>=26.85m 平台且 <=2.5m 且具备真视线才解除
+         # (EP 46 仅在开局部署精确 3 名远程狙击手，战斗中不从其他城墙抽调补员以免削弱主堡防线)
          (try_begin),
            (troop_slot_eq, "trp_temp_array_a", SLOT_TULGA_NODE_THREAT_BASE + 12, 0),
            (ge, ":ez", 2685),
@@ -53726,26 +53752,87 @@ scripts = [
          (try_end),
        (try_end),
 
-       # Pass 1.5 (P1 局部配额释放)：将威胁敌人数转换为各节点释放配额，避免单兵逼近导致整组守军全员离岗！
-       #   - 内院节点 (EP 10..15): 每 1 名威胁敌军释放 3 名守军拦截 (quota = tcnt * 3)
-       #   - 城头远程 (EP 40..45, 47): 每 1 名贴脸敌军释放 2 名射手近身自卫 (quota = tcnt * 2)，其余继续固守射击
-       (try_for_range, ":ni", 0, 6),
+       # 清空守军本 tick 局部释放标记 (借用守军不使用的 slot_agent_tulga_branch: 0=固守节点, 1=本tick选中近距拦截)
+       (try_for_agents, ":clr_ag"),
+         (agent_is_active, ":clr_ag"),
+         (agent_is_alive, ":clr_ag"),
+         (agent_is_human, ":clr_ag"),
+         (agent_is_non_player, ":clr_ag"),
+         (agent_get_team, ":c_tm", ":clr_ag"),
+         (neq, ":c_tm", ":atk_team_1"),
+         (neq, ":c_tm", "$attacker_team_2"),
+         (agent_set_slot, ":clr_ag", slot_agent_tulga_branch, 0),
+       (try_end),
+
+       # Pass 1.5 (P0 最近守军优先 + 逐名 Agent 眼高 LOS 二次校验)：
+       # 仅对存在威胁的活跃节点执行：按守军到最近威胁敌军的真实距离从小到大挑选配额人数，
+       # 并逐名核验该守军实际位置到敌军的眼高 LOS，彻底取代按 Agent ID 遍历顺序释放！
+       #   - 内院节点 (EP 10..15): 每 1 名威胁敌军释放最近 3 名守军拦截
+       #   - 城头节点 (EP 40..45, 47): 每 1 名贴脸敌军释放最近 2 名城头守军近身自卫
+       (try_for_range, ":ni", 0, 14),
+         (neq, ":ni", 12),  # 跳过 EP 46 风车顶
          (store_add, ":tslot", SLOT_TULGA_NODE_THREAT_BASE, ":ni"),
          (troop_get_slot, ":tcnt", "trp_temp_array_a", ":tslot"),
          (gt, ":tcnt", 0),
-         (val_mul, ":tcnt", 3),
-         (troop_set_slot, "trp_temp_array_a", ":tslot", ":tcnt"),
-       (try_end),
-       (try_for_range, ":ni", 0, 8),
-         (neq, ":ni", 6),
-         (store_add, ":tslot", SLOT_TULGA_NODE_THREAT_BASE + 6, ":ni"),
-         (troop_get_slot, ":tcnt", "trp_temp_array_a", ":tslot"),
-         (gt, ":tcnt", 0),
-         (val_mul, ":tcnt", 2),
-         (troop_set_slot, "trp_temp_array_a", ":tslot", ":tcnt"),
+         (store_add, ":aslot", SLOT_TULGA_NODE_THREAT_AGENT_BASE, ":ni"),
+         (troop_get_slot, ":threat_ag", "trp_temp_array_a", ":aslot"),
+         (ge, ":threat_ag", 0),
+         (agent_is_active, ":threat_ag"),
+         (agent_is_alive, ":threat_ag"),
+
+         (try_begin),
+           (lt, ":ni", 6),
+           (store_add, ":target_ep", 10, ":ni"),
+           (store_mul, ":quota", ":tcnt", 3),
+         (else_try),
+           (store_add, ":target_ep", 34, ":ni"),  # 6..13 -> 40..47
+           (store_mul, ":quota", ":tcnt", 2),
+         (try_end),
+
+         (agent_get_position, pos44, ":threat_ag"),
+         (copy_position, pos45, pos44),
+         (position_get_z, ":tez", pos45),
+         (val_add, ":tez", 140),
+         (position_set_z, pos45, ":tez"),
+
+         (assign, ":keep_picking", 1),
+         (try_for_range, ":unused_pick", 0, ":quota"),
+           (eq, ":keep_picking", 1),
+           (assign, ":best_def", -1),
+           (assign, ":best_def_d", 999999),
+           (try_for_agents, ":cand"),
+             (agent_is_active, ":cand"),
+             (agent_is_alive, ":cand"),
+             (agent_is_human, ":cand"),
+             (agent_is_non_player, ":cand"),
+             (agent_get_team, ":ctm", ":cand"),
+             (neq, ":ctm", ":atk_team_1"),
+             (neq, ":ctm", "$attacker_team_2"),
+             (agent_slot_eq, ":cand", slot_agent_target_entry_point, ":target_ep"),
+             (agent_slot_eq, ":cand", slot_agent_tulga_branch, 0),
+             (neg|agent_slot_eq, ":cand", slot_agent_tulga_wp_idx, -3),
+             (agent_get_position, pos41, ":cand"),
+             (get_distance_between_positions, ":d_th", pos41, pos44),
+             (lt, ":d_th", ":best_def_d"),
+             # 逐名守军实际站位眼高 LOS 二次校验（防墙柱/垛口遮挡误判）
+             (copy_position, pos43, pos41),
+             (position_get_z, ":c_z", pos43),
+             (val_add, ":c_z", 140),
+             (position_set_z, pos43, ":c_z"),
+             (position_has_line_of_sight_to_position, pos43, pos45),
+             (assign, ":best_def_d", ":d_th"),
+             (assign, ":best_def", ":cand"),
+           (try_end),
+           (try_begin),
+             (ge, ":best_def", 0),
+             (agent_set_slot, ":best_def", slot_agent_tulga_branch, 1),
+           (else_try),
+             (assign, ":keep_picking", 0),
+           (try_end),
+         (try_end),
        (try_end),
 
-       # Pass 2: O(D) 逐名维护守军节点驻防、风车顶持续保护与真实多边形城墙边界
+       # Pass 2: O(D) 逐名维护守军节点驻防、风车顶持续保护与真实五边城墙边界
        (try_for_agents, ":def_ag"),
          (agent_is_active, ":def_ag"),
          (agent_is_alive, ":def_ag"),
@@ -53838,7 +53925,7 @@ scripts = [
              (try_end),
            (try_end),
          (else_try),
-           # --- 分支 B: 主堡守军真实五边分段围墙边界判定 ---
+           # --- 分支 B: 主堡守军五边分段围墙包络判定 ---
            (assign, ":min_y", 16000),
            (try_begin),
              (lt, ":dx", 15650),
@@ -53889,32 +53976,15 @@ scripts = [
 
              (neg|agent_slot_eq, ":def_ag", slot_agent_tulga_wp_idx, -3),
 
-             # 查询该守军所属节点的剩余局部释放配额 (O(1))
-             (assign, ":tslot", -1),
-             (assign, ":quota", 0),
              (try_begin),
-               (is_between, ":node_ep", 10, 16),
-               (store_sub, ":ni", ":node_ep", 10),
-               (store_add, ":tslot", SLOT_TULGA_NODE_THREAT_BASE, ":ni"),
-               (troop_get_slot, ":quota", "trp_temp_array_a", ":tslot"),
-             (else_try),
-               (is_between, ":node_ep", 40, 48),
-               (store_sub, ":ni", ":node_ep", 40),
-               (store_add, ":tslot", SLOT_TULGA_NODE_THREAT_BASE + 6, ":ni"),
-               (troop_get_slot, ":quota", "trp_temp_array_a", ":tslot"),
-             (try_end),
-
-             (try_begin),
-               (gt, ":quota", 0),
-               (val_sub, ":quota", 1),
-               (troop_set_slot, "trp_temp_array_a", ":tslot", ":quota"),
+               # 仅被 Pass 1.5 选为最近且具备逐名 LOS 的守军解除驻防，其余继续固守本节点
+               (agent_slot_eq, ":def_ag", slot_agent_tulga_branch, 1),
                (try_begin),
                  (agent_slot_eq, ":def_ag", slot_agent_is_in_scripted_mode, 1),
                  (agent_clear_scripted_mode, ":def_ag"),
                  (agent_set_slot, ":def_ag", slot_agent_is_in_scripted_mode, 0),
                (try_end),
              (else_try),
-               # 无剩余释放配额时坚守本节点，仅在解除锁定或偏离本节点 > 4.5m 时重新下发驻防目标
                (entry_point_get_position, pos42, ":node_ep"),
                (get_distance_between_positions, ":home_d", pos41, pos42),
                (try_begin),
@@ -54222,6 +54292,7 @@ scripts = [
        (assign, ":d_wm", 0),
        (assign, ":d_wm_ranged", 0),
        (assign, ":d_offpost", 0),
+       (assign, ":d_free_combat", 0),
        (assign, ":d_recall", 0),
        (try_for_agents, ":dag"),
          (agent_is_active, ":dag"),
@@ -54260,6 +54331,9 @@ scripts = [
          (try_begin),
            (agent_slot_eq, ":dag", slot_agent_tulga_wp_idx, -3),
            (val_add, ":d_recall", 1),
+         (else_try),
+           (agent_slot_eq, ":dag", slot_agent_is_in_scripted_mode, 0),
+           (val_add, ":d_free_combat", 1),
          (try_end),
          (try_begin),
            (ge, ":dep", 10),
@@ -54283,7 +54357,8 @@ scripts = [
          (assign, reg17, ":d_recall"),
          (assign, reg18, ":d_wm_ranged"),
          (assign, reg19, ":d_offpost"),
-         (display_message, "@[图尔加守军 t={reg0}s 活兵={reg10} (近战={reg11}/远程={reg12})] EP10={reg13} EP11-15={reg14} 城头={reg15} 风车EP46={reg16}(远{reg18})/3 离岗>6m={reg19} 召回中={reg17}", 0xFFFFCC66),
+         (assign, reg20, ":d_free_combat"),
+         (display_message, "@[图尔加守军 t={reg0}s 活兵={reg10} (近战={reg11}/远程={reg12})] EP10={reg13} EP11-15={reg14} 城头={reg15} 风车EP46={reg16}(远{reg18})/3 自由接敌={reg20} 离岗>6m={reg19} 召回={reg17}", 0xFFFFCC66),
        (try_end),
      (try_end),
    ]),

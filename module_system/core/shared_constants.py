@@ -37,7 +37,7 @@ TEMP_ARRAY_A_PARTITIONS = {
     "corpse_green_flame_pool":          (800, 839),
     "morale_and_perf_cache":            (840, 865),
     "isengard_node_guard_threat":       (866, 879),
-    "tulga_node_guard_threat":          (880, 893),
+    "tulga_node_guard_threat":          (880, 907),
 }
 
 # Dedicated Agent Slots (89..99)
@@ -117,3 +117,4 @@ SLOT_ISENGARD_NODE_THREAT_BASE    = 866
 # Tulga / Goldrush (Map #18 / town_10_walls) O(N) 14-Node Threat Bitset (880..893)
 # Indices 0..5 -> EP 10..15 (courtyard/garrison nodes), Indices 6..13 -> EP 40..47 (battlements + Windmill EP 46)
 SLOT_TULGA_NODE_THREAT_BASE       = 880
+SLOT_TULGA_NODE_THREAT_AGENT_BASE = 894  # 894..907: closest threatening attacker agent_id per node
