@@ -364,3 +364,104 @@ def test_p3_audit_json_tool_sha256_and_3layer_verification():
         assert ep["on_aimesh_face_at_height"] is True
         assert ep["upward_normal"] is True
         assert ep["connected_to_fort_core"] is True
+
+
+# ---------------------------------------------------------------------------
+# P0 (Phantom Belfry 6-Man Breakaway Fix) + P2/P3 (5-Tier Class-Separated Fort Defense)
+# ---------------------------------------------------------------------------
+def test_p0_tulga_belfry_bypass_all_three_scripts():
+    init_s = _extract_script(MS, "siege_init_ai_and_belfry")
+    move_s = _extract_script(MS, "cf_siege_move_belfry")
+    asgn_s = _extract_script(MS, "cf_siege_assign_men_to_belfry")
+
+    assert '"scn_town_10_walls"' in init_s and '"scn_qb_narra_goldrush_siege"' in init_s
+    assert '(assign, "$last_belfry_object_pos", slot_scene_belfry_props_begin)' in init_s
+    assert '(assign, "$belfry_positioned", 3)' in init_s
+    assert '(assign, "$belfry_num_slots_positioned", 0)' in init_s
+
+    for name, body in [("cf_siege_move_belfry", move_s), ("cf_siege_assign_men_to_belfry", asgn_s)]:
+        assert '(neq, ":tulga_chk_scn", "scn_town_10_walls")' in body, f"{name} missing town_10_walls guard"
+        assert '(neq, ":tulga_chk_scn", "scn_qb_narra_goldrush_siege")' in body, f"{name} missing Map #18 guard"
+
+
+def test_p2_p3_post_role_slot_and_five_tier_defense_allocation():
+    assert '"tulga_siege_pathfinding":         (100, 106)' in SC
+    assert "slot_agent_tulga_post_role    = 106" in MC
+    for const in (
+        "TULGA_POST_BRIDGE_BLOCK",
+        "TULGA_POST_RANGED_TOWER",
+        "TULGA_POST_RANGED_WALL",
+        "TULGA_POST_WINDMILL_SNIPER",
+        "TULGA_POST_INNER_RESERVE",
+    ):
+        assert const in MC, f"Missing constant {const}"
+
+    dep = _extract_script(MS, "tulga_town10_initial_deploy")
+    assert "TULGA_POST_BRIDGE_BLOCK" in dep
+    assert "TULGA_POST_RANGED_TOWER" in dep
+    assert "TULGA_POST_RANGED_WALL" in dep
+    assert "TULGA_POST_WINDMILL_SNIPER" in dep
+    assert "TULGA_POST_INNER_RESERVE" in dep
+    # Verify all 3 elevated tower coordinates (West 140.2/151.1, Gatehouse 2F 176.8/170.4, East 206.1/165.5)
+    assert "(assign, \":post_ep\", 48)" in dep
+    assert "(assign, \":post_ep\", 49)" in dep
+    assert "(assign, \":post_ep\", 47)" in dep
+
+
+def test_p2_p3_tower_archers_exempt_from_chase_and_fort_recall():
+    guard = _extract_script(MS, "tulga_town10_defender_guard_tick")
+    # Pass 1.5 must never release RANGED_TOWER or WINDMILL_SNIPER
+    assert '(neg|agent_slot_eq, ":cand", slot_agent_tulga_post_role, TULGA_POST_RANGED_TOWER)' in guard
+    assert '(neg|agent_slot_eq, ":cand", slot_agent_tulga_post_role, TULGA_POST_WINDMILL_SNIPER)' in guard
+    # RANGED_WALL CQB self-defense capped at 3.5m (350cm)
+    assert '(agent_slot_eq, ":cand", slot_agent_tulga_post_role, TULGA_POST_RANGED_WALL)' in guard
+    assert '(le, ":d_th", 350)' in guard
+    # Pass 2 RANGED_TOWER guard must appear BEFORE out_of_fort so West Cannon Tower is never recalled
+    idx_tower = guard.index('(eq, ":post_role", TULGA_POST_RANGED_TOWER)')
+    idx_oof = guard.index('(assign, ":out_of_fort", 0)')
+    assert idx_tower < idx_oof, "RANGED_TOWER persistent guard must precede out_of_fort recall"
+    # Bridgehead infantry must hold 2-rank formation when idle
+    assert '(eq, ":post_role", TULGA_POST_BRIDGE_BLOCK)' in guard
+
+
+def test_p2_p3_telemetry_reports_five_tier_posts_and_belfry_zero():
+    cen = _extract_script(MS, "tulga_town10_census_telemetry")
+    for token in (
+        "桥头步兵={reg23}",
+        "三炮楼={reg24}",
+        "女墙射手={reg25}",
+        "内院预备={reg26}",
+        "攻城塔认领={reg27}",
+        '(assign, reg27, "$belfry_num_slots_positioned")',
+    ):
+        assert token in cen, f"Telemetry missing {token}"
+
+
+def test_behavior_five_tier_allocation_scales_30_60_100():
+    """Executable mirror of Pass B verifying strict class separation and 5-tier balance across 30/60/100 garrisons."""
+    def allocate(n_melee: int, n_ranged: int):
+        wm = min(3, n_ranged)
+        bridge_q = min(n_melee, min(16, max(4, (n_melee * 35) // 100)))
+        tower_q = min(12, max(0, n_ranged - wm))
+        towers = [0, 0, 0]  # West(48), Gatehouse2F(49), East(47)
+        for i in range(tower_q):
+            towers[i % 3] += 1
+        wall_ranged = n_ranged - wm - tower_q
+        cy_melee = n_melee - bridge_q
+        return {
+            "wm": wm,
+            "towers": towers,
+            "wall": wall_ranged,
+            "bridge": bridge_q,
+            "courtyard": cy_melee,
+        }
+
+    # 30 defenders (~18 melee, 12 ranged): all 3 towers manned (3 each) + 3 windmill + 6 bridge + 12 courtyard
+    r30 = allocate(18, 12)
+    assert r30["wm"] == 3 and r30["towers"] == [3, 3, 3] and r30["bridge"] == 6 and r30["courtyard"] == 12
+    # 60 defenders (~36 melee, 24 ranged): 3 windmill + 4/4/4 towers + 9 wall + 12 bridge + 24 courtyard
+    r60 = allocate(36, 24)
+    assert r60["wm"] == 3 and r60["towers"] == [4, 4, 4] and r60["wall"] == 9 and r60["bridge"] == 12 and r60["courtyard"] == 24
+    # 100 defenders (~60 melee, 40 ranged): 3 windmill + 4/4/4 towers + 25 wall + 16 bridge + 44 courtyard
+    r100 = allocate(60, 40)
+    assert r100["wm"] == 3 and r100["towers"] == [4, 4, 4] and r100["wall"] == 25 and r100["bridge"] == 16 and r100["courtyard"] == 44
