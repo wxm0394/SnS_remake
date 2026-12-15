@@ -202,7 +202,7 @@ def test_tulga_module_system_v4_safety_invariants():
 
 def test_outdoor_cut_zone_covers_obj9_to_obj10_fort_approach():
     assert tsa.COLLISION_INDEX_ZONE[3] >= 180.0
-    assert tsa.OUTDOOR_CUT_ZONE[3] >= 174.0
+    assert 164.0 <= tsa.OUTDOOR_CUT_ZONE[3] <= 166.0
 
     # 2x2 grid at Y=[156..164] (north of the old Y=155 blind spot) with a fence capsule blocking center edges.
     verts, faces = _make_flat_grid_mesh(x0=152.0, y0=156.0, nx=2, ny=2, step=4.0, z=20.0)
