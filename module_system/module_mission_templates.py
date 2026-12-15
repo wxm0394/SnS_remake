@@ -2768,6 +2768,7 @@ common_tulga_town10_siege_reset = (
   [
     (assign, "$g_tulga_deploy_done", 0),
     (assign, "$g_tulga_last_los_checks", 0),
+    (assign, "$g_tulga_last_cand_scans", 0),
     (assign, "$g_tulga_probe_mode", 0),
     (assign, "$g_tulga_probe_start_t", 0),
     (assign, "$g_tulga_probe_ag_1", -1),

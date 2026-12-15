@@ -1935,6 +1935,7 @@ slot_agent_tulga_branch       = 101  # 0=unassigned, 1=Saloon Channel A (West ba
 slot_agent_tulga_stall_ticks  = 102  # Consecutive 1s non-combat ticks with <0.65m movement
 slot_agent_tulga_last_x_cm    = 103  # Last X position in cm for stall detection
 slot_agent_tulga_last_y_cm    = 104  # Last Y position in cm for stall detection
+slot_agent_tulga_target_agent = 105  # Bound threat attacker agent_id for defender local interception (-1=none)
 TULGA_RELOCATE_ATTACKERS_TO_TIPI_CAMP = 1  # 1=relocate attackers on spawn to SE tipi camp open flat (240..255, 58..67)
 TULGA_ENABLE_PROBE_HOTKEY             = 0  # 0=require $cheat_mode==1 for F8 ceasefire probe (safe default); 1=allow without cheat_mode
 SLOT_TULGA_NODE_THREAT_BASE           = 880  # trp_temp_array_a 880..893 (0..5=EP10..15, 6..13=EP40..47)

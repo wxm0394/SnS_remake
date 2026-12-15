@@ -14,7 +14,7 @@ AGENT_SLOT_PARTITIONS = {
     "tld_morale_and_siege_ep":         (70, 80),
     "custom_battle_squad_kill_wound":  (81, 88),
     "occult_tactics_v6":               (89, 99),
-    "tulga_siege_pathfinding":         (100, 104),
+    "tulga_siege_pathfinding":         (100, 105),
 }
 
 # Functional prefix -> required partition ownership (enforced by core/validation.py Layer 3)
