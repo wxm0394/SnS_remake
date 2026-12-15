@@ -1,15 +1,17 @@
 #!/usr/bin/env python3
-"""Reproducible 3-layer geometric audit for Tulga Fortress (scn_town_10_walls.sco):
+"""Reproducible 4-layer geometric audit for Tulga Fortress (scn_town_10_walls.sco):
   - Original 13 Fort Defender EPs (EP 10..15, 40..45, 47)
   - 12 Tower Firing Slots (West Cannon Tower 48[0..3], Central Gatehouse 2F 49[0..3], East Cannon Tower 47[0..3])
-    including AI-Mesh vs elevated prop-deck classification & cannon mesh clearance (>= 0.80m)
-  - 15 Battlement Wall Spread Slots (EP 40/42/43/44/41 x {-0.85, 0, +0.85})
+    explicitly distinguishing AI-Mesh-backed surfaces vs unverified_elevated_surface (Gatehouse 2F),
+    plus cannon prop-origin horizontal distance screening (>= 0.80m; requires >= 1 cannon prop found)
+  - 25 Battlement Wall Staggered 2D Slots (EP 40/42/43/44/41 x 5 unique 2D slots)
   - 16 Bridgehead 2-Rank Infantry Slots (OBJ_10 inner landing)
 
 Verification layers:
   Layer 1: on_aimesh_face_at_height (XY projection + |fz - z| < 3.0m)
   Layer 2: upward_normal (face CCW normal nz > 0)
   Layer 3: connected_to_fort_core (BFS reachability across AI-Mesh edges from EP 10 hilltop fort center)
+  Layer 4: cannon_origin_dist_ok (horizontal distance >= 0.80m to every spr_french_cannon prop origin; origin screening, not 3D collision-hull intersection)
 """
 import argparse
 import collections
@@ -58,6 +60,15 @@ WALL_SPREAD_EPS = [
     (43, "West-Central Battlement",  165.0, 162.0, 22.02),
     (44, "Central Cannon Redoubt",   167.0, 163.0, 22.15),
     (41, "East Inner Fort Wall",     200.0, 174.0, 22.25),
+]
+
+# Exact mirror of P2.2 5-slot 2D staggered battlement pattern in module_scripts.py
+WALL_STAGGERED_OFFSETS_M = [
+    (-0.90, 0.00),
+    (0.00, 0.00),
+    (0.90, 0.00),
+    (-0.45, 0.90),
+    (0.45, 0.90),
 ]
 
 
@@ -109,6 +120,7 @@ def _tower_firing_slots():
             round(140.20 + (t % 2) * 1.10, 2),
             round(151.10 + (t // 2) * 1.10, 2),
             21.55,
+            "spr_earth_tower_small_b",
             "South/East over High Bridge approach",
         ))
     for t in range(4):
@@ -117,6 +129,7 @@ def _tower_firing_slots():
             round(176.80 + t * 0.75, 2),
             170.40,
             22.10,
+            "spr_earth_gate_house_b",
             "South through 2F embrasure toward Windmill & main gate road",
         ))
     for t in range(4):
@@ -125,6 +138,7 @@ def _tower_firing_slots():
             round(206.10 + (t % 2) * 1.20, 2),
             round(165.50 + (t // 2) * 1.20, 2),
             22.15,
+            "spr_earth_tower_small_b",
             "South/West over eastern slope & main gate approach",
         ))
     return slots
@@ -139,20 +153,28 @@ def run_audit(sco_path: Path, out_path: Path) -> dict:
     verts, edges, faces, _ = tsa.parse_tail_aimesh(tail)
     adj = _build_face_adjacency(faces)
 
-    # Extract cannon prop world positions for clearance audit
+    # Extract cannon and tower/gatehouse prop world origins (fail hard if cannons are missing!)
     cannon_positions = []
+    structure_props = []
     for o in objs:
         name = str(o[3]) if len(o) > 3 else ""
         if "cannon" in name:
             pos = tsa._obj_world_xform(o)[0]
             cannon_positions.append((name, pos))
+        if name in ("spr_earth_tower_small_b", "spr_earth_gate_house_b"):
+            pos = tsa._obj_world_xform(o)[0]
+            structure_props.append((name, pos))
 
-    def min_cannon_dist(x: float, y: float) -> float:
-        if not cannon_positions:
-            return 999.0
+    if not cannon_positions:
+        raise RuntimeError(f"No cannon props found in {sco_path.name}; refusing to emit false-PASS cannon origin distances")
+
+    def min_cannon_origin_dist(x: float, y: float) -> float:
         return round(min(math.hypot(x - p[0], y - p[1]) for _, p in cannon_positions), 2)
 
-    # Locate EP 10 hilltop fort core face first for BFS connectivity
+    def nearest_parent_prop_dist(prop_name: str, x: float, y: float):
+        matches = [math.hypot(x - p[0], y - p[1]) for n, p in structure_props if n == prop_name]
+        return round(min(matches), 2) if matches else None
+
     ep_face_hits = {}
     for ep, label, x, y, z in FORT_DEFENDER_EPS:
         ep_face_hits[ep] = _probe_point(verts, faces, x, y, z)
@@ -187,46 +209,52 @@ def run_audit(sco_path: Path, out_path: Path) -> dict:
             "north_envelope_margin_m": round(201.5 - y, 2),
         })
 
-    # Audit 12 Tower Firing Slots (48 West, 49 Gatehouse 2F, 47 East)
+    # Audit 12 Tower Firing Slots (honest surface status + cannon origin screening)
     tower_records = []
-    for post_ep, label, slot_idx, x, y, z, arc in _tower_firing_slots():
+    for post_ep, label, slot_idx, x, y, z, parent_prop, arc in _tower_firing_slots():
         fi, sl, up, fz = _probe_point(verts, faces, x, y, z)
-        cd = min_cannon_dist(x, y)
+        cd = min_cannon_origin_dist(x, y)
+        pdist = nearest_parent_prop_dist(parent_prop, x, y)
         tower_records.append({
             "post_ep": post_ep,
             "label": label,
             "post_slot": slot_idx,
             "coords_m": [x, y, z],
-            "support_surface": "aimesh_face" if fi >= 0 else "elevated_prop_deck",
+            "support_surface": "aimesh_face" if fi >= 0 else "unverified_elevated_surface",
+            "requires_ingame_deck_verification": fi < 0,
+            "parent_prop": parent_prop,
+            "parent_prop_origin_dist_m": pdist,
             "face_index": fi,
             "face_z_m": round(fz, 2) if fz is not None else None,
             "on_aimesh_face_at_height": fi >= 0,
             "upward_normal": up if fi >= 0 else None,
             "connected_to_fort_core": (fi in reachable) if fi >= 0 else False,
             "slope_deg": round(sl, 2) if fi >= 0 else None,
-            "nearest_cannon_dist_m": cd,
-            "cannon_clearance_ok": cd >= 0.80,
+            "nearest_cannon_origin_dist_m": cd,
+            "cannon_origin_dist_ok": cd >= 0.80,
             "expected_fire_arc": arc,
         })
 
-    # Audit 15 Battlement Spread Slots (EP 40/42/43/44/41 x {-0.85, 0, +0.85})
+    # Audit all 25 Staggered 2D Battlement Wall Slots (EP 40/42/43/44/41 x 5 unique slots)
     wall_spread_records = []
     for ep, label, x, y, z in WALL_SPREAD_EPS:
-        for slot_i, dx in enumerate((-0.85, 0.0, 0.85)):
+        for slot_i, (dx, dy) in enumerate(WALL_STAGGERED_OFFSETS_M):
             px = round(x + dx, 2)
-            fi, sl, up, fz = _probe_point(verts, faces, px, y, z)
+            py = round(y + dy, 2)
+            fi, sl, up, fz = _probe_point(verts, faces, px, py, z)
             wall_spread_records.append({
                 "ep": ep,
                 "label": label,
-                "spread_offset_m": dx,
-                "coords_m": [px, y, z],
+                "post_slot": slot_i,
+                "spread_offset_xy_m": [dx, dy],
+                "coords_m": [px, py, z],
                 "face_index": fi,
                 "face_z_m": round(fz, 2) if fz is not None else None,
                 "on_aimesh_face_at_height": fi >= 0,
                 "upward_normal": up,
                 "connected_to_fort_core": fi in reachable,
                 "slope_deg": round(sl, 2) if fi >= 0 else None,
-                "south_envelope_margin_m": round(y - fort_south_min_y_m(px), 2),
+                "south_envelope_margin_m": round(py - fort_south_min_y_m(px), 2),
             })
 
     # Audit 16 Bridgehead 2-Rank Infantry Slots
@@ -260,7 +288,7 @@ def run_audit(sco_path: Path, out_path: Path) -> dict:
             "on_aimesh_face_at_height: XY projection inside AI-Mesh polygon with |face_z - ep_z| < 3.0m",
             "upward_normal: face normal nz > 0 (CCW upward-facing surface)",
             "connected_to_fort_core: BFS edge-connected in AI-Mesh to EP 10 hilltop fort center",
-            "cannon_clearance_ok: horizontal distance >= 0.80m to every spr_french_cannon prop",
+            "cannon_origin_dist_ok: horizontal distance >= 0.80m to every spr_french_cannon prop origin (origin-distance screening, not 3D collision-hull intersection)",
         ],
         "aimesh_stats": {"vertices": len(verts), "edges": len(edges), "faces": len(faces)},
         "fort_envelope_formula": {
@@ -283,17 +311,20 @@ def run_audit(sco_path: Path, out_path: Path) -> dict:
         },
         "tower_firing_posts_summary": {
             "total_tower_slots": len(tower_records),
+            "cannon_props_found_count": len(cannon_positions),
             "aimesh_backed_count": sum(1 for r in tower_records if r["support_surface"] == "aimesh_face"),
-            "elevated_prop_deck_count": sum(1 for r in tower_records if r["support_surface"] == "elevated_prop_deck"),
-            "cannon_clearance_ok_count": sum(1 for r in tower_records if r["cannon_clearance_ok"]),
-            "min_cannon_dist_m": min(r["nearest_cannon_dist_m"] for r in tower_records),
-            "note": "West Tower (48) and East Tower (47) sit on upward AI-Mesh faces; Gatehouse 2F (49) sits on elevated prop floor Z=22.10m (no AI-Mesh face, pinned with auto_z=0, no_rethink=1).",
+            "unverified_elevated_surface_count": sum(1 for r in tower_records if r["support_surface"] == "unverified_elevated_surface"),
+            "cannon_origin_dist_ok_count": sum(1 for r in tower_records if r["cannon_origin_dist_ok"]),
+            "min_cannon_origin_dist_m": min(r["nearest_cannon_origin_dist_m"] for r in tower_records),
+            "note": "West Tower (48) and East Tower (47) sit on upward AI-Mesh faces; Gatehouse 2F (49) has no AI-Mesh face and is labeled unverified_elevated_surface (parent prop spr_earth_gate_house_b) pending live in-game deck/embrasure verification. Cannon distance is horizontal prop-origin screening, not 3D collision-hull intersection.",
         },
         "wall_spread_slots_summary": {
             "total_wall_spread_slots": len(wall_spread_records),
+            "unique_xy_count": len({(r["coords_m"][0], r["coords_m"][1]) for r in wall_spread_records}),
             "on_aimesh_face_at_height_count": sum(1 for r in wall_spread_records if r["on_aimesh_face_at_height"]),
             "upward_normal_count": sum(1 for r in wall_spread_records if r["upward_normal"]),
             "connected_to_fort_core_count": sum(1 for r in wall_spread_records if r["connected_to_fort_core"]),
+            "max_slope_deg": max(r["slope_deg"] for r in wall_spread_records if r["slope_deg"] is not None),
             "min_south_margin_m": min(r["south_envelope_margin_m"] for r in wall_spread_records),
         },
         "bridgehead_slots_summary": {
@@ -303,6 +334,7 @@ def run_audit(sco_path: Path, out_path: Path) -> dict:
             "connected_to_fort_core_count": sum(1 for r in bridge_records if r["connected_to_fort_core"]),
             "max_slope_deg": max(r["slope_deg"] for r in bridge_records if r["slope_deg"] is not None),
             "min_south_margin_m": min(r["south_envelope_margin_m"] for r in bridge_records),
+            "note": "Bridgehead runtime placement uses position_set_z_to_ground_level; compare against in-game cheat-mode [图尔加桥头Z实测] output.",
         },
         "windmill_ep46": {
             "ep": 46,
@@ -322,7 +354,7 @@ def run_audit(sco_path: Path, out_path: Path) -> dict:
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="3-layer geometric audit of Tulga fort defender EPs, towers, wall spreads, and bridgehead slots.")
+    ap = argparse.ArgumentParser(description="4-layer geometric audit of Tulga fort defender EPs, towers, 25 wall slots, and 16 bridgehead slots.")
     ap.add_argument("--sco", required=True, type=Path, help="Path to scn_town_10_walls.sco")
     ap.add_argument("--out", default=Path("docs/tulga_fort_boundary_audit.json"), type=Path)
     args = ap.parse_args()
@@ -334,8 +366,8 @@ def main() -> None:
     print(
         f"[Audit OK] {doc['scene']} sha256={doc['scene_sha256'][:12]} "
         f"eps={s['connected_to_fort_core_count']}/13 "
-        f"towers={ts['cannon_clearance_ok_count']}/12(aimesh={ts['aimesh_backed_count']},deck={ts['elevated_prop_deck_count']}) "
-        f"wall_spread={ws['connected_to_fort_core_count']}/15 "
+        f"towers={ts['cannon_origin_dist_ok_count']}/12(cannons={ts['cannon_props_found_count']},aimesh={ts['aimesh_backed_count']},unverified_deck={ts['unverified_elevated_surface_count']}) "
+        f"wall25={ws['connected_to_fort_core_count']}/25(unique={ws['unique_xy_count']}) "
         f"bridge={bs['connected_to_fort_core_count']}/16"
     )
 

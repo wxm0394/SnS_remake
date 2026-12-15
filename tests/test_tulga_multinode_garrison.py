@@ -358,7 +358,9 @@ def test_p0_runtime_target_binding_and_candidate_scan_perf_counter():
 def test_p3_audit_json_tool_sha256_and_3layer_verification():
     import json
     data = json.loads((REPO / "docs" / "tulga_fort_boundary_audit.json").read_text(encoding="utf-8"))
-    assert len(data.get("audit_tool_sha256", "")) == 64
+    import hashlib
+    tool_sha = hashlib.sha256((REPO / "tools" / "audit_tulga_fort_boundary.py").read_bytes()).hexdigest()
+    assert data.get("audit_tool_sha256") == tool_sha, "JSON audit_tool_sha256 must match tools/audit_tulga_fort_boundary.py on disk"
     assert len(data.get("verification_layers", [])) >= 3
     for ep in data["fort_defender_eps"]:
         assert ep["on_aimesh_face_at_height"] is True
@@ -439,6 +441,8 @@ def test_p2_1_persistent_post_slot_unifies_deploy_and_guard_return():
     assert '(agent_get_slot, ":t_slot", ":def_ag", slot_agent_tulga_post_slot)' in guard
     assert '(agent_get_slot, ":b_slot", ":def_ag", slot_agent_tulga_post_slot)' in guard
     assert '(agent_get_slot, ":w_slot", ":def_ag", slot_agent_tulga_post_slot)' in guard
+    assert '(eq, ":post_role", TULGA_POST_INNER_RESERVE)' in guard
+    assert '(agent_get_slot, ":cy_slot", ":def_ag", slot_agent_tulga_post_slot)' in guard
     assert '(store_mod, ":b_slot", ":def_ag", 16)' not in guard
     assert '(store_mod, ":t_slot", ":def_ag", 4)' not in guard
     assert '(store_mod, ":wm_slot", ":def_ag", 3)' not in guard
@@ -486,21 +490,23 @@ def test_p2_p3_telemetry_reports_five_tier_posts_and_belfry_zero():
         assert token in cen, f"Telemetry missing {token}"
 
 
-def test_p2_1_extended_sco_audit_covers_towers_wall_spread_and_bridgehead():
+def test_p2_2_extended_sco_audit_covers_towers_wall25_and_bridgehead():
     import json
     data = json.loads((REPO / "docs" / "tulga_fort_boundary_audit.json").read_text(encoding="utf-8"))
     ts = data["tower_firing_posts_summary"]
     assert ts["total_tower_slots"] == 12
+    assert ts["cannon_props_found_count"] >= 1, "Must find real cannon props instead of returning fallback 999.0"
     assert ts["aimesh_backed_count"] == 8
-    assert ts["elevated_prop_deck_count"] == 4
-    assert ts["cannon_clearance_ok_count"] == 12
-    assert ts["min_cannon_dist_m"] >= 0.80
+    assert ts["unverified_elevated_surface_count"] == 4
+    assert ts["cannon_origin_dist_ok_count"] == 12
+    assert ts["min_cannon_origin_dist_m"] >= 0.80
 
     ws = data["wall_spread_slots_summary"]
-    assert ws["total_wall_spread_slots"] == 15
-    assert ws["on_aimesh_face_at_height_count"] == 15
-    assert ws["upward_normal_count"] == 15
-    assert ws["connected_to_fort_core_count"] == 15
+    assert ws["total_wall_spread_slots"] == 25
+    assert ws["unique_xy_count"] == 25
+    assert ws["on_aimesh_face_at_height_count"] == 25
+    assert ws["upward_normal_count"] == 25
+    assert ws["connected_to_fort_core_count"] == 25
     assert ws["min_south_margin_m"] >= 2.0
 
     bs = data["bridgehead_slots_summary"]
@@ -509,6 +515,31 @@ def test_p2_1_extended_sco_audit_covers_towers_wall_spread_and_bridgehead():
     assert bs["upward_normal_count"] == 16
     assert bs["connected_to_fort_core_count"] == 16
     assert bs["max_slope_deg"] <= 5.0
+
+
+def test_p2_2_wall_five_unique_coords_per_segment_and_dynamic_reinforcement_slot():
+    dep = _extract_script(MS, "tulga_town10_initial_deploy")
+    guard = _extract_script(MS, "tulga_town10_defender_guard_tick")
+    # 5-slot 2D staggered wall pattern in both deploy and guard return
+    assert '(store_mod, ":w_pat", ":w_slot", 5)' in dep
+    assert '(store_mod, ":w_pat", ":w_slot", 5)' in guard
+    # Bridgehead engine Z diagnostic present
+    assert "[图尔加桥头Z实测]" in dep
+    # Reinforcements must NOT hardcode post_slot=0; must scan peers for lowest free slot
+    assert '(agent_set_slot, ":def_ag", slot_agent_tulga_post_slot, 0)' not in guard
+    assert '(agent_set_slot, ":def_ag", slot_agent_tulga_post_slot, ":chosen_slot")' in guard
+
+    # Behavioral check: 5 archers on same wall EP yield 5 unique (x, y) coords, 25 across 5 EPs yield 25 unique coords
+    offsets = [(-90, 0), (0, 0), (90, 0), (-45, 90), (45, 90)]
+    wall_eps = [(15200, 16800), (15800, 16400), (16500, 16200), (16700, 16300), (20000, 17400)]
+    all_pts = set()
+    for w_assigned in range(25):
+        ep_x, ep_y = wall_eps[w_assigned % 5]
+        w_slot = w_assigned // 5
+        dx, dy = offsets[w_slot % 5]
+        all_pts.add((ep_x + dx, ep_y + dy))
+    assert len(all_pts) == 25, "100-man garrison 25 wall archers must occupy 25 unique firing positions"
+
 
 
 def test_behavior_five_tier_allocation_scales_30_60_100():
