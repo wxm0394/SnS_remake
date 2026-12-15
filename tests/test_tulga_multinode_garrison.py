@@ -111,3 +111,33 @@ def test_live_defender_class_and_node_telemetry():
     cen = _extract_script(MS, "tulga_town10_census_telemetry")
     assert "图尔加守军" in cen
     assert "EP10=" in cen and "EP11-15=" in cen and "风车EP46=" in cen
+
+
+def test_p0_threat_detection_requires_los_and_in_fort_reachability():
+    guard = _extract_script(MS, "tulga_town10_defender_guard_tick")
+    # Eye-height LOS check must appear in all 3 branches (EP 10..15, EP 40..45/47, EP 46)
+    assert guard.count("(position_has_line_of_sight_to_position, pos43, pos44)") >= 3, (
+        "All 3 threat branches must enforce eye-height LOS to prevent through-wall unlocking"
+    )
+    # Courtyard nodes (EP 10..15) must require attacker to be inside the reachable fort polygon
+    assert '(eq, ":en_in_fort", 1)' in guard
+    assert '(ge, ":ez", 1800)' in guard
+
+
+def test_p0_windmill_ep46_strictly_ranged_only_on_initial_catch():
+    body = _extract_script(MS, "tulga_town10_initial_deploy")
+    assert '(agent_get_class, ":wm_cls", ":agent_no")' in body
+    assert '(eq, ":wm_cls", grc_archers)' in body
+
+
+def test_p1_quota_based_partial_node_release():
+    guard = _extract_script(MS, "tulga_town10_defender_guard_tick")
+    assert '(val_mul, ":tcnt", 3)' in guard, "Courtyard nodes should release 3 defenders per threatened attacker"
+    assert '(val_mul, ":tcnt", 2)' in guard, "Battlement nodes should release 2 archers per close-quarters attacker"
+    assert '(val_sub, ":quota", 1)' in guard, "Pass 2 must decrement remaining node release quota per released defender"
+
+
+def test_p2_telemetry_reports_windmill_ranged_and_offpost_drift():
+    cen = _extract_script(MS, "tulga_town10_census_telemetry")
+    assert "风车EP46={reg16}(远{reg18})/3" in cen
+    assert "离岗>6m={reg19}" in cen
