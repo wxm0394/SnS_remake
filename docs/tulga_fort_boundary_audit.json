@@ -2,14 +2,14 @@
   "scene": "scn_town_10_walls.sco",
   "scene_sha256": "7823a5e246fa2cd8733ecf5758d0218c5e4767a4eefa1aba0d98dce97c88a2e3",
   "audit_tool": "tools/audit_tulga_fort_boundary.py",
-  "audit_tool_sha256": "337105fd3a8a142fd55c0b113b0fc1fb3f2f7cdf08e58c14b40a96431c97acd9",
+  "audit_tool_sha256": "087615f4629b1bc2ddfa19a66823742124ff4c62ab4d381092e49bfd4c52158a",
   "audit_command": "python3 tools/audit_tulga_fort_boundary.py --sco <path/to/scn_town_10_walls.sco> --out docs/tulga_fort_boundary_audit.json",
-  "generated_at": "2026-12-15T11:41:29Z",
+  "generated_at": "2026-12-15T12:07:04Z",
   "verification_layers": [
     "on_aimesh_face_at_height: XY projection inside AI-Mesh polygon with |face_z - ep_z| < 3.0m",
     "upward_normal: face normal nz > 0 (CCW upward-facing surface)",
     "connected_to_fort_core: BFS edge-connected in AI-Mesh to EP 10 hilltop fort center",
-    "cannon_clearance_ok: horizontal distance >= 0.80m to every spr_french_cannon prop"
+    "cannon_origin_dist_ok: horizontal distance >= 0.80m to every spr_french_cannon prop origin (origin-distance screening, not 3D collision-hull intersection)"
   ],
   "aimesh_stats": {
     "vertices": 5561,
@@ -57,17 +57,20 @@
   },
   "tower_firing_posts_summary": {
     "total_tower_slots": 12,
+    "cannon_props_found_count": 3,
     "aimesh_backed_count": 8,
-    "elevated_prop_deck_count": 4,
-    "cannon_clearance_ok_count": 12,
-    "min_cannon_dist_m": 1.39,
-    "note": "West Tower (48) and East Tower (47) sit on upward AI-Mesh faces; Gatehouse 2F (49) sits on elevated prop floor Z=22.10m (no AI-Mesh face, pinned with auto_z=0, no_rethink=1)."
+    "unverified_elevated_surface_count": 4,
+    "cannon_origin_dist_ok_count": 12,
+    "min_cannon_origin_dist_m": 1.39,
+    "note": "West Tower (48) and East Tower (47) sit on upward AI-Mesh faces; Gatehouse 2F (49) has no AI-Mesh face and is labeled unverified_elevated_surface (parent prop spr_earth_gate_house_b) pending live in-game deck/embrasure verification. Cannon distance is horizontal prop-origin screening, not 3D collision-hull intersection."
   },
   "wall_spread_slots_summary": {
-    "total_wall_spread_slots": 15,
-    "on_aimesh_face_at_height_count": 15,
-    "upward_normal_count": 15,
-    "connected_to_fort_core_count": 15,
+    "total_wall_spread_slots": 25,
+    "unique_xy_count": 25,
+    "on_aimesh_face_at_height_count": 25,
+    "upward_normal_count": 25,
+    "connected_to_fort_core_count": 25,
+    "max_slope_deg": 13.47,
     "min_south_margin_m": 2.0
   },
   "bridgehead_slots_summary": {
@@ -76,7 +79,8 @@
     "upward_normal_count": 16,
     "connected_to_fort_core_count": 16,
     "max_slope_deg": 4.93,
-    "min_south_margin_m": 6.5
+    "min_south_margin_m": 6.5,
+    "note": "Bridgehead runtime placement uses position_set_z_to_ground_level; compare against in-game cheat-mode [图尔加桥头Z实测] output."
   },
   "windmill_ep46": {
     "ep": 46,
@@ -336,14 +340,17 @@
         21.55
       ],
       "support_surface": "aimesh_face",
+      "requires_ingame_deck_verification": false,
+      "parent_prop": "spr_earth_tower_small_b",
+      "parent_prop_origin_dist_m": 0.41,
       "face_index": 3545,
       "face_z_m": 21.08,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
       "connected_to_fort_core": true,
       "slope_deg": 6.63,
-      "nearest_cannon_dist_m": 1.39,
-      "cannon_clearance_ok": true,
+      "nearest_cannon_origin_dist_m": 1.39,
+      "cannon_origin_dist_ok": true,
       "expected_fire_arc": "South/East over High Bridge approach"
     },
     {
@@ -356,14 +363,17 @@
         21.55
       ],
       "support_surface": "aimesh_face",
+      "requires_ingame_deck_verification": false,
+      "parent_prop": "spr_earth_tower_small_b",
+      "parent_prop_origin_dist_m": 0.71,
       "face_index": 3546,
       "face_z_m": 21.16,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
       "connected_to_fort_core": true,
       "slope_deg": 2.19,
-      "nearest_cannon_dist_m": 2.37,
-      "cannon_clearance_ok": true,
+      "nearest_cannon_origin_dist_m": 2.37,
+      "cannon_origin_dist_ok": true,
       "expected_fire_arc": "South/East over High Bridge approach"
     },
     {
@@ -376,14 +386,17 @@
         21.55
       ],
       "support_surface": "aimesh_face",
+      "requires_ingame_deck_verification": false,
+      "parent_prop": "spr_earth_tower_small_b",
+      "parent_prop_origin_dist_m": 1.06,
       "face_index": 1013,
       "face_z_m": 21.12,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
       "connected_to_fort_core": true,
       "slope_deg": 7.54,
-      "nearest_cannon_dist_m": 2.22,
-      "cannon_clearance_ok": true,
+      "nearest_cannon_origin_dist_m": 2.22,
+      "cannon_origin_dist_ok": true,
       "expected_fire_arc": "South/East over High Bridge approach"
     },
     {
@@ -396,14 +409,17 @@
         21.55
       ],
       "support_surface": "aimesh_face",
+      "requires_ingame_deck_verification": false,
+      "parent_prop": "spr_earth_tower_small_b",
+      "parent_prop_origin_dist_m": 1.21,
       "face_index": 1013,
       "face_z_m": 21.16,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
       "connected_to_fort_core": true,
       "slope_deg": 7.54,
-      "nearest_cannon_dist_m": 2.94,
-      "cannon_clearance_ok": true,
+      "nearest_cannon_origin_dist_m": 2.94,
+      "cannon_origin_dist_ok": true,
       "expected_fire_arc": "South/East over High Bridge approach"
     },
     {
@@ -415,15 +431,18 @@
         170.4,
         22.1
       ],
-      "support_surface": "elevated_prop_deck",
+      "support_surface": "unverified_elevated_surface",
+      "requires_ingame_deck_verification": true,
+      "parent_prop": "spr_earth_gate_house_b",
+      "parent_prop_origin_dist_m": 1.19,
       "face_index": -1,
       "face_z_m": null,
       "on_aimesh_face_at_height": false,
       "upward_normal": null,
       "connected_to_fort_core": false,
       "slope_deg": null,
-      "nearest_cannon_dist_m": 8.8,
-      "cannon_clearance_ok": true,
+      "nearest_cannon_origin_dist_m": 8.8,
+      "cannon_origin_dist_ok": true,
       "expected_fire_arc": "South through 2F embrasure toward Windmill & main gate road"
     },
     {
@@ -435,15 +454,18 @@
         170.4,
         22.1
       ],
-      "support_surface": "elevated_prop_deck",
+      "support_surface": "unverified_elevated_surface",
+      "requires_ingame_deck_verification": true,
+      "parent_prop": "spr_earth_gate_house_b",
+      "parent_prop_origin_dist_m": 0.44,
       "face_index": -1,
       "face_z_m": null,
       "on_aimesh_face_at_height": false,
       "upward_normal": null,
       "connected_to_fort_core": false,
       "slope_deg": null,
-      "nearest_cannon_dist_m": 9.36,
-      "cannon_clearance_ok": true,
+      "nearest_cannon_origin_dist_m": 9.36,
+      "cannon_origin_dist_ok": true,
       "expected_fire_arc": "South through 2F embrasure toward Windmill & main gate road"
     },
     {
@@ -455,15 +477,18 @@
         170.4,
         22.1
       ],
-      "support_surface": "elevated_prop_deck",
+      "support_surface": "unverified_elevated_surface",
+      "requires_ingame_deck_verification": true,
+      "parent_prop": "spr_earth_gate_house_b",
+      "parent_prop_origin_dist_m": 0.31,
       "face_index": -1,
       "face_z_m": null,
       "on_aimesh_face_at_height": false,
       "upward_normal": null,
       "connected_to_fort_core": false,
       "slope_deg": null,
-      "nearest_cannon_dist_m": 9.94,
-      "cannon_clearance_ok": true,
+      "nearest_cannon_origin_dist_m": 9.94,
+      "cannon_origin_dist_ok": true,
       "expected_fire_arc": "South through 2F embrasure toward Windmill & main gate road"
     },
     {
@@ -475,15 +500,18 @@
         170.4,
         22.1
       ],
-      "support_surface": "elevated_prop_deck",
+      "support_surface": "unverified_elevated_surface",
+      "requires_ingame_deck_verification": true,
+      "parent_prop": "spr_earth_gate_house_b",
+      "parent_prop_origin_dist_m": 1.06,
       "face_index": -1,
       "face_z_m": null,
       "on_aimesh_face_at_height": false,
       "upward_normal": null,
       "connected_to_fort_core": false,
       "slope_deg": null,
-      "nearest_cannon_dist_m": 10.54,
-      "cannon_clearance_ok": true,
+      "nearest_cannon_origin_dist_m": 10.54,
+      "cannon_origin_dist_ok": true,
       "expected_fire_arc": "South through 2F embrasure toward Windmill & main gate road"
     },
     {
@@ -496,14 +524,17 @@
         22.15
       ],
       "support_surface": "aimesh_face",
+      "requires_ingame_deck_verification": false,
+      "parent_prop": "spr_earth_tower_small_b",
+      "parent_prop_origin_dist_m": 0.98,
       "face_index": 4391,
       "face_z_m": 22.03,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
       "connected_to_fort_core": true,
       "slope_deg": 19.84,
-      "nearest_cannon_dist_m": 2.68,
-      "cannon_clearance_ok": true,
+      "nearest_cannon_origin_dist_m": 2.68,
+      "cannon_origin_dist_ok": true,
       "expected_fire_arc": "South/West over eastern slope & main gate approach"
     },
     {
@@ -516,14 +547,17 @@
         22.15
       ],
       "support_surface": "aimesh_face",
+      "requires_ingame_deck_verification": false,
+      "parent_prop": "spr_earth_tower_small_b",
+      "parent_prop_origin_dist_m": 0.29,
       "face_index": 4391,
       "face_z_m": 21.6,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
       "connected_to_fort_core": true,
       "slope_deg": 19.84,
-      "nearest_cannon_dist_m": 1.88,
-      "cannon_clearance_ok": true,
+      "nearest_cannon_origin_dist_m": 1.88,
+      "cannon_origin_dist_ok": true,
       "expected_fire_arc": "South/West over eastern slope & main gate approach"
     },
     {
@@ -536,14 +570,17 @@
         22.15
       ],
       "support_surface": "aimesh_face",
+      "requires_ingame_deck_verification": false,
+      "parent_prop": "spr_earth_tower_small_b",
+      "parent_prop_origin_dist_m": 1.67,
       "face_index": 4391,
       "face_z_m": 22.08,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
       "connected_to_fort_core": true,
       "slope_deg": 19.84,
-      "nearest_cannon_dist_m": 3.55,
-      "cannon_clearance_ok": true,
+      "nearest_cannon_origin_dist_m": 3.55,
+      "cannon_origin_dist_ok": true,
       "expected_fire_arc": "South/West over eastern slope & main gate approach"
     },
     {
@@ -556,14 +593,17 @@
         22.15
       ],
       "support_surface": "aimesh_face",
+      "requires_ingame_deck_verification": false,
+      "parent_prop": "spr_earth_tower_small_b",
+      "parent_prop_origin_dist_m": 1.38,
       "face_index": 4391,
       "face_z_m": 21.65,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
       "connected_to_fort_core": true,
       "slope_deg": 19.84,
-      "nearest_cannon_dist_m": 2.99,
-      "cannon_clearance_ok": true,
+      "nearest_cannon_origin_dist_m": 2.99,
+      "cannon_origin_dist_ok": true,
       "expected_fire_arc": "South/West over eastern slope & main gate approach"
     }
   ],
@@ -571,24 +611,32 @@
     {
       "ep": 40,
       "label": "West Inner Fort Wall",
-      "spread_offset_m": -0.85,
+      "post_slot": 0,
+      "spread_offset_xy_m": [
+        -0.9,
+        0.0
+      ],
       "coords_m": [
-        151.15,
+        151.1,
         168.0,
         21.9
       ],
       "face_index": 1060,
-      "face_z_m": 21.3,
+      "face_z_m": 21.29,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
       "connected_to_fort_core": true,
       "slope_deg": 13.47,
-      "south_envelope_margin_m": 5.9
+      "south_envelope_margin_m": 5.88
     },
     {
       "ep": 40,
       "label": "West Inner Fort Wall",
-      "spread_offset_m": 0.0,
+      "post_slot": 1,
+      "spread_offset_xy_m": [
+        0.0,
+        0.0
+      ],
       "coords_m": [
         152.0,
         168.0,
@@ -605,26 +653,76 @@
     {
       "ep": 40,
       "label": "West Inner Fort Wall",
-      "spread_offset_m": 0.85,
+      "post_slot": 2,
+      "spread_offset_xy_m": [
+        0.9,
+        0.0
+      ],
       "coords_m": [
-        152.85,
+        152.9,
         168.0,
         21.9
       ],
       "face_index": 1102,
-      "face_z_m": 21.86,
+      "face_z_m": 21.85,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
       "connected_to_fort_core": true,
       "slope_deg": 0.71,
-      "south_envelope_margin_m": 6.41
+      "south_envelope_margin_m": 6.42
+    },
+    {
+      "ep": 40,
+      "label": "West Inner Fort Wall",
+      "post_slot": 3,
+      "spread_offset_xy_m": [
+        -0.45,
+        0.9
+      ],
+      "coords_m": [
+        151.55,
+        168.9,
+        21.9
+      ],
+      "face_index": 1060,
+      "face_z_m": 21.36,
+      "on_aimesh_face_at_height": true,
+      "upward_normal": true,
+      "connected_to_fort_core": true,
+      "slope_deg": 13.47,
+      "south_envelope_margin_m": 6.92
+    },
+    {
+      "ep": 40,
+      "label": "West Inner Fort Wall",
+      "post_slot": 4,
+      "spread_offset_xy_m": [
+        0.45,
+        0.9
+      ],
+      "coords_m": [
+        152.45,
+        168.9,
+        21.9
+      ],
+      "face_index": 1102,
+      "face_z_m": 21.93,
+      "on_aimesh_face_at_height": true,
+      "upward_normal": true,
+      "connected_to_fort_core": true,
+      "slope_deg": 0.71,
+      "south_envelope_margin_m": 7.19
     },
     {
       "ep": 42,
       "label": "West Inner Rampart",
-      "spread_offset_m": -0.85,
+      "post_slot": 0,
+      "spread_offset_xy_m": [
+        -0.9,
+        0.0
+      ],
       "coords_m": [
-        157.15,
+        157.1,
         164.0,
         21.4
       ],
@@ -639,7 +737,11 @@
     {
       "ep": 42,
       "label": "West Inner Rampart",
-      "spread_offset_m": 0.0,
+      "post_slot": 1,
+      "spread_offset_xy_m": [
+        0.0,
+        0.0
+      ],
       "coords_m": [
         158.0,
         164.0,
@@ -656,14 +758,18 @@
     {
       "ep": 42,
       "label": "West Inner Rampart",
-      "spread_offset_m": 0.85,
+      "post_slot": 2,
+      "spread_offset_xy_m": [
+        0.9,
+        0.0
+      ],
       "coords_m": [
-        158.85,
+        158.9,
         164.0,
         21.4
       ],
       "face_index": 1144,
-      "face_z_m": 21.49,
+      "face_z_m": 21.5,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
       "connected_to_fort_core": true,
@@ -671,11 +777,57 @@
       "south_envelope_margin_m": 4.0
     },
     {
+      "ep": 42,
+      "label": "West Inner Rampart",
+      "post_slot": 3,
+      "spread_offset_xy_m": [
+        -0.45,
+        0.9
+      ],
+      "coords_m": [
+        157.55,
+        164.9,
+        21.4
+      ],
+      "face_index": 1102,
+      "face_z_m": 21.44,
+      "on_aimesh_face_at_height": true,
+      "upward_normal": true,
+      "connected_to_fort_core": true,
+      "slope_deg": 0.71,
+      "south_envelope_margin_m": 4.9
+    },
+    {
+      "ep": 42,
+      "label": "West Inner Rampart",
+      "post_slot": 4,
+      "spread_offset_xy_m": [
+        0.45,
+        0.9
+      ],
+      "coords_m": [
+        158.45,
+        164.9,
+        21.4
+      ],
+      "face_index": 1144,
+      "face_z_m": 21.36,
+      "on_aimesh_face_at_height": true,
+      "upward_normal": true,
+      "connected_to_fort_core": true,
+      "slope_deg": 4.93,
+      "south_envelope_margin_m": 4.9
+    },
+    {
       "ep": 43,
       "label": "West-Central Battlement",
-      "spread_offset_m": -0.85,
+      "post_slot": 0,
+      "spread_offset_xy_m": [
+        -0.9,
+        0.0
+      ],
       "coords_m": [
-        164.15,
+        164.1,
         162.0,
         22.02
       ],
@@ -690,7 +842,11 @@
     {
       "ep": 43,
       "label": "West-Central Battlement",
-      "spread_offset_m": 0.0,
+      "post_slot": 1,
+      "spread_offset_xy_m": [
+        0.0,
+        0.0
+      ],
       "coords_m": [
         165.0,
         162.0,
@@ -707,9 +863,13 @@
     {
       "ep": 43,
       "label": "West-Central Battlement",
-      "spread_offset_m": 0.85,
+      "post_slot": 2,
+      "spread_offset_xy_m": [
+        0.9,
+        0.0
+      ],
       "coords_m": [
-        165.85,
+        165.9,
         162.0,
         22.02
       ],
@@ -722,11 +882,57 @@
       "south_envelope_margin_m": 2.0
     },
     {
+      "ep": 43,
+      "label": "West-Central Battlement",
+      "post_slot": 3,
+      "spread_offset_xy_m": [
+        -0.45,
+        0.9
+      ],
+      "coords_m": [
+        164.55,
+        162.9,
+        22.02
+      ],
+      "face_index": 3867,
+      "face_z_m": 22.14,
+      "on_aimesh_face_at_height": true,
+      "upward_normal": true,
+      "connected_to_fort_core": true,
+      "slope_deg": 8.21,
+      "south_envelope_margin_m": 2.9
+    },
+    {
+      "ep": 43,
+      "label": "West-Central Battlement",
+      "post_slot": 4,
+      "spread_offset_xy_m": [
+        0.45,
+        0.9
+      ],
+      "coords_m": [
+        165.45,
+        162.9,
+        22.02
+      ],
+      "face_index": 3868,
+      "face_z_m": 22.15,
+      "on_aimesh_face_at_height": true,
+      "upward_normal": true,
+      "connected_to_fort_core": true,
+      "slope_deg": 6.79,
+      "south_envelope_margin_m": 2.9
+    },
+    {
       "ep": 44,
       "label": "Central Cannon Redoubt",
-      "spread_offset_m": -0.85,
+      "post_slot": 0,
+      "spread_offset_xy_m": [
+        -0.9,
+        0.0
+      ],
       "coords_m": [
-        166.15,
+        166.1,
         163.0,
         22.15
       ],
@@ -741,7 +947,11 @@
     {
       "ep": 44,
       "label": "Central Cannon Redoubt",
-      "spread_offset_m": 0.0,
+      "post_slot": 1,
+      "spread_offset_xy_m": [
+        0.0,
+        0.0
+      ],
       "coords_m": [
         167.0,
         163.0,
@@ -758,9 +968,13 @@
     {
       "ep": 44,
       "label": "Central Cannon Redoubt",
-      "spread_offset_m": 0.85,
+      "post_slot": 2,
+      "spread_offset_xy_m": [
+        0.9,
+        0.0
+      ],
       "coords_m": [
-        167.85,
+        167.9,
         163.0,
         22.15
       ],
@@ -773,11 +987,57 @@
       "south_envelope_margin_m": 3.0
     },
     {
+      "ep": 44,
+      "label": "Central Cannon Redoubt",
+      "post_slot": 3,
+      "spread_offset_xy_m": [
+        -0.45,
+        0.9
+      ],
+      "coords_m": [
+        166.55,
+        163.9,
+        22.15
+      ],
+      "face_index": 3868,
+      "face_z_m": 22.26,
+      "on_aimesh_face_at_height": true,
+      "upward_normal": true,
+      "connected_to_fort_core": true,
+      "slope_deg": 6.79,
+      "south_envelope_margin_m": 3.9
+    },
+    {
+      "ep": 44,
+      "label": "Central Cannon Redoubt",
+      "post_slot": 4,
+      "spread_offset_xy_m": [
+        0.45,
+        0.9
+      ],
+      "coords_m": [
+        167.45,
+        163.9,
+        22.15
+      ],
+      "face_index": 3868,
+      "face_z_m": 22.25,
+      "on_aimesh_face_at_height": true,
+      "upward_normal": true,
+      "connected_to_fort_core": true,
+      "slope_deg": 6.79,
+      "south_envelope_margin_m": 3.9
+    },
+    {
       "ep": 41,
       "label": "East Inner Fort Wall",
-      "spread_offset_m": -0.85,
+      "post_slot": 0,
+      "spread_offset_xy_m": [
+        -0.9,
+        0.0
+      ],
       "coords_m": [
-        199.15,
+        199.1,
         174.0,
         22.25
       ],
@@ -792,7 +1052,11 @@
     {
       "ep": 41,
       "label": "East Inner Fort Wall",
-      "spread_offset_m": 0.0,
+      "post_slot": 1,
+      "spread_offset_xy_m": [
+        0.0,
+        0.0
+      ],
       "coords_m": [
         200.0,
         174.0,
@@ -809,9 +1073,13 @@
     {
       "ep": 41,
       "label": "East Inner Fort Wall",
-      "spread_offset_m": 0.85,
+      "post_slot": 2,
+      "spread_offset_xy_m": [
+        0.9,
+        0.0
+      ],
       "coords_m": [
-        200.85,
+        200.9,
         174.0,
         22.25
       ],
@@ -822,6 +1090,48 @@
       "connected_to_fort_core": true,
       "slope_deg": 0.0,
       "south_envelope_margin_m": 9.0
+    },
+    {
+      "ep": 41,
+      "label": "East Inner Fort Wall",
+      "post_slot": 3,
+      "spread_offset_xy_m": [
+        -0.45,
+        0.9
+      ],
+      "coords_m": [
+        199.55,
+        174.9,
+        22.25
+      ],
+      "face_index": 1395,
+      "face_z_m": 22.25,
+      "on_aimesh_face_at_height": true,
+      "upward_normal": true,
+      "connected_to_fort_core": true,
+      "slope_deg": 0.48,
+      "south_envelope_margin_m": 9.9
+    },
+    {
+      "ep": 41,
+      "label": "East Inner Fort Wall",
+      "post_slot": 4,
+      "spread_offset_xy_m": [
+        0.45,
+        0.9
+      ],
+      "coords_m": [
+        200.45,
+        174.9,
+        22.25
+      ],
+      "face_index": 1436,
+      "face_z_m": 22.25,
+      "on_aimesh_face_at_height": true,
+      "upward_normal": true,
+      "connected_to_fort_core": true,
+      "slope_deg": 0.0,
+      "south_envelope_margin_m": 9.9
     }
   ],
   "bridgehead_slots": [
