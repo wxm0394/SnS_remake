@@ -148,7 +148,9 @@ def test_p1_archived_sco_fort_boundary_audit_json():
     data = json.loads(audit_path.read_text(encoding="utf-8"))
     summary = data["fort_defender_eps_summary"]
     assert summary["total_fort_eps"] == 13
-    assert summary["on_walkable_aimesh_count"] == 13
+    assert summary["on_aimesh_face_at_height_count"] == 13
+    assert summary["upward_normal_count"] == 13
+    assert summary["connected_to_fort_core_count"] == 13
     assert summary["max_slope_deg"] <= 15.0
     assert summary["min_south_margin_m"] >= 2.0
 
@@ -156,7 +158,8 @@ def test_p1_archived_sco_fort_boundary_audit_json():
 def test_p2_telemetry_reports_windmill_ranged_free_combat_and_offpost_drift():
     cen = _extract_script(MS, "tulga_town10_census_telemetry")
     assert "风车EP46={reg16}(远{reg18})/3" in cen
-    assert "自由接敌={reg20}" in cen
+    assert "绑定接敌={reg20}" in cen
+    assert "扫描={reg22}" in cen
     assert "离岗>6m={reg19}" in cen
 
 
@@ -337,3 +340,27 @@ def test_sim_dead_target_reselected_on_next_tick():
     )
     assert top3_t2 == ["foe_b"]
     assert all(tid == "foe_b" for _, tid in sel_t2)
+
+
+def test_p0_runtime_target_binding_and_candidate_scan_perf_counter():
+    guard = _extract_script(MS, "tulga_town10_defender_guard_tick")
+    # Pass 1.5 binds selected defender -> specific threat agent ID
+    assert '(agent_set_slot, ":best_def", slot_agent_tulga_target_agent, ":threat_ag")' in guard
+    # Pass 2 steers defender directly onto bound target until <=2.5m then releases to native melee
+    assert '(agent_get_slot, ":bound_tgt", ":def_ag", slot_agent_tulga_target_agent)' in guard
+    assert '(agent_set_look_target_agent, ":def_ag", ":bound_tgt")' in guard
+    assert '(gt, ":d_tgt", 250)' in guard
+    # Candidate scan counter recorded alongside LOS counter
+    assert '(val_add, ":cand_scans", 1)' in guard
+    assert '(assign, "$g_tulga_last_cand_scans", ":cand_scans")' in guard
+
+
+def test_p3_audit_json_tool_sha256_and_3layer_verification():
+    import json
+    data = json.loads((REPO / "docs" / "tulga_fort_boundary_audit.json").read_text(encoding="utf-8"))
+    assert len(data.get("audit_tool_sha256", "")) == 64
+    assert len(data.get("verification_layers", [])) == 3
+    for ep in data["fort_defender_eps"]:
+        assert ep["on_aimesh_face_at_height"] is True
+        assert ep["upward_normal"] is True
+        assert ep["connected_to_fort_core"] is True
