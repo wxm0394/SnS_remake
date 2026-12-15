@@ -113,14 +113,14 @@ def test_live_defender_class_and_node_telemetry():
     assert "EP10=" in cen and "EP11-15=" in cen and "风车EP46=" in cen
 
 
-def test_p0_threat_detection_requires_los_and_in_fort_reachability():
+def test_p0_threat_detection_requires_node_and_per_agent_los_plus_fort_envelope():
     guard = _extract_script(MS, "tulga_town10_defender_guard_tick")
-    # Eye-height LOS check must appear in all 3 branches (EP 10..15, EP 40..45/47, EP 46)
-    assert guard.count("(position_has_line_of_sight_to_position, pos43, pos44)") >= 3, (
-        "All 3 threat branches must enforce eye-height LOS to prevent through-wall unlocking"
-    )
-    # Courtyard nodes (EP 10..15) must require attacker to be inside the reachable fort polygon
-    assert '(eq, ":en_in_fort", 1)' in guard
+    # Node-level eye-height LOS in all 3 branches (EP 10..15, EP 40..45/47, EP 46)
+    assert guard.count("(position_has_line_of_sight_to_position, pos43, pos44)") >= 3
+    # Per-agent eye-height LOS verification before releasing each selected defender
+    assert "(position_has_line_of_sight_to_position, pos43, pos45)" in guard
+    # Accurate envelope naming (not claiming AI-Mesh connectivity)
+    assert '(eq, ":attacker_inside_fort_envelope", 1)' in guard
     assert '(ge, ":ez", 1800)' in guard
 
 
@@ -130,14 +130,31 @@ def test_p0_windmill_ep46_strictly_ranged_only_on_initial_catch():
     assert '(eq, ":wm_cls", grc_archers)' in body
 
 
-def test_p1_quota_based_partial_node_release():
+def test_p0_nearest_defender_first_quota_selection():
     guard = _extract_script(MS, "tulga_town10_defender_guard_tick")
-    assert '(val_mul, ":tcnt", 3)' in guard, "Courtyard nodes should release 3 defenders per threatened attacker"
-    assert '(val_mul, ":tcnt", 2)' in guard, "Battlement nodes should release 2 archers per close-quarters attacker"
-    assert '(val_sub, ":quota", 1)' in guard, "Pass 2 must decrement remaining node release quota per released defender"
+    assert "SLOT_TULGA_NODE_THREAT_AGENT_BASE" in guard
+    assert '(store_mul, ":quota", ":tcnt", 3)' in guard
+    assert '(store_mul, ":quota", ":tcnt", 2)' in guard
+    assert '(get_distance_between_positions, ":d_th", pos41, pos44)' in guard
+    assert '(lt, ":d_th", ":best_def_d")' in guard
+    assert '(agent_set_slot, ":best_def", slot_agent_tulga_branch, 1)' in guard
+    assert '(agent_slot_eq, ":def_ag", slot_agent_tulga_branch, 1)' in guard
 
 
-def test_p2_telemetry_reports_windmill_ranged_and_offpost_drift():
+def test_p1_archived_sco_fort_boundary_audit_json():
+    import json
+    audit_path = REPO / "docs" / "tulga_fort_boundary_audit.json"
+    assert audit_path.exists(), "Lightweight real .sco geometric audit JSON must be archived in repo"
+    data = json.loads(audit_path.read_text(encoding="utf-8"))
+    summary = data["fort_defender_eps_summary"]
+    assert summary["total_fort_eps"] == 13
+    assert summary["on_walkable_aimesh_count"] == 13
+    assert summary["max_slope_deg"] <= 15.0
+    assert summary["min_south_margin_m"] >= 2.0
+
+
+def test_p2_telemetry_reports_windmill_ranged_free_combat_and_offpost_drift():
     cen = _extract_script(MS, "tulga_town10_census_telemetry")
     assert "风车EP46={reg16}(远{reg18})/3" in cen
+    assert "自由接敌={reg20}" in cen
     assert "离岗>6m={reg19}" in cen
