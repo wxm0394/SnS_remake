@@ -359,7 +359,7 @@ def test_p3_audit_json_tool_sha256_and_3layer_verification():
     import json
     data = json.loads((REPO / "docs" / "tulga_fort_boundary_audit.json").read_text(encoding="utf-8"))
     assert len(data.get("audit_tool_sha256", "")) == 64
-    assert len(data.get("verification_layers", [])) == 3
+    assert len(data.get("verification_layers", [])) >= 3
     for ep in data["fort_defender_eps"]:
         assert ep["on_aimesh_face_at_height"] is True
         assert ep["upward_normal"] is True
@@ -385,8 +385,9 @@ def test_p0_tulga_belfry_bypass_all_three_scripts():
 
 
 def test_p2_p3_post_role_slot_and_five_tier_defense_allocation():
-    assert '"tulga_siege_pathfinding":         (100, 106)' in SC
+    assert '"tulga_siege_pathfinding":         (100, 107)' in SC
     assert "slot_agent_tulga_post_role    = 106" in MC
+    assert "slot_agent_tulga_post_slot    = 107" in MC
     for const in (
         "TULGA_POST_BRIDGE_BLOCK",
         "TULGA_POST_RANGED_TOWER",
@@ -403,9 +404,9 @@ def test_p2_p3_post_role_slot_and_five_tier_defense_allocation():
     assert "TULGA_POST_WINDMILL_SNIPER" in dep
     assert "TULGA_POST_INNER_RESERVE" in dep
     # Verify all 3 elevated tower coordinates (West 140.2/151.1, Gatehouse 2F 176.8/170.4, East 206.1/165.5)
-    assert "(assign, \":post_ep\", 48)" in dep
-    assert "(assign, \":post_ep\", 49)" in dep
-    assert "(assign, \":post_ep\", 47)" in dep
+    assert '(assign, ":post_ep", 48)' in dep
+    assert '(assign, ":post_ep", 49)' in dep
+    assert '(assign, ":post_ep", 47)' in dep
 
 
 def test_p2_p3_tower_archers_exempt_from_chase_and_fort_recall():
@@ -424,30 +425,109 @@ def test_p2_p3_tower_archers_exempt_from_chase_and_fort_recall():
     assert '(eq, ":post_role", TULGA_POST_BRIDGE_BLOCK)' in guard
 
 
+def test_p2_1_persistent_post_slot_unifies_deploy_and_guard_return():
+    dep = _extract_script(MS, "tulga_town10_initial_deploy")
+    guard = _extract_script(MS, "tulga_town10_defender_guard_tick")
+    # Deploy must persist exact formation sub-slot for all 5 roles
+    assert '(agent_set_slot, ":agent_no", slot_agent_tulga_post_slot, ":wm_pinned")' in dep
+    assert '(agent_set_slot, ":agent_no", slot_agent_tulga_post_slot, ":t_slot")' in dep
+    assert '(agent_set_slot, ":agent_no", slot_agent_tulga_post_slot, ":w_slot")' in dep
+    assert '(agent_set_slot, ":agent_no", slot_agent_tulga_post_slot, ":bridge_assigned")' in dep
+    assert '(agent_set_slot, ":agent_no", slot_agent_tulga_post_slot, ":cy_slot")' in dep
+    # Guard tick must read slot_agent_tulga_post_slot (never derive formation slot from def_ag % N)
+    assert '(agent_get_slot, ":wm_slot", ":def_ag", slot_agent_tulga_post_slot)' in guard
+    assert '(agent_get_slot, ":t_slot", ":def_ag", slot_agent_tulga_post_slot)' in guard
+    assert '(agent_get_slot, ":b_slot", ":def_ag", slot_agent_tulga_post_slot)' in guard
+    assert '(agent_get_slot, ":w_slot", ":def_ag", slot_agent_tulga_post_slot)' in guard
+    assert '(store_mod, ":b_slot", ":def_ag", 16)' not in guard
+    assert '(store_mod, ":t_slot", ":def_ag", 4)' not in guard
+    assert '(store_mod, ":wm_slot", ":def_ag", 3)' not in guard
+
+
+def test_p2_1_wall_archers_preserve_elevated_ep_z_no_ground_snap():
+    dep = _extract_script(MS, "tulga_town10_initial_deploy")
+    i0 = dep.index("# Layer 4: 西/中/东五段女墙分段射手")
+    i1 = dep.index("# Layer 1: 严格仅步兵", i0)
+    wall_deploy = dep[i0:i1]
+    assert "position_set_z_to_ground_level" not in wall_deploy, (
+        "RANGED_WALL deploy must preserve elevated EP Z and never snap to ground level"
+    )
+    guard = _extract_script(MS, "tulga_town10_defender_guard_tick")
+    g0 = guard.index('(eq, ":post_role", TULGA_POST_RANGED_WALL)')
+    g1 = guard.index('(else_try),', g0)
+    wall_return = guard[g0:g1]
+    assert "position_set_z_to_ground_level" not in wall_return, (
+        "RANGED_WALL idle return must preserve elevated EP Z"
+    )
+
+
+def test_p2_1_bridgehead_strictly_infantry_only():
+    dep = _extract_script(MS, "tulga_town10_initial_deploy")
+    assert '(eq, ":wm_cls", grc_infantry)' in dep
+    assert '(val_add, ":tot_def_infantry", 1)' in dep
+    i0 = dep.index("# Layer 1: 严格仅步兵")
+    i1 = dep.index("# Layer 5: 内院机动预备队", i0)
+    bridge_block = dep[i0:i1]
+    assert '(eq, ":cls", grc_infantry)' in bridge_block, "Bridgehead 2-rank block must strictly require grc_infantry"
+
+
 def test_p2_p3_telemetry_reports_five_tier_posts_and_belfry_zero():
     cen = _extract_script(MS, "tulga_town10_census_telemetry")
     for token in (
         "桥头步兵={reg23}",
-        "三炮楼={reg24}",
-        "女墙射手={reg25}",
-        "内院预备={reg26}",
-        "攻城塔认领={reg27}",
-        '(assign, reg27, "$belfry_num_slots_positioned")',
+        "西炮楼={reg24}",
+        "城门楼={reg25}",
+        "东炮楼={reg26}",
+        "女墙={reg27}",
+        "内院={reg28}",
+        "攻城塔认领={reg29}",
+        '(assign, reg29, "$belfry_num_slots_positioned")',
     ):
         assert token in cen, f"Telemetry missing {token}"
 
 
+def test_p2_1_extended_sco_audit_covers_towers_wall_spread_and_bridgehead():
+    import json
+    data = json.loads((REPO / "docs" / "tulga_fort_boundary_audit.json").read_text(encoding="utf-8"))
+    ts = data["tower_firing_posts_summary"]
+    assert ts["total_tower_slots"] == 12
+    assert ts["aimesh_backed_count"] == 8
+    assert ts["elevated_prop_deck_count"] == 4
+    assert ts["cannon_clearance_ok_count"] == 12
+    assert ts["min_cannon_dist_m"] >= 0.80
+
+    ws = data["wall_spread_slots_summary"]
+    assert ws["total_wall_spread_slots"] == 15
+    assert ws["on_aimesh_face_at_height_count"] == 15
+    assert ws["upward_normal_count"] == 15
+    assert ws["connected_to_fort_core_count"] == 15
+    assert ws["min_south_margin_m"] >= 2.0
+
+    bs = data["bridgehead_slots_summary"]
+    assert bs["total_bridgehead_slots"] == 16
+    assert bs["on_aimesh_face_at_height_count"] == 16
+    assert bs["upward_normal_count"] == 16
+    assert bs["connected_to_fort_core_count"] == 16
+    assert bs["max_slope_deg"] <= 5.0
+
+
 def test_behavior_five_tier_allocation_scales_30_60_100():
-    """Executable mirror of Pass B verifying strict class separation and 5-tier balance across 30/60/100 garrisons."""
-    def allocate(n_melee: int, n_ranged: int):
+    """Executable mirror of Pass B (P2.1) verifying strict class separation, 30-man wall minimum, and 5-tier balance."""
+    def allocate(n_infantry: int, n_cavalry: int, n_ranged: int):
         wm = min(3, n_ranged)
-        bridge_q = min(n_melee, min(16, max(4, (n_melee * 35) // 100)))
-        tower_q = min(12, max(0, n_ranged - wm))
+        rem = max(0, n_ranged - wm)
+        tower_base = min(3, rem)
+        rem -= tower_base
+        wall_min = min(5, rem)
+        rem -= wall_min
+        tower_extra = min(9, rem)
+        tower_q = tower_base + tower_extra
         towers = [0, 0, 0]  # West(48), Gatehouse2F(49), East(47)
         for i in range(tower_q):
             towers[i % 3] += 1
         wall_ranged = n_ranged - wm - tower_q
-        cy_melee = n_melee - bridge_q
+        bridge_q = min(n_infantry, min(16, max(4, (n_infantry * 35) // 100)))
+        cy_melee = (n_infantry - bridge_q) + n_cavalry
         return {
             "wm": wm,
             "towers": towers,
@@ -456,12 +536,12 @@ def test_behavior_five_tier_allocation_scales_30_60_100():
             "courtyard": cy_melee,
         }
 
-    # 30 defenders (~18 melee, 12 ranged): all 3 towers manned (3 each) + 3 windmill + 6 bridge + 12 courtyard
-    r30 = allocate(18, 12)
-    assert r30["wm"] == 3 and r30["towers"] == [3, 3, 3] and r30["bridge"] == 6 and r30["courtyard"] == 12
-    # 60 defenders (~36 melee, 24 ranged): 3 windmill + 4/4/4 towers + 9 wall + 12 bridge + 24 courtyard
-    r60 = allocate(36, 24)
-    assert r60["wm"] == 3 and r60["towers"] == [4, 4, 4] and r60["wall"] == 9 and r60["bridge"] == 12 and r60["courtyard"] == 24
-    # 100 defenders (~60 melee, 40 ranged): 3 windmill + 4/4/4 towers + 25 wall + 16 bridge + 44 courtyard
-    r100 = allocate(60, 40)
+    # 30 defenders (15 inf, 3 cav, 12 ranged): 3 WM + 4 towers (2/1/1) + 5 wall (all 5 segments!) + 5 bridge inf + 13 courtyard
+    r30 = allocate(15, 3, 12)
+    assert r30["wm"] == 3 and r30["towers"] == [2, 1, 1] and r30["wall"] == 5 and r30["bridge"] == 5 and r30["courtyard"] == 13
+    # 60 defenders (30 inf, 6 cav, 24 ranged): 3 WM + 12 towers (4/4/4) + 9 wall + 10 bridge inf + 26 courtyard
+    r60 = allocate(30, 6, 24)
+    assert r60["wm"] == 3 and r60["towers"] == [4, 4, 4] and r60["wall"] == 9 and r60["bridge"] == 10 and r60["courtyard"] == 26
+    # 100 defenders (50 inf, 10 cav, 40 ranged): 3 WM + 12 towers (4/4/4) + 25 wall + 16 bridge inf + 44 courtyard
+    r100 = allocate(50, 10, 40)
     assert r100["wm"] == 3 and r100["towers"] == [4, 4, 4] and r100["wall"] == 25 and r100["bridge"] == 16 and r100["courtyard"] == 44
