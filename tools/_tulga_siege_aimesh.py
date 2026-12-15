@@ -598,7 +598,7 @@ def get_objective_world_coords(to_world):
         "OBJ_5A_west_nw_foot":    (*to_world( 10.60,-15.30,  3.46), False),
         "OBJ_5B_east_ne_foot":    (*to_world(-10.60,-15.30,  3.46), False),
         "OBJ_6A_west_roof_top":   (*to_world(  5.10,-14.20,  7.35), False),
-        "OBJ_6B_east_roof_top":   (*to_world( -5.10,-14.20,  7.35), False),
+        "OBJ_6B_east_roof_top":   (*to_world( -4.80,-13.40,  7.35), False),
         "OBJ_6_roof_ladder_ft":   (171.86, 121.92, 13.62, False),
         "OBJ_6b_ladder_mid":      (172.22, 126.82, 17.95, False),
         "OBJ_7_cliff_top_exit":   (172.50, 132.20, 21.40, False),
@@ -1035,8 +1035,8 @@ def rebuild_tulga_siege_aimesh(
     b_top_se, _ = b_st_pairs[-2]
     b_top_sw, _ = b_st_pairs[-1]
 
-    roof_e_s_w = add_lv(-4.6, -13.6, 7.35)
-    roof_e_s_e = add_lv(-5.6, -13.6, 7.35)
+    roof_e_s_w = add_lv(-4.6, -12.8, 7.35)
+    roof_e_s_e = add_lv(-5.6, -12.8, 7.35)
     add_quad(b_top_sw, b_top_se, roof_e_s_e, roof_e_s_w)
 
     # 6. Solid North Roof Convergence Deck -> Exact `bo_siege_ladder_10m` Walkable Ramp -> Flat Cliff Top (df#3990)
@@ -1047,10 +1047,10 @@ def rebuild_tulga_siege_aimesh(
     #      top : (171.86, 130.05, 20.76) <-> (173.06, 129.96, 20.76) -> flat cliff edge (170,131,21.38)<->(173,131,20.98)
     lad_foot_nw = add_v(171.25, 121.96, 13.62)
     lad_foot_ne = add_v(172.45, 121.87, 13.62)
-    lad_foot_sw = add_lv(3.1, -13.6, 7.35)
-    lad_foot_se = add_lv(1.1, -13.6, 7.35)
-    roof_mid_n = add_lv(-1.7, -14.8, 7.30)
-    roof_mid_s = add_lv(-1.7, -13.6, 7.35)
+    lad_foot_sw = add_lv(3.1, -13.2, 7.35)
+    lad_foot_se = add_lv(1.1, -13.2, 7.35)
+    roof_mid_n = add_lv(-1.7, -14.0, 7.35)
+    roof_mid_s = add_lv(-1.7, -12.8, 7.35)
 
     add_quad(a_top_se, roof_w_s_e, lad_foot_sw, lad_foot_nw)
     add_quad(lad_foot_nw, lad_foot_sw, lad_foot_se, lad_foot_ne)

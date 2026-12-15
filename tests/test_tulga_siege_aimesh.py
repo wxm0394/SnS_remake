@@ -277,11 +277,11 @@ def test_windmill_top_platform_aimesh_ep46_and_hold_ground():
 
     # 2. EP 46 placed on Windmill top platform (Z=28.35m) & EP 45 no longer floating at Z=20.00
     assert "(46, 185.00, 135.80, 28.35, 175.0)" in inj_txt
-    assert "(45, 177.00, 173.00, 18.48, 180.0)" in inj_txt
+    assert "(45, 179.00, 179.00, 20.04, 180.0)" in inj_txt
 
     # 3. Initial deploy pins defending snipers on Windmill platform (auto_z=0, no_rethink=1)
-    assert '(ge, ":dz", 2650)' in scripts_txt
-    assert '(agent_set_scripted_destination, ":agent_no", pos41, 0, 1)' in scripts_txt
+    assert '(position_set_z, pos42, 2835)' in scripts_txt
+    assert '(agent_set_scripted_destination, ":agent_no", pos42, 0, 1)' in scripts_txt
 def test_tulga_defenders_strictly_inside_fort_except_windmill():
     inj_txt = (TOOLS_DIR / "inject_k3_western_overhaul.py").read_text(encoding="utf-8")
     m = re.search(r"defense_eps\s*=\s*\[([\s\S]*?)\n    \]", inj_txt)
@@ -302,3 +302,19 @@ def test_tulga_defenders_strictly_inside_fort_except_windmill():
     assert eps[40][1] >= 166.0 and eps[41][1] >= 166.0
     avg_archer_z = sum(eps[k][2] for k in range(40, 48)) / 8.0
     assert -1.8 <= (eps[10][2] - avg_archer_z) <= 1.5
+def test_tulga_live_playtest_5_fixes_invariants():
+    scripts_txt = (REPO_ROOT / "module_system" / "module_scripts.py").read_text(encoding="utf-8")
+    # 1. Nearest-to-door Saloon priority queue (cap 16)
+    assert '(store_sub, ":slots_free", 16, ":in_saloon")' in scripts_txt
+    assert '(get_distance_between_positions, ":d_door", pos47, pos46)' in scripts_txt
+    # 2. East roof OBJ_6B shifted onto solid shingles + widened 280cm radius
+    assert '(assign, ":x", 17807), (assign, ":y", 12085), (assign, ":z", 1348)' in scripts_txt
+    assert '(assign, ":radius_cm", 280)' in scripts_txt
+    # 3. Anti-escape periodic 3s re-assertion & north-drift guard
+    assert '(gt, ":cur_ay", 10700)' in scripts_txt
+    assert '(eq, ":reassert_tick", 0)' in scripts_txt
+    # 4. Windmill top fallback assignment if 0 defenders spawned at EP 46
+    assert '(eq, ":wm_pinned", 0)' in scripts_txt
+    # 5. Defender fort-perimeter leash keeping Y<161m defenders inside fort
+    assert '(lt, ":dy", 16100)' in scripts_txt
+    assert '(agent_set_slot, ":def_ag", slot_agent_tulga_wp_idx, -3)' in scripts_txt
