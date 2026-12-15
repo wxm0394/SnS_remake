@@ -38,6 +38,7 @@ TEMP_ARRAY_A_PARTITIONS = {
     "morale_and_perf_cache":            (840, 865),
     "isengard_node_guard_threat":       (866, 879),
     "tulga_node_guard_threat":          (880, 935),
+    "tulga_reinf_occupancy_snapshot":   (936, 1048),
 }
 
 # Dedicated Agent Slots (89..99)
@@ -118,3 +119,7 @@ SLOT_ISENGARD_NODE_THREAT_BASE    = 866
 # Indices 0..5 -> EP 10..15 (courtyard/garrison nodes), Indices 6..13 -> EP 40..47 (battlements + Windmill EP 46)
 SLOT_TULGA_NODE_THREAT_BASE       = 880
 SLOT_TULGA_NODE_THREAT_AGENT_BASE = 894  # 894..935: Top-3 closest threatening attacker agent_ids per node (stride=3)
+SLOT_TULGA_REINF_OCC_WALL_BASE    = 936  # 936..960: 5 wall EPs (40..44) x 5 slots
+SLOT_TULGA_REINF_OCC_CY_BASE      = 961  # 961..1032: 6 courtyard EPs (10..15) x 12 slots
+SLOT_TULGA_REINF_OCC_BRIDGE_BASE  = 1033 # 1033..1048: 16 bridgehead slots (EP 43)
+SLOT_TULGA_REINF_OCC_END          = 1049 # exclusive upper bound
