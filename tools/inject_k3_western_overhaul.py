@@ -528,7 +528,7 @@ def build_goldrush_siege_scenes(spr_ids):
           42: West Inner Rampart      (158.0, 164.0, 21.40)
           43: West-Central Battlement (165.0, 162.0, 22.02)
           44: Central Cannon Redoubt  (167.0, 163.0, 22.15)
-          45: Main Fort Gatehouse     (177.0, 173.0, 18.48)
+          45: Inner Fort Courtyard    (179.0, 179.0, 20.04)
           46: Windmill Top Platform   (185.0, 135.8, 28.35)
           47: East Cannon Tower       (206.0, 170.0, 22.25)
       - Assault Staging (`EP 0` for campaign walls; `EP 16..31` for Custom Battle Siege):
@@ -568,7 +568,7 @@ def build_goldrush_siege_scenes(spr_ids):
         (42, 158.00, 164.00, 21.40, 165.0),  # West Inner Rampart
         (43, 165.00, 162.00, 22.02, 170.0),  # West-Central Battlement (flat f#3867, off 47deg slope)
         (44, 167.00, 163.00, 22.15, 180.0),  # Central Cannon Redoubt (flat f#3868, clear of cannon carriage)
-        (45, 177.00, 173.00, 18.48, 180.0),  # Main Fort Gatehouse Courtyard (flat f#4020, no +2.1m wall float)
+        (45, 179.00, 179.00, 20.04, 180.0),  # Inner Fort Courtyard (flat f#1268, safely behind inner gate Y=176.8)
         (46, 185.00, 135.80, 28.35, 175.0),  # Windmill Top Sniper Platform (detached elevated AI Mesh + hold-ground)
         (47, 206.00, 170.00, 22.25, 195.0),  # East Cannon Tower
     ]
