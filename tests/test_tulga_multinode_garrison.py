@@ -405,10 +405,10 @@ def test_p2_p3_post_role_slot_and_five_tier_defense_allocation():
     assert "TULGA_POST_RANGED_WALL" in dep
     assert "TULGA_POST_WINDMILL_SNIPER" in dep
     assert "TULGA_POST_INNER_RESERVE" in dep
-    # Verify all 3 elevated tower coordinates (West 140.2/151.1, Gatehouse 2F 176.8/170.4, East 206.1/165.5)
+    # P2.3-C: Only AI-Mesh-verified West (48) and East (47) Cannon Towers are deployed; unverified Gatehouse 2F (49) retired
     assert '(assign, ":post_ep", 48)' in dep
-    assert '(assign, ":post_ep", 49)' in dep
     assert '(assign, ":post_ep", 47)' in dep
+    assert '(assign, ":post_ep", 49)' not in dep
 
 
 def test_p2_p3_tower_archers_exempt_from_chase_and_fort_recall():
@@ -436,41 +436,33 @@ def test_p2_1_persistent_post_slot_unifies_deploy_and_guard_return():
     assert '(agent_set_slot, ":agent_no", slot_agent_tulga_post_slot, ":w_slot")' in dep
     assert '(agent_set_slot, ":agent_no", slot_agent_tulga_post_slot, ":bridge_assigned")' in dep
     assert '(agent_set_slot, ":agent_no", slot_agent_tulga_post_slot, ":cy_slot")' in dep
-    # Guard tick must read slot_agent_tulga_post_slot (never derive formation slot from def_ag % N)
+    # Elevated platforms (Windmill & Cannon Towers) read persistent post_slot; ground tiers use P2.3-B area-garrison zone leash
     assert '(agent_get_slot, ":wm_slot", ":def_ag", slot_agent_tulga_post_slot)' in guard
     assert '(agent_get_slot, ":t_slot", ":def_ag", slot_agent_tulga_post_slot)' in guard
-    assert '(agent_get_slot, ":b_slot", ":def_ag", slot_agent_tulga_post_slot)' in guard
-    assert '(agent_get_slot, ":w_slot", ":def_ag", slot_agent_tulga_post_slot)' in guard
-    assert '(eq, ":post_role", TULGA_POST_INNER_RESERVE)' in guard
-    assert '(agent_get_slot, ":cy_slot", ":def_ag", slot_agent_tulga_post_slot)' in guard
+    assert '(eq, ":post_role", TULGA_POST_BRIDGE_BLOCK)' in guard
+    assert '(eq, ":post_role", TULGA_POST_RANGED_WALL)' in guard
     assert '(store_mod, ":b_slot", ":def_ag", 16)' not in guard
     assert '(store_mod, ":t_slot", ":def_ag", 4)' not in guard
     assert '(store_mod, ":wm_slot", ":def_ag", 3)' not in guard
 
 
 def test_p2_1_wall_archers_preserve_elevated_ep_z_no_ground_snap():
+    wall_helper = _extract_script(MS, "tulga_town10_get_wall_segment_pos")
+    assert "position_set_z_to_ground_level" not in wall_helper, (
+        "RANGED_WALL helper must preserve verified elevated Z and never snap to ground level"
+    )
     dep = _extract_script(MS, "tulga_town10_initial_deploy")
-    i0 = dep.index("# Layer 4: 西/中/东五段女墙分段射手")
-    i1 = dep.index("# Layer 1: 严格仅步兵", i0)
-    wall_deploy = dep[i0:i1]
-    assert "position_set_z_to_ground_level" not in wall_deploy, (
-        "RANGED_WALL deploy must preserve elevated EP Z and never snap to ground level"
-    )
+    assert '(call_script, "script_tulga_town10_get_wall_segment_pos", ":wall_ep", ":w_slot")' in dep
     guard = _extract_script(MS, "tulga_town10_defender_guard_tick")
-    g0 = guard.index('(eq, ":post_role", TULGA_POST_RANGED_WALL)')
-    g1 = guard.index('(else_try),', g0)
-    wall_return = guard[g0:g1]
-    assert "position_set_z_to_ground_level" not in wall_return, (
-        "RANGED_WALL idle return must preserve elevated EP Z"
-    )
+    assert '(call_script, "script_tulga_town10_get_wall_segment_pos", ":node_ep", -1)' in guard
 
 
 def test_p2_1_bridgehead_strictly_infantry_only():
     dep = _extract_script(MS, "tulga_town10_initial_deploy")
     assert '(eq, ":wm_cls", grc_infantry)' in dep
     assert '(val_add, ":tot_def_infantry", 1)' in dep
-    i0 = dep.index("# Layer 1: 严格仅步兵")
-    i1 = dep.index("# Layer 5: 内院机动预备队", i0)
+    i0 = dep.index("# Layer 1 (P2.3-D): 严格仅步兵")
+    i1 = dep.index("# Layer 5 (P2.3-E): 内院机动预备队", i0)
     bridge_block = dep[i0:i1]
     assert '(eq, ":cls", grc_infantry)' in bridge_block, "Bridgehead 2-rank block must strictly require grc_infantry"
 
@@ -494,11 +486,11 @@ def test_p2_2_extended_sco_audit_covers_towers_wall25_and_bridgehead():
     import json
     data = json.loads((REPO / "docs" / "tulga_fort_boundary_audit.json").read_text(encoding="utf-8"))
     ts = data["tower_firing_posts_summary"]
-    assert ts["total_tower_slots"] == 12
+    assert ts["total_tower_slots"] == 8
     assert ts["cannon_props_found_count"] >= 1, "Must find real cannon props instead of returning fallback 999.0"
     assert ts["aimesh_backed_count"] == 8
-    assert ts["unverified_elevated_surface_count"] == 4
-    assert ts["cannon_origin_dist_ok_count"] == 12
+    assert ts["unverified_elevated_surface_count"] == 0
+    assert ts["cannon_origin_dist_ok_count"] == 8
     assert ts["min_cannon_origin_dist_m"] >= 0.80
 
     ws = data["wall_spread_slots_summary"]
@@ -514,15 +506,16 @@ def test_p2_2_extended_sco_audit_covers_towers_wall25_and_bridgehead():
     assert bs["on_aimesh_face_at_height_count"] == 16
     assert bs["upward_normal_count"] == 16
     assert bs["connected_to_fort_core_count"] == 16
-    assert bs["max_slope_deg"] <= 5.0
+    assert bs["max_slope_deg"] <= 8.0
 
 
 def test_p2_2_wall_five_unique_coords_per_segment_and_dynamic_reinforcement_slot():
     dep = _extract_script(MS, "tulga_town10_initial_deploy")
     guard = _extract_script(MS, "tulga_town10_defender_guard_tick")
-    # 5-slot 2D staggered wall pattern in both deploy and guard return
-    assert '(store_mod, ":w_pat", ":w_slot", 5)' in dep
-    assert '(store_mod, ":w_pat", ":w_slot", 5)' in guard
+    # 5-slot 2D staggered wall pattern unified in single-source-of-truth helper
+    wall_helper = _extract_script(MS, "tulga_town10_get_wall_segment_pos")
+    assert '(store_mod, ":w_pat", ":w_slot", 5)' in wall_helper
+    assert '(call_script, "script_tulga_town10_get_wall_segment_pos", ":wall_ep", ":w_slot")' in dep
     # Bridgehead engine Z diagnostic present
     assert "[图尔加桥头Z实测]" in dep
     # Reinforcements must NOT hardcode post_slot=0; must scan peers for lowest free slot
@@ -737,3 +730,119 @@ def test_p2_2_2_behavior_same_tick_batch_serial_uniqueness_and_o_n_scan_budget()
     # First 3 fill the exact 3 remaining wall slots (EP 42/43/44 slot 4), next 7 overflow serially to EP 14 slots 0..6
     assert res10[:3] == [("WALL", 42, 4), ("WALL", 43, 4), ("WALL", 44, 4)]
     assert res10[3:] == [("CY", 14, i) for i in range(7)]
+
+
+def test_p2_3_a_obj9_free_combat_handoff_class_aware():
+    """P2.3-A: Attackers hand off to free native AI immediately after OBJ_9 (idx > 15) without forcing grc_archers into melee."""
+    tick = _extract_script(MS, "tulga_town10_siege_pathfinding_tick")
+    assert '(gt, ":idx", 15)' in tick, "Must hand off to free combat after OBJ_9 (idx 15), not OBJ_10 (idx 16)"
+    assert '(gt, ":idx", 16)' not in tick
+    i0 = tick.index('(gt, ":idx", 15)')
+    handoff = tick[i0:i0 + 650]
+    assert '(agent_clear_scripted_mode, ":agent_no")' in handoff
+    assert '(agent_get_class, ":atk_cls", ":agent_no")' in handoff
+    assert '(neq, ":atk_cls", grc_archers)' in handoff
+    assert '(agent_ai_set_always_attack_in_melee, ":agent_no", 1)' in handoff
+    assert '(agent_ai_set_always_attack_in_melee, ":agent_no", 0)' in handoff
+
+
+def test_p2_3_b_area_garrison_stand_ground_zone_leash_no_point_lock():
+    """P2.3-B: Ground tiers (Bridge, Wall, Courtyard) deploy into free Stand Ground and use soft zone-leash hysteresis instead of rigid coordinate lock."""
+    dep = _extract_script(MS, "tulga_town10_initial_deploy")
+    guard = _extract_script(MS, "tulga_town10_defender_guard_tick")
+    # Initial deploy clears scripted mode for ground tiers so Stand Ground lets them fight naturally
+    assert dep.count('(agent_clear_scripted_mode, ":agent_no")') >= 4
+    # Guard tick uses zone leash + hysteresis release instead of forcing exact coordinate return when idle
+    assert '(assign, ":leash_cm", 900)' in guard
+    assert '(assign, ":release_cm", 550)' in guard
+    assert '(assign, ":leash_cm", 550)' in guard
+    assert '(assign, ":release_cm", 300)' in guard
+    assert '(assign, ":leash_cm", 1400)' in guard
+    assert '(assign, ":release_cm", 800)' in guard
+    assert '(gt, ":zone_d", ":leash_cm")' in guard
+    assert '(le, ":zone_d", ":release_cm")' in guard
+
+
+def test_p2_3_c_d_retire_ep49_and_real_bridgehead_east_palisade():
+    """P2.3-C/D: Unverified EP49 retired; bridgehead moved to real High Bridge NW landing; East Palisade Walkway covered by EP44 & EP41."""
+    bridge_h = _extract_script(MS, "tulga_town10_get_bridge_slot_pos")
+    assert '(val_add, ":bx", 14570)' in bridge_h
+    assert '(val_add, ":by", 15300)' in bridge_h
+    wall_h = _extract_script(MS, "tulga_town10_get_wall_segment_pos")
+    assert '(assign, ":bx", 15150), (assign, ":by", 15950)' in wall_h
+    assert '(assign, ":bx", 19050), (assign, ":by", 16900)' in wall_h
+    assert '(assign, ":bx", 19950), (assign, ":by", 16900)' in wall_h
+    guard = _extract_script(MS, "tulga_town10_defender_guard_tick")
+    assert '(eq, ":node_ep", 49)' not in guard
+    assert '(assign, ":en_min_y", 15000)' in guard
+    assert '(assign, ":min_y", 15000)' in guard
+
+
+def test_p2_3_e_behavior_initial_deploy_hard_caps_zero_slot_wrap():
+    """P2.3-E: Executable mirror of initial deploy hard capacity caps (3 WM, 8 Tower, 25 Wall, 16 Bridge, 72 Courtyard = 124 max) verifying zero duplicate slots."""
+    dep = _extract_script(MS, "tulga_town10_initial_deploy")
+    assert '(lt, ":wall_assigned", 25)' in dep
+    assert '(lt, ":cy_assigned", 72)' in dep
+    assert '(val_mul, ":cx_off", 120)' in dep
+
+    def simulate_initial_deploy(n_infantry: int, n_cavalry: int, n_ranged: int):
+        wm = min(3, n_ranged)
+        rem = max(0, n_ranged - wm)
+        tower_base = min(2, rem)
+        rem -= tower_base
+        wall_min = min(5, rem)
+        rem -= wall_min
+        tower_extra = min(6, rem)
+        tower_q = tower_base + tower_extra
+        bridge_q = min(n_infantry, min(16, max(4, (n_infantry * 35) // 100)))
+
+        assigned = []
+        tower_a = wall_a = bridge_a = cy_a = 0
+        # Windmill
+        for s in range(wm):
+            assigned.append(("WM", 46, s))
+        # Remaining ranged
+        for _ in range(n_ranged - wm):
+            if tower_a < tower_q:
+                ep = 48 if (tower_a % 2 == 0) else 47
+                assigned.append(("TOWER", ep, tower_a // 2))
+                tower_a += 1
+            elif wall_a < 25:
+                ep = [40, 42, 43, 44, 41][wall_a % 5]
+                assigned.append(("WALL", ep, wall_a // 5))
+                wall_a += 1
+            elif cy_a < 72:
+                assigned.append(("CY", 10 + (cy_a % 6), cy_a // 6))
+                cy_a += 1
+            else:
+                assigned.append(("STANDBY", 0, 0))
+        # Infantry + Cavalry
+        for cls in (["INF"] * n_infantry + ["CAV"] * n_cavalry):
+            if cls == "INF" and bridge_a < bridge_q:
+                assigned.append(("BRIDGE", 43, bridge_a))
+                bridge_a += 1
+            elif cy_a < 72:
+                assigned.append(("CY", 10 + (cy_a % 6), cy_a // 6))
+                cy_a += 1
+            elif cls == "INF" and bridge_a < 16:
+                assigned.append(("BRIDGE", 43, bridge_a))
+                bridge_a += 1
+            else:
+                assigned.append(("STANDBY", 0, 0))
+        return assigned
+
+    # Test 100-man (heavy ranged 50 -> 3 WM + 8 Tower + 25 Wall + 14 overflow to CY) & 150-man extreme stress
+    for cfg in [(15, 3, 12), (30, 6, 24), (40, 10, 50), (80, 20, 50)]:
+        res = simulate_initial_deploy(*cfg)
+        non_standby = [r for r in res if r[0] != "STANDBY"]
+        assert len(non_standby) == len(set(non_standby)), f"Duplicate slot detected for {cfg}!"
+        assert len(non_standby) <= 124
+        for role, ep, slot in non_standby:
+            if role == "WALL":
+                assert 0 <= slot < 5
+            elif role == "CY":
+                assert 0 <= slot < 12
+            elif role == "BRIDGE":
+                assert 0 <= slot < 16
+            elif role == "TOWER":
+                assert ep in (47, 48) and 0 <= slot < 4

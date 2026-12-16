@@ -2,9 +2,9 @@
   "scene": "scn_town_10_walls.sco",
   "scene_sha256": "7823a5e246fa2cd8733ecf5758d0218c5e4767a4eefa1aba0d98dce97c88a2e3",
   "audit_tool": "tools/audit_tulga_fort_boundary.py",
-  "audit_tool_sha256": "087615f4629b1bc2ddfa19a66823742124ff4c62ab4d381092e49bfd4c52158a",
+  "audit_tool_sha256": "0408853ed69c0f72c40410f063653ae44d0fc666091f4ca67fe571d369c02d39",
   "audit_command": "python3 tools/audit_tulga_fort_boundary.py --sco <path/to/scn_town_10_walls.sco> --out docs/tulga_fort_boundary_audit.json",
-  "generated_at": "2026-12-15T12:07:04Z",
+  "generated_at": "2026-12-16T09:32:30Z",
   "verification_layers": [
     "on_aimesh_face_at_height: XY projection inside AI-Mesh polygon with |face_z - ep_z| < 3.0m",
     "upward_normal: face normal nz > 0 (CCW upward-facing surface)",
@@ -25,7 +25,7 @@
     "south_segments": [
       {
         "x_lt_m": 156.5,
-        "formula": "165.0 - 0.30*(x - 141.5)"
+        "formula": "150.0"
       },
       {
         "x_range_m": [
@@ -56,13 +56,13 @@
     "min_south_margin_m": 2.0
   },
   "tower_firing_posts_summary": {
-    "total_tower_slots": 12,
+    "total_tower_slots": 8,
     "cannon_props_found_count": 3,
     "aimesh_backed_count": 8,
-    "unverified_elevated_surface_count": 4,
-    "cannon_origin_dist_ok_count": 12,
+    "unverified_elevated_surface_count": 0,
+    "cannon_origin_dist_ok_count": 8,
     "min_cannon_origin_dist_m": 1.39,
-    "note": "West Tower (48) and East Tower (47) sit on upward AI-Mesh faces; Gatehouse 2F (49) has no AI-Mesh face and is labeled unverified_elevated_surface (parent prop spr_earth_gate_house_b) pending live in-game deck/embrasure verification. Cannon distance is horizontal prop-origin screening, not 3D collision-hull intersection."
+    "note": "P2.3-C: Only AI-Mesh-verified West Tower (48) and East Tower (47) are deployed (8/8 aimesh_backed, 0 unverified); unverified Gatehouse 2F (49) retired after live test confirmed agents dropped into the gate tunnel. Cannon distance is horizontal prop-origin screening, not 3D collision-hull intersection."
   },
   "wall_spread_slots_summary": {
     "total_wall_spread_slots": 25,
@@ -70,16 +70,16 @@
     "on_aimesh_face_at_height_count": 25,
     "upward_normal_count": 25,
     "connected_to_fort_core_count": 25,
-    "max_slope_deg": 13.47,
-    "min_south_margin_m": 2.0
+    "max_slope_deg": 8.71,
+    "min_south_margin_m": 2.8
   },
   "bridgehead_slots_summary": {
     "total_bridgehead_slots": 16,
     "on_aimesh_face_at_height_count": 16,
     "upward_normal_count": 16,
     "connected_to_fort_core_count": 16,
-    "max_slope_deg": 4.93,
-    "min_south_margin_m": 6.5,
+    "max_slope_deg": 7.54,
+    "min_south_margin_m": 3.0,
     "note": "Bridgehead runtime placement uses position_set_z_to_ground_level; compare against in-game cheat-mode [图尔加桥头Z实测] output."
   },
   "windmill_ep46": {
@@ -215,7 +215,7 @@
       "upward_normal": true,
       "connected_to_fort_core": true,
       "slope_deg": 0.71,
-      "south_envelope_margin_m": 6.15,
+      "south_envelope_margin_m": 18.0,
       "west_envelope_margin_m": 11.0,
       "east_envelope_margin_m": 56.5,
       "north_envelope_margin_m": 33.5
@@ -423,98 +423,6 @@
       "expected_fire_arc": "South/East over High Bridge approach"
     },
     {
-      "post_ep": 49,
-      "label": "Central Gatehouse 2F",
-      "post_slot": 0,
-      "coords_m": [
-        176.8,
-        170.4,
-        22.1
-      ],
-      "support_surface": "unverified_elevated_surface",
-      "requires_ingame_deck_verification": true,
-      "parent_prop": "spr_earth_gate_house_b",
-      "parent_prop_origin_dist_m": 1.19,
-      "face_index": -1,
-      "face_z_m": null,
-      "on_aimesh_face_at_height": false,
-      "upward_normal": null,
-      "connected_to_fort_core": false,
-      "slope_deg": null,
-      "nearest_cannon_origin_dist_m": 8.8,
-      "cannon_origin_dist_ok": true,
-      "expected_fire_arc": "South through 2F embrasure toward Windmill & main gate road"
-    },
-    {
-      "post_ep": 49,
-      "label": "Central Gatehouse 2F",
-      "post_slot": 1,
-      "coords_m": [
-        177.55,
-        170.4,
-        22.1
-      ],
-      "support_surface": "unverified_elevated_surface",
-      "requires_ingame_deck_verification": true,
-      "parent_prop": "spr_earth_gate_house_b",
-      "parent_prop_origin_dist_m": 0.44,
-      "face_index": -1,
-      "face_z_m": null,
-      "on_aimesh_face_at_height": false,
-      "upward_normal": null,
-      "connected_to_fort_core": false,
-      "slope_deg": null,
-      "nearest_cannon_origin_dist_m": 9.36,
-      "cannon_origin_dist_ok": true,
-      "expected_fire_arc": "South through 2F embrasure toward Windmill & main gate road"
-    },
-    {
-      "post_ep": 49,
-      "label": "Central Gatehouse 2F",
-      "post_slot": 2,
-      "coords_m": [
-        178.3,
-        170.4,
-        22.1
-      ],
-      "support_surface": "unverified_elevated_surface",
-      "requires_ingame_deck_verification": true,
-      "parent_prop": "spr_earth_gate_house_b",
-      "parent_prop_origin_dist_m": 0.31,
-      "face_index": -1,
-      "face_z_m": null,
-      "on_aimesh_face_at_height": false,
-      "upward_normal": null,
-      "connected_to_fort_core": false,
-      "slope_deg": null,
-      "nearest_cannon_origin_dist_m": 9.94,
-      "cannon_origin_dist_ok": true,
-      "expected_fire_arc": "South through 2F embrasure toward Windmill & main gate road"
-    },
-    {
-      "post_ep": 49,
-      "label": "Central Gatehouse 2F",
-      "post_slot": 3,
-      "coords_m": [
-        179.05,
-        170.4,
-        22.1
-      ],
-      "support_surface": "unverified_elevated_surface",
-      "requires_ingame_deck_verification": true,
-      "parent_prop": "spr_earth_gate_house_b",
-      "parent_prop_origin_dist_m": 1.06,
-      "face_index": -1,
-      "face_z_m": null,
-      "on_aimesh_face_at_height": false,
-      "upward_normal": null,
-      "connected_to_fort_core": false,
-      "slope_deg": null,
-      "nearest_cannon_origin_dist_m": 10.54,
-      "cannon_origin_dist_ok": true,
-      "expected_fire_arc": "South through 2F embrasure toward Windmill & main gate road"
-    },
-    {
       "post_ep": 47,
       "label": "East Cannon Tower",
       "post_slot": 0,
@@ -610,124 +518,145 @@
   "wall_spread_slots": [
     {
       "ep": 40,
-      "label": "West Inner Fort Wall",
+      "label": "SW Fence / Bridgehead Overlook",
       "post_slot": 0,
       "spread_offset_xy_m": [
-        -0.9,
+        -1.2,
         0.0
       ],
       "coords_m": [
-        151.1,
-        168.0,
-        21.9
+        150.3,
+        159.5,
+        21.1
       ],
-      "face_index": 1060,
-      "face_z_m": 21.29,
+      "face_index": 1059,
+      "face_z_m": 21.02,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
       "connected_to_fort_core": true,
-      "slope_deg": 13.47,
-      "south_envelope_margin_m": 5.88
+      "slope_deg": 5.34,
+      "south_envelope_margin_m": 9.5
     },
     {
       "ep": 40,
-      "label": "West Inner Fort Wall",
+      "label": "SW Fence / Bridgehead Overlook",
       "post_slot": 1,
       "spread_offset_xy_m": [
         0.0,
         0.0
       ],
       "coords_m": [
-        152.0,
-        168.0,
-        21.9
+        151.5,
+        159.5,
+        21.1
       ],
-      "face_index": 1102,
-      "face_z_m": 21.9,
+      "face_index": 1059,
+      "face_z_m": 21.01,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
       "connected_to_fort_core": true,
-      "slope_deg": 0.71,
-      "south_envelope_margin_m": 6.15
+      "slope_deg": 5.34,
+      "south_envelope_margin_m": 9.5
     },
     {
       "ep": 40,
-      "label": "West Inner Fort Wall",
+      "label": "SW Fence / Bridgehead Overlook",
       "post_slot": 2,
       "spread_offset_xy_m": [
-        0.9,
+        1.2,
         0.0
       ],
       "coords_m": [
-        152.9,
-        168.0,
-        21.9
+        152.7,
+        159.5,
+        21.1
       ],
-      "face_index": 1102,
-      "face_z_m": 21.85,
+      "face_index": 3725,
+      "face_z_m": 20.96,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
       "connected_to_fort_core": true,
-      "slope_deg": 0.71,
-      "south_envelope_margin_m": 6.42
+      "slope_deg": 8.71,
+      "south_envelope_margin_m": 9.5
     },
     {
       "ep": 40,
-      "label": "West Inner Fort Wall",
+      "label": "SW Fence / Bridgehead Overlook",
       "post_slot": 3,
       "spread_offset_xy_m": [
-        -0.45,
-        0.9
+        -0.6,
+        1.1
       ],
       "coords_m": [
-        151.55,
-        168.9,
-        21.9
+        150.9,
+        160.6,
+        21.1
       ],
-      "face_index": 1060,
-      "face_z_m": 21.36,
+      "face_index": 1059,
+      "face_z_m": 21.18,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
       "connected_to_fort_core": true,
-      "slope_deg": 13.47,
-      "south_envelope_margin_m": 6.92
+      "slope_deg": 5.34,
+      "south_envelope_margin_m": 10.6
     },
     {
       "ep": 40,
-      "label": "West Inner Fort Wall",
+      "label": "SW Fence / Bridgehead Overlook",
       "post_slot": 4,
       "spread_offset_xy_m": [
-        0.45,
-        0.9
+        0.6,
+        1.1
       ],
       "coords_m": [
-        152.45,
-        168.9,
-        21.9
+        152.1,
+        160.6,
+        21.1
       ],
-      "face_index": 1102,
-      "face_z_m": 21.93,
+      "face_index": 3725,
+      "face_z_m": 21.15,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
       "connected_to_fort_core": true,
-      "slope_deg": 0.71,
-      "south_envelope_margin_m": 7.19
+      "slope_deg": 8.71,
+      "south_envelope_margin_m": 10.6
     },
     {
       "ep": 42,
-      "label": "West Inner Rampart",
+      "label": "West-Mid Fence / Rampart",
       "post_slot": 0,
       "spread_offset_xy_m": [
-        -0.9,
+        -1.2,
         0.0
       ],
       "coords_m": [
-        157.1,
+        155.8,
         164.0,
-        21.4
+        21.45
       ],
       "face_index": 1102,
-      "face_z_m": 21.4,
+      "face_z_m": 21.47,
+      "on_aimesh_face_at_height": true,
+      "upward_normal": true,
+      "connected_to_fort_core": true,
+      "slope_deg": 0.71,
+      "south_envelope_margin_m": 14.0
+    },
+    {
+      "ep": 42,
+      "label": "West-Mid Fence / Rampart",
+      "post_slot": 1,
+      "spread_offset_xy_m": [
+        0.0,
+        0.0
+      ],
+      "coords_m": [
+        157.0,
+        164.0,
+        21.45
+      ],
+      "face_index": 1102,
+      "face_z_m": 21.41,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
       "connected_to_fort_core": true,
@@ -736,19 +665,19 @@
     },
     {
       "ep": 42,
-      "label": "West Inner Rampart",
-      "post_slot": 1,
+      "label": "West-Mid Fence / Rampart",
+      "post_slot": 2,
       "spread_offset_xy_m": [
-        0.0,
+        1.2,
         0.0
       ],
       "coords_m": [
-        158.0,
+        158.2,
         164.0,
-        21.4
+        21.45
       ],
       "face_index": 1144,
-      "face_z_m": 21.36,
+      "face_z_m": 21.39,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
       "connected_to_fort_core": true,
@@ -757,247 +686,142 @@
     },
     {
       "ep": 42,
-      "label": "West Inner Rampart",
-      "post_slot": 2,
+      "label": "West-Mid Fence / Rampart",
+      "post_slot": 3,
       "spread_offset_xy_m": [
-        0.9,
-        0.0
+        -0.6,
+        1.1
       ],
       "coords_m": [
-        158.9,
-        164.0,
-        21.4
+        156.4,
+        165.1,
+        21.45
       ],
-      "face_index": 1144,
+      "face_index": 1102,
       "face_z_m": 21.5,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
       "connected_to_fort_core": true,
-      "slope_deg": 4.93,
-      "south_envelope_margin_m": 4.0
+      "slope_deg": 0.71,
+      "south_envelope_margin_m": 15.1
     },
     {
       "ep": 42,
-      "label": "West Inner Rampart",
-      "post_slot": 3,
+      "label": "West-Mid Fence / Rampart",
+      "post_slot": 4,
       "spread_offset_xy_m": [
-        -0.45,
-        0.9
+        0.6,
+        1.1
       ],
       "coords_m": [
-        157.55,
-        164.9,
-        21.4
+        157.6,
+        165.1,
+        21.45
       ],
       "face_index": 1102,
-      "face_z_m": 21.44,
+      "face_z_m": 21.45,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
       "connected_to_fort_core": true,
       "slope_deg": 0.71,
-      "south_envelope_margin_m": 4.9
-    },
-    {
-      "ep": 42,
-      "label": "West Inner Rampart",
-      "post_slot": 4,
-      "spread_offset_xy_m": [
-        0.45,
-        0.9
-      ],
-      "coords_m": [
-        158.45,
-        164.9,
-        21.4
-      ],
-      "face_index": 1144,
-      "face_z_m": 21.36,
-      "on_aimesh_face_at_height": true,
-      "upward_normal": true,
-      "connected_to_fort_core": true,
-      "slope_deg": 4.93,
-      "south_envelope_margin_m": 4.9
+      "south_envelope_margin_m": 5.1
     },
     {
       "ep": 43,
-      "label": "West-Central Battlement",
+      "label": "Central Battlement",
       "post_slot": 0,
       "spread_offset_xy_m": [
-        -0.9,
+        -1.2,
         0.0
       ],
       "coords_m": [
-        164.1,
-        162.0,
-        22.02
+        164.8,
+        162.8,
+        22.2
       ],
       "face_index": 3867,
-      "face_z_m": 22.0,
+      "face_z_m": 22.13,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
       "connected_to_fort_core": true,
       "slope_deg": 8.21,
-      "south_envelope_margin_m": 2.0
+      "south_envelope_margin_m": 2.8
     },
     {
       "ep": 43,
-      "label": "West-Central Battlement",
+      "label": "Central Battlement",
       "post_slot": 1,
       "spread_offset_xy_m": [
         0.0,
         0.0
       ],
       "coords_m": [
-        165.0,
-        162.0,
-        22.02
+        166.0,
+        162.8,
+        22.2
       ],
-      "face_index": 3867,
-      "face_z_m": 22.02,
+      "face_index": 3868,
+      "face_z_m": 22.13,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
       "connected_to_fort_core": true,
-      "slope_deg": 8.21,
-      "south_envelope_margin_m": 2.0
+      "slope_deg": 6.79,
+      "south_envelope_margin_m": 2.8
     },
     {
       "ep": 43,
-      "label": "West-Central Battlement",
+      "label": "Central Battlement",
       "post_slot": 2,
       "spread_offset_xy_m": [
-        0.9,
+        1.2,
         0.0
       ],
       "coords_m": [
-        165.9,
-        162.0,
-        22.02
+        167.2,
+        162.8,
+        22.2
       ],
-      "face_index": 3867,
-      "face_z_m": 22.03,
+      "face_index": 3868,
+      "face_z_m": 22.12,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
       "connected_to_fort_core": true,
-      "slope_deg": 8.21,
-      "south_envelope_margin_m": 2.0
+      "slope_deg": 6.79,
+      "south_envelope_margin_m": 2.8
     },
     {
       "ep": 43,
-      "label": "West-Central Battlement",
+      "label": "Central Battlement",
       "post_slot": 3,
       "spread_offset_xy_m": [
-        -0.45,
-        0.9
+        -0.6,
+        1.1
       ],
       "coords_m": [
-        164.55,
-        162.9,
-        22.02
-      ],
-      "face_index": 3867,
-      "face_z_m": 22.14,
-      "on_aimesh_face_at_height": true,
-      "upward_normal": true,
-      "connected_to_fort_core": true,
-      "slope_deg": 8.21,
-      "south_envelope_margin_m": 2.9
-    },
-    {
-      "ep": 43,
-      "label": "West-Central Battlement",
-      "post_slot": 4,
-      "spread_offset_xy_m": [
-        0.45,
-        0.9
-      ],
-      "coords_m": [
-        165.45,
-        162.9,
-        22.02
-      ],
-      "face_index": 3868,
-      "face_z_m": 22.15,
-      "on_aimesh_face_at_height": true,
-      "upward_normal": true,
-      "connected_to_fort_core": true,
-      "slope_deg": 6.79,
-      "south_envelope_margin_m": 2.9
-    },
-    {
-      "ep": 44,
-      "label": "Central Cannon Redoubt",
-      "post_slot": 0,
-      "spread_offset_xy_m": [
-        -0.9,
-        0.0
-      ],
-      "coords_m": [
-        166.1,
-        163.0,
-        22.15
-      ],
-      "face_index": 3868,
-      "face_z_m": 22.15,
-      "on_aimesh_face_at_height": true,
-      "upward_normal": true,
-      "connected_to_fort_core": true,
-      "slope_deg": 6.79,
-      "south_envelope_margin_m": 3.0
-    },
-    {
-      "ep": 44,
-      "label": "Central Cannon Redoubt",
-      "post_slot": 1,
-      "spread_offset_xy_m": [
-        0.0,
-        0.0
-      ],
-      "coords_m": [
-        167.0,
-        163.0,
-        22.15
-      ],
-      "face_index": 3868,
-      "face_z_m": 22.15,
-      "on_aimesh_face_at_height": true,
-      "upward_normal": true,
-      "connected_to_fort_core": true,
-      "slope_deg": 6.79,
-      "south_envelope_margin_m": 3.0
-    },
-    {
-      "ep": 44,
-      "label": "Central Cannon Redoubt",
-      "post_slot": 2,
-      "spread_offset_xy_m": [
-        0.9,
-        0.0
-      ],
-      "coords_m": [
-        167.9,
-        163.0,
-        22.15
-      ],
-      "face_index": 3868,
-      "face_z_m": 22.14,
-      "on_aimesh_face_at_height": true,
-      "upward_normal": true,
-      "connected_to_fort_core": true,
-      "slope_deg": 6.79,
-      "south_envelope_margin_m": 3.0
-    },
-    {
-      "ep": 44,
-      "label": "Central Cannon Redoubt",
-      "post_slot": 3,
-      "spread_offset_xy_m": [
-        -0.45,
-        0.9
-      ],
-      "coords_m": [
-        166.55,
+        165.4,
         163.9,
-        22.15
+        22.2
+      ],
+      "face_index": 3868,
+      "face_z_m": 22.27,
+      "on_aimesh_face_at_height": true,
+      "upward_normal": true,
+      "connected_to_fort_core": true,
+      "slope_deg": 6.79,
+      "south_envelope_margin_m": 3.9
+    },
+    {
+      "ep": 43,
+      "label": "Central Battlement",
+      "post_slot": 4,
+      "spread_offset_xy_m": [
+        0.6,
+        1.1
+      ],
+      "coords_m": [
+        166.6,
+        163.9,
+        22.2
       ],
       "face_index": 3868,
       "face_z_m": 22.26,
@@ -1009,99 +833,183 @@
     },
     {
       "ep": 44,
-      "label": "Central Cannon Redoubt",
-      "post_slot": 4,
-      "spread_offset_xy_m": [
-        0.45,
-        0.9
-      ],
-      "coords_m": [
-        167.45,
-        163.9,
-        22.15
-      ],
-      "face_index": 3868,
-      "face_z_m": 22.25,
-      "on_aimesh_face_at_height": true,
-      "upward_normal": true,
-      "connected_to_fort_core": true,
-      "slope_deg": 6.79,
-      "south_envelope_margin_m": 3.9
-    },
-    {
-      "ep": 41,
-      "label": "East Inner Fort Wall",
+      "label": "East-Mid Palisade Walkway",
       "post_slot": 0,
       "spread_offset_xy_m": [
-        -0.9,
+        -1.2,
         0.0
       ],
       "coords_m": [
-        199.1,
-        174.0,
-        22.25
+        189.3,
+        169.0,
+        22.2
       ],
-      "face_index": 1395,
-      "face_z_m": 22.25,
+      "face_index": 4165,
+      "face_z_m": 22.17,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
       "connected_to_fort_core": true,
-      "slope_deg": 0.48,
-      "south_envelope_margin_m": 9.0
+      "slope_deg": 4.76,
+      "south_envelope_margin_m": 4.0
     },
     {
-      "ep": 41,
-      "label": "East Inner Fort Wall",
+      "ep": 44,
+      "label": "East-Mid Palisade Walkway",
       "post_slot": 1,
       "spread_offset_xy_m": [
         0.0,
         0.0
       ],
       "coords_m": [
-        200.0,
-        174.0,
-        22.25
+        190.5,
+        169.0,
+        22.2
       ],
-      "face_index": 1436,
-      "face_z_m": 22.25,
+      "face_index": 4165,
+      "face_z_m": 22.17,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
       "connected_to_fort_core": true,
-      "slope_deg": 0.0,
-      "south_envelope_margin_m": 9.0
+      "slope_deg": 4.76,
+      "south_envelope_margin_m": 4.0
     },
     {
-      "ep": 41,
-      "label": "East Inner Fort Wall",
+      "ep": 44,
+      "label": "East-Mid Palisade Walkway",
       "post_slot": 2,
       "spread_offset_xy_m": [
-        0.9,
+        1.2,
         0.0
       ],
       "coords_m": [
-        200.9,
-        174.0,
-        22.25
+        191.7,
+        169.0,
+        22.2
       ],
-      "face_index": 1436,
+      "face_index": 4165,
+      "face_z_m": 22.17,
+      "on_aimesh_face_at_height": true,
+      "upward_normal": true,
+      "connected_to_fort_core": true,
+      "slope_deg": 4.76,
+      "south_envelope_margin_m": 4.0
+    },
+    {
+      "ep": 44,
+      "label": "East-Mid Palisade Walkway",
+      "post_slot": 3,
+      "spread_offset_xy_m": [
+        -0.6,
+        1.1
+      ],
+      "coords_m": [
+        189.9,
+        170.1,
+        22.2
+      ],
+      "face_index": 1354,
       "face_z_m": 22.25,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
       "connected_to_fort_core": true,
-      "slope_deg": 0.0,
-      "south_envelope_margin_m": 9.0
+      "slope_deg": 2.39,
+      "south_envelope_margin_m": 5.1
+    },
+    {
+      "ep": 44,
+      "label": "East-Mid Palisade Walkway",
+      "post_slot": 4,
+      "spread_offset_xy_m": [
+        0.6,
+        1.1
+      ],
+      "coords_m": [
+        191.1,
+        170.1,
+        22.2
+      ],
+      "face_index": 1354,
+      "face_z_m": 22.25,
+      "on_aimesh_face_at_height": true,
+      "upward_normal": true,
+      "connected_to_fort_core": true,
+      "slope_deg": 2.39,
+      "south_envelope_margin_m": 5.1
     },
     {
       "ep": 41,
-      "label": "East Inner Fort Wall",
-      "post_slot": 3,
+      "label": "East Palisade Walkway",
+      "post_slot": 0,
       "spread_offset_xy_m": [
-        -0.45,
-        0.9
+        -1.2,
+        0.0
       ],
       "coords_m": [
-        199.55,
-        174.9,
+        198.3,
+        169.0,
+        22.25
+      ],
+      "face_index": 1394,
+      "face_z_m": 22.06,
+      "on_aimesh_face_at_height": true,
+      "upward_normal": true,
+      "connected_to_fort_core": true,
+      "slope_deg": 4.42,
+      "south_envelope_margin_m": 4.0
+    },
+    {
+      "ep": 41,
+      "label": "East Palisade Walkway",
+      "post_slot": 1,
+      "spread_offset_xy_m": [
+        0.0,
+        0.0
+      ],
+      "coords_m": [
+        199.5,
+        169.0,
+        22.25
+      ],
+      "face_index": 1394,
+      "face_z_m": 22.2,
+      "on_aimesh_face_at_height": true,
+      "upward_normal": true,
+      "connected_to_fort_core": true,
+      "slope_deg": 4.42,
+      "south_envelope_margin_m": 4.0
+    },
+    {
+      "ep": 41,
+      "label": "East Palisade Walkway",
+      "post_slot": 2,
+      "spread_offset_xy_m": [
+        1.2,
+        0.0
+      ],
+      "coords_m": [
+        200.7,
+        169.0,
+        22.25
+      ],
+      "face_index": 1435,
+      "face_z_m": 22.42,
+      "on_aimesh_face_at_height": true,
+      "upward_normal": true,
+      "connected_to_fort_core": true,
+      "slope_deg": 1.62,
+      "south_envelope_margin_m": 4.0
+    },
+    {
+      "ep": 41,
+      "label": "East Palisade Walkway",
+      "post_slot": 3,
+      "spread_offset_xy_m": [
+        -0.6,
+        1.1
+      ],
+      "coords_m": [
+        198.9,
+        170.1,
         22.25
       ],
       "face_index": 1395,
@@ -1110,19 +1018,19 @@
       "upward_normal": true,
       "connected_to_fort_core": true,
       "slope_deg": 0.48,
-      "south_envelope_margin_m": 9.9
+      "south_envelope_margin_m": 5.1
     },
     {
       "ep": 41,
-      "label": "East Inner Fort Wall",
+      "label": "East Palisade Walkway",
       "post_slot": 4,
       "spread_offset_xy_m": [
-        0.45,
-        0.9
+        0.6,
+        1.1
       ],
       "coords_m": [
-        200.45,
-        174.9,
+        200.1,
+        170.1,
         22.25
       ],
       "face_index": 1436,
@@ -1131,7 +1039,7 @@
       "upward_normal": true,
       "connected_to_fort_core": true,
       "slope_deg": 0.0,
-      "south_envelope_margin_m": 9.9
+      "south_envelope_margin_m": 5.1
     }
   ],
   "bridgehead_slots": [
@@ -1140,256 +1048,256 @@
       "rank": 0,
       "col": 0,
       "coords_m": [
-        161.5,
-        166.5,
-        21.71
+        145.7,
+        153.0,
+        21.25
       ],
-      "face_index": 1144,
+      "face_index": 1013,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
       "connected_to_fort_core": true,
-      "slope_deg": 4.93,
-      "south_envelope_margin_m": 6.5
+      "slope_deg": 7.54,
+      "south_envelope_margin_m": 3.0
     },
     {
       "post_slot": 1,
       "rank": 0,
       "col": 1,
       "coords_m": [
-        162.35,
-        166.5,
-        21.84
+        146.85,
+        153.0,
+        21.27
       ],
-      "face_index": 1144,
+      "face_index": 1058,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
       "connected_to_fort_core": true,
-      "slope_deg": 4.93,
-      "south_envelope_margin_m": 6.5
+      "slope_deg": 4.96,
+      "south_envelope_margin_m": 3.0
     },
     {
       "post_slot": 2,
       "rank": 0,
       "col": 2,
       "coords_m": [
-        163.2,
-        166.5,
-        21.97
+        148.0,
+        153.0,
+        21.09
       ],
-      "face_index": 1144,
+      "face_index": 1058,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
       "connected_to_fort_core": true,
-      "slope_deg": 4.93,
-      "south_envelope_margin_m": 6.5
+      "slope_deg": 4.96,
+      "south_envelope_margin_m": 3.0
     },
     {
       "post_slot": 3,
       "rank": 0,
       "col": 3,
       "coords_m": [
-        164.05,
-        166.5,
-        22.29
+        149.15,
+        153.0,
+        20.91
       ],
-      "face_index": 1184,
+      "face_index": 1058,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
       "connected_to_fort_core": true,
-      "slope_deg": 2.82,
-      "south_envelope_margin_m": 6.5
+      "slope_deg": 4.96,
+      "south_envelope_margin_m": 3.0
     },
     {
       "post_slot": 4,
       "rank": 0,
       "col": 4,
       "coords_m": [
-        164.9,
-        166.5,
-        22.28
+        150.3,
+        153.0,
+        20.73
       ],
-      "face_index": 1184,
+      "face_index": 1058,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
       "connected_to_fort_core": true,
-      "slope_deg": 2.82,
-      "south_envelope_margin_m": 6.5
+      "slope_deg": 4.96,
+      "south_envelope_margin_m": 3.0
     },
     {
       "post_slot": 5,
       "rank": 0,
       "col": 5,
       "coords_m": [
-        165.75,
-        166.5,
-        22.28
+        151.45,
+        153.0,
+        20.54
       ],
-      "face_index": 1184,
+      "face_index": 1058,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
       "connected_to_fort_core": true,
-      "slope_deg": 2.82,
-      "south_envelope_margin_m": 6.5
+      "slope_deg": 4.96,
+      "south_envelope_margin_m": 3.0
     },
     {
       "post_slot": 6,
       "rank": 0,
       "col": 6,
       "coords_m": [
-        166.6,
-        166.5,
-        22.27
+        152.6,
+        153.0,
+        20.4
       ],
-      "face_index": 1184,
+      "face_index": 3722,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
       "connected_to_fort_core": true,
-      "slope_deg": 2.82,
-      "south_envelope_margin_m": 6.5
+      "slope_deg": 6.27,
+      "south_envelope_margin_m": 3.0
     },
     {
       "post_slot": 7,
       "rank": 0,
       "col": 7,
       "coords_m": [
-        167.45,
-        166.5,
-        22.27
+        153.75,
+        153.0,
+        20.3
       ],
-      "face_index": 1184,
+      "face_index": 3724,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
       "connected_to_fort_core": true,
-      "slope_deg": 2.82,
-      "south_envelope_margin_m": 6.5
+      "slope_deg": 6.69,
+      "south_envelope_margin_m": 3.0
     },
     {
       "post_slot": 8,
       "rank": 1,
       "col": 0,
       "coords_m": [
-        161.5,
-        168.0,
-        21.6
+        145.7,
+        154.6,
+        21.13
       ],
-      "face_index": 1144,
+      "face_index": 1013,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
       "connected_to_fort_core": true,
-      "slope_deg": 4.93,
-      "south_envelope_margin_m": 8.0
+      "slope_deg": 7.54,
+      "south_envelope_margin_m": 4.6
     },
     {
       "post_slot": 9,
       "rank": 1,
       "col": 1,
       "coords_m": [
-        162.35,
-        168.0,
-        21.73
+        146.85,
+        154.6,
+        21.38
       ],
-      "face_index": 1144,
+      "face_index": 1058,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
       "connected_to_fort_core": true,
-      "slope_deg": 4.93,
-      "south_envelope_margin_m": 8.0
+      "slope_deg": 4.96,
+      "south_envelope_margin_m": 4.6
     },
     {
       "post_slot": 10,
       "rank": 1,
       "col": 2,
       "coords_m": [
-        163.2,
-        168.0,
-        21.86
+        148.0,
+        154.6,
+        21.2
       ],
-      "face_index": 1144,
+      "face_index": 1058,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
       "connected_to_fort_core": true,
-      "slope_deg": 4.93,
-      "south_envelope_margin_m": 8.0
+      "slope_deg": 4.96,
+      "south_envelope_margin_m": 4.6
     },
     {
       "post_slot": 11,
       "rank": 1,
       "col": 3,
       "coords_m": [
-        164.05,
-        168.0,
-        22.29
+        149.15,
+        154.6,
+        21.01
       ],
-      "face_index": 1184,
+      "face_index": 1058,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
       "connected_to_fort_core": true,
-      "slope_deg": 2.82,
-      "south_envelope_margin_m": 8.0
+      "slope_deg": 4.96,
+      "south_envelope_margin_m": 4.6
     },
     {
       "post_slot": 12,
       "rank": 1,
       "col": 4,
       "coords_m": [
-        164.9,
-        168.0,
-        22.28
+        150.3,
+        154.6,
+        20.83
       ],
-      "face_index": 1184,
+      "face_index": 1058,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
       "connected_to_fort_core": true,
-      "slope_deg": 2.82,
-      "south_envelope_margin_m": 8.0
+      "slope_deg": 4.96,
+      "south_envelope_margin_m": 4.6
     },
     {
       "post_slot": 13,
       "rank": 1,
       "col": 5,
       "coords_m": [
-        165.75,
-        168.0,
-        22.28
+        151.45,
+        154.6,
+        20.65
       ],
-      "face_index": 1184,
+      "face_index": 1058,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
       "connected_to_fort_core": true,
-      "slope_deg": 2.82,
-      "south_envelope_margin_m": 8.0
+      "slope_deg": 4.96,
+      "south_envelope_margin_m": 4.6
     },
     {
       "post_slot": 14,
       "rank": 1,
       "col": 6,
       "coords_m": [
-        166.6,
-        168.0,
-        22.27
+        152.6,
+        154.6,
+        20.51
       ],
-      "face_index": 1184,
+      "face_index": 3722,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
       "connected_to_fort_core": true,
-      "slope_deg": 2.82,
-      "south_envelope_margin_m": 8.0
+      "slope_deg": 6.27,
+      "south_envelope_margin_m": 4.6
     },
     {
       "post_slot": 15,
       "rank": 1,
       "col": 7,
       "coords_m": [
-        167.45,
-        168.0,
-        22.27
+        153.75,
+        154.6,
+        20.41
       ],
-      "face_index": 1184,
+      "face_index": 3722,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
       "connected_to_fort_core": true,
-      "slope_deg": 2.82,
-      "south_envelope_margin_m": 8.0
+      "slope_deg": 6.27,
+      "south_envelope_margin_m": 4.6
     }
   ]
 }
