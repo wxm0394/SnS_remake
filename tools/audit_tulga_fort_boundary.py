@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
 """Reproducible 4-layer geometric audit for Tulga Fortress (scn_town_10_walls.sco):
   - Original 13 Fort Defender EPs (EP 10..15, 40..45, 47)
-  - 12 Tower Firing Slots (West Cannon Tower 48[0..3], Central Gatehouse 2F 49[0..3], East Cannon Tower 47[0..3])
-    explicitly distinguishing AI-Mesh-backed surfaces vs unverified_elevated_surface (Gatehouse 2F),
-    plus cannon prop-origin horizontal distance screening (>= 0.80m; requires >= 1 cannon prop found)
+  - 8 AI-Mesh-Verified Tower Firing Slots (West Cannon Tower 48[0..3], East Cannon Tower 47[0..3]; Gatehouse 2F EP 49 retired)
+    with cannon prop-origin horizontal distance screening (>= 0.80m; requires >= 1 cannon prop found)
   - 25 Battlement Wall Staggered 2D Slots (EP 40/42/43/44/41 x 5 unique 2D slots)
   - 16 Bridgehead 2-Rank Infantry Slots (OBJ_10 inner landing)
 
@@ -200,7 +199,7 @@ def run_audit(sco_path: Path, out_path: Path) -> dict:
             "north_envelope_margin_m": round(201.5 - y, 2),
         })
 
-    # Audit 12 Tower Firing Slots (honest surface status + cannon origin screening)
+    # Audit 8 AI-Mesh-Verified Tower Firing Slots (West 48 & East 47; EP 49 retired)
     tower_records = []
     for post_ep, label, slot_idx, x, y, z, parent_prop, arc in _tower_firing_slots():
         fi, sl, up, fz = _probe_point(verts, faces, x, y, z)
