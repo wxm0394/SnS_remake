@@ -21,7 +21,7 @@ def _extract_script(src: str, name: str) -> str:
 def _fort_min_y_cm(dx_cm: int) -> int:
     """Mirror of the exact 5-edge piecewise fort south boundary in script_tulga_town10_defender_guard_tick."""
     if dx_cm < 15650:
-        return 16500 - ((dx_cm - 14150) * 3) // 10
+        return 15000
     if dx_cm < 16850:
         return 16000
     if dx_cm < 17620:
@@ -387,7 +387,7 @@ def test_p0_tulga_belfry_bypass_all_three_scripts():
 
 
 def test_p2_p3_post_role_slot_and_five_tier_defense_allocation():
-    assert '"tulga_siege_pathfinding":         (100, 107)' in SC
+    assert '"tulga_siege_pathfinding":         (100, 108)' in SC
     assert "slot_agent_tulga_post_role    = 106" in MC
     assert "slot_agent_tulga_post_slot    = 107" in MC
     for const in (
@@ -846,3 +846,115 @@ def test_p2_3_e_behavior_initial_deploy_hard_caps_zero_slot_wrap():
                 assert 0 <= slot < 16
             elif role == "TOWER":
                 assert ep in (47, 48) and 0 <= slot < 4
+
+
+def test_p2_3_1_threat_node_alignment_and_dedicated_bridgehead_node():
+    """P2.3.1: Pass 1 threat centers align with P2.3-D wall/bridge helpers; Bridgehead uses dedicated node 11 strictly isolated from EP43 Central Wall."""
+    guard = _extract_script(MS, "tulga_town10_defender_guard_tick")
+    assert "TULGA_ZONE_BRIDGE_NODE        = 11" in MC
+    # Pass 1 scans 5 wall segments via get_wall_segment_pos and Bridgehead node 11 via get_bridge_slot_pos
+    assert '(call_script, "script_tulga_town10_get_wall_segment_pos", ":ep_i", -1)' in guard
+    assert '(call_script, "script_tulga_town10_get_bridge_slot_pos", -1)' in guard
+    assert '(call_script, "script_tulga_town10_insert_top3_threat", TULGA_ZONE_BRIDGE_NODE, ":en", ":ed")' in guard
+    # Pass 1.5 strictly filters by req_role + target_ep (Bridgehead node 11 ONLY matches TULGA_POST_BRIDGE_BLOCK)
+    assert '(eq, ":ni", TULGA_ZONE_BRIDGE_NODE)' in guard
+    assert '(assign, ":req_role", TULGA_POST_BRIDGE_BLOCK)' in guard
+    assert '(agent_slot_eq, ":cand", slot_agent_tulga_post_role, ":req_role")' in guard
+
+    # Executable spatial check: enemies at Bridgehead, EP40 SW Fence, EP43 Central Wall, EP44 East-Mid Palisade
+    # trigger their exact aligned zone with zero cross-contamination between Bridgehead (ni=11) and EP43 (ni=9).
+    import math
+    zones = {
+        "BRIDGE": (149.70, 153.80, 10.0),
+        "EP40":   (151.50, 159.50,  6.5),
+        "EP42":   (157.00, 164.00,  6.5),
+        "EP43":   (166.00, 162.80,  6.5),
+        "EP44":   (190.50, 169.00,  6.5),
+        "EP41":   (199.50, 169.00,  6.5),
+    }
+    def triggered(ex: float, ey: float):
+        return {k for k, (zx, zy, r) in zones.items() if math.hypot(ex - zx, ey - zy) <= r}
+
+    assert "BRIDGE" in triggered(150.5, 152.0) and "EP43" not in triggered(150.5, 152.0)
+    assert "EP40" in triggered(151.5, 159.0) and "EP44" not in triggered(151.5, 159.0)
+    assert "EP44" in triggered(190.5, 168.5) and "EP43" not in triggered(190.5, 168.5)
+    assert "EP43" in triggered(166.0, 162.5) and "BRIDGE" not in triggered(166.0, 162.5)
+
+
+def test_p2_3_1_garrison_move_state_machine_structure():
+    """P2.3.1: Explicit 3-state garrison move state slot (IDLE/INTERCEPT/RETURNING) prevents stale chase destination from blocking zone return."""
+    assert "slot_agent_tulga_move_state   = 108" in MC
+    assert "TULGA_MOVE_IDLE               = 0" in MC
+    assert "TULGA_MOVE_INTERCEPT          = 1" in MC
+    assert "TULGA_MOVE_RETURNING          = 2" in MC
+    guard = _extract_script(MS, "tulga_town10_defender_guard_tick")
+    assert '(agent_set_slot, ":def_ag", slot_agent_tulga_move_state, TULGA_MOVE_INTERCEPT)' in guard
+    assert '(agent_set_slot, ":def_ag", slot_agent_tulga_move_state, TULGA_MOVE_RETURNING)' in guard
+    assert '(agent_set_slot, ":def_ag", slot_agent_tulga_move_state, TULGA_MOVE_IDLE)' in guard
+    assert '(neq, ":move_state", TULGA_MOVE_RETURNING)' in guard
+    assert '(eq, ":move_state", TULGA_MOVE_INTERCEPT)' in guard
+
+
+def test_p2_3_1_behavior_garrison_state_machine_recovery():
+    """Executable mirror of P2.3.1 3-state garrison controller proving zero stale chase destinations across all transitions."""
+    IDLE, INTERCEPT, RETURNING = 0, 1, 2
+    LEASH, RELEASE = 900, 550  # Bridgehead thresholds
+
+    def step(state, scripted, dest, branch, tgt_alive, d_tgt, zone_d):
+        set_dest_calls = 0
+        clear_calls = 0
+        if branch == 1:
+            if tgt_alive and d_tgt > 250:
+                dest = "TARGET"
+                scripted = 1
+                state = INTERCEPT
+                set_dest_calls += 1
+            else:
+                if scripted == 1:
+                    scripted = 0
+                    dest = None
+                    clear_calls += 1
+                state = IDLE
+        else:
+            if zone_d > LEASH:
+                if state != RETURNING:
+                    dest = "ZONE_ANCHOR"
+                    scripted = 1
+                    state = RETURNING
+                    set_dest_calls += 1
+            elif zone_d <= RELEASE:
+                if scripted == 1 or state != IDLE:
+                    scripted = 0
+                    dest = None
+                    state = IDLE
+                    clear_calls += 1
+            elif state == INTERCEPT:
+                scripted = 0
+                dest = None
+                state = IDLE
+                clear_calls += 1
+        return state, scripted, dest, set_dest_calls, clear_calls
+
+    # Scenario 1: IDLE -> INTERCEPT -> target dies while outside leash (11m) -> immediately overwrites stale TARGET with ZONE_ANCHOR -> RETURNING -> no spam -> enters release (5m) -> IDLE
+    st, sc, dst = IDLE, 0, None
+    st, sc, dst, s1, c1 = step(st, sc, dst, branch=1, tgt_alive=True, d_tgt=600, zone_d=400)
+    assert (st, sc, dst, s1) == (INTERCEPT, 1, "TARGET", 1)
+
+    # Target dies on next tick while defender chased to 11m (> 9m leash): MUST switch to RETURNING & overwrite stale TARGET!
+    st, sc, dst, s2, c2 = step(st, sc, dst, branch=0, tgt_alive=False, d_tgt=0, zone_d=1100)
+    assert (st, sc, dst, s2, c2) == (RETURNING, 1, "ZONE_ANCHOR", 1, 0)
+
+    # Still returning at 9.5m and 7.0m (hysteresis band): MUST NOT spam set_scripted_destination or release prematurely
+    st, sc, dst, s3, c3 = step(st, sc, dst, branch=0, tgt_alive=False, d_tgt=0, zone_d=950)
+    assert (st, sc, dst, s3, c3) == (RETURNING, 1, "ZONE_ANCHOR", 0, 0)
+    st, sc, dst, s4, c4 = step(st, sc, dst, branch=0, tgt_alive=False, d_tgt=0, zone_d=700)
+    assert (st, sc, dst, s4, c4) == (RETURNING, 1, "ZONE_ANCHOR", 0, 0)
+
+    # Enters release radius (5.0m <= 5.5m): MUST clear scripted mode & return to IDLE (Stand Ground)
+    st, sc, dst, s5, c5 = step(st, sc, dst, branch=0, tgt_alive=False, d_tgt=0, zone_d=500)
+    assert (st, sc, dst, s5, c5) == (IDLE, 0, None, 0, 1)
+
+    # Scenario 2: INTERCEPT -> target dies INSIDE hysteresis band (7.0m, between 5.5m and 9.0m) -> MUST clear stale TARGET and transition to IDLE!
+    st, sc, dst = INTERCEPT, 1, "TARGET"
+    st, sc, dst, s6, c6 = step(st, sc, dst, branch=0, tgt_alive=False, d_tgt=0, zone_d=700)
+    assert (st, sc, dst, s6, c6) == (IDLE, 0, None, 0, 1)

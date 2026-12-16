@@ -2,9 +2,9 @@
   "scene": "scn_town_10_walls.sco",
   "scene_sha256": "7823a5e246fa2cd8733ecf5758d0218c5e4767a4eefa1aba0d98dce97c88a2e3",
   "audit_tool": "tools/audit_tulga_fort_boundary.py",
-  "audit_tool_sha256": "0408853ed69c0f72c40410f063653ae44d0fc666091f4ca67fe571d369c02d39",
+  "audit_tool_sha256": "7258dab0a8587042e04cd87daec9357f8da0918005f979dcb540ef4e88abd2d0",
   "audit_command": "python3 tools/audit_tulga_fort_boundary.py --sco <path/to/scn_town_10_walls.sco> --out docs/tulga_fort_boundary_audit.json",
-  "generated_at": "2026-12-16T09:32:30Z",
+  "generated_at": "2026-12-16T09:48:50Z",
   "verification_layers": [
     "on_aimesh_face_at_height: XY projection inside AI-Mesh polygon with |face_z - ep_z| < 3.0m",
     "upward_normal: face normal nz > 0 (CCW upward-facing surface)",
