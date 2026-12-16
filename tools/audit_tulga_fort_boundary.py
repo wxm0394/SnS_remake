@@ -30,7 +30,7 @@ import _tulga_siege_aimesh as tsa
 
 def fort_south_min_y_m(x: float) -> float:
     if x < 156.5:
-        return 165.0 - 0.30 * (x - 141.5)
+        return 150.0
     if x < 168.5:
         return 160.0
     if x < 176.2:
@@ -55,20 +55,20 @@ FORT_DEFENDER_EPS = [
 ]
 
 WALL_SPREAD_EPS = [
-    (40, "West Inner Fort Wall",     152.0, 168.0, 21.90),
-    (42, "West Inner Rampart",       158.0, 164.0, 21.40),
-    (43, "West-Central Battlement",  165.0, 162.0, 22.02),
-    (44, "Central Cannon Redoubt",   167.0, 163.0, 22.15),
-    (41, "East Inner Fort Wall",     200.0, 174.0, 22.25),
+    (40, "SW Fence / Bridgehead Overlook", 151.50, 159.50, 21.10),
+    (42, "West-Mid Fence / Rampart",       157.00, 164.00, 21.45),
+    (43, "Central Battlement",             166.00, 162.80, 22.20),
+    (44, "East-Mid Palisade Walkway",      190.50, 169.00, 22.20),
+    (41, "East Palisade Walkway",          199.50, 169.00, 22.25),
 ]
 
-# Exact mirror of P2.2 5-slot 2D staggered battlement pattern in module_scripts.py
+# Exact mirror of P2.3-D 5-slot 2D staggered battlement/palisade pattern in module_scripts.py
 WALL_STAGGERED_OFFSETS_M = [
-    (-0.90, 0.00),
+    (-1.20, 0.00),
     (0.00, 0.00),
-    (0.90, 0.00),
-    (-0.45, 0.90),
-    (0.45, 0.90),
+    (1.20, 0.00),
+    (-0.60, 1.10),
+    (0.60, 1.10),
 ]
 
 
@@ -122,15 +122,6 @@ def _tower_firing_slots():
             21.55,
             "spr_earth_tower_small_b",
             "South/East over High Bridge approach",
-        ))
-    for t in range(4):
-        slots.append((
-            49, "Central Gatehouse 2F", t,
-            round(176.80 + t * 0.75, 2),
-            170.40,
-            22.10,
-            "spr_earth_gate_house_b",
-            "South through 2F embrasure toward Windmill & main gate road",
         ))
     for t in range(4):
         slots.append((
@@ -257,13 +248,13 @@ def run_audit(sco_path: Path, out_path: Path) -> dict:
                 "south_envelope_margin_m": round(py - fort_south_min_y_m(px), 2),
             })
 
-    # Audit 16 Bridgehead 2-Rank Infantry Slots
+    # Audit 16 Bridgehead 2-Rank Infantry Slots (P2.3-D: real High Bridge NW landing behind OBJ_9)
     bridge_records = []
     for b in range(16):
         rank, col = b // 8, b % 8
-        px = round(161.50 + col * 0.85, 2)
-        py = round(166.50 + rank * 1.50, 2)
-        fi, sl, up, fz = _probe_point(verts, faces, px, py, 21.90)
+        px = round(145.70 + col * 1.15, 2)
+        py = round(153.00 + rank * 1.60, 2)
+        fi, sl, up, fz = _probe_point(verts, faces, px, py, 20.80)
         bridge_records.append({
             "post_slot": b,
             "rank": rank,
@@ -295,7 +286,7 @@ def run_audit(sco_path: Path, out_path: Path) -> dict:
             "x_range_m": [141.0, 208.5],
             "y_max_m": 201.5,
             "south_segments": [
-                {"x_lt_m": 156.5, "formula": "165.0 - 0.30*(x - 141.5)"},
+                {"x_lt_m": 156.5, "formula": "150.0"},
                 {"x_range_m": [156.5, 168.5], "formula": "160.0"},
                 {"x_range_m": [168.5, 176.2], "formula": "160.0 + 0.85*(x - 168.5)"},
                 {"x_ge_m": 176.2, "formula": "165.0"},
@@ -316,7 +307,7 @@ def run_audit(sco_path: Path, out_path: Path) -> dict:
             "unverified_elevated_surface_count": sum(1 for r in tower_records if r["support_surface"] == "unverified_elevated_surface"),
             "cannon_origin_dist_ok_count": sum(1 for r in tower_records if r["cannon_origin_dist_ok"]),
             "min_cannon_origin_dist_m": min(r["nearest_cannon_origin_dist_m"] for r in tower_records),
-            "note": "West Tower (48) and East Tower (47) sit on upward AI-Mesh faces; Gatehouse 2F (49) has no AI-Mesh face and is labeled unverified_elevated_surface (parent prop spr_earth_gate_house_b) pending live in-game deck/embrasure verification. Cannon distance is horizontal prop-origin screening, not 3D collision-hull intersection.",
+            "note": "P2.3-C: Only AI-Mesh-verified West Tower (48) and East Tower (47) are deployed (8/8 aimesh_backed, 0 unverified); unverified Gatehouse 2F (49) retired after live test confirmed agents dropped into the gate tunnel. Cannon distance is horizontal prop-origin screening, not 3D collision-hull intersection.",
         },
         "wall_spread_slots_summary": {
             "total_wall_spread_slots": len(wall_spread_records),
@@ -366,7 +357,7 @@ def main() -> None:
     print(
         f"[Audit OK] {doc['scene']} sha256={doc['scene_sha256'][:12]} "
         f"eps={s['connected_to_fort_core_count']}/13 "
-        f"towers={ts['cannon_origin_dist_ok_count']}/12(cannons={ts['cannon_props_found_count']},aimesh={ts['aimesh_backed_count']},unverified_deck={ts['unverified_elevated_surface_count']}) "
+        f"towers={ts['cannon_origin_dist_ok_count']}/8(cannons={ts['cannon_props_found_count']},aimesh={ts['aimesh_backed_count']},unverified_deck={ts['unverified_elevated_surface_count']}) "
         f"wall25={ws['connected_to_fort_core_count']}/25(unique={ws['unique_xy_count']}) "
         f"bridge={bs['connected_to_fort_core_count']}/16"
     )
