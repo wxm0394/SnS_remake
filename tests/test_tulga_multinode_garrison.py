@@ -1005,3 +1005,37 @@ def test_p2_4_c_courtyard_centered_4x3_helper_and_72slot_audit():
     assert cs["connected_to_fort_core_count"] == 72
     assert cs["max_slope_deg"] <= 20.0
     assert cs["min_envelope_margin_m"] >= 9.0
+
+
+def test_p2_5_d_attacker_telemetry_split_live_snapshot_excludes_f8():
+    """P2.5-D: Opening banner and F9 telemetry split live alive-agent snapshot into Initialized / Reached OBJ_9 / Stalled and exclude F8 (-2)."""
+    dep = _extract_script(MS, "tulga_town10_initial_deploy")
+    cen = _extract_script(MS, "tulga_town10_census_telemetry")
+    assert "接管={reg0} 过桥OBJ9={reg6} 停滞={reg7}" in dep
+    assert '(neq, ":sl_s", -2)' in dep
+    assert "接管={reg10} 过桥OBJ9={reg8} 停滞={reg9}" in cen
+    assert '(neq, ":sl", -2)' in cen
+
+    def snapshot(agents):
+        init_c = obj9_c = stall_c = 0
+        for alive, wp_idx, stalls in agents:
+            if not alive or wp_idx == -2:
+                continue
+            if wp_idx == -1:
+                init_c += 1
+                obj9_c += 1
+            elif wp_idx >= 1:
+                init_c += 1
+                if stalls >= 4:
+                    stall_c += 1
+        return init_c, obj9_c, stall_c
+
+    sample = [
+        (True, 1, 0),
+        (True, 4, 5),
+        (True, -1, 0),
+        (True, -2, 0),
+        (True, 0, 0),
+        (False, -1, 0),
+    ]
+    assert snapshot(sample) == (3, 1, 1)
