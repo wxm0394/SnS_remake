@@ -4,7 +4,8 @@
   - 8 AI-Mesh-Verified Tower Firing Slots (West Cannon Tower 48[0..3], East Cannon Tower 47[0..3]; Gatehouse 2F EP 49 retired)
     with cannon prop-origin horizontal distance screening (>= 0.80m; requires >= 1 cannon prop found)
   - 25 Battlement Wall Staggered 2D Slots (EP 40/42/43/44/41 x 5 unique 2D slots)
-  - 16 Bridgehead 2-Rank Infantry Slots (OBJ_10 inner landing)
+  - 16 Bridgehead 2-Rank Infantry Slots (High Bridge NW landing)
+  - 72 Inner Courtyard Centered 4x3 Reserve Slots (EP 10..15 x 12 unique slots)
 
 Verification layers:
   Layer 1: on_aimesh_face_at_height (XY projection + |fz - z| < 3.0m)
@@ -267,6 +268,36 @@ def run_audit(sco_path: Path, out_path: Path) -> dict:
             "south_envelope_margin_m": round(py - fort_south_min_y_m(px), 2),
         })
 
+    # Audit all 72 Centered 4x3 Inner Courtyard Slots (P2.4-C: EP 10..15 x 12 slots)
+    courtyard_records = []
+    for ep, label, x, y, z in FORT_DEFENDER_EPS[:6]:
+        for cy_slot in range(12):
+            col, row = cy_slot % 4, cy_slot // 4
+            dx = round(col * 1.20 - 1.80, 2)
+            dy = round(row * 1.20 - 0.60, 2)
+            px = round(x + dx, 2)
+            py = round(y + dy, 2)
+            fi, sl, up, fz = _probe_point(verts, faces, px, py, z)
+            s_margin = round(py - fort_south_min_y_m(px), 2)
+            w_margin = round(px - 141.0, 2)
+            e_margin = round(208.5 - px, 2)
+            n_margin = round(201.5 - py, 2)
+            courtyard_records.append({
+                "ep": ep,
+                "label": label,
+                "post_slot": cy_slot,
+                "grid_col_row": [col, row],
+                "spread_offset_xy_m": [dx, dy],
+                "coords_m": [px, py, round(fz, 2) if fz is not None else z],
+                "face_index": fi,
+                "on_aimesh_face_at_height": fi >= 0,
+                "upward_normal": up,
+                "connected_to_fort_core": fi in reachable,
+                "slope_deg": round(sl, 2) if fi >= 0 else None,
+                "south_envelope_margin_m": s_margin,
+                "min_envelope_margin_m": min(s_margin, w_margin, e_margin, n_margin),
+            })
+
     audit_doc = {
         "scene": sco_path.name,
         "scene_sha256": scene_sha256,
@@ -326,6 +357,17 @@ def run_audit(sco_path: Path, out_path: Path) -> dict:
             "min_south_margin_m": min(r["south_envelope_margin_m"] for r in bridge_records),
             "note": "Bridgehead runtime placement uses position_set_z_to_ground_level; compare against in-game cheat-mode [图尔加桥头Z实测] output.",
         },
+        "courtyard_slots_summary": {
+            "total_courtyard_slots": len(courtyard_records),
+            "unique_xy_count": len({(r["coords_m"][0], r["coords_m"][1]) for r in courtyard_records}),
+            "on_aimesh_face_at_height_count": sum(1 for r in courtyard_records if r["on_aimesh_face_at_height"]),
+            "upward_normal_count": sum(1 for r in courtyard_records if r["upward_normal"]),
+            "connected_to_fort_core_count": sum(1 for r in courtyard_records if r["connected_to_fort_core"]),
+            "max_slope_deg": max(r["slope_deg"] for r in courtyard_records if r["slope_deg"] is not None),
+            "min_south_margin_m": min(r["south_envelope_margin_m"] for r in courtyard_records),
+            "min_envelope_margin_m": min(r["min_envelope_margin_m"] for r in courtyard_records),
+            "note": "P2.4-C centered 4x3 grid (X: -1.80/-0.60/+0.60/+1.80m, Y: -0.60/+0.60/+1.80m) around EP 10..15; avoids gatehouse south slope while keeping >= 9m margin from fort walls.",
+        },
         "windmill_ep46": {
             "ep": 46,
             "coords_m": [185.0, 135.8, 28.35],
@@ -337,6 +379,7 @@ def run_audit(sco_path: Path, out_path: Path) -> dict:
         "tower_firing_posts": tower_records,
         "wall_spread_slots": wall_spread_records,
         "bridgehead_slots": bridge_records,
+        "courtyard_slots": courtyard_records,
     }
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(audit_doc, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
@@ -353,12 +396,14 @@ def main() -> None:
     ts = doc["tower_firing_posts_summary"]
     ws = doc["wall_spread_slots_summary"]
     bs = doc["bridgehead_slots_summary"]
+    cs = doc["courtyard_slots_summary"]
     print(
         f"[Audit OK] {doc['scene']} sha256={doc['scene_sha256'][:12]} "
         f"eps={s['connected_to_fort_core_count']}/13 "
         f"towers={ts['cannon_origin_dist_ok_count']}/8(cannons={ts['cannon_props_found_count']},aimesh={ts['aimesh_backed_count']},unverified_deck={ts['unverified_elevated_surface_count']}) "
         f"wall25={ws['connected_to_fort_core_count']}/25(unique={ws['unique_xy_count']}) "
-        f"bridge={bs['connected_to_fort_core_count']}/16"
+        f"bridge={bs['connected_to_fort_core_count']}/16 "
+        f"cy72={cs['connected_to_fort_core_count']}/72(unique={cs['unique_xy_count']},max_sl={cs['max_slope_deg']}deg,min_margin={cs['min_envelope_margin_m']}m)"
     )
 
 

@@ -2,9 +2,9 @@
   "scene": "scn_town_10_walls.sco",
   "scene_sha256": "7823a5e246fa2cd8733ecf5758d0218c5e4767a4eefa1aba0d98dce97c88a2e3",
   "audit_tool": "tools/audit_tulga_fort_boundary.py",
-  "audit_tool_sha256": "7258dab0a8587042e04cd87daec9357f8da0918005f979dcb540ef4e88abd2d0",
+  "audit_tool_sha256": "915471515ddf5a2b389791594c0db1b9cb17fb0c0603ae297b8e6f4be7b44c0b",
   "audit_command": "python3 tools/audit_tulga_fort_boundary.py --sco <path/to/scn_town_10_walls.sco> --out docs/tulga_fort_boundary_audit.json",
-  "generated_at": "2026-12-16T09:48:50Z",
+  "generated_at": "2026-12-17T08:59:58Z",
   "verification_layers": [
     "on_aimesh_face_at_height: XY projection inside AI-Mesh polygon with |face_z - ep_z| < 3.0m",
     "upward_normal: face normal nz > 0 (CCW upward-facing surface)",
@@ -81,6 +81,17 @@
     "max_slope_deg": 7.54,
     "min_south_margin_m": 3.0,
     "note": "Bridgehead runtime placement uses position_set_z_to_ground_level; compare against in-game cheat-mode [图尔加桥头Z实测] output."
+  },
+  "courtyard_slots_summary": {
+    "total_courtyard_slots": 72,
+    "unique_xy_count": 72,
+    "on_aimesh_face_at_height_count": 72,
+    "upward_normal_count": 72,
+    "connected_to_fort_core_count": 72,
+    "max_slope_deg": 17.15,
+    "min_south_margin_m": 9.4,
+    "min_envelope_margin_m": 9.4,
+    "note": "P2.4-C centered 4x3 grid (X: -1.80/-0.60/+0.60/+1.80m, Y: -0.60/+0.60/+1.80m) around EP 10..15; avoids gatehouse south slope while keeping >= 9m margin from fort walls."
   },
   "windmill_ep46": {
     "ep": 46,
@@ -1298,6 +1309,1808 @@
       "connected_to_fort_core": true,
       "slope_deg": 6.27,
       "south_envelope_margin_m": 4.6
+    }
+  ],
+  "courtyard_slots": [
+    {
+      "ep": 10,
+      "label": "Primary Defender Reserve",
+      "post_slot": 0,
+      "grid_col_row": [
+        0,
+        0
+      ],
+      "spread_offset_xy_m": [
+        -1.8,
+        -0.6
+      ],
+      "coords_m": [
+        168.2,
+        175.4,
+        20.15
+      ],
+      "face_index": 1185,
+      "on_aimesh_face_at_height": true,
+      "upward_normal": true,
+      "connected_to_fort_core": true,
+      "slope_deg": 13.37,
+      "south_envelope_margin_m": 15.4,
+      "min_envelope_margin_m": 15.4
+    },
+    {
+      "ep": 10,
+      "label": "Primary Defender Reserve",
+      "post_slot": 1,
+      "grid_col_row": [
+        1,
+        0
+      ],
+      "spread_offset_xy_m": [
+        -0.6,
+        -0.6
+      ],
+      "coords_m": [
+        169.4,
+        175.4,
+        20.23
+      ],
+      "face_index": 1185,
+      "on_aimesh_face_at_height": true,
+      "upward_normal": true,
+      "connected_to_fort_core": true,
+      "slope_deg": 13.37,
+      "south_envelope_margin_m": 14.63,
+      "min_envelope_margin_m": 14.63
+    },
+    {
+      "ep": 10,
+      "label": "Primary Defender Reserve",
+      "post_slot": 2,
+      "grid_col_row": [
+        2,
+        0
+      ],
+      "spread_offset_xy_m": [
+        0.6,
+        -0.6
+      ],
+      "coords_m": [
+        170.6,
+        175.4,
+        20.12
+      ],
+      "face_index": 3943,
+      "on_aimesh_face_at_height": true,
+      "upward_normal": true,
+      "connected_to_fort_core": true,
+      "slope_deg": 17.15,
+      "south_envelope_margin_m": 13.62,
+      "min_envelope_margin_m": 13.62
+    },
+    {
+      "ep": 10,
+      "label": "Primary Defender Reserve",
+      "post_slot": 3,
+      "grid_col_row": [
+        3,
+        0
+      ],
+      "spread_offset_xy_m": [
+        1.8,
+        -0.6
+      ],
+      "coords_m": [
+        171.8,
+        175.4,
+        19.92
+      ],
+      "face_index": 3943,
+      "on_aimesh_face_at_height": true,
+      "upward_normal": true,
+      "connected_to_fort_core": true,
+      "slope_deg": 17.15,
+      "south_envelope_margin_m": 12.59,
+      "min_envelope_margin_m": 12.59
+    },
+    {
+      "ep": 10,
+      "label": "Primary Defender Reserve",
+      "post_slot": 4,
+      "grid_col_row": [
+        0,
+        1
+      ],
+      "spread_offset_xy_m": [
+        -1.8,
+        0.6
+      ],
+      "coords_m": [
+        168.2,
+        176.6,
+        20.44
+      ],
+      "face_index": 1186,
+      "on_aimesh_face_at_height": true,
+      "upward_normal": true,
+      "connected_to_fort_core": true,
+      "slope_deg": 9.86,
+      "south_envelope_margin_m": 16.6,
+      "min_envelope_margin_m": 16.6
+    },
+    {
+      "ep": 10,
+      "label": "Primary Defender Reserve",
+      "post_slot": 5,
+      "grid_col_row": [
+        1,
+        1
+      ],
+      "spread_offset_xy_m": [
+        -0.6,
+        0.6
+      ],
+      "coords_m": [
+        169.4,
+        176.6,
+        20.19
+      ],
+      "face_index": 1186,
+      "on_aimesh_face_at_height": true,
+      "upward_normal": true,
+      "connected_to_fort_core": true,
+      "slope_deg": 9.86,
+      "south_envelope_margin_m": 15.83,
+      "min_envelope_margin_m": 15.83
+    },
+    {
+      "ep": 10,
+      "label": "Primary Defender Reserve",
+      "post_slot": 6,
+      "grid_col_row": [
+        2,
+        1
+      ],
+      "spread_offset_xy_m": [
+        0.6,
+        0.6
+      ],
+      "coords_m": [
+        170.6,
+        176.6,
+        20.06
+      ],
+      "face_index": 1227,
+      "on_aimesh_face_at_height": true,
+      "upward_normal": true,
+      "connected_to_fort_core": true,
+      "slope_deg": 7.27,
+      "south_envelope_margin_m": 14.81,
+      "min_envelope_margin_m": 14.81
+    },
+    {
+      "ep": 10,
+      "label": "Primary Defender Reserve",
+      "post_slot": 7,
+      "grid_col_row": [
+        3,
+        1
+      ],
+      "spread_offset_xy_m": [
+        1.8,
+        0.6
+      ],
+      "coords_m": [
+        171.8,
+        176.6,
+        19.87
+      ],
+      "face_index": 1227,
+      "on_aimesh_face_at_height": true,
+      "upward_normal": true,
+      "connected_to_fort_core": true,
+      "slope_deg": 7.27,
+      "south_envelope_margin_m": 13.79,
+      "min_envelope_margin_m": 13.79
+    },
+    {
+      "ep": 10,
+      "label": "Primary Defender Reserve",
+      "post_slot": 8,
+      "grid_col_row": [
+        0,
+        2
+      ],
+      "spread_offset_xy_m": [
+        -1.8,
+        1.8
+      ],
+      "coords_m": [
+        168.2,
+        177.8,
+        20.46
+      ],
+      "face_index": 1186,
+      "on_aimesh_face_at_height": true,
+      "upward_normal": true,
+      "connected_to_fort_core": true,
+      "slope_deg": 9.86,
+      "south_envelope_margin_m": 17.8,
+      "min_envelope_margin_m": 17.8
+    },
+    {
+      "ep": 10,
+      "label": "Primary Defender Reserve",
+      "post_slot": 9,
+      "grid_col_row": [
+        1,
+        2
+      ],
+      "spread_offset_xy_m": [
+        -0.6,
+        1.8
+      ],
+      "coords_m": [
+        169.4,
+        177.8,
+        20.21
+      ],
+      "face_index": 1186,
+      "on_aimesh_face_at_height": true,
+      "upward_normal": true,
+      "connected_to_fort_core": true,
+      "slope_deg": 9.86,
+      "south_envelope_margin_m": 17.03,
+      "min_envelope_margin_m": 17.03
+    },
+    {
+      "ep": 10,
+      "label": "Primary Defender Reserve",
+      "post_slot": 10,
+      "grid_col_row": [
+        2,
+        2
+      ],
+      "spread_offset_xy_m": [
+        0.6,
+        1.8
+      ],
+      "coords_m": [
+        170.6,
+        177.8,
+        20.27
+      ],
+      "face_index": 1227,
+      "on_aimesh_face_at_height": true,
+      "upward_normal": true,
+      "connected_to_fort_core": true,
+      "slope_deg": 7.27,
+      "south_envelope_margin_m": 16.02,
+      "min_envelope_margin_m": 16.02
+    },
+    {
+      "ep": 10,
+      "label": "Primary Defender Reserve",
+      "post_slot": 11,
+      "grid_col_row": [
+        3,
+        2
+      ],
+      "spread_offset_xy_m": [
+        1.8,
+        1.8
+      ],
+      "coords_m": [
+        171.8,
+        177.8,
+        20.07
+      ],
+      "face_index": 1227,
+      "on_aimesh_face_at_height": true,
+      "upward_normal": true,
+      "connected_to_fort_core": true,
+      "slope_deg": 7.27,
+      "south_envelope_margin_m": 15.0,
+      "min_envelope_margin_m": 15.0
+    },
+    {
+      "ep": 11,
+      "label": "Hilltop Fort Courtyard",
+      "post_slot": 0,
+      "grid_col_row": [
+        0,
+        0
+      ],
+      "spread_offset_xy_m": [
+        -1.8,
+        -0.6
+      ],
+      "coords_m": [
+        171.2,
+        178.4,
+        20.28
+      ],
+      "face_index": 1227,
+      "on_aimesh_face_at_height": true,
+      "upward_normal": true,
+      "connected_to_fort_core": true,
+      "slope_deg": 7.27,
+      "south_envelope_margin_m": 16.11,
+      "min_envelope_margin_m": 16.11
+    },
+    {
+      "ep": 11,
+      "label": "Hilltop Fort Courtyard",
+      "post_slot": 1,
+      "grid_col_row": [
+        1,
+        0
+      ],
+      "spread_offset_xy_m": [
+        -0.6,
+        -0.6
+      ],
+      "coords_m": [
+        172.4,
+        178.4,
+        20.08
+      ],
+      "face_index": 1227,
+      "on_aimesh_face_at_height": true,
+      "upward_normal": true,
+      "connected_to_fort_core": true,
+      "slope_deg": 7.27,
+      "south_envelope_margin_m": 15.09,
+      "min_envelope_margin_m": 15.09
+    },
+    {
+      "ep": 11,
+      "label": "Hilltop Fort Courtyard",
+      "post_slot": 2,
+      "grid_col_row": [
+        2,
+        0
+      ],
+      "spread_offset_xy_m": [
+        0.6,
+        -0.6
+      ],
+      "coords_m": [
+        173.6,
+        178.4,
+        19.88
+      ],
+      "face_index": 1227,
+      "on_aimesh_face_at_height": true,
+      "upward_normal": true,
+      "connected_to_fort_core": true,
+      "slope_deg": 7.27,
+      "south_envelope_margin_m": 14.06,
+      "min_envelope_margin_m": 14.06
+    },
+    {
+      "ep": 11,
+      "label": "Hilltop Fort Courtyard",
+      "post_slot": 3,
+      "grid_col_row": [
+        3,
+        0
+      ],
+      "spread_offset_xy_m": [
+        1.8,
+        -0.6
+      ],
+      "coords_m": [
+        174.8,
+        178.4,
+        19.69
+      ],
+      "face_index": 1227,
+      "on_aimesh_face_at_height": true,
+      "upward_normal": true,
+      "connected_to_fort_core": true,
+      "slope_deg": 7.27,
+      "south_envelope_margin_m": 13.04,
+      "min_envelope_margin_m": 13.04
+    },
+    {
+      "ep": 11,
+      "label": "Hilltop Fort Courtyard",
+      "post_slot": 4,
+      "grid_col_row": [
+        0,
+        1
+      ],
+      "spread_offset_xy_m": [
+        -1.8,
+        0.6
+      ],
+      "coords_m": [
+        171.2,
+        179.6,
+        20.48
+      ],
+      "face_index": 1227,
+      "on_aimesh_face_at_height": true,
+      "upward_normal": true,
+      "connected_to_fort_core": true,
+      "slope_deg": 7.27,
+      "south_envelope_margin_m": 17.31,
+      "min_envelope_margin_m": 17.31
+    },
+    {
+      "ep": 11,
+      "label": "Hilltop Fort Courtyard",
+      "post_slot": 5,
+      "grid_col_row": [
+        1,
+        1
+      ],
+      "spread_offset_xy_m": [
+        -0.6,
+        0.6
+      ],
+      "coords_m": [
+        172.4,
+        179.6,
+        20.29
+      ],
+      "face_index": 1227,
+      "on_aimesh_face_at_height": true,
+      "upward_normal": true,
+      "connected_to_fort_core": true,
+      "slope_deg": 7.27,
+      "south_envelope_margin_m": 16.28,
+      "min_envelope_margin_m": 16.28
+    },
+    {
+      "ep": 11,
+      "label": "Hilltop Fort Courtyard",
+      "post_slot": 6,
+      "grid_col_row": [
+        2,
+        1
+      ],
+      "spread_offset_xy_m": [
+        0.6,
+        0.6
+      ],
+      "coords_m": [
+        173.6,
+        179.6,
+        20.09
+      ],
+      "face_index": 1227,
+      "on_aimesh_face_at_height": true,
+      "upward_normal": true,
+      "connected_to_fort_core": true,
+      "slope_deg": 7.27,
+      "south_envelope_margin_m": 15.26,
+      "min_envelope_margin_m": 15.26
+    },
+    {
+      "ep": 11,
+      "label": "Hilltop Fort Courtyard",
+      "post_slot": 7,
+      "grid_col_row": [
+        3,
+        1
+      ],
+      "spread_offset_xy_m": [
+        1.8,
+        0.6
+      ],
+      "coords_m": [
+        174.8,
+        179.6,
+        19.89
+      ],
+      "face_index": 1227,
+      "on_aimesh_face_at_height": true,
+      "upward_normal": true,
+      "connected_to_fort_core": true,
+      "slope_deg": 7.27,
+      "south_envelope_margin_m": 14.24,
+      "min_envelope_margin_m": 14.24
+    },
+    {
+      "ep": 11,
+      "label": "Hilltop Fort Courtyard",
+      "post_slot": 8,
+      "grid_col_row": [
+        0,
+        2
+      ],
+      "spread_offset_xy_m": [
+        -1.8,
+        1.8
+      ],
+      "coords_m": [
+        171.2,
+        180.8,
+        20.69
+      ],
+      "face_index": 1227,
+      "on_aimesh_face_at_height": true,
+      "upward_normal": true,
+      "connected_to_fort_core": true,
+      "slope_deg": 7.27,
+      "south_envelope_margin_m": 18.51,
+      "min_envelope_margin_m": 18.51
+    },
+    {
+      "ep": 11,
+      "label": "Hilltop Fort Courtyard",
+      "post_slot": 9,
+      "grid_col_row": [
+        1,
+        2
+      ],
+      "spread_offset_xy_m": [
+        -0.6,
+        1.8
+      ],
+      "coords_m": [
+        172.4,
+        180.8,
+        20.5
+      ],
+      "face_index": 1227,
+      "on_aimesh_face_at_height": true,
+      "upward_normal": true,
+      "connected_to_fort_core": true,
+      "slope_deg": 7.27,
+      "south_envelope_margin_m": 17.49,
+      "min_envelope_margin_m": 17.49
+    },
+    {
+      "ep": 11,
+      "label": "Hilltop Fort Courtyard",
+      "post_slot": 10,
+      "grid_col_row": [
+        2,
+        2
+      ],
+      "spread_offset_xy_m": [
+        0.6,
+        1.8
+      ],
+      "coords_m": [
+        173.6,
+        180.8,
+        20.3
+      ],
+      "face_index": 1227,
+      "on_aimesh_face_at_height": true,
+      "upward_normal": true,
+      "connected_to_fort_core": true,
+      "slope_deg": 7.27,
+      "south_envelope_margin_m": 16.47,
+      "min_envelope_margin_m": 16.47
+    },
+    {
+      "ep": 11,
+      "label": "Hilltop Fort Courtyard",
+      "post_slot": 11,
+      "grid_col_row": [
+        3,
+        2
+      ],
+      "spread_offset_xy_m": [
+        1.8,
+        1.8
+      ],
+      "coords_m": [
+        174.8,
+        180.8,
+        20.1
+      ],
+      "face_index": 1227,
+      "on_aimesh_face_at_height": true,
+      "upward_normal": true,
+      "connected_to_fort_core": true,
+      "slope_deg": 7.27,
+      "south_envelope_margin_m": 15.44,
+      "min_envelope_margin_m": 15.44
+    },
+    {
+      "ep": 12,
+      "label": "East Courtyard Reserve",
+      "post_slot": 0,
+      "grid_col_row": [
+        0,
+        0
+      ],
+      "spread_offset_xy_m": [
+        -1.8,
+        -0.6
+      ],
+      "coords_m": [
+        183.2,
+        178.4,
+        20.67
+      ],
+      "face_index": 1312,
+      "on_aimesh_face_at_height": true,
+      "upward_normal": true,
+      "connected_to_fort_core": true,
+      "slope_deg": 13.79,
+      "south_envelope_margin_m": 13.4,
+      "min_envelope_margin_m": 13.4
+    },
+    {
+      "ep": 12,
+      "label": "East Courtyard Reserve",
+      "post_slot": 1,
+      "grid_col_row": [
+        1,
+        0
+      ],
+      "spread_offset_xy_m": [
+        -0.6,
+        -0.6
+      ],
+      "coords_m": [
+        184.4,
+        178.4,
+        20.99
+      ],
+      "face_index": 1312,
+      "on_aimesh_face_at_height": true,
+      "upward_normal": true,
+      "connected_to_fort_core": true,
+      "slope_deg": 13.79,
+      "south_envelope_margin_m": 13.4,
+      "min_envelope_margin_m": 13.4
+    },
+    {
+      "ep": 12,
+      "label": "East Courtyard Reserve",
+      "post_slot": 2,
+      "grid_col_row": [
+        2,
+        0
+      ],
+      "spread_offset_xy_m": [
+        0.6,
+        -0.6
+      ],
+      "coords_m": [
+        185.6,
+        178.4,
+        21.3
+      ],
+      "face_index": 1312,
+      "on_aimesh_face_at_height": true,
+      "upward_normal": true,
+      "connected_to_fort_core": true,
+      "slope_deg": 13.79,
+      "south_envelope_margin_m": 13.4,
+      "min_envelope_margin_m": 13.4
+    },
+    {
+      "ep": 12,
+      "label": "East Courtyard Reserve",
+      "post_slot": 3,
+      "grid_col_row": [
+        3,
+        0
+      ],
+      "spread_offset_xy_m": [
+        1.8,
+        -0.6
+      ],
+      "coords_m": [
+        186.8,
+        178.4,
+        21.62
+      ],
+      "face_index": 1312,
+      "on_aimesh_face_at_height": true,
+      "upward_normal": true,
+      "connected_to_fort_core": true,
+      "slope_deg": 13.79,
+      "south_envelope_margin_m": 13.4,
+      "min_envelope_margin_m": 13.4
+    },
+    {
+      "ep": 12,
+      "label": "East Courtyard Reserve",
+      "post_slot": 4,
+      "grid_col_row": [
+        0,
+        1
+      ],
+      "spread_offset_xy_m": [
+        -1.8,
+        0.6
+      ],
+      "coords_m": [
+        183.2,
+        179.6,
+        20.69
+      ],
+      "face_index": 1312,
+      "on_aimesh_face_at_height": true,
+      "upward_normal": true,
+      "connected_to_fort_core": true,
+      "slope_deg": 13.79,
+      "south_envelope_margin_m": 14.6,
+      "min_envelope_margin_m": 14.6
+    },
+    {
+      "ep": 12,
+      "label": "East Courtyard Reserve",
+      "post_slot": 5,
+      "grid_col_row": [
+        1,
+        1
+      ],
+      "spread_offset_xy_m": [
+        -0.6,
+        0.6
+      ],
+      "coords_m": [
+        184.4,
+        179.6,
+        21.01
+      ],
+      "face_index": 1312,
+      "on_aimesh_face_at_height": true,
+      "upward_normal": true,
+      "connected_to_fort_core": true,
+      "slope_deg": 13.79,
+      "south_envelope_margin_m": 14.6,
+      "min_envelope_margin_m": 14.6
+    },
+    {
+      "ep": 12,
+      "label": "East Courtyard Reserve",
+      "post_slot": 6,
+      "grid_col_row": [
+        2,
+        1
+      ],
+      "spread_offset_xy_m": [
+        0.6,
+        0.6
+      ],
+      "coords_m": [
+        185.6,
+        179.6,
+        21.32
+      ],
+      "face_index": 1312,
+      "on_aimesh_face_at_height": true,
+      "upward_normal": true,
+      "connected_to_fort_core": true,
+      "slope_deg": 13.79,
+      "south_envelope_margin_m": 14.6,
+      "min_envelope_margin_m": 14.6
+    },
+    {
+      "ep": 12,
+      "label": "East Courtyard Reserve",
+      "post_slot": 7,
+      "grid_col_row": [
+        3,
+        1
+      ],
+      "spread_offset_xy_m": [
+        1.8,
+        0.6
+      ],
+      "coords_m": [
+        186.8,
+        179.6,
+        21.64
+      ],
+      "face_index": 1312,
+      "on_aimesh_face_at_height": true,
+      "upward_normal": true,
+      "connected_to_fort_core": true,
+      "slope_deg": 13.79,
+      "south_envelope_margin_m": 14.6,
+      "min_envelope_margin_m": 14.6
+    },
+    {
+      "ep": 12,
+      "label": "East Courtyard Reserve",
+      "post_slot": 8,
+      "grid_col_row": [
+        0,
+        2
+      ],
+      "spread_offset_xy_m": [
+        -1.8,
+        1.8
+      ],
+      "coords_m": [
+        183.2,
+        180.8,
+        20.71
+      ],
+      "face_index": 1312,
+      "on_aimesh_face_at_height": true,
+      "upward_normal": true,
+      "connected_to_fort_core": true,
+      "slope_deg": 13.79,
+      "south_envelope_margin_m": 15.8,
+      "min_envelope_margin_m": 15.8
+    },
+    {
+      "ep": 12,
+      "label": "East Courtyard Reserve",
+      "post_slot": 9,
+      "grid_col_row": [
+        1,
+        2
+      ],
+      "spread_offset_xy_m": [
+        -0.6,
+        1.8
+      ],
+      "coords_m": [
+        184.4,
+        180.8,
+        21.02
+      ],
+      "face_index": 1312,
+      "on_aimesh_face_at_height": true,
+      "upward_normal": true,
+      "connected_to_fort_core": true,
+      "slope_deg": 13.79,
+      "south_envelope_margin_m": 15.8,
+      "min_envelope_margin_m": 15.8
+    },
+    {
+      "ep": 12,
+      "label": "East Courtyard Reserve",
+      "post_slot": 10,
+      "grid_col_row": [
+        2,
+        2
+      ],
+      "spread_offset_xy_m": [
+        0.6,
+        1.8
+      ],
+      "coords_m": [
+        185.6,
+        180.8,
+        21.34
+      ],
+      "face_index": 1312,
+      "on_aimesh_face_at_height": true,
+      "upward_normal": true,
+      "connected_to_fort_core": true,
+      "slope_deg": 13.79,
+      "south_envelope_margin_m": 15.8,
+      "min_envelope_margin_m": 15.8
+    },
+    {
+      "ep": 12,
+      "label": "East Courtyard Reserve",
+      "post_slot": 11,
+      "grid_col_row": [
+        3,
+        2
+      ],
+      "spread_offset_xy_m": [
+        1.8,
+        1.8
+      ],
+      "coords_m": [
+        186.8,
+        180.8,
+        21.66
+      ],
+      "face_index": 1312,
+      "on_aimesh_face_at_height": true,
+      "upward_normal": true,
+      "connected_to_fort_core": true,
+      "slope_deg": 13.79,
+      "south_envelope_margin_m": 15.8,
+      "min_envelope_margin_m": 15.8
+    },
+    {
+      "ep": 13,
+      "label": "East Rampart Reserve",
+      "post_slot": 0,
+      "grid_col_row": [
+        0,
+        0
+      ],
+      "spread_offset_xy_m": [
+        -1.8,
+        -0.6
+      ],
+      "coords_m": [
+        186.2,
+        175.4,
+        21.51
+      ],
+      "face_index": 4093,
+      "on_aimesh_face_at_height": true,
+      "upward_normal": true,
+      "connected_to_fort_core": true,
+      "slope_deg": 16.66,
+      "south_envelope_margin_m": 10.4,
+      "min_envelope_margin_m": 10.4
+    },
+    {
+      "ep": 13,
+      "label": "East Rampart Reserve",
+      "post_slot": 1,
+      "grid_col_row": [
+        1,
+        0
+      ],
+      "spread_offset_xy_m": [
+        -0.6,
+        -0.6
+      ],
+      "coords_m": [
+        187.4,
+        175.4,
+        21.83
+      ],
+      "face_index": 1311,
+      "on_aimesh_face_at_height": true,
+      "upward_normal": true,
+      "connected_to_fort_core": true,
+      "slope_deg": 10.83,
+      "south_envelope_margin_m": 10.4,
+      "min_envelope_margin_m": 10.4
+    },
+    {
+      "ep": 13,
+      "label": "East Rampart Reserve",
+      "post_slot": 2,
+      "grid_col_row": [
+        2,
+        0
+      ],
+      "spread_offset_xy_m": [
+        0.6,
+        -0.6
+      ],
+      "coords_m": [
+        188.6,
+        175.4,
+        22.31
+      ],
+      "face_index": 1354,
+      "on_aimesh_face_at_height": true,
+      "upward_normal": true,
+      "connected_to_fort_core": true,
+      "slope_deg": 2.39,
+      "south_envelope_margin_m": 10.4,
+      "min_envelope_margin_m": 10.4
+    },
+    {
+      "ep": 13,
+      "label": "East Rampart Reserve",
+      "post_slot": 3,
+      "grid_col_row": [
+        3,
+        0
+      ],
+      "spread_offset_xy_m": [
+        1.8,
+        -0.6
+      ],
+      "coords_m": [
+        189.8,
+        175.4,
+        22.31
+      ],
+      "face_index": 1354,
+      "on_aimesh_face_at_height": true,
+      "upward_normal": true,
+      "connected_to_fort_core": true,
+      "slope_deg": 2.39,
+      "south_envelope_margin_m": 10.4,
+      "min_envelope_margin_m": 10.4
+    },
+    {
+      "ep": 13,
+      "label": "East Rampart Reserve",
+      "post_slot": 4,
+      "grid_col_row": [
+        0,
+        1
+      ],
+      "spread_offset_xy_m": [
+        -1.8,
+        0.6
+      ],
+      "coords_m": [
+        186.2,
+        176.6,
+        21.44
+      ],
+      "face_index": 1312,
+      "on_aimesh_face_at_height": true,
+      "upward_normal": true,
+      "connected_to_fort_core": true,
+      "slope_deg": 13.79,
+      "south_envelope_margin_m": 11.6,
+      "min_envelope_margin_m": 11.6
+    },
+    {
+      "ep": 13,
+      "label": "East Rampart Reserve",
+      "post_slot": 5,
+      "grid_col_row": [
+        1,
+        1
+      ],
+      "spread_offset_xy_m": [
+        -0.6,
+        0.6
+      ],
+      "coords_m": [
+        187.4,
+        176.6,
+        21.75
+      ],
+      "face_index": 1312,
+      "on_aimesh_face_at_height": true,
+      "upward_normal": true,
+      "connected_to_fort_core": true,
+      "slope_deg": 13.79,
+      "south_envelope_margin_m": 11.6,
+      "min_envelope_margin_m": 11.6
+    },
+    {
+      "ep": 13,
+      "label": "East Rampart Reserve",
+      "post_slot": 6,
+      "grid_col_row": [
+        2,
+        1
+      ],
+      "spread_offset_xy_m": [
+        0.6,
+        0.6
+      ],
+      "coords_m": [
+        188.6,
+        176.6,
+        21.97
+      ],
+      "face_index": 1355,
+      "on_aimesh_face_at_height": true,
+      "upward_normal": true,
+      "connected_to_fort_core": true,
+      "slope_deg": 5.27,
+      "south_envelope_margin_m": 11.6,
+      "min_envelope_margin_m": 11.6
+    },
+    {
+      "ep": 13,
+      "label": "East Rampart Reserve",
+      "post_slot": 7,
+      "grid_col_row": [
+        3,
+        1
+      ],
+      "spread_offset_xy_m": [
+        1.8,
+        0.6
+      ],
+      "coords_m": [
+        189.8,
+        176.6,
+        22.06
+      ],
+      "face_index": 1355,
+      "on_aimesh_face_at_height": true,
+      "upward_normal": true,
+      "connected_to_fort_core": true,
+      "slope_deg": 5.27,
+      "south_envelope_margin_m": 11.6,
+      "min_envelope_margin_m": 11.6
+    },
+    {
+      "ep": 13,
+      "label": "East Rampart Reserve",
+      "post_slot": 8,
+      "grid_col_row": [
+        0,
+        2
+      ],
+      "spread_offset_xy_m": [
+        -1.8,
+        1.8
+      ],
+      "coords_m": [
+        186.2,
+        177.8,
+        21.45
+      ],
+      "face_index": 1312,
+      "on_aimesh_face_at_height": true,
+      "upward_normal": true,
+      "connected_to_fort_core": true,
+      "slope_deg": 13.79,
+      "south_envelope_margin_m": 12.8,
+      "min_envelope_margin_m": 12.8
+    },
+    {
+      "ep": 13,
+      "label": "East Rampart Reserve",
+      "post_slot": 9,
+      "grid_col_row": [
+        1,
+        2
+      ],
+      "spread_offset_xy_m": [
+        -0.6,
+        1.8
+      ],
+      "coords_m": [
+        187.4,
+        177.8,
+        21.77
+      ],
+      "face_index": 1312,
+      "on_aimesh_face_at_height": true,
+      "upward_normal": true,
+      "connected_to_fort_core": true,
+      "slope_deg": 13.79,
+      "south_envelope_margin_m": 12.8,
+      "min_envelope_margin_m": 12.8
+    },
+    {
+      "ep": 13,
+      "label": "East Rampart Reserve",
+      "post_slot": 10,
+      "grid_col_row": [
+        2,
+        2
+      ],
+      "spread_offset_xy_m": [
+        0.6,
+        1.8
+      ],
+      "coords_m": [
+        188.6,
+        177.8,
+        22.03
+      ],
+      "face_index": 1355,
+      "on_aimesh_face_at_height": true,
+      "upward_normal": true,
+      "connected_to_fort_core": true,
+      "slope_deg": 5.27,
+      "south_envelope_margin_m": 12.8,
+      "min_envelope_margin_m": 12.8
+    },
+    {
+      "ep": 13,
+      "label": "East Rampart Reserve",
+      "post_slot": 11,
+      "grid_col_row": [
+        3,
+        2
+      ],
+      "spread_offset_xy_m": [
+        1.8,
+        1.8
+      ],
+      "coords_m": [
+        189.8,
+        177.8,
+        22.12
+      ],
+      "face_index": 1355,
+      "on_aimesh_face_at_height": true,
+      "upward_normal": true,
+      "connected_to_fort_core": true,
+      "slope_deg": 5.27,
+      "south_envelope_margin_m": 12.8,
+      "min_envelope_margin_m": 12.8
+    },
+    {
+      "ep": 14,
+      "label": "West Bastion Support",
+      "post_slot": 0,
+      "grid_col_row": [
+        0,
+        0
+      ],
+      "spread_offset_xy_m": [
+        -1.8,
+        -0.6
+      ],
+      "coords_m": [
+        156.2,
+        169.4,
+        21.78
+      ],
+      "face_index": 1102,
+      "on_aimesh_face_at_height": true,
+      "upward_normal": true,
+      "connected_to_fort_core": true,
+      "slope_deg": 0.71,
+      "south_envelope_margin_m": 19.4,
+      "min_envelope_margin_m": 15.2
+    },
+    {
+      "ep": 14,
+      "label": "West Bastion Support",
+      "post_slot": 1,
+      "grid_col_row": [
+        1,
+        0
+      ],
+      "spread_offset_xy_m": [
+        -0.6,
+        -0.6
+      ],
+      "coords_m": [
+        157.4,
+        169.4,
+        21.72
+      ],
+      "face_index": 1102,
+      "on_aimesh_face_at_height": true,
+      "upward_normal": true,
+      "connected_to_fort_core": true,
+      "slope_deg": 0.71,
+      "south_envelope_margin_m": 9.4,
+      "min_envelope_margin_m": 9.4
+    },
+    {
+      "ep": 14,
+      "label": "West Bastion Support",
+      "post_slot": 2,
+      "grid_col_row": [
+        2,
+        0
+      ],
+      "spread_offset_xy_m": [
+        0.6,
+        -0.6
+      ],
+      "coords_m": [
+        158.6,
+        169.4,
+        21.04
+      ],
+      "face_index": 1144,
+      "on_aimesh_face_at_height": true,
+      "upward_normal": true,
+      "connected_to_fort_core": true,
+      "slope_deg": 4.93,
+      "south_envelope_margin_m": 9.4,
+      "min_envelope_margin_m": 9.4
+    },
+    {
+      "ep": 14,
+      "label": "West Bastion Support",
+      "post_slot": 3,
+      "grid_col_row": [
+        3,
+        0
+      ],
+      "spread_offset_xy_m": [
+        1.8,
+        -0.6
+      ],
+      "coords_m": [
+        159.8,
+        169.4,
+        21.23
+      ],
+      "face_index": 1144,
+      "on_aimesh_face_at_height": true,
+      "upward_normal": true,
+      "connected_to_fort_core": true,
+      "slope_deg": 4.93,
+      "south_envelope_margin_m": 9.4,
+      "min_envelope_margin_m": 9.4
+    },
+    {
+      "ep": 14,
+      "label": "West Bastion Support",
+      "post_slot": 4,
+      "grid_col_row": [
+        0,
+        1
+      ],
+      "spread_offset_xy_m": [
+        -1.8,
+        0.6
+      ],
+      "coords_m": [
+        156.2,
+        170.6,
+        21.59
+      ],
+      "face_index": 1103,
+      "on_aimesh_face_at_height": true,
+      "upward_normal": true,
+      "connected_to_fort_core": true,
+      "slope_deg": 8.33,
+      "south_envelope_margin_m": 20.6,
+      "min_envelope_margin_m": 15.2
+    },
+    {
+      "ep": 14,
+      "label": "West Bastion Support",
+      "post_slot": 5,
+      "grid_col_row": [
+        1,
+        1
+      ],
+      "spread_offset_xy_m": [
+        -0.6,
+        0.6
+      ],
+      "coords_m": [
+        157.4,
+        170.6,
+        21.65
+      ],
+      "face_index": 1103,
+      "on_aimesh_face_at_height": true,
+      "upward_normal": true,
+      "connected_to_fort_core": true,
+      "slope_deg": 8.33,
+      "south_envelope_margin_m": 10.6,
+      "min_envelope_margin_m": 10.6
+    },
+    {
+      "ep": 14,
+      "label": "West Bastion Support",
+      "post_slot": 6,
+      "grid_col_row": [
+        2,
+        1
+      ],
+      "spread_offset_xy_m": [
+        0.6,
+        0.6
+      ],
+      "coords_m": [
+        158.6,
+        170.6,
+        21.69
+      ],
+      "face_index": 1145,
+      "on_aimesh_face_at_height": true,
+      "upward_normal": true,
+      "connected_to_fort_core": true,
+      "slope_deg": 4.88,
+      "south_envelope_margin_m": 10.6,
+      "min_envelope_margin_m": 10.6
+    },
+    {
+      "ep": 14,
+      "label": "West Bastion Support",
+      "post_slot": 7,
+      "grid_col_row": [
+        3,
+        1
+      ],
+      "spread_offset_xy_m": [
+        1.8,
+        0.6
+      ],
+      "coords_m": [
+        159.8,
+        170.6,
+        21.71
+      ],
+      "face_index": 1145,
+      "on_aimesh_face_at_height": true,
+      "upward_normal": true,
+      "connected_to_fort_core": true,
+      "slope_deg": 4.88,
+      "south_envelope_margin_m": 10.6,
+      "min_envelope_margin_m": 10.6
+    },
+    {
+      "ep": 14,
+      "label": "West Bastion Support",
+      "post_slot": 8,
+      "grid_col_row": [
+        0,
+        2
+      ],
+      "spread_offset_xy_m": [
+        -1.8,
+        1.8
+      ],
+      "coords_m": [
+        156.2,
+        171.8,
+        21.5
+      ],
+      "face_index": 1103,
+      "on_aimesh_face_at_height": true,
+      "upward_normal": true,
+      "connected_to_fort_core": true,
+      "slope_deg": 8.33,
+      "south_envelope_margin_m": 21.8,
+      "min_envelope_margin_m": 15.2
+    },
+    {
+      "ep": 14,
+      "label": "West Bastion Support",
+      "post_slot": 9,
+      "grid_col_row": [
+        1,
+        2
+      ],
+      "spread_offset_xy_m": [
+        -0.6,
+        1.8
+      ],
+      "coords_m": [
+        157.4,
+        171.8,
+        21.56
+      ],
+      "face_index": 1103,
+      "on_aimesh_face_at_height": true,
+      "upward_normal": true,
+      "connected_to_fort_core": true,
+      "slope_deg": 8.33,
+      "south_envelope_margin_m": 11.8,
+      "min_envelope_margin_m": 11.8
+    },
+    {
+      "ep": 14,
+      "label": "West Bastion Support",
+      "post_slot": 10,
+      "grid_col_row": [
+        2,
+        2
+      ],
+      "spread_offset_xy_m": [
+        0.6,
+        1.8
+      ],
+      "coords_m": [
+        158.6,
+        171.8,
+        21.58
+      ],
+      "face_index": 1145,
+      "on_aimesh_face_at_height": true,
+      "upward_normal": true,
+      "connected_to_fort_core": true,
+      "slope_deg": 4.88,
+      "south_envelope_margin_m": 11.8,
+      "min_envelope_margin_m": 11.8
+    },
+    {
+      "ep": 14,
+      "label": "West Bastion Support",
+      "post_slot": 11,
+      "grid_col_row": [
+        3,
+        2
+      ],
+      "spread_offset_xy_m": [
+        1.8,
+        1.8
+      ],
+      "coords_m": [
+        159.8,
+        171.8,
+        21.6
+      ],
+      "face_index": 1145,
+      "on_aimesh_face_at_height": true,
+      "upward_normal": true,
+      "connected_to_fort_core": true,
+      "slope_deg": 4.88,
+      "south_envelope_margin_m": 11.8,
+      "min_envelope_margin_m": 11.8
+    },
+    {
+      "ep": 15,
+      "label": "Upper Courtyard Rear Reserve",
+      "post_slot": 0,
+      "grid_col_row": [
+        0,
+        0
+      ],
+      "spread_offset_xy_m": [
+        -1.8,
+        -0.6
+      ],
+      "coords_m": [
+        174.2,
+        183.4,
+        20.23
+      ],
+      "face_index": 1228,
+      "on_aimesh_face_at_height": true,
+      "upward_normal": true,
+      "connected_to_fort_core": true,
+      "slope_deg": 3.14,
+      "south_envelope_margin_m": 18.56,
+      "min_envelope_margin_m": 18.1
+    },
+    {
+      "ep": 15,
+      "label": "Upper Courtyard Rear Reserve",
+      "post_slot": 1,
+      "grid_col_row": [
+        1,
+        0
+      ],
+      "spread_offset_xy_m": [
+        -0.6,
+        -0.6
+      ],
+      "coords_m": [
+        175.4,
+        183.4,
+        20.23
+      ],
+      "face_index": 1228,
+      "on_aimesh_face_at_height": true,
+      "upward_normal": true,
+      "connected_to_fort_core": true,
+      "slope_deg": 3.14,
+      "south_envelope_margin_m": 17.53,
+      "min_envelope_margin_m": 17.53
+    },
+    {
+      "ep": 15,
+      "label": "Upper Courtyard Rear Reserve",
+      "post_slot": 2,
+      "grid_col_row": [
+        2,
+        0
+      ],
+      "spread_offset_xy_m": [
+        0.6,
+        -0.6
+      ],
+      "coords_m": [
+        176.6,
+        183.4,
+        20.38
+      ],
+      "face_index": 1269,
+      "on_aimesh_face_at_height": true,
+      "upward_normal": true,
+      "connected_to_fort_core": true,
+      "slope_deg": 9.82,
+      "south_envelope_margin_m": 18.4,
+      "min_envelope_margin_m": 18.1
+    },
+    {
+      "ep": 15,
+      "label": "Upper Courtyard Rear Reserve",
+      "post_slot": 3,
+      "grid_col_row": [
+        3,
+        0
+      ],
+      "spread_offset_xy_m": [
+        1.8,
+        -0.6
+      ],
+      "coords_m": [
+        177.8,
+        183.4,
+        20.49
+      ],
+      "face_index": 1269,
+      "on_aimesh_face_at_height": true,
+      "upward_normal": true,
+      "connected_to_fort_core": true,
+      "slope_deg": 9.82,
+      "south_envelope_margin_m": 18.4,
+      "min_envelope_margin_m": 18.1
+    },
+    {
+      "ep": 15,
+      "label": "Upper Courtyard Rear Reserve",
+      "post_slot": 4,
+      "grid_col_row": [
+        0,
+        1
+      ],
+      "spread_offset_xy_m": [
+        -1.8,
+        0.6
+      ],
+      "coords_m": [
+        174.2,
+        184.6,
+        20.33
+      ],
+      "face_index": 1228,
+      "on_aimesh_face_at_height": true,
+      "upward_normal": true,
+      "connected_to_fort_core": true,
+      "slope_deg": 3.14,
+      "south_envelope_margin_m": 19.75,
+      "min_envelope_margin_m": 16.9
+    },
+    {
+      "ep": 15,
+      "label": "Upper Courtyard Rear Reserve",
+      "post_slot": 5,
+      "grid_col_row": [
+        1,
+        1
+      ],
+      "spread_offset_xy_m": [
+        -0.6,
+        0.6
+      ],
+      "coords_m": [
+        175.4,
+        184.6,
+        20.32
+      ],
+      "face_index": 1228,
+      "on_aimesh_face_at_height": true,
+      "upward_normal": true,
+      "connected_to_fort_core": true,
+      "slope_deg": 3.14,
+      "south_envelope_margin_m": 18.73,
+      "min_envelope_margin_m": 16.9
+    },
+    {
+      "ep": 15,
+      "label": "Upper Courtyard Rear Reserve",
+      "post_slot": 6,
+      "grid_col_row": [
+        2,
+        1
+      ],
+      "spread_offset_xy_m": [
+        0.6,
+        0.6
+      ],
+      "coords_m": [
+        176.6,
+        184.6,
+        20.56
+      ],
+      "face_index": 1269,
+      "on_aimesh_face_at_height": true,
+      "upward_normal": true,
+      "connected_to_fort_core": true,
+      "slope_deg": 9.82,
+      "south_envelope_margin_m": 19.6,
+      "min_envelope_margin_m": 16.9
+    },
+    {
+      "ep": 15,
+      "label": "Upper Courtyard Rear Reserve",
+      "post_slot": 7,
+      "grid_col_row": [
+        3,
+        1
+      ],
+      "spread_offset_xy_m": [
+        1.8,
+        0.6
+      ],
+      "coords_m": [
+        177.8,
+        184.6,
+        20.67
+      ],
+      "face_index": 1269,
+      "on_aimesh_face_at_height": true,
+      "upward_normal": true,
+      "connected_to_fort_core": true,
+      "slope_deg": 9.82,
+      "south_envelope_margin_m": 19.6,
+      "min_envelope_margin_m": 16.9
+    },
+    {
+      "ep": 15,
+      "label": "Upper Courtyard Rear Reserve",
+      "post_slot": 8,
+      "grid_col_row": [
+        0,
+        2
+      ],
+      "spread_offset_xy_m": [
+        -1.8,
+        1.8
+      ],
+      "coords_m": [
+        174.2,
+        185.8,
+        20.42
+      ],
+      "face_index": 1228,
+      "on_aimesh_face_at_height": true,
+      "upward_normal": true,
+      "connected_to_fort_core": true,
+      "slope_deg": 3.14,
+      "south_envelope_margin_m": 20.96,
+      "min_envelope_margin_m": 15.7
+    },
+    {
+      "ep": 15,
+      "label": "Upper Courtyard Rear Reserve",
+      "post_slot": 9,
+      "grid_col_row": [
+        1,
+        2
+      ],
+      "spread_offset_xy_m": [
+        -0.6,
+        1.8
+      ],
+      "coords_m": [
+        175.4,
+        185.8,
+        20.41
+      ],
+      "face_index": 1228,
+      "on_aimesh_face_at_height": true,
+      "upward_normal": true,
+      "connected_to_fort_core": true,
+      "slope_deg": 3.14,
+      "south_envelope_margin_m": 19.94,
+      "min_envelope_margin_m": 15.7
+    },
+    {
+      "ep": 15,
+      "label": "Upper Courtyard Rear Reserve",
+      "post_slot": 10,
+      "grid_col_row": [
+        2,
+        2
+      ],
+      "spread_offset_xy_m": [
+        0.6,
+        1.8
+      ],
+      "coords_m": [
+        176.6,
+        185.8,
+        20.74
+      ],
+      "face_index": 1269,
+      "on_aimesh_face_at_height": true,
+      "upward_normal": true,
+      "connected_to_fort_core": true,
+      "slope_deg": 9.82,
+      "south_envelope_margin_m": 20.8,
+      "min_envelope_margin_m": 15.7
+    },
+    {
+      "ep": 15,
+      "label": "Upper Courtyard Rear Reserve",
+      "post_slot": 11,
+      "grid_col_row": [
+        3,
+        2
+      ],
+      "spread_offset_xy_m": [
+        1.8,
+        1.8
+      ],
+      "coords_m": [
+        177.8,
+        185.8,
+        20.86
+      ],
+      "face_index": 1269,
+      "on_aimesh_face_at_height": true,
+      "upward_normal": true,
+      "connected_to_fort_core": true,
+      "slope_deg": 9.82,
+      "south_envelope_margin_m": 20.8,
+      "min_envelope_margin_m": 15.7
     }
   ]
 }
