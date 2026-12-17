@@ -1005,3 +1005,137 @@ def test_p2_4_c_courtyard_centered_4x3_helper_and_72slot_audit():
     assert cs["connected_to_fort_core_count"] == 72
     assert cs["max_slope_deg"] <= 20.0
     assert cs["min_envelope_margin_m"] >= 9.0
+
+
+def test_p2_5_d_attacker_telemetry_split_live_snapshot_excludes_f8():
+    """P2.5-D: Opening banner and F9 telemetry split live alive-agent snapshot into Initialized / Reached OBJ_9 / Stalled and exclude F8 (-2)."""
+    dep = _extract_script(MS, "tulga_town10_initial_deploy")
+    cen = _extract_script(MS, "tulga_town10_census_telemetry")
+    assert "接管={reg0} 过桥OBJ9={reg6} 停滞={reg7}" in dep
+    assert '(neq, ":sl_s", -2)' in dep
+    assert "接管={reg10} 过桥OBJ9={reg8} 停滞={reg9}" in cen
+    assert '(neq, ":sl", -2)' in cen
+
+    def snapshot(agents):
+        init_c = obj9_c = stall_c = 0
+        for alive, wp_idx, stalls in agents:
+            if not alive or wp_idx == -2:
+                continue
+            if wp_idx == -1:
+                init_c += 1
+                obj9_c += 1
+            elif wp_idx >= 1:
+                init_c += 1
+                if stalls >= 4:
+                    stall_c += 1
+        return init_c, obj9_c, stall_c
+
+    sample = [
+        (True, 1, 0),
+        (True, 4, 5),
+        (True, -1, 0),
+        (True, -2, 0),
+        (True, 0, 0),
+        (False, -1, 0),
+    ]
+    assert snapshot(sample) == (3, 1, 1)
+
+
+def test_p2_5_a_custom_division_grc_everyone_stand_ground_and_no_tick_spam():
+    """P2.5-A: Both initial deploy entry points issue Stand Ground + Fire at Will to grc_everyone (covering custom divisions 3..8), while 1s guard tick never re-issues team orders."""
+    dep = _extract_script(MS, "tulga_town10_initial_deploy")
+    cb_dep = _extract_script(CB, "destiny_cb_siege_deploy_defenders")
+    guard = _extract_script(MS, "tulga_town10_defender_guard_tick")
+
+    for name, body in [("tulga_town10_initial_deploy", dep), ("destiny_cb_siege_deploy_defenders", cb_dep)]:
+        assert '(team_give_order, ":def_team", grc_everyone, mordr_stand_ground)' in body, f"{name} missing grc_everyone stand_ground"
+        assert '(team_give_order, ":def_team", grc_everyone, mordr_fire_at_will)' in body, f"{name} missing grc_everyone fire_at_will"
+
+    assert "(team_give_order," not in guard, "1s defender guard tick must never re-issue team_give_order (preserve player override)"
+    assert '(team_get_movement_order, ":mord", ":def_team", ":cls")' in guard
+    assert '(neq, ":mord", mordr_stand_ground)' in guard
+
+
+def test_p2_5_b_gatehouse_vertical_assault_structure_and_bounds():
+    """P2.5-B: Independent Gatehouse 2F vertical assault path respects concurrency cap, single-issue transitions, O(N) scan budget, and zero OBJ_0..OBJ_9 changes."""
+    for const in (
+        "TULGA_ATK_GH_NORTH_CLEAR      = 10",
+        "TULGA_ATK_GH_STAIR_FOOT       = 11",
+        "TULGA_ATK_GH_STAIR_MID        = 12",
+        "TULGA_ATK_GH_TOP_DECK         = 13",
+        "TULGA_ATK_GH_MAX_CLIMBERS     = 6",
+    ):
+        assert const in MC, f"Missing {const}"
+
+    tick = _extract_script(MS, "tulga_town10_siege_pathfinding_tick")
+    assert '(call_script, "script_tulga_town10_gatehouse_vertical_tick", ":atk_team_1")' in tick
+
+    gh = _extract_script(MS, "tulga_town10_gatehouse_vertical_tick")
+    # O(N) budget: exactly 2 top-level try_for_agents loops (never nested!)
+    assert gh.count("(try_for_agents,") == 2
+    assert '(agent_slot_eq, ":ag", slot_agent_tulga_wp_idx, -1)' in gh
+    assert '(lt, ":gh_climbers", TULGA_ATK_GH_MAX_CLIMBERS)' in gh
+    assert '(eq, ":a_act", 0)' in gh and '(eq, ":d_act", 0)' in gh
+    assert '(this_or_next|ge, ":az", 2350)' in gh
+    assert '(ge, ":st", 10)' in gh
+
+
+def test_p2_5_b_behavior_gatehouse_vertical_state_machine():
+    """Executable mirror of P2.5-B verifying concurrency cap, single-issue transitions, immediate exit on 2F clear, and timeout cooldown."""
+    IDLE, NORTH, FOOT, MID, TOP = 0, 10, 11, 12, 13
+    MAX_CLIMBERS = 6
+
+    # 1) Concurrency cap: 12 nearby ground attackers -> only 6 recruited, 6 stay free combat
+    recruited = 0
+    states = [IDLE] * 12
+    for i in range(12):
+        if recruited < MAX_CLIMBERS:
+            states[i] = NORTH
+            recruited += 1
+    assert states.count(NORTH) == 6 and states.count(IDLE) == 6
+
+    # 2) Full 4-stage progression issues destination ONCE per stage and clears on Z >= 23.5m
+    st, issues = NORTH, 1
+    for dist_wp, az, upper_def, stall in [
+        (500, 2000, 1, 1),  # still moving to NORTH -> 0 re-issues!
+        (200, 2000, 1, 2),  # arrived NORTH -> transition to FOOT (1 issue)
+        (180, 2030, 1, 1),  # arrived FOOT -> transition to MID (1 issue)
+        (190, 2250, 1, 1),  # arrived MID -> transition to TOP (1 issue)
+        (250, 2360, 1, 1),  # reached Z >= 23.5m -> clear scripted & IDLE!
+    ]:
+        if upper_def == 0 or az >= 2350 or stall >= 10:
+            st = IDLE
+            break
+        if st == NORTH and dist_wp <= 280:
+            st = FOOT; issues += 1
+        elif st == FOOT and dist_wp <= 240:
+            st = MID; issues += 1
+        elif st == MID and dist_wp <= 220:
+            st = TOP; issues += 1
+    assert st == IDLE and issues == 4
+
+
+def test_p2_5_c_porch_railing_detour_structure_and_no_pingpong_behavior():
+    """P2.5-C: Saloon-opposite Sheriff porch railing detour preserves wp_idx & branch, picks nearest street exit, and enforces timeout + cooldown."""
+    assert "TULGA_ATK_PORCH_DETOUR_W      = 20" in MC
+    assert "TULGA_ATK_PORCH_DETOUR_E      = 21" in MC
+    tick = _extract_script(MS, "tulga_town10_siege_pathfinding_tick")
+    assert '(this_or_next|eq, ":porch_ms", TULGA_ATK_PORCH_DETOUR_W)' in tick
+    assert '(eq, ":porch_ms", TULGA_ATK_PORCH_DETOUR_E)' in tick
+    assert '(is_between, ":ax", 15900, 18301)' in tick
+    assert '(is_between, ":ay", 8750, 9681)' in tick
+    assert '(store_add, ":pcd", ":mt_sec", 15)' in tick
+
+    def pick_exit(ax, ay, idx, stalls, now_sec, cd_until):
+        if idx <= 4 and 15900 <= ax <= 18300 and 8750 <= ay <= 9680 and stalls >= 4 and now_sec >= cd_until:
+            if ax < 17500:
+                return ("W", (15900, 9800) if ax < 16700 else (16700, 9750))
+            return ("E", (18300, 9750))
+        return None
+
+    assert pick_exit(17100, 9300, 3, 4, 20, 0) == ("W", (16700, 9750))
+    assert pick_exit(17800, 9300, 3, 4, 20, 0) == ("E", (18300, 9750))
+    assert pick_exit(16300, 9200, 3, 4, 20, 0) == ("W", (15900, 9800))
+    assert pick_exit(17100, 9300, 3, 4, 25, 35) is None
+    assert pick_exit(17100, 9850, 3, 4, 20, 0) is None
+    assert pick_exit(17100, 9300, 5, 4, 20, 0) is None

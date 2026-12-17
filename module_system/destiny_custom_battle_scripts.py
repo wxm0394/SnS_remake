@@ -1538,10 +1538,9 @@ DESTINY_CUSTOM_BATTLE_SCRIPTS = [
       # Goldrush / Tulga Fortress (Map #18), Isengard Underground (Map #20) & Curaw Gulag Fortress (Map #21):
       # multi-node standing garrison (EP 10..15) + elevated/rampart archers (EP 40..47)
       # Do NOT pull infantry/cavalry to a single pos10; pin every defender to their own spawned node!
-      (team_give_order, ":def_team", grc_infantry, mordr_stand_ground),
-      (team_give_order, ":def_team", grc_cavalry, mordr_stand_ground),
-      (team_give_order, ":def_team", grc_archers, mordr_stand_ground),
-      (team_give_order, ":def_team", grc_archers, mordr_fire_at_will),
+      # P2.5-A: 覆盖自定义编组 3..8，避免部署后原生 AI 自行离岗
+      (team_give_order, ":def_team", grc_everyone, mordr_stand_ground),
+      (team_give_order, ":def_team", grc_everyone, mordr_fire_at_will),
     (else_try),
       (team_give_order, ":def_team", grc_infantry, mordr_hold),
       (team_give_order, ":def_team", grc_infantry, mordr_stand_closer),

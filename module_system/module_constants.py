@@ -1942,6 +1942,15 @@ slot_agent_tulga_move_state   = 108  # P2.3.1 Garrison move state: 0=IDLE (Stand
 TULGA_MOVE_IDLE               = 0
 TULGA_MOVE_INTERCEPT          = 1
 TULGA_MOVE_RETURNING          = 2
+# P2.5-B: Independent Gatehouse vertical assault states on attacker slot_agent_tulga_move_state (defenders only use 0..2)
+TULGA_ATK_GH_NORTH_CLEAR      = 10   # Route around open North courtyard (179.0, 178.5) to avoid West/Tunnel wall-hug
+TULGA_ATK_GH_STAIR_FOOT       = 11   # East-North stair entrance (181.5, 176.2, AI-Mesh ground)
+TULGA_ATK_GH_STAIR_MID        = 12   # Mid-stair 3D waypoint along spr_earth_stairs_a (182.1, 174.1, Z=22.40)
+TULGA_ATK_GH_TOP_DECK         = 13   # Gatehouse 2F upper landing (182.3, 172.3, Z=24.20) -> clear scripted on arrival
+TULGA_ATK_GH_MAX_CLIMBERS     = 6    # Concurrency cap so East staircase never jams
+# P2.5-C: Saloon-opposite Sheriff porch railing targeted detour states (preserves wp_idx & branch, no ping-pong)
+TULGA_ATK_PORCH_DETOUR_W      = 20   # Locked West porch exit -> street (167.0, 97.5) or (159.0, 98.0)
+TULGA_ATK_PORCH_DETOUR_E      = 21   # Locked East porch exit -> street (183.0, 97.5)
 TULGA_ZONE_BRIDGE_NODE        = 11   # Dedicated threat node index (replaces unused EP45 slot) for TULGA_POST_BRIDGE_BLOCK
 TULGA_POST_BRIDGE_BLOCK       = 1
 TULGA_POST_RANGED_TOWER       = 2
