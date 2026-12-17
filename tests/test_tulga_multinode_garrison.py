@@ -1139,3 +1139,67 @@ def test_p2_5_c_porch_railing_detour_structure_and_no_pingpong_behavior():
     assert pick_exit(17100, 9300, 3, 4, 25, 35) is None
     assert pick_exit(17100, 9850, 3, 4, 20, 0) is None
     assert pick_exit(17100, 9300, 5, 4, 20, 0) is None
+
+
+def test_p2_5_1_gatehouse_defender_isolation_floor_arrival_and_detour_telemetry():
+    """P2.5.1: Verify (1) Gatehouse Pass 1 never misidentifies attacker player/IDLE as 2F defender,
+    (2) TOP_DECK requires actual elevation Z >= 23.5m (blocks Z=22.14m/23.0m premature release),
+    (3) F9 Stalled telemetry excludes active porch detour states (20/21).
+    """
+    gh = _extract_script(MS, "tulga_town10_gatehouse_vertical_tick")
+    assert '(neq, ":tm", ":atk_team_1")' in gh
+    assert '(neq, ":tm", "$attacker_team_2")' in gh
+    assert '(teams_are_enemies, ":tm", ":atk_team_1")' in gh
+    # TOP_DECK block must explicitly enforce (ge, ":az", 2350)
+    i_top = gh.index('(eq, ":ms", TULGA_ATK_GH_TOP_DECK)')
+    top_blk = gh[i_top:i_top + 400]
+    assert '(ge, ":az", 2350)' in top_blk
+
+    cen = _extract_script(MS, "tulga_town10_census_telemetry")
+    assert '(neq, ":ms_c", TULGA_ATK_PORCH_DETOUR_W)' in cen
+    assert '(neq, ":ms_c", TULGA_ATK_PORCH_DETOUR_E)' in cen
+    assert "全活兵={reg1}" in cen
+
+    # 1) Gatehouse misidentification behavioral matrix (5 scenarios)
+    def detect_upper_def_and_climbers(agents):
+        upper_def = 0
+        climbers = 0
+        for team, is_player, ms, x, y, z in agents:
+            if team in ("atk1", "atk2"):
+                if not is_player and 10 <= ms <= 13:
+                    climbers += 1
+            elif team == "def":
+                if 17200 <= x <= 18500 and 16700 <= y <= 17900 and z >= 2300:
+                    upper_def = 1
+        return upper_def, climbers
+
+    # 2F has hostile defender + ground attackers -> upper_def=1
+    assert detect_upper_def_and_climbers([("def", False, 0, 17800, 17200, 2450), ("atk1", False, 0, 17000, 17500, 2050)]) == (1, 0)
+    # 2F only has attackers (defenders cleared) -> upper_def=0
+    assert detect_upper_def_and_climbers([("atk1", False, 0, 17800, 17200, 2450), ("atk2", False, 13, 18200, 17250, 2420)]) == (0, 1)
+    # Attacker player standing on 2F -> NOT counted as defender
+    assert detect_upper_def_and_climbers([("atk1", True, 0, 17800, 17200, 2460)]) == (0, 0)
+    # Attacker AI reached 2F and reset to IDLE -> NOT counted as defender
+    assert detect_upper_def_and_climbers([("atk1", False, 0, 18200, 17250, 2420)]) == (0, 0)
+    # 6 attackers already climbing -> climbers == 6 (cap blocks 7th)
+    six = [("def", False, 0, 17800, 17200, 2450)] + [("atk1", False, 11, 18150, 17600, 2030)] * 6
+    assert detect_upper_def_and_climbers(six) == (1, 6)
+
+    # 2) Floor arrival behavioral matrix (4 scenarios)
+    import math
+    def can_release_top_deck(ax, ay, az, upper_def):
+        if upper_def == 0 or az >= 2350:
+            return True
+        dist_3d = math.sqrt((ax - 18230) ** 2 + (ay - 17230) ** 2 + (az - 2420) ** 2)
+        return az >= 2350 and dist_3d <= 220
+
+    assert can_release_top_deck(18210, 17240, 2214, 1) is False, "Ground AI-Mesh edge Z=22.14m (dist=2.07m) must NOT release!"
+    assert can_release_top_deck(18220, 17235, 2300, 1) is False, "Mid-climb Z=23.0m must NOT release!"
+    assert can_release_top_deck(18225, 17235, 2350, 1) is True,  "Actual 2F Z>=23.5m allows release"
+    assert can_release_top_deck(18210, 17240, 2214, 0) is True,  "2F defenders cleared immediately releases"
+
+    # 3) Telemetry detour exclusion test
+    def count_stalled(agents):
+        return sum(1 for wp_idx, ms, st in agents if wp_idx >= 1 and ms not in (20, 21) and st >= 4)
+
+    assert count_stalled([(3, 20, 7), (4, 21, 6), (3, 0, 5)]) == 1
