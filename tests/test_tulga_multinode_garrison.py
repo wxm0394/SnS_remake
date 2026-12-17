@@ -1039,3 +1039,18 @@ def test_p2_5_d_attacker_telemetry_split_live_snapshot_excludes_f8():
         (False, -1, 0),
     ]
     assert snapshot(sample) == (3, 1, 1)
+
+
+def test_p2_5_a_custom_division_grc_everyone_stand_ground_and_no_tick_spam():
+    """P2.5-A: Both initial deploy entry points issue Stand Ground + Fire at Will to grc_everyone (covering custom divisions 3..8), while 1s guard tick never re-issues team orders."""
+    dep = _extract_script(MS, "tulga_town10_initial_deploy")
+    cb_dep = _extract_script(CB, "destiny_cb_siege_deploy_defenders")
+    guard = _extract_script(MS, "tulga_town10_defender_guard_tick")
+
+    for name, body in [("tulga_town10_initial_deploy", dep), ("destiny_cb_siege_deploy_defenders", cb_dep)]:
+        assert '(team_give_order, ":def_team", grc_everyone, mordr_stand_ground)' in body, f"{name} missing grc_everyone stand_ground"
+        assert '(team_give_order, ":def_team", grc_everyone, mordr_fire_at_will)' in body, f"{name} missing grc_everyone fire_at_will"
+
+    assert "(team_give_order," not in guard, "1s defender guard tick must never re-issue team_give_order (preserve player override)"
+    assert '(team_get_movement_order, ":mord", ":def_team", ":cls")' in guard
+    assert '(neq, ":mord", mordr_stand_ground)' in guard

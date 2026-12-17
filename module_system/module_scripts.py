@@ -53553,10 +53553,9 @@ scripts = [
          (assign, ":def_team", 0),
        (try_end),
        (set_show_messages, 0),
-       (team_give_order, ":def_team", grc_infantry, mordr_stand_ground),
-       (team_give_order, ":def_team", grc_cavalry, mordr_stand_ground),
-       (team_give_order, ":def_team", grc_archers, mordr_stand_ground),
-       (team_give_order, ":def_team", grc_archers, mordr_fire_at_will),
+       # P2.5-A: 统一对 grc_everyone (含自定义编组 3..8) 下发 Stand Ground + Fire at Will，且绝不在 1s Tick 重复覆盖玩家指挥
+       (team_give_order, ":def_team", grc_everyone, mordr_stand_ground),
+       (team_give_order, ":def_team", grc_everyone, mordr_fire_at_will),
        (set_show_messages, 1),
 
        # P2.5-D: 开局横幅改为实时存活攻方快照（区分已接管路线 / 已过桥 OBJ_9 / 当前停滞，排除 F8=-2）
