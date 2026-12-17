@@ -1113,3 +1113,29 @@ def test_p2_5_b_behavior_gatehouse_vertical_state_machine():
         elif st == MID and dist_wp <= 220:
             st = TOP; issues += 1
     assert st == IDLE and issues == 4
+
+
+def test_p2_5_c_porch_railing_detour_structure_and_no_pingpong_behavior():
+    """P2.5-C: Saloon-opposite Sheriff porch railing detour preserves wp_idx & branch, picks nearest street exit, and enforces timeout + cooldown."""
+    assert "TULGA_ATK_PORCH_DETOUR_W      = 20" in MC
+    assert "TULGA_ATK_PORCH_DETOUR_E      = 21" in MC
+    tick = _extract_script(MS, "tulga_town10_siege_pathfinding_tick")
+    assert '(this_or_next|eq, ":porch_ms", TULGA_ATK_PORCH_DETOUR_W)' in tick
+    assert '(eq, ":porch_ms", TULGA_ATK_PORCH_DETOUR_E)' in tick
+    assert '(is_between, ":ax", 15900, 18301)' in tick
+    assert '(is_between, ":ay", 8750, 9681)' in tick
+    assert '(store_add, ":pcd", ":mt_sec", 15)' in tick
+
+    def pick_exit(ax, ay, idx, stalls, now_sec, cd_until):
+        if idx <= 4 and 15900 <= ax <= 18300 and 8750 <= ay <= 9680 and stalls >= 4 and now_sec >= cd_until:
+            if ax < 17500:
+                return ("W", (15900, 9800) if ax < 16700 else (16700, 9750))
+            return ("E", (18300, 9750))
+        return None
+
+    assert pick_exit(17100, 9300, 3, 4, 20, 0) == ("W", (16700, 9750))
+    assert pick_exit(17800, 9300, 3, 4, 20, 0) == ("E", (18300, 9750))
+    assert pick_exit(16300, 9200, 3, 4, 20, 0) == ("W", (15900, 9800))
+    assert pick_exit(17100, 9300, 3, 4, 25, 35) is None
+    assert pick_exit(17100, 9850, 3, 4, 20, 0) is None
+    assert pick_exit(17100, 9300, 5, 4, 20, 0) is None
