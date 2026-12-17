@@ -1076,7 +1076,7 @@ def test_p2_5_b_gatehouse_vertical_assault_structure_and_bounds():
     assert '(agent_slot_eq, ":ag", slot_agent_tulga_wp_idx, -1)' in gh
     assert '(lt, ":gh_climbers", TULGA_ATK_GH_MAX_CLIMBERS)' in gh
     assert '(eq, ":a_act", 0)' in gh and '(eq, ":d_act", 0)' in gh
-    assert '(this_or_next|ge, ":az", 2350)' in gh
+    assert '(ge, ":az", 2350)' in gh and '(this_or_next|ge, ":az", 2350)' not in gh
     assert '(ge, ":st", 10)' in gh
 
 
@@ -1185,17 +1185,19 @@ def test_p2_5_1_gatehouse_defender_isolation_floor_arrival_and_detour_telemetry(
     six = [("def", False, 0, 17800, 17200, 2450)] + [("atk1", False, 11, 18150, 17600, 2030)] * 6
     assert detect_upper_def_and_climbers(six) == (1, 6)
 
-    # 2) Floor arrival behavioral matrix (4 scenarios)
+    # 2) Floor arrival behavioral matrix (5 scenarios: generic exit excludes az, TOP_DECK requires BOTH Z>=23.5m AND platform proximity <=2.2m)
+    assert '(this_or_next|ge, ":az", 2350)' not in gh, "Generic exit must NOT short-circuit TOP_DECK platform proximity check"
     import math
     def can_release_top_deck(ax, ay, az, upper_def):
-        if upper_def == 0 or az >= 2350:
+        if upper_def == 0:
             return True
         dist_3d = math.sqrt((ax - 18230) ** 2 + (ay - 17230) ** 2 + (az - 2420) ** 2)
         return az >= 2350 and dist_3d <= 220
 
     assert can_release_top_deck(18210, 17240, 2214, 1) is False, "Ground AI-Mesh edge Z=22.14m (dist=2.07m) must NOT release!"
     assert can_release_top_deck(18220, 17235, 2300, 1) is False, "Mid-climb Z=23.0m must NOT release!"
-    assert can_release_top_deck(18225, 17235, 2350, 1) is True,  "Actual 2F Z>=23.5m allows release"
+    assert can_release_top_deck(18225, 17235, 2350, 1) is True,  "Actual 2F Z>=23.5m near platform allows release"
+    assert can_release_top_deck(17600, 17800, 2350, 1) is False, "Z>=23.5m far outside platform XY must NOT release!"
     assert can_release_top_deck(18210, 17240, 2214, 0) is True,  "2F defenders cleared immediately releases"
 
     # 3) Telemetry detour exclusion test

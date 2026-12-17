@@ -54098,9 +54098,8 @@ scripts = [
            (agent_set_slot, ":ag", slot_agent_tulga_stall_ticks, ":st"),
 
            (try_begin),
-             # 退出条件：二层守军已清空 OR 已登顶 (Z>=23.5m) OR 溃逃 OR 单阶段超时 (>=10s)
+             # P2.5.2 通用退出条件：仅二层守军已清空 OR 溃逃 OR 单阶段超时 (>=10s)；成功登顶交由 TOP_DECK 专属 (Z>=23.5m 且近平台) 判定
              (this_or_next|eq, ":gh_upper_def", 0),
-             (this_or_next|ge, ":az", 2350),
              (this_or_next|agent_is_routed, ":ag"),
              (ge, ":st", 10),
              (agent_clear_scripted_mode, ":ag"),
