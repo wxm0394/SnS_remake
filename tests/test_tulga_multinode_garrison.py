@@ -10,6 +10,7 @@ MS = (REPO / "module_system" / "module_scripts.py").read_text(encoding="utf-8")
 CB = (REPO / "module_system" / "destiny_custom_battle_scripts.py").read_text(encoding="utf-8")
 SC = (REPO / "module_system" / "core" / "shared_constants.py").read_text(encoding="utf-8")
 MC = (REPO / "module_system" / "module_constants.py").read_text(encoding="utf-8")
+MT = (REPO / "module_system" / "module_mission_templates.py").read_text(encoding="utf-8")
 
 
 def _extract_script(src: str, name: str) -> str:
@@ -457,14 +458,19 @@ def test_p2_1_wall_archers_preserve_elevated_ep_z_no_ground_snap():
     assert '(call_script, "script_tulga_town10_get_wall_segment_pos", ":node_ep", -1)' in guard
 
 
-def test_p2_1_bridgehead_strictly_infantry_only():
+def test_p2_4_b_bridgehead_dismounted_non_ranged_eligibility_and_diag():
+    """P2.4-B: Cross-faction bridgehead eligibility uses combat state (non-ranged + dismounted horse < 0) across Pass A, Pass B, and Pass 2."""
     dep = _extract_script(MS, "tulga_town10_initial_deploy")
-    assert '(eq, ":wm_cls", grc_infantry)' in dep
-    assert '(val_add, ":tot_def_infantry", 1)' in dep
-    i0 = dep.index("# Layer 1 (P2.3-D): 严格仅步兵")
-    i1 = dep.index("# Layer 5 (P2.3-E): 内院机动预备队", i0)
+    guard = _extract_script(MS, "tulga_town10_defender_guard_tick")
+    assert '(val_add, ":tot_def_bridge_elig", 1)' in dep
+    assert '(lt, ":wm_horse", 0)' in dep
+    assert "[图尔加守军兵种实测]" in dep
+    i0 = dep.index("# Layer 1 (P2.4-B): 跨阵营下马近战守军")
+    i1 = dep.index("# Layer 5 (P2.4-C): 内院机动预备队", i0)
     bridge_block = dep[i0:i1]
-    assert '(eq, ":cls", grc_infantry)' in bridge_block, "Bridgehead 2-rank block must strictly require grc_infantry"
+    assert '(lt, ":d_horse", 0)' in bridge_block
+    assert '(agent_get_horse, ":r_horse", ":def_ag")' in guard
+    assert '(lt, ":r_horse", 0)' in guard
 
 
 def test_p2_p3_telemetry_reports_five_tier_posts_and_belfry_zero():
@@ -732,18 +738,22 @@ def test_p2_2_2_behavior_same_tick_batch_serial_uniqueness_and_o_n_scan_budget()
     assert res10[3:] == [("CY", 14, i) for i in range(7)]
 
 
-def test_p2_3_a_obj9_free_combat_handoff_class_aware():
-    """P2.3-A: Attackers hand off to free native AI immediately after OBJ_9 (idx > 15) without forcing grc_archers into melee."""
+def test_p2_4_a_obj9_free_combat_and_do_not_stall_guard():
+    """P2.4-A: Clear always_attack_in_melee for all classes at OBJ_9 handoff and restrict common_siege_attacker_do_not_stall to non-Tulga sieges (eq 0)."""
     tick = _extract_script(MS, "tulga_town10_siege_pathfinding_tick")
     assert '(gt, ":idx", 15)' in tick, "Must hand off to free combat after OBJ_9 (idx 15), not OBJ_10 (idx 16)"
     assert '(gt, ":idx", 16)' not in tick
     i0 = tick.index('(gt, ":idx", 15)')
-    handoff = tick[i0:i0 + 650]
+    handoff = tick[i0:i0 + 450]
     assert '(agent_clear_scripted_mode, ":agent_no")' in handoff
-    assert '(agent_get_class, ":atk_cls", ":agent_no")' in handoff
-    assert '(neq, ":atk_cls", grc_archers)' in handoff
-    assert '(agent_ai_set_always_attack_in_melee, ":agent_no", 1)' in handoff
     assert '(agent_ai_set_always_attack_in_melee, ":agent_no", 0)' in handoff
+    assert '(agent_ai_set_always_attack_in_melee, ":agent_no", 1)' not in handoff
+
+    m = re.search(r"common_siege_attacker_do_not_stall\s*=\s*\((.*?)\n\s*\]\)", MT, re.S)
+    assert m, "common_siege_attacker_do_not_stall trigger not found in module_mission_templates.py"
+    dns_body = m.group(1)
+    assert '(eq, ":tulga_obj", 0)' in dns_body, "Must only force always_attack_in_melee on non-Tulga sieges (tulga_obj == 0)"
+    assert '(le, ":tulga_obj", 0)' not in dns_body, "le 0 erroneously forces OBJ_9 (-1) Tulga attackers into wall-hugging melee"
 
 
 def test_p2_3_b_area_garrison_stand_ground_zone_leash_no_point_lock():
@@ -783,7 +793,7 @@ def test_p2_3_e_behavior_initial_deploy_hard_caps_zero_slot_wrap():
     dep = _extract_script(MS, "tulga_town10_initial_deploy")
     assert '(lt, ":wall_assigned", 25)' in dep
     assert '(lt, ":cy_assigned", 72)' in dep
-    assert '(val_mul, ":cx_off", 120)' in dep
+    assert '(call_script, "script_tulga_town10_get_courtyard_slot_pos", ":cy_ep", ":cy_slot")' in dep
 
     def simulate_initial_deploy(n_infantry: int, n_cavalry: int, n_ranged: int):
         wm = min(3, n_ranged)
@@ -958,3 +968,40 @@ def test_p2_3_1_behavior_garrison_state_machine_recovery():
     st, sc, dst = INTERCEPT, 1, "TARGET"
     st, sc, dst, s6, c6 = step(st, sc, dst, branch=0, tgt_alive=False, d_tgt=0, zone_d=700)
     assert (st, sc, dst, s6, c6) == (IDLE, 0, None, 0, 1)
+
+
+def test_p2_4_b_behavior_cross_faction_dismounted_bridgehead_eligibility():
+    """Executable mirror of P2.4-B verifying non-Inquisition factions with dismounted cavalry/custom-class melee populate the bridgehead."""
+    def count_bridge_quota(agents):
+        elig = sum(1 for cls, horse in agents if cls != "archer" and horse < 0)
+        return min(elig, min(16, max(4, (elig * 35) // 100))) if elig > 0 else 0
+
+    # Non-Inquisition faction (e.g. heavy dragoons/custom class 4 dismounted in siege, 0 grc_infantry!)
+    non_inq_defenders = [("archer", -1)] * 36 + [("cavalry", -1)] * 34 + [("custom_4", -1)] * 30
+    assert count_bridge_quota(non_inq_defenders) == 16, "Dismounted non-ranged defenders must fill 16/16 bridgehead slots"
+
+    # Mounted cavalry (horse >= 0) and archers must still be excluded
+    mounted_and_ranged = [("archer", -1)] * 40 + [("cavalry", 5)] * 20 + [("infantry", -1)] * 6
+    assert count_bridge_quota(mounted_and_ranged) == 4
+
+
+def test_p2_4_c_courtyard_centered_4x3_helper_and_72slot_audit():
+    """P2.4-C: Courtyard 72-slot 4x3 grid is centralized in script_tulga_town10_get_courtyard_slot_pos and 72/72 verified on real .sco."""
+    import json
+    cy_helper = _extract_script(MS, "tulga_town10_get_courtyard_slot_pos")
+    assert '(val_sub, ":cx_off", 180)' in cy_helper
+    assert '(val_sub, ":cy_off", 60)' in cy_helper
+    dep = _extract_script(MS, "tulga_town10_initial_deploy")
+    guard = _extract_script(MS, "tulga_town10_defender_guard_tick")
+    assert dep.count('(call_script, "script_tulga_town10_get_courtyard_slot_pos", ":cy_ep", ":cy_slot")') == 2
+    assert '(call_script, "script_tulga_town10_get_courtyard_slot_pos", ":node_ep", ":assigned_slot")' in guard
+
+    data = json.loads((REPO / "docs" / "tulga_fort_boundary_audit.json").read_text(encoding="utf-8"))
+    cs = data["courtyard_slots_summary"]
+    assert cs["total_courtyard_slots"] == 72
+    assert cs["unique_xy_count"] == 72
+    assert cs["on_aimesh_face_at_height_count"] == 72
+    assert cs["upward_normal_count"] == 72
+    assert cs["connected_to_fort_core_count"] == 72
+    assert cs["max_slope_deg"] <= 20.0
+    assert cs["min_envelope_margin_m"] >= 9.0

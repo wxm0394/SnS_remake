@@ -2755,10 +2755,10 @@ common_siege_attacker_do_not_stall = (
       (agent_get_team, ":agent_team", ":agent_no"),
       (this_or_next|eq, ":agent_team", "$attacker_team"),
       (eq, ":agent_team", "$attacker_team_2"),
-      # Preserve Tulga Objective Graph control until attacker reaches cliff top (-1);
-      # all other castles have slot_agent_tulga_wp_idx == 0 so behavior is 100% unchanged.
+      # P2.4-A: Only apply native anti-stall forced-melee flag to non-Tulga sieges (slot_agent_tulga_wp_idx == 0).
+      # Tulga attackers in active route (1..16), OBJ_9 free combat (-1), or F8 probe (-2) must NOT be forced back into wall-hugging melee!
       (agent_get_slot, ":tulga_obj", ":agent_no", slot_agent_tulga_wp_idx),
-      (le, ":tulga_obj", 0),
+      (eq, ":tulga_obj", 0),
       (agent_ai_set_always_attack_in_melee, ":agent_no", 1),
     (try_end),
     ])
