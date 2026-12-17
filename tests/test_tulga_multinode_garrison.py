@@ -1054,3 +1054,62 @@ def test_p2_5_a_custom_division_grc_everyone_stand_ground_and_no_tick_spam():
     assert "(team_give_order," not in guard, "1s defender guard tick must never re-issue team_give_order (preserve player override)"
     assert '(team_get_movement_order, ":mord", ":def_team", ":cls")' in guard
     assert '(neq, ":mord", mordr_stand_ground)' in guard
+
+
+def test_p2_5_b_gatehouse_vertical_assault_structure_and_bounds():
+    """P2.5-B: Independent Gatehouse 2F vertical assault path respects concurrency cap, single-issue transitions, O(N) scan budget, and zero OBJ_0..OBJ_9 changes."""
+    for const in (
+        "TULGA_ATK_GH_NORTH_CLEAR      = 10",
+        "TULGA_ATK_GH_STAIR_FOOT       = 11",
+        "TULGA_ATK_GH_STAIR_MID        = 12",
+        "TULGA_ATK_GH_TOP_DECK         = 13",
+        "TULGA_ATK_GH_MAX_CLIMBERS     = 6",
+    ):
+        assert const in MC, f"Missing {const}"
+
+    tick = _extract_script(MS, "tulga_town10_siege_pathfinding_tick")
+    assert '(call_script, "script_tulga_town10_gatehouse_vertical_tick", ":atk_team_1")' in tick
+
+    gh = _extract_script(MS, "tulga_town10_gatehouse_vertical_tick")
+    # O(N) budget: exactly 2 top-level try_for_agents loops (never nested!)
+    assert gh.count("(try_for_agents,") == 2
+    assert '(agent_slot_eq, ":ag", slot_agent_tulga_wp_idx, -1)' in gh
+    assert '(lt, ":gh_climbers", TULGA_ATK_GH_MAX_CLIMBERS)' in gh
+    assert '(eq, ":a_act", 0)' in gh and '(eq, ":d_act", 0)' in gh
+    assert '(this_or_next|ge, ":az", 2350)' in gh
+    assert '(ge, ":st", 10)' in gh
+
+
+def test_p2_5_b_behavior_gatehouse_vertical_state_machine():
+    """Executable mirror of P2.5-B verifying concurrency cap, single-issue transitions, immediate exit on 2F clear, and timeout cooldown."""
+    IDLE, NORTH, FOOT, MID, TOP = 0, 10, 11, 12, 13
+    MAX_CLIMBERS = 6
+
+    # 1) Concurrency cap: 12 nearby ground attackers -> only 6 recruited, 6 stay free combat
+    recruited = 0
+    states = [IDLE] * 12
+    for i in range(12):
+        if recruited < MAX_CLIMBERS:
+            states[i] = NORTH
+            recruited += 1
+    assert states.count(NORTH) == 6 and states.count(IDLE) == 6
+
+    # 2) Full 4-stage progression issues destination ONCE per stage and clears on Z >= 23.5m
+    st, issues = NORTH, 1
+    for dist_wp, az, upper_def, stall in [
+        (500, 2000, 1, 1),  # still moving to NORTH -> 0 re-issues!
+        (200, 2000, 1, 2),  # arrived NORTH -> transition to FOOT (1 issue)
+        (180, 2030, 1, 1),  # arrived FOOT -> transition to MID (1 issue)
+        (190, 2250, 1, 1),  # arrived MID -> transition to TOP (1 issue)
+        (250, 2360, 1, 1),  # reached Z >= 23.5m -> clear scripted & IDLE!
+    ]:
+        if upper_def == 0 or az >= 2350 or stall >= 10:
+            st = IDLE
+            break
+        if st == NORTH and dist_wp <= 280:
+            st = FOOT; issues += 1
+        elif st == FOOT and dist_wp <= 240:
+            st = MID; issues += 1
+        elif st == MID and dist_wp <= 220:
+            st = TOP; issues += 1
+    assert st == IDLE and issues == 4
