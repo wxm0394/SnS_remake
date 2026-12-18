@@ -1063,7 +1063,7 @@ def test_p2_5_b_gatehouse_vertical_assault_structure_and_bounds():
         "TULGA_ATK_GH_STAIR_FOOT       = 11",
         "TULGA_ATK_GH_STAIR_MID        = 12",
         "TULGA_ATK_GH_TOP_DECK         = 13",
-        "TULGA_ATK_GH_MAX_CLIMBERS     = 6",
+        "TULGA_ATK_GH_MAX_CLIMBERS     = 14",
     ):
         assert const in MC, f"Missing {const}"
 
@@ -1276,3 +1276,70 @@ def test_p2_5_3_bridgehead_priority_and_dynamic_dismounted_cavalry_backfill():
     assert promote_idle_dismounted(sample, player_override=True) == []
     assert promote_idle_dismounted(sample, player_override=False) == [("cav_dismounted", 0)]
     assert ("CY", 10, 1) not in occ_cy and ("BR", 43, 0) in occ_br
+
+
+def test_p26_west_gatehouse_ladder_high_weight_routing():
+    """P2.6: West Gatehouse ladder (14..16) has higher concurrency weight than East stairs,
+    enforces Z>=23.5m + dist<=2.2m arrival guard, and rescues West wall-huggers when East defenders remain."""
+    mc = Path("module_system/module_constants.py").read_text(encoding="utf-8")
+    for token in (
+        "TULGA_ATK_GH_WEST_FOOT        = 14",
+        "TULGA_ATK_GH_WEST_MID         = 15",
+        "TULGA_ATK_GH_WEST_TOP         = 16",
+        "TULGA_ATK_GH_MAX_CLIMBERS     = 14",
+        "TULGA_ATK_GH_WEST_MAX_CLIMBERS = 10",
+        "TULGA_ATK_GH_EAST_MAX_CLIMBERS = 4",
+    ):
+        assert token in mc, f"Missing P2.6 constant: {token}"
+
+    ms = Path("module_system/module_scripts.py").read_text(encoding="utf-8")
+    i0 = ms.index('("tulga_town10_gatehouse_vertical_tick",')
+    i1 = ms.index('("tulga_town10_defender_guard_tick",', i0)
+    gh = ms[i0:i1]
+
+    # High-weight West ladder recruitment & wall-hug bypass
+    assert '(lt, ":gh_west_climbers", TULGA_ATK_GH_WEST_MAX_CLIMBERS)' in gh
+    assert '(lt, ":gh_east_climbers", TULGA_ATK_GH_EAST_MAX_CLIMBERS)' in gh
+    assert '(eq, ":gh_east_def", 1)' in gh
+    assert '(is_between, ":ax", 17050, 17651)' in gh
+    assert '(is_between, ":ay", 16700, 17501)' in gh
+
+    # Strict Z>=23.5m + dist<=2.2m arrival guard on TULGA_ATK_GH_WEST_TOP
+    i_wtop = gh.index('(eq, ":ms", TULGA_ATK_GH_WEST_TOP)')
+    wtop_block = gh[i_wtop:i_wtop + 450]
+    assert '(ge, ":az", 2350)' in wtop_block
+    assert '(le, ":d_wp", 220)' in wtop_block
+    assert '(agent_clear_scripted_mode, ":ag")' in wtop_block
+
+
+def test_p26_west_gatehouse_ladder_sco_audit_artifact():
+    """P2.6: Audited scn_town_10_walls.sco West ladder + 6-face 2F AI-Mesh overpass passes
+    exact 3D cannon hull clearance, 124 defender slot clearance, and 6/6 EP10 BFS connectivity."""
+    import json
+    audit_path = Path("docs/tulga_west_ladder_audit.json")
+    assert audit_path.is_file(), "Missing docs/tulga_west_ladder_audit.json"
+    rep = json.loads(audit_path.read_text(encoding="utf-8"))
+
+    assert rep["injected_ladder"]["prop_name"] == "spr_siege_ladder_6m"
+    assert rep["injected_ladder"]["prop_id"] == 704
+    assert rep["injected_ladder"]["slope_deg"] <= 38.0
+
+    faces = rep["overpass_aimesh_faces"]
+    assert len(faces) == 6
+    assert all(f["bfs_reachable_from_ep10"] for f in faces)
+    assert all(f["slope_deg"] <= 48.0 for f in faces)
+
+    cc = rep["cannon_3d_hull_clearance"]
+    assert cc["collision_free"] is True
+    assert cc["min_rail_3d_m"] >= 3.0
+
+    for k in ("bridgehead_slots", "wall_spread_slots", "tower_firing_posts", "courtyard_slots"):
+        assert rep["defender_slot_clearances"][k]["collision_free"] is True
+        assert rep["defender_slot_clearances"][k]["min_rail_xy_m"] >= 2.5
+
+    fb = rep["fort_boundary_audit_summary"]
+    assert fb["eps"]["connected_to_fort_core_count"] == 13
+    assert fb["towers"]["aimesh_backed_count"] == 8
+    assert fb["wall25"]["connected_to_fort_core_count"] == 25
+    assert fb["bridge16"]["connected_to_fort_core_count"] == 16
+    assert fb["courtyard72"]["connected_to_fort_core_count"] == 72
