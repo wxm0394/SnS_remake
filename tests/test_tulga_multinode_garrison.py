@@ -1205,3 +1205,74 @@ def test_p2_5_1_gatehouse_defender_isolation_floor_arrival_and_detour_telemetry(
         return sum(1 for wp_idx, ms, st in agents if wp_idx >= 1 and ms not in (20, 21) and st >= 4)
 
     assert count_stalled([(3, 20, 7), (4, 21, 6), (3, 0, 5)]) == 1
+
+
+def test_p2_5_3_bridgehead_priority_and_dynamic_dismounted_cavalry_backfill():
+    """P2.5.3: Dismounted non-ranged reinforcements fill Bridgehead EP 43 first; idle dismounted INNER_RESERVE cavalry dynamically backfill Bridgehead without teleporting."""
+    guard = _extract_script(MS, "tulga_town10_defender_guard_tick")
+
+    # Part A: In non-ranged reinforcement block, Bridgehead EP 43 lookup precedes INNER_RESERVE EP 10..15 lookup
+    i_r = guard.index("# P2.5.3-A: 下马非远程增援优先补齐桥头 EP 43")
+    r_blk = guard[i_r:i_r + 1200]
+    assert r_blk.index("SLOT_TULGA_REINF_OCC_BRIDGE_BASE") < r_blk.index("SLOT_TULGA_REINF_OCC_CY_BASE")
+    assert '(lt, ":r_horse", 0)' in r_blk
+
+    # Part B: Dynamic backfill guards (player_override==0, bridge_alive_cnt<16, non-ranged, dismounted, idle, no teleport)
+    i_bf = guard.index("# P2.5.3-B: 动态补位")
+    bf_blk = guard[i_bf:guard.index('(eq, ":player_override", 1)', i_bf)]
+    for token in (
+        '(eq, ":player_override", 0)',
+        '(lt, ":bridge_alive_cnt", 16)',
+        '(eq, ":post_role", TULGA_POST_INNER_RESERVE)',
+        '(neq, ":cls", grc_archers)',
+        '(lt, ":bf_horse", 0)',
+        '(eq, ":bf_atk", 0)',
+        '(eq, ":bf_def", 0)',
+        '(agent_slot_eq, ":def_ag", slot_agent_tulga_branch, 0)',
+        '(neg|agent_slot_ge, ":def_ag", slot_agent_tulga_target_agent, 0)',
+        '(agent_slot_eq, ":def_ag", slot_agent_is_in_scripted_mode, 0)',
+        '(agent_slot_eq, ":def_ag", slot_agent_tulga_move_state, TULGA_MOVE_IDLE)',
+        '(troop_set_slot, "trp_temp_array_a", ":old_occ_idx", 0)',
+        '(troop_set_slot, "trp_temp_array_a", ":bf_occ_idx", 1)',
+        '(agent_set_scripted_destination, ":def_ag", pos42, 0, 0)',
+    ):
+        assert token in bf_blk, f"Backfill block missing {token}"
+    assert "agent_set_position" not in bf_blk, "Dynamic backfill must NEVER teleport agents"
+
+    # Executable behavioral simulation: cavalry-only garrison (mounted at spawn -> dismounts later)
+    occ_cy = {("CY", 10, i) for i in range(10)}
+    occ_br = set()
+
+    def promote_idle_dismounted(agents, player_override=False):
+        promoted = []
+        for ag_id, cls, horse, role, ep, slot, atk, dfn, branch, tgt, scripted, ms in agents:
+            if (
+                not player_override
+                and len(occ_br) < 16
+                and role == "CY"
+                and cls != "archer"
+                and horse < 0
+                and atk == 0
+                and dfn == 0
+                and branch == 0
+                and tgt < 0
+                and scripted == 0
+                and ms == 0
+            ):
+                free_s = next((s for s in range(16) if ("BR", 43, s) not in occ_br), -1)
+                if free_s >= 0:
+                    occ_cy.discard(("CY", ep, slot))
+                    occ_br.add(("BR", 43, free_s))
+                    promoted.append((ag_id, free_s))
+        return promoted
+
+    sample = [
+        ("cav_mounted",     "cavalry",  5, "CY", 10, 0, 0, 0, 0, -1, 0, 0),  # still mounted -> stays CY
+        ("cav_dismounted",  "cavalry", -1, "CY", 10, 1, 0, 0, 0, -1, 0, 0),  # dismounted & idle -> promoted to BR slot 0!
+        ("cav_fighting",    "cavalry", -1, "CY", 10, 2, 1, 0, 0, -1, 0, 0),  # attacking -> stays CY
+        ("cav_intercept",   "cavalry", -1, "CY", 10, 3, 0, 0, 1,  9, 0, 0),  # intercepting -> stays CY
+        ("archer_cy",       "archer",  -1, "CY", 10, 4, 0, 0, 0, -1, 0, 0),  # ranged -> stays CY
+    ]
+    assert promote_idle_dismounted(sample, player_override=True) == []
+    assert promote_idle_dismounted(sample, player_override=False) == [("cav_dismounted", 0)]
+    assert ("CY", 10, 1) not in occ_cy and ("BR", 43, 0) in occ_br
