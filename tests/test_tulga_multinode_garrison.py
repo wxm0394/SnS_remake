@@ -1279,8 +1279,9 @@ def test_p2_5_3_bridgehead_priority_and_dynamic_dismounted_cavalry_backfill():
 
 
 def test_p26_west_gatehouse_ladder_high_weight_routing():
-    """P2.6: West Gatehouse ladder (14..16) has higher concurrency weight than East stairs,
-    enforces Z>=23.5m + dist<=2.2m arrival guard, and rescues West wall-huggers when East defenders remain."""
+    """P2.6 + P2.6.1: West Gatehouse ladder (14..16) has higher concurrency weight than East stairs,
+    rescues West wall-huggers when East defenders remain, and enforces true 2F platform XY+Z containment
+    (X:[175.20..179.50], Y:[170.00..174.50], Z>=24.20m) so upper-ladder-slope points never release early."""
     mc = Path("module_system/module_constants.py").read_text(encoding="utf-8")
     for token in (
         "TULGA_ATK_GH_WEST_FOOT        = 14",
@@ -1297,28 +1298,52 @@ def test_p26_west_gatehouse_ladder_high_weight_routing():
     i1 = ms.index('("tulga_town10_defender_guard_tick",', i0)
     gh = ms[i0:i1]
 
-    # High-weight West ladder recruitment & wall-hug bypass
     assert '(lt, ":gh_west_climbers", TULGA_ATK_GH_WEST_MAX_CLIMBERS)' in gh
     assert '(lt, ":gh_east_climbers", TULGA_ATK_GH_EAST_MAX_CLIMBERS)' in gh
     assert '(eq, ":gh_east_def", 1)' in gh
     assert '(is_between, ":ax", 17050, 17651)' in gh
     assert '(is_between, ":ay", 16700, 17501)' in gh
 
-    # Strict Z>=23.5m + dist<=2.2m arrival guard on TULGA_ATK_GH_WEST_TOP
+    # Strict 2F platform XY+Z containment box on TULGA_ATK_GH_WEST_TOP (no 2.2m sphere shortcut)
     i_wtop = gh.index('(eq, ":ms", TULGA_ATK_GH_WEST_TOP)')
     wtop_block = gh[i_wtop:i_wtop + 450]
-    assert '(ge, ":az", 2350)' in wtop_block
-    assert '(le, ":d_wp", 220)' in wtop_block
+    assert '(is_between, ":ax", 17520, 17951)' in wtop_block
+    assert '(is_between, ":ay", 17000, 17451)' in wtop_block
+    assert '(ge, ":az", 2420)' in wtop_block
     assert '(agent_clear_scripted_mode, ":ag")' in wtop_block
 
+    # Geometric boundary simulation against the exact release box
+    def _west_top_releases(x_m: float, y_m: float, z_m: float) -> bool:
+        ax, ay, az = int(round(x_m * 100)), int(round(y_m * 100)), int(round(z_m * 100))
+        return (17520 <= ax < 17951) and (17000 <= ay < 17451) and (az >= 2420)
 
-def test_p26_west_gatehouse_ladder_sco_audit_artifact():
-    """P2.6: Audited scn_town_10_walls.sco West ladder + 6-face 2F AI-Mesh overpass passes
-    exact 3D cannon hull clearance, 124 defender slot clearance, and 6/6 EP10 BFS connectivity."""
+    # Upper ladder slope point (flagged in P2.6 review: was 1.78m from old 2.2m sphere!) MUST NOT release
+    assert _west_top_releases(174.52, 170.30, 23.50) is False
+    # West doorway threshold (still at edge, not yet on flat deck) MUST NOT release
+    assert _west_top_releases(174.65, 170.96, 24.55) is False
+    # Ground directly under 2F deck MUST NOT release
+    assert _west_top_releases(176.50, 171.50, 20.50) is False
+    # Flat 2F platform inside Gatehouse MUST release
+    assert _west_top_releases(176.20, 171.40, 24.65) is True
+    assert _west_top_releases(176.50, 171.50, 24.69) is True
+
+
+def test_p26_west_gatehouse_ladder_sco_audit_and_tracked_binary():
+    """P2.6.1: Audited SceneObj/scn_town_10_walls.sco is tracked in git with matching SHA-256,
+    passes exact triangle-to-triangle 3D cannon collision proof (43,904 pairs, 0 intersections),
+    agent-radius defender corridor clearance, and 6/6 EP10 BFS connectivity."""
+    import hashlib
     import json
+
     audit_path = Path("docs/tulga_west_ladder_audit.json")
     assert audit_path.is_file(), "Missing docs/tulga_west_ladder_audit.json"
     rep = json.loads(audit_path.read_text(encoding="utf-8"))
+
+    # Risk A guard: tracked SceneObj/scn_town_10_walls.sco MUST exist and match audited SHA-256
+    sco_path = Path("SceneObj/scn_town_10_walls.sco")
+    assert sco_path.is_file(), "SceneObj/scn_town_10_walls.sco must be tracked in repo alongside P2.6 scripts"
+    live_sha = hashlib.sha256(sco_path.read_bytes()).hexdigest()
+    assert live_sha == rep["output_sha256"], f"Tracked .sco SHA mismatch: {live_sha} != {rep['output_sha256']}"
 
     assert rep["injected_ladder"]["prop_name"] == "spr_siege_ladder_6m"
     assert rep["injected_ladder"]["prop_id"] == 704
@@ -1329,13 +1354,22 @@ def test_p26_west_gatehouse_ladder_sco_audit_artifact():
     assert all(f["bfs_reachable_from_ep10"] for f in faces)
     assert all(f["slope_deg"] <= 48.0 for f in faces)
 
-    cc = rep["cannon_3d_hull_clearance"]
+    cc = rep["cannon_triangle_mesh_collision_proof"]
+    assert cc["method"] == "exact_triangle_to_triangle_3d_distance_and_intersection"
+    assert cc["ladder_triangles"] >= 16
+    assert cc["cannon_triangles"] >= 1000
+    assert cc["triangle_pairs_evaluated"] == cc["ladder_triangles"] * cc["cannon_triangles"]
+    assert cc["intersecting_triangle_pairs"] == 0
     assert cc["collision_free"] is True
-    assert cc["min_rail_3d_m"] >= 3.0
+    assert cc["min_mesh_3d_m"] >= 3.0
 
     for k in ("bridgehead_slots", "wall_spread_slots", "tower_firing_posts", "courtyard_slots"):
-        assert rep["defender_slot_clearances"][k]["collision_free"] is True
-        assert rep["defender_slot_clearances"][k]["min_rail_xy_m"] >= 2.5
+        dc = rep["defender_slot_clearances"][k]
+        assert dc["agent_radius_m"] == 0.45
+        assert dc["net_corridor_clearance_m"] >= 2.0
+        assert dc["collision_free"] is True
+
+    assert "nearby_prop_origin_screening_not_hull" in rep
 
     fb = rep["fort_boundary_audit_summary"]
     assert fb["eps"]["connected_to_fort_core_count"] == 13
