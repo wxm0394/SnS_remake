@@ -1,0 +1,295 @@
+{
+  "generated_at": "2026-12-18T12:11:25.078775+00:00",
+  "input_sco": "scn_town_10_walls.sco",
+  "input_sha256": "5f56be14f71adade898ab584a2e5bb2ec518edc39eae6291afe8da830dc591db",
+  "output_sco": "scn_town_10_walls.sco",
+  "output_sha256": "db4c93f7169021a88a6b97364156db3c8970b06672ddfc613926d4a181a39306",
+  "scene_counts": {
+    "objects_before": 419,
+    "objects_after": 420,
+    "aimesh_verts_before": 5615,
+    "aimesh_verts_after": 5625,
+    "aimesh_edges_after": 14980,
+    "aimesh_faces_before": 9361,
+    "aimesh_faces_after": 9365,
+    "removed_prior_overpass_faces": 0
+  },
+  "injected_ladder": {
+    "object_index": 419,
+    "prop_name": "spr_siege_ladder_6m",
+    "prop_id": 704,
+    "origin": [
+      170.6746,
+      170.7459,
+      21.8553
+    ],
+    "tip": [
+      175.0497,
+      170.9815,
+      24.7451
+    ],
+    "rx": [
+      0.0538,
+      -0.9986,
+      0.0
+    ],
+    "ry": [
+      0.5498,
+      0.0296,
+      -0.8348
+    ],
+    "rz": [
+      0.8336,
+      0.0449,
+      0.5506
+    ],
+    "scale": [
+      1.0,
+      1.0,
+      0.8748
+    ],
+    "span_3d_m": 4.679,
+    "horiz_m": 3.906,
+    "rise_m": 2.576,
+    "slope_deg": 33.41,
+    "total_prop_len_m": 5.249,
+    "west_anchor_vertices": {
+      "south_v": 3409,
+      "north_v": 4737
+    },
+    "east_anchor_vertices": {
+      "east_v": 4806,
+      "north_v": 1303
+    }
+  },
+  "overpass_aimesh_faces": [
+    {
+      "name": "west_ladder_lower",
+      "face_index": 9359,
+      "center_m": [
+        173.162,
+        170.812,
+        22.731
+      ],
+      "slope_deg": 38.55,
+      "bfs_reachable_from_ep10": true
+    },
+    {
+      "name": "west_ladder_upper",
+      "face_index": 9360,
+      "center_m": [
+        174.987,
+        170.938,
+        24.03
+      ],
+      "slope_deg": 35.73,
+      "bfs_reachable_from_ep10": true
+    },
+    {
+      "name": "gatehouse_2f_west",
+      "face_index": 9361,
+      "center_m": [
+        176.95,
+        171.55,
+        24.685
+      ],
+      "slope_deg": 0.27,
+      "bfs_reachable_from_ep10": true
+    },
+    {
+      "name": "gatehouse_2f_east",
+      "face_index": 9362,
+      "center_m": [
+        179.0,
+        172.1,
+        24.42
+      ],
+      "slope_deg": 15.26,
+      "bfs_reachable_from_ep10": true
+    },
+    {
+      "name": "east_stairs_upper",
+      "face_index": 9363,
+      "center_m": [
+        180.688,
+        172.512,
+        23.389
+      ],
+      "slope_deg": 43.68,
+      "bfs_reachable_from_ep10": true
+    },
+    {
+      "name": "east_stairs_lower",
+      "face_index": 9364,
+      "center_m": [
+        182.062,
+        173.337,
+        21.865
+      ],
+      "slope_deg": 43.66,
+      "bfs_reachable_from_ep10": true
+    }
+  ],
+  "cannon_3d_hull_clearance": {
+    "method": "exact_656v_3d_collision_hull",
+    "hull_world_bbox_m": {
+      "x": [
+        168.157,
+        172.552
+      ],
+      "y": [
+        162.807,
+        165.589
+      ],
+      "z": [
+        22.121,
+        23.873
+      ]
+    },
+    "min_rail_xy_m": 4.63,
+    "min_rail_3d_m": 4.71,
+    "collision_free": true
+  },
+  "defender_slot_clearances": {
+    "bridgehead_slots": {
+      "min_rail_xy_m": 22.84,
+      "nearest_slot_coords_m": [
+        153.75,
+        154.6,
+        20.41
+      ],
+      "collision_free": true
+    },
+    "wall_spread_slots": {
+      "min_rail_xy_m": 7.27,
+      "nearest_slot_coords_m": [
+        166.6,
+        163.9,
+        22.2
+      ],
+      "collision_free": true
+    },
+    "tower_firing_posts": {
+      "min_rail_xy_m": 31.19,
+      "nearest_slot_coords_m": [
+        206.1,
+        166.7,
+        22.15
+      ],
+      "collision_free": true
+    },
+    "courtyard_slots": {
+      "min_rail_xy_m": 3.73,
+      "nearest_slot_coords_m": [
+        171.8,
+        175.4,
+        19.92
+      ],
+      "collision_free": true
+    }
+  },
+  "nearby_prop_clearances": {
+    "#13_spr_siege_wall_a": {
+      "origin_m": [
+        174.114,
+        167.343,
+        20.321
+      ],
+      "min_rail_xy_m": 2.72,
+      "min_rail_3d_m": 4.11
+    },
+    "#37_spr_siege_wall_a": {
+      "origin_m": [
+        172.129,
+        163.83,
+        20.289
+      ],
+      "min_rail_xy_m": 6.12,
+      "min_rail_3d_m": 6.41
+    },
+    "#96_spr_french_cannon": {
+      "origin_m": [
+        170.44,
+        164.313,
+        21.997
+      ],
+      "min_rail_xy_m": 5.58,
+      "min_rail_3d_m": 5.58
+    },
+    "#106_spr_spike_group_a": {
+      "origin_m": [
+        174.567,
+        167.398,
+        19.334
+      ],
+      "min_rail_xy_m": 2.69,
+      "min_rail_3d_m": 4.94
+    },
+    "#270_spr_barrier_box": {
+      "origin_m": [
+        171.251,
+        163.956,
+        22.84
+      ],
+      "min_rail_xy_m": 5.95,
+      "min_rail_3d_m": 5.99
+    },
+    "#385_spr_barrel": {
+      "origin_m": [
+        175.223,
+        173.605,
+        18.994
+      ],
+      "min_rail_xy_m": 1.78,
+      "min_rail_3d_m": 5.27
+    }
+  },
+  "fort_boundary_audit_summary": {
+    "eps": {
+      "total_fort_eps": 13,
+      "on_aimesh_face_at_height_count": 13,
+      "upward_normal_count": 13,
+      "connected_to_fort_core_count": 13,
+      "max_slope_deg": 13.79,
+      "min_south_margin_m": 2.0
+    },
+    "towers": {
+      "total_tower_slots": 8,
+      "cannon_props_found_count": 3,
+      "aimesh_backed_count": 8,
+      "unverified_elevated_surface_count": 0,
+      "cannon_origin_dist_ok_count": 8,
+      "min_cannon_origin_dist_m": 1.39,
+      "note": "P2.3-C: Only AI-Mesh-verified West Tower (48) and East Tower (47) are deployed (8/8 aimesh_backed, 0 unverified); unverified Gatehouse 2F (49) retired after live test confirmed agents dropped into the gate tunnel. Cannon distance is horizontal prop-origin screening, not 3D collision-hull intersection."
+    },
+    "wall25": {
+      "total_wall_spread_slots": 25,
+      "unique_xy_count": 25,
+      "on_aimesh_face_at_height_count": 25,
+      "upward_normal_count": 25,
+      "connected_to_fort_core_count": 25,
+      "max_slope_deg": 8.71,
+      "min_south_margin_m": 2.8
+    },
+    "bridge16": {
+      "total_bridgehead_slots": 16,
+      "on_aimesh_face_at_height_count": 16,
+      "upward_normal_count": 16,
+      "connected_to_fort_core_count": 16,
+      "max_slope_deg": 7.54,
+      "min_south_margin_m": 3.0,
+      "note": "Bridgehead runtime placement uses position_set_z_to_ground_level; compare against in-game cheat-mode [图尔加桥头Z实测] output."
+    },
+    "courtyard72": {
+      "total_courtyard_slots": 72,
+      "unique_xy_count": 72,
+      "on_aimesh_face_at_height_count": 72,
+      "upward_normal_count": 72,
+      "connected_to_fort_core_count": 72,
+      "max_slope_deg": 17.15,
+      "min_south_margin_m": 9.4,
+      "min_envelope_margin_m": 9.4,
+      "note": "P2.4-C centered 4x3 grid (X: -1.80/-0.60/+0.60/+1.80m, Y: -0.60/+0.60/+1.80m) around EP 10..15; avoids gatehouse south slope while keeping >= 9m margin from fort walls."
+    }
+  }
+}
