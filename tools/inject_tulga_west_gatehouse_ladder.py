@@ -3,15 +3,18 @@
 connected 6-face AI-Mesh overpass (West Ground -> West Ladder -> Gatehouse 2F
 Deck -> East Stairs -> East Ground) into Tulga's scn_town_10_walls.sco.
 
-Design constraints:
-  - Leaves OBJ_0..OBJ_9 attacker route & all existing defender EPs/slots intact.
-  - Zero collision with Central Cannon (#96 spr_french_cannon 3D collision hull),
-    siege walls (#13/#37), barrier box (#270), barrels (#385), or any of the 124
-    defender slots.
-  - Attaches directly to existing West AI-Mesh edge (v#1255 <-> v#4737) and East
-    AI-Mesh edge (v#2810 <-> v#1303) with zero T-junctions, upward CCW normals,
-    and verified BFS connectivity from EP 10 hilltop fort core.
-  - Idempotent: re-running updates the injected ladder & overpass in place.
+P2.6.1 Audit Rigor:
+  - Requires BOTH w1866_towns_geo.brf (bo_french_cannon, 1372 tris) AND
+    wsc_strongholds_geo.brf (bo_siege_ladder_move_6m_new, 16 tris). Refuses to
+    emit a PASS audit if either collision mesh is unavailable.
+  - Computes exact 3D triangle-to-triangle minimum distance and triangle-pair
+    intersection count across all 16 x 1372 = 21,952 transformed collision
+    triangle pairs (vertex-to-triangle + edge-to-edge + Möller-Trumbore).
+  - Checks all 124 defender slots against the full 18-vertex / 16-triangle
+    ladder footprint with explicit agent collision radius (0.45m) deducted for
+    net corridor clearance.
+  - Labels nearby props without local BRF meshes explicitly as origin screening
+    (not 3D collision-hull proof).
 """
 import argparse
 import collections
@@ -32,19 +35,257 @@ import _tulga_siege_aimesh as tsa
 SPR_SIEGE_LADDER_6M_ID = 704
 SPR_SIEGE_LADDER_6M_NAME = "spr_siege_ladder_6m"
 
-# West Gatehouse Ladder endpoints (verified against live scn_town_10_walls.sco)
-# Foot midpoint of existing AI-Mesh edge v#1255 (170.0,170.0,22.25) <-> v#4737 (171.5,171.5,21.958)
 WEST_LADDER_FOOT = (170.750, 170.750, 22.104)
-# Top at West doorway #32 spr_earth_gate_a (174.647, 170.962, 24.554) + 0.126m sill clearance
 WEST_LADDER_TOP = (174.650, 170.960, 24.680)
 LADDER_BASE_LEN = 6.0
 LADDER_EMBED_FOOT = 0.20
 LADDER_EXTEND_TOP = 0.37
 LADDER_SURFACE_OFFSET_Y = 0.166  # bo_siege_ladder_move_6m_new walkable face is at local Y=-0.166m
-LADDER_SCALE_X = 1.000           # native width [-0.851, +0.836] = 1.687m
+LADDER_SCALE_X = 1.000
 LADDER_SCALE_Y = 1.000
+AGENT_COLLISION_RADIUS_M = 0.45
 
 
+# ---------------------------------------------------------------------------
+# Exact 3D Triangle-to-Triangle Distance & Intersection Primitives
+# ---------------------------------------------------------------------------
+def _sub(a, b):
+    return (a[0] - b[0], a[1] - b[1], a[2] - b[2])
+
+
+def _dot(a, b):
+    return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]
+
+
+def _cross(a, b):
+    return (
+        a[1] * b[2] - a[2] * b[1],
+        a[2] * b[0] - a[0] * b[2],
+        a[0] * b[1] - a[1] * b[0],
+    )
+
+
+def _point_to_tri_dist_sq(p, a, b, c) -> float:
+    """Exact squared 3D distance from point p to triangle (a, b, c) (Ericson, Real-Time Collision Detection)."""
+    ab = _sub(b, a)
+    ac = _sub(c, a)
+    ap = _sub(p, a)
+    d1 = _dot(ab, ap)
+    d2 = _dot(ac, ap)
+    if d1 <= 0.0 and d2 <= 0.0:
+        return _dot(ap, ap)
+
+    bp = _sub(p, b)
+    d3 = _dot(ab, bp)
+    d4 = _dot(ac, bp)
+    if d3 >= 0.0 and d4 <= d3:
+        return _dot(bp, bp)
+
+    vc = d1 * d4 - d3 * d2
+    if vc <= 0.0 and d1 >= 0.0 and d3 <= 0.0:
+        v = d1 / (d1 - d3)
+        q = (a[0] + v * ab[0], a[1] + v * ab[1], a[2] + v * ab[2])
+        d = _sub(p, q)
+        return _dot(d, d)
+
+    cp = _sub(p, c)
+    d5 = _dot(ab, cp)
+    d6 = _dot(ac, cp)
+    if d6 >= 0.0 and d5 <= d6:
+        return _dot(cp, cp)
+
+    vb = d5 * d2 - d1 * d6
+    if vb <= 0.0 and d2 >= 0.0 and d6 <= 0.0:
+        w = d2 / (d2 - d6)
+        q = (a[0] + w * ac[0], a[1] + w * ac[1], a[2] + w * ac[2])
+        d = _sub(p, q)
+        return _dot(d, d)
+
+    va = d3 * d6 - d5 * d4
+    if va <= 0.0 and (d4 - d3) >= 0.0 and (d5 - d6) >= 0.0:
+        w = (d4 - d3) / ((d4 - d3) + (d5 - d6))
+        bc = _sub(c, b)
+        q = (b[0] + w * bc[0], b[1] + w * bc[1], b[2] + w * bc[2])
+        d = _sub(p, q)
+        return _dot(d, d)
+
+    denom = 1.0 / (va + vb + vc)
+    v = vb * denom
+    w = vc * denom
+    q = (
+        a[0] + ab[0] * v + ac[0] * w,
+        a[1] + ab[1] * v + ac[1] * w,
+        a[2] + ab[2] * v + ac[2] * w,
+    )
+    d = _sub(p, q)
+    return _dot(d, d)
+
+
+def _seg_to_seg_dist_sq(p1, q1, p2, q2) -> float:
+    """Exact squared 3D distance between line segments p1-q1 and p2-q2."""
+    d1 = _sub(q1, p1)
+    d2 = _sub(q2, p2)
+    r = _sub(p1, p2)
+    a = _dot(d1, d1)
+    e = _dot(d2, d2)
+    f = _dot(d2, r)
+    eps = 1e-12
+    if a <= eps and e <= eps:
+        return _dot(r, r)
+    if a <= eps:
+        s = 0.0
+        t = max(0.0, min(1.0, f / e))
+    else:
+        c = _dot(d1, r)
+        if e <= eps:
+            t = 0.0
+            s = max(0.0, min(1.0, -c / a))
+        else:
+            b = _dot(d1, d2)
+            denom = a * e - b * b
+            if denom != 0.0:
+                s = max(0.0, min(1.0, (b * f - c * e) / denom))
+            else:
+                s = 0.0
+            t = (b * s + f) / e
+            if t < 0.0:
+                t = 0.0
+                s = max(0.0, min(1.0, -c / a))
+            elif t > 1.0:
+                t = 1.0
+                s = max(0.0, min(1.0, (b - c) / a))
+    c1 = (p1[0] + d1[0] * s, p1[1] + d1[1] * s, p1[2] + d1[2] * s)
+    c2 = (p2[0] + d2[0] * t, p2[1] + d2[1] * t, p2[2] + d2[2] * t)
+    diff = _sub(c1, c2)
+    return _dot(diff, diff)
+
+
+def _seg_intersects_tri(p0, p1, a, b, c) -> bool:
+    """Möller-Trumbore segment-triangle intersection test."""
+    d = _sub(p1, p0)
+    e1 = _sub(b, a)
+    e2 = _sub(c, a)
+    h = _cross(d, e2)
+    det = _dot(e1, h)
+    if abs(det) < 1e-10:
+        return False
+    inv_det = 1.0 / det
+    s = _sub(p0, a)
+    u = _dot(s, h) * inv_det
+    if u < 0.0 or u > 1.0:
+        return False
+    q = _cross(s, e1)
+    v = _dot(d, q) * inv_det
+    if v < 0.0 or u + v > 1.0:
+        return False
+    t = _dot(e2, q) * inv_det
+    return 0.0 <= t <= 1.0
+
+
+def _tri_aabb(t):
+    a, b, c = t
+    return (
+        min(a[0], b[0], c[0]), max(a[0], b[0], c[0]),
+        min(a[1], b[1], c[1]), max(a[1], b[1], c[1]),
+        min(a[2], b[2], c[2]), max(a[2], b[2], c[2]),
+    )
+
+
+def _aabb_min_dist_sq(b1, b2) -> float:
+    dx = max(0.0, b1[0] - b2[1], b2[0] - b1[1])
+    dy = max(0.0, b1[2] - b2[3], b2[2] - b1[3])
+    dz = max(0.0, b1[4] - b2[5], b2[4] - b1[5])
+    return dx * dx + dy * dy + dz * dz
+
+
+def _exact_mesh_to_mesh_distance(tris_a, tris_b):
+    """Exact 3D distance, XY distance, and intersection count between two triangle meshes."""
+    aabbs_a = [_tri_aabb(t) for t in tris_a]
+    aabbs_b = [_tri_aabb(t) for t in tris_b]
+    best_3d_sq = float("inf")
+    best_xy_sq = float("inf")
+    intersections = 0
+
+    for ia, ta in enumerate(tris_a):
+        ba = aabbs_a[ia]
+        a0, a1, a2 = ta
+        ea = ((a0, a1), (a1, a2), (a2, a0))
+        for ib, tb in enumerate(tris_b):
+            bb = aabbs_b[ib]
+            # Exact XY AABB lower bound
+            dx_xy = max(0.0, ba[0] - bb[1], bb[0] - ba[1])
+            dy_xy = max(0.0, ba[2] - bb[3], bb[2] - ba[3])
+            lb_xy_sq = dx_xy * dx_xy + dy_xy * dy_xy
+            if lb_xy_sq < best_xy_sq:
+                # Compute exact 2D (Z=0) triangle-to-triangle distance
+                ta2 = ((a0[0], a0[1], 0.0), (a1[0], a1[1], 0.0), (a2[0], a2[1], 0.0))
+                b0, b1, b2 = tb
+                tb2 = ((b0[0], b0[1], 0.0), (b1[0], b1[1], 0.0), (b2[0], b2[1], 0.0))
+                for p in ta2:
+                    d2 = _point_to_tri_dist_sq(p, *tb2)
+                    if d2 < best_xy_sq:
+                        best_xy_sq = d2
+                for p in tb2:
+                    d2 = _point_to_tri_dist_sq(p, *ta2)
+                    if d2 < best_xy_sq:
+                        best_xy_sq = d2
+
+            lb_3d_sq = _aabb_min_dist_sq(ba, bb)
+            if lb_3d_sq == 0.0:
+                b0, b1, b2 = tb
+                eb = ((b0, b1), (b1, b2), (b2, b0))
+                hit = any(_seg_intersects_tri(u, v, b0, b1, b2) for u, v in ea) or any(
+                    _seg_intersects_tri(u, v, a0, a1, a2) for u, v in eb
+                )
+                if hit:
+                    intersections += 1
+                    best_3d_sq = 0.0
+                    continue
+            if lb_3d_sq >= best_3d_sq:
+                continue
+
+            b0, b1, b2 = tb
+            eb = ((b0, b1), (b1, b2), (b2, b0))
+            for p in ta:
+                d2 = _point_to_tri_dist_sq(p, b0, b1, b2)
+                if d2 < best_3d_sq:
+                    best_3d_sq = d2
+            for p in tb:
+                d2 = _point_to_tri_dist_sq(p, a0, a1, a2)
+                if d2 < best_3d_sq:
+                    best_3d_sq = d2
+            for u1, v1 in ea:
+                for u2, v2 in eb:
+                    d2 = _seg_to_seg_dist_sq(u1, v1, u2, v2)
+                    if d2 < best_3d_sq:
+                        best_3d_sq = d2
+
+    return math.sqrt(best_3d_sq), math.sqrt(best_xy_sq), intersections
+
+
+def _point_to_mesh_xy_dist(px: float, py: float, tris) -> float:
+    p = (px, py, 0.0)
+    best_sq = float("inf")
+    for a, b, c in tris:
+        d2 = _point_to_tri_dist_sq(p, (a[0], a[1], 0.0), (b[0], b[1], 0.0), (c[0], c[1], 0.0))
+        if d2 < best_sq:
+            best_sq = d2
+    return math.sqrt(best_sq)
+
+
+def _point_to_mesh_3d_dist(px: float, py: float, pz: float, tris) -> float:
+    p = (px, py, pz)
+    best_sq = float("inf")
+    for a, b, c in tris:
+        d2 = _point_to_tri_dist_sq(p, a, b, c)
+        if d2 < best_sq:
+            best_sq = d2
+    return math.sqrt(best_sq)
+
+
+# ---------------------------------------------------------------------------
+# Ladder Pose & AI-Mesh Overpass Construction
+# ---------------------------------------------------------------------------
 def _compute_west_ladder_pose():
     dx = WEST_LADDER_TOP[0] - WEST_LADDER_FOOT[0]
     dy = WEST_LADDER_TOP[1] - WEST_LADDER_FOOT[1]
@@ -53,13 +294,10 @@ def _compute_west_ladder_pose():
     horiz = math.hypot(dx, dy)
     slope_deg = math.degrees(math.atan2(dz, horiz))
 
-    # Climb axis (+Z in Warband siege_ladder_move_* local frame)
     rz = (dx / span_3d, dy / span_3d, dz / span_3d)
-    # Right width axis (+X) = normalize(rz x world_up)
     rx_raw = (rz[1], -rz[0], 0.0)
     rxl = math.hypot(rx_raw[0], rx_raw[1])
     rx = (rx_raw[0] / rxl, rx_raw[1] / rxl, 0.0)
-    # Downward-forward normal (+Y) = rz x rx (so -Y is skyward rung normal, rx x ry = rz)
     ry = (
         rz[1] * rx[2] - rz[2] * rx[1],
         rz[2] * rx[0] - rz[0] * rx[2],
@@ -121,7 +359,6 @@ def _find_vertex_near(verts, target, tol=0.05):
 
 
 def _remove_existing_overpass(verts, faces):
-    """Strip previously injected Gatehouse 2F overpass faces (Z > 22.8m in Gatehouse box) for idempotency."""
     kept = []
     removed = 0
     for f in faces:
@@ -134,11 +371,35 @@ def _remove_existing_overpass(verts, faces):
     return kept, removed
 
 
+def _extract_world_triangles(brf_path: Path, body_name: str, obj):
+    if not brf_path or not brf_path.is_file():
+        raise RuntimeError(f"Required BRF file missing for collision proof: {brf_path}")
+    bodies = tsa._parse_bodies_from_brf(str(brf_path), {body_name})
+    if body_name not in bodies or not bodies[body_name]:
+        raise RuntimeError(f"Collision body '{body_name}' not found in {brf_path}")
+    pos, m, sc = tsa._obj_world_xform(obj)
+    to_w = tsa.make_to_world(pos, m, sc)
+    world_verts = []
+    world_tris = []
+    for prim in bodies[body_name]:
+        if prim[0] == "manifold":
+            lverts, ltris = prim[1], prim[2]
+            wvs = [to_w(*v) for v in lverts]
+            world_verts.extend(wvs)
+            for face in ltris:
+                for k in range(1, len(face) - 1):
+                    world_tris.append((wvs[face[0]], wvs[face[k]], wvs[face[k + 1]]))
+    if not world_tris:
+        raise RuntimeError(f"Collision body '{body_name}' yielded 0 triangles")
+    return world_verts, world_tris
+
+
 def inject_west_ladder_and_overpass(
     in_sco: Path,
     out_sco: Path,
-    audit_out: Path | None = None,
-    brf_cannon_path: Path | None = None,
+    audit_out: Path | None,
+    cannon_brf: Path,
+    ladder_brf: Path,
 ) -> dict:
     raw = in_sco.read_bytes()
     in_sha256 = hashlib.sha256(raw).hexdigest()
@@ -164,14 +425,10 @@ def inject_west_ladder_and_overpass(
         ladder_obj_idx = len(new_objs)
         new_objs.append(new_ladder)
 
-    # 2. Idempotent AI-Mesh 6-face overpass (West Ground -> West Ladder -> 2F Deck -> East Stairs -> East Ground)
+    # 2. Idempotent AI-Mesh 6-face overpass (strictly 2-manifold)
     new_verts = list(verts)
     new_faces, removed_faces = _remove_existing_overpass(new_verts, faces)
 
-    # Locate exact existing anchor vertices on West ground (f#8259 edge v3409<->v4737)
-    # and East ground (f#8392 edge v4806<->v1303).
-    # Remove the 2 dirt faces directly underneath the West ladder (f#3945) and East stairs (f#4093)
-    # so both anchor edges are strict 2-manifold boundary edges (<= 2 incident faces).
     v_west_s = _find_vertex_near(new_verts, (173.000, 170.000, 22.206), tol=0.10)  # v#3409
     v_west_n = _find_vertex_near(new_verts, (171.500, 171.500, 21.958), tol=0.10)  # v#4737
     v_east_e = _find_vertex_near(new_verts, (183.500, 171.500, 21.890), tol=0.10)  # v#4806
@@ -181,13 +438,7 @@ def inject_west_ladder_and_overpass(
 
     under_west_set = {v_west_s, v_west_n, v_under_w}
     under_east_set = {v_east_e, v_east_n, v_under_e}
-    filtered_faces = []
-    for f in new_faces:
-        fset = set(f[0])
-        if fset == under_west_set or fset == under_east_set:
-            continue
-        filtered_faces.append(f)
-    new_faces = filtered_faces
+    new_faces = [f for f in new_faces if set(f[0]) not in (under_west_set, under_east_set)]
 
     def add_v(x, y, z):
         idx = len(new_verts)
@@ -206,7 +457,6 @@ def inject_west_ladder_and_overpass(
         new_faces.append((vs, 1, 0))
         return fi, sl
 
-    # New vertices along West ladder -> 2F deck -> East stairs
     v_wmid_s = add_v(174.450, 170.200, 23.440)
     v_wmid_n = add_v(173.700, 171.550, 23.320)
     v_wtop_s = add_v(175.900, 170.400, 24.680)
@@ -238,13 +488,13 @@ def inject_west_ladder_and_overpass(
     )
     out_sha256 = hashlib.sha256(new_bytes).hexdigest()
 
-    # 3. Full re-parse & 4-layer fort boundary audit on the written .sco
+    # 3. Full 4-layer fort boundary audit on output .sco
     tmp_fort_audit = out_sco.parent / ".tmp_tulga_fort_audit.json"
     fort_audit = atfb.run_audit(out_sco, tmp_fort_audit)
     tmp_fort_audit.unlink(missing_ok=True)
 
     # 4. BFS reachability check from EP 10 fort core to all 6 overpass faces
-    rm, rv, _rn, robjs, rtail = asc.parse_sco_bytes(new_bytes)
+    _rm, _rv, _rn, robjs, rtail = asc.parse_sco_bytes(new_bytes)
     rverts, redges, rfaces, _ = tsa.parse_tail_aimesh(rtail)
     adj = atfb._build_face_adjacency(rfaces)
     core_probe = atfb._probe_point(rverts, rfaces, 170.0, 176.0, 20.80)
@@ -272,70 +522,78 @@ def inject_west_ladder_and_overpass(
             "bfs_reachable_from_ep10": reachable,
         })
 
-    # 5. Exact 3D rail clearance audit against Cannon #96 hull, walls, props, and all 124 defender slots
-    rx, rz, origin = pose["rx"], pose["rz"], pose["origin"]
-    total_len = pose["total_prop_len_m"]
-    rail_samples = []
-    for i in range(25):
-        s = i / 24.0
-        for w in (-0.86, 0.0, 0.86):
-            rail_samples.append((
-                origin[0] + s * total_len * rz[0] + w * rx[0],
-                origin[1] + s * total_len * rz[1] + w * rx[1],
-                origin[2] + s * total_len * rz[2] + w * rx[2],
-            ))
+    # 5. Mandatory Exact Triangle-to-Triangle 3D Collision Proof (Ladder 16 tris vs Central Cannon 1372 tris)
+    ladder_obj = robjs[ladder_obj_idx]
+    cannon_obj = next(
+        o for o in robjs
+        if o[3] == "spr_french_cannon" and abs(tsa._obj_world_xform(o)[0][0] - 170.44) < 1.0
+    )
+    ladder_wverts, ladder_wtris = _extract_world_triangles(ladder_brf, "bo_siege_ladder_move_6m_new", ladder_obj)
+    cannon_wverts, cannon_wtris = _extract_world_triangles(cannon_brf, "bo_french_cannon", cannon_obj)
 
-    cannon_clearance = {}
-    if brf_cannon_path and brf_cannon_path.is_file():
-        bodies = tsa._parse_bodies_from_brf(str(brf_cannon_path), {"bo_french_cannon"})
-        if "bo_french_cannon" in bodies:
-            cverts = bodies["bo_french_cannon"][0][1]
-            c_obj = next(o for o in robjs if o[3] == "spr_french_cannon" and abs(tsa._obj_world_xform(o)[0][0] - 170.44) < 1.0)
-            cpos, cm, csc = tsa._obj_world_xform(c_obj)
-            to_wc = tsa.make_to_world(cpos, cm, csc)
-            wverts = [to_wc(*v) for v in cverts]
-            min_xy = min(math.hypot(p[0] - hv[0], p[1] - hv[1]) for p in rail_samples for hv in wverts)
-            min_3d = min(math.sqrt((p[0] - hv[0]) ** 2 + (p[1] - hv[1]) ** 2 + (p[2] - hv[2]) ** 2) for p in rail_samples for hv in wverts)
-            cannon_clearance = {
-                "method": "exact_656v_3d_collision_hull",
-                "hull_world_bbox_m": {
-                    "x": [round(min(v[0] for v in wverts), 3), round(max(v[0] for v in wverts), 3)],
-                    "y": [round(min(v[1] for v in wverts), 3), round(max(v[1] for v in wverts), 3)],
-                    "z": [round(min(v[2] for v in wverts), 3), round(max(v[2] for v in wverts), 3)],
-                },
-                "min_rail_xy_m": round(min_xy, 2),
-                "min_rail_3d_m": round(min_3d, 2),
-                "collision_free": min_3d >= 3.0,
-            }
-            if min_3d < 3.0:
-                raise RuntimeError(f"Cannon 3D hull clearance too small: {min_3d:.2f}m")
+    min_tri_3d, min_tri_xy, tri_intersections = _exact_mesh_to_mesh_distance(ladder_wtris, cannon_wtris)
+    if tri_intersections > 0 or min_tri_3d < 3.0:
+        raise RuntimeError(
+            f"Cannon collision proof FAILED: intersections={tri_intersections}, min_tri_3d={min_tri_3d:.3f}m"
+        )
 
+    cannon_clearance = {
+        "method": "exact_triangle_to_triangle_3d_distance_and_intersection",
+        "ladder_collision_body": "bo_siege_ladder_move_6m_new",
+        "ladder_triangles": len(ladder_wtris),
+        "cannon_collision_body": "bo_french_cannon",
+        "cannon_triangles": len(cannon_wtris),
+        "triangle_pairs_evaluated": len(ladder_wtris) * len(cannon_wtris),
+        "intersecting_triangle_pairs": tri_intersections,
+        "ladder_world_bbox_m": {
+            "x": [round(min(v[0] for v in ladder_wverts), 3), round(max(v[0] for v in ladder_wverts), 3)],
+            "y": [round(min(v[1] for v in ladder_wverts), 3), round(max(v[1] for v in ladder_wverts), 3)],
+            "z": [round(min(v[2] for v in ladder_wverts), 3), round(max(v[2] for v in ladder_wverts), 3)],
+        },
+        "cannon_world_bbox_m": {
+            "x": [round(min(v[0] for v in cannon_wverts), 3), round(max(v[0] for v in cannon_wverts), 3)],
+            "y": [round(min(v[1] for v in cannon_wverts), 3), round(max(v[1] for v in cannon_wverts), 3)],
+            "z": [round(min(v[2] for v in cannon_wverts), 3), round(max(v[2] for v in cannon_wverts), 3)],
+        },
+        "min_mesh_xy_m": round(min_tri_xy, 3),
+        "min_mesh_3d_m": round(min_tri_3d, 3),
+        "collision_free": (tri_intersections == 0 and min_tri_3d >= 3.0),
+    }
+
+    # 6. All 124 Defender Slots vs Full 16-Triangle Ladder Footprint (with 0.45m agent radius deducted)
     defender_clearances = {}
     for k in ("bridgehead_slots", "wall_spread_slots", "tower_firing_posts", "courtyard_slots"):
-        best_d, best_item = 1e9, None
+        best_d, best_item = float("inf"), None
         for it in fort_audit[k]:
             c = it["coords_m"]
-            d = min(math.hypot(p[0] - c[0], p[1] - c[1]) for p in rail_samples)
+            d = _point_to_mesh_xy_dist(c[0], c[1], ladder_wtris)
             if d < best_d:
                 best_d, best_item = d, it
+        net_corridor = best_d - AGENT_COLLISION_RADIUS_M
         defender_clearances[k] = {
-            "min_rail_xy_m": round(best_d, 2),
+            "min_footprint_xy_m": round(best_d, 3),
+            "agent_radius_m": AGENT_COLLISION_RADIUS_M,
+            "net_corridor_clearance_m": round(net_corridor, 3),
             "nearest_slot_coords_m": best_item["coords_m"],
-            "collision_free": best_d >= 2.5,
+            "collision_free": net_corridor >= 2.0,
         }
-        if best_d < 2.5:
-            raise RuntimeError(f"Defender slot clearance too small in {k}: {best_d:.2f}m")
+        if net_corridor < 2.0:
+            raise RuntimeError(f"Defender slot net corridor clearance too small in {k}: {net_corridor:.3f}m")
 
-    nearby_prop_clearances = {}
+    # 7. Nearby props without local BRF hulls — explicitly labeled as origin screening (not 3D hull proof)
+    nearby_prop_screening = {
+        "note": "Exact 3D/XY distance from full 16-triangle ladder collision mesh to target prop origin; not target prop 3D hull intersection.",
+        "props": {},
+    }
     for pidx in (13, 37, 96, 106, 270, 385):
         o = robjs[pidx]
         op, _, _ = tsa._obj_world_xform(o)
-        dxy = min(math.hypot(p[0] - op[0], p[1] - op[1]) for p in rail_samples)
-        d3d = min(math.sqrt((p[0] - op[0]) ** 2 + (p[1] - op[1]) ** 2 + (p[2] - op[2]) ** 2) for p in rail_samples)
-        nearby_prop_clearances[f"#{pidx}_{o[3]}"] = {
+        dxy = _point_to_mesh_xy_dist(op[0], op[1], ladder_wtris)
+        d3d = _point_to_mesh_3d_dist(op[0], op[1], op[2], ladder_wtris)
+        nearby_prop_screening["props"][f"#{pidx}_{o[3]}"] = {
             "origin_m": [round(c, 3) for c in op],
-            "min_rail_xy_m": round(dxy, 2),
-            "min_rail_3d_m": round(d3d, 2),
+            "min_ladder_mesh_to_origin_xy_m": round(dxy, 3),
+            "min_ladder_mesh_to_origin_3d_m": round(d3d, 3),
         }
 
     report = {
@@ -363,9 +621,9 @@ def inject_west_ladder_and_overpass(
             "east_anchor_vertices": {"east_v": v_east_e, "north_v": v_east_n},
         },
         "overpass_aimesh_faces": overpass_checks,
-        "cannon_3d_hull_clearance": cannon_clearance,
+        "cannon_triangle_mesh_collision_proof": cannon_clearance,
         "defender_slot_clearances": defender_clearances,
-        "nearby_prop_clearances": nearby_prop_clearances,
+        "nearby_prop_origin_screening_not_hull": nearby_prop_screening,
         "fort_boundary_audit_summary": {
             "eps": fort_audit["fort_defender_eps_summary"],
             "towers": fort_audit["tower_firing_posts_summary"],
@@ -387,25 +645,26 @@ def main():
     ap.add_argument("--in", dest="in_sco", required=True, help="Input scn_town_10_walls.sco")
     ap.add_argument("--out", dest="out_sco", required=True, help="Output scn_town_10_walls.sco")
     ap.add_argument("--audit", dest="audit_out", default="docs/tulga_west_ladder_audit.json", help="Audit JSON output path")
-    ap.add_argument("--cannon-brf", dest="cannon_brf", default="", help="Optional w1866_towns_geo.brf for exact 3D cannon hull clearance")
+    ap.add_argument("--cannon-brf", dest="cannon_brf", required=True, help="Required w1866_towns_geo.brf for bo_french_cannon 3D collision proof")
+    ap.add_argument("--ladder-brf", dest="ladder_brf", required=True, help="Required wsc_strongholds_geo.brf for bo_siege_ladder_move_6m_new 3D collision proof")
     args = ap.parse_args()
 
-    brf = Path(args.cannon_brf) if args.cannon_brf else None
     rep = inject_west_ladder_and_overpass(
         Path(args.in_sco),
         Path(args.out_sco),
         Path(args.audit_out) if args.audit_out else None,
-        brf,
+        Path(args.cannon_brf),
+        Path(args.ladder_brf),
     )
     sc = rep["scene_counts"]
     ld = rep["injected_ladder"]
-    cc = rep["cannon_3d_hull_clearance"]
+    cc = rep["cannon_triangle_mesh_collision_proof"]
     print(
         f"[Inject OK] {rep['output_sco']} sha256={rep['output_sha256'][:12]} "
         f"objs={sc['objects_before']}->{sc['objects_after']} "
         f"faces={sc['aimesh_faces_before']}->{sc['aimesh_faces_after']} "
-        f"ladder=spr_siege_ladder_6m@{ld['origin']} slope={ld['slope_deg']}deg "
-        f"cannon_hull_min3d={cc.get('min_rail_3d_m', 'n/a')}m "
+        f"tri_pairs={cc['triangle_pairs_evaluated']} intersect={cc['intersecting_triangle_pairs']} "
+        f"cannon_min3d={cc['min_mesh_3d_m']}m cannon_minxy={cc['min_mesh_xy_m']}m "
         f"overpass_bfs={sum(1 for f in rep['overpass_aimesh_faces'] if f['bfs_reachable_from_ep10'])}/6"
     )
 
