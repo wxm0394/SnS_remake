@@ -6,7 +6,8 @@
 # Heavy binary game assets (managed outside source control)
 Textures/
 Resource/
-SceneObj/
+SceneObj/*
+!SceneObj/scn_town_10_walls.sco
 Sounds/
 Music/
 Data/
