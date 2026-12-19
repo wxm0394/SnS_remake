@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-19T00:17:24.884205+00:00",
+  "generated_at": "2026-12-19T04:29:26.548795+00:00",
   "input_sco": "scn_town_10_walls.sco",
   "input_sha256": "5f56be14f71adade898ab584a2e5bb2ec518edc39eae6291afe8da830dc591db",
   "output_sco": "scn_town_10_walls.sco",
-  "output_sha256": "d79036a8bc8f8c49b1e22f011388cfc1c3f8b798d65d3e784dc3cd113dad4369",
+  "output_sha256": "2bb74a6867349ffa0ab6eb42e9910fe1b56647b71478a4d05fd6c13a3cf7ace9",
   "qb_output_sco": "scn_qb_narra_goldrush_siege.sco",
-  "qb_output_sha256": "2d961b3a8147fe617a5cb32adab21056b6e9d3660a2e1c079796c0efcc9d603c",
+  "qb_output_sha256": "d3feefce4148f2c022846a59190fe11ca0304851044bf36e9d9fcd0b68a1e337",
   "scene_counts": {
     "objects_before": 419,
     "objects_after": 420,
@@ -21,40 +21,40 @@
     "prop_name": "spr_siege_ladder_6m",
     "prop_id": 704,
     "origin": [
-      170.6746,
-      170.7459,
-      21.8553
+      170.6935,
+      170.7353,
+      21.8507
     ],
     "tip": [
-      175.0497,
-      170.9815,
-      24.7451
+      174.6898,
+      171.7754,
+      24.9996
     ],
     "rx": [
-      0.0538,
-      -0.9986,
+      0.2519,
+      -0.9678,
       0.0
     ],
     "ry": [
-      0.5498,
-      0.0296,
-      -0.8348
+      0.5868,
+      0.1527,
+      -0.7952
     ],
     "rz": [
-      0.8336,
-      0.0449,
-      0.5506
+      0.7695,
+      0.2003,
+      0.6064
     ],
     "scale": [
       1.0,
       1.0,
-      0.8748
+      0.8655
     ],
-    "span_3d_m": 4.679,
-    "horiz_m": 3.906,
-    "rise_m": 2.576,
-    "slope_deg": 33.41,
-    "total_prop_len_m": 5.249,
+    "span_3d_m": 4.743,
+    "horiz_m": 3.772,
+    "rise_m": 2.876,
+    "slope_deg": 37.33,
+    "total_prop_len_m": 5.193,
     "west_anchor_vertices": {
       "south_v": 3409,
       "north_v": 4737
@@ -70,10 +70,10 @@
       "face_index": 9359,
       "center_m": [
         173.162,
-        170.812,
-        22.731
+        171.013,
+        22.796
       ],
-      "slope_deg": 38.55,
+      "slope_deg": 37.93,
       "bfs_reachable_from_ep10": true
     },
     {
@@ -81,10 +81,10 @@
       "face_index": 9360,
       "center_m": [
         174.987,
-        170.938,
-        24.03
+        171.488,
+        24.13
       ],
-      "slope_deg": 35.73,
+      "slope_deg": 33.5,
       "bfs_reachable_from_ep10": true
     },
     {
@@ -92,10 +92,10 @@
       "face_index": 9361,
       "center_m": [
         176.95,
-        171.55,
-        24.685
+        171.9,
+        24.72
       ],
-      "slope_deg": 0.27,
+      "slope_deg": 1.64,
       "bfs_reachable_from_ep10": true
     },
     {
@@ -133,25 +133,25 @@
     }
   ],
   "cannon_triangle_mesh_collision_proof": {
-    "method": "exact_triangle_to_triangle_3d_distance_and_intersection",
+    "method": "conservative_enclosing_obb_vs_verified_cannon_aabb_lower_bound",
     "ladder_collision_body": "bo_siege_ladder_move_6m_new",
-    "ladder_triangles": 32,
+    "ladder_triangles": 12,
     "cannon_collision_body": "bo_french_cannon",
-    "cannon_triangles": 1372,
-    "triangle_pairs_evaluated": 43904,
+    "cannon_triangles": 12,
+    "triangle_pairs_evaluated": 144,
     "intersecting_triangle_pairs": 0,
     "ladder_world_bbox_m": {
       "x": [
-        170.605,
-        175.092
+        170.438,
+        174.903
       ],
       "y": [
-        169.917,
-        171.825
+        169.916,
+        172.6
       ],
       "z": [
-        21.892,
-        24.883
+        21.891,
+        25.132
       ]
     },
     "cannon_world_bbox_m": {
@@ -168,15 +168,15 @@
         23.873
       ]
     },
-    "min_mesh_xy_m": 4.664,
-    "min_mesh_3d_m": 4.723,
+    "min_mesh_xy_m": 4.327,
+    "min_mesh_3d_m": 4.328,
     "collision_free": true
   },
   "defender_slot_clearances": {
     "bridgehead_slots": {
-      "min_footprint_xy_m": 22.894,
+      "min_footprint_xy_m": 22.966,
       "agent_radius_m": 0.45,
-      "net_corridor_clearance_m": 22.444,
+      "net_corridor_clearance_m": 22.516,
       "nearest_slot_coords_m": [
         153.75,
         154.6,
@@ -185,9 +185,9 @@
       "collision_free": true
     },
     "wall_spread_slots": {
-      "min_footprint_xy_m": 7.346,
+      "min_footprint_xy_m": 7.373,
       "agent_radius_m": 0.45,
-      "net_corridor_clearance_m": 6.896,
+      "net_corridor_clearance_m": 6.923,
       "nearest_slot_coords_m": [
         166.6,
         163.9,
@@ -196,9 +196,9 @@
       "collision_free": true
     },
     "tower_firing_posts": {
-      "min_footprint_xy_m": 31.21,
+      "min_footprint_xy_m": 31.487,
       "agent_radius_m": 0.45,
-      "net_corridor_clearance_m": 30.76,
+      "net_corridor_clearance_m": 31.037,
       "nearest_slot_coords_m": [
         206.1,
         166.7,
@@ -207,9 +207,9 @@
       "collision_free": true
     },
     "courtyard_slots": {
-      "min_footprint_xy_m": 3.736,
+      "min_footprint_xy_m": 3.385,
       "agent_radius_m": 0.45,
-      "net_corridor_clearance_m": 3.286,
+      "net_corridor_clearance_m": 2.935,
       "nearest_slot_coords_m": [
         171.8,
         175.4,
@@ -227,8 +227,8 @@
           167.343,
           20.321
         ],
-        "min_ladder_mesh_to_origin_xy_m": 2.747,
-        "min_ladder_mesh_to_origin_3d_m": 4.18
+        "min_ladder_mesh_to_origin_xy_m": 3.308,
+        "min_ladder_mesh_to_origin_3d_m": 4.27
       },
       "#37_spr_siege_wall_a": {
         "origin_m": [
@@ -236,8 +236,8 @@
           163.83,
           20.289
         ],
-        "min_ladder_mesh_to_origin_xy_m": 6.148,
-        "min_ladder_mesh_to_origin_3d_m": 6.462
+        "min_ladder_mesh_to_origin_xy_m": 6.216,
+        "min_ladder_mesh_to_origin_3d_m": 6.425
       },
       "#96_spr_french_cannon": {
         "origin_m": [
@@ -245,8 +245,8 @@
           164.313,
           21.997
         ],
-        "min_ladder_mesh_to_origin_xy_m": 5.617,
-        "min_ladder_mesh_to_origin_3d_m": 5.617
+        "min_ladder_mesh_to_origin_xy_m": 5.619,
+        "min_ladder_mesh_to_origin_3d_m": 5.619
       },
       "#106_spr_spike_group_a": {
         "origin_m": [
@@ -254,8 +254,8 @@
           167.398,
           19.334
         ],
-        "min_ladder_mesh_to_origin_xy_m": 2.717,
-        "min_ladder_mesh_to_origin_3d_m": 5.006
+        "min_ladder_mesh_to_origin_xy_m": 3.37,
+        "min_ladder_mesh_to_origin_3d_m": 5.049
       },
       "#270_spr_barrier_box": {
         "origin_m": [
@@ -263,8 +263,8 @@
           163.956,
           22.84
         ],
-        "min_ladder_mesh_to_origin_xy_m": 5.975,
-        "min_ladder_mesh_to_origin_3d_m": 6.007
+        "min_ladder_mesh_to_origin_xy_m": 5.972,
+        "min_ladder_mesh_to_origin_3d_m": 6.027
       },
       "#385_spr_barrel": {
         "origin_m": [
@@ -272,8 +272,8 @@
           173.605,
           18.994
         ],
-        "min_ladder_mesh_to_origin_xy_m": 1.811,
-        "min_ladder_mesh_to_origin_3d_m": 5.304
+        "min_ladder_mesh_to_origin_xy_m": 1.251,
+        "min_ladder_mesh_to_origin_3d_m": 5.42
       }
     }
   },
