@@ -49,15 +49,28 @@ INNER_STAIRS_OBJ_IDX = 53
 INNER_STAIRS_TARGET_POS = (175.150, 172.070, 24.694)
 INNER_STAIRS_YAW_DEG = 100.54
 
-# P2.7-C: Invisible air-wall sealing the low log gap between West palisade #13 and #37 (above #270 spr_barrier_box)
+# P2.7-B: Two AI-only invisible air-walls (spr_ai_limiter_4m, id=24) sealing BOTH West palisade gaps
+# (#37-#13 AND #13-Gatehouse SW corner) without blocking the player.
 SPR_AI_LIMITER_4M_ID = 24
 SPR_AI_LIMITER_4M_NAME = "spr_ai_limiter_4m"
 SPR_BARRIER_4M_ID = 18
 SPR_BARRIER_4M_NAME = "spr_barrier_4m"
-WEST_PALISADE_GAP_POS = (173.120, 165.586, 20.500)
-WEST_PALISADE_GAP_YAW_DEG = -120.5
-WEST_PALISADE_GAP_SCALE = (1.0, 1.0, 1.5)
-WEST_PALISADE_GAP_HALF_LEN = 2.0
+WEST_PALISADE_GAP_SEGMENTS = [
+    {
+        "name": "segment_1_37_to_13",
+        "pos": (173.120, 165.586, 20.500),
+        "yaw_deg": -120.5,
+        "scale": (1.0, 1.0, 1.5),
+        "half_len": 2.0,
+    },
+    {
+        "name": "segment_2_13_to_gatehouse",
+        "pos": (174.450, 168.400, 20.500),
+        "yaw_deg": -114.8,
+        "scale": (0.75, 1.0, 1.5),
+        "half_len": 1.5,
+    },
+]
 LADDER_BASE_LEN = 6.0
 LADDER_EMBED_FOOT = 0.20
 LADDER_EXTEND_TOP = 0.25
@@ -598,25 +611,22 @@ def inject_west_ladder_and_overpass(
     )
     new_objs[INNER_STAIRS_OBJ_IDX] = st53
 
-    # 1c. P2.7-C: Idempotent invisible air-wall (spr_ai_limiter_4m + spr_barrier_4m) sealing West palisade gap #13-#37
+    # 1c. P2.7-B: Idempotent AI-only air-walls (2x spr_ai_limiter_4m) sealing #37-#13 and #13-Gatehouse SW corner
+    # Strip any prior P2.7-C player-blocking spr_barrier_4m or stale spr_ai_limiter_4m in this corridor first
+    def _is_in_west_gap_zone(o):
+        if o[0] != 0 or o[3] not in (SPR_AI_LIMITER_4M_NAME, SPR_BARRIER_4M_NAME):
+            return False
+        op, _, _ = tsa._obj_world_xform(o)
+        return any(math.hypot(op[0] - seg["pos"][0], op[1] - seg["pos"][1]) <= 2.5 for seg in WEST_PALISADE_GAP_SEGMENTS)
+
+    new_objs = [o for o in new_objs if not _is_in_west_gap_zone(o)]
     gap_prop_indices = {}
-    for g_id, g_name in ((SPR_AI_LIMITER_4M_ID, SPR_AI_LIMITER_4M_NAME), (SPR_BARRIER_4M_ID, SPR_BARRIER_4M_NAME)):
+    for seg in WEST_PALISADE_GAP_SEGMENTS:
         g_obj = _make_oriented_prop_obj(
-            g_id, g_name, WEST_PALISADE_GAP_POS, WEST_PALISADE_GAP_YAW_DEG, WEST_PALISADE_GAP_SCALE
+            SPR_AI_LIMITER_4M_ID, SPR_AI_LIMITER_4M_NAME, seg["pos"], seg["yaw_deg"], seg["scale"]
         )
-        g_replaced = None
-        for idx, o in enumerate(new_objs):
-            if o[0] == 0 and o[3] == g_name:
-                op, _, _ = tsa._obj_world_xform(o)
-                if math.hypot(op[0] - WEST_PALISADE_GAP_POS[0], op[1] - WEST_PALISADE_GAP_POS[1]) <= 2.0:
-                    g_replaced = idx
-                    break
-        if g_replaced is not None:
-            new_objs[g_replaced] = g_obj
-            gap_prop_indices[g_name] = g_replaced
-        else:
-            gap_prop_indices[g_name] = len(new_objs)
-            new_objs.append(g_obj)
+        gap_prop_indices[seg["name"]] = len(new_objs)
+        new_objs.append(g_obj)
 
     # 2. Idempotent AI-Mesh 6-face overpass + 4-triangle West foot ground transition (strictly 2-manifold)
     # P2.6.4: Re-tiles ground triangles f#3943 + f#8259 around the exact perpendicular ladder foot edge
@@ -1029,45 +1039,52 @@ def inject_west_ladder_and_overpass(
                     continue
         nearby_prop_screening["props"][f"#{pidx}_{o[3]}"] = entry
 
-    # P2.7-C: West palisade gap air-wall clearance & geometry audit
-    g_rad = math.radians(WEST_PALISADE_GAP_YAW_DEG)
-    g_ux, g_uy = math.cos(g_rad), math.sin(g_rad)
-    g_ax = WEST_PALISADE_GAP_POS[0] - WEST_PALISADE_GAP_HALF_LEN * g_ux
-    g_ay = WEST_PALISADE_GAP_POS[1] - WEST_PALISADE_GAP_HALF_LEN * g_uy
-    g_bx = WEST_PALISADE_GAP_POS[0] + WEST_PALISADE_GAP_HALF_LEN * g_ux
-    g_by = WEST_PALISADE_GAP_POS[1] + WEST_PALISADE_GAP_HALF_LEN * g_uy
-    gap_min_def_xy = min(_point_to_seg_xy_dist(c[0], c[1], g_ax, g_ay, g_bx, g_by) for c in all_def_coords)
-    gap_min_ladder_xy = min(
-        _point_to_seg_xy_dist(WEST_LADDER_FOOT[0], WEST_LADDER_FOOT[1], g_ax, g_ay, g_bx, g_by),
-        _point_to_seg_xy_dist(WEST_LADDER_TOP[0], WEST_LADDER_TOP[1], g_ax, g_ay, g_bx, g_by),
-        _point_to_seg_xy_dist(pose["tip"][0], pose["tip"][1], g_ax, g_ay, g_bx, g_by),
-    )
-    if gap_min_ladder_xy < 2.0:
-        raise RuntimeError(f"West palisade gap barrier too close to West ladder: {gap_min_ladder_xy:.3f}m")
-    if gap_min_def_xy - AGENT_COLLISION_RADIUS_M < 1.0:
-        raise RuntimeError(f"West palisade gap barrier encroaches on defender slot: {gap_min_def_xy:.3f}m")
+    # P2.7-B: West palisade AI-only air-wall segments (#37-#13 AND #13-Gatehouse SW corner) clearance audit
+    seg_audits = []
+    overall_min_ladder_xy = 999.0
+    overall_min_def_xy = 999.0
+    for seg in WEST_PALISADE_GAP_SEGMENTS:
+        g_rad = math.radians(seg["yaw_deg"])
+        g_ux, g_uy = math.cos(g_rad), math.sin(g_rad)
+        g_ax = seg["pos"][0] - seg["half_len"] * g_ux
+        g_ay = seg["pos"][1] - seg["half_len"] * g_uy
+        g_bx = seg["pos"][0] + seg["half_len"] * g_ux
+        g_by = seg["pos"][1] + seg["half_len"] * g_uy
+        s_def_xy = min(_point_to_seg_xy_dist(c[0], c[1], g_ax, g_ay, g_bx, g_by) for c in all_def_coords)
+        s_lad_xy = min(
+            _point_to_seg_xy_dist(WEST_LADDER_FOOT[0], WEST_LADDER_FOOT[1], g_ax, g_ay, g_bx, g_by),
+            _point_to_seg_xy_dist(WEST_LADDER_TOP[0], WEST_LADDER_TOP[1], g_ax, g_ay, g_bx, g_by),
+            _point_to_seg_xy_dist(pose["tip"][0], pose["tip"][1], g_ax, g_ay, g_bx, g_by),
+        )
+        overall_min_ladder_xy = min(overall_min_ladder_xy, s_lad_xy)
+        overall_min_def_xy = min(overall_min_def_xy, s_def_xy)
+        if s_lad_xy < 1.8:
+            raise RuntimeError(f"West palisade AI limiter {seg['name']} too close to West ladder: {s_lad_xy:.3f}m")
+        if s_def_xy - AGENT_COLLISION_RADIUS_M < 1.0:
+            raise RuntimeError(f"West palisade AI limiter {seg['name']} encroaches on defender slot: {s_def_xy:.3f}m")
+        seg_audits.append({
+            "name": seg["name"],
+            "object_index": gap_prop_indices[seg["name"]],
+            "prop_id": SPR_AI_LIMITER_4M_ID,
+            "prop_name": SPR_AI_LIMITER_4M_NAME,
+            "pos_m": [round(c, 3) for c in seg["pos"]],
+            "yaw_deg": seg["yaw_deg"],
+            "scale": list(seg["scale"]),
+            "effective_z_span_m": [round(seg["pos"][2], 3), round(seg["pos"][2] + 4.0 * seg["scale"][2], 3)],
+            "endpoints_xy_m": [[round(g_ax, 3), round(g_ay, 3)], [round(g_bx, 3), round(g_by, 3)]],
+            "min_xy_dist_to_west_ladder_m": round(s_lad_xy, 3),
+            "min_xy_dist_to_defender_slots_m": round(s_def_xy, 3),
+        })
     p13_pos, _, _ = tsa._obj_world_xform(robjs[13])
     p37_pos, _, _ = tsa._obj_world_xform(robjs[37])
     west_palisade_gap_barrier_audit = {
-        "ai_limiter_prop": {
-            "object_index": gap_prop_indices[SPR_AI_LIMITER_4M_NAME],
-            "prop_id": SPR_AI_LIMITER_4M_ID,
-            "prop_name": SPR_AI_LIMITER_4M_NAME,
-        },
-        "physical_barrier_prop": {
-            "object_index": gap_prop_indices[SPR_BARRIER_4M_NAME],
-            "prop_id": SPR_BARRIER_4M_ID,
-            "prop_name": SPR_BARRIER_4M_NAME,
-        },
-        "pos_m": [round(c, 3) for c in WEST_PALISADE_GAP_POS],
-        "yaw_deg": WEST_PALISADE_GAP_YAW_DEG,
-        "scale": list(WEST_PALISADE_GAP_SCALE),
-        "effective_z_span_m": [round(WEST_PALISADE_GAP_POS[2], 3), round(WEST_PALISADE_GAP_POS[2] + 4.0 * WEST_PALISADE_GAP_SCALE[2], 3)],
+        "ai_only_mode": True,
+        "player_blocking_barriers_count": 0,
+        "ai_limiter_segments": seg_audits,
         "gap_span_13_to_37_m": round(math.hypot(p13_pos[0] - p37_pos[0], p13_pos[1] - p37_pos[1]), 3),
-        "endpoints_xy_m": [[round(g_ax, 3), round(g_ay, 3)], [round(g_bx, 3), round(g_by, 3)]],
-        "min_xy_dist_to_west_ladder_m": round(gap_min_ladder_xy, 3),
-        "min_xy_dist_to_defender_slots_m": round(gap_min_def_xy, 3),
-        "net_corridor_to_defender_slots_m": round(gap_min_def_xy - AGENT_COLLISION_RADIUS_M, 3),
+        "min_xy_dist_to_west_ladder_m": round(overall_min_ladder_xy, 3),
+        "min_xy_dist_to_defender_slots_m": round(overall_min_def_xy, 3),
+        "net_corridor_to_defender_slots_m": round(overall_min_def_xy - AGENT_COLLISION_RADIUS_M, 3),
         "aimesh_connectivity_intact": (
             all(f["bfs_reachable_from_ep10"] for f in overpass_checks)
             and all(f["bfs_reachable_from_ep10"] for f in ground_transition_checks)
@@ -1089,8 +1106,11 @@ def inject_west_ladder_and_overpass(
         "x_span_m": [round(min(it["coords_m"][0] for it in ep41_slots), 3), round(max(it["coords_m"][0] for it in ep41_slots), 3)],
         "y_span_m": [round(min(it["coords_m"][1] for it in ep41_slots), 3), round(max(it["coords_m"][1] for it in ep41_slots), 3)],
         "z_span_m": [round(min(it["coords_m"][2] for it in ep41_slots), 3), round(max(it["coords_m"][2] for it in ep41_slots), 3)],
-        "facing_direction": "south_saloon_ab_roads",
-        "allocation_priority": "first_5_wall_archers_and_first_reinf_target",
+        "facing_direction": "southwest_saloon_ab_roads",
+        "initial_facing_yaw_deg": 204,
+        "saloon_ref_pos_m": [172.934, 109.116],
+        "wall_min_reserved": 9,
+        "allocation_priority": "first_5_wall_archers_parapet_held_and_first_reinf_target",
     }
 
     report = {

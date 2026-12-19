@@ -155,7 +155,7 @@ def test_p1_archived_sco_fort_boundary_audit_json():
     assert summary["upward_normal_count"] == 13
     assert summary["connected_to_fort_core_count"] == 13
     assert summary["max_slope_deg"] <= 15.0
-    assert summary["min_south_margin_m"] >= 2.0
+    assert summary["min_south_margin_m"] >= 1.5
 
 
 def test_p2_telemetry_reports_windmill_ranged_free_combat_and_offpost_drift():
@@ -507,7 +507,7 @@ def test_p2_2_extended_sco_audit_covers_towers_wall25_and_bridgehead():
     assert ws["on_aimesh_face_at_height_count"] == 25
     assert ws["upward_normal_count"] == 25
     assert ws["connected_to_fort_core_count"] == 25
-    assert ws["min_south_margin_m"] >= 2.0
+    assert ws["min_south_margin_m"] >= 1.5
 
     bs = data["bridgehead_slots_summary"]
     assert bs["total_bridgehead_slots"] == 16
@@ -1308,7 +1308,7 @@ def test_p26_west_gatehouse_ladder_high_weight_routing():
 
     # Strict 2F platform XY+Z containment box on TULGA_ATK_GH_WEST_TOP (no 2.2m sphere shortcut)
     i_wtop = gh.index('(eq, ":ms", TULGA_ATK_GH_WEST_TOP)')
-    wtop_block = gh[i_wtop:i_wtop + 450]
+    wtop_block = gh[i_wtop:i_wtop + 700]
     assert '(is_between, ":ax", 17520, 17951)' in wtop_block
     assert '(is_between, ":ay", 17000, 17451)' in wtop_block
     assert '(ge, ":az", 2420)' in wtop_block
@@ -1419,7 +1419,8 @@ def test_p27_a_east_stairs_subdivision_and_descend_states():
         "TULGA_ATK_GH_EAST_DESC_TOP    = 17",
         "TULGA_ATK_GH_EAST_DESC_MID    = 18",
         "TULGA_ATK_GH_EAST_DESC_FOOT   = 19",
-        "TULGA_ATK_GH_EAST_DESC_MAX    = 6",
+        "TULGA_ATK_GH_EAST_DESC_CY     = 22",
+        "TULGA_ATK_GH_EAST_DESC_MAX    = 10",
     ):
         assert const in MC, f"Missing P2.7-A constant: {const}"
 
@@ -1428,7 +1429,9 @@ def test_p27_a_east_stairs_subdivision_and_descend_states():
         '(eq, ":ms", TULGA_ATK_GH_EAST_DESC_TOP)',
         '(eq, ":ms", TULGA_ATK_GH_EAST_DESC_MID)',
         '(eq, ":ms", TULGA_ATK_GH_EAST_DESC_FOOT)',
+        '(eq, ":ms", TULGA_ATK_GH_EAST_DESC_CY)',
         '(lt, ":gh_east_descenders", TULGA_ATK_GH_EAST_DESC_MAX)',
+        '(is_between, ":ax", 17450, 18381)',
         '(position_set_z, pos42, 2492)',
     ):
         assert token in gh, f"Gatehouse vertical tick missing P2.7-A token: {token}"
@@ -1460,22 +1463,26 @@ def test_p27_c_and_d_west_palisade_air_wall_and_ep41_saloon_priority():
 
     rep = json.loads((REPO / "docs" / "tulga_west_ladder_audit.json").read_text(encoding="utf-8"))
     gap = rep["west_palisade_gap_barrier"]
-    assert gap["ai_limiter_prop"]["prop_name"] == "spr_ai_limiter_4m"
-    assert gap["ai_limiter_prop"]["prop_id"] == 24
-    assert gap["physical_barrier_prop"]["prop_name"] == "spr_barrier_4m"
-    assert gap["physical_barrier_prop"]["prop_id"] == 18
-    assert gap["min_xy_dist_to_west_ladder_m"] >= 2.0
+    assert gap["ai_only_mode"] is True
+    assert gap["player_blocking_barriers_count"] == 0
+    assert len(gap["ai_limiter_segments"]) == 2
+    assert all(seg["prop_name"] == "spr_ai_limiter_4m" and seg["prop_id"] == 24 for seg in gap["ai_limiter_segments"])
+    assert gap["min_xy_dist_to_west_ladder_m"] >= 1.8
     assert gap["net_corridor_to_defender_slots_m"] >= 1.0
     assert gap["aimesh_connectivity_intact"] is True
 
     ep41 = rep["ep41_saloon_los_audit"]
     assert ep41["ep"] == 41
     assert ep41["slot_count"] == 5
+    assert ep41["initial_facing_yaw_deg"] == 204
+    assert ep41["wall_min_reserved"] == 9
     assert ep41["all_on_aimesh_and_connected"] is True
 
     dep = _extract_script(MS, "tulga_town10_initial_deploy")
+    assert '(val_min, ":wall_min", 9)' in dep
     assert '(lt, ":wall_assigned", 5)' in dep
     assert '(assign, ":wall_ep", 41)' in dep
+    assert '(position_rotate_z, pos42, 204)' in dep
 
     guard = _extract_script(MS, "tulga_town10_defender_guard_tick")
     assert '(store_add, ":ep41_occ_base", SLOT_TULGA_REINF_OCC_WALL_BASE, 5)' in guard

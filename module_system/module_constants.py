@@ -1951,10 +1951,11 @@ TULGA_ATK_GH_TOP_DECK         = 13   # Gatehouse 2F upper landing (182.3, 172.3,
 TULGA_ATK_GH_WEST_FOOT        = 14   # West ladder foot on flat AI-Mesh (170.75, 170.75, Z=22.10)
 TULGA_ATK_GH_WEST_MID         = 15   # West ladder mid-ramp 3D waypoint (172.60, 171.41, Z=23.68)
 TULGA_ATK_GH_WEST_TOP         = 16   # Gatehouse 2F flat deck target (176.50, 172.07, Z=24.92) -> release only inside 2F box X:[175.2..179.5], Y:[170.0..174.5], Z>=24.20m
-TULGA_ATK_GH_EAST_DESC_TOP    = 17   # P2.7-A: East stairs 2F doorway top (180.00, 172.10, Z=24.15)
-TULGA_ATK_GH_EAST_DESC_MID    = 18   # P2.7-A: East stairs mid-descent (181.38, 172.93, Z=22.63)
-TULGA_ATK_GH_EAST_DESC_FOOT   = 19   # P2.7-A: East stairs courtyard foot (182.75, 173.75, Z=21.10) -> release into courtyard
-TULGA_ATK_GH_EAST_DESC_MAX    = 6    # P2.7-A: Max concurrent 2F->courtyard East stairs descenders
+TULGA_ATK_GH_EAST_DESC_TOP    = 17   # P2.7-A: East stairs 2F doorway top (180.25, 172.28, Z=23.79)
+TULGA_ATK_GH_EAST_DESC_MID    = 18   # P2.7-A: East stairs mid-descent (182.10, 173.00, Z=22.40)
+TULGA_ATK_GH_EAST_DESC_FOOT   = 19   # P2.7-A: East stairs North foot (182.00, 176.00, Z=20.32)
+TULGA_ATK_GH_EAST_DESC_CY     = 22   # P2.7-A: Courtyard entry (179.00, 178.50, Z=19.90) -> release to free combat
+TULGA_ATK_GH_EAST_DESC_MAX    = 10   # P2.7-A: Max concurrent 2F->courtyard East stairs descenders
 TULGA_ATK_GH_MAX_CLIMBERS     = 14   # Total Gatehouse vertical assault cap (10 West ladder + 4 East stairs)
 TULGA_ATK_GH_WEST_MAX_CLIMBERS = 10  # High-weight West ladder lane concurrency cap
 TULGA_ATK_GH_EAST_MAX_CLIMBERS = 4   # Secondary East staircase lane concurrency cap

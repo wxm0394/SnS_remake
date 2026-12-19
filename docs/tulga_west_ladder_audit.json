@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-19T10:41:10.779101+00:00",
+  "generated_at": "2026-12-19T15:34:28.302416+00:00",
   "input_sco": "scn_town_10_walls.sco",
-  "input_sha256": "a1b24f7a2190f33ff76374222f057f392b7efeacddad80597197a5c838bf9e88",
+  "input_sha256": "3d04a00d1e8b462e1d47d16529791a65ecab0df3e383f74c02e3e9aae9f35160",
   "output_sco": "scn_town_10_walls.sco",
-  "output_sha256": "a1b24f7a2190f33ff76374222f057f392b7efeacddad80597197a5c838bf9e88",
+  "output_sha256": "3d04a00d1e8b462e1d47d16529791a65ecab0df3e383f74c02e3e9aae9f35160",
   "qb_output_sco": "scn_qb_narra_goldrush_siege.sco",
-  "qb_output_sha256": "2bafacf3e656289123bbf2e880d7beb3f17c864658fc7cbe542b73ba697223e6",
+  "qb_output_sha256": "982a62d840662a48c37e483dcadc1ddd8de6d23ede7951551589f9e827ac1555",
   "scene_counts": {
     "objects_before": 422,
     "objects_after": 422,
@@ -48,43 +48,78 @@
     "min_defender_net_corridor_m": 4.273
   },
   "west_palisade_gap_barrier": {
-    "ai_limiter_prop": {
-      "object_index": 420,
-      "prop_id": 24,
-      "prop_name": "spr_ai_limiter_4m"
-    },
-    "physical_barrier_prop": {
-      "object_index": 421,
-      "prop_id": 18,
-      "prop_name": "spr_barrier_4m"
-    },
-    "pos_m": [
-      173.12,
-      165.586,
-      20.5
-    ],
-    "yaw_deg": -120.5,
-    "scale": [
-      1.0,
-      1.0,
-      1.5
-    ],
-    "effective_z_span_m": [
-      20.5,
-      26.5
+    "ai_only_mode": true,
+    "player_blocking_barriers_count": 0,
+    "ai_limiter_segments": [
+      {
+        "name": "segment_1_37_to_13",
+        "object_index": 420,
+        "prop_id": 24,
+        "prop_name": "spr_ai_limiter_4m",
+        "pos_m": [
+          173.12,
+          165.586,
+          20.5
+        ],
+        "yaw_deg": -120.5,
+        "scale": [
+          1.0,
+          1.0,
+          1.5
+        ],
+        "effective_z_span_m": [
+          20.5,
+          26.5
+        ],
+        "endpoints_xy_m": [
+          [
+            174.135,
+            167.309
+          ],
+          [
+            172.105,
+            163.863
+          ]
+        ],
+        "min_xy_dist_to_west_ladder_m": 4.763,
+        "min_xy_dist_to_defender_slots_m": 5.019
+      },
+      {
+        "name": "segment_2_13_to_gatehouse",
+        "object_index": 421,
+        "prop_id": 24,
+        "prop_name": "spr_ai_limiter_4m",
+        "pos_m": [
+          174.45,
+          168.4,
+          20.5
+        ],
+        "yaw_deg": -114.8,
+        "scale": [
+          0.75,
+          1.0,
+          1.5
+        ],
+        "effective_z_span_m": [
+          20.5,
+          26.5
+        ],
+        "endpoints_xy_m": [
+          [
+            175.079,
+            169.762
+          ],
+          [
+            173.821,
+            167.038
+          ]
+        ],
+        "min_xy_dist_to_west_ladder_m": 2.444,
+        "min_xy_dist_to_defender_slots_m": 6.523
+      }
     ],
     "gap_span_13_to_37_m": 4.036,
-    "endpoints_xy_m": [
-      [
-        174.135,
-        167.309
-      ],
-      [
-        172.105,
-        163.863
-      ]
-    ],
-    "min_xy_dist_to_west_ladder_m": 4.763,
+    "min_xy_dist_to_west_ladder_m": 2.444,
     "min_xy_dist_to_defender_slots_m": 5.019,
     "net_corridor_to_defender_slots_m": 4.569,
     "aimesh_connectivity_intact": true
@@ -133,8 +168,14 @@
       22.25,
       22.25
     ],
-    "facing_direction": "south_saloon_ab_roads",
-    "allocation_priority": "first_5_wall_archers_and_first_reinf_target"
+    "facing_direction": "southwest_saloon_ab_roads",
+    "initial_facing_yaw_deg": 204,
+    "saloon_ref_pos_m": [
+      172.934,
+      109.116
+    ],
+    "wall_min_reserved": 9,
+    "allocation_priority": "first_5_wall_archers_parapet_held_and_first_reinf_target"
   },
   "injected_ladder": {
     "object_index": 419,
@@ -626,7 +667,7 @@
       "upward_normal_count": 13,
       "connected_to_fort_core_count": 13,
       "max_slope_deg": 13.79,
-      "min_south_margin_m": 2.0
+      "min_south_margin_m": 1.9
     },
     "towers": {
       "total_tower_slots": 8,
@@ -644,7 +685,7 @@
       "upward_normal_count": 25,
       "connected_to_fort_core_count": 25,
       "max_slope_deg": 8.71,
-      "min_south_margin_m": 2.8
+      "min_south_margin_m": 1.65
     },
     "bridge16": {
       "total_bridgehead_slots": 16,

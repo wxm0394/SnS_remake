@@ -31,10 +31,14 @@ import _tulga_siege_aimesh as tsa
 def fort_south_min_y_m(x: float) -> float:
     if x < 156.5:
         return 150.0
-    if x < 168.5:
+    if x < 165.4:
         return 160.0
+    if x < 169.2:
+        return 160.7 + 0.25 * (x - 165.4)
+    if x < 172.1:
+        return 161.7 + 0.91 * (x - 169.2)
     if x < 176.2:
-        return 160.0 + 0.85 * (x - 168.5)
+        return min(170.0, 164.3 + 1.50 * (x - 172.1))
     return 165.0
 
 
