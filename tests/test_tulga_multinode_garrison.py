@@ -1352,7 +1352,13 @@ def test_p26_west_gatehouse_ladder_sco_audit_and_tracked_binary():
 
     assert rep["injected_ladder"]["prop_name"] == "spr_siege_ladder_6m"
     assert rep["injected_ladder"]["prop_id"] == 704
-    assert rep["injected_ladder"]["slope_deg"] <= 38.0
+    assert rep["injected_ladder"]["slope_deg"] <= 41.0
+    st53 = rep["relocated_inner_stairs_53"]
+    assert st53["object_index"] == 53
+    assert st53["prop_name"] == "spr_earth_stairs_c"
+    assert st53["new_pos_m"] == [175.15, 172.07, 24.694]
+    assert st53["ascending_local_y_world_dir"][0] < -0.95  # climbs WEST up to doorway sill
+    assert st53["min_defender_net_corridor_m"] >= 2.0
 
     faces = rep["overpass_aimesh_faces"]
     assert len(faces) == 6

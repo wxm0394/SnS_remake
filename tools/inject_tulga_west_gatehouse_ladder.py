@@ -36,9 +36,18 @@ SPR_SIEGE_LADDER_6M_ID = 704
 SPR_SIEGE_LADDER_6M_NAME = "spr_siege_ladder_6m"
 
 WEST_LADDER_FOOT = (170.750, 170.750, 22.104)
-# P2.6.3: Centered on the actual doorway opening (+0.74m North/Left in East-facing front view,
-# because #32 spr_earth_gate_a origin sits at the South post) and raised flush with sill log (slope 37.33deg <= 38deg)
-WEST_LADDER_TOP = (174.400, 171.700, 24.980)
+# P2.6.5 (PR #32): +50% further North shift (Y: 170.96 -> 171.70 -> 172.07) to clear South doorpost
+# and raised to 40.00deg (Z=25.262m, tip=25.296m) flush with sill top; paired with relocated inner stairs #53.
+WEST_LADDER_TOP = (174.275, 172.070, 25.262)
+
+# Relocated inner West-doorway step (#53 spr_earth_stairs_c, keeping #99 untouched and scale 0.605 intact):
+# Verified from live screenshot + #53/#99 .sco matrices: local +Y (ry) is the ASCENDING direction.
+# Setting yaw = +100.54deg (aligned with #20 spr_earth_gate_house_b West wall normal) sets
+# ry = (-0.983, -0.183, 0.0) pointing WEST up to the doorway sill, so agents climb UP from 2F floor (East)
+# out onto the sill/ladder and step DOWN from the ladder into 2F deck (bi-directional traversal).
+INNER_STAIRS_OBJ_IDX = 53
+INNER_STAIRS_TARGET_POS = (175.150, 172.070, 24.694)
+INNER_STAIRS_YAW_DEG = 100.54
 LADDER_BASE_LEN = 6.0
 LADDER_EMBED_FOOT = 0.20
 LADDER_EXTEND_TOP = 0.25
@@ -469,6 +478,7 @@ def _quad_z_both_triangulations(verts, face_vs, px: float, py: float):
 
 NEARBY_PROP_COLLISION_BODIES = {
     13: "bo_siege_wall_a",
+    53: "bo_earth_stairs_c",
     37: "bo_siege_wall_a",
     96: "bo_french_cannon",
     106: "bo_spike_group_a",
@@ -528,6 +538,28 @@ def inject_west_ladder_and_overpass(
     else:
         ladder_obj_idx = len(new_objs)
         new_objs.append(new_ladder)
+
+    # 1b. Relocate existing #53 spr_earth_stairs_c inside West doorway for bi-directional 2F <-> sill traversal
+    st53 = list(new_objs[INNER_STAIRS_OBJ_IDX])
+    if st53[3] != "spr_earth_stairs_c":
+        raise RuntimeError(f"Expected obj #{INNER_STAIRS_OBJ_IDX} to be spr_earth_stairs_c, got {st53[3]}")
+    st53_old_vals = struct.unpack("<i12f", st53[2])
+    st53_meta = st53_old_vals[0]
+    st53_old_pos = st53_old_vals[10:13]
+    st53_old_yaw = math.degrees(math.atan2(st53_old_vals[2], st53_old_vals[1]))
+    st53_rad = math.radians(INNER_STAIRS_YAW_DEG)
+    st53_rx = (math.cos(st53_rad), math.sin(st53_rad), 0.0)
+    st53_ry = (-math.sin(st53_rad), math.cos(st53_rad), 0.0)
+    st53_rz = (0.0, 0.0, 1.0)
+    st53[2] = struct.pack(
+        "<i12f",
+        st53_meta,
+        st53_rx[0], st53_rx[1], st53_rx[2],
+        st53_ry[0], st53_ry[1], st53_ry[2],
+        st53_rz[0], st53_rz[1], st53_rz[2],
+        INNER_STAIRS_TARGET_POS[0], INNER_STAIRS_TARGET_POS[1], INNER_STAIRS_TARGET_POS[2],
+    )
+    new_objs[INNER_STAIRS_OBJ_IDX] = st53
 
     # 2. Idempotent AI-Mesh 6-face overpass + 4-triangle West foot ground transition (strictly 2-manifold)
     # P2.6.4: Re-tiles ground triangles f#3943 + f#8259 around the exact perpendicular ladder foot edge
@@ -724,13 +756,13 @@ def inject_west_ladder_and_overpass(
                 zs.append(z2)
         return zs
 
-    west_mid_zs = _probe_overpass_z(172.60, 171.23)
+    west_mid_zs = _probe_overpass_z(172.60, 171.41)
     ladder_tip_zs = _probe_overpass_z(pose["tip"][0], pose["tip"][1])
-    west_top_wp_zs = _probe_overpass_z(176.50, 171.70)
+    west_top_wp_zs = _probe_overpass_z(176.50, 172.07)
     if not west_mid_zs or not ladder_tip_zs or not west_top_wp_zs:
         raise RuntimeError("Key West ladder waypoint/tip fell outside overpass AI-Mesh faces")
 
-    west_mid_z_diff = max(abs(z - 23.55) for z in west_mid_zs)
+    west_mid_z_diff = max(abs(z - 23.68) for z in west_mid_zs)
     ladder_tip_z_diff = max(abs(z - pose["tip"][2]) for z in ladder_tip_zs)
     if max_centerline_err > 0.15 or west_mid_z_diff > 0.15:
         raise RuntimeError(
@@ -741,13 +773,13 @@ def inject_west_ladder_and_overpass(
     aimesh_surface_audit = {
         "max_centerline_z_error_m": round(max_centerline_err, 4),
         "max_quad_triangulation_warp_m": round(max_warp, 4),
-        "west_mid_waypoint_m": [172.60, 171.23, 23.55],
+        "west_mid_waypoint_m": [172.60, 171.41, 23.68],
         "west_mid_aimesh_z_m": [round(min(west_mid_zs), 4), round(max(west_mid_zs), 4)],
         "west_mid_max_abs_diff_m": round(west_mid_z_diff, 4),
         "ladder_tip_m": [round(pose["tip"][0], 3), round(pose["tip"][1], 3), round(pose["tip"][2], 4)],
         "ladder_tip_aimesh_z_m": [round(min(ladder_tip_zs), 4), round(max(ladder_tip_zs), 4)],
         "ladder_tip_max_abs_diff_m": round(ladder_tip_z_diff, 4),
-        "west_top_waypoint_m": [176.50, 171.70, 24.75],
+        "west_top_waypoint_m": [176.50, 172.07, 24.75],
         "west_top_aimesh_z_m": [round(min(west_top_wp_zs), 4), round(max(west_top_wp_zs), 4)],
         "centerline_samples": surface_samples,
         "height_aligned": (max_centerline_err <= 0.15 and west_mid_z_diff <= 0.15),
@@ -844,6 +876,30 @@ def inject_west_ladder_and_overpass(
         raise RuntimeError(f"Defender slot net corridor clearance too small in windmill_ep46: {wm_net:.3f}m")
     defender_clearances["total_defender_slots_checked"] = total_defender_slots_checked
 
+    # 6b. Audit relocated inner stairs #53 clearance against all 124 defender slots & ladder tip
+    all_def_coords = []
+    for k in ("bridgehead_slots", "wall_spread_slots", "tower_firing_posts", "courtyard_slots"):
+        all_def_coords.extend(it["coords_m"] for it in fort_audit[k])
+    all_def_coords.append(fort_audit["windmill_ep46"]["coords_m"])
+    st53_min_def_xy = min(math.hypot(c[0] - INNER_STAIRS_TARGET_POS[0], c[1] - INNER_STAIRS_TARGET_POS[1]) for c in all_def_coords)
+    st53_tip_dist_xy = math.hypot(pose["tip"][0] - INNER_STAIRS_TARGET_POS[0], pose["tip"][1] - INNER_STAIRS_TARGET_POS[1])
+    st53_scale = struct.unpack("<3f", robjs[INNER_STAIRS_OBJ_IDX][6])
+    relocated_inner_stairs_audit = {
+        "object_index": INNER_STAIRS_OBJ_IDX,
+        "prop_name": "spr_earth_stairs_c",
+        "prop_id": robjs[INNER_STAIRS_OBJ_IDX][1],
+        "previous_pos_m": [round(c, 3) for c in st53_old_pos],
+        "previous_yaw_deg": round(st53_old_yaw, 2),
+        "new_pos_m": [round(c, 3) for c in INNER_STAIRS_TARGET_POS],
+        "new_yaw_deg": INNER_STAIRS_YAW_DEG,
+        "ascending_local_y_world_dir": [round(c, 4) for c in st53_ry],
+        "orientation_note": "Local +Y climbs WEST (-X) from 2F deck (East, Z=24.694m) up to West doorway sill (aligned with #20 gatehouse West wall yaw 10.54+90=100.54deg), verified against live #99/#53 .sco matrices and screenshot.",
+        "scale": [round(c, 3) for c in st53_scale],
+        "ladder_tip_to_stairs_origin_xy_m": round(st53_tip_dist_xy, 3),
+        "min_defender_slot_xy_m": round(st53_min_def_xy, 3),
+        "min_defender_net_corridor_m": round(st53_min_def_xy - AGENT_COLLISION_RADIUS_M, 3),
+    }
+
     # 7. Nearby props: exact 3D hull proof when target BRF body is supplied via --extra-brf,
     # otherwise explicitly labeled as origin-distance screening only (not 3D hull proof).
     extra_brf_list = [Path(b) for b in (extra_brfs or []) if b and Path(b).is_file()]
@@ -853,7 +909,7 @@ def inject_west_ladder_and_overpass(
         "note": "Props with a matched BRF body in --extra-brf receive exact 3D triangle-to-triangle hull proof; others are origin-distance screening only (not 3D hull proof).",
         "props": {},
     }
-    for pidx in (13, 37, 96, 106, 270, 385):
+    for pidx in (13, 37, 53, 96, 106, 270, 385):
         o = robjs[pidx]
         op, _, _ = tsa._obj_world_xform(o)
         dxy = _point_to_mesh_xy_dist(op[0], op[1], ladder_wtris)
@@ -905,6 +961,7 @@ def inject_west_ladder_and_overpass(
             "aimesh_faces_after": len(rfaces),
             "removed_prior_overpass_faces": removed_faces,
         },
+        "relocated_inner_stairs_53": relocated_inner_stairs_audit,
         "injected_ladder": {
             "object_index": ladder_obj_idx,
             "prop_name": SPR_SIEGE_LADDER_6M_NAME,

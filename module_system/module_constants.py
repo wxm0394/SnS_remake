@@ -1949,8 +1949,8 @@ TULGA_ATK_GH_STAIR_MID        = 12   # Mid-stair 3D waypoint along spr_earth_sta
 TULGA_ATK_GH_TOP_DECK         = 13   # Gatehouse 2F upper landing (182.3, 172.3, Z=24.20) -> clear scripted on arrival
 # P2.6: High-weight West Gatehouse siege ladder (spr_siege_ladder_6m + 2F AI-Mesh overpass)
 TULGA_ATK_GH_WEST_FOOT        = 14   # West ladder foot on flat AI-Mesh (170.75, 170.75, Z=22.10)
-TULGA_ATK_GH_WEST_MID         = 15   # West ladder mid-ramp 3D waypoint (172.60, 171.23, Z=23.55)
-TULGA_ATK_GH_WEST_TOP         = 16   # Gatehouse 2F flat deck target (176.50, 171.70, Z=24.75) -> release only inside 2F box X:[175.2..179.5], Y:[170.0..174.5], Z>=24.20m
+TULGA_ATK_GH_WEST_MID         = 15   # West ladder mid-ramp 3D waypoint (172.60, 171.41, Z=23.68)
+TULGA_ATK_GH_WEST_TOP         = 16   # Gatehouse 2F flat deck target (176.50, 172.07, Z=24.75) -> release only inside 2F box X:[175.2..179.5], Y:[170.0..174.5], Z>=24.20m
 TULGA_ATK_GH_MAX_CLIMBERS     = 14   # Total Gatehouse vertical assault cap (10 West ladder + 4 East stairs)
 TULGA_ATK_GH_WEST_MAX_CLIMBERS = 10  # High-weight West ladder lane concurrency cap
 TULGA_ATK_GH_EAST_MAX_CLIMBERS = 4   # Secondary East staircase lane concurrency cap
