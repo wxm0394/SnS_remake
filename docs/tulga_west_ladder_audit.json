@@ -1,9 +1,11 @@
 {
-  "generated_at": "2026-12-18T13:01:08.024972+00:00",
+  "generated_at": "2026-12-19T00:17:24.884205+00:00",
   "input_sco": "scn_town_10_walls.sco",
   "input_sha256": "5f56be14f71adade898ab584a2e5bb2ec518edc39eae6291afe8da830dc591db",
   "output_sco": "scn_town_10_walls.sco",
-  "output_sha256": "db4c93f7169021a88a6b97364156db3c8970b06672ddfc613926d4a181a39306",
+  "output_sha256": "d79036a8bc8f8c49b1e22f011388cfc1c3f8b798d65d3e784dc3cd113dad4369",
+  "qb_output_sco": "scn_qb_narra_goldrush_siege.sco",
+  "qb_output_sha256": "2d961b3a8147fe617a5cb32adab21056b6e9d3660a2e1c079796c0efcc9d603c",
   "scene_counts": {
     "objects_before": 419,
     "objects_after": 420,

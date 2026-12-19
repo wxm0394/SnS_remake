@@ -1345,6 +1345,11 @@ def test_p26_west_gatehouse_ladder_sco_audit_and_tracked_binary():
     live_sha = hashlib.sha256(sco_path.read_bytes()).hexdigest()
     assert live_sha == rep["output_sha256"], f"Tracked .sco SHA mismatch: {live_sha} != {rep['output_sha256']}"
 
+    qb_sco_path = Path("SceneObj/scn_qb_narra_goldrush_siege.sco")
+    assert qb_sco_path.is_file(), "SceneObj/scn_qb_narra_goldrush_siege.sco must be tracked for Custom Battle testing"
+    qb_sha = hashlib.sha256(qb_sco_path.read_bytes()).hexdigest()
+    assert qb_sha == rep["qb_output_sha256"], f"Tracked QB .sco SHA mismatch: {qb_sha} != {rep['qb_output_sha256']}"
+
     assert rep["injected_ladder"]["prop_name"] == "spr_siege_ladder_6m"
     assert rep["injected_ladder"]["prop_id"] == 704
     assert rep["injected_ladder"]["slope_deg"] <= 38.0

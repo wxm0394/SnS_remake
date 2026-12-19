@@ -336,7 +336,7 @@ def _make_ladder_obj(pose: dict) -> list:
     sx, sy, sz = pose["scale"]
     extra_and_mat = struct.pack(
         "<i12f",
-        0,
+        51704536,
         rx[0], rx[1], rx[2],
         ry[0], ry[1], ry[2],
         rz[0], rz[1], rz[2],
@@ -394,12 +394,31 @@ def _extract_world_triangles(brf_path: Path, body_name: str, obj):
     return world_verts, world_tris
 
 
+def _build_qb_objs_from_walls_objs(walls_objs: list) -> list:
+    """Convert campaign town_10_walls object list to Custom Battle #19 (scn_qb_narra_goldrush_siege):
+    same props + ladder + defender/attacker EPs, with EP 0 at Defender Player Spawn (172.0, 178.0, 20.5, yaw=180deg)."""
+    qb_objs = [o for o in walls_objs if not (o[0] == 1 and o[4] in (0, 1, 2))]
+    ep0_mat = struct.pack(
+        "<i12f",
+        0,
+        -1.0, 0.0, 0.0,
+        0.0, -1.0, 0.0,
+        0.0, 0.0, 1.0,
+        172.0, 178.0, 20.5,
+    )
+    ep0_scale = struct.pack("<3f", 1.0, 1.0, 1.0)
+    qb_ep0 = [1, 0, ep0_mat, "entry_point", 0, 0, ep0_scale]
+    qb_objs.append(qb_ep0)
+    return qb_objs
+
+
 def inject_west_ladder_and_overpass(
     in_sco: Path,
     out_sco: Path,
     audit_out: Path | None,
     cannon_brf: Path,
     ladder_brf: Path,
+    out_qb_sco: Path | None = None,
 ) -> dict:
     raw = in_sco.read_bytes()
     in_sha256 = hashlib.sha256(raw).hexdigest()
@@ -487,6 +506,15 @@ def inject_west_ladder_and_overpass(
         out_sco, magic, ver, new_objs, new_tail, dry_run=False, create_backup=False
     )
     out_sha256 = hashlib.sha256(new_bytes).hexdigest()
+
+    qb_sha256 = None
+    if out_qb_sco is not None:
+        qb_objs = _build_qb_objs_from_walls_objs(new_objs)
+        out_qb_sco.parent.mkdir(parents=True, exist_ok=True)
+        qb_bytes = asc.verify_and_atomic_write_sco(
+            out_qb_sco, magic, ver, qb_objs, new_tail, dry_run=False, create_backup=False
+        )
+        qb_sha256 = hashlib.sha256(qb_bytes).hexdigest()
 
     # 3. Full 4-layer fort boundary audit on output .sco
     tmp_fort_audit = out_sco.parent / ".tmp_tulga_fort_audit.json"
@@ -602,6 +630,8 @@ def inject_west_ladder_and_overpass(
         "input_sha256": in_sha256,
         "output_sco": out_sco.name,
         "output_sha256": out_sha256,
+        "qb_output_sco": out_qb_sco.name if out_qb_sco is not None else None,
+        "qb_output_sha256": qb_sha256,
         "scene_counts": {
             "objects_before": len(objs),
             "objects_after": len(robjs),
@@ -644,6 +674,7 @@ def main():
     ap = argparse.ArgumentParser(description="Inject Tulga West Gatehouse siege ladder + connected 2F AI-Mesh overpass.")
     ap.add_argument("--in", dest="in_sco", required=True, help="Input scn_town_10_walls.sco")
     ap.add_argument("--out", dest="out_sco", required=True, help="Output scn_town_10_walls.sco")
+    ap.add_argument("--out-qb", dest="out_qb_sco", default="", help="Optional synchronized Custom Battle output scn_qb_narra_goldrush_siege.sco")
     ap.add_argument("--audit", dest="audit_out", default="docs/tulga_west_ladder_audit.json", help="Audit JSON output path")
     ap.add_argument("--cannon-brf", dest="cannon_brf", required=True, help="Required w1866_towns_geo.brf for bo_french_cannon 3D collision proof")
     ap.add_argument("--ladder-brf", dest="ladder_brf", required=True, help="Required wsc_strongholds_geo.brf for bo_siege_ladder_move_6m_new 3D collision proof")
@@ -655,6 +686,7 @@ def main():
         Path(args.audit_out) if args.audit_out else None,
         Path(args.cannon_brf),
         Path(args.ladder_brf),
+        Path(args.out_qb_sco) if args.out_qb_sco else None,
     )
     sc = rep["scene_counts"]
     ld = rep["injected_ladder"]
