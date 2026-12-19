@@ -31,10 +31,14 @@ import _tulga_siege_aimesh as tsa
 def fort_south_min_y_m(x: float) -> float:
     if x < 156.5:
         return 150.0
-    if x < 168.5:
+    if x < 165.4:
         return 160.0
+    if x < 169.2:
+        return 160.7 + 0.25 * (x - 165.4)
+    if x < 172.1:
+        return 161.7 + 0.91 * (x - 169.2)
     if x < 176.2:
-        return 160.0 + 0.85 * (x - 168.5)
+        return min(170.0, 164.3 + 1.50 * (x - 172.1))
     return 165.0
 
 
@@ -370,9 +374,9 @@ def run_audit(sco_path: Path, out_path: Path) -> dict:
         },
         "windmill_ep46": {
             "ep": 46,
-            "coords_m": [185.0, 135.8, 28.35],
-            "class_filter": "grc_archers_only",
-            "initial_cap": 3,
+            "coords_m": [184.55, 135.8, 28.35],
+            "class_filter": "unmounted_grc_archers_top_scored",
+            "initial_cap": 1,
             "mid_battle_backfill": False,
         },
         "fort_defender_eps": ep_records,

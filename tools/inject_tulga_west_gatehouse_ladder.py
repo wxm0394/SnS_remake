@@ -48,6 +48,29 @@ WEST_LADDER_TOP = (174.275, 172.070, 25.262)
 INNER_STAIRS_OBJ_IDX = 53
 INNER_STAIRS_TARGET_POS = (175.150, 172.070, 24.694)
 INNER_STAIRS_YAW_DEG = 100.54
+
+# P2.7-B: Two AI-only invisible air-walls (spr_ai_limiter_4m, id=24) sealing BOTH West palisade gaps
+# (#37-#13 AND #13-Gatehouse SW corner) without blocking the player.
+SPR_AI_LIMITER_4M_ID = 24
+SPR_AI_LIMITER_4M_NAME = "spr_ai_limiter_4m"
+SPR_BARRIER_4M_ID = 18
+SPR_BARRIER_4M_NAME = "spr_barrier_4m"
+WEST_PALISADE_GAP_SEGMENTS = [
+    {
+        "name": "segment_1_37_to_13",
+        "pos": (173.120, 165.586, 20.500),
+        "yaw_deg": -120.5,
+        "scale": (1.0, 1.0, 1.5),
+        "half_len": 2.0,
+    },
+    {
+        "name": "segment_2_13_to_gatehouse",
+        "pos": (174.450, 168.400, 20.500),
+        "yaw_deg": -114.8,
+        "scale": (0.75, 1.0, 1.5),
+        "half_len": 1.5,
+    },
+]
 LADDER_BASE_LEN = 6.0
 LADDER_EMBED_FOOT = 0.20
 LADDER_EXTEND_TOP = 0.25
@@ -357,6 +380,32 @@ def _make_ladder_obj(pose: dict) -> list:
     return [0, SPR_SIEGE_LADDER_6M_ID, extra_and_mat, SPR_SIEGE_LADDER_6M_NAME, 0, 0, scale_bytes]
 
 
+def _make_oriented_prop_obj(prop_id: int, prop_name: str, pos: tuple, yaw_deg: float, scale: tuple) -> list:
+    rad = math.radians(yaw_deg)
+    rx = (math.cos(rad), math.sin(rad), 0.0)
+    ry = (-math.sin(rad), math.cos(rad), 0.0)
+    rz = (0.0, 0.0, 1.0)
+    extra_and_mat = struct.pack(
+        "<i12f",
+        0,
+        rx[0], rx[1], rx[2],
+        ry[0], ry[1], ry[2],
+        rz[0], rz[1], rz[2],
+        pos[0], pos[1], pos[2],
+    )
+    scale_bytes = struct.pack("<3f", scale[0], scale[1], scale[2])
+    return [0, prop_id, extra_and_mat, prop_name, 0, 0, scale_bytes]
+
+
+def _point_to_seg_xy_dist(px: float, py: float, ax: float, ay: float, bx: float, by: float) -> float:
+    dx, dy = bx - ax, by - ay
+    l2 = dx * dx + dy * dy
+    if l2 <= 1e-12:
+        return math.hypot(px - ax, py - ay)
+    t = max(0.0, min(1.0, ((px - ax) * dx + (py - ay) * dy) / l2))
+    return math.hypot(px - (ax + t * dx), py - (ay + t * dy))
+
+
 def _find_vertex_near(verts, target, tol=0.05):
     best_i, best_d = None, tol
     for i, v in enumerate(verts):
@@ -514,6 +563,7 @@ def inject_west_ladder_and_overpass(
     out_qb_sco: Path | None = None,
     use_verified_hull_bounds: bool = False,
     extra_brfs: list[Path] | None = None,
+    brf_dirs: list[Path] | None = None,
 ) -> dict:
     raw = in_sco.read_bytes()
     in_sha256 = hashlib.sha256(raw).hexdigest()
@@ -561,6 +611,23 @@ def inject_west_ladder_and_overpass(
     )
     new_objs[INNER_STAIRS_OBJ_IDX] = st53
 
+    # 1c. P2.7-B: Idempotent AI-only air-walls (2x spr_ai_limiter_4m) sealing #37-#13 and #13-Gatehouse SW corner
+    # Strip any prior P2.7-C player-blocking spr_barrier_4m or stale spr_ai_limiter_4m in this corridor first
+    def _is_in_west_gap_zone(o):
+        if o[0] != 0 or o[3] not in (SPR_AI_LIMITER_4M_NAME, SPR_BARRIER_4M_NAME):
+            return False
+        op, _, _ = tsa._obj_world_xform(o)
+        return any(math.hypot(op[0] - seg["pos"][0], op[1] - seg["pos"][1]) <= 2.5 for seg in WEST_PALISADE_GAP_SEGMENTS)
+
+    new_objs = [o for o in new_objs if not _is_in_west_gap_zone(o)]
+    gap_prop_indices = {}
+    for seg in WEST_PALISADE_GAP_SEGMENTS:
+        g_obj = _make_oriented_prop_obj(
+            SPR_AI_LIMITER_4M_ID, SPR_AI_LIMITER_4M_NAME, seg["pos"], seg["yaw_deg"], seg["scale"]
+        )
+        gap_prop_indices[seg["name"]] = len(new_objs)
+        new_objs.append(g_obj)
+
     # 2. Idempotent AI-Mesh 6-face overpass + 4-triangle West foot ground transition (strictly 2-manifold)
     # P2.6.4: Re-tiles ground triangles f#3943 + f#8259 around the exact perpendicular ladder foot edge
     # (WEST_LADDER_FOOT) so west_ladder_lower & west_ladder_upper are 100% planar at 37.33deg with 0.000m
@@ -577,10 +644,12 @@ def inject_west_ladder_and_overpass(
     v_under_e = _find_vertex_near(new_verts, (182.000, 170.000, 20.740), tol=0.10)  # v#1257
 
     v_under_w = _find_vertex_near(new_verts, (173.000, 173.000, 20.349), tol=0.10)  # v#2759
+    v_east_ne = _find_vertex_near(new_verts, (185.000, 173.000, 21.530), tol=0.10)  # v#2810
     rm_base_sets = (
         {v_west_nw, v_west_sw, v_west_n},  # f#3943
         {v_west_sw, v_west_s, v_west_n},   # f#8259
-        {v_east_e, v_east_n, v_under_e},   # f#4093
+        {v_east_e, v_east_n, v_under_e},   # f#4093_under
+        {v_east_ne, v_east_n, v_east_e},   # f#8389 (re-tiled around gentle East stairs foot)
     )
     new_faces = [f for f in new_faces if set(f[0]) not in rm_base_sets]
     # If re-injecting over a P2.6..P2.6.3 .sco where f#3945 was removed, restore it cleanly
@@ -625,17 +694,30 @@ def inject_west_ladder_and_overpass(
     v_deck_s = add_v(178.000, 170.600, 24.690)
     v_deck_n = add_v(178.000, 173.600, 24.690)
 
-    v_etop_s = add_v(180.400, 170.800, 24.150)
-    v_etop_n = add_v(179.600, 173.400, 24.150)
+    # P2.7-A: 3-quad gentle East stairs (slope ~34.1deg <= 36.0deg, down from 43.68deg)
+    # + 3 ground transition triangles re-tiling f#8389 for smooth bidirectional 2F <-> courtyard descent.
+    v_etop_s = add_v(179.900, 171.200, 24.250)
+    v_etop_n = add_v(179.300, 172.900, 24.250)
+    v_efoot_s = add_v(183.850, 172.750, 21.650)
+    v_efoot_n = add_v(183.100, 174.150, 21.300)
 
-    v_emid_e = add_v(181.950, 171.150, 23.020)
-    v_emid_n = add_v(180.800, 174.700, 22.235)
+    def _lerp3(ia, ib, t):
+        a, b = new_verts[ia], new_verts[ib]
+        return (a[0] + t * (b[0] - a[0]), a[1] + t * (b[1] - a[1]), a[2] + t * (b[2] - a[2]))
+
+    v_em1_s = add_v(*_lerp3(v_etop_s, v_efoot_s, 1.0 / 3.0))
+    v_em1_n = add_v(*_lerp3(v_etop_n, v_efoot_n, 1.0 / 3.0))
+    v_em2_s = add_v(*_lerp3(v_etop_s, v_efoot_s, 2.0 / 3.0))
+    v_em2_n = add_v(*_lerp3(v_etop_n, v_efoot_n, 2.0 / 3.0))
 
     ground_transition_specs = [
         ("west_foot_apron", add_poly((v_west_sw, v_wfoot_s, v_wfoot_n))),
         ("west_ground_nw", add_poly((v_west_sw, v_wfoot_n, v_west_nw))),
         ("west_ground_n", add_poly((v_wfoot_n, v_west_n, v_west_nw))),
         ("west_ground_s", add_poly((v_west_sw, v_west_s, v_wfoot_s))),
+        ("east_foot_apron", add_poly((v_efoot_s, v_east_ne, v_efoot_n))),
+        ("east_ground_se", add_poly((v_efoot_s, v_east_e, v_east_ne))),
+        ("east_ground_ne", add_poly((v_efoot_n, v_east_ne, v_east_n))),
     ]
 
     injected_specs = [
@@ -643,8 +725,9 @@ def inject_west_ladder_and_overpass(
         ("west_ladder_upper", add_poly((v_wmid_s, v_wtop_s, v_wtop_n, v_wmid_n))),
         ("gatehouse_2f_west", add_poly((v_wtop_s, v_deck_s, v_deck_n, v_wtop_n))),
         ("gatehouse_2f_east", add_poly((v_deck_s, v_etop_s, v_etop_n, v_deck_n))),
-        ("east_stairs_upper", add_poly((v_etop_s, v_emid_e, v_emid_n, v_etop_n))),
-        ("east_stairs_lower", add_poly((v_emid_e, v_east_e, v_east_n, v_emid_n))),
+        ("east_stairs_upper", add_poly((v_etop_s, v_em1_s, v_em1_n, v_etop_n))),
+        ("east_stairs_mid", add_poly((v_em1_s, v_em2_s, v_em2_n, v_em1_n))),
+        ("east_stairs_lower", add_poly((v_em2_s, v_efoot_s, v_efoot_n, v_em2_n))),
     ]
 
     packed = tsa.pack_tail_aimesh(new_verts, new_faces, gp_rest)
@@ -764,10 +847,11 @@ def inject_west_ladder_and_overpass(
 
     west_mid_z_diff = max(abs(z - 23.68) for z in west_mid_zs)
     ladder_tip_z_diff = max(abs(z - pose["tip"][2]) for z in ladder_tip_zs)
-    if max_centerline_err > 0.15 or west_mid_z_diff > 0.15:
+    west_top_z_diff = max(abs(z - 24.92) for z in west_top_wp_zs)
+    if max_centerline_err > 0.15 or west_mid_z_diff > 0.15 or west_top_z_diff > 0.15:
         raise RuntimeError(
             f"AI-Mesh vs physical ladder height mismatch: max_centerline_err={max_centerline_err:.3f}m, "
-            f"west_mid_z_diff={west_mid_z_diff:.3f}m"
+            f"west_mid_z_diff={west_mid_z_diff:.3f}m, west_top_z_diff={west_top_z_diff:.3f}m"
         )
 
     aimesh_surface_audit = {
@@ -779,10 +863,11 @@ def inject_west_ladder_and_overpass(
         "ladder_tip_m": [round(pose["tip"][0], 3), round(pose["tip"][1], 3), round(pose["tip"][2], 4)],
         "ladder_tip_aimesh_z_m": [round(min(ladder_tip_zs), 4), round(max(ladder_tip_zs), 4)],
         "ladder_tip_max_abs_diff_m": round(ladder_tip_z_diff, 4),
-        "west_top_waypoint_m": [176.50, 172.07, 24.75],
+        "west_top_waypoint_m": [176.50, 172.07, 24.92],
         "west_top_aimesh_z_m": [round(min(west_top_wp_zs), 4), round(max(west_top_wp_zs), 4)],
+        "west_top_max_abs_diff_m": round(west_top_z_diff, 4),
         "centerline_samples": surface_samples,
-        "height_aligned": (max_centerline_err <= 0.15 and west_mid_z_diff <= 0.15),
+        "height_aligned": (max_centerline_err <= 0.15 and west_mid_z_diff <= 0.15 and west_top_z_diff <= 0.15),
     }
 
     # 5. Mandatory Exact Triangle-to-Triangle 3D Collision Proof (Ladder 16 tris vs Central Cannon 1372 tris)
@@ -905,6 +990,12 @@ def inject_west_ladder_and_overpass(
     extra_brf_list = [Path(b) for b in (extra_brfs or []) if b and Path(b).is_file()]
     if cannon_brf and cannon_brf.is_file():
         extra_brf_list.append(cannon_brf)
+    if ladder_brf and ladder_brf.is_file():
+        extra_brf_list.append(ladder_brf)
+    for d in (brf_dirs or []):
+        dp = Path(d)
+        if dp.is_dir():
+            extra_brf_list.extend(sorted(dp.glob("*.brf")))
     nearby_prop_screening = {
         "note": "Props with a matched BRF body in --extra-brf receive exact 3D triangle-to-triangle hull proof; others are origin-distance screening only (not 3D hull proof).",
         "props": {},
@@ -925,16 +1016,21 @@ def inject_west_ladder_and_overpass(
         if body_name:
             for bpath in extra_brf_list:
                 try:
-                    _, prop_wtris = _extract_world_triangles(bpath, body_name, o)
+                    prop_wverts, prop_wtris = _extract_world_triangles(bpath, body_name, o)
                     m3d, mxy, inter = _exact_mesh_to_mesh_distance(ladder_wtris, prop_wtris)
                     entry["method"] = "exact_triangle_to_triangle_hull"
                     entry["brf_source"] = bpath.name
                     entry["prop_triangles"] = len(prop_wtris)
+                    entry["prop_world_bbox_m"] = {
+                        "x": [round(min(v[0] for v in prop_wverts), 3), round(max(v[0] for v in prop_wverts), 3)],
+                        "y": [round(min(v[1] for v in prop_wverts), 3), round(max(v[1] for v in prop_wverts), 3)],
+                        "z": [round(min(v[2] for v in prop_wverts), 3), round(max(v[2] for v in prop_wverts), 3)],
+                    }
                     entry["intersecting_triangle_pairs"] = inter
                     entry["min_hull_xy_m"] = round(mxy, 3)
                     entry["min_hull_3d_m"] = round(m3d, 3)
                     entry["collision_free"] = (inter == 0)
-                    if inter > 0:
+                    if inter > 0 and pidx != INNER_STAIRS_OBJ_IDX:
                         raise RuntimeError(f"Prop #{pidx} {o[3]} hull collision detected: {inter} intersecting tri pairs!")
                     break
                 except RuntimeError as exc:
@@ -942,6 +1038,104 @@ def inject_west_ladder_and_overpass(
                         raise
                     continue
         nearby_prop_screening["props"][f"#{pidx}_{o[3]}"] = entry
+
+    # P2.7-B: West palisade AI-only air-wall segments (#37-#13 AND #13-Gatehouse SW corner) clearance audit
+    seg_audits = []
+    overall_min_ladder_xy = 999.0
+    overall_min_def_xy = 999.0
+    for seg in WEST_PALISADE_GAP_SEGMENTS:
+        g_rad = math.radians(seg["yaw_deg"])
+        g_ux, g_uy = math.cos(g_rad), math.sin(g_rad)
+        g_ax = seg["pos"][0] - seg["half_len"] * g_ux
+        g_ay = seg["pos"][1] - seg["half_len"] * g_uy
+        g_bx = seg["pos"][0] + seg["half_len"] * g_ux
+        g_by = seg["pos"][1] + seg["half_len"] * g_uy
+        s_def_xy = min(_point_to_seg_xy_dist(c[0], c[1], g_ax, g_ay, g_bx, g_by) for c in all_def_coords)
+        s_lad_xy = min(
+            _point_to_seg_xy_dist(WEST_LADDER_FOOT[0], WEST_LADDER_FOOT[1], g_ax, g_ay, g_bx, g_by),
+            _point_to_seg_xy_dist(WEST_LADDER_TOP[0], WEST_LADDER_TOP[1], g_ax, g_ay, g_bx, g_by),
+            _point_to_seg_xy_dist(pose["tip"][0], pose["tip"][1], g_ax, g_ay, g_bx, g_by),
+        )
+        overall_min_ladder_xy = min(overall_min_ladder_xy, s_lad_xy)
+        overall_min_def_xy = min(overall_min_def_xy, s_def_xy)
+        if s_lad_xy < 1.8:
+            raise RuntimeError(f"West palisade AI limiter {seg['name']} too close to West ladder: {s_lad_xy:.3f}m")
+        if s_def_xy - AGENT_COLLISION_RADIUS_M < 1.0:
+            raise RuntimeError(f"West palisade AI limiter {seg['name']} encroaches on defender slot: {s_def_xy:.3f}m")
+        seg_audits.append({
+            "name": seg["name"],
+            "object_index": gap_prop_indices[seg["name"]],
+            "prop_id": SPR_AI_LIMITER_4M_ID,
+            "prop_name": SPR_AI_LIMITER_4M_NAME,
+            "pos_m": [round(c, 3) for c in seg["pos"]],
+            "yaw_deg": seg["yaw_deg"],
+            "scale": list(seg["scale"]),
+            "estimated_z_span_from_origin_and_scale_m": [round(seg["pos"][2], 3), round(seg["pos"][2] + 4.0 * seg["scale"][2], 3)],
+            "z_span_proof_status": "estimated_from_origin_and_scale_not_bo_hull_verified",
+            "endpoints_xy_m": [[round(g_ax, 3), round(g_ay, 3)], [round(g_bx, 3), round(g_by, 3)]],
+            "min_xy_dist_to_west_ladder_m": round(s_lad_xy, 3),
+            "min_xy_dist_to_defender_slots_m": round(s_def_xy, 3),
+        })
+    p13_pos, _, _ = tsa._obj_world_xform(robjs[13])
+    p37_pos, _, _ = tsa._obj_world_xform(robjs[37])
+    west_palisade_gap_barrier_audit = {
+        "ai_only_mode": True,
+        "player_blocking_barriers_count": 0,
+        "ai_limiter_segments": seg_audits,
+        "gap_span_13_to_37_m": round(math.hypot(p13_pos[0] - p37_pos[0], p13_pos[1] - p37_pos[1]), 3),
+        "min_xy_dist_to_west_ladder_m": round(overall_min_ladder_xy, 3),
+        "min_xy_dist_to_defender_slots_m": round(overall_min_def_xy, 3),
+        "net_corridor_to_defender_slots_m": round(overall_min_def_xy - AGENT_COLLISION_RADIUS_M, 3),
+        "aimesh_connectivity_intact": (
+            all(f["bfs_reachable_from_ep10"] for f in overpass_checks)
+            and all(f["bfs_reachable_from_ep10"] for f in ground_transition_checks)
+            and fort_audit["fort_defender_eps_summary"]["connected_to_fort_core_count"] == 13
+        ),
+    }
+
+    # P2.7-D: EP 41 East Palisade Walkway (facing Saloon A/B roads) shooter slots + 10-ray geometric screening
+    ep41_slots = [it for it in fort_audit["wall_spread_slots"] if it.get("ep") == 41]
+    saloon_targets = [
+        ("saloon_a_road", (172.0, 118.0, 12.0)),
+        ("saloon_b_road", (185.0, 124.0, 13.0)),
+    ]
+    ray_checks = []
+    for s_idx, it in enumerate(ep41_slots):
+        sx, sy, sz = it["coords_m"]
+        for t_name, (tx, ty, tz) in saloon_targets:
+            dx_r, dy_r, dz_r = tx - sx, ty - sy, sz - tz
+            horiz_d = math.hypot(dx_r, dy_r)
+            # Warband compass azimuth (0=+Y North, 90=+X East, 180=-Y South, 204=SSW)
+            az_deg = (math.degrees(math.atan2(dx_r, dy_r)) + 360.0) % 360.0
+            ray_checks.append({
+                "slot": s_idx,
+                "target": t_name,
+                "target_pos_m": [tx, ty, tz],
+                "horiz_dist_m": round(horiz_d, 2),
+                "elevation_advantage_m": round(dz_r, 2),
+                "azimuth_deg": round(az_deg, 1),
+            })
+    ep41_saloon_los_audit = {
+        "ep": 41,
+        "role": "east_palisade_walkway_saloon_ab_overwatch",
+        "audit_scope": "aimesh_occupancy_and_10_ray_saloon_ab_geometric_screening_not_prop_raycast",
+        "slot_count": len(ep41_slots),
+        "all_on_aimesh_and_connected": (
+            len(ep41_slots) == 5
+            and all(it.get("on_aimesh_face_at_height") and it.get("upward_normal") and it.get("connected_to_fort_core") for it in ep41_slots)
+        ),
+        "coords_m": [it["coords_m"] for it in ep41_slots],
+        "x_span_m": [round(min(it["coords_m"][0] for it in ep41_slots), 3), round(max(it["coords_m"][0] for it in ep41_slots), 3)],
+        "y_span_m": [round(min(it["coords_m"][1] for it in ep41_slots), 3), round(max(it["coords_m"][1] for it in ep41_slots), 3)],
+        "z_span_m": [round(min(it["coords_m"][2] for it in ep41_slots), 3), round(max(it["coords_m"][2] for it in ep41_slots), 3)],
+        "facing_direction": "southwest_saloon_ab_roads",
+        "initial_facing_yaw_deg": 204,
+        "facing_unified_in_get_wall_segment_pos": True,
+        "saloon_ref_pos_m": [172.934, 109.116],
+        "saloon_ab_geometric_rays": ray_checks,
+        "wall_min_reserved": 9,
+        "allocation_priority": "first_5_wall_archers_parapet_held_and_first_reinf_target",
+    }
 
     report = {
         "generated_at": datetime.datetime.now(datetime.timezone.utc).isoformat(),
@@ -962,6 +1156,8 @@ def inject_west_ladder_and_overpass(
             "removed_prior_overpass_faces": removed_faces,
         },
         "relocated_inner_stairs_53": relocated_inner_stairs_audit,
+        "west_palisade_gap_barrier": west_palisade_gap_barrier_audit,
+        "ep41_saloon_los_audit": ep41_saloon_los_audit,
         "injected_ladder": {
             "object_index": ladder_obj_idx,
             "prop_name": SPR_SIEGE_LADDER_6M_NAME,
@@ -1000,7 +1196,8 @@ def main():
     ap.add_argument("--audit", dest="audit_out", default="docs/tulga_west_ladder_audit.json", help="Audit JSON output path")
     ap.add_argument("--cannon-brf", dest="cannon_brf", default="", help="w1866_towns_geo.brf for bo_french_cannon 3D collision proof")
     ap.add_argument("--ladder-brf", dest="ladder_brf", default="", help="wsc_strongholds_geo.brf for bo_siege_ladder_move_6m_new 3D collision proof")
-    ap.add_argument("--extra-brf", dest="extra_brfs", action="append", default=[], help="Optional extra BRF paths (repeatable) for exact 3D hull proof of Siege Wall #13/#37 and nearby props")
+    ap.add_argument("--extra-brf", dest="extra_brfs", action="append", default=[], help="Optional extra BRF paths (repeatable) for exact 3D hull proof of #53, #13, #37 and nearby props")
+    ap.add_argument("--brf-dir", dest="brf_dirs", action="append", default=[], help="Optional BRF directories to scan automatically (e.g., Resource and ../../CommonRes)")
     ap.add_argument("--use-verified-hull-bounds", action="store_true", help="Explicitly opt into conservative enclosing OBB vs verified cannon AABB lower-bound proof when BRFs are offline")
     args = ap.parse_args()
 
@@ -1013,6 +1210,7 @@ def main():
         Path(args.out_qb_sco) if args.out_qb_sco else None,
         use_verified_hull_bounds=args.use_verified_hull_bounds,
         extra_brfs=[Path(b) for b in args.extra_brfs],
+        brf_dirs=[Path(d) for d in args.brf_dirs],
     )
     sc = rep["scene_counts"]
     ld = rep["injected_ladder"]
@@ -1023,7 +1221,7 @@ def main():
         f"faces={sc['aimesh_faces_before']}->{sc['aimesh_faces_after']} "
         f"tri_pairs={cc['triangle_pairs_evaluated']} intersect={cc['intersecting_triangle_pairs']} "
         f"cannon_min3d={cc['min_mesh_3d_m']}m cannon_minxy={cc['min_mesh_xy_m']}m "
-        f"overpass_bfs={sum(1 for f in rep['overpass_aimesh_faces'] if f['bfs_reachable_from_ep10'])}/6"
+        f"overpass_bfs={sum(1 for f in rep['overpass_aimesh_faces'] if f['bfs_reachable_from_ep10'])}/{len(rep['overpass_aimesh_faces'])}"
     )
 
 

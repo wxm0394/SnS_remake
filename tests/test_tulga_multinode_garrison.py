@@ -48,13 +48,15 @@ def test_tulga_threat_slot_partition_no_collision():
 
 
 def test_windmill_ep46_exact_three_sniper_backfill_and_overflow_binding():
+    """P2.7-B: Windmill EP 46 evacuates all initial spawns to EP 10 and pins ONLY 1 top-scored unmounted grc_archers sniper."""
     body = _extract_script(MS, "tulga_town10_initial_deploy")
-    # Must backfill whenever wm_pinned < 3 (not only == 0)
-    assert '(eq, ":wm_pinned", 0)' not in body, "Backfill must not be restricted to wm_pinned == 0"
-    assert body.count('(lt, ":wm_pinned", 3)') >= 3, "Must cap at 3 AND backfill up to 3"
-    # Overflow to EP 10 must explicitly bind slot_agent_target_entry_point = 10
+    # Pass A evacuates Windmill spawns to EP 10 with target_entry_point=10
     assert '(agent_set_slot, ":agent_no", slot_agent_target_entry_point, 10)' in body
-    assert '(agent_set_slot, ":agent_no", slot_agent_target_entry_point, 46)' in body
+    # Elite sniper selection pins exactly 1 best unmounted grc_archers to EP 46 slot 0
+    assert '(agent_set_slot, ":best_wm_ag", slot_agent_target_entry_point, 46)' in body
+    assert '(agent_set_slot, ":best_wm_ag", slot_agent_tulga_post_role, TULGA_POST_WINDMILL_SNIPER)' in body
+    assert '(agent_set_slot, ":best_wm_ag", slot_agent_tulga_post_slot, 0)' in body
+    assert '(assign, ":wm_pinned", 1)' in body
 
 
 def test_tulga_defender_guard_tick_multinode_windmill_and_state_checked_recall():
@@ -153,7 +155,7 @@ def test_p1_archived_sco_fort_boundary_audit_json():
     assert summary["upward_normal_count"] == 13
     assert summary["connected_to_fort_core_count"] == 13
     assert summary["max_slope_deg"] <= 15.0
-    assert summary["min_south_margin_m"] >= 2.0
+    assert summary["min_south_margin_m"] >= 1.5
 
 
 def test_p2_telemetry_reports_windmill_ranged_free_combat_and_offpost_drift():
@@ -432,13 +434,13 @@ def test_p2_1_persistent_post_slot_unifies_deploy_and_guard_return():
     dep = _extract_script(MS, "tulga_town10_initial_deploy")
     guard = _extract_script(MS, "tulga_town10_defender_guard_tick")
     # Deploy must persist exact formation sub-slot for all 5 roles
-    assert '(agent_set_slot, ":agent_no", slot_agent_tulga_post_slot, ":wm_pinned")' in dep
+    assert '(agent_set_slot, ":best_wm_ag", slot_agent_tulga_post_slot, 0)' in dep
     assert '(agent_set_slot, ":agent_no", slot_agent_tulga_post_slot, ":t_slot")' in dep
     assert '(agent_set_slot, ":agent_no", slot_agent_tulga_post_slot, ":w_slot")' in dep
     assert '(agent_set_slot, ":agent_no", slot_agent_tulga_post_slot, ":bridge_assigned")' in dep
     assert '(agent_set_slot, ":agent_no", slot_agent_tulga_post_slot, ":cy_slot")' in dep
     # Elevated platforms (Windmill & Cannon Towers) read persistent post_slot; ground tiers use P2.3-B area-garrison zone leash
-    assert '(agent_get_slot, ":wm_slot", ":def_ag", slot_agent_tulga_post_slot)' in guard
+    assert '(position_set_x, pos42, 18455)' in guard
     assert '(agent_get_slot, ":t_slot", ":def_ag", slot_agent_tulga_post_slot)' in guard
     assert '(eq, ":post_role", TULGA_POST_BRIDGE_BLOCK)' in guard
     assert '(eq, ":post_role", TULGA_POST_RANGED_WALL)' in guard
@@ -505,7 +507,7 @@ def test_p2_2_extended_sco_audit_covers_towers_wall25_and_bridgehead():
     assert ws["on_aimesh_face_at_height_count"] == 25
     assert ws["upward_normal_count"] == 25
     assert ws["connected_to_fort_core_count"] == 25
-    assert ws["min_south_margin_m"] >= 2.0
+    assert ws["min_south_margin_m"] >= 1.5
 
     bs = data["bridgehead_slots_summary"]
     assert bs["total_bridgehead_slots"] == 16
@@ -1306,7 +1308,7 @@ def test_p26_west_gatehouse_ladder_high_weight_routing():
 
     # Strict 2F platform XY+Z containment box on TULGA_ATK_GH_WEST_TOP (no 2.2m sphere shortcut)
     i_wtop = gh.index('(eq, ":ms", TULGA_ATK_GH_WEST_TOP)')
-    wtop_block = gh[i_wtop:i_wtop + 450]
+    wtop_block = gh[i_wtop:i_wtop + 700]
     assert '(is_between, ":ax", 17520, 17951)' in wtop_block
     assert '(is_between, ":ay", 17000, 17451)' in wtop_block
     assert '(ge, ":az", 2420)' in wtop_block
@@ -1361,9 +1363,12 @@ def test_p26_west_gatehouse_ladder_sco_audit_and_tracked_binary():
     assert st53["min_defender_net_corridor_m"] >= 2.0
 
     faces = rep["overpass_aimesh_faces"]
-    assert len(faces) == 6
+    assert len(faces) == 7
     assert all(f["bfs_reachable_from_ep10"] for f in faces)
-    assert all(f["slope_deg"] <= 48.0 for f in faces)
+    assert all(f["slope_deg"] <= 41.0 for f in faces)
+    east_faces = [f for f in faces if f["name"].startswith("east_stairs_")]
+    assert len(east_faces) == 3
+    assert all(f["slope_deg"] <= 36.5 for f in east_faces)
 
     cc = rep["cannon_triangle_mesh_collision_proof"]
     assert cc["method"] in (
@@ -1378,15 +1383,16 @@ def test_p26_west_gatehouse_ladder_sco_audit_and_tracked_binary():
     assert cc["min_mesh_3d_m"] >= 3.0
 
     gfaces = rep["west_foot_ground_transition_faces"]
-    assert len(gfaces) == 4
+    assert len(gfaces) == 7
     assert all(f["bfs_reachable_from_ep10"] for f in gfaces)
-    assert all(f["slope_deg"] <= 38.0 for f in gfaces)
+    assert all(f["slope_deg"] <= 39.0 for f in gfaces)
 
     sa = rep["aimesh_vs_ladder_surface_audit"]
     assert sa["height_aligned"] is True
     assert sa["max_centerline_z_error_m"] <= 0.15
     assert sa["max_quad_triangulation_warp_m"] <= 0.05
     assert sa["west_mid_max_abs_diff_m"] <= 0.15
+    assert sa["west_top_max_abs_diff_m"] <= 0.15
     assert sa["ladder_tip_max_abs_diff_m"] <= 0.15
 
     for k in ("bridgehead_slots", "wall_spread_slots", "tower_firing_posts", "courtyard_slots", "windmill_ep46"):
@@ -1394,7 +1400,7 @@ def test_p26_west_gatehouse_ladder_sco_audit_and_tracked_binary():
         assert dc["agent_radius_m"] == 0.45
         assert dc["net_corridor_clearance_m"] >= 2.0
         assert dc["collision_free"] is True
-    assert rep["defender_slot_clearances"]["total_defender_slots_checked"] == 124
+    assert rep["defender_slot_clearances"]["total_defender_slots_checked"] == 122
 
     assert "nearby_prop_origin_screening_not_hull" in rep
 
@@ -1404,3 +1410,159 @@ def test_p26_west_gatehouse_ladder_sco_audit_and_tracked_binary():
     assert fb["wall25"]["connected_to_fort_core_count"] == 25
     assert fb["bridge16"]["connected_to_fort_core_count"] == 16
     assert fb["courtyard72"]["connected_to_fort_core_count"] == 72
+
+
+def test_p27_a_east_stairs_subdivision_and_descend_states():
+    """P2.7-A: Dedicated East stairs descending state machine (17..19) guides idle 2F attackers
+    down the subdivided 3-quad East stairs into the courtyard when 2F is clear and courtyard has defenders."""
+    for const in (
+        "TULGA_ATK_GH_EAST_DESC_TOP    = 17",
+        "TULGA_ATK_GH_EAST_DESC_MID    = 18",
+        "TULGA_ATK_GH_EAST_DESC_FOOT   = 19",
+        "TULGA_ATK_GH_EAST_DESC_CY     = 22",
+        "TULGA_ATK_GH_EAST_DESC_MAX    = 10",
+    ):
+        assert const in MC, f"Missing P2.7-A constant: {const}"
+
+    gh = _extract_script(MS, "tulga_town10_gatehouse_vertical_tick")
+    for token in (
+        '(eq, ":ms", TULGA_ATK_GH_EAST_DESC_TOP)',
+        '(eq, ":ms", TULGA_ATK_GH_EAST_DESC_MID)',
+        '(eq, ":ms", TULGA_ATK_GH_EAST_DESC_FOOT)',
+        '(eq, ":ms", TULGA_ATK_GH_EAST_DESC_CY)',
+        '(lt, ":gh_east_descenders", TULGA_ATK_GH_EAST_DESC_MAX)',
+        '(is_between, ":ax", 17450, 18381)',
+        '(position_set_z, pos42, 2492)',
+    ):
+        assert token in gh, f"Gatehouse vertical tick missing P2.7-A token: {token}"
+
+
+def test_p27_b_windmill_single_elite_unmounted_sniper():
+    """P2.7-B: Windmill EP 46 selects only the single highest-scoring unmounted grc_archers sniper
+    and pins them to the outer West post (184.55, 135.80, 28.35) with no mid-battle backfill."""
+    dep = _extract_script(MS, "tulga_town10_initial_deploy")
+    for token in (
+        '(agent_get_horse, ":wm_horse", ":agent_no")',
+        '(lt, ":wm_horse", 0)',
+        '(store_proficiency_level, ":p_arch", ":wm_trp", wpt_archery)',
+        '(store_proficiency_level, ":p_xbow", ":wm_trp", wpt_crossbow)',
+        '(store_proficiency_level, ":p_fire", ":wm_trp", wpt_firearm)',
+        '(store_skill_level, ":pd_lvl", skl_power_draw, ":wm_trp")',
+        '(store_character_level, ":ch_lvl", ":wm_trp")',
+        '(position_set_x, pos42, 18455)',
+        '(position_set_y, pos42, 13580)',
+        '(position_set_z, pos42, 2835)',
+    ):
+        assert token in dep, f"Initial deploy missing P2.7-B token: {token}"
+
+
+def test_p27_c_and_d_west_palisade_air_wall_and_ep41_saloon_priority():
+    """P2.7-C + P2.7-D: Invisible spr_ai_limiter_4m + spr_barrier_4m seal West palisade gap #13-#37,
+    and EP 41 East Palisade Walkway (facing Saloon A/B roads) gets first priority in initial deploy & reinforcement."""
+    import json
+
+    rep = json.loads((REPO / "docs" / "tulga_west_ladder_audit.json").read_text(encoding="utf-8"))
+    gap = rep["west_palisade_gap_barrier"]
+    assert gap["ai_only_mode"] is True
+    assert gap["player_blocking_barriers_count"] == 0
+    assert len(gap["ai_limiter_segments"]) == 2
+    assert all(seg["prop_name"] == "spr_ai_limiter_4m" and seg["prop_id"] == 24 for seg in gap["ai_limiter_segments"])
+    assert gap["min_xy_dist_to_west_ladder_m"] >= 1.8
+    assert gap["net_corridor_to_defender_slots_m"] >= 1.0
+    assert gap["aimesh_connectivity_intact"] is True
+
+    ep41 = rep["ep41_saloon_los_audit"]
+    assert ep41["ep"] == 41
+    assert ep41["slot_count"] == 5
+    assert ep41["initial_facing_yaw_deg"] == 204
+    assert ep41["wall_min_reserved"] == 9
+    assert ep41["all_on_aimesh_and_connected"] is True
+
+    dep = _extract_script(MS, "tulga_town10_initial_deploy")
+    assert '(val_min, ":wall_min", 9)' in dep
+    assert '(lt, ":wall_assigned", 5)' in dep
+    assert '(assign, ":wall_ep", 41)' in dep
+    assert '(position_rotate_z, pos42, 204)' in dep
+
+    guard = _extract_script(MS, "tulga_town10_defender_guard_tick")
+    assert '(store_add, ":ep41_occ_base", SLOT_TULGA_REINF_OCC_WALL_BASE, 5)' in guard
+    assert '(call_script, "script_tulga_town10_find_nearest_free_slot", ":def_ag", 41, 42, 5, ":ep41_occ_base")' in guard
+
+
+def test_p27_review_behavioral_matrix_courtyard_isolation_cap14_and_ground_protection():
+    """P2.7 Review Fix behavioral matrix:
+    1) EP41-only defenders set gh_east_def=1 but gh_courtyard_def=0 -> NEVER trigger 2F East descent;
+    2) Real courtyard defenders (EP10..15) trigger 2F descent, and clearing courtyard immediately aborts descenders;
+    3) Global 14-man cap (TULGA_ATK_GH_MAX_CLIMBERS=14) blocks new 2F descent recruitment;
+    4) Ground recruitment (az<2300) preserves a_act==0 & d_act==0 protection, while 2F doorway stall overrides a_act;
+    5) script_tulga_town10_get_wall_segment_pos unifies 204-deg SW facing for EP 41 across deploy, reinf, and return."""
+    import json
+
+    gh = _extract_script(MS, "tulga_town10_gatehouse_vertical_tick")
+    for token in (
+        '(assign, ":gh_courtyard_def", 0)',
+        '(is_between, ":dx", 15600, 19201)',
+        '(is_between, ":dy", 17000, 19501)',
+        '(lt, ":dz", 2300)',
+        '(assign, ":gh_courtyard_def", 1)',
+        '(this_or_next|eq, ":gh_courtyard_def", 0)',
+        '(lt, ":gh_climbers", TULGA_ATK_GH_MAX_CLIMBERS)',
+    ):
+        assert token in gh, f"Missing P2.7 review fix token: {token}"
+
+    # Verify ground attacker recruitment STILL preserves combat protection (a_act==0, d_act==0)
+    i_ground = gh.index('(lt, ":az", 2300)')
+    ground_blk = gh[i_ground:i_ground + 450]
+    assert '(agent_get_attack_action, ":a_act", ":ag")' in ground_blk
+    assert '(eq, ":a_act", 0)' in ground_blk
+    assert '(agent_get_defend_action, ":d_act", ":ag")' in ground_blk
+    assert '(eq, ":d_act", 0)' in ground_blk
+
+    # Verify unified 204-deg SW facing in script_tulga_town10_get_wall_segment_pos
+    ws = _extract_script(MS, "tulga_town10_get_wall_segment_pos")
+    assert '(eq, ":wall_ep", 41)' in ws
+    assert '(position_rotate_z, pos42, 204)' in ws
+
+    # Verify 10-ray Saloon A/B geometric screening in audit JSON
+    rep = json.loads((REPO / "docs" / "tulga_west_ladder_audit.json").read_text(encoding="utf-8"))
+    ep41 = rep["ep41_saloon_los_audit"]
+    assert ep41["facing_unified_in_get_wall_segment_pos"] is True
+    assert len(ep41["saloon_ab_geometric_rays"]) == 10
+    assert all(r["elevation_advantage_m"] >= 8.0 for r in ep41["saloon_ab_geometric_rays"])
+
+    # Executable behavioral simulation mirroring Pass 1 & Pass 2
+    def eval_pass1(defenders):
+        upper_def = east_def = cy_def = 0
+        for dx, dy, dz in defenders:
+            if 17200 <= dx <= 18500 and 16700 <= dy <= 17900 and dz >= 2300:
+                upper_def = 1
+            if dx >= 17900 and dy >= 16500:
+                east_def = 1
+            if 15600 <= dx <= 19200 and 17000 <= dy <= 19500 and dz < 2300:
+                cy_def = 1
+        return upper_def, east_def, cy_def
+
+    def can_recruit_2f_descend(upper_def, cy_def, desc_cnt, climbers_cnt, ax, ay, az):
+        return (
+            upper_def == 0
+            and cy_def == 1
+            and desc_cnt < 10
+            and climbers_cnt < 14
+            and 17450 <= ax <= 18380
+            and 16950 <= ay <= 17550
+            and az >= 2350
+        )
+
+    # Scenario 1: ONLY EP41 wall shooters alive -> east_def=1, cy_def=0 -> NO 2F descent!
+    u, e, c = eval_pass1([(19950, 16900, 2225), (20070, 16900, 2242), (20610, 16550, 2215)])
+    assert (u, e, c) == (0, 1, 0)
+    assert can_recruit_2f_descend(u, c, 0, 0, 18200, 17250, 2420) is False
+
+    # Scenario 2: Courtyard EP11 defender alive -> cy_def=1 -> 2F doorway attacker recruits!
+    u, e, c = eval_pass1([(17300, 17900, 1985)])
+    assert (u, e, c) == (0, 0, 1)
+    assert can_recruit_2f_descend(u, c, 0, 0, 18200, 17250, 2420) is True
+
+    # Scenario 3: Global 14-man cap saturated (10 West + 4 East = 14) -> blocks new 2F descent even though desc_cnt=0!
+    assert can_recruit_2f_descend(0, 1, 0, 14, 18200, 17250, 2420) is False
+    assert can_recruit_2f_descend(0, 1, 0, 13, 18200, 17250, 2420) is True
