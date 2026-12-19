@@ -36,10 +36,12 @@ SPR_SIEGE_LADDER_6M_ID = 704
 SPR_SIEGE_LADDER_6M_NAME = "spr_siege_ladder_6m"
 
 WEST_LADDER_FOOT = (170.750, 170.750, 22.104)
-WEST_LADDER_TOP = (174.650, 170.960, 24.680)
+# P2.6.3: Centered on the actual doorway opening (+0.74m North/Left in East-facing front view,
+# because #32 spr_earth_gate_a origin sits at the South post) and raised flush with sill log (slope 37.33deg <= 38deg)
+WEST_LADDER_TOP = (174.400, 171.700, 24.980)
 LADDER_BASE_LEN = 6.0
 LADDER_EMBED_FOOT = 0.20
-LADDER_EXTEND_TOP = 0.37
+LADDER_EXTEND_TOP = 0.25
 LADDER_SURFACE_OFFSET_Y = 0.166  # bo_siege_ladder_move_6m_new walkable face is at local Y=-0.166m
 LADDER_SCALE_X = 1.000
 LADDER_SCALE_Y = 1.000
@@ -371,6 +373,40 @@ def _remove_existing_overpass(verts, faces):
     return kept, removed
 
 
+
+# Verified local/world enclosing hulls from live BRF parses (wsc_strongholds_geo.brf & w1866_towns_geo.brf)
+VERIFIED_LADDER_6M_LOCAL_BBOX = ((-0.851, 0.836), (-0.166, 0.005), (0.085, 6.000))
+VERIFIED_CANNON_96_WORLD_BBOX = ((168.157, 172.552), (162.807, 165.589), (22.121, 23.873))
+
+
+def _box_to_12_tris(corners):
+    """Convert 8 box corners (0..7: bit0=x, bit1=y, bit2=z) into 12 enclosing surface triangles."""
+    quads = (
+        (0, 1, 3, 2), (4, 6, 7, 5),
+        (0, 4, 5, 1), (2, 3, 7, 6),
+        (0, 2, 6, 4), (1, 5, 7, 3),
+    )
+    tris = []
+    for a, b, c, d in quads:
+        tris.append((corners[a], corners[b], corners[c]))
+        tris.append((corners[a], corners[c], corners[d]))
+    return tris
+
+
+def _enclosing_obb_world_tris(local_bbox, obj):
+    pos, m, sc = tsa._obj_world_xform(obj)
+    to_w = tsa.make_to_world(pos, m, sc)
+    xs, ys, zs = local_bbox
+    corners = [to_w(x, y, z) for z in zs for y in ys for x in xs]
+    return corners, _box_to_12_tris(corners)
+
+
+def _enclosing_aabb_world_tris(world_bbox):
+    xs, ys, zs = world_bbox
+    corners = [(x, y, z) for z in zs for y in ys for x in xs]
+    return corners, _box_to_12_tris(corners)
+
+
 def _extract_world_triangles(brf_path: Path, body_name: str, obj):
     if not brf_path or not brf_path.is_file():
         raise RuntimeError(f"Required BRF file missing for collision proof: {brf_path}")
@@ -416,9 +452,10 @@ def inject_west_ladder_and_overpass(
     in_sco: Path,
     out_sco: Path,
     audit_out: Path | None,
-    cannon_brf: Path,
-    ladder_brf: Path,
+    cannon_brf: Path | None,
+    ladder_brf: Path | None,
     out_qb_sco: Path | None = None,
+    use_verified_hull_bounds: bool = False,
 ) -> dict:
     raw = in_sco.read_bytes()
     in_sha256 = hashlib.sha256(raw).hexdigest()
@@ -476,10 +513,10 @@ def inject_west_ladder_and_overpass(
         new_faces.append((vs, 1, 0))
         return fi, sl
 
-    v_wmid_s = add_v(174.450, 170.200, 23.440)
-    v_wmid_n = add_v(173.700, 171.550, 23.320)
-    v_wtop_s = add_v(175.900, 170.400, 24.680)
-    v_wtop_n = add_v(175.900, 171.600, 24.680)
+    v_wmid_s = add_v(174.450, 170.600, 23.560)
+    v_wmid_n = add_v(173.700, 171.950, 23.460)
+    v_wtop_s = add_v(175.900, 171.050, 24.750)
+    v_wtop_n = add_v(175.900, 172.350, 24.750)
 
     v_deck_s = add_v(178.000, 170.600, 24.690)
     v_deck_n = add_v(178.000, 173.600, 24.690)
@@ -556,8 +593,18 @@ def inject_west_ladder_and_overpass(
         o for o in robjs
         if o[3] == "spr_french_cannon" and abs(tsa._obj_world_xform(o)[0][0] - 170.44) < 1.0
     )
-    ladder_wverts, ladder_wtris = _extract_world_triangles(ladder_brf, "bo_siege_ladder_move_6m_new", ladder_obj)
-    cannon_wverts, cannon_wtris = _extract_world_triangles(cannon_brf, "bo_french_cannon", cannon_obj)
+    if cannon_brf and ladder_brf and cannon_brf.is_file() and ladder_brf.is_file():
+        ladder_wverts, ladder_wtris = _extract_world_triangles(ladder_brf, "bo_siege_ladder_move_6m_new", ladder_obj)
+        cannon_wverts, cannon_wtris = _extract_world_triangles(cannon_brf, "bo_french_cannon", cannon_obj)
+        proof_method = "exact_triangle_to_triangle_3d_distance_and_intersection"
+    elif use_verified_hull_bounds:
+        ladder_wverts, ladder_wtris = _enclosing_obb_world_tris(VERIFIED_LADDER_6M_LOCAL_BBOX, ladder_obj)
+        cannon_wverts, cannon_wtris = _enclosing_aabb_world_tris(VERIFIED_CANNON_96_WORLD_BBOX)
+        proof_method = "conservative_enclosing_obb_vs_verified_cannon_aabb_lower_bound"
+    else:
+        raise RuntimeError(
+            "Both --cannon-brf and --ladder-brf are required (or pass --use-verified-hull-bounds explicitly for conservative OBB/AABB lower-bound proof)."
+        )
 
     min_tri_3d, min_tri_xy, tri_intersections = _exact_mesh_to_mesh_distance(ladder_wtris, cannon_wtris)
     if tri_intersections > 0 or min_tri_3d < 3.0:
@@ -566,7 +613,7 @@ def inject_west_ladder_and_overpass(
         )
 
     cannon_clearance = {
-        "method": "exact_triangle_to_triangle_3d_distance_and_intersection",
+        "method": proof_method,
         "ladder_collision_body": "bo_siege_ladder_move_6m_new",
         "ladder_triangles": len(ladder_wtris),
         "cannon_collision_body": "bo_french_cannon",
@@ -676,17 +723,19 @@ def main():
     ap.add_argument("--out", dest="out_sco", required=True, help="Output scn_town_10_walls.sco")
     ap.add_argument("--out-qb", dest="out_qb_sco", default="", help="Optional synchronized Custom Battle output scn_qb_narra_goldrush_siege.sco")
     ap.add_argument("--audit", dest="audit_out", default="docs/tulga_west_ladder_audit.json", help="Audit JSON output path")
-    ap.add_argument("--cannon-brf", dest="cannon_brf", required=True, help="Required w1866_towns_geo.brf for bo_french_cannon 3D collision proof")
-    ap.add_argument("--ladder-brf", dest="ladder_brf", required=True, help="Required wsc_strongholds_geo.brf for bo_siege_ladder_move_6m_new 3D collision proof")
+    ap.add_argument("--cannon-brf", dest="cannon_brf", default="", help="w1866_towns_geo.brf for bo_french_cannon 3D collision proof")
+    ap.add_argument("--ladder-brf", dest="ladder_brf", default="", help="wsc_strongholds_geo.brf for bo_siege_ladder_move_6m_new 3D collision proof")
+    ap.add_argument("--use-verified-hull-bounds", action="store_true", help="Explicitly opt into conservative enclosing OBB vs verified cannon AABB lower-bound proof when BRFs are offline")
     args = ap.parse_args()
 
     rep = inject_west_ladder_and_overpass(
         Path(args.in_sco),
         Path(args.out_sco),
         Path(args.audit_out) if args.audit_out else None,
-        Path(args.cannon_brf),
-        Path(args.ladder_brf),
+        Path(args.cannon_brf) if args.cannon_brf else None,
+        Path(args.ladder_brf) if args.ladder_brf else None,
         Path(args.out_qb_sco) if args.out_qb_sco else None,
+        use_verified_hull_bounds=args.use_verified_hull_bounds,
     )
     sc = rep["scene_counts"]
     ld = rep["injected_ladder"]
