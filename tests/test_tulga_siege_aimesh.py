@@ -313,8 +313,9 @@ def test_tulga_live_playtest_5_fixes_invariants():
     # 3. Anti-escape staggered re-assertion (P2) & north-drift guard
     assert '(gt, ":cur_ay", 10700)' in scripts_txt
     assert '(store_mod, ":stagger_mod", ":stagger_key", 6)' in scripts_txt
-    # 4. Windmill top exact 3-sniper backfill whenever wm_pinned < 3
-    assert '(lt, ":wm_pinned", 3)' in scripts_txt
+    # 4. P2.7-B: Windmill top reduced to 1 elite unmounted grc_archers sniper at outer West post (184.55, 135.80, 28.35)
+    assert '(agent_set_slot, ":best_wm_ag", slot_agent_target_entry_point, 46)' in scripts_txt
+    assert '(assign, ":wm_pinned", 1)' in scripts_txt
     # 5. Defender multi-node guard + real 5-edge fort polygon boundary with state-checked recall
     assert '(call_script, "script_tulga_town10_defender_guard_tick")' in scripts_txt
     assert '(lt, ":dy", ":min_y")' in scripts_txt

@@ -925,7 +925,7 @@ def inject_west_ladder_and_overpass(
         defender_clearances[k] = {
             "slots_checked": slots_n,
             "min_footprint_xy_m": round(best_d, 3),
-            "AGENT_COLLISION_RADIUS_M_m": AGENT_COLLISION_RADIUS_M,
+            "agent_radius_m": AGENT_COLLISION_RADIUS_M,
             "net_corridor_clearance_m": round(net_corridor, 3),
             "nearest_slot_coords_m": best_item["coords_m"],
             "collision_free": net_corridor >= 2.0,
@@ -942,7 +942,7 @@ def inject_west_ladder_and_overpass(
     defender_clearances["windmill_ep46"] = {
         "slots_checked": wm_cap,
         "min_footprint_xy_m": round(wm_d, 3),
-        "AGENT_COLLISION_RADIUS_M_m": AGENT_COLLISION_RADIUS_M,
+        "agent_radius_m": AGENT_COLLISION_RADIUS_M,
         "net_corridor_clearance_m": round(wm_net, 3),
         "nearest_slot_coords_m": wm_c,
         "collision_free": wm_net >= 2.0,
@@ -1075,6 +1075,24 @@ def inject_west_ladder_and_overpass(
         ),
     }
 
+    # P2.7-D: EP 41 East Palisade Walkway (facing Saloon A/B roads) shooter slots audit
+    ep41_slots = [it for it in fort_audit["wall_spread_slots"] if it.get("ep") == 41]
+    ep41_saloon_los_audit = {
+        "ep": 41,
+        "role": "east_palisade_walkway_saloon_ab_overwatch",
+        "slot_count": len(ep41_slots),
+        "all_on_aimesh_and_connected": (
+            len(ep41_slots) == 5
+            and all(it.get("on_aimesh_face_at_height") and it.get("upward_normal") and it.get("connected_to_fort_core") for it in ep41_slots)
+        ),
+        "coords_m": [it["coords_m"] for it in ep41_slots],
+        "x_span_m": [round(min(it["coords_m"][0] for it in ep41_slots), 3), round(max(it["coords_m"][0] for it in ep41_slots), 3)],
+        "y_span_m": [round(min(it["coords_m"][1] for it in ep41_slots), 3), round(max(it["coords_m"][1] for it in ep41_slots), 3)],
+        "z_span_m": [round(min(it["coords_m"][2] for it in ep41_slots), 3), round(max(it["coords_m"][2] for it in ep41_slots), 3)],
+        "facing_direction": "south_saloon_ab_roads",
+        "allocation_priority": "first_5_wall_archers_and_first_reinf_target",
+    }
+
     report = {
         "generated_at": datetime.datetime.now(datetime.timezone.utc).isoformat(),
         "input_sco": in_sco.name,
@@ -1095,6 +1113,7 @@ def inject_west_ladder_and_overpass(
         },
         "relocated_inner_stairs_53": relocated_inner_stairs_audit,
         "west_palisade_gap_barrier": west_palisade_gap_barrier_audit,
+        "ep41_saloon_los_audit": ep41_saloon_los_audit,
         "injected_ladder": {
             "object_index": ladder_obj_idx,
             "prop_name": SPR_SIEGE_LADDER_6M_NAME,

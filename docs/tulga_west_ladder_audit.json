@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T10:38:41.230039+00:00",
+  "generated_at": "2026-12-19T10:41:10.779101+00:00",
   "input_sco": "scn_town_10_walls.sco",
   "input_sha256": "a1b24f7a2190f33ff76374222f057f392b7efeacddad80597197a5c838bf9e88",
   "output_sco": "scn_town_10_walls.sco",
@@ -88,6 +88,53 @@
     "min_xy_dist_to_defender_slots_m": 5.019,
     "net_corridor_to_defender_slots_m": 4.569,
     "aimesh_connectivity_intact": true
+  },
+  "ep41_saloon_los_audit": {
+    "ep": 41,
+    "role": "east_palisade_walkway_saloon_ab_overwatch",
+    "slot_count": 5,
+    "all_on_aimesh_and_connected": true,
+    "coords_m": [
+      [
+        198.3,
+        169.0,
+        22.25
+      ],
+      [
+        199.5,
+        169.0,
+        22.25
+      ],
+      [
+        200.7,
+        169.0,
+        22.25
+      ],
+      [
+        198.9,
+        170.1,
+        22.25
+      ],
+      [
+        200.1,
+        170.1,
+        22.25
+      ]
+    ],
+    "x_span_m": [
+      198.3,
+      200.7
+    ],
+    "y_span_m": [
+      169.0,
+      170.1
+    ],
+    "z_span_m": [
+      22.25,
+      22.25
+    ],
+    "facing_direction": "south_saloon_ab_roads",
+    "allocation_priority": "first_5_wall_archers_and_first_reinf_target"
   },
   "injected_ladder": {
     "object_index": 419,
@@ -431,7 +478,7 @@
     "bridgehead_slots": {
       "slots_checked": 16,
       "min_footprint_xy_m": 23.046,
-      "AGENT_COLLISION_RADIUS_M_m": 0.45,
+      "agent_radius_m": 0.45,
       "net_corridor_clearance_m": 22.596,
       "nearest_slot_coords_m": [
         153.75,
@@ -443,7 +490,7 @@
     "wall_spread_slots": {
       "slots_checked": 25,
       "min_footprint_xy_m": 7.441,
-      "AGENT_COLLISION_RADIUS_M_m": 0.45,
+      "agent_radius_m": 0.45,
       "net_corridor_clearance_m": 6.991,
       "nearest_slot_coords_m": [
         166.6,
@@ -455,7 +502,7 @@
     "tower_firing_posts": {
       "slots_checked": 8,
       "min_footprint_xy_m": 31.6,
-      "AGENT_COLLISION_RADIUS_M_m": 0.45,
+      "agent_radius_m": 0.45,
       "net_corridor_clearance_m": 31.15,
       "nearest_slot_coords_m": [
         206.1,
@@ -467,7 +514,7 @@
     "courtyard_slots": {
       "slots_checked": 72,
       "min_footprint_xy_m": 3.135,
-      "AGENT_COLLISION_RADIUS_M_m": 0.45,
+      "agent_radius_m": 0.45,
       "net_corridor_clearance_m": 2.685,
       "nearest_slot_coords_m": [
         171.8,
@@ -479,7 +526,7 @@
     "windmill_ep46": {
       "slots_checked": 1,
       "min_footprint_xy_m": 36.734,
-      "AGENT_COLLISION_RADIUS_M_m": 0.45,
+      "agent_radius_m": 0.45,
       "net_corridor_clearance_m": 36.284,
       "nearest_slot_coords_m": [
         184.55,
