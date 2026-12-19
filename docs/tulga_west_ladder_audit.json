@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T05:50:16.360426+00:00",
+  "generated_at": "2026-12-19T06:11:37.614647+00:00",
   "input_sco": "scn_town_10_walls.sco",
   "input_sha256": "5f56be14f71adade898ab584a2e5bb2ec518edc39eae6291afe8da830dc591db",
   "output_sco": "scn_town_10_walls.sco",
@@ -235,12 +235,13 @@
     "west_top_waypoint_m": [
       176.5,
       172.07,
-      24.75
+      24.92
     ],
     "west_top_aimesh_z_m": [
       24.9071,
       24.9353
     ],
+    "west_top_max_abs_diff_m": 0.0153,
     "centerline_samples": [
       {
         "t": 0.0,

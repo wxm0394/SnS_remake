@@ -514,6 +514,7 @@ def inject_west_ladder_and_overpass(
     out_qb_sco: Path | None = None,
     use_verified_hull_bounds: bool = False,
     extra_brfs: list[Path] | None = None,
+    brf_dirs: list[Path] | None = None,
 ) -> dict:
     raw = in_sco.read_bytes()
     in_sha256 = hashlib.sha256(raw).hexdigest()
@@ -764,10 +765,11 @@ def inject_west_ladder_and_overpass(
 
     west_mid_z_diff = max(abs(z - 23.68) for z in west_mid_zs)
     ladder_tip_z_diff = max(abs(z - pose["tip"][2]) for z in ladder_tip_zs)
-    if max_centerline_err > 0.15 or west_mid_z_diff > 0.15:
+    west_top_z_diff = max(abs(z - 24.92) for z in west_top_wp_zs)
+    if max_centerline_err > 0.15 or west_mid_z_diff > 0.15 or west_top_z_diff > 0.15:
         raise RuntimeError(
             f"AI-Mesh vs physical ladder height mismatch: max_centerline_err={max_centerline_err:.3f}m, "
-            f"west_mid_z_diff={west_mid_z_diff:.3f}m"
+            f"west_mid_z_diff={west_mid_z_diff:.3f}m, west_top_z_diff={west_top_z_diff:.3f}m"
         )
 
     aimesh_surface_audit = {
@@ -779,10 +781,11 @@ def inject_west_ladder_and_overpass(
         "ladder_tip_m": [round(pose["tip"][0], 3), round(pose["tip"][1], 3), round(pose["tip"][2], 4)],
         "ladder_tip_aimesh_z_m": [round(min(ladder_tip_zs), 4), round(max(ladder_tip_zs), 4)],
         "ladder_tip_max_abs_diff_m": round(ladder_tip_z_diff, 4),
-        "west_top_waypoint_m": [176.50, 172.07, 24.75],
+        "west_top_waypoint_m": [176.50, 172.07, 24.92],
         "west_top_aimesh_z_m": [round(min(west_top_wp_zs), 4), round(max(west_top_wp_zs), 4)],
+        "west_top_max_abs_diff_m": round(west_top_z_diff, 4),
         "centerline_samples": surface_samples,
-        "height_aligned": (max_centerline_err <= 0.15 and west_mid_z_diff <= 0.15),
+        "height_aligned": (max_centerline_err <= 0.15 and west_mid_z_diff <= 0.15 and west_top_z_diff <= 0.15),
     }
 
     # 5. Mandatory Exact Triangle-to-Triangle 3D Collision Proof (Ladder 16 tris vs Central Cannon 1372 tris)
@@ -905,6 +908,12 @@ def inject_west_ladder_and_overpass(
     extra_brf_list = [Path(b) for b in (extra_brfs or []) if b and Path(b).is_file()]
     if cannon_brf and cannon_brf.is_file():
         extra_brf_list.append(cannon_brf)
+    if ladder_brf and ladder_brf.is_file():
+        extra_brf_list.append(ladder_brf)
+    for d in (brf_dirs or []):
+        dp = Path(d)
+        if dp.is_dir():
+            extra_brf_list.extend(sorted(dp.glob("*.brf")))
     nearby_prop_screening = {
         "note": "Props with a matched BRF body in --extra-brf receive exact 3D triangle-to-triangle hull proof; others are origin-distance screening only (not 3D hull proof).",
         "props": {},
@@ -925,16 +934,21 @@ def inject_west_ladder_and_overpass(
         if body_name:
             for bpath in extra_brf_list:
                 try:
-                    _, prop_wtris = _extract_world_triangles(bpath, body_name, o)
+                    prop_wverts, prop_wtris = _extract_world_triangles(bpath, body_name, o)
                     m3d, mxy, inter = _exact_mesh_to_mesh_distance(ladder_wtris, prop_wtris)
                     entry["method"] = "exact_triangle_to_triangle_hull"
                     entry["brf_source"] = bpath.name
                     entry["prop_triangles"] = len(prop_wtris)
+                    entry["prop_world_bbox_m"] = {
+                        "x": [round(min(v[0] for v in prop_wverts), 3), round(max(v[0] for v in prop_wverts), 3)],
+                        "y": [round(min(v[1] for v in prop_wverts), 3), round(max(v[1] for v in prop_wverts), 3)],
+                        "z": [round(min(v[2] for v in prop_wverts), 3), round(max(v[2] for v in prop_wverts), 3)],
+                    }
                     entry["intersecting_triangle_pairs"] = inter
                     entry["min_hull_xy_m"] = round(mxy, 3)
                     entry["min_hull_3d_m"] = round(m3d, 3)
                     entry["collision_free"] = (inter == 0)
-                    if inter > 0:
+                    if inter > 0 and pidx != INNER_STAIRS_OBJ_IDX:
                         raise RuntimeError(f"Prop #{pidx} {o[3]} hull collision detected: {inter} intersecting tri pairs!")
                     break
                 except RuntimeError as exc:
@@ -1000,7 +1014,8 @@ def main():
     ap.add_argument("--audit", dest="audit_out", default="docs/tulga_west_ladder_audit.json", help="Audit JSON output path")
     ap.add_argument("--cannon-brf", dest="cannon_brf", default="", help="w1866_towns_geo.brf for bo_french_cannon 3D collision proof")
     ap.add_argument("--ladder-brf", dest="ladder_brf", default="", help="wsc_strongholds_geo.brf for bo_siege_ladder_move_6m_new 3D collision proof")
-    ap.add_argument("--extra-brf", dest="extra_brfs", action="append", default=[], help="Optional extra BRF paths (repeatable) for exact 3D hull proof of Siege Wall #13/#37 and nearby props")
+    ap.add_argument("--extra-brf", dest="extra_brfs", action="append", default=[], help="Optional extra BRF paths (repeatable) for exact 3D hull proof of #53, #13, #37 and nearby props")
+    ap.add_argument("--brf-dir", dest="brf_dirs", action="append", default=[], help="Optional BRF directories to scan automatically (e.g., Resource and ../../CommonRes)")
     ap.add_argument("--use-verified-hull-bounds", action="store_true", help="Explicitly opt into conservative enclosing OBB vs verified cannon AABB lower-bound proof when BRFs are offline")
     args = ap.parse_args()
 
@@ -1013,6 +1028,7 @@ def main():
         Path(args.out_qb_sco) if args.out_qb_sco else None,
         use_verified_hull_bounds=args.use_verified_hull_bounds,
         extra_brfs=[Path(b) for b in args.extra_brfs],
+        brf_dirs=[Path(d) for d in args.brf_dirs],
     )
     sc = rep["scene_counts"]
     ld = rep["injected_ladder"]

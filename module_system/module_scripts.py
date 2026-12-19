@@ -54235,7 +54235,7 @@ scripts = [
                  (eq, ":next_ms", TULGA_ATK_GH_WEST_TOP),
                  (position_set_x, pos42, 17650),
                  (position_set_y, pos42, 17207),
-                 (position_set_z, pos42, 2475),
+                 (position_set_z, pos42, 2492),
                (else_try),
                  (eq, ":next_ms", TULGA_ATK_GH_STAIR_FOOT),
                  (position_set_x, pos42, 18150),

@@ -1388,6 +1388,7 @@ def test_p26_west_gatehouse_ladder_sco_audit_and_tracked_binary():
     assert sa["max_quad_triangulation_warp_m"] <= 0.05
     assert sa["west_mid_max_abs_diff_m"] <= 0.15
     assert sa["ladder_tip_max_abs_diff_m"] <= 0.15
+    assert sa["west_top_max_abs_diff_m"] <= 0.15
 
     for k in ("bridgehead_slots", "wall_spread_slots", "tower_firing_posts", "courtyard_slots", "windmill_ep46"):
         dc = rep["defender_slot_clearances"][k]
