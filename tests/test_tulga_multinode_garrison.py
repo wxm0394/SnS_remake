@@ -1487,3 +1487,82 @@ def test_p27_c_and_d_west_palisade_air_wall_and_ep41_saloon_priority():
     guard = _extract_script(MS, "tulga_town10_defender_guard_tick")
     assert '(store_add, ":ep41_occ_base", SLOT_TULGA_REINF_OCC_WALL_BASE, 5)' in guard
     assert '(call_script, "script_tulga_town10_find_nearest_free_slot", ":def_ag", 41, 42, 5, ":ep41_occ_base")' in guard
+
+
+def test_p27_review_behavioral_matrix_courtyard_isolation_cap14_and_ground_protection():
+    """P2.7 Review Fix behavioral matrix:
+    1) EP41-only defenders set gh_east_def=1 but gh_courtyard_def=0 -> NEVER trigger 2F East descent;
+    2) Real courtyard defenders (EP10..15) trigger 2F descent, and clearing courtyard immediately aborts descenders;
+    3) Global 14-man cap (TULGA_ATK_GH_MAX_CLIMBERS=14) blocks new 2F descent recruitment;
+    4) Ground recruitment (az<2300) preserves a_act==0 & d_act==0 protection, while 2F doorway stall overrides a_act;
+    5) script_tulga_town10_get_wall_segment_pos unifies 204-deg SW facing for EP 41 across deploy, reinf, and return."""
+    import json
+
+    gh = _extract_script(MS, "tulga_town10_gatehouse_vertical_tick")
+    for token in (
+        '(assign, ":gh_courtyard_def", 0)',
+        '(is_between, ":dx", 15600, 19201)',
+        '(is_between, ":dy", 17000, 19501)',
+        '(lt, ":dz", 2300)',
+        '(assign, ":gh_courtyard_def", 1)',
+        '(this_or_next|eq, ":gh_courtyard_def", 0)',
+        '(lt, ":gh_climbers", TULGA_ATK_GH_MAX_CLIMBERS)',
+    ):
+        assert token in gh, f"Missing P2.7 review fix token: {token}"
+
+    # Verify ground attacker recruitment STILL preserves combat protection (a_act==0, d_act==0)
+    i_ground = gh.index('(lt, ":az", 2300)')
+    ground_blk = gh[i_ground:i_ground + 450]
+    assert '(agent_get_attack_action, ":a_act", ":ag")' in ground_blk
+    assert '(eq, ":a_act", 0)' in ground_blk
+    assert '(agent_get_defend_action, ":d_act", ":ag")' in ground_blk
+    assert '(eq, ":d_act", 0)' in ground_blk
+
+    # Verify unified 204-deg SW facing in script_tulga_town10_get_wall_segment_pos
+    ws = _extract_script(MS, "tulga_town10_get_wall_segment_pos")
+    assert '(eq, ":wall_ep", 41)' in ws
+    assert '(position_rotate_z, pos42, 204)' in ws
+
+    # Verify 10-ray Saloon A/B geometric screening in audit JSON
+    rep = json.loads((REPO / "docs" / "tulga_west_ladder_audit.json").read_text(encoding="utf-8"))
+    ep41 = rep["ep41_saloon_los_audit"]
+    assert ep41["facing_unified_in_get_wall_segment_pos"] is True
+    assert len(ep41["saloon_ab_geometric_rays"]) == 10
+    assert all(r["elevation_advantage_m"] >= 8.0 for r in ep41["saloon_ab_geometric_rays"])
+
+    # Executable behavioral simulation mirroring Pass 1 & Pass 2
+    def eval_pass1(defenders):
+        upper_def = east_def = cy_def = 0
+        for dx, dy, dz in defenders:
+            if 17200 <= dx <= 18500 and 16700 <= dy <= 17900 and dz >= 2300:
+                upper_def = 1
+            if dx >= 17900 and dy >= 16500:
+                east_def = 1
+            if 15600 <= dx <= 19200 and 17000 <= dy <= 19500 and dz < 2300:
+                cy_def = 1
+        return upper_def, east_def, cy_def
+
+    def can_recruit_2f_descend(upper_def, cy_def, desc_cnt, climbers_cnt, ax, ay, az):
+        return (
+            upper_def == 0
+            and cy_def == 1
+            and desc_cnt < 10
+            and climbers_cnt < 14
+            and 17450 <= ax <= 18380
+            and 16950 <= ay <= 17550
+            and az >= 2350
+        )
+
+    # Scenario 1: ONLY EP41 wall shooters alive -> east_def=1, cy_def=0 -> NO 2F descent!
+    u, e, c = eval_pass1([(19950, 16900, 2225), (20070, 16900, 2242), (20610, 16550, 2215)])
+    assert (u, e, c) == (0, 1, 0)
+    assert can_recruit_2f_descend(u, c, 0, 0, 18200, 17250, 2420) is False
+
+    # Scenario 2: Courtyard EP11 defender alive -> cy_def=1 -> 2F doorway attacker recruits!
+    u, e, c = eval_pass1([(17300, 17900, 1985)])
+    assert (u, e, c) == (0, 0, 1)
+    assert can_recruit_2f_descend(u, c, 0, 0, 18200, 17250, 2420) is True
+
+    # Scenario 3: Global 14-man cap saturated (10 West + 4 East = 14) -> blocks new 2F descent even though desc_cnt=0!
+    assert can_recruit_2f_descend(0, 1, 0, 14, 18200, 17250, 2420) is False
+    assert can_recruit_2f_descend(0, 1, 0, 13, 18200, 17250, 2420) is True

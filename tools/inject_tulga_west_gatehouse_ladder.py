@@ -694,7 +694,7 @@ def inject_west_ladder_and_overpass(
     v_deck_s = add_v(178.000, 170.600, 24.690)
     v_deck_n = add_v(178.000, 173.600, 24.690)
 
-    # P2.7-A: 3-quad gentle East stairs (slope ~34.1deg <= 35.5deg, down from 43.68deg)
+    # P2.7-A: 3-quad gentle East stairs (slope ~34.1deg <= 36.0deg, down from 43.68deg)
     # + 3 ground transition triangles re-tiling f#8389 for smooth bidirectional 2F <-> courtyard descent.
     v_etop_s = add_v(179.900, 171.200, 24.250)
     v_etop_n = add_v(179.300, 172.900, 24.250)
@@ -1070,7 +1070,8 @@ def inject_west_ladder_and_overpass(
             "pos_m": [round(c, 3) for c in seg["pos"]],
             "yaw_deg": seg["yaw_deg"],
             "scale": list(seg["scale"]),
-            "effective_z_span_m": [round(seg["pos"][2], 3), round(seg["pos"][2] + 4.0 * seg["scale"][2], 3)],
+            "estimated_z_span_from_origin_and_scale_m": [round(seg["pos"][2], 3), round(seg["pos"][2] + 4.0 * seg["scale"][2], 3)],
+            "z_span_proof_status": "estimated_from_origin_and_scale_not_bo_hull_verified",
             "endpoints_xy_m": [[round(g_ax, 3), round(g_ay, 3)], [round(g_bx, 3), round(g_by, 3)]],
             "min_xy_dist_to_west_ladder_m": round(s_lad_xy, 3),
             "min_xy_dist_to_defender_slots_m": round(s_def_xy, 3),
@@ -1092,11 +1093,32 @@ def inject_west_ladder_and_overpass(
         ),
     }
 
-    # P2.7-D: EP 41 East Palisade Walkway (facing Saloon A/B roads) shooter slots audit
+    # P2.7-D: EP 41 East Palisade Walkway (facing Saloon A/B roads) shooter slots + 10-ray geometric screening
     ep41_slots = [it for it in fort_audit["wall_spread_slots"] if it.get("ep") == 41]
+    saloon_targets = [
+        ("saloon_a_road", (172.0, 118.0, 12.0)),
+        ("saloon_b_road", (185.0, 124.0, 13.0)),
+    ]
+    ray_checks = []
+    for s_idx, it in enumerate(ep41_slots):
+        sx, sy, sz = it["coords_m"]
+        for t_name, (tx, ty, tz) in saloon_targets:
+            dx_r, dy_r, dz_r = tx - sx, ty - sy, sz - tz
+            horiz_d = math.hypot(dx_r, dy_r)
+            # Warband compass azimuth (0=+Y North, 90=+X East, 180=-Y South, 204=SSW)
+            az_deg = (math.degrees(math.atan2(dx_r, dy_r)) + 360.0) % 360.0
+            ray_checks.append({
+                "slot": s_idx,
+                "target": t_name,
+                "target_pos_m": [tx, ty, tz],
+                "horiz_dist_m": round(horiz_d, 2),
+                "elevation_advantage_m": round(dz_r, 2),
+                "azimuth_deg": round(az_deg, 1),
+            })
     ep41_saloon_los_audit = {
         "ep": 41,
         "role": "east_palisade_walkway_saloon_ab_overwatch",
+        "audit_scope": "aimesh_occupancy_and_10_ray_saloon_ab_geometric_screening_not_prop_raycast",
         "slot_count": len(ep41_slots),
         "all_on_aimesh_and_connected": (
             len(ep41_slots) == 5
@@ -1108,7 +1130,9 @@ def inject_west_ladder_and_overpass(
         "z_span_m": [round(min(it["coords_m"][2] for it in ep41_slots), 3), round(max(it["coords_m"][2] for it in ep41_slots), 3)],
         "facing_direction": "southwest_saloon_ab_roads",
         "initial_facing_yaw_deg": 204,
+        "facing_unified_in_get_wall_segment_pos": True,
         "saloon_ref_pos_m": [172.934, 109.116],
+        "saloon_ab_geometric_rays": ray_checks,
         "wall_min_reserved": 9,
         "allocation_priority": "first_5_wall_archers_parapet_held_and_first_reinf_target",
     }

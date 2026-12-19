@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T15:34:28.302416+00:00",
+  "generated_at": "2026-12-19T15:56:37.065753+00:00",
   "input_sco": "scn_town_10_walls.sco",
   "input_sha256": "3d04a00d1e8b462e1d47d16529791a65ecab0df3e383f74c02e3e9aae9f35160",
   "output_sco": "scn_town_10_walls.sco",
@@ -67,10 +67,11 @@
           1.0,
           1.5
         ],
-        "effective_z_span_m": [
+        "estimated_z_span_from_origin_and_scale_m": [
           20.5,
           26.5
         ],
+        "z_span_proof_status": "estimated_from_origin_and_scale_not_bo_hull_verified",
         "endpoints_xy_m": [
           [
             174.135,
@@ -100,10 +101,11 @@
           1.0,
           1.5
         ],
-        "effective_z_span_m": [
+        "estimated_z_span_from_origin_and_scale_m": [
           20.5,
           26.5
         ],
+        "z_span_proof_status": "estimated_from_origin_and_scale_not_bo_hull_verified",
         "endpoints_xy_m": [
           [
             175.079,
@@ -127,6 +129,7 @@
   "ep41_saloon_los_audit": {
     "ep": 41,
     "role": "east_palisade_walkway_saloon_ab_overwatch",
+    "audit_scope": "aimesh_occupancy_and_10_ray_saloon_ab_geometric_screening_not_prop_raycast",
     "slot_count": 5,
     "all_on_aimesh_and_connected": true,
     "coords_m": [
@@ -170,9 +173,132 @@
     ],
     "facing_direction": "southwest_saloon_ab_roads",
     "initial_facing_yaw_deg": 204,
+    "facing_unified_in_get_wall_segment_pos": true,
     "saloon_ref_pos_m": [
       172.934,
       109.116
+    ],
+    "saloon_ab_geometric_rays": [
+      {
+        "slot": 0,
+        "target": "saloon_a_road",
+        "target_pos_m": [
+          172.0,
+          118.0,
+          12.0
+        ],
+        "horiz_dist_m": 57.38,
+        "elevation_advantage_m": 10.25,
+        "azimuth_deg": 207.3
+      },
+      {
+        "slot": 0,
+        "target": "saloon_b_road",
+        "target_pos_m": [
+          185.0,
+          124.0,
+          13.0
+        ],
+        "horiz_dist_m": 46.92,
+        "elevation_advantage_m": 9.25,
+        "azimuth_deg": 196.5
+      },
+      {
+        "slot": 1,
+        "target": "saloon_a_road",
+        "target_pos_m": [
+          172.0,
+          118.0,
+          12.0
+        ],
+        "horiz_dist_m": 57.94,
+        "elevation_advantage_m": 10.25,
+        "azimuth_deg": 208.3
+      },
+      {
+        "slot": 1,
+        "target": "saloon_b_road",
+        "target_pos_m": [
+          185.0,
+          124.0,
+          13.0
+        ],
+        "horiz_dist_m": 47.28,
+        "elevation_advantage_m": 9.25,
+        "azimuth_deg": 197.9
+      },
+      {
+        "slot": 2,
+        "target": "saloon_a_road",
+        "target_pos_m": [
+          172.0,
+          118.0,
+          12.0
+        ],
+        "horiz_dist_m": 58.52,
+        "elevation_advantage_m": 10.25,
+        "azimuth_deg": 209.4
+      },
+      {
+        "slot": 2,
+        "target": "saloon_b_road",
+        "target_pos_m": [
+          185.0,
+          124.0,
+          13.0
+        ],
+        "horiz_dist_m": 47.66,
+        "elevation_advantage_m": 9.25,
+        "azimuth_deg": 199.2
+      },
+      {
+        "slot": 3,
+        "target": "saloon_a_road",
+        "target_pos_m": [
+          172.0,
+          118.0,
+          12.0
+        ],
+        "horiz_dist_m": 58.63,
+        "elevation_advantage_m": 10.25,
+        "azimuth_deg": 207.3
+      },
+      {
+        "slot": 3,
+        "target": "saloon_b_road",
+        "target_pos_m": [
+          185.0,
+          124.0,
+          13.0
+        ],
+        "horiz_dist_m": 48.15,
+        "elevation_advantage_m": 9.25,
+        "azimuth_deg": 196.8
+      },
+      {
+        "slot": 4,
+        "target": "saloon_a_road",
+        "target_pos_m": [
+          172.0,
+          118.0,
+          12.0
+        ],
+        "horiz_dist_m": 59.19,
+        "elevation_advantage_m": 10.25,
+        "azimuth_deg": 208.3
+      },
+      {
+        "slot": 4,
+        "target": "saloon_b_road",
+        "target_pos_m": [
+          185.0,
+          124.0,
+          13.0
+        ],
+        "horiz_dist_m": 48.51,
+        "elevation_advantage_m": 9.25,
+        "azimuth_deg": 198.1
+      }
     ],
     "wall_min_reserved": 9,
     "allocation_priority": "first_5_wall_archers_parapet_held_and_first_reinf_target"
