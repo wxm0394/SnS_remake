@@ -370,9 +370,9 @@ def run_audit(sco_path: Path, out_path: Path) -> dict:
         },
         "windmill_ep46": {
             "ep": 46,
-            "coords_m": [185.0, 135.8, 28.35],
-            "class_filter": "grc_archers_only",
-            "initial_cap": 3,
+            "coords_m": [184.55, 135.8, 28.35],
+            "class_filter": "unmounted_grc_archers_top_scored",
+            "initial_cap": 1,
             "mid_battle_backfill": False,
         },
         "fort_defender_eps": ep_records,
