@@ -360,16 +360,27 @@ def _find_vertex_near(verts, target, tol=0.05):
     return best_i
 
 
+BASELINE_AIMESH_VERT_COUNT = 5615
+
+
 def _remove_existing_overpass(verts, faces):
+    """Idempotently strip any prior P2.6..P2.6.4 injected overpass/transition faces
+    (including east_stairs_lower at cz=21.865m) and trim injected vertices > baseline."""
     kept = []
     removed = 0
     for f in faces:
         vs = f[0]
+        if len(verts) > BASELINE_AIMESH_VERT_COUNT and any(vi >= BASELINE_AIMESH_VERT_COUNT for vi in vs):
+            removed += 1
+            continue
         cx, cy, cz = tsa.face_center(verts, vs)
         if 170.0 <= cx <= 185.0 and 169.5 <= cy <= 176.5 and cz >= 22.5:
             removed += 1
             continue
         kept.append(f)
+    if len(verts) > BASELINE_AIMESH_VERT_COUNT:
+        if all(all(vi < BASELINE_AIMESH_VERT_COUNT for vi in f[0]) for f in kept):
+            del verts[BASELINE_AIMESH_VERT_COUNT:]
     return kept, removed
 
 
@@ -533,12 +544,17 @@ def inject_west_ladder_and_overpass(
     v_east_n = _find_vertex_near(new_verts, (182.000, 176.000, 20.320), tol=0.10)   # v#1303
     v_under_e = _find_vertex_near(new_verts, (182.000, 170.000, 20.740), tol=0.10)  # v#1257
 
+    v_under_w = _find_vertex_near(new_verts, (173.000, 173.000, 20.349), tol=0.10)  # v#2759
     rm_base_sets = (
         {v_west_nw, v_west_sw, v_west_n},  # f#3943
         {v_west_sw, v_west_s, v_west_n},   # f#8259
         {v_east_e, v_east_n, v_under_e},   # f#4093
     )
     new_faces = [f for f in new_faces if set(f[0]) not in rm_base_sets]
+    # If re-injecting over a P2.6..P2.6.3 .sco where f#3945 was removed, restore it cleanly
+    f3945_set = {v_west_s, v_west_n, v_under_w}
+    if not any(set(f[0]) == f3945_set for f in new_faces):
+        new_faces.append((tsa.ensure_ccw_up(new_verts, [v_west_s, v_under_w, v_west_n]), 1, 0))
 
     def add_v(x, y, z):
         idx = len(new_verts)
