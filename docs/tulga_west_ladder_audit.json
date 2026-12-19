@@ -1,31 +1,31 @@
 {
-  "generated_at": "2026-12-19T10:32:49.597865+00:00",
+  "generated_at": "2026-12-19T10:38:41.230039+00:00",
   "input_sco": "scn_town_10_walls.sco",
-  "input_sha256": "5f56be14f71adade898ab584a2e5bb2ec518edc39eae6291afe8da830dc591db",
+  "input_sha256": "a1b24f7a2190f33ff76374222f057f392b7efeacddad80597197a5c838bf9e88",
   "output_sco": "scn_town_10_walls.sco",
-  "output_sha256": "ec0ee4b3fa10b52f1ae56dbe447df1d1cd5840982be3491066312d47deeb5b5b",
+  "output_sha256": "a1b24f7a2190f33ff76374222f057f392b7efeacddad80597197a5c838bf9e88",
   "qb_output_sco": "scn_qb_narra_goldrush_siege.sco",
-  "qb_output_sha256": "91fb0d897c493e90d1edc8d8efc9d9b50133f2a8c2d8c6283c9dee76dd7373e9",
+  "qb_output_sha256": "2bafacf3e656289123bbf2e880d7beb3f17c864658fc7cbe542b73ba697223e6",
   "scene_counts": {
-    "objects_before": 419,
-    "objects_after": 420,
-    "aimesh_verts_before": 5615,
+    "objects_before": 422,
+    "objects_after": 422,
+    "aimesh_verts_before": 5631,
     "aimesh_verts_after": 5631,
     "aimesh_edges_after": 14992,
-    "aimesh_faces_before": 9361,
+    "aimesh_faces_before": 9371,
     "aimesh_faces_after": 9371,
-    "removed_prior_overpass_faces": 0
+    "removed_prior_overpass_faces": 14
   },
   "relocated_inner_stairs_53": {
     "object_index": 53,
     "prop_name": "spr_earth_stairs_c",
     "prop_id": 945,
     "previous_pos_m": [
-      177.951,
-      170.881,
+      175.15,
+      172.07,
       24.694
     ],
-    "previous_yaw_deg": -170.23,
+    "previous_yaw_deg": 100.54,
     "new_pos_m": [
       175.15,
       172.07,
@@ -46,6 +46,48 @@
     "ladder_tip_to_stairs_origin_xy_m": 0.605,
     "min_defender_slot_xy_m": 4.723,
     "min_defender_net_corridor_m": 4.273
+  },
+  "west_palisade_gap_barrier": {
+    "ai_limiter_prop": {
+      "object_index": 420,
+      "prop_id": 24,
+      "prop_name": "spr_ai_limiter_4m"
+    },
+    "physical_barrier_prop": {
+      "object_index": 421,
+      "prop_id": 18,
+      "prop_name": "spr_barrier_4m"
+    },
+    "pos_m": [
+      173.12,
+      165.586,
+      20.5
+    ],
+    "yaw_deg": -120.5,
+    "scale": [
+      1.0,
+      1.0,
+      1.5
+    ],
+    "effective_z_span_m": [
+      20.5,
+      26.5
+    ],
+    "gap_span_13_to_37_m": 4.036,
+    "endpoints_xy_m": [
+      [
+        174.135,
+        167.309
+      ],
+      [
+        172.105,
+        163.863
+      ]
+    ],
+    "min_xy_dist_to_west_ladder_m": 4.763,
+    "min_xy_dist_to_defender_slots_m": 5.019,
+    "net_corridor_to_defender_slots_m": 4.569,
+    "aimesh_connectivity_intact": true
   },
   "injected_ladder": {
     "object_index": 419,
@@ -389,7 +431,7 @@
     "bridgehead_slots": {
       "slots_checked": 16,
       "min_footprint_xy_m": 23.046,
-      "agent_radius_m": 0.45,
+      "AGENT_COLLISION_RADIUS_M_m": 0.45,
       "net_corridor_clearance_m": 22.596,
       "nearest_slot_coords_m": [
         153.75,
@@ -401,7 +443,7 @@
     "wall_spread_slots": {
       "slots_checked": 25,
       "min_footprint_xy_m": 7.441,
-      "agent_radius_m": 0.45,
+      "AGENT_COLLISION_RADIUS_M_m": 0.45,
       "net_corridor_clearance_m": 6.991,
       "nearest_slot_coords_m": [
         166.6,
@@ -413,7 +455,7 @@
     "tower_firing_posts": {
       "slots_checked": 8,
       "min_footprint_xy_m": 31.6,
-      "agent_radius_m": 0.45,
+      "AGENT_COLLISION_RADIUS_M_m": 0.45,
       "net_corridor_clearance_m": 31.15,
       "nearest_slot_coords_m": [
         206.1,
@@ -425,7 +467,7 @@
     "courtyard_slots": {
       "slots_checked": 72,
       "min_footprint_xy_m": 3.135,
-      "agent_radius_m": 0.45,
+      "AGENT_COLLISION_RADIUS_M_m": 0.45,
       "net_corridor_clearance_m": 2.685,
       "nearest_slot_coords_m": [
         171.8,
@@ -435,18 +477,18 @@
       "collision_free": true
     },
     "windmill_ep46": {
-      "slots_checked": 3,
-      "min_footprint_xy_m": 36.892,
-      "agent_radius_m": 0.45,
-      "net_corridor_clearance_m": 36.442,
+      "slots_checked": 1,
+      "min_footprint_xy_m": 36.734,
+      "AGENT_COLLISION_RADIUS_M_m": 0.45,
+      "net_corridor_clearance_m": 36.284,
       "nearest_slot_coords_m": [
-        185.0,
+        184.55,
         135.8,
         28.35
       ],
       "collision_free": true
     },
-    "total_defender_slots_checked": 124
+    "total_defender_slots_checked": 122
   },
   "nearby_prop_origin_screening_not_hull": {
     "note": "Props with a matched BRF body in --extra-brf receive exact 3D triangle-to-triangle hull proof; others are origin-distance screening only (not 3D hull proof).",
