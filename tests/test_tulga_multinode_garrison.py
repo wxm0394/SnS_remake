@@ -1352,7 +1352,13 @@ def test_p26_west_gatehouse_ladder_sco_audit_and_tracked_binary():
 
     assert rep["injected_ladder"]["prop_name"] == "spr_siege_ladder_6m"
     assert rep["injected_ladder"]["prop_id"] == 704
-    assert rep["injected_ladder"]["slope_deg"] <= 38.0
+    assert rep["injected_ladder"]["slope_deg"] <= 41.0
+    st53 = rep["relocated_inner_stairs_53"]
+    assert st53["object_index"] == 53
+    assert st53["prop_name"] == "spr_earth_stairs_c"
+    assert st53["new_pos_m"] == [175.15, 172.07, 24.694]
+    assert st53["ascending_local_y_world_dir"][0] < -0.95  # climbs WEST up to doorway sill
+    assert st53["min_defender_net_corridor_m"] >= 2.0
 
     faces = rep["overpass_aimesh_faces"]
     assert len(faces) == 6
@@ -1371,11 +1377,24 @@ def test_p26_west_gatehouse_ladder_sco_audit_and_tracked_binary():
     assert cc["collision_free"] is True
     assert cc["min_mesh_3d_m"] >= 3.0
 
-    for k in ("bridgehead_slots", "wall_spread_slots", "tower_firing_posts", "courtyard_slots"):
+    gfaces = rep["west_foot_ground_transition_faces"]
+    assert len(gfaces) == 4
+    assert all(f["bfs_reachable_from_ep10"] for f in gfaces)
+    assert all(f["slope_deg"] <= 38.0 for f in gfaces)
+
+    sa = rep["aimesh_vs_ladder_surface_audit"]
+    assert sa["height_aligned"] is True
+    assert sa["max_centerline_z_error_m"] <= 0.15
+    assert sa["max_quad_triangulation_warp_m"] <= 0.05
+    assert sa["west_mid_max_abs_diff_m"] <= 0.15
+    assert sa["ladder_tip_max_abs_diff_m"] <= 0.15
+
+    for k in ("bridgehead_slots", "wall_spread_slots", "tower_firing_posts", "courtyard_slots", "windmill_ep46"):
         dc = rep["defender_slot_clearances"][k]
         assert dc["agent_radius_m"] == 0.45
         assert dc["net_corridor_clearance_m"] >= 2.0
         assert dc["collision_free"] is True
+    assert rep["defender_slot_clearances"]["total_defender_slots_checked"] == 124
 
     assert "nearby_prop_origin_screening_not_hull" in rep
 
