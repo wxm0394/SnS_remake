@@ -39,6 +39,8 @@ def fort_south_min_y_m(x: float) -> float:
         return 161.7 + 0.91 * (x - 169.2)
     if x < 176.2:
         return min(170.0, 164.3 + 1.50 * (x - 172.1))
+    if x < 181.2:
+        return 170.0 - 1.0 * (x - 176.2)
     return 165.0
 
 
@@ -321,9 +323,12 @@ def run_audit(sco_path: Path, out_path: Path) -> dict:
             "y_max_m": 201.5,
             "south_segments": [
                 {"x_lt_m": 156.5, "formula": "150.0"},
-                {"x_range_m": [156.5, 168.5], "formula": "160.0"},
-                {"x_range_m": [168.5, 176.2], "formula": "160.0 + 0.85*(x - 168.5)"},
-                {"x_ge_m": 176.2, "formula": "165.0"},
+                {"x_range_m": [156.5, 165.4], "formula": "160.0"},
+                {"x_range_m": [165.4, 169.2], "formula": "160.7 + 0.25*(x - 165.4)"},
+                {"x_range_m": [169.2, 172.1], "formula": "161.7 + 0.91*(x - 169.2)"},
+                {"x_range_m": [172.1, 176.2], "formula": "min(170.0, 164.3 + 1.50*(x - 172.1))"},
+                {"x_range_m": [176.2, 181.2], "formula": "170.0 - 1.00*(x - 176.2)"},
+                {"x_ge_m": 181.2, "formula": "165.0"},
             ],
         },
         "fort_defender_eps_summary": {

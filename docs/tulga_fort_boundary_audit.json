@@ -1,10 +1,10 @@
 {
   "scene": "scn_town_10_walls.sco",
-  "scene_sha256": "3d04a00d1e8b462e1d47d16529791a65ecab0df3e383f74c02e3e9aae9f35160",
+  "scene_sha256": "0e900175142b3859d706da7f7c51258cc56eb949b6221642d65411439e75e4b5",
   "audit_tool": "tools/audit_tulga_fort_boundary.py",
-  "audit_tool_sha256": "cb3ad215b5f36581ee41ede4a1868d86420bfb22a43c8d52ac940acde02c70ea",
+  "audit_tool_sha256": "04cf9cae92dac80e6f51ff539d3616ce2c59759161a99e963ef98116bfb1411e",
   "audit_command": "python3 tools/audit_tulga_fort_boundary.py --sco <path/to/scn_town_10_walls.sco> --out docs/tulga_fort_boundary_audit.json",
-  "generated_at": "2026-12-19T15:34:29Z",
+  "generated_at": "2026-12-20T04:28:53Z",
   "verification_layers": [
     "on_aimesh_face_at_height: XY projection inside AI-Mesh polygon with |face_z - ep_z| < 3.0m",
     "upward_normal: face normal nz > 0 (CCW upward-facing surface)",
@@ -12,9 +12,9 @@
     "cannon_origin_dist_ok: horizontal distance >= 0.80m to every spr_french_cannon prop origin (origin-distance screening, not 3D collision-hull intersection)"
   ],
   "aimesh_stats": {
-    "vertices": 5631,
-    "edges": 14992,
-    "faces": 9371
+    "vertices": 5597,
+    "edges": 14925,
+    "faces": 9332
   },
   "fort_envelope_formula": {
     "x_range_m": [
@@ -30,19 +30,40 @@
       {
         "x_range_m": [
           156.5,
-          168.5
+          165.4
         ],
         "formula": "160.0"
       },
       {
         "x_range_m": [
-          168.5,
-          176.2
+          165.4,
+          169.2
         ],
-        "formula": "160.0 + 0.85*(x - 168.5)"
+        "formula": "160.7 + 0.25*(x - 165.4)"
       },
       {
-        "x_ge_m": 176.2,
+        "x_range_m": [
+          169.2,
+          172.1
+        ],
+        "formula": "161.7 + 0.91*(x - 169.2)"
+      },
+      {
+        "x_range_m": [
+          172.1,
+          176.2
+        ],
+        "formula": "min(170.0, 164.3 + 1.50*(x - 172.1))"
+      },
+      {
+        "x_range_m": [
+          176.2,
+          181.2
+        ],
+        "formula": "170.0 - 1.00*(x - 176.2)"
+      },
+      {
+        "x_ge_m": 181.2,
         "formula": "165.0"
       }
     ]
@@ -113,7 +134,7 @@
         176.0,
         20.8
       ],
-      "face_index": 1227,
+      "face_index": 1223,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
       "connected_to_fort_core": true,
@@ -131,7 +152,7 @@
         179.0,
         19.85
       ],
-      "face_index": 1227,
+      "face_index": 1223,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
       "connected_to_fort_core": true,
@@ -149,7 +170,7 @@
         179.0,
         21.22
       ],
-      "face_index": 1313,
+      "face_index": 1308,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
       "connected_to_fort_core": true,
@@ -167,7 +188,7 @@
         176.0,
         21.9
       ],
-      "face_index": 1356,
+      "face_index": 1351,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
       "connected_to_fort_core": true,
@@ -203,7 +224,7 @@
         184.0,
         20.6
       ],
-      "face_index": 1269,
+      "face_index": 1264,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
       "connected_to_fort_core": true,
@@ -239,7 +260,7 @@
         174.0,
         22.25
       ],
-      "face_index": 1437,
+      "face_index": 1432,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
       "connected_to_fort_core": true,
@@ -275,7 +296,7 @@
         162.0,
         22.02
       ],
-      "face_index": 3868,
+      "face_index": 3861,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
       "connected_to_fort_core": true,
@@ -293,7 +314,7 @@
         163.0,
         22.15
       ],
-      "face_index": 3869,
+      "face_index": 3862,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
       "connected_to_fort_core": true,
@@ -311,12 +332,12 @@
         179.0,
         20.04
       ],
-      "face_index": 1268,
+      "face_index": 1263,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
       "connected_to_fort_core": true,
       "slope_deg": 10.74,
-      "south_envelope_margin_m": 14.0,
+      "south_envelope_margin_m": 11.8,
       "west_envelope_margin_m": 38.0,
       "east_envelope_margin_m": 29.5,
       "north_envelope_margin_m": 22.5
@@ -329,7 +350,7 @@
         170.0,
         22.25
       ],
-      "face_index": 4394,
+      "face_index": 4376,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
       "connected_to_fort_core": true,
@@ -354,7 +375,7 @@
       "requires_ingame_deck_verification": false,
       "parent_prop": "spr_earth_tower_small_b",
       "parent_prop_origin_dist_m": 0.41,
-      "face_index": 3546,
+      "face_index": 3541,
       "face_z_m": 21.08,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
@@ -377,7 +398,7 @@
       "requires_ingame_deck_verification": false,
       "parent_prop": "spr_earth_tower_small_b",
       "parent_prop_origin_dist_m": 0.71,
-      "face_index": 3547,
+      "face_index": 3542,
       "face_z_m": 21.16,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
@@ -446,7 +467,7 @@
       "requires_ingame_deck_verification": false,
       "parent_prop": "spr_earth_tower_small_b",
       "parent_prop_origin_dist_m": 0.98,
-      "face_index": 4389,
+      "face_index": 4371,
       "face_z_m": 22.03,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
@@ -469,7 +490,7 @@
       "requires_ingame_deck_verification": false,
       "parent_prop": "spr_earth_tower_small_b",
       "parent_prop_origin_dist_m": 0.29,
-      "face_index": 4389,
+      "face_index": 4371,
       "face_z_m": 21.6,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
@@ -492,7 +513,7 @@
       "requires_ingame_deck_verification": false,
       "parent_prop": "spr_earth_tower_small_b",
       "parent_prop_origin_dist_m": 1.67,
-      "face_index": 4389,
+      "face_index": 4371,
       "face_z_m": 22.08,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
@@ -515,7 +536,7 @@
       "requires_ingame_deck_verification": false,
       "parent_prop": "spr_earth_tower_small_b",
       "parent_prop_origin_dist_m": 1.38,
-      "face_index": 4389,
+      "face_index": 4371,
       "face_z_m": 21.65,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
@@ -582,7 +603,7 @@
         159.5,
         21.1
       ],
-      "face_index": 3726,
+      "face_index": 3721,
       "face_z_m": 20.96,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
@@ -624,7 +645,7 @@
         160.6,
         21.1
       ],
-      "face_index": 3726,
+      "face_index": 3721,
       "face_z_m": 21.15,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
@@ -750,7 +771,7 @@
         162.8,
         22.2
       ],
-      "face_index": 3868,
+      "face_index": 3861,
       "face_z_m": 22.13,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
@@ -771,7 +792,7 @@
         162.8,
         22.2
       ],
-      "face_index": 3869,
+      "face_index": 3862,
       "face_z_m": 22.13,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
@@ -792,7 +813,7 @@
         162.8,
         22.2
       ],
-      "face_index": 3869,
+      "face_index": 3862,
       "face_z_m": 22.12,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
@@ -813,7 +834,7 @@
         163.9,
         22.2
       ],
-      "face_index": 3869,
+      "face_index": 3862,
       "face_z_m": 22.27,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
@@ -834,7 +855,7 @@
         163.9,
         22.2
       ],
-      "face_index": 3869,
+      "face_index": 3862,
       "face_z_m": 22.26,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
@@ -855,7 +876,7 @@
         169.0,
         22.2
       ],
-      "face_index": 4163,
+      "face_index": 4145,
       "face_z_m": 22.17,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
@@ -876,7 +897,7 @@
         169.0,
         22.2
       ],
-      "face_index": 4163,
+      "face_index": 4145,
       "face_z_m": 22.17,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
@@ -897,7 +918,7 @@
         169.0,
         22.2
       ],
-      "face_index": 4163,
+      "face_index": 4145,
       "face_z_m": 22.17,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
@@ -918,7 +939,7 @@
         170.1,
         22.2
       ],
-      "face_index": 1355,
+      "face_index": 1350,
       "face_z_m": 22.25,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
@@ -939,7 +960,7 @@
         170.1,
         22.2
       ],
-      "face_index": 1355,
+      "face_index": 1350,
       "face_z_m": 22.25,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
@@ -960,7 +981,7 @@
         169.0,
         22.25
       ],
-      "face_index": 1395,
+      "face_index": 1390,
       "face_z_m": 22.06,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
@@ -981,7 +1002,7 @@
         169.0,
         22.25
       ],
-      "face_index": 1395,
+      "face_index": 1390,
       "face_z_m": 22.2,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
@@ -1002,7 +1023,7 @@
         169.0,
         22.25
       ],
-      "face_index": 1436,
+      "face_index": 1431,
       "face_z_m": 22.42,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
@@ -1023,7 +1044,7 @@
         170.1,
         22.25
       ],
-      "face_index": 1396,
+      "face_index": 1391,
       "face_z_m": 22.25,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
@@ -1044,7 +1065,7 @@
         170.1,
         22.25
       ],
-      "face_index": 1437,
+      "face_index": 1432,
       "face_z_m": 22.25,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
@@ -1159,7 +1180,7 @@
         153.0,
         20.4
       ],
-      "face_index": 3723,
+      "face_index": 3718,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
       "connected_to_fort_core": true,
@@ -1175,7 +1196,7 @@
         153.0,
         20.3
       ],
-      "face_index": 3725,
+      "face_index": 3720,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
       "connected_to_fort_core": true,
@@ -1287,7 +1308,7 @@
         154.6,
         20.51
       ],
-      "face_index": 3723,
+      "face_index": 3718,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
       "connected_to_fort_core": true,
@@ -1303,7 +1324,7 @@
         154.6,
         20.41
       ],
-      "face_index": 3723,
+      "face_index": 3718,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
       "connected_to_fort_core": true,
@@ -1329,7 +1350,7 @@
         175.4,
         20.15
       ],
-      "face_index": 1185,
+      "face_index": 1184,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
       "connected_to_fort_core": true,
@@ -1354,7 +1375,7 @@
         175.4,
         20.23
       ],
-      "face_index": 1185,
+      "face_index": 1184,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
       "connected_to_fort_core": true,
@@ -1379,7 +1400,7 @@
         175.4,
         20.12
       ],
-      "face_index": 3943,
+      "face_index": 3930,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
       "connected_to_fort_core": true,
@@ -1404,7 +1425,7 @@
         175.4,
         19.92
       ],
-      "face_index": 3943,
+      "face_index": 3930,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
       "connected_to_fort_core": true,
@@ -1429,7 +1450,7 @@
         176.6,
         20.44
       ],
-      "face_index": 1186,
+      "face_index": 1185,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
       "connected_to_fort_core": true,
@@ -1454,7 +1475,7 @@
         176.6,
         20.19
       ],
-      "face_index": 1186,
+      "face_index": 1185,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
       "connected_to_fort_core": true,
@@ -1479,7 +1500,7 @@
         176.6,
         20.06
       ],
-      "face_index": 1227,
+      "face_index": 1223,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
       "connected_to_fort_core": true,
@@ -1504,7 +1525,7 @@
         176.6,
         19.87
       ],
-      "face_index": 1227,
+      "face_index": 1223,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
       "connected_to_fort_core": true,
@@ -1529,7 +1550,7 @@
         177.8,
         20.46
       ],
-      "face_index": 1186,
+      "face_index": 1185,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
       "connected_to_fort_core": true,
@@ -1554,7 +1575,7 @@
         177.8,
         20.21
       ],
-      "face_index": 1186,
+      "face_index": 1185,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
       "connected_to_fort_core": true,
@@ -1579,7 +1600,7 @@
         177.8,
         20.27
       ],
-      "face_index": 1227,
+      "face_index": 1223,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
       "connected_to_fort_core": true,
@@ -1604,7 +1625,7 @@
         177.8,
         20.07
       ],
-      "face_index": 1227,
+      "face_index": 1223,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
       "connected_to_fort_core": true,
@@ -1629,7 +1650,7 @@
         178.4,
         20.28
       ],
-      "face_index": 1227,
+      "face_index": 1223,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
       "connected_to_fort_core": true,
@@ -1654,7 +1675,7 @@
         178.4,
         20.08
       ],
-      "face_index": 1227,
+      "face_index": 1223,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
       "connected_to_fort_core": true,
@@ -1679,7 +1700,7 @@
         178.4,
         19.88
       ],
-      "face_index": 1227,
+      "face_index": 1223,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
       "connected_to_fort_core": true,
@@ -1704,7 +1725,7 @@
         178.4,
         19.69
       ],
-      "face_index": 1227,
+      "face_index": 1223,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
       "connected_to_fort_core": true,
@@ -1729,7 +1750,7 @@
         179.6,
         20.48
       ],
-      "face_index": 1227,
+      "face_index": 1223,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
       "connected_to_fort_core": true,
@@ -1754,7 +1775,7 @@
         179.6,
         20.29
       ],
-      "face_index": 1227,
+      "face_index": 1223,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
       "connected_to_fort_core": true,
@@ -1779,7 +1800,7 @@
         179.6,
         20.09
       ],
-      "face_index": 1227,
+      "face_index": 1223,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
       "connected_to_fort_core": true,
@@ -1804,7 +1825,7 @@
         179.6,
         19.89
       ],
-      "face_index": 1227,
+      "face_index": 1223,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
       "connected_to_fort_core": true,
@@ -1829,7 +1850,7 @@
         180.8,
         20.69
       ],
-      "face_index": 1227,
+      "face_index": 1223,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
       "connected_to_fort_core": true,
@@ -1854,7 +1875,7 @@
         180.8,
         20.5
       ],
-      "face_index": 1227,
+      "face_index": 1223,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
       "connected_to_fort_core": true,
@@ -1879,7 +1900,7 @@
         180.8,
         20.3
       ],
-      "face_index": 1227,
+      "face_index": 1223,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
       "connected_to_fort_core": true,
@@ -1904,7 +1925,7 @@
         180.8,
         20.1
       ],
-      "face_index": 1227,
+      "face_index": 1223,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
       "connected_to_fort_core": true,
@@ -1929,7 +1950,7 @@
         178.4,
         20.67
       ],
-      "face_index": 1313,
+      "face_index": 1308,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
       "connected_to_fort_core": true,
@@ -1954,7 +1975,7 @@
         178.4,
         20.99
       ],
-      "face_index": 1313,
+      "face_index": 1308,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
       "connected_to_fort_core": true,
@@ -1979,7 +2000,7 @@
         178.4,
         21.3
       ],
-      "face_index": 1313,
+      "face_index": 1308,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
       "connected_to_fort_core": true,
@@ -2004,7 +2025,7 @@
         178.4,
         21.62
       ],
-      "face_index": 1313,
+      "face_index": 1308,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
       "connected_to_fort_core": true,
@@ -2029,7 +2050,7 @@
         179.6,
         20.69
       ],
-      "face_index": 1313,
+      "face_index": 1308,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
       "connected_to_fort_core": true,
@@ -2054,7 +2075,7 @@
         179.6,
         21.01
       ],
-      "face_index": 1313,
+      "face_index": 1308,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
       "connected_to_fort_core": true,
@@ -2079,7 +2100,7 @@
         179.6,
         21.32
       ],
-      "face_index": 1313,
+      "face_index": 1308,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
       "connected_to_fort_core": true,
@@ -2104,7 +2125,7 @@
         179.6,
         21.64
       ],
-      "face_index": 1313,
+      "face_index": 1308,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
       "connected_to_fort_core": true,
@@ -2129,7 +2150,7 @@
         180.8,
         20.71
       ],
-      "face_index": 1313,
+      "face_index": 1308,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
       "connected_to_fort_core": true,
@@ -2154,7 +2175,7 @@
         180.8,
         21.02
       ],
-      "face_index": 1313,
+      "face_index": 1308,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
       "connected_to_fort_core": true,
@@ -2179,7 +2200,7 @@
         180.8,
         21.34
       ],
-      "face_index": 1313,
+      "face_index": 1308,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
       "connected_to_fort_core": true,
@@ -2204,7 +2225,7 @@
         180.8,
         21.66
       ],
-      "face_index": 1313,
+      "face_index": 1308,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
       "connected_to_fort_core": true,
@@ -2229,7 +2250,7 @@
         175.4,
         21.51
       ],
-      "face_index": 4092,
+      "face_index": 4074,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
       "connected_to_fort_core": true,
@@ -2254,7 +2275,7 @@
         175.4,
         21.83
       ],
-      "face_index": 1312,
+      "face_index": 1307,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
       "connected_to_fort_core": true,
@@ -2279,7 +2300,7 @@
         175.4,
         22.31
       ],
-      "face_index": 1355,
+      "face_index": 1350,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
       "connected_to_fort_core": true,
@@ -2304,7 +2325,7 @@
         175.4,
         22.31
       ],
-      "face_index": 1355,
+      "face_index": 1350,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
       "connected_to_fort_core": true,
@@ -2329,7 +2350,7 @@
         176.6,
         21.44
       ],
-      "face_index": 1313,
+      "face_index": 1308,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
       "connected_to_fort_core": true,
@@ -2354,7 +2375,7 @@
         176.6,
         21.75
       ],
-      "face_index": 1313,
+      "face_index": 1308,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
       "connected_to_fort_core": true,
@@ -2379,7 +2400,7 @@
         176.6,
         21.97
       ],
-      "face_index": 1356,
+      "face_index": 1351,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
       "connected_to_fort_core": true,
@@ -2404,7 +2425,7 @@
         176.6,
         22.06
       ],
-      "face_index": 1356,
+      "face_index": 1351,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
       "connected_to_fort_core": true,
@@ -2429,7 +2450,7 @@
         177.8,
         21.45
       ],
-      "face_index": 1313,
+      "face_index": 1308,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
       "connected_to_fort_core": true,
@@ -2454,7 +2475,7 @@
         177.8,
         21.77
       ],
-      "face_index": 1313,
+      "face_index": 1308,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
       "connected_to_fort_core": true,
@@ -2479,7 +2500,7 @@
         177.8,
         22.03
       ],
-      "face_index": 1356,
+      "face_index": 1351,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
       "connected_to_fort_core": true,
@@ -2504,7 +2525,7 @@
         177.8,
         22.12
       ],
-      "face_index": 1356,
+      "face_index": 1351,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
       "connected_to_fort_core": true,
@@ -2829,7 +2850,7 @@
         183.4,
         20.23
       ],
-      "face_index": 1228,
+      "face_index": 1224,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
       "connected_to_fort_core": true,
@@ -2854,7 +2875,7 @@
         183.4,
         20.23
       ],
-      "face_index": 1228,
+      "face_index": 1224,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
       "connected_to_fort_core": true,
@@ -2879,13 +2900,13 @@
         183.4,
         20.38
       ],
-      "face_index": 1269,
+      "face_index": 1264,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
       "connected_to_fort_core": true,
       "slope_deg": 9.82,
-      "south_envelope_margin_m": 18.4,
-      "min_envelope_margin_m": 18.1
+      "south_envelope_margin_m": 13.8,
+      "min_envelope_margin_m": 13.8
     },
     {
       "ep": 15,
@@ -2904,13 +2925,13 @@
         183.4,
         20.49
       ],
-      "face_index": 1269,
+      "face_index": 1264,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
       "connected_to_fort_core": true,
       "slope_deg": 9.82,
-      "south_envelope_margin_m": 18.4,
-      "min_envelope_margin_m": 18.1
+      "south_envelope_margin_m": 15.0,
+      "min_envelope_margin_m": 15.0
     },
     {
       "ep": 15,
@@ -2929,7 +2950,7 @@
         184.6,
         20.33
       ],
-      "face_index": 1228,
+      "face_index": 1224,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
       "connected_to_fort_core": true,
@@ -2954,7 +2975,7 @@
         184.6,
         20.32
       ],
-      "face_index": 1228,
+      "face_index": 1224,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
       "connected_to_fort_core": true,
@@ -2979,13 +3000,13 @@
         184.6,
         20.56
       ],
-      "face_index": 1269,
+      "face_index": 1264,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
       "connected_to_fort_core": true,
       "slope_deg": 9.82,
-      "south_envelope_margin_m": 19.6,
-      "min_envelope_margin_m": 16.9
+      "south_envelope_margin_m": 15.0,
+      "min_envelope_margin_m": 15.0
     },
     {
       "ep": 15,
@@ -3004,13 +3025,13 @@
         184.6,
         20.67
       ],
-      "face_index": 1269,
+      "face_index": 1264,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
       "connected_to_fort_core": true,
       "slope_deg": 9.82,
-      "south_envelope_margin_m": 19.6,
-      "min_envelope_margin_m": 16.9
+      "south_envelope_margin_m": 16.2,
+      "min_envelope_margin_m": 16.2
     },
     {
       "ep": 15,
@@ -3029,7 +3050,7 @@
         185.8,
         20.42
       ],
-      "face_index": 1228,
+      "face_index": 1224,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
       "connected_to_fort_core": true,
@@ -3054,7 +3075,7 @@
         185.8,
         20.41
       ],
-      "face_index": 1228,
+      "face_index": 1224,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
       "connected_to_fort_core": true,
@@ -3079,12 +3100,12 @@
         185.8,
         20.74
       ],
-      "face_index": 1269,
+      "face_index": 1264,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
       "connected_to_fort_core": true,
       "slope_deg": 9.82,
-      "south_envelope_margin_m": 20.8,
+      "south_envelope_margin_m": 16.2,
       "min_envelope_margin_m": 15.7
     },
     {
@@ -3104,12 +3125,12 @@
         185.8,
         20.86
       ],
-      "face_index": 1269,
+      "face_index": 1264,
       "on_aimesh_face_at_height": true,
       "upward_normal": true,
       "connected_to_fort_core": true,
       "slope_deg": 9.82,
-      "south_envelope_margin_m": 20.8,
+      "south_envelope_margin_m": 17.4,
       "min_envelope_margin_m": 15.7
     }
   ]

@@ -1482,7 +1482,7 @@ def test_p27_c_and_d_west_palisade_air_wall_and_ep41_saloon_priority():
     assert '(val_min, ":wall_min", 9)' in dep
     assert '(lt, ":wall_assigned", 5)' in dep
     assert '(assign, ":wall_ep", 41)' in dep
-    assert '(position_rotate_z, pos42, 204)' in dep
+    assert '(position_rotate_z, pos42, 204)' not in dep  # P2.7.1-B: unified in get_wall_segment_pos, no double 408deg rotation
 
     guard = _extract_script(MS, "tulga_town10_defender_guard_tick")
     assert '(store_add, ":ep41_occ_base", SLOT_TULGA_REINF_OCC_WALL_BASE, 5)' in guard
@@ -1566,3 +1566,77 @@ def test_p27_review_behavioral_matrix_courtyard_isolation_cap14_and_ground_prote
     # Scenario 3: Global 14-man cap saturated (10 West + 4 East = 14) -> blocks new 2F descent even though desc_cnt=0!
     assert can_recruit_2f_descend(0, 1, 0, 14, 18200, 17250, 2420) is False
     assert can_recruit_2f_descend(0, 1, 0, 13, 18200, 17250, 2420) is True
+
+
+def test_p271_a_under_stair_deadzone_excision():
+    """P2.7.1-A: Under-stair / under-gatehouse low AI-Mesh dead-zone faces (1267, 4018, 4020..4022, 5614..5615)
+    are excised while preserving East stairs 3-quads, East foot, and courtyard handoff BFS connectivity."""
+    import json
+
+    rep = json.loads((REPO / "docs" / "tulga_west_ladder_audit.json").read_text(encoding="utf-8"))
+    cut = rep["under_stair_deadzone_cut_audit"]
+    assert cut["remaining_deadzone_faces_count"] == 0
+    assert cut["east_stairs_3quads_bfs_reachable"] is True
+    assert cut["east_foot_bfs_reachable"] is True
+    assert cut["east_courtyard_handoff_bfs_reachable"] is True
+
+
+def test_p271_b_ep41_single_204_rotation_and_engine_los_telemetry():
+    """P2.7.1-B: EP 41 204deg facing is applied ONCE (in get_wall_segment_pos) with zero double-rotation in
+    initial_deploy or defender_guard_tick, plus live cheat-mode engine LOS telemetry to Saloon A/B."""
+    ws = _extract_script(MS, "tulga_town10_get_wall_segment_pos")
+    dep = _extract_script(MS, "tulga_town10_initial_deploy")
+    guard = _extract_script(MS, "tulga_town10_defender_guard_tick")
+
+    assert ws.count("(position_rotate_z, pos42, 204)") == 1
+    assert "(position_rotate_z, pos42, 204)" not in dep
+    assert "(position_rotate_z, pos42, 204)" not in guard
+    assert "[图尔加EP41遥测]" in dep
+    assert "(position_has_line_of_sight_to_position, pos42, pos43)" in dep
+    assert "(position_has_line_of_sight_to_position, pos42, pos44)" in dep
+    assert "风车={reg4}/1" in dep
+
+
+def test_p271_c_west_palisade_aimesh_cut_and_continuous_south_boundary():
+    """P2.7.1-C: West palisade exterior AI-Mesh faces are excised (0 crossing edges, outside probes unreachable,
+    OBJ_9 & fort core 100% BFS-connected), and fort_south_min_y is continuous across X=176.2m..181.2m."""
+    import json
+    import sys
+
+    rep = json.loads((REPO / "docs" / "tulga_west_ladder_audit.json").read_text(encoding="utf-8"))
+    wcut = rep["west_palisade_aimesh_cut_audit"]
+    assert wcut["remaining_exterior_faces_count"] == 0
+    assert wcut["remaining_curve_crossing_edges"] == 0
+    assert wcut["outside_palisade_probes_unreachable"] is True
+    assert wcut["obj9_bridgehead_bfs_reachable"] is True
+    assert wcut["fort_core_connectivity_intact"] is True
+
+    sys.path.insert(0, str(REPO / "tools"))
+    import audit_tulga_fort_boundary as atfb
+
+    # Continuity check across X=176.2m and X=181.2m (max step <= 0.15m per 0.01m dx, zero 5m cliff!)
+    for x0 in (176.2, 181.2):
+        left = atfb.fort_south_min_y_m(x0 - 0.01)
+        right = atfb.fort_south_min_y_m(x0 + 0.01)
+        assert abs(right - left) < 0.05, f"Discontinuity at X={x0}: {left} vs {right}"
+
+    guard = _extract_script(MS, "tulga_town10_defender_guard_tick")
+    assert '(lt, ":ex", 18120)' in guard
+    assert '(lt, ":dx", 18120)' in guard
+    assert '(store_sub, ":en_min_y", 17000, ":erx")' in guard
+    assert '(store_sub, ":min_y", 17000, ":rx")' in guard
+
+
+def test_p271_d_conditional_cavalry_dismount_and_bridgehead_telemetry():
+    """P2.7.1-D: When initial unmounted bridgehead-eligible defenders < 8 and mounted cavalry > 0,
+    initial_deploy issues one-shot mordr_dismount to grc_cavalry so dismounted cavalry backfill Bridgehead EP 43,
+    while guard_tick logs periodic bridgehead/EP41 telemetry without re-issuing team_give_order."""
+    dep = _extract_script(MS, "tulga_town10_initial_deploy")
+    guard = _extract_script(MS, "tulga_town10_defender_guard_tick")
+
+    assert '(lt, ":tot_def_bridge_elig", 8)' in dep
+    assert '(gt, ":diag_mounted", 0)' in dep
+    assert '(team_give_order, ":def_team", grc_cavalry, mordr_dismount)' in dep
+    assert "[图尔加桥头遥测]" in dep
+    assert "[图尔加防线实时遥测]" in guard
+    assert "(team_give_order," not in guard

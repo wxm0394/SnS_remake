@@ -397,6 +397,51 @@ def _make_oriented_prop_obj(prop_id: int, prop_name: str, pos: tuple, yaw_deg: f
     return [0, prop_id, extra_and_mat, prop_name, 0, 0, scale_bytes]
 
 
+WEST_PALISADE_CURVE_PTS = (
+    (165.421, 160.225),  # #35
+    (169.196, 161.183),  # #36
+    (172.129, 163.830),  # #37
+    (174.114, 167.343),  # #13
+    (175.000, 169.500),  # Gatehouse SW corner
+)
+
+
+def _west_palisade_curve_y(x: float) -> float:
+    pts = WEST_PALISADE_CURVE_PTS
+    if x <= pts[0][0]:
+        return pts[0][1]
+    if x >= pts[-1][0]:
+        return pts[-1][1]
+    for i in range(len(pts) - 1):
+        x0, y0 = pts[i]
+        x1, y1 = pts[i + 1]
+        if x0 <= x <= x1:
+            t = (x - x0) / (x1 - x0)
+            return y0 + t * (y1 - y0)
+    return pts[-1][1]
+
+
+def _is_under_stair_deadzone_face(verts, face_vs) -> bool:
+    pts = [verts[i] for i in face_vs]
+    cx = sum(p[0] for p in pts) / len(pts)
+    cy = sum(p[1] for p in pts) / len(pts)
+    cz = sum(p[2] for p in pts) / len(pts)
+    return 176.0 <= cx <= 183.5 and 168.5 <= cy <= 176.5 and cz < 20.5
+
+
+def _is_west_palisade_exterior_face(verts, face_vs) -> bool:
+    pts = [verts[i] for i in face_vs]
+    cx = sum(p[0] for p in pts) / len(pts)
+    cy = sum(p[1] for p in pts) / len(pts)
+    cz = sum(p[2] for p in pts) / len(pts)
+    return (
+        164.5 <= cx <= 176.5
+        and 155.0 <= cy <= 171.5
+        and cz < 23.5
+        and (cy - _west_palisade_curve_y(cx)) < 0.25
+    )
+
+
 def _point_to_seg_xy_dist(px: float, py: float, ax: float, ay: float, bx: float, by: float) -> float:
     dx, dy = bx - ax, by - ay
     l2 = dx * dx + dy * dy
@@ -421,13 +466,53 @@ def _find_vertex_near(verts, target, tol=0.05):
 BASELINE_AIMESH_VERT_COUNT = 5615
 
 
+def _injected_overpass_vertex_coords():
+    pose = _compute_west_ladder_pose()
+    rx = pose["rx"]
+    foot = WEST_LADDER_FOOT
+    top = WEST_LADDER_TOP
+    mid = (0.5 * (foot[0] + top[0]), 0.5 * (foot[1] + top[1]), 0.5 * (foot[2] + top[2]))
+    hw_f, hw_m, hw_t = 0.56, 0.65, 0.65
+    etop_s = (179.900, 171.200, 24.250)
+    etop_n = (179.300, 172.900, 24.250)
+    efoot_s = (183.850, 172.750, 21.650)
+    efoot_n = (183.100, 174.150, 21.300)
+    def lerp(a, b, t):
+        return (a[0] + t * (b[0] - a[0]), a[1] + t * (b[1] - a[1]), a[2] + t * (b[2] - a[2]))
+    return (
+        (foot[0] + hw_f * rx[0], foot[1] + hw_f * rx[1], foot[2]),
+        (foot[0] - hw_f * rx[0], foot[1] - hw_f * rx[1], foot[2]),
+        (mid[0] + hw_m * rx[0], mid[1] + hw_m * rx[1], mid[2]),
+        (mid[0] - hw_m * rx[0], mid[1] - hw_m * rx[1], mid[2]),
+        (top[0] + hw_t * rx[0], top[1] + hw_t * rx[1], top[2]),
+        (top[0] - hw_t * rx[0], top[1] - hw_t * rx[1], top[2]),
+        (178.000, 170.600, 24.690),
+        (178.000, 173.600, 24.690),
+        etop_s, etop_n, efoot_s, efoot_n,
+        lerp(etop_s, efoot_s, 1.0 / 3.0),
+        lerp(etop_n, efoot_n, 1.0 / 3.0),
+        lerp(etop_s, efoot_s, 2.0 / 3.0),
+        lerp(etop_n, efoot_n, 2.0 / 3.0),
+    )
+
+
 def _remove_existing_overpass(verts, faces):
-    """Idempotently strip any prior P2.6..P2.6.4 injected overpass/transition faces
-    (including east_stairs_lower at cz=21.865m) and trim injected vertices > baseline."""
+    """Idempotently strip any prior P2.6..P2.7.1 injected overpass/transition faces
+    (including ground-transition triangles even after vertex compaction) and trim injected vertices."""
+    inj_targets = _injected_overpass_vertex_coords()
+    inj_vids = set()
+    for vi, v in enumerate(verts):
+        for t in inj_targets:
+            if abs(v[0] - t[0]) < 0.03 and abs(v[1] - t[1]) < 0.03 and abs(v[2] - t[2]) < 0.03:
+                inj_vids.add(vi)
+                break
     kept = []
     removed = 0
     for f in faces:
         vs = f[0]
+        if any(vi in inj_vids for vi in vs):
+            removed += 1
+            continue
         if len(verts) > BASELINE_AIMESH_VERT_COUNT and any(vi >= BASELINE_AIMESH_VERT_COUNT for vi in vs):
             removed += 1
             continue
@@ -652,6 +737,27 @@ def inject_west_ladder_and_overpass(
         {v_east_ne, v_east_n, v_east_e},   # f#8389 (re-tiled around gentle East stairs foot)
     )
     new_faces = [f for f in new_faces if set(f[0]) not in rm_base_sets]
+    # P2.7.1-A: Idempotently excise under-stair / under-gatehouse low-level dead-zone AI-Mesh faces
+    # (1267, 4018, 4020, 4021, 4022, 5614, 5615) so NPCs cannot stand 3m beneath East stairs swinging through timber.
+    kept_after_under = []
+    excised_under_stair_count = 0
+    for f in new_faces:
+        if _is_under_stair_deadzone_face(new_verts, f[0]):
+            excised_under_stair_count += 1
+        else:
+            kept_after_under.append(f)
+    new_faces = kept_after_under
+
+    # P2.7.1-C: Idempotently excise AI-Mesh faces straddling/south of West palisade curve (#35->#36->#37->#13->GH SW)
+    # so AI cannot path outside the palisade (the 2 spr_ai_limiter_4m props remain as secondary backup).
+    kept_after_west = []
+    excised_west_palisade_count = 0
+    for f in new_faces:
+        if _is_west_palisade_exterior_face(new_verts, f[0]):
+            excised_west_palisade_count += 1
+        else:
+            kept_after_west.append(f)
+    new_faces = kept_after_west
     # If re-injecting over a P2.6..P2.6.3 .sco where f#3945 was removed, restore it cleanly
     f3945_set = {v_west_s, v_west_n, v_under_w}
     if not any(set(f[0]) == f3945_set for f in new_faces):
@@ -1137,6 +1243,61 @@ def inject_west_ladder_and_overpass(
         "allocation_priority": "first_5_wall_archers_parapet_held_and_first_reinf_target",
     }
 
+    # P2.7.1-A & P2.7.1-C: Post-cut AI-Mesh verification on output .sco
+    remaining_under_stair = sum(1 for f in rfaces if _is_under_stair_deadzone_face(rverts, f[0]))
+    remaining_west_exterior = sum(1 for f in rfaces if _is_west_palisade_exterior_face(rverts, f[0]))
+    west_curve_crossing_edges = 0
+    for fi_a, f_a in enumerate(rfaces):
+        pts_a = [rverts[i] for i in f_a[0]]
+        cxa = sum(p[0] for p in pts_a) / len(pts_a)
+        cya = sum(p[1] for p in pts_a) / len(pts_a)
+        cza = sum(p[2] for p in pts_a) / len(pts_a)
+        if not (164.5 <= cxa <= 176.5 and 155.0 <= cya <= 174.0 and cza < 23.5):
+            continue
+        side_a = cya >= _west_palisade_curve_y(cxa)
+        for fi_b in adj.get(fi_a, ()):
+            if fi_b <= fi_a:
+                continue
+            pts_b = [rverts[i] for i in rfaces[fi_b][0]]
+            cxb = sum(p[0] for p in pts_b) / len(pts_b)
+            cyb = sum(p[1] for p in pts_b) / len(pts_b)
+            czb = sum(p[2] for p in pts_b) / len(pts_b)
+            if not (164.5 <= cxb <= 176.5 and 155.0 <= cyb <= 174.0 and czb < 23.5):
+                continue
+            side_b = cyb >= _west_palisade_curve_y(cxb)
+            if side_a != side_b:
+                west_curve_crossing_edges += 1
+
+    out_probe_1 = atfb._probe_point(rverts, rfaces, 171.0, 160.0, 18.5)[0]
+    out_probe_2 = atfb._probe_point(rverts, rfaces, 173.0, 162.0, 18.5)[0]
+    obj9_probe = atfb._probe_point(rverts, rfaces, 152.0, 152.0, 20.5)[0]
+    east_foot_probe = atfb._probe_point(rverts, rfaces, 181.5, 178.0, 20.3)[0]
+    east_cy_probe = atfb._probe_point(rverts, rfaces, 179.0, 178.5, 19.9)[0]
+
+    under_stair_deadzone_cut_audit = {
+        "excised_this_pass_count": excised_under_stair_count,
+        "remaining_deadzone_faces_count": remaining_under_stair,
+        "zone_bounds_m": {"x": [176.0, 183.5], "y": [168.5, 176.5], "z_lt": 20.5},
+        "east_stairs_3quads_bfs_reachable": all(
+            f["bfs_reachable_from_ep10"] for f in overpass_checks if f["name"].startswith("east_stairs_")
+        ),
+        "east_foot_bfs_reachable": east_foot_probe in visited,
+        "east_courtyard_handoff_bfs_reachable": east_cy_probe in visited,
+    }
+    west_palisade_aimesh_cut_audit = {
+        "excised_this_pass_count": excised_west_palisade_count,
+        "remaining_exterior_faces_count": remaining_west_exterior,
+        "remaining_curve_crossing_edges": west_curve_crossing_edges,
+        "outside_palisade_probes_unreachable": (out_probe_1 not in visited) and (out_probe_2 not in visited),
+        "obj9_bridgehead_bfs_reachable": obj9_probe in visited,
+        "fort_core_connectivity_intact": (
+            fort_audit["fort_defender_eps_summary"]["connected_to_fort_core_count"] == 13
+            and fort_audit["wall_spread_slots_summary"]["connected_to_fort_core_count"] == 25
+            and fort_audit["bridgehead_slots_summary"]["connected_to_fort_core_count"] == 16
+            and fort_audit["courtyard_slots_summary"]["connected_to_fort_core_count"] == 72
+        ),
+    }
+
     report = {
         "generated_at": datetime.datetime.now(datetime.timezone.utc).isoformat(),
         "input_sco": in_sco.name,
@@ -1158,6 +1319,8 @@ def inject_west_ladder_and_overpass(
         "relocated_inner_stairs_53": relocated_inner_stairs_audit,
         "west_palisade_gap_barrier": west_palisade_gap_barrier_audit,
         "ep41_saloon_los_audit": ep41_saloon_los_audit,
+        "under_stair_deadzone_cut_audit": under_stair_deadzone_cut_audit,
+        "west_palisade_aimesh_cut_audit": west_palisade_aimesh_cut_audit,
         "injected_ladder": {
             "object_index": ladder_obj_idx,
             "prop_name": SPR_SIEGE_LADDER_6M_NAME,

@@ -1,19 +1,19 @@
 {
-  "generated_at": "2026-12-19T15:56:37.065753+00:00",
+  "generated_at": "2026-12-20T04:28:52.636308+00:00",
   "input_sco": "scn_town_10_walls.sco",
-  "input_sha256": "3d04a00d1e8b462e1d47d16529791a65ecab0df3e383f74c02e3e9aae9f35160",
+  "input_sha256": "0e900175142b3859d706da7f7c51258cc56eb949b6221642d65411439e75e4b5",
   "output_sco": "scn_town_10_walls.sco",
-  "output_sha256": "3d04a00d1e8b462e1d47d16529791a65ecab0df3e383f74c02e3e9aae9f35160",
+  "output_sha256": "0e900175142b3859d706da7f7c51258cc56eb949b6221642d65411439e75e4b5",
   "qb_output_sco": "scn_qb_narra_goldrush_siege.sco",
-  "qb_output_sha256": "982a62d840662a48c37e483dcadc1ddd8de6d23ede7951551589f9e827ac1555",
+  "qb_output_sha256": "6e36b44c6b79d72f93cb46a26a685e87f3d26f7cf086a18cb28c648a61a64e23",
   "scene_counts": {
     "objects_before": 422,
     "objects_after": 422,
-    "aimesh_verts_before": 5631,
-    "aimesh_verts_after": 5631,
-    "aimesh_edges_after": 14992,
-    "aimesh_faces_before": 9371,
-    "aimesh_faces_after": 9371,
+    "aimesh_verts_before": 5597,
+    "aimesh_verts_after": 5597,
+    "aimesh_edges_after": 14925,
+    "aimesh_faces_before": 9332,
+    "aimesh_faces_after": 9332,
     "removed_prior_overpass_faces": 14
   },
   "relocated_inner_stairs_53": {
@@ -303,6 +303,32 @@
     "wall_min_reserved": 9,
     "allocation_priority": "first_5_wall_archers_parapet_held_and_first_reinf_target"
   },
+  "under_stair_deadzone_cut_audit": {
+    "excised_this_pass_count": 0,
+    "remaining_deadzone_faces_count": 0,
+    "zone_bounds_m": {
+      "x": [
+        176.0,
+        183.5
+      ],
+      "y": [
+        168.5,
+        176.5
+      ],
+      "z_lt": 20.5
+    },
+    "east_stairs_3quads_bfs_reachable": true,
+    "east_foot_bfs_reachable": true,
+    "east_courtyard_handoff_bfs_reachable": true
+  },
+  "west_palisade_aimesh_cut_audit": {
+    "excised_this_pass_count": 0,
+    "remaining_exterior_faces_count": 0,
+    "remaining_curve_crossing_edges": 0,
+    "outside_palisade_probes_unreachable": true,
+    "obj9_bridgehead_bfs_reachable": true,
+    "fort_core_connectivity_intact": true
+  },
   "injected_ladder": {
     "object_index": 419,
     "prop_name": "spr_siege_ladder_6m",
@@ -343,18 +369,18 @@
     "slope_deg": 40.0,
     "total_prop_len_m": 5.363,
     "west_anchor_vertices": {
-      "south_v": 3409,
-      "north_v": 4737
+      "south_v": 3405,
+      "north_v": 4725
     },
     "east_anchor_vertices": {
-      "east_v": 4806,
-      "north_v": 1303
+      "east_v": 4794,
+      "north_v": 1302
     }
   },
   "west_foot_ground_transition_faces": [
     {
       "name": "west_foot_apron",
-      "face_index": 9357,
+      "face_index": 9318,
       "center_m": [
         170.5,
         170.5,
@@ -365,7 +391,7 @@
     },
     {
       "name": "west_ground_nw",
-      "face_index": 9358,
+      "face_index": 9319,
       "center_m": [
         170.185,
         172.425,
@@ -376,7 +402,7 @@
     },
     {
       "name": "west_ground_n",
-      "face_index": 9359,
+      "face_index": 9320,
       "center_m": [
         170.685,
         172.925,
@@ -387,7 +413,7 @@
     },
     {
       "name": "west_ground_s",
-      "face_index": 9360,
+      "face_index": 9321,
       "center_m": [
         171.315,
         170.075,
@@ -398,7 +424,7 @@
     },
     {
       "name": "east_foot_apron",
-      "face_index": 9361,
+      "face_index": 9322,
       "center_m": [
         183.983,
         173.3,
@@ -409,7 +435,7 @@
     },
     {
       "name": "east_ground_se",
-      "face_index": 9362,
+      "face_index": 9323,
       "center_m": [
         184.117,
         172.417,
@@ -420,7 +446,7 @@
     },
     {
       "name": "east_ground_ne",
-      "face_index": 9363,
+      "face_index": 9324,
       "center_m": [
         183.367,
         174.383,
@@ -433,7 +459,7 @@
   "overpass_aimesh_faces": [
     {
       "name": "west_ladder_lower",
-      "face_index": 9364,
+      "face_index": 9325,
       "center_m": [
         171.631,
         171.08,
@@ -444,7 +470,7 @@
     },
     {
       "name": "west_ladder_upper",
-      "face_index": 9365,
+      "face_index": 9326,
       "center_m": [
         173.394,
         171.74,
@@ -455,7 +481,7 @@
     },
     {
       "name": "gatehouse_2f_west",
-      "face_index": 9366,
+      "face_index": 9327,
       "center_m": [
         176.138,
         172.085,
@@ -466,7 +492,7 @@
     },
     {
       "name": "gatehouse_2f_east",
-      "face_index": 9367,
+      "face_index": 9328,
       "center_m": [
         178.8,
         172.075,
@@ -477,7 +503,7 @@
     },
     {
       "name": "east_stairs_upper",
-      "face_index": 9368,
+      "face_index": 9329,
       "center_m": [
         180.246,
         172.283,
@@ -488,7 +514,7 @@
     },
     {
       "name": "east_stairs_mid",
-      "face_index": 9369,
+      "face_index": 9330,
       "center_m": [
         181.537,
         172.75,
@@ -499,7 +525,7 @@
     },
     {
       "name": "east_stairs_lower",
-      "face_index": 9370,
+      "face_index": 9331,
       "center_m": [
         182.829,
         173.217,
