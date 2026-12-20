@@ -1628,15 +1628,53 @@ def test_p271_c_west_palisade_aimesh_cut_and_continuous_south_boundary():
 
 
 def test_p271_d_conditional_cavalry_dismount_and_bridgehead_telemetry():
-    """P2.7.1-D: When initial unmounted bridgehead-eligible defenders < 8 and mounted cavalry > 0,
-    initial_deploy issues one-shot mordr_dismount to grc_cavalry so dismounted cavalry backfill Bridgehead EP 43,
-    while guard_tick logs periodic bridgehead/EP41 telemetry without re-issuing team_give_order."""
+    """P2.7.1-D: Conditional one-shot grc_cavalry mordr_dismount uses dedicated :diag_mounted_cav and
+    $g_tulga_auto_cav_dismount_active state flag so defender-player auto-dismount does not trip player_override,
+    while any subsequent player movement order (e.g. Charge) clears the flag and restores player override."""
     dep = _extract_script(MS, "tulga_town10_initial_deploy")
     guard = _extract_script(MS, "tulga_town10_defender_guard_tick")
 
+    assert '(assign, "$g_tulga_auto_cav_dismount_active", 0)' in dep
+    assert '(assign, ":diag_mounted_cav", 0)' in dep
     assert '(lt, ":tot_def_bridge_elig", 8)' in dep
-    assert '(gt, ":diag_mounted", 0)' in dep
+    assert '(gt, ":diag_mounted_cav", 0)' in dep
     assert '(team_give_order, ":def_team", grc_cavalry, mordr_dismount)' in dep
+    assert '(assign, "$g_tulga_auto_cav_dismount_active", 1)' in dep
     assert "[图尔加桥头遥测]" in dep
+    assert "骑乘骑兵={reg3}" in dep
     assert "[图尔加防线实时遥测]" in guard
     assert "(team_give_order," not in guard
+
+    # Verify guard_tick player_override interaction tokens
+    assert '(eq, "$g_tulga_auto_cav_dismount_active", 1)' in guard
+    assert '(eq, ":mord", mordr_dismount)' in guard
+    assert '(assign, "$g_tulga_auto_cav_dismount_active", 0)' in guard
+
+    # Executable 3-scenario behavioral matrix mirroring guard_tick player_override + P2.5.3-B backfill gate
+    def eval_cav_backfill_step(player_is_def: int, cls: str, mord: str, auto_flag: int, bridge_alive: int, horse: int):
+        player_override = 0
+        next_auto_flag = auto_flag
+        if player_is_def == 1 and mord != "mordr_stand_ground":
+            if cls == "grc_cavalry" and auto_flag == 1 and mord == "mordr_dismount":
+                player_override = 0
+            else:
+                if cls == "grc_cavalry" and auto_flag == 1:
+                    next_auto_flag = 0
+                player_override = 1
+        can_backfill_ep43 = (player_override == 0) and (bridge_alive < 16) and (cls != "grc_archers") and (horse < 0)
+        return player_override, next_auto_flag, can_backfill_ep43
+
+    # Scenario 1: 玩家守方 + 系统自动下马 -> player_override=0, 骑兵可以补入 EP 43
+    ov, flag, can_bf = eval_cav_backfill_step(1, "grc_cavalry", "mordr_dismount", auto_flag=1, bridge_alive=0, horse=-1)
+    assert (ov, flag, can_bf) == (0, 1, True)
+
+    # Scenario 2: 玩家守方 + 随后手动下令冲锋 (mordr_charge) -> auto_flag 清零, player_override=1, 自动补位停止、玩家命令优先
+    ov, flag, can_bf = eval_cav_backfill_step(1, "grc_cavalry", "mordr_charge", auto_flag=1, bridge_alive=4, horse=-1)
+    assert (ov, flag, can_bf) == (1, 0, False)
+    # 即使玩家冲锋后再手动下达下马令，因为 auto_flag 已清零，仍尊重玩家覆写
+    ov2, flag2, can_bf2 = eval_cav_backfill_step(1, "grc_cavalry", "mordr_dismount", auto_flag=flag, bridge_alive=4, horse=-1)
+    assert (ov2, flag2, can_bf2) == (1, 0, False)
+
+    # Scenario 3: 玩家攻方 + 系统自动下马 -> player_override=0, 骑兵照常补入 EP 43
+    ov, flag, can_bf = eval_cav_backfill_step(0, "grc_cavalry", "mordr_dismount", auto_flag=1, bridge_alive=0, horse=-1)
+    assert (ov, flag, can_bf) == (0, 1, True)

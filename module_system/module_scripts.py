@@ -53231,6 +53231,7 @@ scripts = [
        (eq, ":cur_scn", "scn_qb_narra_goldrush_siege"),
        (set_fixed_point_multiplier, 100),
        (assign, "$g_tulga_deploy_done", 1),
+       (assign, "$g_tulga_auto_cav_dismount_active", 0),
        (assign, "$g_tulga_guard_tick_cnt", 0),
        (assign, ":atk_team_1", "$attacker_team"),
        (try_begin),
@@ -53246,6 +53247,7 @@ scripts = [
        (assign, ":diag_cav", 0),
        (assign, ":diag_oth", 0),
        (assign, ":diag_mounted", 0),
+       (assign, ":diag_mounted_cav", 0),
 
        # Pass A: 进攻方初始化 + 守军兵种预统计（严格区分步兵 grc_infantry 与远程 grc_archers）+ 风车顶 EP 46 原位捕获
        (try_for_agents, ":agent_no"),
@@ -53290,6 +53292,8 @@ scripts = [
            (try_begin),
              (ge, ":wm_horse", 0),
              (val_add, ":diag_mounted", 1),
+             (eq, ":wm_cls", grc_cavalry),
+             (val_add, ":diag_mounted_cav", 1),
            (try_end),
            (try_begin),
              (eq, ":wm_cls", grc_archers),
@@ -53575,12 +53579,14 @@ scripts = [
        # P2.5-A: 统一对 grc_everyone (含自定义编组 3..8) 下发 Stand Ground + Fire at Will，且绝不在 1s Tick 重复覆盖玩家指挥
        (team_give_order, ":def_team", grc_everyone, mordr_stand_ground),
        (team_give_order, ":def_team", grc_everyone, mordr_fire_at_will),
-       # P2.7.1-D: 当无步兵/下马近战不足 (<8) 且存在骑乘骑兵时，一次性下达骑兵下马令，由现有 P2.5.3-B 动态补位自动接管桥头 EP 43
+       # P2.7.1-D: 当无步兵/下马近战不足 (<8) 且存在骑乘骑兵 (grc_cavalry) 时，一次性下达骑兵下马令，
+       # 并置 $g_tulga_auto_cav_dismount_active=1，使守方玩家场景下 mordr_dismount 不被误判为玩家覆写，由 P2.5.3-B 自动补入桥头 EP 43
        (assign, ":cav_dismount_triggered", 0),
        (try_begin),
          (lt, ":tot_def_bridge_elig", 8),
-         (gt, ":diag_mounted", 0),
+         (gt, ":diag_mounted_cav", 0),
          (team_give_order, ":def_team", grc_cavalry, mordr_dismount),
+         (assign, "$g_tulga_auto_cav_dismount_active", 1),
          (assign, ":cav_dismount_triggered", 1),
        (try_end),
        (set_show_messages, 1),
@@ -53636,9 +53642,9 @@ scripts = [
          (assign, reg0, ":bridge_quota"),
          (assign, reg1, ":tot_def_bridge_elig"),
          (assign, reg2, ":bridge_assigned"),
-         (assign, reg3, ":diag_mounted"),
+         (assign, reg3, ":diag_mounted_cav"),
          (assign, reg4, ":cav_dismount_triggered"),
-         (display_message, "@[图尔加桥头遥测] 配额={reg0} 初始下马可用={reg1} 实派={reg2}/16 骑乘={reg3} 自动下马令={reg4}", 0xFF88FFCC),
+         (display_message, "@[图尔加桥头遥测] 配额={reg0} 初始下马可用={reg1} 实派={reg2}/16 骑乘骑兵={reg3} 自动下马令={reg4}", 0xFF88FFCC),
          # P2.7.1-B: EP 41 实派人数与 5 槽位对沙龙 A/B 道真实引擎通视校验
          (assign, ":ep41_los_a", 0),
          (assign, ":ep41_los_b", 0),
@@ -55165,7 +55171,20 @@ scripts = [
            (eq, ":player_is_def", 1),
            (team_get_movement_order, ":mord", ":def_team", ":cls"),
            (neq, ":mord", mordr_stand_ground),
-           (assign, ":player_override", 1),
+           (try_begin),
+             # P2.7.1-D: 系统开局自动下达的 grc_cavalry mordr_dismount 不视为玩家覆写，允许下马骑兵继续自动补入桥头 EP 43
+             (eq, ":cls", grc_cavalry),
+             (eq, "$g_tulga_auto_cav_dismount_active", 1),
+             (eq, ":mord", mordr_dismount),
+           (else_try),
+             # 玩家随后对骑兵下达其他真实移动命令（如 Charge/Hold/Follow）时，清除自动下马标记并恢复玩家覆写保护
+             (try_begin),
+               (eq, ":cls", grc_cavalry),
+               (eq, "$g_tulga_auto_cav_dismount_active", 1),
+               (assign, "$g_tulga_auto_cav_dismount_active", 0),
+             (try_end),
+             (assign, ":player_override", 1),
+           (try_end),
          (try_end),
 
          # P2.7.1-D/B: 统计在马骑兵与 EP41 实时占位偏离
