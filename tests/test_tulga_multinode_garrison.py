@@ -1678,3 +1678,44 @@ def test_p271_d_conditional_cavalry_dismount_and_bridgehead_telemetry():
     # Scenario 3: 玩家攻方 + 系统自动下马 -> player_override=0, 骑兵照常补入 EP 43
     ov, flag, can_bf = eval_cav_backfill_step(0, "grc_cavalry", "mordr_dismount", auto_flag=1, bridge_alive=0, horse=-1)
     assert (ov, flag, can_bf) == (0, 1, True)
+
+
+def test_p272_west_palisade_exact_polyline_intersection_cut_and_sco_sync():
+    """P2.7.2: Exact 2D triangle-polyline intersection excision leaves 0 intersecting faces,
+    0 dense outward reachable hits (0.1m x 0.2/0.4/0.6/1.0m), 0 endpoint flanking hits (#35 & #13->GH SW),
+    134/134 fort points + OBJ_9 connected, and byte-identical AI-Mesh between walls & QB .sco."""
+    import json
+    import sys
+
+    rep = json.loads((REPO / "docs" / "tulga_west_ladder_audit.json").read_text(encoding="utf-8"))
+    wcut = rep["west_palisade_aimesh_cut_audit"]
+    assert wcut["cut_method"] == "exact_2d_triangle_polyline_intersection_and_exterior_extension"
+    assert wcut["intersecting_curve_faces_count"] == 0
+    assert wcut["remaining_exterior_faces_count"] == 0
+    assert wcut["remaining_curve_crossing_edges"] == 0
+    assert wcut["dense_outward_probe_count"] >= 400
+    assert wcut["dense_outward_reachable_hits"] == 0
+    assert wcut["endpoint_flank_probe_count"] >= 9
+    assert wcut["endpoint_flank_reachable_hits"] == 0
+    assert wcut["fort_134_connected_count"] == 134
+    assert wcut["obj9_bridgehead_bfs_reachable"] is True
+    assert wcut["qb_aimesh_identical_to_walls"] is True
+
+    # Direct binary verification of both .sco files
+    sys.path.insert(0, str(REPO / "tools"))
+    import audit_siege_sco as asc
+    import _tulga_siege_aimesh as tsa
+    import inject_tulga_west_gatehouse_ladder as inj
+
+    _, _, _, _, walls_tail = asc.parse_sco_bytes((REPO / "SceneObj" / "scn_town_10_walls.sco").read_bytes())
+    _, _, _, _, qb_tail = asc.parse_sco_bytes((REPO / "SceneObj" / "scn_qb_narra_goldrush_siege.sco").read_bytes())
+    assert walls_tail == qb_tail, "Campaign and Custom Battle .sco AI-Mesh tails must be byte-identical"
+
+    verts, _, faces, _ = tsa.parse_tail_aimesh(walls_tail)
+    assert len(faces) == 9326
+    # Independent check: 0 low-level faces intersect the 4-segment West palisade curve
+    for fi, f in enumerate(faces):
+        pts = [verts[i] for i in f[0]]
+        if sum(p[2] for p in pts) / len(pts) >= 23.5:
+            continue
+        assert not inj._poly_intersects_west_palisade_curve([(p[0], p[1]) for p in pts]), f"Face {fi} still intersects West palisade curve"

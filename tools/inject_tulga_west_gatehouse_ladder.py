@@ -429,17 +429,69 @@ def _is_under_stair_deadzone_face(verts, face_vs) -> bool:
     return 176.0 <= cx <= 183.5 and 168.5 <= cy <= 176.5 and cz < 20.5
 
 
+def _orient2d(a, b, c) -> float:
+    return (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])
+
+
+def _on_seg_2d(a, b, p, eps: float = 1e-9) -> bool:
+    return (
+        min(a[0], b[0]) - eps <= p[0] <= max(a[0], b[0]) + eps
+        and min(a[1], b[1]) - eps <= p[1] <= max(a[1], b[1]) + eps
+    )
+
+
+def _segs_intersect_2d(a, b, c, d, eps: float = 1e-9) -> bool:
+    o1 = _orient2d(a, b, c)
+    o2 = _orient2d(a, b, d)
+    o3 = _orient2d(c, d, a)
+    o4 = _orient2d(c, d, b)
+    if (o1 > eps and o2 < -eps or o1 < -eps and o2 > eps) and (o3 > eps and o4 < -eps or o3 < -eps and o4 > eps):
+        return True
+    if abs(o1) <= eps and _on_seg_2d(a, b, c, eps):
+        return True
+    if abs(o2) <= eps and _on_seg_2d(a, b, d, eps):
+        return True
+    if abs(o3) <= eps and _on_seg_2d(c, d, a, eps):
+        return True
+    if abs(o4) <= eps and _on_seg_2d(c, d, b, eps):
+        return True
+    return False
+
+
+def _poly_intersects_west_palisade_curve(poly_2d) -> bool:
+    n = len(poly_2d)
+    pts = WEST_PALISADE_CURVE_PTS
+    for i in range(len(pts) - 1):
+        c0, c1 = pts[i], pts[i + 1]
+        for j in range(n):
+            p0, p1 = poly_2d[j], poly_2d[(j + 1) % n]
+            if _segs_intersect_2d(p0, p1, c0, c1):
+                return True
+    for pt in pts:
+        if tsa.point_in_poly_2d(pt[0], pt[1], poly_2d):
+            return True
+    return False
+
+
 def _is_west_palisade_exterior_face(verts, face_vs) -> bool:
+    """P2.7.2: Exact 2D triangle/polygon vs 4-segment West palisade polyline intersection
+    plus exterior-extension and exterior-buffer screening (eliminates centroid-only leaks)."""
     pts = [verts[i] for i in face_vs]
     cx = sum(p[0] for p in pts) / len(pts)
     cy = sum(p[1] for p in pts) / len(pts)
     cz = sum(p[2] for p in pts) / len(pts)
-    return (
-        164.5 <= cx <= 176.5
-        and 155.0 <= cy <= 171.5
-        and cz < 23.5
-        and (cy - _west_palisade_curve_y(cx)) < 0.25
-    )
+    if cz >= 23.5:
+        return False
+    if not (163.5 <= cx <= 176.5 and 155.0 <= cy <= 171.5):
+        return False
+    poly_2d = [(p[0], p[1]) for p in pts]
+    if _poly_intersects_west_palisade_curve(poly_2d):
+        return True
+    for px, py in poly_2d:
+        if WEST_PALISADE_CURVE_PTS[0][0] <= px <= WEST_PALISADE_CURVE_PTS[-1][0]:
+            if py <= _west_palisade_curve_y(px):
+                return True
+    return (cy - _west_palisade_curve_y(cx)) < 0.25
 
 
 def _point_to_seg_xy_dist(px: float, py: float, ax: float, ay: float, bx: float, by: float) -> float:
@@ -1268,11 +1320,97 @@ def inject_west_ladder_and_overpass(
             if side_a != side_b:
                 west_curve_crossing_edges += 1
 
+    # P2.7.2: Hard geometric verification — 0 curve-intersecting faces, dense 0.1m outward sampling, and endpoint flanking probes
+    intersecting_curve_faces = []
+    for fi_c, f_c in enumerate(rfaces):
+        pts_c = [rverts[i] for i in f_c[0]]
+        if sum(p[2] for p in pts_c) / len(pts_c) >= 23.5:
+            continue
+        if _poly_intersects_west_palisade_curve([(p[0], p[1]) for p in pts_c]):
+            intersecting_curve_faces.append(fi_c)
+
+    # Pre-filter reachable low-level faces in the West palisade bounding box for fast dense point-in-polygon checks
+    vis_west_low = []
+    for fi_v in visited:
+        fv_v = rfaces[fi_v][0]
+        pts_v = [rverts[i] for i in fv_v]
+        if sum(p[2] for p in pts_v) / len(pts_v) >= 23.5:
+            continue
+        xs = [p[0] for p in pts_v]
+        ys = [p[1] for p in pts_v]
+        if max(xs) < 160.0 or min(xs) > 178.0 or max(ys) < 157.0 or min(ys) > 172.0:
+            continue
+        vis_west_low.append((fi_v, fv_v, [(p[0], p[1]) for p in pts_v], min(xs), max(xs), min(ys), max(ys)))
+
+    def _hits_reachable_low_face(qx: float, qy: float) -> bool:
+        for _fi_v, fv_v, poly2, xlo, xhi, ylo, yhi in vis_west_low:
+            if xlo <= qx <= xhi and ylo <= qy <= yhi and tsa.point_in_poly_2d(qx, qy, poly2):
+                fz = tsa.face_z_at_xy(rverts, fv_v, qx, qy)
+                if 15.0 < fz < 23.5:
+                    return True
+        return False
+
+    dense_outward_total = 0
+    dense_outward_hits = 0
+    for seg_i in range(len(WEST_PALISADE_CURVE_PTS) - 1):
+        x0, y0 = WEST_PALISADE_CURVE_PTS[seg_i]
+        x1, y1 = WEST_PALISADE_CURVE_PTS[seg_i + 1]
+        seg_len = math.hypot(x1 - x0, y1 - y0)
+        nx, ny = (y1 - y0) / seg_len, -(x1 - x0) / seg_len
+        steps = int(math.ceil(seg_len / 0.1))
+        for st in range(steps + 1):
+            t = st / steps
+            px, py = x0 + t * (x1 - x0), y0 + t * (y1 - y0)
+            for off in (0.2, 0.4, 0.6, 1.0):
+                dense_outward_total += 1
+                if _hits_reachable_low_face(px + off * nx, py + off * ny):
+                    dense_outward_hits += 1
+
+    endpoint_flank_probes = [
+        ("west_35_flank_1", 164.5, 159.5),
+        ("west_35_flank_2", 163.5, 159.5),
+        ("west_35_flank_3", 162.5, 159.5),
+        ("west_35_flank_4", 164.0, 159.0),
+        ("west_35_flank_5", 162.0, 159.0),
+        ("east_13_gh_flank_1", 175.3, 169.2),
+        ("east_13_gh_flank_2", 175.5, 168.5),
+        ("east_13_gh_flank_3", 176.0, 169.0),
+        ("east_13_gh_flank_4", 174.8, 168.0),
+    ]
+    endpoint_flank_hits = [
+        name for name, qx, qy in endpoint_flank_probes if _hits_reachable_low_face(qx, qy)
+    ]
+
     out_probe_1 = atfb._probe_point(rverts, rfaces, 171.0, 160.0, 18.5)[0]
     out_probe_2 = atfb._probe_point(rverts, rfaces, 173.0, 162.0, 18.5)[0]
     obj9_probe = atfb._probe_point(rverts, rfaces, 152.0, 152.0, 20.5)[0]
     east_foot_probe = atfb._probe_point(rverts, rfaces, 181.5, 178.0, 20.3)[0]
     east_cy_probe = atfb._probe_point(rverts, rfaces, 179.0, 178.5, 19.9)[0]
+
+    fort_134_connected = (
+        fort_audit["fort_defender_eps_summary"]["connected_to_fort_core_count"]
+        + fort_audit["tower_firing_posts_summary"]["aimesh_backed_count"]
+        + fort_audit["wall_spread_slots_summary"]["connected_to_fort_core_count"]
+        + fort_audit["bridgehead_slots_summary"]["connected_to_fort_core_count"]
+        + fort_audit["courtyard_slots_summary"]["connected_to_fort_core_count"]
+    )
+    qb_aimesh_identical = True
+    if out_qb_sco is not None:
+        _, _, _, _, qb_tail = asc.parse_sco_bytes(out_qb_sco.read_bytes())
+        qb_aimesh_identical = (qb_tail == rtail)
+
+    if intersecting_curve_faces:
+        raise RuntimeError(f"West palisade curve still intersects {len(intersecting_curve_faces)} AI-Mesh faces: {intersecting_curve_faces[:8]}")
+    if dense_outward_hits > 0:
+        raise RuntimeError(f"West palisade dense outward sampling hit {dense_outward_hits}/{dense_outward_total} reachable faces!")
+    if endpoint_flank_hits:
+        raise RuntimeError(f"West palisade endpoint flank probes still reachable: {endpoint_flank_hits}")
+    if fort_134_connected != 134:
+        raise RuntimeError(f"Expected 134/134 fort slots BFS-connected, got {fort_134_connected}/134")
+    if obj9_probe not in visited:
+        raise RuntimeError("OBJ_9 bridgehead is not BFS-reachable from EP 10 fort core!")
+    if not qb_aimesh_identical:
+        raise RuntimeError("scn_qb_narra_goldrush_siege.sco AI-Mesh tail differs from scn_town_10_walls.sco!")
 
     under_stair_deadzone_cut_audit = {
         "excised_this_pass_count": excised_under_stair_count,
@@ -1285,13 +1423,24 @@ def inject_west_ladder_and_overpass(
         "east_courtyard_handoff_bfs_reachable": east_cy_probe in visited,
     }
     west_palisade_aimesh_cut_audit = {
+        "cut_method": "exact_2d_triangle_polyline_intersection_and_exterior_extension",
         "excised_this_pass_count": excised_west_palisade_count,
         "remaining_exterior_faces_count": remaining_west_exterior,
+        "intersecting_curve_faces_count": len(intersecting_curve_faces),
         "remaining_curve_crossing_edges": west_curve_crossing_edges,
+        "dense_outward_probe_spacing_m": 0.1,
+        "dense_outward_probe_offsets_m": [0.2, 0.4, 0.6, 1.0],
+        "dense_outward_probe_count": dense_outward_total,
+        "dense_outward_reachable_hits": dense_outward_hits,
+        "endpoint_flank_probe_count": len(endpoint_flank_probes),
+        "endpoint_flank_reachable_hits": len(endpoint_flank_hits),
         "outside_palisade_probes_unreachable": (out_probe_1 not in visited) and (out_probe_2 not in visited),
         "obj9_bridgehead_bfs_reachable": obj9_probe in visited,
+        "fort_134_connected_count": fort_134_connected,
+        "qb_aimesh_identical_to_walls": qb_aimesh_identical,
         "fort_core_connectivity_intact": (
             fort_audit["fort_defender_eps_summary"]["connected_to_fort_core_count"] == 13
+            and fort_audit["tower_firing_posts_summary"]["aimesh_backed_count"] == 8
             and fort_audit["wall_spread_slots_summary"]["connected_to_fort_core_count"] == 25
             and fort_audit["bridgehead_slots_summary"]["connected_to_fort_core_count"] == 16
             and fort_audit["courtyard_slots_summary"]["connected_to_fort_core_count"] == 72
