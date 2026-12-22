@@ -1,0 +1,833 @@
+{
+  "scene": "scn_town_10_center.sco",
+  "batch": "peacetime-p1-ep-calibration",
+  "header": {
+    "magic": "-0x2cd",
+    "version": 4,
+    "object_count": 455
+  },
+  "sha256_before": "d40ea2f7d97e5f96b91e6ef06fe2333ecc9590cb5e4eefee6962df419d3e819f",
+  "sha256_after": "53592c1298cd9b1c6d43655d7950fd00e7577e370d7db6e40c6b947993715e02",
+  "aimesh_tail_sha256": "8270a7bc299e0fe1807c0b714c0aa3b072741ca0369428791b191b4c7f991b9f",
+  "aimesh_health": {
+    "verts": 5322,
+    "faces": 9534,
+    "connected_components": 1,
+    "largest_component_faces": 9534,
+    "inverted_normal_faces": 0,
+    "non_manifold_edges": 0,
+    "steep_faces_gt_45deg": 4437
+  },
+  "calibrated_entry_points": [
+    {
+      "ep_no": 7,
+      "obj_idx": 422,
+      "reason": "Lift out of -0.59m sink and clear #409 spr_barrel (0.73m -> 2.40m) on courtyard side of sally door",
+      "before": {
+        "pos": [
+          174.5,
+          173.5,
+          19.2
+        ],
+        "mesh_face": 1242,
+        "mesh_z": 19.785,
+        "dz_m": -0.585,
+        "slope_deg": 19.76
+      },
+      "after": {
+        "pos": [
+          173.0,
+          174.5,
+          19.9572
+        ],
+        "mesh_face": 4009,
+        "mesh_z": 19.9572,
+        "dz_m": -0.0,
+        "slope_deg": 17.15,
+        "shift_xy_m": 1.8028,
+        "nearest_props": [
+          {
+            "obj_idx": 409,
+            "name": "spr_barrel",
+            "dxy_m": 2.396,
+            "dz_m": -0.963,
+            "pos": [
+              175.223,
+              173.605,
+              18.994
+            ]
+          },
+          {
+            "obj_idx": 351,
+            "name": "spr_castle_e_sally_door_a",
+            "dxy_m": 2.98,
+            "dz_m": -0.704,
+            "pos": [
+              175.137,
+              176.577,
+              19.254
+            ]
+          },
+          {
+            "obj_idx": 350,
+            "name": "spr_earth_gate_a",
+            "dxy_m": 3.015,
+            "dz_m": 1.32,
+            "pos": [
+              175.15,
+              176.614,
+              21.277
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "ep_no": 25,
+      "obj_idx": 429,
+      "reason": "Shift 1.0m west off 51.0 deg steep AI-Mesh face f#3767 onto walkable 13.5 deg face f#1058",
+      "before": {
+        "pos": [
+          152.0,
+          146.0,
+          19.4
+        ],
+        "mesh_face": 3767,
+        "mesh_z": 19.3198,
+        "dz_m": 0.0802,
+        "slope_deg": 51.0
+      },
+      "after": {
+        "pos": [
+          151.0,
+          146.0,
+          19.529
+        ],
+        "mesh_face": 1058,
+        "mesh_z": 19.529,
+        "dz_m": 0.0,
+        "slope_deg": 13.47,
+        "shift_xy_m": 1.0,
+        "nearest_props": [
+          {
+            "obj_idx": 26,
+            "name": "spr_earth_gate_a",
+            "dxy_m": 2.309,
+            "dz_m": -1.577,
+            "pos": [
+              151.096,
+              143.693,
+              17.952
+            ]
+          },
+          {
+            "obj_idx": 359,
+            "name": "spr_tree_house_guard_b",
+            "dxy_m": 2.724,
+            "dz_m": 0.918,
+            "pos": [
+              152.895,
+              144.043,
+              20.447
+            ]
+          },
+          {
+            "obj_idx": 58,
+            "name": "spr_bar_b",
+            "dxy_m": 3.173,
+            "dz_m": -0.014,
+            "pos": [
+              152.078,
+              148.984,
+              19.515
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "ep_no": 27,
+      "obj_idx": 431,
+      "reason": "Shift 2.0m west clear of #105 spr_french_cannon (0.54m -> 2.46m) onto flat 2.8 deg face f#1196",
+      "before": {
+        "pos": [
+          170.0,
+          164.0,
+          22.3
+        ],
+        "mesh_face": 4007,
+        "mesh_z": 22.25,
+        "dz_m": 0.05,
+        "slope_deg": 14.9
+      },
+      "after": {
+        "pos": [
+          168.0,
+          164.0,
+          22.2618
+        ],
+        "mesh_face": 1196,
+        "mesh_z": 22.2618,
+        "dz_m": 0.0,
+        "slope_deg": 2.82,
+        "shift_xy_m": 2.0,
+        "nearest_props": [
+          {
+            "obj_idx": 105,
+            "name": "spr_french_cannon",
+            "dxy_m": 2.46,
+            "dz_m": -0.265,
+            "pos": [
+              170.44,
+              164.313,
+              21.997
+            ]
+          },
+          {
+            "obj_idx": 37,
+            "name": "spr_siege_wall_a",
+            "dxy_m": 3.06,
+            "dz_m": -1.79,
+            "pos": [
+              169.196,
+              161.183,
+              20.472
+            ]
+          },
+          {
+            "obj_idx": 63,
+            "name": "spr_basket_a",
+            "dxy_m": 3.244,
+            "dz_m": -0.199,
+            "pos": [
+              164.846,
+              164.762,
+              22.063
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "ep_no": 32,
+      "obj_idx": 433,
+      "reason": "Unified walker EP Z-grounding to AI-Mesh",
+      "before": {
+        "pos": [
+          173.5,
+          105.0,
+          5.75
+        ],
+        "mesh_face": 1231,
+        "mesh_z": 6.0461,
+        "dz_m": -0.2961,
+        "slope_deg": 0.95
+      },
+      "after": {
+        "pos": [
+          173.5,
+          105.0,
+          6.0461
+        ],
+        "mesh_face": 1231,
+        "mesh_z": 6.0461,
+        "dz_m": -0.0,
+        "slope_deg": 0.95,
+        "shift_xy_m": 0.0,
+        "nearest_props": [
+          {
+            "obj_idx": 321,
+            "name": "spr_skull_d",
+            "dxy_m": 1.467,
+            "dz_m": 2.728,
+            "pos": [
+              172.776,
+              106.276,
+              8.774
+            ]
+          },
+          {
+            "obj_idx": 1,
+            "name": "spr_box_a",
+            "dxy_m": 1.863,
+            "dz_m": 0.845,
+            "pos": [
+              173.987,
+              103.202,
+              6.891
+            ]
+          },
+          {
+            "obj_idx": 202,
+            "name": "spr_box_a",
+            "dxy_m": 2.124,
+            "dz_m": -0.301,
+            "pos": [
+              174.14,
+              102.975,
+              5.745
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "ep_no": 33,
+      "obj_idx": 434,
+      "reason": "Unified walker EP Z-grounding to AI-Mesh (note: spr_piano01 @ 1.26m for live check)",
+      "before": {
+        "pos": [
+          179.0,
+          107.0,
+          5.6
+        ],
+        "mesh_face": 1276,
+        "mesh_z": 5.9988,
+        "dz_m": -0.3988,
+        "slope_deg": 0.86
+      },
+      "after": {
+        "pos": [
+          179.0,
+          107.0,
+          5.9988
+        ],
+        "mesh_face": 1276,
+        "mesh_z": 5.9988,
+        "dz_m": -0.0,
+        "slope_deg": 0.86,
+        "shift_xy_m": 0.0,
+        "nearest_props": [
+          {
+            "obj_idx": 135,
+            "name": "spr_piano01",
+            "dxy_m": 1.26,
+            "dz_m": -0.1,
+            "pos": [
+              179.347,
+              108.212,
+              5.899
+            ]
+          },
+          {
+            "obj_idx": 154,
+            "name": "spr_woodchair",
+            "dxy_m": 1.608,
+            "dz_m": 3.98,
+            "pos": [
+              177.951,
+              105.781,
+              9.979
+            ]
+          },
+          {
+            "obj_idx": 112,
+            "name": "spr_crude_fence_small_b",
+            "dxy_m": 1.648,
+            "dz_m": 9.391,
+            "pos": [
+              177.524,
+              106.268,
+              15.39
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "ep_no": 34,
+      "obj_idx": 435,
+      "reason": "Unified walker EP Z-grounding to AI-Mesh",
+      "before": {
+        "pos": [
+          167.5,
+          107.5,
+          5.7
+        ],
+        "mesh_face": 1186,
+        "mesh_z": 5.951,
+        "dz_m": -0.251,
+        "slope_deg": 2.26
+      },
+      "after": {
+        "pos": [
+          167.5,
+          107.5,
+          5.951
+        ],
+        "mesh_face": 1186,
+        "mesh_z": 5.951,
+        "dz_m": -0.0,
+        "slope_deg": 2.26,
+        "shift_xy_m": 0.0,
+        "nearest_props": [
+          {
+            "obj_idx": 139,
+            "name": "spr_woodchair",
+            "dxy_m": 3.125,
+            "dz_m": -0.049,
+            "pos": [
+              169.65,
+              109.769,
+              5.902
+            ]
+          },
+          {
+            "obj_idx": 252,
+            "name": "spr_sofa_a",
+            "dxy_m": 3.371,
+            "dz_m": -0.049,
+            "pos": [
+              167.379,
+              110.869,
+              5.902
+            ]
+          },
+          {
+            "obj_idx": 138,
+            "name": "spr_woodchair",
+            "dxy_m": 3.542,
+            "dz_m": 0.273,
+            "pos": [
+              170.696,
+              109.027,
+              6.224
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "ep_no": 35,
+      "obj_idx": 436,
+      "reason": "Unified walker EP Z-grounding to AI-Mesh",
+      "before": {
+        "pos": [
+          185.0,
+          101.0,
+          5.7
+        ],
+        "mesh_face": 1320,
+        "mesh_z": 5.9458,
+        "dz_m": -0.2458,
+        "slope_deg": 0.84
+      },
+      "after": {
+        "pos": [
+          185.0,
+          101.0,
+          5.9458
+        ],
+        "mesh_face": 1320,
+        "mesh_z": 5.9458,
+        "dz_m": 0.0,
+        "slope_deg": 0.84,
+        "shift_xy_m": 0.0,
+        "nearest_props": [
+          {
+            "obj_idx": 239,
+            "name": "spr_cart",
+            "dxy_m": 4.219,
+            "dz_m": 0.352,
+            "pos": [
+              187.419,
+              104.457,
+              6.298
+            ]
+          },
+          {
+            "obj_idx": 238,
+            "name": "spr_casket_closed",
+            "dxy_m": 4.94,
+            "dz_m": 1.155,
+            "pos": [
+              187.035,
+              105.501,
+              7.101
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "ep_no": 36,
+      "obj_idx": 437,
+      "reason": "Relocate out of dual spr_city_horse_rack_a (#313/#314) gap onto open street (nearest rack 3.66m)",
+      "before": {
+        "pos": [
+          178.0,
+          98.5,
+          5.7
+        ],
+        "mesh_face": 1275,
+        "mesh_z": 5.9328,
+        "dz_m": -0.2328,
+        "slope_deg": 1.58
+      },
+      "after": {
+        "pos": [
+          174.5,
+          98.5,
+          5.8743
+        ],
+        "mesh_face": 1230,
+        "mesh_z": 5.8743,
+        "dz_m": 0.0,
+        "slope_deg": 2.11,
+        "shift_xy_m": 3.5,
+        "nearest_props": [
+          {
+            "obj_idx": 313,
+            "name": "spr_city_horse_rack_a",
+            "dxy_m": 3.656,
+            "dz_m": 0.78,
+            "pos": [
+              178.106,
+              97.896,
+              6.654
+            ]
+          },
+          {
+            "obj_idx": 202,
+            "name": "spr_box_a",
+            "dxy_m": 4.489,
+            "dz_m": -0.129,
+            "pos": [
+              174.14,
+              102.975,
+              5.745
+            ]
+          },
+          {
+            "obj_idx": 314,
+            "name": "spr_city_horse_rack_a",
+            "dxy_m": 4.574,
+            "dz_m": 0.754,
+            "pos": [
+              178.931,
+              99.635,
+              6.628
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "ep_no": 37,
+      "obj_idx": 438,
+      "reason": "Unified walker EP Z-grounding to AI-Mesh",
+      "before": {
+        "pos": [
+          164.0,
+          100.5,
+          5.7
+        ],
+        "mesh_face": 1185,
+        "mesh_z": 5.8196,
+        "dz_m": -0.1196,
+        "slope_deg": 2.92
+      },
+      "after": {
+        "pos": [
+          164.0,
+          100.5,
+          5.8196
+        ],
+        "mesh_face": 1185,
+        "mesh_z": 5.8196,
+        "dz_m": 0.0,
+        "slope_deg": 2.92,
+        "shift_xy_m": 0.0,
+        "nearest_props": [
+          {
+            "obj_idx": 316,
+            "name": "spr_city_horse_rack_a",
+            "dxy_m": 1.968,
+            "dz_m": 0.561,
+            "pos": [
+              162.179,
+              101.244,
+              6.38
+            ]
+          },
+          {
+            "obj_idx": 103,
+            "name": "spr_basket_a",
+            "dxy_m": 3.909,
+            "dz_m": -0.164,
+            "pos": [
+              165.968,
+              103.877,
+              5.656
+            ]
+          },
+          {
+            "obj_idx": 312,
+            "name": "spr_city_horse_rack_a",
+            "dxy_m": 4.247,
+            "dz_m": 0.777,
+            "pos": [
+              167.826,
+              98.656,
+              6.597
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "ep_no": 38,
+      "obj_idx": 439,
+      "reason": "Unified walker EP Z-grounding to AI-Mesh",
+      "before": {
+        "pos": [
+          195.0,
+          105.0,
+          5.45
+        ],
+        "mesh_face": 1411,
+        "mesh_z": 5.6165,
+        "dz_m": -0.1665,
+        "slope_deg": 11.21
+      },
+      "after": {
+        "pos": [
+          195.0,
+          105.0,
+          5.6165
+        ],
+        "mesh_face": 1411,
+        "mesh_z": 5.6165,
+        "dz_m": 0.0,
+        "slope_deg": 11.21,
+        "shift_xy_m": 0.0,
+        "nearest_props": [
+          {
+            "obj_idx": 317,
+            "name": "spr_city_horse_rack_a",
+            "dxy_m": 5.694,
+            "dz_m": 0.92,
+            "pos": [
+              189.375,
+              105.878,
+              6.536
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "ep_no": 39,
+      "obj_idx": 440,
+      "reason": "Ground +1.08m floating walker EP on open slope f#1094 to exact AI-Mesh Z",
+      "before": {
+        "pos": [
+          154.0,
+          96.0,
+          5.65
+        ],
+        "mesh_face": 1094,
+        "mesh_z": 4.5705,
+        "dz_m": 1.0795,
+        "slope_deg": 13.39
+      },
+      "after": {
+        "pos": [
+          154.0,
+          96.0,
+          4.5705
+        ],
+        "mesh_face": 1094,
+        "mesh_z": 4.5705,
+        "dz_m": 0.0,
+        "slope_deg": 13.39,
+        "shift_xy_m": 0.0,
+        "nearest_props": []
+      }
+    }
+  ],
+  "passages_live_check": [
+    {
+      "obj_idx": 413,
+      "menu_item_no": 4,
+      "menu_name": "town_tavern",
+      "modified_in_batch1": false,
+      "pos": [
+        72.82,
+        45.93,
+        2.85
+      ],
+      "mesh_face": 456,
+      "mesh_z": 2.25,
+      "dz_m": 0.6,
+      "slope_deg": 0.0,
+      "nearby_props": [
+        {
+          "obj_idx": 410,
+          "name": "spr_barrier_4m",
+          "dxy_m": 0.953,
+          "dz_m": -0.6,
+          "pos": [
+            71.95,
+            45.54,
+            2.25
+          ]
+        },
+        {
+          "obj_idx": 411,
+          "name": "spr_barrier_4m",
+          "dxy_m": 2.498,
+          "dz_m": -0.6,
+          "pos": [
+            70.54,
+            44.91,
+            2.25
+          ]
+        },
+        {
+          "obj_idx": 48,
+          "name": "spr_saloon_b",
+          "dxy_m": 3.003,
+          "dz_m": 0.294,
+          "pos": [
+            70.077,
+            44.708,
+            3.144
+          ]
+        }
+      ],
+      "live_check_note": "Verify in-game doorway interaction prompt & barrier clearance before any Z change"
+    },
+    {
+      "obj_idx": 414,
+      "menu_item_no": 5,
+      "menu_name": "town_merchant",
+      "modified_in_batch1": false,
+      "pos": [
+        200.25,
+        120.35,
+        5.0
+      ],
+      "mesh_face": 1458,
+      "mesh_z": 4.0192,
+      "dz_m": 0.9808,
+      "slope_deg": 3.94,
+      "nearby_props": [
+        {
+          "obj_idx": 412,
+          "name": "spr_barrier_4m",
+          "dxy_m": 1.007,
+          "dz_m": -0.52,
+          "pos": [
+            201.13,
+            120.84,
+            4.48
+          ]
+        },
+        {
+          "obj_idx": 98,
+          "name": "spr_city_house_a",
+          "dxy_m": 4.009,
+          "dz_m": -0.519,
+          "pos": [
+            203.749,
+            122.307,
+            4.481
+          ]
+        },
+        {
+          "obj_idx": 213,
+          "name": "spr_stagecoach",
+          "dxy_m": 5.7,
+          "dz_m": -1.472,
+          "pos": [
+            205.405,
+            117.917,
+            3.528
+          ]
+        }
+      ],
+      "live_check_note": "Verify in-game doorway interaction prompt & barrier clearance before any Z change"
+    },
+    {
+      "obj_idx": 415,
+      "menu_item_no": 6,
+      "menu_name": "town_arena",
+      "modified_in_batch1": false,
+      "pos": [
+        198.0,
+        108.0,
+        5.4
+      ],
+      "mesh_face": 1411,
+      "mesh_z": 5.1609,
+      "dz_m": 0.2391,
+      "slope_deg": 11.21,
+      "nearby_props": [],
+      "live_check_note": "Reference baseline passage"
+    },
+    {
+      "obj_idx": 416,
+      "menu_item_no": 7,
+      "menu_name": "town_dungeon",
+      "modified_in_batch1": false,
+      "pos": [
+        175.5,
+        175.2,
+        19.8
+      ],
+      "mesh_face": 1242,
+      "mesh_z": 19.3083,
+      "dz_m": 0.4917,
+      "slope_deg": 19.76,
+      "nearby_props": [
+        {
+          "obj_idx": 351,
+          "name": "spr_castle_e_sally_door_a",
+          "dxy_m": 1.424,
+          "dz_m": -0.546,
+          "pos": [
+            175.137,
+            176.577,
+            19.254
+          ]
+        },
+        {
+          "obj_idx": 350,
+          "name": "spr_earth_gate_a",
+          "dxy_m": 1.456,
+          "dz_m": 1.477,
+          "pos": [
+            175.15,
+            176.614,
+            21.277
+          ]
+        },
+        {
+          "obj_idx": 409,
+          "name": "spr_barrel",
+          "dxy_m": 1.619,
+          "dz_m": -0.806,
+          "pos": [
+            175.223,
+            173.605,
+            18.994
+          ]
+        },
+        {
+          "obj_idx": 108,
+          "name": "spr_earth_stairs_c",
+          "dxy_m": 1.712,
+          "dz_m": 4.865,
+          "pos": [
+            176.924,
+            176.151,
+            24.665
+          ]
+        }
+      ],
+      "live_check_note": "Verify in-game doorway interaction prompt & barrier clearance before any Z change"
+    }
+  ],
+  "idempotent_2pass_byte_identical": true
+}

@@ -9,6 +9,7 @@ Resource/
 SceneObj/*
 !SceneObj/scn_town_10_walls.sco
 !SceneObj/scn_qb_narra_goldrush_siege.sco
+!SceneObj/scn_town_10_center.sco
 Sounds/
 Music/
 Data/
