@@ -44,7 +44,7 @@ def scene_state():
 
 def test_header_and_aimesh_health(scene_state):
     assert scene_state["ver"] == 4
-    assert len(scene_state["objs"]) == 455
+    assert len(scene_state["objs"]) >= 455
     health = cal.audit_aimesh_health(scene_state["verts"], scene_state["faces"])
     assert health["verts"] == 5322
     assert health["faces"] == 9534

@@ -1,0 +1,464 @@
+{
+  "scene": "scn_town_10_center.sco",
+  "batch": "peacetime-p2-collision-entrances-paths",
+  "header": {
+    "magic": "-0x2cd",
+    "version": 4,
+    "object_count": 457
+  },
+  "sha256_before": "53592c1298cd9b1c6d43655d7950fd00e7577e370d7db6e40c6b947993715e02",
+  "sha256_after": "8592ce5e260128331c6cd7f46cfc8cbdd84b09eb79239abc537a947c563be529",
+  "aimesh_tail_sha256": "8270a7bc299e0fe1807c0b714c0aa3b072741ca0369428791b191b4c7f991b9f",
+  "aimesh_health": {
+    "verts": 5322,
+    "faces": 9534,
+    "connected_components": 1,
+    "largest_component_faces": 9534,
+    "inverted_normal_faces": 0,
+    "non_manifold_edges": 0,
+    "steep_faces_gt_45deg": 4437
+  },
+  "exterior_ep_updates": [
+    {
+      "ep_no": 1,
+      "obj_idx": 418,
+      "reason": "Shift 0.5m west off 27.0 deg steep face f#4586 onto 5.8 deg face f#1501",
+      "before": {
+        "pos": [
+          212.0,
+          104.0,
+          3.35
+        ],
+        "dz_m": 0.0823,
+        "slope_deg": 27.01
+      },
+      "after": {
+        "pos": [
+          211.5,
+          104.0,
+          3.2954
+        ],
+        "dz_m": 0.0,
+        "slope_deg": 5.75,
+        "shift_xy_m": 0.5
+      }
+    },
+    {
+      "ep_no": 6,
+      "obj_idx": 421,
+      "reason": "Z-ground arena return EP 6 (-0.20m sink) to AI-Mesh f#1411",
+      "before": {
+        "pos": [
+          196.2,
+          108.0,
+          5.3
+        ],
+        "dz_m": -0.1986,
+        "slope_deg": 11.21
+      },
+      "after": {
+        "pos": [
+          196.2,
+          108.0,
+          5.4986
+        ],
+        "dz_m": 0.0,
+        "slope_deg": 11.21,
+        "shift_xy_m": 0.0
+      }
+    },
+    {
+      "ep_no": 9,
+      "obj_idx": 423,
+      "reason": "Shift 1.58m east clear of #237 spr_casket_open_top (1.23m -> 2.13m) at matching elevation",
+      "before": {
+        "pos": [
+          192.8,
+          97.8,
+          5.73
+        ],
+        "dz_m": -0.0185,
+        "slope_deg": 1.87
+      },
+      "after": {
+        "pos": [
+          194.3,
+          98.3,
+          5.6766
+        ],
+        "dz_m": 0.0,
+        "slope_deg": 8.21,
+        "shift_xy_m": 1.5811
+      }
+    },
+    {
+      "ep_no": 24,
+      "obj_idx": 428,
+      "reason": "Shift 0.5m east & ground +0.46m float clear of #409 spr_barrel and #416 dungeon doorway",
+      "before": {
+        "pos": [
+          176.8,
+          174.4,
+          19.2
+        ],
+        "dz_m": 0.4602,
+        "slope_deg": 10.7
+      },
+      "after": {
+        "pos": [
+          177.3,
+          174.4,
+          18.7116
+        ],
+        "dz_m": 0.0,
+        "slope_deg": 10.7,
+        "shift_xy_m": 0.5
+      }
+    },
+    {
+      "ep_no": 33,
+      "obj_idx": 434,
+      "reason": "Shift 1.0m south clear of Saloon #135 spr_piano01 (1.26m -> 2.24m) for clean walker ring",
+      "before": {
+        "pos": [
+          179.0,
+          107.0,
+          5.9988
+        ],
+        "dz_m": -0.0,
+        "slope_deg": 0.86
+      },
+      "after": {
+        "pos": [
+          179.0,
+          106.0,
+          6.0254
+        ],
+        "dz_m": -0.0,
+        "slope_deg": 0.86,
+        "shift_xy_m": 1.0
+      }
+    }
+  ],
+  "saloon_1f_ep_updates": [
+    {
+      "ep_no": 50,
+      "obj_idx": 441,
+      "reason": "Nudge player saloon entry 0.40m west clear of #142 spr_woodchair (1.14m -> 1.54m), preserving Z=5.90m",
+      "before_pos": [
+        175.0,
+        112.8,
+        5.9
+      ],
+      "after_pos": [
+        174.6,
+        112.8,
+        5.9
+      ],
+      "shift_xy_m": 0.4
+    },
+    {
+      "ep_no": 57,
+      "obj_idx": 448,
+      "reason": "Nudge 1F guest EP 57 0.80m east clear of #152 spr_table_round_b (0.83m -> 1.50m), preserving Z=5.90m",
+      "before_pos": [
+        178.3,
+        115.8,
+        5.9
+      ],
+      "after_pos": [
+        179.1,
+        115.8,
+        5.9
+      ],
+      "shift_xy_m": 0.8
+    },
+    {
+      "ep_no": 58,
+      "obj_idx": 449,
+      "reason": "Nudge 1F guest EP 58 1.00m north clear of #142 spr_woodchair (0.76m -> 1.47m), preserving Z=5.90m",
+      "before_pos": [
+        176.8,
+        113.2,
+        5.9
+      ],
+      "after_pos": [
+        176.8,
+        114.2,
+        5.9
+      ],
+      "shift_xy_m": 1.0
+    },
+    {
+      "ep_no": 59,
+      "obj_idx": 450,
+      "reason": "Nudge 1F guest EP 59 0.40m east clear of #150 spr_table_round_b (1.12m -> 1.52m), preserving Z=5.90m",
+      "before_pos": [
+        171.5,
+        110.6,
+        5.9
+      ],
+      "after_pos": [
+        171.9,
+        110.6,
+        5.9
+      ],
+      "shift_xy_m": 0.4
+    }
+  ],
+  "lords_hall_entrance": {
+    "passage_obj_idx": 455,
+    "passage_menu_no": 2,
+    "passage_action": "added",
+    "passage_pos": [
+      175.0,
+      190.0,
+      21.1275
+    ],
+    "passage_mesh_face": 1245,
+    "passage_slope_deg": 3.85,
+    "ep2_obj_idx": 456,
+    "ep2_action": "added",
+    "ep2_pos": [
+      173.5,
+      189.0,
+      20.5118
+    ],
+    "ep2_mesh_face": 1245,
+    "ep2_slope_deg": 3.85
+  },
+  "deferred_live_checks": [
+    {
+      "item": "Passage #413 (menu=4, town_tavern)",
+      "pos": [
+        72.82,
+        45.93,
+        2.85
+      ],
+      "note": "Kept untouched at SW #48 spr_saloon_b (184.3m from EP 0); verify whether to keep separate from co-located main-street #95 spr_saloon_c"
+    },
+    {
+      "item": "Prop #86 (spr_obstacle_fallen_tree_b)",
+      "pos": [
+        208.5096,
+        106.4401,
+        4.8182
+      ],
+      "note": "Sits 2.20m in front of EP 0 (0.74m from shortest path center); verify in-game whether it obstructs main entry"
+    }
+  ],
+  "path_verification": {
+    "walker_ring": [
+      {
+        "from": "EP32",
+        "to": "EP33",
+        "reachable": true,
+        "length_m": 6.0,
+        "faces": 2,
+        "max_slope_deg": 0.95,
+        "tight_solid_props_lt_1_2m": []
+      },
+      {
+        "from": "EP33",
+        "to": "EP34",
+        "reachable": true,
+        "length_m": 12.0,
+        "faces": 3,
+        "max_slope_deg": 2.26,
+        "tight_solid_props_lt_1_2m": []
+      },
+      {
+        "from": "EP34",
+        "to": "EP35",
+        "reachable": true,
+        "length_m": 24.0,
+        "faces": 5,
+        "max_slope_deg": 2.26,
+        "tight_solid_props_lt_1_2m": []
+      },
+      {
+        "from": "EP35",
+        "to": "EP36",
+        "reachable": true,
+        "length_m": 12.0,
+        "faces": 3,
+        "max_slope_deg": 2.11,
+        "tight_solid_props_lt_1_2m": []
+      },
+      {
+        "from": "EP36",
+        "to": "EP37",
+        "reachable": true,
+        "length_m": 6.0,
+        "faces": 2,
+        "max_slope_deg": 2.92,
+        "tight_solid_props_lt_1_2m": []
+      },
+      {
+        "from": "EP37",
+        "to": "EP38",
+        "reachable": true,
+        "length_m": 36.02,
+        "faces": 7,
+        "max_slope_deg": 11.21,
+        "tight_solid_props_lt_1_2m": []
+      },
+      {
+        "from": "EP38",
+        "to": "EP39",
+        "reachable": true,
+        "length_m": 54.05,
+        "faces": 10,
+        "max_slope_deg": 13.39,
+        "tight_solid_props_lt_1_2m": []
+      },
+      {
+        "from": "EP39",
+        "to": "EP32",
+        "reachable": true,
+        "length_m": 30.03,
+        "faces": 6,
+        "max_slope_deg": 13.39,
+        "tight_solid_props_lt_1_2m": []
+      }
+    ],
+    "player_access": [
+      {
+        "from": "EP0",
+        "to": "PASS2_town_castle",
+        "reachable": true,
+        "length_m": 130.21,
+        "faces": 43,
+        "max_slope_deg": 35.8,
+        "tight_solid_props_lt_1_2m": [
+          {
+            "obj_idx": 251,
+            "name": "spr_carriage_normal",
+            "dxy_m": 0.374
+          },
+          {
+            "obj_idx": 21,
+            "name": "spr_earth_gate_house_b",
+            "dxy_m": 0.576
+          },
+          {
+            "obj_idx": 86,
+            "name": "spr_obstacle_fallen_tree_b",
+            "dxy_m": 0.744
+          }
+        ]
+      },
+      {
+        "from": "EP0",
+        "to": "PASS4_town_tavern",
+        "reachable": true,
+        "length_m": 184.28,
+        "faces": 48,
+        "max_slope_deg": 34.41,
+        "tight_solid_props_lt_1_2m": [
+          {
+            "obj_idx": 267,
+            "name": "spr_box_a",
+            "dxy_m": 0.355
+          },
+          {
+            "obj_idx": 189,
+            "name": "spr_bridge_wooden",
+            "dxy_m": 0.618
+          },
+          {
+            "obj_idx": 86,
+            "name": "spr_obstacle_fallen_tree_b",
+            "dxy_m": 0.744
+          },
+          {
+            "obj_idx": 304,
+            "name": "spr_bed_b",
+            "dxy_m": 1.029
+          }
+        ]
+      },
+      {
+        "from": "EP0",
+        "to": "PASS5_town_merchant",
+        "reachable": true,
+        "length_m": 18.01,
+        "faces": 4,
+        "max_slope_deg": 5.75,
+        "tight_solid_props_lt_1_2m": [
+          {
+            "obj_idx": 86,
+            "name": "spr_obstacle_fallen_tree_b",
+            "dxy_m": 0.744
+          }
+        ]
+      },
+      {
+        "from": "EP0",
+        "to": "PASS6_town_arena",
+        "reachable": true,
+        "length_m": 12.12,
+        "faces": 3,
+        "max_slope_deg": 11.21,
+        "tight_solid_props_lt_1_2m": [
+          {
+            "obj_idx": 86,
+            "name": "spr_obstacle_fallen_tree_b",
+            "dxy_m": 0.744
+          }
+        ]
+      },
+      {
+        "from": "EP0",
+        "to": "PASS7_town_dungeon",
+        "reachable": true,
+        "length_m": 124.31,
+        "faces": 43,
+        "max_slope_deg": 35.8,
+        "tight_solid_props_lt_1_2m": [
+          {
+            "obj_idx": 251,
+            "name": "spr_carriage_normal",
+            "dxy_m": 0.374
+          },
+          {
+            "obj_idx": 21,
+            "name": "spr_earth_gate_house_b",
+            "dxy_m": 0.576
+          },
+          {
+            "obj_idx": 409,
+            "name": "spr_barrel",
+            "dxy_m": 0.73
+          },
+          {
+            "obj_idx": 86,
+            "name": "spr_obstacle_fallen_tree_b",
+            "dxy_m": 0.744
+          }
+        ]
+      },
+      {
+        "from": "EP0",
+        "to": "EP50_Saloon",
+        "reachable": true,
+        "length_m": 42.15,
+        "faces": 8,
+        "max_slope_deg": 14.23,
+        "tight_solid_props_lt_1_2m": [
+          {
+            "obj_idx": 86,
+            "name": "spr_obstacle_fallen_tree_b",
+            "dxy_m": 0.744
+          },
+          {
+            "obj_idx": 143,
+            "name": "spr_woodchair",
+            "dxy_m": 0.78
+          }
+        ]
+      }
+    ]
+  },
+  "idempotent_2pass_byte_identical": true
+}
