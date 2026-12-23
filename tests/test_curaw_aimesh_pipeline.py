@@ -117,3 +117,30 @@ def test_snap_eps_and_fix_aimesh_normals_flips_inverted_and_snaps_floating_ep():
     assert tsa.face_normal_z(v1, f1[0][0]) > 0.0
     assert snapped[0][0] == 23
     assert snapped[0][3] == pytest.approx(10.15, abs=1e-2)
+
+
+def test_parse_and_repack_aimesh_with_nonzero_face_keys():
+    verts = [(0.0, 0.0, 10.0), (10.0, 0.0, 10.0), (10.0, 10.0, 10.0), (0.0, 10.0, 10.0)]
+    gp = _make_synthetic_gp()
+    fvs = [0, 3, 2, 1]  # inverted on purpose
+    edges = [(0, 3, 0, 0xFFFFFFFF, 0), (3, 2, 0, 0xFFFFFFFF, 0), (2, 1, 0, 0xFFFFFFFF, 0), (1, 0, 0, 0xFFFFFFFF, 0)]
+    ai = bytearray()
+    ai.extend(struct.pack("<I", len(verts)))
+    for v in verts:
+        ai.extend(struct.pack("<3f", *v))
+    ai.extend(struct.pack("<I", len(edges)))
+    for e in edges:
+        ai.extend(struct.pack("<5I", *e))
+    ai.extend(struct.pack("<I", 1))
+    ai.extend(struct.pack("<I", 4))
+    ai.extend(struct.pack("<4I", *fvs))
+    ai.extend(struct.pack("<4I", 0, 1, 2, 3))
+    # fu=0, fe=2 extra uint32 face keys (0x1111, 0x2222)
+    ai.extend(struct.pack("<4I", 0, 2, 0x1111, 0x2222))
+    raw_tail = struct.pack("<I", len(ai)) + bytes(ai) + gp
+
+    snapped, fixed_tail = inj.snap_eps_and_fix_aimesh_normals([(10, 5.0, 5.0, 12.5, 0.0)], raw_tail)
+    v1, _e1, f1, _g1 = tsa.parse_tail_aimesh(fixed_tail)
+    assert tsa.face_normal_z(v1, f1[0][0]) > 0.0
+    assert f1[0][2] == ("raw", struct.pack("<4I", 0, 2, 0x1111, 0x2222))
+    assert snapped[0][3] == pytest.approx(10.15, abs=1e-2)
