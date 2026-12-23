@@ -270,6 +270,7 @@ SIEGE_SCO_NAMES = {
     "scn_quick_battle_7.sco",
     "scn_qb_narra_goldrush_siege.sco",
     "scn_qb_yalen_orctown_siege.sco",
+    "scn_town_11_walls.sco",
 }
 
 CUSTOM_BATTLE_18_SCENES = [

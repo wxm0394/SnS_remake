@@ -198,6 +198,7 @@ def build_curaw_center(name_to_id, id_to_name):
             reset_scale = True
         elif nm == "spr_orc_palisade_3":
             new_nm = "spr_ado_wood_palisade_long_decay"
+            reset_scale = True
 
         # Gulag watchtowers
         elif nm in ("spr_orc_tower_1", "spr_orc_tower_4"):
@@ -381,7 +382,7 @@ def repaint_sco_ground_to_snow(tail: bytes) -> bytes:
     gp = tail[gp_off:]
     g_magic, g_size, n_layers, sx, sy = struct.unpack_from("<5i", gp, 0)
     if g_magic != -11873882:
-        return tail
+        raise RuntimeError(f"repaint_sco_ground_to_snow failed: unexpected ground_paint magic {g_magic}")
 
     known = [
         (0, b"gray_stone"), (1, b"brown_stone"), (2, b"turf"), (3, b"steppe"),
@@ -396,7 +397,7 @@ def repaint_sco_ground_to_snow(tail: bytes) -> bytes:
             found.append((lno, pat, idx, idx + len(pat)))
     found.sort(key=lambda x: x[2])
     if len(found) < 11:
-        return tail
+        raise RuntimeError(f"repaint_sco_ground_to_snow failed: only found {len(found)}/11 ground layers")
 
     # Extract each layer payload for lno 0..9 (keep lno=10 'path' + trailing elevation/lighting untouched!)
     payloads = {}
@@ -407,9 +408,16 @@ def repaint_sco_ground_to_snow(tail: bytes) -> bytes:
 
     empty_payload = struct.pack("<i", 0)
     # Move pebbles (31KB basin coverage) into snow (lno=4); clear earth/steppe/desert/turf/pebbles to expose snow biome
-    snow_payload = payloads[8] if len(payloads[8]) > 4 else payloads[5]
+    if len(payloads[8]) > 4:
+        snow_payload = payloads[8]
+    elif len(payloads[5]) > 4:
+        snow_payload = payloads[5]
+    elif len(payloads[4]) > 4:
+        snow_payload = payloads[4]
+    else:
+        raise RuntimeError("repaint_sco_ground_to_snow failed: no source snow/pebbles/earth payload > 4 bytes")
     payloads[4] = snow_payload
-    for clear_lno in (2, 3, 5, 6, 8):
+    for clear_lno in (1, 2, 3, 5, 6, 8):
         payloads[clear_lno] = empty_payload
 
     parts = [gp[:20]]
@@ -422,6 +430,51 @@ def repaint_sco_ground_to_snow(tail: bytes) -> bytes:
     new_gp = bytearray(b"".join(parts))
     struct.pack_into("<i", new_gp, 4, len(new_gp) - 8)
     return tail[:gp_off] + bytes(new_gp)
+
+
+def snap_eps_and_fix_aimesh_normals(siege_eps, tail: bytes):
+    """Fix inverted AI-Mesh face normals and snap every EP Z to exact AI-Mesh face_z + 0.15m."""
+    from _tulga_siege_aimesh import (
+        parse_tail_aimesh,
+        pack_tail_aimesh,
+        ensure_ccw_up,
+        face_normal_z,
+        point_in_poly_2d,
+        face_z_at_xy,
+    )
+    verts, _edges, faces, gp_rest = parse_tail_aimesh(tail)
+    flipped = 0
+    fixed_faces = []
+    for fvs, fu, fe in faces:
+        if face_normal_z(verts, fvs) <= 0.0:
+            fvs = ensure_ccw_up(verts, fvs)
+            flipped += 1
+        fixed_faces.append((fvs, fu, fe))
+    if flipped:
+        tail = pack_tail_aimesh(verts, fixed_faces, gp_rest)[0]
+        print(f"  [AIMESH] Flipped {flipped} inverted AI-Mesh face normal(s) in town_11_walls")
+
+    snapped = []
+    snap_cnt = 0
+    for ep_no, x, y, z, yaw in siege_eps:
+        hits = []
+        for fvs, _fu, _fe in fixed_faces:
+            poly = [verts[v] for v in fvs]
+            if point_in_poly_2d(x, y, poly):
+                zf = face_z_at_xy(verts, fvs, x, y)
+                hits.append((abs(z - zf), zf))
+        if hits:
+            hits.sort()
+            best_zf = hits[0][1]
+            new_z = round(best_zf + 0.15, 2)
+            if abs(new_z - z) > 0.20:
+                snap_cnt += 1
+            snapped.append((ep_no, x, y, new_z, yaw))
+        else:
+            snapped.append((ep_no, x, y, z, yaw))
+    print(f"  [AIMESH] Snapped {snap_cnt}/{len(siege_eps)} siege EPs onto exact AI-Mesh surface (dz<=0.15m)")
+    return snapped, tail
+
 
 def make_ep(ep_no, x, y, z, yaw_deg=0.0):
     rad = math.radians(yaw_deg)
@@ -496,6 +549,7 @@ def build_curaw_siege(name_to_id, id_to_name):
             new_nm, reset_scale = ("spr_barbed_wire" if (idx % 5 < 3) else "spr_ado_wood_palisade_stake"), True
         elif nm == "spr_orc_palisade_3":
             new_nm = "spr_ado_wood_palisade_long_decay"
+            reset_scale = True
         elif nm in ("spr_orc_tower_1", "spr_orc_tower_4"):
             new_nm, reset_scale = "spr_kizlev_watchtower", True
         elif nm == "spr_orc_filth_pile":
@@ -560,6 +614,7 @@ def build_curaw_siege(name_to_id, id_to_name):
         (30, 568.0, 608.0, 70.6, 270.0),
         (31, 575.1, 614.6, 70.3, 270.0),
     ]
+    siege_eps, tail = snap_eps_and_fix_aimesh_normals(siege_eps, tail)
     for ep_no, x, y, z, yaw in siege_eps:
         out_objs.append(make_ep(ep_no, x, y, z, yaw))
 
