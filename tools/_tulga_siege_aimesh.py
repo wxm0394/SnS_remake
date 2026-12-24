@@ -622,8 +622,11 @@ def pack_tail_aimesh(verts, faces, gp_rest: bytes):
     for x, y, z in new_verts:
         ai.extend(struct.pack("<3f", x, y, z))
     ai.extend(struct.pack("<I", len(edge_list)))
-    for a, b in edge_list:
-        ai.extend(struct.pack("<5I", 0xFFFFFFFF, a, b, 0xFFFFFFFF, 0xFFFFFFFF))
+    for (a, b), fids in zip(edge_list, edge_faces):
+        nf_e = len(fids)
+        f0 = fids[0] if nf_e >= 1 else 0xFFFFFFFF
+        f1 = fids[1] if nf_e >= 2 else 0xFFFFFFFF
+        ai.extend(struct.pack("<5I", nf_e, a, b, f0, f1))
     ai.extend(struct.pack("<I", len(face_records)))
     for nvs, es, fu, fe in face_records:
         n = len(nvs)

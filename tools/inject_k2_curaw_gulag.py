@@ -372,7 +372,10 @@ def build_curaw_tavern():
 
 
 def repaint_sco_ground_to_snow(tail: bytes) -> bytes:
-    """Move broadest basin ground layer (pebbles) into snow (lno=4) and clear mud/earth/steppe/desert overlays."""
+    """Sequentially parse Warband Ground_paint RLE layers, move pebbles -> snow (lno=4), and clear mud/earth overlays."""
+    import os
+    if os.environ.get("CURAW_SKIP_REPAINT") == "1":
+        return tail
     if len(tail) < 24:
         return tail
     aim_size = struct.unpack_from("<i", tail, 0)[0]
@@ -384,49 +387,58 @@ def repaint_sco_ground_to_snow(tail: bytes) -> bytes:
     if g_magic != -11873882:
         raise RuntimeError(f"repaint_sco_ground_to_snow failed: unexpected ground_paint magic {g_magic}")
 
-    known = [
-        (0, b"gray_stone"), (1, b"brown_stone"), (2, b"turf"), (3, b"steppe"),
-        (4, b"snow"), (5, b"earth"), (6, b"desert"), (7, b"forest"),
-        (8, b"pebbles"), (9, b"village"), (10, b"path"),
-    ]
-    found = []
-    for lno, nm in known:
-        pat = struct.pack("<ii", lno, len(nm)) + nm
-        idx = gp.find(pat)
-        if idx != -1:
-            found.append((lno, pat, idx, idx + len(pat)))
-    found.sort(key=lambda x: x[2])
-    if len(found) < 11:
-        raise RuntimeError(f"repaint_sco_ground_to_snow failed: only found {len(found)}/11 ground layers")
+    ncells = sx * sy
+    off = 20
+    parsed_layers = []
+    by_lno = {}
+    for _ in range(n_layers):
+        hdr_start = off
+        lno, nlen = struct.unpack_from("<ii", gp, off)
+        off += 8 + nlen
+        hdr_bytes = gp[hdr_start:off]
+        p_start = off
+        has_d = struct.unpack_from("<I", gp, off)[0]
+        off += 4
+        if has_d:
+            is_float = (lno == -7793 or lno == -12565)
+            pos = 0
+            while pos < ncells:
+                skip = struct.unpack_from("<I", gp, off)[0]
+                off += 4
+                pos += skip
+                if pos >= ncells:
+                    break
+                run = struct.unpack_from("<I", gp, off)[0]
+                off += 4
+                off += (4 * run) if is_float else run
+                pos += run
+        parsed_layers.append([lno, hdr_bytes, gp[p_start:off]])
+        by_lno[lno] = len(parsed_layers) - 1
 
-    # Extract each layer payload for lno 0..9 (keep lno=10 'path' + trailing elevation/lighting untouched!)
-    payloads = {}
-    for i in range(10):
-        lno, pat, st, pst = found[i]
-        nxt = found[i + 1][2]
-        payloads[lno] = gp[pst:nxt]
+    if off != len(gp):
+        raise RuntimeError(f"repaint_sco_ground_to_snow failed: RLE parse ended at {off} != {len(gp)}")
+    for req_lno in (4, 8):
+        if req_lno not in by_lno:
+            raise RuntimeError(f"repaint_sco_ground_to_snow failed: missing required layer lno={req_lno}")
 
-    empty_payload = struct.pack("<i", 0)
-    # Move pebbles (31KB basin coverage) into snow (lno=4); clear earth/steppe/desert/turf/pebbles to expose snow biome
-    if len(payloads[8]) > 4:
-        snow_payload = payloads[8]
-    elif len(payloads[5]) > 4:
-        snow_payload = payloads[5]
-    elif len(payloads[4]) > 4:
-        snow_payload = payloads[4]
-    else:
+    empty_payload = struct.pack("<I", 0)
+    snow_payload = None
+    for src_lno in (8, 5, 4):
+        if src_lno in by_lno and len(parsed_layers[by_lno[src_lno]][2]) > 4:
+            snow_payload = parsed_layers[by_lno[src_lno]][2]
+            break
+    if snow_payload is None:
         raise RuntimeError("repaint_sco_ground_to_snow failed: no source snow/pebbles/earth payload > 4 bytes")
-    payloads[4] = snow_payload
+
+    parsed_layers[by_lno[4]][2] = snow_payload
     for clear_lno in (1, 2, 3, 5, 6, 8):
-        payloads[clear_lno] = empty_payload
+        if clear_lno in by_lno:
+            parsed_layers[by_lno[clear_lno]][2] = empty_payload
 
     parts = [gp[:20]]
-    for i in range(10):
-        lno, pat, st, pst = found[i]
-        parts.append(pat)
-        parts.append(payloads[lno])
-    # Append lno=10 ('path') and all remaining elevation/color data untouched
-    parts.append(gp[found[10][2]:])
+    for _lno, hdr_bytes, payload in parsed_layers:
+        parts.append(hdr_bytes)
+        parts.append(payload)
     new_gp = bytearray(b"".join(parts))
     struct.pack_into("<i", new_gp, 4, len(new_gp) - 8)
     return tail[:gp_off] + bytes(new_gp)
@@ -450,7 +462,8 @@ def snap_eps_and_fix_aimesh_normals(siege_eps, tail: bytes):
             fvs = ensure_ccw_up(verts, fvs)
             flipped += 1
         fixed_faces.append((fvs, fu, fe))
-    if flipped:
+    import os
+    if flipped and os.environ.get("CURAW_SKIP_AIMESH_FIX") != "1":
         tail = pack_tail_aimesh(verts, fixed_faces, gp_rest)[0]
         print(f"  [AIMESH] Flipped {flipped} inverted AI-Mesh face normal(s) in town_11_walls")
 

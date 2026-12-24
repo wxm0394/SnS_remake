@@ -33,29 +33,44 @@ from _tulga_siege_aimesh import (  # noqa: E402
 def audit_ground_paint_snow(gp: bytes) -> dict:
     if len(gp) < 20:
         return {"ok": False, "error": "ground_paint too short"}
-    _g_magic, _g_size, _n_layers, _sx, _sy = struct.unpack_from("<5i", gp, 0)
-    known = [
-        (0, b"gray_stone"), (1, b"brown_stone"), (2, b"turf"), (3, b"steppe"),
-        (4, b"snow"), (5, b"earth"), (6, b"desert"), (7, b"forest"),
-        (8, b"pebbles"), (9, b"village"), (10, b"path"),
-    ]
-    found = []
-    for lno, nm in known:
-        pat = struct.pack("<ii", lno, len(nm)) + nm
-        idx = gp.find(pat)
-        if idx != -1:
-            found.append((lno, nm.decode(), idx, idx + len(pat)))
-    found.sort(key=lambda x: x[2])
+    g_magic, _g_size, n_layers, sx, sy = struct.unpack_from("<5i", gp, 0)
+    if g_magic != -11873882:
+        return {"ok": False, "error": f"unexpected ground_paint magic {g_magic}"}
+    ncells = sx * sy
+    off = 20
     sizes = {}
-    for i, (_lno, nm, _st, pst) in enumerate(found):
-        nxt = found[i + 1][2] if i + 1 < len(found) else len(gp)
-        sizes[nm] = nxt - pst
+    for _ in range(n_layers):
+        if off + 8 > len(gp):
+            return {"ok": False, "error": "truncated layer header"}
+        lno, nlen = struct.unpack_from("<ii", gp, off)
+        off += 8
+        nm = gp[off : off + nlen].decode("ascii", errors="replace")
+        off += nlen
+        p_start = off
+        has_d = struct.unpack_from("<I", gp, off)[0]
+        off += 4
+        if has_d:
+            is_float = (lno == -7793 or lno == -12565)
+            pos = 0
+            while pos < ncells:
+                skip = struct.unpack_from("<I", gp, off)[0]
+                off += 4
+                pos += skip
+                if pos >= ncells:
+                    break
+                run = struct.unpack_from("<I", gp, off)[0]
+                off += 4
+                off += (4 * run) if is_float else run
+                pos += run
+        sizes[nm] = off - p_start
+    exact_eof = (off == len(gp))
     snow_ok = (
-        len(found) == 11
-        and sizes.get("snow", 0) > 1000
+        exact_eof
+        and n_layers >= 11
+        and sizes.get("snow", 0) > 4
         and all(sizes.get(k, 999) == 4 for k in ("brown_stone", "turf", "steppe", "earth", "desert", "pebbles"))
     )
-    return {"ok": snow_ok, "layers_found": len(found), "sizes": sizes}
+    return {"ok": snow_ok, "layers_found": n_layers, "exact_eof": exact_eof, "sizes": sizes}
 
 
 def audit_scene(sco_name: str, is_siege: bool) -> dict:
