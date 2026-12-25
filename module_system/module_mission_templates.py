@@ -2759,6 +2759,7 @@ common_siege_attacker_do_not_stall = (
       # Tulga attackers in active route (1..16), OBJ_9 free combat (-1), or F8 probe (-2) must NOT be forced back into wall-hugging melee!
       (agent_get_slot, ":tulga_obj", ":agent_no", slot_agent_tulga_wp_idx),
       (eq, ":tulga_obj", 0),
+      (agent_slot_eq, ":agent_no", slot_agent_yalen_wp_idx, 0),
       (agent_ai_set_always_attack_in_melee, ":agent_no", 1),
     (try_end),
     ])
@@ -2795,6 +2796,31 @@ common_tulga_town10_siege_pathfinding = (
   1.0, 0, 0, [],
   [
     (call_script, "script_tulga_town10_siege_pathfinding_tick"),
+  ])
+
+common_yalen_town15_siege_reset = (
+  ti_before_mission_start, 0, 0, [],
+  [
+    (assign, "$g_yalen_branch_cursor", 0),
+  ])
+
+common_yalen_town15_siege_deploy = (
+  0.35, 0, ti_once, [],
+  [
+    (call_script, "script_yalen_town15_initial_deploy"),
+  ])
+
+common_yalen_town15_siege_spawn = (
+  ti_on_agent_spawn, 0, 0, [],
+  [
+    (store_trigger_param_1, ":agent_no"),
+    (call_script, "script_yalen_town15_attacker_spawn_init", ":agent_no"),
+  ])
+
+common_yalen_town15_siege_pathfinding = (
+  1.0, 0, 0, [],
+  [
+    (call_script, "script_yalen_town15_attacker_route_tick"),
   ])
 
 common_tulga_town10_probe_hotkey = (
@@ -5601,6 +5627,10 @@ mission_templates = [
       common_tulga_town10_siege_deploy,
       common_tulga_town10_siege_spawn,
       common_tulga_town10_siege_pathfinding,
+      common_yalen_town15_siege_reset,
+      common_yalen_town15_siege_deploy,
+      common_yalen_town15_siege_spawn,
+      common_yalen_town15_siege_pathfinding,
       common_tulga_town10_census_telemetry,
       common_battle_check_friendly_kills,
       common_battle_check_victory_condition,
@@ -5671,6 +5701,10 @@ mission_templates = [
       common_tulga_town10_siege_deploy,
       common_tulga_town10_siege_spawn,
       common_tulga_town10_siege_pathfinding,
+      common_yalen_town15_siege_reset,
+      common_yalen_town15_siege_deploy,
+      common_yalen_town15_siege_spawn,
+      common_yalen_town15_siege_pathfinding,
       common_tulga_town10_census_telemetry,
       common_battle_check_friendly_kills,
       common_battle_check_victory_condition,
@@ -10549,6 +10583,10 @@ mission_templates = [
       common_tulga_town10_siege_deploy,
       common_tulga_town10_siege_spawn,
       common_tulga_town10_siege_pathfinding,
+      common_yalen_town15_siege_reset,
+      common_yalen_town15_siege_deploy,
+      common_yalen_town15_siege_spawn,
+      common_yalen_town15_siege_pathfinding,
       common_tulga_town10_census_telemetry,
       common_tulga_town10_probe_hotkey,
       common_tulga_town10_probe_telemetry,
@@ -10825,6 +10863,10 @@ mission_templates = [
       common_tulga_town10_siege_deploy,
       common_tulga_town10_siege_spawn,
       common_tulga_town10_siege_pathfinding,
+      common_yalen_town15_siege_reset,
+      common_yalen_town15_siege_deploy,
+      common_yalen_town15_siege_spawn,
+      common_yalen_town15_siege_pathfinding,
       common_tulga_town10_census_telemetry,
       common_tulga_town10_probe_hotkey,
       common_tulga_town10_probe_telemetry,
