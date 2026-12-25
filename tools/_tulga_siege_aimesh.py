@@ -113,6 +113,67 @@ def make_to_local(origin, m, scale):
     return to_local
 
 
+def _try_parse_faces(ai: bytes, start_p: int, nv: int, nf: int, mode: str):
+    """Parse AI-Mesh faces under a specific Warband face-trailer layout.
+
+    Modes:
+      - 'fe_u32': <2I (fu, fe) + fe * 4 bytes (Warband v4 standard; fe=0 -> 8B)
+      - 'fe_u64': <2I (fu, fe) + fe * 8 bytes (64-bit face keys variant)
+      - 'fu_u32': <2I (fu, fe) + fu * 4 bytes (reversed count/flags variant)
+      - 'fu_only': <I (fu) only (4B legacy trailer)
+    """
+    p = start_p
+    end = len(ai)
+    faces = []
+    for _ in range(nf):
+        if p + 4 > end:
+            return None
+        n = struct.unpack_from("<I", ai, p)[0]
+        if n < 3 or n > 16:
+            return None
+        p += 4
+        need = 8 * n
+        if p + need > end:
+            return None
+        vs = list(struct.unpack_from(f"<{n}I", ai, p))
+        if any(v >= nv for v in vs):
+            return None
+        p += 4 * n
+        # skip es (n * uint32)
+        p += 4 * n
+        if mode == "fu_only":
+            if p + 4 > end:
+                return None
+            raw_tr = ai[p : p + 4]
+            fu = struct.unpack_from("<I", raw_tr, 0)[0]
+            p += 4
+            faces.append((vs, fu, ("raw", raw_tr)))
+        else:
+            if p + 8 > end:
+                return None
+            fu, fe = struct.unpack_from("<2I", ai, p)
+            tr_start = p
+            p += 8
+            if mode == "fe_u32":
+                extra = fe * 4
+            elif mode == "fe_u64":
+                extra = fe * 8
+            elif mode == "fu_u32":
+                extra = fu * 4
+            else:
+                return None
+            if extra < 0 or p + extra > end:
+                return None
+            p += extra
+            if extra == 0:
+                faces.append((vs, fu, fe))
+            else:
+                faces.append((vs, fu, ("raw", ai[tr_start:p])))
+    if p != end:
+        return None
+    return faces
+
+
 def parse_tail_aimesh(tail: bytes):
     ai_sz = struct.unpack_from("<I", tail, 0)[0]
     ai = tail[4 : 4 + ai_sz]
@@ -131,19 +192,14 @@ def parse_tail_aimesh(tail: bytes):
 
     nf = struct.unpack_from("<I", ai, p)[0]
     p += 4
-    faces = []
-    for _ in range(nf):
-        n = struct.unpack_from("<I", ai, p)[0]
-        p += 4
-        vs = list(struct.unpack_from(f"<{n}I", ai, p))
-        p += 4 * n
-        es = list(struct.unpack_from(f"<{n}I", ai, p))
-        p += 4 * n
-        fu, fe = struct.unpack_from("<2I", ai, p)
-        p += 8
-        faces.append((vs, fu, fe))
-    assert p == len(ai), f"AI mesh parse mismatch: {p} vs {len(ai)}"
-    return verts, edges, faces, gp_rest
+    for mode in ("fe_u32", "fe_u64", "fu_u32", "fu_only"):
+        faces = _try_parse_faces(ai, p, nv, nf, mode)
+        if faces is not None:
+            return verts, edges, faces, gp_rest
+    raise ValueError(
+        f"AI mesh parse mismatch: nv={nv} ne={ne} nf={nf} face_start={p} ai_len={len(ai)} "
+        f"first_face_hex={ai[p:p+48].hex()}"
+    )
 
 
 def face_normal_z(verts, vs) -> float:
@@ -566,15 +622,21 @@ def pack_tail_aimesh(verts, faces, gp_rest: bytes):
     for x, y, z in new_verts:
         ai.extend(struct.pack("<3f", x, y, z))
     ai.extend(struct.pack("<I", len(edge_list)))
-    for a, b in edge_list:
-        ai.extend(struct.pack("<5I", 0xFFFFFFFF, a, b, 0xFFFFFFFF, 0xFFFFFFFF))
+    for (a, b), fids in zip(edge_list, edge_faces):
+        nf_e = len(fids)
+        f0 = fids[0] if nf_e >= 1 else 0xFFFFFFFF
+        f1 = fids[1] if nf_e >= 2 else 0xFFFFFFFF
+        ai.extend(struct.pack("<5I", nf_e, a, b, f0, f1))
     ai.extend(struct.pack("<I", len(face_records)))
     for nvs, es, fu, fe in face_records:
         n = len(nvs)
         ai.extend(struct.pack("<I", n))
         ai.extend(struct.pack(f"<{n}I", *nvs))
         ai.extend(struct.pack(f"<{n}I", *es))
-        ai.extend(struct.pack("<2I", fu, fe))
+        if isinstance(fe, tuple) and len(fe) == 2 and fe[0] == "raw":
+            ai.extend(fe[1])
+        else:
+            ai.extend(struct.pack("<2I", fu, fe))
 
     out = bytearray()
     out.extend(struct.pack("<I", len(ai)))
