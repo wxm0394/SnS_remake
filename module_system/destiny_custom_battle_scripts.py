@@ -2097,14 +2097,20 @@ DESTINY_CUSTOM_BATTLE_SCRIPTS = [
         # Only guide attackers actively on WP 1..24 (-1 = free combat past bridge rally)
         (is_between, ":wp_idx", 1, 25),
 
-        # Respect explicit player tactical override ONLY when the player actively issued an order
-        # via ti_on_order_issued ($g_yalen_player_cmd_override == 1), completely isolating scripted
-        # template orders (e.g. castle_attack_walls_belfry periodic mordr_stand_ground) at the data layer.
+        # Respect explicit player tactical override PER DIVISION via 9-bit bitmask
+        # $g_yalen_player_cmd_override_mask (updated only by human player ti_on_order_issued
+        # for classes where class_is_listening_order is true), completely isolating both
+        # scripted template orders (e.g. Belfry periodic mordr_stand_ground) and cross-class leakage.
         (assign, ":player_override", 0),
         (try_begin),
           (eq, ":player_is_atk", 1),
-          (eq, "$g_yalen_player_cmd_override", 1),
+          (gt, "$g_yalen_player_cmd_override_mask", 0),
           (agent_get_class, ":cls", ":ag"),
+          (is_between, ":cls", 0, 9),
+          (assign, ":cls_bit", 1),
+          (val_lshift, ":cls_bit", ":cls"),
+          (store_and, ":cls_ovr", "$g_yalen_player_cmd_override_mask", ":cls_bit"),
+          (gt, ":cls_ovr", 0),
           (team_get_movement_order, ":mord", ":tm", ":cls"),
           (this_or_next|eq, ":mord", mordr_hold),
           (this_or_next|eq, ":mord", mordr_follow),
@@ -2186,7 +2192,7 @@ DESTINY_CUSTOM_BATTLE_SCRIPTS = [
 
             # Two-stage stair-safe stall recovery:
             # - Normal 3D arrival: |dz| <= 300cm AND d_wp <= arr_r -> advance
-            # - Stage 1 (stalls == 4): soft local unstick (clear + +/-120cm XY jitter on same Z), NEVER skip floor
+            # - Stage 1 (stalls == 4): soft local unstick (clear + +/-45cm XY jitter on stairs/bridge WP17..20,23..24; +/-100cm elsewhere; same Z), NEVER skip floor
             # - Stage 2 (stalls >= 8): conditional advance ONLY when already on matching floor
             #   (spiral stairs WP 17..20 require |dz| <= 250cm; open corridors require |dz| <= 350cm & d_wp <= 1400cm);
             #   otherwise re-issue jittered current WP and reset stalls=2 so stairs/bridges are never skipped blindly.

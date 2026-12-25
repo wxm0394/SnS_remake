@@ -50,6 +50,7 @@ from module_constants import (
     YALEN_BRANCH_R2B_RIGHT_TOWER,
 )
 import destiny_custom_battle_scripts as dcbs
+import module_mission_templates as mmt
 
 TOPOLOGY_JSON = ROOT / "docs" / "yalen_routes" / "yalen_attack_route_topology_corrected_v2.json"
 WAYPOINTS_CSV = ROOT / "docs" / "yalen_routes" / "yalen_attack_route_waypoints_corrected_v2.csv"
@@ -77,13 +78,14 @@ class WarbandMiniVM:
             "$attacker_team": 1,
             "$attacker_team_2": -1,
             "$g_yalen_branch_cursor": 0,
-            "$g_yalen_player_cmd_override": 0,
+            "$g_yalen_player_cmd_override_mask": 0,
         }
         self.regs = {i: 0 for i in range(64)}
         self.pos = {i: [0, 0, 0] for i in range(64)}
         self.agents = {}
         self.player_agent = 0
         self.team_orders = {}  # (team, cls) -> mordr
+        self.listening_classes = set()  # (team, cls)
         self.mission_timer_a = 10
         self.scripted_dest_log = []  # (ag, (x, y, z), auto_set_z)
 
@@ -151,13 +153,17 @@ class WarbandMiniVM:
             ag = self._get(args[0], locals_map)
             sl = self._get(args[1], locals_map)
             res = self.agents[ag]["slots"].get(sl, 0) == self._get(args[2], locals_map)
+        elif base == class_is_listening_order:
+            tm = self._get(args[0], locals_map)
+            cls = self._get(args[1], locals_map)
+            res = (tm, cls) in self.listening_classes
         else:
             raise AssertionError(f"Unsupported condition opcode: {base}")
         return (not res) if is_neg else res
 
     def _is_cond_op(self, op):
         base = op & ~(neg | this_or_next)
-        return base in (eq, neq, lt, le, gt, ge, is_between, agent_is_alive, agent_is_human, agent_slot_eq)
+        return base in (eq, neq, lt, le, gt, ge, is_between, agent_is_alive, agent_is_human, agent_slot_eq, class_is_listening_order)
 
     def _find_block_structure(self, ops, start_idx):
         """Return (branches_list, end_idx) for try_begin or (body, end_idx) for try_for_agents."""
@@ -210,6 +216,17 @@ class WarbandMiniVM:
                 i = end_i + 1
                 continue
 
+            if opc == try_for_range:
+                branches, end_i = self._find_block_structure(ops, i)
+                var_name = args[0]
+                lo = self._get(args[1], locals_map)
+                hi = self._get(args[2], locals_map)
+                for val in range(lo, hi):
+                    locals_map[var_name] = val
+                    self.exec_block(branches[0], locals_map, params)
+                i = end_i + 1
+                continue
+
             if self._is_cond_op(opc):
                 cval = self._eval_cond(opc, args, locals_map)
                 if opc & this_or_next:
@@ -229,6 +246,8 @@ class WarbandMiniVM:
                 self._set(args[0], params[args[1] - 1], locals_map)
             elif opc == store_trigger_param_1:
                 self._set(args[0], params[0], locals_map)
+            elif opc == store_trigger_param_2:
+                self._set(args[0], params[1], locals_map)
             elif opc == store_current_scene:
                 self._set(args[0], self.scene, locals_map)
             elif opc == set_fixed_point_multiplier:
@@ -249,6 +268,14 @@ class WarbandMiniVM:
                 self._set(args[0], self._get(args[0], locals_map) - self._get(args[1], locals_map), locals_map)
             elif opc == val_abs:
                 self._set(args[0], abs(self._get(args[0], locals_map)), locals_map)
+            elif opc == val_lshift:
+                self._set(args[0], self._get(args[0], locals_map) << self._get(args[1], locals_map), locals_map)
+            elif opc == val_or:
+                self._set(args[0], self._get(args[0], locals_map) | self._get(args[1], locals_map), locals_map)
+            elif opc == val_and:
+                self._set(args[0], self._get(args[0], locals_map) & self._get(args[1], locals_map), locals_map)
+            elif opc == store_and:
+                self._set(args[0], self._get(args[1], locals_map) & self._get(args[2], locals_map), locals_map)
             elif opc == store_random_in_range:
                 lo = self._get(args[1], locals_map)
                 hi = self._get(args[2], locals_map)
@@ -318,6 +345,12 @@ class WarbandMiniVM:
     def call(self, script_name, *params):
         ops = self.scripts[script_name]
         self.exec_block(ops, {}, params)
+
+    def fire_trigger(self, trigger_tuple, *params):
+        _ti, _delay, _rearm, conds, conseqs = trigger_tuple
+        locs = {}
+        if self.exec_block(conds, locs, params):
+            self.exec_block(conseqs, locs, params)
 
 
 def _get_yalen_scripts():
@@ -486,36 +519,57 @@ def test_vm_behavioral_bridge_wp23_24_soft_nudge_bounded():
     assert nz == 11396, f"Bridge nudge altered Z: {nz}"
 
 
-def test_vm_behavioral_belfry_auto_stand_ground_isolated_from_player_override():
+def test_vm_behavioral_belfry_cross_class_isolation_via_real_order_trigger():
     vm = WarbandMiniVM(_get_yalen_scripts())
-    # Player is on attacker team (team 1), soldier #1 is infantry (cls=0), soldier #2 is archer (cls=1)
+    # Execute REAL common_yalen_town15_siege_reset & common_yalen_town15_siege_player_order from module_mission_templates
+    vm.fire_trigger(mmt.common_yalen_town15_siege_reset)
+
+    # Player (ag 0) is attacker (team 1); soldier #1 = Infantry (cls=0), soldier #2 = Archers (cls=1)
     vm.add_agent(0, team=1, xyz_cm=(12097, 32770, 9600), cls=0)
     vm.add_agent(1, team=1, xyz_cm=(12097, 32770, 9600), cls=0)
     vm.add_agent(2, team=1, xyz_cm=(12097, 32770, 9600), cls=1)
     vm.call("yalen_town15_attacker_spawn_init", 1)
     vm.call("yalen_town15_attacker_spawn_init", 2)
 
-    # 1. Simulate Belfry push guard issuing periodic mordr_stand_ground to ALL attacker classes at t=10s
-    #    (NO ti_on_order_issued fired because it's a scripted template order!)
+    # 1. Belfry push guard periodically sets BOTH Infantry & Archers to mordr_stand_ground.
+    #    Even if a non-player issuer (e.g. agent -1 or AI lord 99) ever triggered ti_on_order_issued,
+    #    issuer_ag != player_ag must ignore it completely!
     vm.team_orders[(1, 0)] = mordr_stand_ground
     vm.team_orders[(1, 1)] = mordr_stand_ground
+    vm.listening_classes = {(1, 0), (1, 1)}
+    vm.fire_trigger(mmt.common_yalen_town15_siege_player_order, mordr_stand_ground, 99)
     vm.call("yalen_town15_attacker_route_tick")
-    assert vm.globals["$g_yalen_player_cmd_override"] == 0
+    assert vm.globals["$g_yalen_player_cmd_override_mask"] == 0
     assert vm.agents[1]["slots"][slot_agent_is_in_scripted_mode] == 1
     assert vm.agents[2]["slots"][slot_agent_is_in_scripted_mode] == 1
 
-    # 2. Now simulate HUMAN PLAYER explicitly ordering Infantry (cls=0) to Hold via ti_on_order_issued
+    # 2. Exact cross-class counterexample: Archers REMAIN on Belfry auto mordr_stand_ground!
+    #    Human player selects ONLY Infantry (cls=0 listening) and issues mordr_hold.
     vm.team_orders[(1, 0)] = mordr_hold
-    vm.team_orders[(1, 1)] = mordr_charge
-    vm.globals["$g_yalen_player_cmd_override"] = 1
+    # Note: vm.team_orders[(1, 1)] is STILL mordr_stand_ground from Belfry!
+    vm.listening_classes = {(1, 0)}
+    vm.fire_trigger(mmt.common_yalen_town15_siege_player_order, mordr_hold, 0)
     vm.call("yalen_town15_attacker_route_tick")
-    assert vm.agents[1]["slots"][slot_agent_is_in_scripted_mode] == 0  # Infantry yielded to player!
+    assert vm.globals["$g_yalen_player_cmd_override_mask"] == 0b001
+    assert vm.agents[1]["slots"][slot_agent_is_in_scripted_mode] == 0  # Infantry yielded to player Hold!
+    assert vm.agents[2]["slots"][slot_agent_is_in_scripted_mode] == 1  # Archers NOT leaked despite Belfry Stand Ground!
+
+    # 3. Reverse cross-class counterexample: Player selects ONLY Archers (cls=1) and issues mordr_charge.
+    #    Infantry MUST stay on player Hold (bit 0 preserved)!
+    vm.team_orders[(1, 1)] = mordr_charge
+    vm.listening_classes = {(1, 1)}
+    vm.fire_trigger(mmt.common_yalen_town15_siege_player_order, mordr_charge, 0)
+    vm.call("yalen_town15_attacker_route_tick")
+    assert vm.globals["$g_yalen_player_cmd_override_mask"] == 0b001
+    assert vm.agents[1]["slots"][slot_agent_is_in_scripted_mode] == 0  # Infantry Hold preserved!
     assert vm.agents[2]["slots"][slot_agent_is_in_scripted_mode] == 1  # Archers still on 3-branch route!
 
-    # 3. Player issues Charge -> $g_yalen_player_cmd_override resets to 0 -> Infantry resumes 3-branch route!
+    # 4. Player selects Infantry (cls=0) and issues mordr_charge -> bit 0 cleared -> Infantry resumes 3-branch route!
     vm.team_orders[(1, 0)] = mordr_charge
-    vm.globals["$g_yalen_player_cmd_override"] = 0
+    vm.listening_classes = {(1, 0)}
+    vm.fire_trigger(mmt.common_yalen_town15_siege_player_order, mordr_charge, 0)
     vm.call("yalen_town15_attacker_route_tick")
+    assert vm.globals["$g_yalen_player_cmd_override_mask"] == 0
     assert vm.agents[1]["slots"][slot_agent_is_in_scripted_mode] == 1
 
 
