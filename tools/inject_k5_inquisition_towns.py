@@ -632,35 +632,37 @@ def deploy_yalen_town15_and_cb20(prop_map, props_lower):
         (47,  80.53, 294.02, 130.85, foundry_ctr),     # Ring WNW Summit (ang +158 deg, +35m drop)
     ]
 
-    # Unified Bottom-Up Attacker Staging inside the Smelting & Blacksmith Foundry (Z=93.0..96.8m)
-    # All 16 points verified on connected AI-mesh with 4.5m..21.2m clearance from anvils/furnaces/wheels
+    # Unified Common Attacker Spawn Corridor (node 423 -> 421 -> 420 -> 170, Z=95.99..96.06m)
+    # Verified against yalen_attack_route_topology_corrected_v2.json so all 3 branches (R1/R2A/R2B)
+    # depart from the single 00:58 dungeon-door approach toward node 30 (164.61, 306.44, 95.92)
+    split_r1_r2 = (164.61, 306.44)
     attacker_eps = [
-        (16, 183.77, 244.85,  96.12, (157.7, 222.2)),  # Attacker Player Staging (Foundry Center)
-        (17, 179.63, 243.59,  96.20, (157.7, 222.2)),  # Foundry Central Anvil Yard 1
-        (18, 173.91, 239.61,  96.50, (157.7, 222.2)),  # Foundry Central Anvil Yard 2
-        (19, 171.38, 236.03,  96.28, (157.7, 222.2)),  # Foundry South-Center
-        (20, 194.60, 271.12,  93.64, (176.1, 288.6)),  # Foundry East Furnace Row 1
-        (21, 160.74, 234.84,  96.16, (157.7, 222.2)),  # Foundry West-South Approach
-        (22, 197.84, 275.11,  94.06, (176.1, 288.6)),  # Foundry East Furnace Row 2
-        (23, 163.77, 229.06,  96.52, (157.7, 222.2)),  # Foundry South Approach 1
-        (24, 195.08, 286.03,  93.20, (151.7, 318.7)),  # Foundry NE Smelter Basin
-        (25, 166.33, 222.34,  96.18, (157.7, 222.2)),  # Foundry South Approach 2
-        (26, 154.25, 225.90,  96.29, (157.7, 213.2)),  # Foundry SW Dwarf-Tower Base 1
-        (27, 164.66, 292.67,  93.07, (151.7, 318.7)),  # Foundry North Yard 1
-        (28, 157.70, 222.15,  96.75, (157.7, 213.2)),  # Foundry SW Dwarf-Tower Base 2
-        (29, 191.54, 294.38,  93.55, (151.7, 318.7)),  # Foundry NE Approach
-        (30, 177.63, 298.51,  96.28, (151.7, 318.7)),  # Foundry North Yard 2
-        (31, 187.96, 297.41,  93.02, (151.7, 318.7)),  # Foundry North Yard 3
+        (16, 120.97, 327.70, 96.00, split_r1_r2),  # Attacker Player Staging (node 423, door #64)
+        (17, 123.77, 326.33, 96.01, split_r1_r2),  # Spawn Corridor 1 (423->421)
+        (18, 126.57, 324.95, 96.03, split_r1_r2),  # Spawn Corridor 2 (node 421)
+        (19, 130.21, 321.93, 96.05, split_r1_r2),  # Spawn Corridor 3 (421->420)
+        (20, 133.84, 318.90, 96.06, split_r1_r2),  # Spawn Corridor 4 (node 420)
+        (21, 136.65, 318.20, 96.02, split_r1_r2),  # Spawn Corridor 5 (420->170)
+        (22, 139.45, 317.51, 95.99, split_r1_r2),  # Spawn Corridor 6 (node 170)
+        (23, 122.10, 327.05, 96.00, split_r1_r2),  # Spawn Corridor 7
+        (24, 125.15, 325.60, 96.02, split_r1_r2),  # Spawn Corridor 8
+        (25, 128.40, 323.40, 96.04, split_r1_r2),  # Spawn Corridor 9
+        (26, 132.00, 320.40, 96.05, split_r1_r2),  # Spawn Corridor 10
+        (27, 135.25, 318.55, 96.04, split_r1_r2),  # Spawn Corridor 11
+        (28, 138.05, 317.85, 96.00, split_r1_r2),  # Spawn Corridor 12
+        (29, 124.20, 326.10, 96.02, split_r1_r2),  # Spawn Corridor 13
+        (30, 129.30, 322.65, 96.04, split_r1_r2),  # Spawn Corridor 14
+        (31, 134.55, 318.72, 96.05, split_r1_r2),  # Spawn Corridor 15
     ]
 
-    # 3A. Campaign Siege: scn_town_15_walls.sco (EP 0..3 = Attackers unified in Smelting Foundry)
+    # 3A. Campaign Siege: scn_town_15_walls.sco (EP 0..3 = Attackers in node 423..170 common spawn corridor)
     archive_once("scn_town_15_walls.sco")
     walls_objs = [list(o) for o in base_objs]
     walls_eps = [
-        (0, 183.77, 244.85,  96.12, (157.7, 222.2)),
-        (1, 173.91, 239.61,  96.50, (157.7, 222.2)),
-        (2, 160.74, 234.84,  96.16, (157.7, 222.2)),
-        (3, 177.63, 298.51,  96.28, (151.7, 318.7)),
+        (0, 120.97, 327.70, 96.00, split_r1_r2),
+        (1, 126.57, 324.95, 96.03, split_r1_r2),
+        (2, 133.84, 318.90, 96.06, split_r1_r2),
+        (3, 139.45, 317.51, 95.99, split_r1_r2),
     ] + defense_eps + attacker_eps
     for eid, x, y, z, fxy in walls_eps:
         walls_objs.append(make_ep_obj(eid, x, y, z, face_xy=fxy))

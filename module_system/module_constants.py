@@ -1973,6 +1973,19 @@ TULGA_ENABLE_PROBE_HOTKEY             = 0  # 0=require $cheat_mode==1 for F8 cea
 SLOT_TULGA_NODE_THREAT_BASE           = 880  # trp_temp_array_a 880..893 (0..5=EP10..15, 6..13=EP40..47)
 SLOT_TULGA_NODE_THREAT_AGENT_BASE     = 894  # trp_temp_array_a 894..935: Top-3 closest threatening attacker agents per node (stride=3)
 SLOT_TULGA_REINF_OCC_WALL_BASE        = 936  # trp_temp_array_a 936..960: P2.2.2 wall occupancy snapshot (5x5)
+
+# --- Yalen / Isengard Underground (scn_town_15_walls & scn_qb_yalen_orctown_siege) 3-Branch Attacker Routing ---
+# Dedicated partition: AGENT_SLOT_PARTITIONS["yalen_siege_pathfinding"] = (109, 114)
+slot_agent_yalen_wp_idx       = 109  # 0=uninitialized, 1..24=verified 3D AI-Mesh waypoint, -1=free combat past bridge
+slot_agent_yalen_branch       = 110  # 0=unassigned, 1=R1 Outer Waterwheel, 2=R2A Forge Rear Door, 3=R2B Right Tower
+slot_agent_yalen_stall_ticks  = 111  # Consecutive 1s non-combat ticks with <0.65m 3D movement
+slot_agent_yalen_last_x_cm    = 112  # Last X position in cm for 3D stall detection
+slot_agent_yalen_last_y_cm    = 113  # Last Y position in cm for 3D stall detection
+slot_agent_yalen_last_z_cm    = 114  # Last Z position in cm for 3D stall detection
+YALEN_BRANCH_R1_WATERWHEEL    = 1    # 40%: node 30 -> outer waterwheel (Z=121.9m peak) -> EP11 (node 245)
+YALEN_BRANCH_R2A_FORGE_REAR   = 2    # 35%: node 30 -> Orc Gate (42) -> Red Forge (68/72) -> Rear Door (444) -> 334 -> EP11
+YALEN_BRANCH_R2B_RIGHT_TOWER  = 3    # 25%: node 30 -> Orc Gate (42) -> Red Forge (68/72) -> Right Tower (87) -> 334 -> EP11
+YALEN_RELOCATE_ATTACKERS_TO_SPAWN_CORRIDOR = 1  # 1=relocate attackers spawned on legacy Foundry EPs to node 423..170 corridor
 SLOT_TULGA_REINF_OCC_CY_BASE          = 961  # trp_temp_array_a 961..1032: P2.2.2 courtyard occupancy snapshot (6x12)
 SLOT_TULGA_REINF_OCC_BRIDGE_BASE      = 1033 # trp_temp_array_a 1033..1048: P2.2.2 bridgehead occupancy snapshot (16)
 SLOT_TULGA_REINF_OCC_END              = 1049 # exclusive end of P2.2.2 occupancy snapshot

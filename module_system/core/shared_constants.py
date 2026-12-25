@@ -15,11 +15,13 @@ AGENT_SLOT_PARTITIONS = {
     "custom_battle_squad_kill_wound":  (81, 88),
     "occult_tactics_v6":               (89, 99),
     "tulga_siege_pathfinding":         (100, 108),
+    "yalen_siege_pathfinding":         (109, 114),
 }
 
 # Functional prefix -> required partition ownership (enforced by core/validation.py Layer 3)
 AGENT_SLOT_PREFIX_OWNERSHIP = {
     "slot_agent_tulga_": "tulga_siege_pathfinding",
+    "slot_agent_yalen_": "yalen_siege_pathfinding",
     "slot_agent_gelin_": "formations_v5_and_gatling",
     "slot_agent_tear_gas_": "formations_v5_and_gatling",
     "slot_agent_vas_": "formations_v5_and_gatling",

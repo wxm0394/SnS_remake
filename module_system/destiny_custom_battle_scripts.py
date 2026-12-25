@@ -1773,6 +1773,512 @@ DESTINY_CUSTOM_BATTLE_SCRIPTS = [
     (try_end),
    ]),
 
+  # =========================================================================
+  # K5 Yalen / Isengard Underground (scn_town_15_walls & scn_qb_yalen_orctown_siege)
+  # 3-Branch Attacker Route Controller (R1 Outer Waterwheel / R2A Forge Rear / R2B Right Tower)
+  # All 24 waypoints verified verbatim against AI-Mesh vertices in yalen_attack_route_topology_corrected_v2.json
+  # =========================================================================
+
+  # script_yalen_town15_get_waypoint_pos
+  # Input: param1 = wp_idx (1..24)
+  # Output: pos1 = exact 3D AI-Mesh waypoint in cm (requires fixed_point_multiplier=100), reg0 = arrival_radius_cm
+  ("yalen_town15_get_waypoint_pos",
+   [(store_script_param, ":wp_idx", 1),
+    (set_fixed_point_multiplier, 100),
+    (init_position, pos1),
+    (assign, ":wx", 21543),
+    (assign, ":wy", 18418),
+    (assign, ":wz", 11462),
+    (assign, reg0, 450),
+    (try_begin),
+      # Common spawn corridor: node 423 -> node 170 -> node 30 (First Split)
+      (eq, ":wp_idx", 1),
+      (assign, ":wx", 13945), (assign, ":wy", 31751), (assign, ":wz", 9599),  # node 170
+    (else_try),
+      (eq, ":wp_idx", 2),
+      (assign, ":wx", 16461), (assign, ":wy", 30644), (assign, ":wz", 9592),  # node 30 (R1/R2 first split)
+    (else_try),
+      # Branch R1: Outer Waterwheel (node 30 -> 26 -> 20 -> 218 -> 222 -> 225 -> 231 -> 237 -> 245)
+      (eq, ":wp_idx", 3),
+      (assign, ":wx", 15003), (assign, ":wy", 31564), (assign, ":wz", 10474), # node 26 (lower waterwheel ramp)
+    (else_try),
+      (eq, ":wp_idx", 4),
+      (assign, ":wx", 12931), (assign, ":wy", 32912), (assign, ":wz", 11177), # node 20 (waterwheel hairpin)
+    (else_try),
+      (eq, ":wp_idx", 5),
+      (assign, ":wx", 13562), (assign, ":wy", 31732), (assign, ":wz", 11577), # node 218 (upper outer walkway)
+    (else_try),
+      (eq, ":wp_idx", 6),
+      (assign, ":wx", 14980), (assign, ":wy", 30706), (assign, ":wz", 11945), # node 222 (upper north bridge hub)
+    (else_try),
+      (eq, ":wp_idx", 7),
+      (assign, ":wx", 15919), (assign, ":wy", 29487), (assign, ":wz", 12188), # node 225 (outer summit Z=121.9m)
+    (else_try),
+      (eq, ":wp_idx", 8),
+      (assign, ":wx", 17900), (assign, ":wy", 27912), (assign, ":wz", 11823), # node 231 (NE ring descent)
+    (else_try),
+      (eq, ":wp_idx", 9),
+      (assign, ":wx", 20233), (assign, ":wy", 26127), (assign, ":wz", 11515), # node 237 (east outer approach -> WP22)
+    (else_try),
+      # Branch R2 Common Trunk: Orc Gate -> Smelter Curve -> Red Forge -> A/B Split
+      (eq, ":wp_idx", 10),
+      (assign, ":wx", 18522), (assign, ":wy", 29846), (assign, ":wz", 9155),  # node 42 (Orc Gate)
+    (else_try),
+      (eq, ":wp_idx", 11),
+      (assign, ":wx", 19564), (assign, ":wy", 28031), (assign, ":wz", 9328),  # node 52 (east smelter curve)
+    (else_try),
+      (eq, ":wp_idx", 12),
+      (assign, ":wx", 17929), (assign, ":wy", 25829), (assign, ":wz", 9649),  # node 68 (Red Forge floor)
+    (else_try),
+      (eq, ":wp_idx", 13),
+      (assign, ":wx", 17766), (assign, ":wy", 24681), (assign, ":wz", 9606),  # node 72 (R2A/R2B second split)
+    (else_try),
+      # Branch R2A: Forge Rear Door (node 72 -> 444 -> 334)
+      (eq, ":wp_idx", 14),
+      (assign, ":wx", 17138), (assign, ":wy", 23603), (assign, ":wz", 9618),  # node 444 (forge rear door -> WP17)
+    (else_try),
+      # Branch R2B: Right Tower (node 72 -> 80 -> 87 -> 334)
+      (eq, ":wp_idx", 15),
+      (assign, ":wx", 15425), (assign, ":wy", 22590), (assign, ":wz", 9619),  # node 80 (right tower approach)
+    (else_try),
+      (eq, ":wp_idx", 16),
+      (assign, ":wx", 14378), (assign, ":wy", 22784), (assign, ":wz", 9593),  # node 87 (right tower gatehouse -> WP17)
+    (else_try),
+      # A/B Shared Multi-Level Spiral Stair Ascent (node 334 -> 330 -> 306 -> 280 -> 261 -> 245)
+      (eq, ":wp_idx", 17),
+      (assign, ":wx", 16226), (assign, ":wy", 22303), (assign, ":wz", 9607),  # node 334 (A/B lower stair rejoin)
+      (assign, reg0, 350),
+    (else_try),
+      (eq, ":wp_idx", 18),
+      (assign, ":wx", 16271), (assign, ":wy", 21073), (assign, ":wz", 10512), # node 330 (mid-stair 1st landing)
+      (assign, reg0, 350),
+    (else_try),
+      (eq, ":wp_idx", 19),
+      (assign, ":wx", 15913), (assign, ":wy", 21566), (assign, ":wz", 10720), # node 306 (spiral mid turn)
+      (assign, reg0, 350),
+    (else_try),
+      (eq, ":wp_idx", 20),
+      (assign, ":wx", 15573), (assign, ":wy", 21150), (assign, ":wz", 11337), # node 280 (spiral upper exit)
+      (assign, reg0, 350),
+    (else_try),
+      (eq, ":wp_idx", 21),
+      (assign, ":wx", 18625), (assign, ":wy", 23343), (assign, ":wz", 11303), # node 261 (upper open flat)
+    (else_try),
+      # Three-Way Topological Merge & Final Bridge Approach (node 245 -> 378 -> 382 -> free combat at 385)
+      (eq, ":wp_idx", 22),
+      (assign, ":wx", 20380), (assign, ":wy", 23914), (assign, ":wz", 11460), # node 245 / EP11 (3-way merge)
+    (else_try),
+      (eq, ":wp_idx", 23),
+      (assign, ":wx", 19496), (assign, ":wy", 20381), (assign, ":wz", 11396), # node 378 (upper bridge entry)
+    (else_try),
+      (eq, ":wp_idx", 24),
+      (assign, ":wx", 21091), (assign, ":wy", 19200), (assign, ":wz", 11346), # node 382 (far-side bridge rally -> free)
+      (assign, reg0, 550),
+    (try_end),
+    (position_set_x, pos1, ":wx"),
+    (position_set_y, pos1, ":wy"),
+    (position_set_z, pos1, ":wz"),
+   ]),
+
+  # script_yalen_town15_next_waypoint
+  # Input: param1 = cur_wp (1..24), param2 = branch (1=R1, 2=R2A, 3=R2B)
+  # Output: reg0 = next_wp (1..24, or -1 for free combat)
+  ("yalen_town15_next_waypoint",
+   [(store_script_param, ":cur_wp", 1),
+    (store_script_param, ":y_branch", 2),
+    (assign, reg0, -1),
+    (try_begin),
+      (eq, ":cur_wp", 1),
+      (assign, reg0, 2),
+    (else_try),
+      (eq, ":cur_wp", 2),
+      (try_begin),
+        (eq, ":y_branch", YALEN_BRANCH_R1_WATERWHEEL),
+        (assign, reg0, 3),
+      (else_try),
+        (assign, reg0, 10),
+      (try_end),
+    (else_try),
+      (is_between, ":cur_wp", 3, 9),
+      (store_add, reg0, ":cur_wp", 1),
+    (else_try),
+      (eq, ":cur_wp", 9),
+      (assign, reg0, 22),  # R1 merges at EP11 / node 245
+    (else_try),
+      (is_between, ":cur_wp", 10, 13),
+      (store_add, reg0, ":cur_wp", 1),
+    (else_try),
+      (eq, ":cur_wp", 13),
+      (try_begin),
+        (eq, ":y_branch", YALEN_BRANCH_R2B_RIGHT_TOWER),
+        (assign, reg0, 15),
+      (else_try),
+        (assign, reg0, 14),
+      (try_end),
+    (else_try),
+      (eq, ":cur_wp", 14),
+      (assign, reg0, 17),  # R2A rejoins at node 334
+    (else_try),
+      (eq, ":cur_wp", 15),
+      (assign, reg0, 16),
+    (else_try),
+      (eq, ":cur_wp", 16),
+      (assign, reg0, 17),  # R2B rejoins at node 334
+    (else_try),
+      (is_between, ":cur_wp", 17, 24),
+      (store_add, reg0, ":cur_wp", 1),
+    (else_try),
+      (assign, reg0, -1),  # WP 24 -> free combat into final gate (node 385)
+    (try_end),
+   ]),
+
+  # script_yalen_town15_attacker_spawn_init
+  # Idempotently initializes one Yalen siege attacker (both campaign & custom battle):
+  # relocates legacy-Foundry spawns to the verified node 423..170 common spawn corridor,
+  # assigns 40% R1 / 35% R2A / 25% R2B round-robin branch, and starts WP 1 (node 170).
+  ("yalen_town15_attacker_spawn_init",
+   [(store_script_param, ":ag", 1),
+    (store_current_scene, ":cur_scn"),
+    (try_begin),
+      (this_or_next|eq, ":cur_scn", "scn_qb_yalen_orctown_siege"),
+      (eq, ":cur_scn", "scn_town_15_walls"),
+      (ge, ":ag", 0),
+      (agent_is_alive, ":ag"),
+      (agent_is_human, ":ag"),
+      (agent_slot_eq, ":ag", slot_agent_yalen_wp_idx, 0),
+      (assign, ":atk_team", "$attacker_team"),
+      (try_begin),
+        (lt, ":atk_team", 0),
+        (assign, ":atk_team", 1),
+      (try_end),
+      (agent_get_team, ":tm", ":ag"),
+      (this_or_next|eq, ":tm", ":atk_team"),
+      (eq, ":tm", "$attacker_team_2"),
+      (set_fixed_point_multiplier, 100),
+
+      # Relocate attacker spawned on legacy Foundry EPs (>22m from node 423) to common spawn corridor
+      (try_begin),
+        (eq, YALEN_RELOCATE_ATTACKERS_TO_SPAWN_CORRIDOR, 1),
+        (init_position, pos1),
+        (position_set_x, pos1, 12097),
+        (position_set_y, pos1, 32770),
+        (position_set_z, pos1, 9600),
+        (agent_get_position, pos2, ":ag"),
+        (get_distance_between_positions, ":d_spawn", pos2, pos1),
+        (gt, ":d_spawn", 2200),
+        (store_mod, ":slot_i", "$g_yalen_branch_cursor", 4),
+        (assign, ":sx", 12097), (assign, ":sy", 32770), (assign, ":sz", 9600),
+        (try_begin),
+          (eq, ":slot_i", 1),
+          (assign, ":sx", 12657), (assign, ":sy", 32495), (assign, ":sz", 9603),
+        (else_try),
+          (eq, ":slot_i", 2),
+          (assign, ":sx", 13384), (assign, ":sy", 31890), (assign, ":sz", 9606),
+        (else_try),
+          (eq, ":slot_i", 3),
+          (assign, ":sx", 13945), (assign, ":sy", 31751), (assign, ":sz", 9599),
+        (try_end),
+        (store_random_in_range, ":jx", -75, 76),
+        (store_random_in_range, ":jy", -75, 76),
+        (val_add, ":sx", ":jx"),
+        (val_add, ":sy", ":jy"),
+        (init_position, pos3),
+        (position_set_x, pos3, ":sx"),
+        (position_set_y, pos3, ":sy"),
+        (position_set_z, pos3, ":sz"),
+        (agent_set_position, ":ag", pos3),
+      (try_end),
+
+      # Skip AI waypoint assignment for human player agent
+      (get_player_agent_no, ":player_ag"),
+      (neq, ":ag", ":player_ag"),
+
+      # Interleaved 20-slot 8:7:5 schedule (40% R1, 35% R2A, 25% R2B) so every wave/prefix
+      # stays within +/-1 of target ratio (first 3 units = 1 R1, 1 R2A, 1 R2B; no first-wave skew).
+      # R1  (8): {0, 3, 5, 8, 11, 13, 16, 18}
+      # R2A (7): {1, 4, 7, 9, 12, 15, 17}
+      # R2B (5): {2, 6, 10, 14, 19}
+      (store_mod, ":b_slot", "$g_yalen_branch_cursor", 20),
+      (val_add, "$g_yalen_branch_cursor", 1),
+      (try_begin),
+        (this_or_next|eq, ":b_slot", 2),
+        (this_or_next|eq, ":b_slot", 6),
+        (this_or_next|eq, ":b_slot", 10),
+        (this_or_next|eq, ":b_slot", 14),
+        (eq, ":b_slot", 19),
+        (assign, ":y_branch", YALEN_BRANCH_R2B_RIGHT_TOWER),
+      (else_try),
+        (this_or_next|eq, ":b_slot", 1),
+        (this_or_next|eq, ":b_slot", 4),
+        (this_or_next|eq, ":b_slot", 7),
+        (this_or_next|eq, ":b_slot", 9),
+        (this_or_next|eq, ":b_slot", 12),
+        (this_or_next|eq, ":b_slot", 15),
+        (eq, ":b_slot", 17),
+        (assign, ":y_branch", YALEN_BRANCH_R2A_FORGE_REAR),
+      (else_try),
+        (assign, ":y_branch", YALEN_BRANCH_R1_WATERWHEEL),
+      (try_end),
+
+      (agent_set_slot, ":ag", slot_agent_yalen_branch, ":y_branch"),
+      (agent_set_slot, ":ag", slot_agent_yalen_wp_idx, 1),
+      (agent_set_slot, ":ag", slot_agent_yalen_stall_ticks, 0),
+      (agent_get_position, pos2, ":ag"),
+      (position_get_x, ":lx", pos2),
+      (position_get_y, ":ly", pos2),
+      (position_get_z, ":lz", pos2),
+      (agent_set_slot, ":ag", slot_agent_yalen_last_x_cm, ":lx"),
+      (agent_set_slot, ":ag", slot_agent_yalen_last_y_cm, ":ly"),
+      (agent_set_slot, ":ag", slot_agent_yalen_last_z_cm, ":lz"),
+
+      (call_script, "script_yalen_town15_get_waypoint_pos", 1),
+      (agent_set_scripted_destination, ":ag", pos1, 0),
+      (agent_set_slot, ":ag", slot_agent_is_in_scripted_mode, 1),
+    (try_end),
+   ]),
+
+  # script_yalen_town15_initial_deploy
+  # Runs once at 0.35s after mission start to initialize all pre-spawned attackers.
+  ("yalen_town15_initial_deploy",
+   [(store_current_scene, ":cur_scn"),
+    (try_begin),
+      (this_or_next|eq, ":cur_scn", "scn_qb_yalen_orctown_siege"),
+      (eq, ":cur_scn", "scn_town_15_walls"),
+      (try_for_agents, ":ag"),
+        (agent_is_alive, ":ag"),
+        (agent_is_human, ":ag"),
+        (call_script, "script_yalen_town15_attacker_spawn_init", ":ag"),
+      (try_end),
+    (try_end),
+   ]),
+
+  # script_yalen_town15_attacker_route_tick
+  # 1.0s tick advancing Yalen siege attackers along the verified 3-branch 3D AI-Mesh DAG
+  # (R1 Outer Waterwheel 40%, R2A Forge Rear 35%, R2B Right Tower 25%), with local combat
+  # yielding (6.5m 2D, |dz|<=2.5m), player command respect, and 3D anti-stall recovery.
+  ("yalen_town15_attacker_route_tick",
+   [(store_current_scene, ":cur_scn"),
+    (try_begin),
+      (this_or_next|eq, ":cur_scn", "scn_qb_yalen_orctown_siege"),
+      (eq, ":cur_scn", "scn_town_15_walls"),
+      (set_fixed_point_multiplier, 100),
+      (assign, ":atk_team", "$attacker_team"),
+      (try_begin),
+        (lt, ":atk_team", 0),
+        (assign, ":atk_team", 1),
+      (try_end),
+      (get_player_agent_no, ":player_ag"),
+      (assign, ":player_is_atk", 0),
+      (try_begin),
+        (ge, ":player_ag", 0),
+        (agent_is_alive, ":player_ag"),
+        (agent_get_team, ":p_tm", ":player_ag"),
+        (this_or_next|eq, ":p_tm", ":atk_team"),
+        (eq, ":p_tm", "$attacker_team_2"),
+        (assign, ":player_is_atk", 1),
+      (try_end),
+
+      (try_for_agents, ":ag"),
+        (agent_is_alive, ":ag"),
+        (agent_is_human, ":ag"),
+        (neq, ":ag", ":player_ag"),
+        (agent_get_team, ":tm", ":ag"),
+        (this_or_next|eq, ":tm", ":atk_team"),
+        (eq, ":tm", "$attacker_team_2"),
+
+        # Late-spawn reinforcement safety init
+        (agent_get_slot, ":wp_idx", ":ag", slot_agent_yalen_wp_idx),
+        (try_begin),
+          (eq, ":wp_idx", 0),
+          (call_script, "script_yalen_town15_attacker_spawn_init", ":ag"),
+          (agent_get_slot, ":wp_idx", ":ag", slot_agent_yalen_wp_idx),
+        (try_end),
+
+        # Only guide attackers actively on WP 1..24 (-1 = free combat past bridge rally)
+        (is_between, ":wp_idx", 1, 25),
+
+        # Respect explicit player tactical override PER DIVISION via 9-bit bitmask
+        # $g_yalen_player_cmd_override_mask (updated only by human player ti_on_order_issued
+        # for classes where class_is_listening_order is true), completely isolating both
+        # scripted template orders (e.g. Belfry periodic mordr_stand_ground) and cross-class leakage.
+        (assign, ":player_override", 0),
+        (try_begin),
+          (eq, ":player_is_atk", 1),
+          (gt, "$g_yalen_player_cmd_override_mask", 0),
+          (agent_get_class, ":cls", ":ag"),
+          (is_between, ":cls", 0, 9),
+          (assign, ":cls_bit", 1),
+          (val_lshift, ":cls_bit", ":cls"),
+          (store_and, ":cls_ovr", "$g_yalen_player_cmd_override_mask", ":cls_bit"),
+          (gt, ":cls_ovr", 0),
+          (team_get_movement_order, ":mord", ":tm", ":cls"),
+          (this_or_next|eq, ":mord", mordr_hold),
+          (this_or_next|eq, ":mord", mordr_follow),
+          (this_or_next|eq, ":mord", mordr_stand_ground),
+          (eq, ":mord", mordr_retreat),
+          (assign, ":player_override", 1),
+        (try_end),
+
+        (try_begin),
+          (eq, ":player_override", 1),
+          (try_begin),
+            (agent_slot_eq, ":ag", slot_agent_is_in_scripted_mode, 1),
+            (agent_clear_scripted_mode, ":ag"),
+            (agent_set_slot, ":ag", slot_agent_is_in_scripted_mode, 0),
+          (try_end),
+        (else_try),
+          (agent_get_position, pos2, ":ag"),
+          (position_get_x, ":ax", pos2),
+          (position_get_y, ":ay", pos2),
+          (position_get_z, ":az", pos2),
+
+          # Local combat yielding: if a live defender is within 6.5m 2D and |dz| <= 2.5m, fight naturally
+          (assign, ":near_def", 0),
+          (try_for_agents, ":df"),
+            (eq, ":near_def", 0),
+            (agent_is_alive, ":df"),
+            (agent_is_human, ":df"),
+            (agent_get_team, ":dtm", ":df"),
+            (ge, ":dtm", 0),
+            (neq, ":dtm", ":atk_team"),
+            (neq, ":dtm", "$attacker_team_2"),
+            (agent_get_position, pos3, ":df"),
+            (position_get_z, ":dz_val", pos3),
+            (val_sub, ":dz_val", ":az"),
+            (val_abs, ":dz_val"),
+            (le, ":dz_val", 250),
+            (get_distance_between_positions, ":d_def", pos2, pos3),
+            (le, ":d_def", 650),
+            (assign, ":near_def", 1),
+          (try_end),
+
+          (try_begin),
+            (eq, ":near_def", 1),
+            (agent_set_slot, ":ag", slot_agent_yalen_stall_ticks, 0),
+            (try_begin),
+              (agent_slot_eq, ":ag", slot_agent_is_in_scripted_mode, 1),
+              (agent_clear_scripted_mode, ":ag"),
+              (agent_set_slot, ":ag", slot_agent_is_in_scripted_mode, 0),
+            (try_end),
+          (else_try),
+            # Evaluate 3D arrival at current waypoint (2D distance <= radius AND |dz| <= 300cm)
+            (call_script, "script_yalen_town15_get_waypoint_pos", ":wp_idx"),
+            (assign, ":arr_r", reg0),
+            (position_get_z, ":wz", pos1),
+            (store_sub, ":wp_dz", ":az", ":wz"),
+            (val_abs, ":wp_dz"),
+            (get_distance_between_positions, ":d_wp", pos2, pos1),
+
+            # 3D stall detection
+            (agent_get_slot, ":lx", ":ag", slot_agent_yalen_last_x_cm),
+            (agent_get_slot, ":ly", ":ag", slot_agent_yalen_last_y_cm),
+            (agent_get_slot, ":lz", ":ag", slot_agent_yalen_last_z_cm),
+            (store_sub, ":mdx", ":ax", ":lx"), (val_abs, ":mdx"),
+            (store_sub, ":mdy", ":ay", ":ly"), (val_abs, ":mdy"),
+            (store_sub, ":mdz", ":az", ":lz"), (val_abs, ":mdz"),
+            (store_add, ":m_tot", ":mdx", ":mdy"),
+            (val_add, ":m_tot", ":mdz"),
+            (agent_set_slot, ":ag", slot_agent_yalen_last_x_cm, ":ax"),
+            (agent_set_slot, ":ag", slot_agent_yalen_last_y_cm, ":ay"),
+            (agent_set_slot, ":ag", slot_agent_yalen_last_z_cm, ":az"),
+            (agent_get_slot, ":stalls", ":ag", slot_agent_yalen_stall_ticks),
+            (try_begin),
+              (lt, ":m_tot", 65),
+              (val_add, ":stalls", 1),
+            (else_try),
+              (assign, ":stalls", 0),
+            (try_end),
+            (agent_set_slot, ":ag", slot_agent_yalen_stall_ticks, ":stalls"),
+
+            # Two-stage stair-safe stall recovery:
+            # - Normal 3D arrival: |dz| <= 300cm AND d_wp <= arr_r -> advance
+            # - Stage 1 (stalls == 4): soft local unstick (clear + +/-45cm XY jitter on stairs/bridge WP17..20,23..24; +/-100cm elsewhere; same Z), NEVER skip floor
+            # - Stage 2 (stalls >= 8): conditional advance ONLY when already on matching floor
+            #   (spiral stairs WP 17..20 require |dz| <= 250cm; open corridors require |dz| <= 350cm & d_wp <= 1400cm);
+            #   otherwise re-issue jittered current WP and reset stalls=2 so stairs/bridges are never skipped blindly.
+            (assign, ":advance", 0),
+            (assign, ":soft_nudge", 0),
+            (try_begin),
+              (le, ":wp_dz", 300),
+              (le, ":d_wp", ":arr_r"),
+              (assign, ":advance", 1),
+            (else_try),
+              (ge, ":stalls", 8),
+              (try_begin),
+                (is_between, ":wp_idx", 17, 21),
+                # Tight spiral stairs: only advance if already at target landing elevation
+                (try_begin),
+                  (le, ":wp_dz", 250),
+                  (le, ":d_wp", 900),
+                  (assign, ":advance", 1),
+                (else_try),
+                  (assign, ":soft_nudge", 1),
+                  (agent_set_slot, ":ag", slot_agent_yalen_stall_ticks, 2),
+                (try_end),
+              (else_try),
+                # Open corridors / bridge: safe advance if same floor and reasonably close
+                (try_begin),
+                  (le, ":wp_dz", 350),
+                  (le, ":d_wp", 1400),
+                  (assign, ":advance", 1),
+                (else_try),
+                  (assign, ":soft_nudge", 1),
+                  (agent_set_slot, ":ag", slot_agent_yalen_stall_ticks, 2),
+                (try_end),
+              (try_end),
+            (else_try),
+              (eq, ":stalls", 4),
+              (assign, ":soft_nudge", 1),
+            (try_end),
+
+            (try_begin),
+              (eq, ":advance", 1),
+              (agent_get_slot, ":y_branch", ":ag", slot_agent_yalen_branch),
+              (call_script, "script_yalen_town15_next_waypoint", ":wp_idx", ":y_branch"),
+              (assign, ":next_wp", reg0),
+              (agent_set_slot, ":ag", slot_agent_yalen_wp_idx, ":next_wp"),
+              (agent_set_slot, ":ag", slot_agent_yalen_stall_ticks, 0),
+              (try_begin),
+                (eq, ":next_wp", -1),
+                (agent_clear_scripted_mode, ":ag"),
+                (agent_set_slot, ":ag", slot_agent_is_in_scripted_mode, 0),
+              (else_try),
+                (call_script, "script_yalen_town15_get_waypoint_pos", ":next_wp"),
+                (agent_set_scripted_destination, ":ag", pos1, 0),
+                (agent_set_slot, ":ag", slot_agent_is_in_scripted_mode, 1),
+              (try_end),
+            (else_try),
+              (eq, ":soft_nudge", 1),
+              (position_get_x, ":tx", pos1),
+              (position_get_y, ":ty", pos1),
+              (try_begin),
+                (this_or_next|is_between, ":wp_idx", 17, 21),
+                (is_between, ":wp_idx", 23, 25),
+                (store_random_in_range, ":nx", -45, 46),
+                (store_random_in_range, ":ny", -45, 46),
+              (else_try),
+                (store_random_in_range, ":nx", -100, 101),
+                (store_random_in_range, ":ny", -100, 101),
+              (try_end),
+              (val_add, ":tx", ":nx"),
+              (val_add, ":ty", ":ny"),
+              (position_set_x, pos1, ":tx"),
+              (position_set_y, pos1, ":ty"),
+              (agent_clear_scripted_mode, ":ag"),
+              (agent_set_scripted_destination, ":ag", pos1, 0),
+              (agent_set_slot, ":ag", slot_agent_is_in_scripted_mode, 1),
+            (else_try),
+              # Ensure scripted destination stays active (e.g. resuming after local combat yield)
+              (agent_slot_eq, ":ag", slot_agent_is_in_scripted_mode, 0),
+              (agent_set_scripted_destination, ":ag", pos1, 0),
+              (agent_set_slot, ":ag", slot_agent_is_in_scripted_mode, 1),
+            (try_end),
+          (try_end),
+        (try_end),
+      (try_end),
+    (try_end),
+   ]),
+
   ("cb_prepare_selected_battle",
    [
     (assign, "$g_is_quick_battle", 1),
