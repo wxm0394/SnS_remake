@@ -1993,17 +1993,31 @@ DESTINY_CUSTOM_BATTLE_SCRIPTS = [
       (get_player_agent_no, ":player_ag"),
       (neq, ":ag", ":player_ag"),
 
-      # Deterministic 20-slot round-robin: 40% R1 (0..7), 35% R2A (8..14), 25% R2B (15..19)
+      # Interleaved 20-slot 8:7:5 schedule (40% R1, 35% R2A, 25% R2B) so every wave/prefix
+      # stays within +/-1 of target ratio (first 3 units = 1 R1, 1 R2A, 1 R2B; no first-wave skew).
+      # R1  (8): {0, 3, 5, 8, 11, 13, 16, 18}
+      # R2A (7): {1, 4, 7, 9, 12, 15, 17}
+      # R2B (5): {2, 6, 10, 14, 19}
       (store_mod, ":b_slot", "$g_yalen_branch_cursor", 20),
       (val_add, "$g_yalen_branch_cursor", 1),
       (try_begin),
-        (lt, ":b_slot", 8),
-        (assign, ":y_branch", YALEN_BRANCH_R1_WATERWHEEL),
+        (this_or_next|eq, ":b_slot", 2),
+        (this_or_next|eq, ":b_slot", 6),
+        (this_or_next|eq, ":b_slot", 10),
+        (this_or_next|eq, ":b_slot", 14),
+        (eq, ":b_slot", 19),
+        (assign, ":y_branch", YALEN_BRANCH_R2B_RIGHT_TOWER),
       (else_try),
-        (lt, ":b_slot", 15),
+        (this_or_next|eq, ":b_slot", 1),
+        (this_or_next|eq, ":b_slot", 4),
+        (this_or_next|eq, ":b_slot", 7),
+        (this_or_next|eq, ":b_slot", 9),
+        (this_or_next|eq, ":b_slot", 12),
+        (this_or_next|eq, ":b_slot", 15),
+        (eq, ":b_slot", 17),
         (assign, ":y_branch", YALEN_BRANCH_R2A_FORGE_REAR),
       (else_try),
-        (assign, ":y_branch", YALEN_BRANCH_R2B_RIGHT_TOWER),
+        (assign, ":y_branch", YALEN_BRANCH_R1_WATERWHEEL),
       (try_end),
 
       (agent_set_slot, ":ag", slot_agent_yalen_branch, ":y_branch"),
@@ -2083,13 +2097,18 @@ DESTINY_CUSTOM_BATTLE_SCRIPTS = [
         # Only guide attackers actively on WP 1..24 (-1 = free combat past bridge rally)
         (is_between, ":wp_idx", 1, 25),
 
-        # Respect explicit player tactical override (non-charge order) if player is attacking
+        # Respect explicit player tactical override (Hold/Follow/Stand Ground) after 3s mission init
+        # settles, so template init orders (e.g. belfry spread-out/advance) never disable 3-branch routing
         (assign, ":player_override", 0),
         (try_begin),
           (eq, ":player_is_atk", 1),
+          (store_mission_timer_a, ":m_sec"),
+          (ge, ":m_sec", 3),
           (agent_get_class, ":cls", ":ag"),
           (team_get_movement_order, ":mord", ":tm", ":cls"),
-          (neq, ":mord", mordr_charge),
+          (this_or_next|eq, ":mord", mordr_hold),
+          (this_or_next|eq, ":mord", mordr_follow),
+          (eq, ":mord", mordr_stand_ground),
           (assign, ":player_override", 1),
         (try_end),
 
@@ -2164,14 +2183,45 @@ DESTINY_CUSTOM_BATTLE_SCRIPTS = [
             (try_end),
             (agent_set_slot, ":ag", slot_agent_yalen_stall_ticks, ":stalls"),
 
+            # Two-stage stair-safe stall recovery:
+            # - Normal 3D arrival: |dz| <= 300cm AND d_wp <= arr_r -> advance
+            # - Stage 1 (stalls == 4): soft local unstick (clear + +/-120cm XY jitter on same Z), NEVER skip floor
+            # - Stage 2 (stalls >= 8): conditional advance ONLY when already on matching floor
+            #   (spiral stairs WP 17..20 require |dz| <= 250cm; open corridors require |dz| <= 350cm & d_wp <= 1400cm);
+            #   otherwise re-issue jittered current WP and reset stalls=2 so stairs/bridges are never skipped blindly.
             (assign, ":advance", 0),
+            (assign, ":soft_nudge", 0),
             (try_begin),
               (le, ":wp_dz", 300),
               (le, ":d_wp", ":arr_r"),
               (assign, ":advance", 1),
             (else_try),
-              (ge, ":stalls", 4),
-              (assign, ":advance", 1),
+              (ge, ":stalls", 8),
+              (try_begin),
+                (is_between, ":wp_idx", 17, 21),
+                # Tight spiral stairs: only advance if already at target landing elevation
+                (try_begin),
+                  (le, ":wp_dz", 250),
+                  (le, ":d_wp", 900),
+                  (assign, ":advance", 1),
+                (else_try),
+                  (assign, ":soft_nudge", 1),
+                  (agent_set_slot, ":ag", slot_agent_yalen_stall_ticks, 2),
+                (try_end),
+              (else_try),
+                # Open corridors / bridge: safe advance if same floor and reasonably close
+                (try_begin),
+                  (le, ":wp_dz", 350),
+                  (le, ":d_wp", 1400),
+                  (assign, ":advance", 1),
+                (else_try),
+                  (assign, ":soft_nudge", 1),
+                  (agent_set_slot, ":ag", slot_agent_yalen_stall_ticks, 2),
+                (try_end),
+              (try_end),
+            (else_try),
+              (eq, ":stalls", 4),
+              (assign, ":soft_nudge", 1),
             (try_end),
 
             (try_begin),
@@ -2190,6 +2240,19 @@ DESTINY_CUSTOM_BATTLE_SCRIPTS = [
                 (agent_set_scripted_destination, ":ag", pos1, 0),
                 (agent_set_slot, ":ag", slot_agent_is_in_scripted_mode, 1),
               (try_end),
+            (else_try),
+              (eq, ":soft_nudge", 1),
+              (position_get_x, ":tx", pos1),
+              (position_get_y, ":ty", pos1),
+              (store_random_in_range, ":nx", -120, 121),
+              (store_random_in_range, ":ny", -120, 121),
+              (val_add, ":tx", ":nx"),
+              (val_add, ":ty", ":ny"),
+              (position_set_x, pos1, ":tx"),
+              (position_set_y, pos1, ":ty"),
+              (agent_clear_scripted_mode, ":ag"),
+              (agent_set_scripted_destination, ":ag", pos1, 0),
+              (agent_set_slot, ":ag", slot_agent_is_in_scripted_mode, 1),
             (else_try),
               # Ensure scripted destination stays active (e.g. resuming after local combat yield)
               (agent_slot_eq, ":ag", slot_agent_is_in_scripted_mode, 0),
