@@ -2097,18 +2097,19 @@ DESTINY_CUSTOM_BATTLE_SCRIPTS = [
         # Only guide attackers actively on WP 1..24 (-1 = free combat past bridge rally)
         (is_between, ":wp_idx", 1, 25),
 
-        # Respect explicit player tactical override (Hold/Follow/Stand Ground) after 3s mission init
-        # settles, so template init orders (e.g. belfry spread-out/advance) never disable 3-branch routing
+        # Respect explicit player tactical override ONLY when the player actively issued an order
+        # via ti_on_order_issued ($g_yalen_player_cmd_override == 1), completely isolating scripted
+        # template orders (e.g. castle_attack_walls_belfry periodic mordr_stand_ground) at the data layer.
         (assign, ":player_override", 0),
         (try_begin),
           (eq, ":player_is_atk", 1),
-          (store_mission_timer_a, ":m_sec"),
-          (ge, ":m_sec", 3),
+          (eq, "$g_yalen_player_cmd_override", 1),
           (agent_get_class, ":cls", ":ag"),
           (team_get_movement_order, ":mord", ":tm", ":cls"),
           (this_or_next|eq, ":mord", mordr_hold),
           (this_or_next|eq, ":mord", mordr_follow),
-          (eq, ":mord", mordr_stand_ground),
+          (this_or_next|eq, ":mord", mordr_stand_ground),
+          (eq, ":mord", mordr_retreat),
           (assign, ":player_override", 1),
         (try_end),
 
@@ -2244,8 +2245,15 @@ DESTINY_CUSTOM_BATTLE_SCRIPTS = [
               (eq, ":soft_nudge", 1),
               (position_get_x, ":tx", pos1),
               (position_get_y, ":ty", pos1),
-              (store_random_in_range, ":nx", -120, 121),
-              (store_random_in_range, ":ny", -120, 121),
+              (try_begin),
+                (this_or_next|is_between, ":wp_idx", 17, 21),
+                (is_between, ":wp_idx", 23, 25),
+                (store_random_in_range, ":nx", -45, 46),
+                (store_random_in_range, ":ny", -45, 46),
+              (else_try),
+                (store_random_in_range, ":nx", -100, 101),
+                (store_random_in_range, ":ny", -100, 101),
+              (try_end),
               (val_add, ":tx", ":nx"),
               (val_add, ":ty", ":ny"),
               (position_set_x, pos1, ":tx"),
