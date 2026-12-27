@@ -3772,3 +3772,6 @@ for _idx, _sp in enumerate(scene_props):
 
 from tld_isengard_showcase_scenes import TLD_ISENGARD_SHOWCASE_PROPS
 scene_props.extend(TLD_ISENGARD_SHOWCASE_PROPS)
+
+from overhaul_33_props import OVERHAUL_33_SCENE_PROPS
+scene_props.extend(OVERHAUL_33_SCENE_PROPS)

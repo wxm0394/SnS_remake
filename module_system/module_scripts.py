@@ -343,22 +343,10 @@ scripts = [
       (try_end),
 
 # Set which castles need to be attacked with siege towers.
-      (party_set_slot,"p_town_13", slot_center_siege_with_belfry, 1),
       (party_set_slot,"p_town_16", slot_center_siege_with_belfry, 1),
 
-      (party_set_slot,"p_castle_1", slot_center_siege_with_belfry, 1),
-      (party_set_slot,"p_castle_4", slot_center_siege_with_belfry, 1),
-      (party_set_slot,"p_castle_8", slot_center_siege_with_belfry, 1),
-      (party_set_slot,"p_castle_9", slot_center_siege_with_belfry, 1),
-      (party_set_slot,"p_castle_11", slot_center_siege_with_belfry, 1),
-      (party_set_slot,"p_castle_13", slot_center_siege_with_belfry, 1),
       (party_set_slot,"p_castle_21", slot_center_siege_with_belfry, 1),
-      (party_set_slot,"p_castle_25", slot_center_siege_with_belfry, 1),
-      (party_set_slot,"p_castle_34", slot_center_siege_with_belfry, 1),
-      (party_set_slot,"p_castle_35", slot_center_siege_with_belfry, 1),
-      (party_set_slot,"p_castle_37", slot_center_siege_with_belfry, 1),
       (party_set_slot,"p_castle_38", slot_center_siege_with_belfry, 1),
-      (party_set_slot,"p_castle_40", slot_center_siege_with_belfry, 1),
 
 	  # Villages characters
       (try_for_range, ":village_no", villages_begin, villages_end),
