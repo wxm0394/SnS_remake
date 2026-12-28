@@ -59,6 +59,7 @@ SCENE_INJECTOR_PIPELINE: List[dict] = [
     {"script": "tools/inject_k3_western_overhaul.py", "required_donor": "1866_Ultimate_WB/SceneObj"},
     {"script": "tools/inject_wsc_castle_106_to_38.py", "required_donor": None},
     {"script": "tools/inject_k2_curaw_gulag.py", "required_donor": None},
+    {"script": "tools/inject_castle_31_to_39.py", "required_donor": "1866_for_Warband-master/SceneObj"},
     {"script": "tools/inject_k1_town7_uxkhal.py", "required_donor": "Sayazn（美化脸）/SceneObj"},
     {"script": "tools/inject_k1_town16_dhirim.py", "required_donor": "The American Civil War Mod Revived/SceneObj"},
     {"script": "tools/inject_k1_town6_praven.py", "required_donor": "Victorian Era 0.7/SceneObj"},
