@@ -377,15 +377,18 @@ def build_grid_aimesh(cx, cy, z, half_w=24.0, half_h=24.0, nx=8, ny=8):
         buf.extend(struct.pack("<fff", x, y, zv))
     buf.extend(struct.pack("<I", len(edge_list)))
     for u, v, f0, f1 in edge_list:
-        buf.extend(struct.pack("<IiiiiI", 0, u, v, f0, f1, 0))
+        num_faces = (1 if f0 >= 0 else 0) + (1 if f1 >= 0 else 0)
+        f0_u32 = f0 if f0 >= 0 else 0xFFFFFFFF
+        f1_u32 = f1 if f1 >= 0 else 0xFFFFFFFF
+        buf.extend(struct.pack("<5I", num_faces, u, v, f0_u32, f1_u32))
     buf.extend(struct.pack("<I", len(faces)))
     for fv, fe in faces:
         buf.extend(struct.pack("<I", len(fv)))
         for idx in fv:
-            buf.extend(struct.pack("<i", idx))
+            buf.extend(struct.pack("<I", idx))
         for idx in fe:
-            buf.extend(struct.pack("<i", idx))
-        buf.extend(struct.pack("<i", 0))
+            buf.extend(struct.pack("<I", idx))
+        buf.extend(struct.pack("<2I", 0, 0))
     return bytes(buf)
 
 
@@ -557,36 +560,59 @@ def sanitize_scene(dst_id, role, objs, tail):
         ep_map = {o[4]: get_origin(o[2]) for o in objs if o[0] == 1}
         # Determine attacker & defender anchors
         atk = pick_anchor([0, 1, 32, 33])
-        if role == "castle_ext_custom_battle":
-            # Pick a defender anchor far from attacker (for siege combat)
-            if 40 in ep_map:
-                dfn = ep_map[40]
-            elif 10 in ep_map and (ep_map[10][0] - atk[0]) ** 2 + (ep_map[10][1] - atk[1]) ** 2 > 100.0:
-                dfn = ep_map[10]
-            else:
-                far_eps = sorted(ep_map.values(), key=lambda p: (p[0] - atk[0]) ** 2 + (p[1] - atk[1]) ** 2, reverse=True)
-                dfn = far_eps[0] if far_eps and (far_eps[0][0] - atk[0]) ** 2 + (far_eps[0][1] - atk[1]) ** 2 > 100.0 else (atk[0] + 30.0, atk[1] + 30.0, atk[2])
+
+        def _dist2_xy(a, b):
+            return (a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2
+
+        if role in ("castle_ext_custom_battle", "castle_ext_from_town_center"):
+            # Enforce >= 10m separation between attacker and defender anchors
+            preferred = [40, 10] if role == "castle_ext_custom_battle" else [10, 11, 40, 41, 15, 2]
+            dfn = None
+            for cand_ep in preferred:
+                if cand_ep in ep_map and _dist2_xy(ep_map[cand_ep], atk) > 100.0:
+                    dfn = ep_map[cand_ep]
+                    break
+            if dfn is None:
+                far_eps = sorted(ep_map.values(), key=lambda p: _dist2_xy(p, atk), reverse=True)
+                if far_eps and _dist2_xy(far_eps[0], atk) > 100.0:
+                    dfn = far_eps[0]
+            if dfn is None and ai_verts:
+                far_ai = [v for v in ai_verts if 100.0 < _dist2_xy(v, atk) <= 14400.0]
+                if far_ai:
+                    dfn = max(far_ai, key=lambda v: _dist2_xy(v, atk))
+            if dfn is None:
+                dfn = (atk[0] + 30.0, atk[1] + 30.0, atk[2])
         else:
             dfn = pick_anchor([10, 11, 40, 41, 15, 2, 0])
 
         # Ensure essential castle exterior EPs: 0, 1, 2, 7, 10, 11, 15, 23, 24, 40..46
-        def ensure_ep(ep, pos):
+        used_synth_pos = list(ep_map.values())
+
+        def ensure_ep(ep, pos, snap_ai=False):
             if ep not in ep_map:
-                objs.append(make_ep(ep, pos[0], pos[1], pos[2] + 0.12))
-                ep_map[ep] = pos
+                final_pos = pos
+                if snap_ai and ai_verts:
+                    near = [v for v in ai_verts if _dist2_xy(v, pos) <= 625.0]
+                    pool = near if near else ai_verts
+                    spaced = [v for v in pool if all(_dist2_xy(v, u) >= 2.25 for u in used_synth_pos)]
+                    cand_pool = spaced if spaced else pool
+                    final_pos = min(cand_pool, key=lambda v: _dist2_xy(v, pos) + (v[2] - pos[2]) ** 2)
+                used_synth_pos.append(final_pos)
+                objs.append(make_ep(ep, final_pos[0], final_pos[1], final_pos[2] + 0.12))
+                ep_map[ep] = final_pos
 
         ensure_ep(0, atk)
-        ensure_ep(1, (atk[0] + 2.0, atk[1], atk[2]))
-        ensure_ep(2, (dfn[0], dfn[1] - 2.0, dfn[2]))
-        ensure_ep(7, (dfn[0] + 3.0, dfn[1] - 2.0, dfn[2]))
-        ensure_ep(10, dfn)
-        ensure_ep(11, (dfn[0] + 2.5, dfn[1], dfn[2]))
-        ensure_ep(15, (dfn[0] - 2.5, dfn[1], dfn[2]))
-        ensure_ep(23, (dfn[0] - 1.5, dfn[1] - 2.0, dfn[2]))
-        ensure_ep(24, (dfn[0] + 4.0, dfn[1] - 2.0, dfn[2]))
+        ensure_ep(1, (atk[0] + 2.0, atk[1], atk[2]), snap_ai=True)
+        ensure_ep(2, (dfn[0], dfn[1] - 2.0, dfn[2]), snap_ai=True)
+        ensure_ep(7, (dfn[0] + 3.0, dfn[1] - 2.0, dfn[2]), snap_ai=True)
+        ensure_ep(10, dfn, snap_ai=True)
+        ensure_ep(11, (dfn[0] + 2.5, dfn[1], dfn[2]), snap_ai=True)
+        ensure_ep(15, (dfn[0] - 2.5, dfn[1], dfn[2]), snap_ai=True)
+        ensure_ep(23, (dfn[0] - 1.5, dfn[1] - 2.0, dfn[2]), snap_ai=True)
+        ensure_ep(24, (dfn[0] + 4.0, dfn[1] - 2.0, dfn[2]), snap_ai=True)
         for idx, ep in enumerate(range(40, 47)):
             ang = (idx * math.pi) / 6.0
-            ensure_ep(ep, (dfn[0] + 5.0 * math.cos(ang), dfn[1] + 5.0 * math.sin(ang), dfn[2]))
+            ensure_ep(ep, (dfn[0] + 5.0 * math.cos(ang), dfn[1] + 5.0 * math.sin(ang), dfn[2]), snap_ai=True)
 
         # Ensure hall (v2=2) and prison (v2=7) passages exist
         p_v2s = {o[5] for o in objs if o[0] == 5}
@@ -609,11 +635,20 @@ def sanitize_scene(dst_id, role, objs, tail):
     return objs, tail
 
 
-def migrate_settlement(party_id, lab_props, ov33_map):
+def migrate_settlement(party_id, lab_props, ov33_map, strict_donors=False):
     specs = OVERHAUL_33_SPECS[party_id]
     stats = []
+    skipped = 0
     for dst_id, mod_tag, src_fn, role in specs:
-        src_path = os.path.join(MOD_DIRS[mod_tag], src_fn)
+        donor_dir = MOD_DIRS[mod_tag]
+        if mod_tag != "archive" and not os.path.isdir(donor_dir) and not strict_donors:
+            print(
+                f"[OV33] SKIP {party_id}/{dst_id}: external donor '{mod_tag}' dir not present "
+                f"({donor_dir}); keeping existing SceneObj/ intact."
+            )
+            skipped += 1
+            continue
+        src_path = os.path.join(donor_dir, src_fn)
         if not os.path.isfile(src_path):
             raise FileNotFoundError(f"[{party_id}] Missing source SCO: {src_path}")
         dst_fn = f"scn_{dst_id}.sco"
@@ -648,12 +683,21 @@ def migrate_settlement(party_id, lab_props, ov33_map):
         write_sco(dst_path, magic, ver, new_objs, tail)
         ai_sz = struct.unpack_from("<I", tail, 0)[0] if len(tail) >= 4 else 0
         stats.append(f"{dst_id}({remapped}p,drop2={dropped_ot2},ai={ai_sz}B)")
-    print(f"[OV33] {party_id:10s} OK -> " + ", ".join(stats))
+    if stats:
+        print(f"[OV33] {party_id:10s} OK -> " + ", ".join(stats))
+    elif skipped:
+        print(f"[OV33] {party_id:10s} SKIPPED ({skipped} scene(s), external donor absent)")
+    return {"processed": len(stats), "skipped": skipped}
 
 
 def main():
     parser = argparse.ArgumentParser(description="33-Stronghold Overhaul Injector")
     parser.add_argument("--only", type=str, default="", help="Comma-separated party_ids to process")
+    parser.add_argument(
+        "--strict-donors",
+        action="store_true",
+        help="Fail instead of skipping when an external donor mod directory is absent",
+    )
     args = parser.parse_args()
 
     _, lab_props = load_id_map(ID_PROPS_PATH)
@@ -667,9 +711,13 @@ def main():
     else:
         targets = list(OVERHAUL_33_SPECS.keys())
 
+    total_proc = 0
+    total_skip = 0
     for pid in targets:
-        migrate_settlement(pid, lab_props, ov33_map)
-    print(f"[OV33] Completed {len(targets)} settlement(s) cleanly.")
+        res = migrate_settlement(pid, lab_props, ov33_map, strict_donors=args.strict_donors)
+        total_proc += res["processed"]
+        total_skip += res["skipped"]
+    print(f"[OV33] Completed {len(targets)} settlement(s) cleanly (processed={total_proc}, skipped_missing_donor={total_skip}).")
 
 
 if __name__ == "__main__":
