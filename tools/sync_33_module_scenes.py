@@ -36,6 +36,7 @@ OUTER_TERRAIN_MAP = {
     "outer_terrain_empty": "outer_terrain_plain",
     "outer_terrain_tirith_1": "outer_terrain_plain",
     "outer_terrain_plainB": "outer_terrain_plain",
+    "outer_terrain_plain_3": "outer_terrain_plain",
     "0": "0",
 }
 

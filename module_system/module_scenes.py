@@ -606,7 +606,7 @@ scenes = [
   ("castle_39_interior",sf_indoors,"interior_castle_t", "bo_interior_castle_t", (-100,-100),(100,100),-100,"0",["exit"],["castle_31_seneschal"]),
   ("castle_39_prison",sf_indoors,"interior_prison_e", "bo_interior_prison_e", (-100,-100),(100,100),-100,"0",["exit"],[]),
 
-  ("castle_40_exterior", sf_generate, "none", "none", (0, 0), (100, 100), -100, "0x0000000130000500000a168300006df6000034b300003e37", [], [], "outer_terrain_plain_3"),
+  ("castle_40_exterior", sf_generate, "none", "none", (0, 0), (100, 100), -100, "0x0000000130000500000a168300006df6000034b300003e37", [], [], "outer_terrain_plain"),
   ("castle_40_interior",sf_indoors,"interior_castle_y", "bo_interior_castle_y", (-100,-100),(100,100),-100,"0",["exit"],["castle_40_seneschal"]),
   ("castle_40_prison",sf_indoors,"rvr_city_basement_01", "bo_rvr_city_basement_01", (-100,-100),(100,100),-100,"0",["exit"],[]),
 
