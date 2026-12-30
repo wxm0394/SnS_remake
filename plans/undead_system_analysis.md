@@ -1,89 +1,89 @@
-# SnS_Gothic_Lab 亡灵系统分析报告
+# SnS_Gothic_Lab Undead System Analysis Report
 
-## 核心结论
+## Executive Conclusion
 
-**SnS_Gothic_Lab 模组中不存在功能性的亡灵系统。**
+**No functional undead system exists in the `SnS_Gothic_Lab` module.**
 
-与原版 "Solid and Shade" 模组不同，SnS_Gothic_Lab 没有完整的亡灵/死灵法术体系。模组中保留了 `fac_undeads` 势力壳和大量亡灵主题外观装备，但所有亡灵部队定义、亡灵皮肤、以及死灵法术脚本均已被注释掉或从未实现。
+Unlike the original *Solid and Shade* mod, `SnS_Gothic_Lab` has no complete undead or necromancy framework. The module retains the `fac_undeads` faction shell and extensive undead-themed cosmetic equipment, but all undead troop definitions, undead skins, and necromancy scripts are either commented out or were never implemented.
 
 ---
 
-## 1. 势力结构
+## 1. Faction Structure
 
-### 1.1 fac_undeads — 休眠的小势力
+### 1.1 `fac_undeads` — Dormant Minor Faction
 
-| 属性 | 值 |
+| Attribute | Value |
 |------|-----|
-| 势力ID | 29 |
-| 内部名 | `undeads` |
-| 显示名 | `{!}Undeads` |
-| 类型 | 小势力（非王国） |
-| max_player_rating | -30 |
-| 关系 | commoners -0.7, player_faction -0.5, slavers +0.5 |
+| Faction ID | 29 |
+| Internal Name | `undeads` |
+| Display Name | `{!}Undeads` |
+| Type | Minor faction (non-kingdom) |
+| `max_player_rating` | -30 |
+| Relations | `commoners` -0.7, `player_faction` -0.5, `slavers` +0.5 |
 
-**定义位置**: [`module_factions.py`](module_system/module_factions.py:71)
+**Defined at**: [`module_factions.py`](module_system/module_factions.py:71)
 
-### 1.2 "第六王国" 真相
+### 1.2 The "Sixth Kingdom" Reality
 
-`fac_kingdom_6` 是标准的 **Sarranid Sultanate**（萨兰德苏丹国），并非亡灵王国。模组中不存在 "The_Unknown" 或任何亡灵城镇/城堡。
+`fac_kingdom_6` is the standard **Sarranid Sultanate**, not an undead kingdom. Neither "The_Unknown" nor any undead towns/castles exist in the module.
 
-### 1.3 势力关系图
+### 1.3 Faction Relationship Graph
 
 ```mermaid
 graph LR
-    A[fac_undeads ID=29] -->|宿敌 -0.7| B[fac_commoners]
-    A -->|敌对 -0.5| C[fac_player_faction]
-    A -->|盟友 +0.5| D[fac_slavers]
-    A -->|唯一引用| E[party_template: enemy]
-    E -->|空部队列表| F[无实际生成]
+    A[fac_undeads ID=29] -->|Hostile -0.7| B[fac_commoners]
+    A -->|Hostile -0.5| C[fac_player_faction]
+    A -->|Allied +0.5| D[fac_slavers]
+    A -->|Sole Reference| E[party_template: enemy]
+    E -->|Empty Troop List| F[No Active Spawns]
 ```
 
 ---
 
-## 2. 部队定义 — 全部注释掉
+## 2. Troop Definitions — All Commented Out
 
-### 2.1 被注释的亡灵部队
+### 2.1 Commented-Out Undead Troops
 
-**位置**: [`module_troops.py`](module_system/module_troops.py:612) 第612-626行
+**Location**: [`module_troops.py`](module_system/module_troops.py:612), lines 612–626
 
-以下5个部队全部被 `#` 注释，不会编译到 `troops.txt`：
+All 5 troops below are commented out with `#` and are not compiled into `troops.txt`:
 
-| 部队ID | 等级 | 标志 | 势力 | 装备 | 状态 |
+| Troop ID | Level | Flags | Faction | Gear | Status |
 |--------|------|------|------|------|------|
-| `undead_walker` | 3 | tf_undead, tf_allways_fall_dead | fac_undeads | 无 | 注释掉 |
-| `undead_horseman` | 19 | tf_undead, tf_allways_fall_dead, tf_guarantee_boots/armor/helmet/horse | fac_undeads | 无 | 注释掉 |
-| `undead_nomad` | 21 | tf_undead, tf_allways_fall_dead, tf_guarantee_boots/armor/horse | fac_black_khergits | 无 | 注释掉 |
-| `undead` | 3 | tf_undead, tf_allways_fall_dead | fac_undeads | 无 | 注释掉 |
-| `hell_knight` | 23 | tf_undead, tf_allways_fall_dead, tf_mounted, tf_guarantee_boots/armor/helmet | fac_undeads | 无 | 注释掉 |
+| `undead_walker` | 3 | `tf_undead`, `tf_allways_fall_dead` | `fac_undeads` | None | Commented out |
+| `undead_horseman` | 19 | `tf_undead`, `tf_allways_fall_dead`, `tf_guarantee_boots/armor/helmet/horse` | `fac_undeads` | None | Commented out |
+| `undead_nomad` | 21 | `tf_undead`, `tf_allways_fall_dead`, `tf_guarantee_boots/armor/horse` | `fac_black_khergits` | None | Commented out |
+| `undead` | 3 | `tf_undead`, `tf_allways_fall_dead` | `fac_undeads` | None | Commented out |
+| `hell_knight` | 23 | `tf_undead`, `tf_allways_fall_dead`, `tf_mounted`, `tf_guarantee_boots/armor/helmet` | `fac_undeads` | None | Commented out |
 
-### 2.2 亡灵面码
+### 2.2 Undead Face Codes
 
-**位置**: [`module_troops.py`](module_system/module_troops.py:233) 第233-234行
+**Location**: [`module_troops.py`](module_system/module_troops.py:233), lines 233–234
 
 ```python
 undead_face1 = 0x00000000002000000000000000000000
 undead_face2 = 0x000000000020010000001fffffffffff
 ```
 
-这些面码已定义但仅被注释掉的部队引用，实际不生效。
+Defined but only referenced by commented-out troops; inactive at runtime.
 
-### 2.3 tf_undead 标志
+### 2.3 `tf_undead` Flag
 
-**位置**: [`header_troops.py`](module_system/header_troops.py:12) 第12行
+**Location**: [`header_troops.py`](module_system/header_troops.py:12), line 12
 
 ```python
 tf_undead = 2
 ```
 
-标志存在但无任何活跃部队使用它。
+Defined but unused by any active troop.
 
 ---
 
-## 3. 亡灵皮肤 — 注释掉
+## 3. Undead Skin — Commented Out
 
-**位置**: [`module_skins.py`](module_system/module_skins.py:187) 第187-198行
+**Location**: [`module_skins.py`](module_system/module_skins.py:187), lines 187–198
 
-完整的亡灵皮肤定义被 `##` 双井号注释掉：
+The entire undead skin block is commented out with `##`:
 
 ```python
 ##  (
@@ -98,123 +98,123 @@ tf_undead = 2
 ##    [], #voice sounds
 ```
 
-第97行有 `undead_face_keys = []`（空列表），说明皮肤数据从未被填充。
+Line 97 sets `undead_face_keys = []` (empty list), showing skin data was never populated.
 
-**编译结果**: `skins.txt` 中不包含 undead 皮肤条目。
+**Compiled output**: `skins.txt` contains no `undead` skin entry.
 
 ---
 
-## 4. 部队模板 — 空壳
+## 4. Party Templates — Empty Shell
 
-**位置**: [`module_party_templates.py`](module_system/module_party_templates.py:30) 第30行
+**Location**: [`module_party_templates.py`](module_system/module_party_templates.py:30), line 30
 
 ```python
 ("enemy","Enemy",icon_gray_knight,0,fac_undeads,merchant_personality,[]),
 ```
 
-这是整个模组中唯一引用 `fac_undeads` 的部队模板，但其部队列表为空 `[]`，不会生成任何实际敌人。
+This is the only party template referencing `fac_undeads`, and its troop list `[]` is empty—no enemies ever spawn.
 
-**对比 Native 标准**: 模组仅保留63个标准Native部队模板，无任何亡灵层级结构（不像 Solid and Shade 有 Acolytes→Necromancers→Fleshburners 等晋升链）。
+**Comparison to Native**: The module retains only the 63 standard Native party templates, with no undead hierarchy (unlike *Solid and Shade*'s Acolytes → Necromancers → Fleshburners progression).
 
 ---
 
-## 5. 游戏逻辑 — 零引用
+## 5. Game Logic — Zero References
 
-对以下6个核心游戏逻辑文件进行了正则搜索（关键词：undead, necro, zombie, skeleton, vampire, ghoul, hell_knight, raise_dead, summon_dead, corpse, reanimat, fac_undeads, tf_undead）：
+Regex search across 6 core logic files (keywords: `undead`, `necro`, `zombie`, `skeleton`, `vampire`, `ghoul`, `hell_knight`, `raise_dead`, `summon_dead`, `corpse`, `reanimat`, `fac_undeads`, `tf_undead`):
 
-| 文件 | 搜索结果 |
+| File | Matches |
 |------|----------|
-| [`module_scripts.py`](module_system/module_scripts.py) | **0 匹配** |
-| [`module_game_menus.py`](module_system/module_game_menus.py) | **0 匹配** |
-| [`module_dialogs.py`](module_system/module_dialogs.py) | **0 匹配** |
-| [`module_triggers.py`](module_system/module_triggers.py) | **0 匹配** |
-| `scripts.txt`（编译后） | **0 匹配** |
-| `menus.txt`（编译后） | **0 匹配** |
-| `simple_triggers.txt`（编译后） | **0 匹配** |
+| [`module_scripts.py`](module_system/module_scripts.py) | **0 matches** |
+| [`module_game_menus.py`](module_system/module_game_menus.py) | **0 matches** |
+| [`module_dialogs.py`](module_system/module_dialogs.py) | **0 matches** |
+| [`module_triggers.py`](module_system/module_triggers.py) | **0 matches** |
+| `scripts.txt` (compiled) | **0 matches** |
+| `menus.txt` (compiled) | **0 matches** |
+| `simple_triggers.txt` (compiled) | **0 matches** |
 
-**结论**: 模组中不存在任何死灵法术脚本、亡灵召唤菜单、亡灵对话、或亡灵相关触发器。
+**Conclusion**: Zero necromancy scripts, summoning menus, undead dialogs, or undead triggers exist in the module.
 
 ---
 
-## 6. 常量 — 未使用
+## 6. Constants — Unused
 
-**位置**: [`module_constants.py`](module_system/module_constants.py:1727) 第1727行
+**Location**: [`module_constants.py`](module_system/module_constants.py:1727), line 1727
 
 ```python
 num_max_undead_messengers = 20
 ```
 
-此常量已定义但在整个模组中无任何脚本引用它。
+Defined but never referenced by any script.
 
 ---
 
-## 7. 亡灵主题装备 — 大量存在但作为通用外观
+## 7. Undead-Themed Equipment — Extensive, Used as General Cosmetics
 
-模组从多个素材包导入了大量亡灵/吸血鬼主题装备，但这些装备被分配给**所有正常势力的部队**作为通用装备，而非作为亡灵势力的专属装备。
+The module imports numerous undead/vampire-themed equipment sets from external packs, distributed across **all regular human factions** as general gear rather than faction-exclusive undead equipment.
 
-### 7.1 装备来源汇总
+### 7.1 Asset Sources Summary
 
-| 素材包 | 前缀 | 装备数量 | 主要类型 |
+| Asset Pack | Prefix | Item Count | Primary Types |
 |--------|------|----------|----------|
-| Gothic Hunter/Vampire | `gothic_hv_vampire_*` | ~175件 | 吸血鬼全套装备（盔甲/头盔/手套/护腿/剑/匕首/斧/戟/锤/法杖/盾/马/猎巫人装备） |
-| White Linghand Nonhuman | `whn_*` | ~30件 | 骷髅盔甲、亡灵皇冠/头盔、亡灵骑士/马穆鲁克/海盗/散兵盔甲、吸血鬼装备 |
-| WSC Town Items | `wsc_*` | ~20件 | 骷髅弓箭手/马、僵尸部件、食尸鬼头、吸血鬼装备、血肉猎犬、亡灵帝国战马 |
-| Dazaibian Horror | `dz_*` | ~7件 | 僵尸头×4、僵尸服装、部分感染头 |
-| Innsmouth Gear | `inns_pc_necro_*` | 2件 | 死灵链锯×2 |
-| BW Steampunk | `bw_sp_necro_*`, `bw_scn_ghoul_*` | 3件 | 死灵法袍×2、食尸鬼身体 |
+| Gothic Hunter/Vampire | `gothic_hv_vampire_*` | ~175 | Full vampire sets (armor, helms, gauntlets, greaves, swords, daggers, axes, halberds, maces, staves, shields, horses, witch-hunter gear) |
+| White Linghand Nonhuman | `whn_*` | ~30 | Skeleton armor, undead crowns/helms, undead knight/mamluke/pirate/skirmisher armor, vampire gear |
+| WSC Town Items | `wsc_*` | ~20 | Skeleton archers/horses, zombie parts, ghoul heads, vampire gear, flesh hounds, undead imperial warhorses |
+| Dazaibian Horror | `dz_*` | ~7 | Zombie heads ×4, zombie outfits, partially infected heads |
+| Innsmouth Gear | `inns_pc_necro_*` | 2 | Necro chainsaws ×2 |
+| BW Steampunk | `bw_sp_necro_*`, `bw_scn_ghoul_*` | 3 | Necro robes ×2, ghoul body |
 
-### 7.2 装备使用模式
+### 7.2 Equipment Distribution Pattern
 
-吸血鬼装备（特别是 `gothic_hv_vampire_*` 系列）被广泛分配给**所有王国**的部队：
+Vampire items (especially `gothic_hv_vampire_*`) are widely assigned to **all kingdoms**:
 
-- **Swadia (王国1)**: 领主和骑士使用 `gothic_hv_vampire_shoes`, `gothic_hv_vampire_gauntlets`, `gothic_hv_vampire_suit` 等
-- **Vaegirs (王国2)**: 步兵使用 `gothic_hv_vampire_armour`, `gothic_hv_vampire_bardiche`, `gothic_hv_vampire_gauntlets` 等；贵妇使用 `gothic_hv_vampire_evening_armour*` 和 `gothic_hv_vampire_armour*`
-- **Khergits (王国3)**: 执法官使用 `gothic_hv_vampire_gauntlets5`, `gothic_hv_hunter_boots`
-- **Nords (王国4)**: 狱卒使用 `gothic_hv_vampire_bardiche_dg`
-- **NPC/平民**: 酒馆老板、商人、市长普遍穿戴 `gothic_hv_vampire_shoes`
+- **Swadia (Kingdom 1)**: Lords and knights wear `gothic_hv_vampire_shoes`, `gothic_hv_vampire_gauntlets`, `gothic_hv_vampire_suit`, etc.
+- **Vaegirs (Kingdom 2)**: Infantry use `gothic_hv_vampire_armour`, `gothic_hv_vampire_bardiche`, `gothic_hv_vampire_gauntlets`; ladies wear `gothic_hv_vampire_evening_armour*` and `gothic_hv_vampire_armour*`.
+- **Khergits (Kingdom 3)**: Bailiffs use `gothic_hv_vampire_gauntlets5` and `gothic_hv_hunter_boots`.
+- **Nords (Kingdom 4)**: Prison guards wield `gothic_hv_vampire_bardiche_dg`.
+- **NPCs / Civilians**: Tavern keepers, merchants, and guild masters commonly wear `gothic_hv_vampire_shoes`.
 
-**关键发现**: 这些装备是作为**哥特/维多利亚风格的外观替换**使用的，而非作为亡灵势力的战斗装备。
+**Key Finding**: These assets serve as **Gothic/Victorian visual replacements**, not combat gear for an undead faction.
 
-### 7.3 战斗模板中的引用
+### 7.3 Mission Template References
 
-**位置**: [`module_mission_templates.py`](module_system/module_mission_templates.py:762)
+**Location**: [`module_mission_templates.py`](module_system/module_mission_templates.py:762)
 
-唯一的战斗逻辑引用是关于吸血鬼戟的装备切换：
-- 第762-765行：检测并卸下 `itm_gothic_hv_vampire_bardiche`
-- 第1008-1010行：装备 `itm_gothic_hv_vampire_bardiche_dg` 并设为 wielded
+The sole combat-logic reference is a vampire bardiche weapon-swap:
+- Lines 762–765: detect and unequip `itm_gothic_hv_vampire_bardiche`
+- Lines 1008–1010: equip and wield `itm_gothic_hv_vampire_bardiche_dg`
 
-这是Depth Guard（深渊卫兵）的双武器切换逻辑，与亡灵系统无关。
+This is Depth Guard dual-weapon switching logic unrelated to an undead system.
 
 ---
 
-## 8. 场景道具
+## 8. Scene Props
 
-**位置**: [`module_scene_props.py`](module_system/module_scene_props.py:623) 和 [`wsc_town_props.py`](module_system/wsc_town_props.py:95)
+**Location**: [`module_scene_props.py`](module_system/module_scene_props.py:623) and [`wsc_town_props.py`](module_system/wsc_town_props.py:95)
 
-| 道具ID | 用途 |
+| Prop ID | Purpose |
 |--------|------|
-| `spr_skeleton_head` (134) | 骷髅头装饰 |
-| `spr_skeleton_bone` (135) | 骷髅骨头装饰 |
-| `spr_skeleton_a` (136) | 骷髅装饰 |
-| `spr_skeleton_cow` (418) | 牛骨架装饰 |
-| `spr_dragon_skeleton` (1832) | 龙骨架装饰 |
-| `spr_beam_emitter_vampire` (1781) | 吸血鬼光束发射器（粒子效果） |
-| `spr_beam_emitter_dark_wisp` (1780) | 暗影光束发射器（粒子效果） |
-| `spr_stench` (1782) | 恶臭效果 |
+| `spr_skeleton_head` (134) | Skull decoration |
+| `spr_skeleton_bone` (135) | Bone decoration |
+| `spr_skeleton_a` (136) | Skeleton decoration |
+| `spr_skeleton_cow` (418) | Cow skeleton decoration |
+| `spr_dragon_skeleton` (1832) | Dragon skeleton decoration |
+| `spr_beam_emitter_vampire` (1781) | Vampire beam emitter (particle effect) |
+| `spr_beam_emitter_dark_wisp` (1780) | Dark wisp beam emitter (particle effect) |
+| `spr_stench` (1782) | Stench particle effect |
 
-这些是纯装饰性场景道具，无游戏机制功能。
+All are purely decorative scene props with no gameplay mechanics.
 
 ---
 
-## 9. 与 Solid and Shade 原版对比
+## 9. Comparison with Original *Solid and Shade*
 
-| 系统组件 | Solid and Shade | SnS_Gothic_Lab |
+| System Component | Solid and Shade | SnS_Gothic_Lab |
 |----------|-----------------|----------------|
-| 亡灵势力 | 完整的亡灵王国 | `fac_undeads` 空壳，无城镇/城堡 |
-| 亡灵部队 | 完整晋升链（Acolyte→Necromancer→Fleshburner等） | 5个部队全部注释掉 |
-| 亡灵皮肤 | 活跃 | 注释掉 |
-| 死灵法术脚本 | 完整的召唤/复活机制 | 零脚本 |
-| 亡灵菜单/对话 | 亡灵相关交互菜单 | 零菜单/对话 |
-| 亡灵队伍模板 | 多层级的亡灵巡逻/入侵队伍 | 仅1个空部队列表的"enemy"模板 |
-| 特殊地图地点 | bloodfountain, spiritcircle, greenmeteorite等 | 无 |
-| 亡灵装备 | 亡灵势力专属 | 作为通用外观分散
+| Undead Faction | Full undead kingdom | `fac_undeads` empty shell, no towns/castles |
+| Undead Troops | Full upgrade tree (Acolyte → Necromancer → Fleshburner, etc.) | All 5 troops commented out |
+| Undead Skin | Active | Commented out |
+| Necromancy Scripts | Complete raising/summoning mechanics | Zero scripts |
+| Undead Menus / Dialogs | Dedicated necromancy menus & dialogs | Zero menus/dialogs |
+| Undead Party Templates | Multi-tier undead patrols & invasions | Single empty `enemy` template |
+| Special Map Locations | `bloodfountain`, `spiritcircle`, `greenmeteorite`, etc. | None |
+| Undead Equipment | Exclusive to undead faction | Distributed across regular factions as general cosmetics |

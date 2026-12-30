@@ -1,137 +1,130 @@
-# SRML 0.76 RTS NC1.7 - 气球/飞艇城市场景调查报告
+# SRML 0.76 RTS NC1.7 — Balloon / Airship City Scenes Investigation Report
 
-## 概述
+## Overview
 
-本报告基于对 SRML 0.76 RTS NC1.7 模组的扫描分析，旨在找出所有包含气球或飞艇元素的城市场景。通过搜索 scenes.txt 和 SceneObj/*.sco 文件，识别出与 `jing_kong` (空港/空中) 主题相关的场景及其 sprite 组成。
+This report scans SRML 0.76 RTS NC1.7 to identify all city and landmark scenes containing hot-air balloon or airship elements. Searching `scenes.txt` and `SceneObj/*.sco` maps out scenes linked to the `jing_kong` (aerial/skyport) theme and their prop composition.
 
 ---
 
-## 1. 主题场景 (scenes.txt 中直接标记)
+## 1. Explicitly Tagged Aerial Scenes (`scenes.txt`)
 
-在 `scenes.txt` 中，以下 3 个场景明确标记为 `jing_kong` 主题：
-
-| 场景编号 | 场景名称 | SPRITE 引用 |
+| Scene Index | Scene Name | Prop / Theme Notes |
 |----------|----------|-------------|
-| 2523 | `scn_jing_kong_yao_sai` | 氧气球 Yao Sai 场景 |
-| 2571 | `scn_jing_kong_ru_qing` | 入情场景 |
-| 3055 | `scn_jing_kong_xuan_chuan` | 宣传/悬浮场景 |
+| 2523 | `scn_jing_kong_yao_sai` | Aerial fortress (`yao_sai`) scene |
+| 2571 | `scn_jing_kong_ru_qing` | Aerial interior/infiltration scene |
+| 3055 | `scn_jing_kong_xuan_chuan` | Aerial hovering/display scene |
 
 ---
 
-## 2. 包含气球/飞艇元素的额外场景
+## 2. Additional Scenes Containing Balloon / Airship Props
 
-通过在所有 `SceneObj/*.sco` 文件中搜索 `spr_jing_kong_*` 前缀，发现以下场景也包含气球/飞艇相关的 sprite：
+Searching all `SceneObj/*.sco` files for `spr_jing_kong_*` reveals additional scenes with aerial props:
 
-### 2.1 主要包含 `spr_jing_kong_re_qi_qiu` (热气球) 的场景
+### 2.1 Scenes Featuring `spr_jing_kong_re_qi_qiu` (Hot-Air Balloon)
 
-| 场景编号 | 场景名称 | `spr_jing_kong_re_qi_qiu` 出现次数 |
+| Scene Index | Scene Name | `spr_jing_kong_re_qi_qiu` Count |
 |----------|----------|-----------------------------------|
-| 2523 | scn_jing_kong_yao_sai | 1 |
-| 2571 | scn_jing_kong_ru_qing | 1 |
-| 3055 | scn_jing_kong_xuan_chuan | 5 |
-| scn_ge_cao_wu_shuang7 | - | 5 |
-| scn_kai_ju_guo_chang | - | 5 |
+| 2523 | `scn_jing_kong_yao_sai` | 1 |
+| 2571 | `scn_jing_kong_ru_qing` | 1 |
+| 3055 | `scn_jing_kong_xuan_chuan` | 5 |
+| - | `scn_ge_cao_wu_shuang7` | 5 |
+| - | `scn_kai_ju_guo_chang` | 5 |
 
-### 2.2 主要包含 `spr_jing_kong_qi` (飞艇/气球系列) 的场景
+### 2.2 Scenes Featuring `spr_jing_kong_qi` (Airship / Balloon Series)
 
-| 场景编号 | 场景名称 | `spr_jing_kong_qi` 出现次数 |
+| Scene Index | Scene Name | `spr_jing_kong_qi` Count |
 |----------|----------|----------------------------|
-| scn_jingkongjudian | - | 14 (1461×7 + 1462×1) |
-| scn_jing_kong_xuan_chuan | - | 4 |
-| scn_ge_cao_wu_shuang7 | - | - |
-| scn_kai_ju_guo_chang | - | 5 |
+| - | `scn_jingkongjudian` | 14 (1461×7 + 1462×1) |
+| - | `scn_jing_kong_xuan_chuan` | 4 |
+| - | `scn_ge_cao_wu_shuang7` | - |
+| - | `scn_kai_ju_guo_chang` | 5 |
 
-### 2.3 包含 `spr_jing_kong_ru_qing_fang_*` (空域房间/建筑) 的场景
+### 2.3 Scenes Featuring `spr_jing_kong_ru_qing_fang_*` (Aerial Rooms / Structures)
 
-这些是空域相关的建筑/房间 sprite，出现在多个场景中：
-
-| 场景编号 | 场景名称 | `spr_jing_kong_ru_qing_fang_*` 出现 |
+| Scene Index | Scene Name | `spr_jing_kong_ru_qing_fang_*` Count |
 |----------|----------|-------------------------------------|
-| scn_gang_kou_1 | - | 4 |
-| scn_gang_kou_2 | - | 5 |
-| scn_gang_kou_3 | - | 13 |
-| scn_town_10_center | - | 3 |
-| scn_jingkongjudian | - | 3 |
-| scn_gu_ding_ye_wai_1 | - | 4 |
-| scn_ju_qing_1 | - | 1 |
-| scn_kai_ju_guo_chang | - | - |
-| scn_ling_si_ying_di_2 | - | 1 |
-| scn_long_gu_shan_mai | - | 2 |
-| scn_shao_ta_1 | - | 1 |
-| scn_shao_ta_18 | - | 3 |
-| scn_shao_ta_2 | - | 1 |
-| scn_wai_zhi_di_tu_1 | - | 19 |
-| scn_xiao_gang_kou_1 | - | 19 |
-| scn_xiao_gang_kou_3 | - | 6 |
-| scn_xiao_gang_kou_6 | - | 1 |
-| scn_xiao_gang_kou_9 | - | 1 |
-| scn_zi_yuan_dian_2 | - | 1 |
-| scn_zi_yuan_dian_5 | - | 1 |
+| - | `scn_gang_kou_1` | 4 |
+| - | `scn_gang_kou_2` | 5 |
+| - | `scn_gang_kou_3` | 13 |
+| - | `scn_town_10_center` | 3 |
+| - | `scn_jingkongjudian` | 3 |
+| - | `scn_gu_ding_ye_wai_1` | 4 |
+| - | `scn_ju_qing_1` | 1 |
+| - | `scn_kai_ju_guo_chang` | - |
+| - | `scn_ling_si_ying_di_2` | 1 |
+| - | `scn_long_gu_shan_mai` | 2 |
+| - | `scn_shao_ta_1` | 1 |
+| - | `scn_shao_ta_18` | 3 |
+| - | `scn_shao_ta_2` | 1 |
+| - | `scn_wai_zhi_di_tu_1` | 19 |
+| - | `scn_xiao_gang_kou_1` | 19 |
+| - | `scn_xiao_gang_kou_3` | 6 |
+| - | `scn_xiao_gang_kou_6` | 1 |
+| - | `scn_xiao_gang_kou_9` | 1 |
+| - | `scn_zi_yuan_dian_2` | 1 |
+| - | `scn_zi_yuan_dian_5` | 1 |
 
-### 2.4 其他相关 sprite
+### 2.4 Other Related Props
 
-| Sprite 名称 | 含义 | 出现场景 |
+| Prop Name | Meaning | Scenes |
 |-------------|------|----------|
-| `spr_jing_kong_hai_shang_bao_lei` | 海上堡垒 | scn_jing_kong_ru_qing, scn_ju_qing_1 |
-| `spr_jing_kong_hai_jun_yuan` | 海军院 | scn_ju_qing_1 |
-| `spr_jing_kong_zhi_yan` | 烟雾/指纹 | scn_ge_cao_wu_shuang7 |
-| `spr_jing_kong_huo_ta` | 火塔 | scn_jing_kong_ru_qing (ID 1439) |
-| `spr_jing_kong_jiao_guo_jie_shao` | 交界介绍 | 4 个变体 (1384-1387) |
+| `spr_jing_kong_hai_shang_bao_lei` | Sea fortress | `scn_jing_kong_ru_qing`, `scn_ju_qing_1` |
+| `spr_jing_kong_hai_jun_yuan` | Naval academy/yard | `scn_ju_qing_1` |
+| `spr_jing_kong_zhi_yan` | Smoke / visual effect | `scn_ge_cao_wu_shuang7` |
+| `spr_jing_kong_huo_ta` | Fire tower | `scn_jing_kong_ru_qing` (ID 1439) |
+| `spr_jing_kong_jiao_guo_jie_shao` | Faction/border intro prop | 4 variants (1384–1387) |
 
 ---
 
-## 3. sprite 分类与含义
+## 3. Prop Classification & Meaning
 
-| Sprite 前缀 | 中文含义 | 典型出现 |
+| Prop Prefix | Meaning | Typical Usage |
 |-------------|----------|----------|
-| `spr_jing_kong_re_qi_qiu` | 热气球 | 主题场景的核心元素 |
-| `spr_jing_kong_qi` | 气球/飞艇 | 变体 1-4，可能是不同类型的飞行器 |
-| `spr_jing_kong_ru_qing_fang_*` | 入情房/空域房间 | 空域建筑结构 |
-| `spr_jing_kong_hai_shang_bao_lei` | 海上堡垒 | 海洋/空中堡垒 |
-| `spr_jing_kong_hai_jun_yuan` | 海军院 | 海军设施 |
-| `spr_jing_kong_zhi_yan` | 指纹/烟雾 | 特效烟雾 |
-| `spr_jing_kong_huo_ta` | 火塔 | 火塔结构 |
-| `spr_jing_kong_jiao_guo_jie_shao` | 交界介绍 | 场景介绍区域 |
+| `spr_jing_kong_re_qi_qiu` | Hot-air balloon | Core element of aerial scenes |
+| `spr_jing_kong_qi` | Balloon / airship | Variants 1–4 for different aircraft |
+| `spr_jing_kong_ru_qing_fang_*` | Aerial chamber / structure | Architectural modules |
+| `spr_jing_kong_hai_shang_bao_lei` | Sea fortress | Maritime/aerial bastion |
+| `spr_jing_kong_hai_jun_yuan` | Naval academy | Maritime facility |
+| `spr_jing_kong_zhi_yan` | Smoke FX | Atmospheric effect |
+| `spr_jing_kong_huo_ta` | Fire tower | Beacon/tower structure |
+| `spr_jing_kong_jiao_guo_jie_shao` | Intro marker | Scene intro zone |
 
 ---
 
-## 4. 统计摘要
+## 4. Statistics Summary
 
-- **总计分析的 SCO 文件**: 48 个
-- **包含 jing_kong 相关 sprite 的场景**: 30+ 个
-- **核心 sprite 类型**:
-  - `spr_jing_kong_re_qi_qiu`: 7 个场景
-  - `spr_jing_kong_qi`: 4 个场景
-  - `spr_jing_kong_ru_qing_fang_*`: 28+ 个场景
-  - 其他: 5 个 sprite 类型
-- **主题场景 (scenes.txt)**: 3 个
-
----
-
-## 5. 关键发现
-
-1. **三个明确的主题场景**: `scn_jing_kong_yao_sai`、`scn_jing_kong_ru_qing`、`scn_jing_kong_xuan_chuan` 在 scenes.txt 中被标记，是本次搜索的主要目标。
-
-2. **广泛的分布**: 虽然只有 3 个场景被明确标记，但几乎所有 `gang_kou` (港口)、`xiao_gang_kou` (小港口) 和 `zi_yuan_dian` (资源点) 类场景都包含 jing_kong 相关的 sprite，表明该主题在整个模组中广泛应用。
-
-3. **sprite 种类丰富**: 不仅有热气球 (`re_qi_qiu`) 和飞艇 (`qi`)，还有各种建筑部件 (`ru_qing_fang_*`) 和特效 (`zhi_yan`)，表明这是一个完整的空域/飞行主题系统。
-
-4. **与其他主题的关联**: `spr_jing_kong_*` sprite 与 `spr_hai_*` (海洋) sprite 共存，表明某些场景结合了海洋和空域元素。
+- **Total SCO files analyzed**: 48
+- **Scenes with `jing_kong` props**: 30+
+- **Core prop coverage**:
+  - `spr_jing_kong_re_qi_qiu`: 7 scenes
+  - `spr_jing_kong_qi`: 4 scenes
+  - `spr_jing_kong_ru_qing_fang_*`: 28+ scenes
+  - Other: 5 prop types
+- **Explicitly tagged scenes (`scenes.txt`)**: 3
 
 ---
 
-## 6. 搜索方法
+## 5. Key Findings
 
-1. **scenes.txt 搜索**: 使用 `grep -i "jing_kong"` 在 scenes.txt 中查找标记
-2. **SCO 文件搜索**: 使用 `strings` 命令提取二进制 SCO 文件中的文本，然后 `grep -i "jing_kong\|qi_qiu\|qi_"` 寻找相关 sprite 引用
-3. **统计分析**: 使用 `sort | uniq -c` 统计每个 sprite 的出现频率
+1. **Three explicitly tagged scenes**: `scn_jing_kong_yao_sai`, `scn_jing_kong_ru_qing`, and `scn_jing_kong_xuan_chuan`.
+2. **Broad distribution**: Nearly all `gang_kou`, `xiao_gang_kou`, and `zi_yuan_dian` (resource point) scenes also incorporate `jing_kong` props.
+3. **Complete aerial kit**: Covers balloons (`re_qi_qiu`), airships (`qi`), structures (`ru_qing_fang_*`), and effects (`zhi_yan`).
+4. **Maritime crossover**: `spr_jing_kong_*` frequently coexists with `spr_hai_*` (sea) props.
+
+---
+
+## 6. Search Methodology
+
+1. **`scenes.txt`**: `grep -i "jing_kong"`
+2. **SCO files**: `strings` extraction followed by `grep -i "jing_kong\|qi_qiu\|qi_"`
+3. **Frequency counts**: `sort | uniq -c`
 
 ---
 
-## 7. 结论
+## 7. Conclusion
 
-SRML 0.76 RTS NC1.7 模组中共有 **30+ 个城市场景** 包含气球或飞艇相关元素。其中 3 个场景在 scenes.txt 中被明确标记为 `jing_kong` 主题，其余场景通过 SCO 文件中的 sprite 引用间接包含这些元素。该主题在模组的港口、资源点和特定空域场景中广泛分布，形成了一个完整的飞行/空域主题系统。
+Over **30 scenes** in SRML 0.76 RTS NC1.7 contain balloon or airship elements—3 explicitly named in `scenes.txt` and the remainder referencing `spr_jing_kong_*` props inside `.sco` files across harbors, resource points, and aerial strongholds.
 
 ---
-*报告生成时间: 2026-11-16*
-*搜索范围: /home/wxm/GOG Games/Mount Blade Warband/game/Modules/SRML 0.76 RTS NC1.7/*
+*Generated: 2026-11-16*
+*Scope: `/home/wxm/GOG Games/Mount Blade Warband/game/Modules/SRML 0.76 RTS NC1.7/`*
