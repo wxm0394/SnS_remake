@@ -143,3 +143,38 @@ def test_scene_build_manifest_tracks_prop_map_and_outer_terrain_safe():
     assert sync_scn.OUTER_TERRAIN_MAP.get("outer_terrain_plain_3") == "outer_terrain_plain"
     scenes_txt = (REPO_ROOT / "module_system" / "module_scenes.py").read_text(encoding="utf-8")
     assert '"outer_terrain_plain_3"' not in scenes_txt
+
+
+def test_pack_33_mod_specs_scos_match_injector_specs():
+    """P2 #7: pack_33_overhaul_assets MOD_SPECS SCO list matches OVERHAUL_33_SPECS and deduplicates existing shells."""
+    import ast
+
+    src = (REPO_ROOT / "tools" / "pack_33_overhaul_assets.py").read_text(encoding="utf-8")
+    tree = ast.parse(src)
+    mod_specs = None
+    for node in tree.body:
+        if isinstance(node, ast.Assign):
+            for tgt in node.targets:
+                if isinstance(tgt, ast.Name) and tgt.id == "MOD_SPECS":
+                    mod_specs = ast.literal_eval(node.value)
+                    break
+    assert mod_specs is not None, "MOD_SPECS not found in pack_33_overhaul_assets.py"
+
+    expected_by_tag = {}
+    for specs in inj.OVERHAUL_33_SPECS.values():
+        for _dst_id, mod_tag, src_fn, _role in specs:
+            expected_by_tag.setdefault(mod_tag, set()).add(src_fn)
+
+    for mod_spec in mod_specs:
+        tag = mod_spec["tag"]
+        packed_scos = set(mod_spec["scos"])
+        assert packed_scos == expected_by_tag.get(tag, set()), (
+            f"[{tag}] MOD_SPECS scos mismatch: "
+            f"extra={sorted(packed_scos - expected_by_tag.get(tag, set()))}, "
+            f"missing={sorted(expected_by_tag.get(tag, set()) - packed_scos)}"
+        )
+
+    assert "if not keep_exact_name and ml in existing_meshes:" not in src
+    assert "if not keep_exact_name and bl in existing_bodies:" not in src
+    assert "if ml in existing_meshes:" in src
+    assert "if bl in existing_bodies:" in src

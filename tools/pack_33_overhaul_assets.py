@@ -102,7 +102,7 @@ MOD_SPECS = [
             "scn_town_6_center.sco", "scn_town_6_walls.sco", "scn_town_6_castle.sco",
             "scn_town_6_tavern.sco", "scn_town_6_store.sco", "scn_town_6_arena.sco",
             "scn_town_6_prison.sco", "scn_town_6_alley.sco",
-            "scn_town_3_walls.sco", "scn_town_4_walls.sco", "scn_town_3_castle.sco", "scn_town_3_prison.sco",
+            "scn_town_3_walls.sco", "scn_town_3_castle.sco", "scn_town_3_prison.sco",
         ],
         "extra_shells": [
             ("cwr_interior_odessa", "cwr_interior_odessa_col"),
@@ -317,7 +317,7 @@ def main():
             final_mesh = "0"
             if src_mesh and src_mesh.lower() not in ("0", "none"):
                 ml = src_mesh.lower()
-                if not keep_exact_name and ml in existing_meshes:
+                if ml in existing_meshes:
                     final_mesh = existing_meshes[ml][1]
                 elif ml in m_idx:
                     out_m = src_mesh if keep_exact_name else f"ov33_{tag}_{bnp.clean_id(src_mesh)}"
@@ -341,7 +341,7 @@ def main():
             final_body = "0"
             if src_body and src_body.lower() not in ("0", "none"):
                 bl = src_body.lower()
-                if not keep_exact_name and bl in existing_bodies:
+                if bl in existing_bodies:
                     final_body = existing_bodies[bl][1]
                 elif bl in b_idx:
                     out_b = src_body if keep_exact_name else f"bo_ov33_{tag}_{bnp.clean_id(src_body)}"
